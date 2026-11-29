@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'photoslop.tool.sample_composite': 'Campiona composito',
   'photoslop.tool.sample_layer': 'Campiona livello',
   'photoslop.tool.transparent_here': 'Trasparente qui: colore invariato',
+  'photoslop.tool.step_edit_shape': 'Modifica forma',
+  'photoslop.tool.rasterized_fill': 'Livello di riempimento rasterizzato',
 });

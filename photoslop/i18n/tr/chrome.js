@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'photoslop.chrome.avg5': "5 × 5 ortalama",
   'photoslop.chrome.avg11': "11 × 11 ortalama",
   'photoslop.chrome.fit_screen': "Ekrana sığdır",
+  'photoslop.chrome.shape_kind': 'Şekil',
+  'photoslop.chrome.fill': 'Dolgu',
+  'photoslop.chrome.fill_color': 'Dolgu rengi',
+  'photoslop.chrome.stroke_color': 'Kontur rengi',
+  'photoslop.chrome.stroke_width': 'Kontur kalınlığı',
+  'photoslop.chrome.stroke_pos': 'Kontur konumu',
+  'photoslop.chrome.pos_inside': 'İçeride',
+  'photoslop.chrome.pos_center': 'Ortada',
+  'photoslop.chrome.pos_outside': 'Dışarıda',
 });

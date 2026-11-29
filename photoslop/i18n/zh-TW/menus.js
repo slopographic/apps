@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'photoslop.menu.undo_lock_layer': '鎖定圖層',
   'photoslop.menu.undo_unlock_layer': '解除鎖定圖層',
   'photoslop.menu.undo_load_selection': '載入選取範圍',
+  'photoslop.menu.solid_color_dots': '純色…',
+  'photoslop.menu.outline_dots': '外框…',
 });

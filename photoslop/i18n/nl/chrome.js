@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'photoslop.chrome.avg5': 'Gemiddelde 5 × 5',
   'photoslop.chrome.avg11': 'Gemiddelde 11 × 11',
   'photoslop.chrome.fit_screen': 'Passend in het scherm',
+  'photoslop.chrome.shape_kind': 'Vorm',
+  'photoslop.chrome.fill': 'Vulling',
+  'photoslop.chrome.fill_color': 'Vulkleur',
+  'photoslop.chrome.stroke_color': 'Lijnkleur',
+  'photoslop.chrome.stroke_width': 'Lijndikte',
+  'photoslop.chrome.stroke_pos': 'Lijnpositie',
+  'photoslop.chrome.pos_inside': 'Binnen',
+  'photoslop.chrome.pos_center': 'Gecentreerd',
+  'photoslop.chrome.pos_outside': 'Buiten',
 });

@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'photoslop.panel.step_cut': '잘라내기',
   'photoslop.panel.step_via_cut': '잘라내기로 레이어 만들기',
   'photoslop.panel.step_via_copy': '복사로 레이어 만들기',
+  'photoslop.panel.solid_fill': '새 단색 레이어',
+  'photoslop.panel.solid_title': '단색',
+  'photoslop.panel.step_fill_color': '채우기 색',
+  'photoslop.panel.outline': '외곽선…',
 });

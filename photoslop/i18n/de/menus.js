@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'photoslop.menu.undo_lock_layer': 'Ebene sperren',
   'photoslop.menu.undo_unlock_layer': 'Ebene entsperren',
   'photoslop.menu.undo_load_selection': 'Auswahl laden',
+  'photoslop.menu.solid_color_dots': 'Volltonfarbe…',
+  'photoslop.menu.outline_dots': 'Kontur…',
 });

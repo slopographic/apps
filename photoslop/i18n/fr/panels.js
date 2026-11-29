@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'photoslop.panel.step_cut': 'Couper',
   'photoslop.panel.step_via_cut': 'Calque par couper',
   'photoslop.panel.step_via_copy': 'Calque par copier',
+  'photoslop.panel.solid_fill': 'Nouveau calque de couleur unie',
+  'photoslop.panel.solid_title': 'Couleur unie',
+  'photoslop.panel.step_fill_color': 'Couleur de remplissage',
+  'photoslop.panel.outline': 'Contour…',
 });

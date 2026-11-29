@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'photoslop.menu.undo_lock_layer': 'レイヤーをロック',
   'photoslop.menu.undo_unlock_layer': 'レイヤーのロックを解除',
   'photoslop.menu.undo_load_selection': '選択範囲を読み込み',
+  'photoslop.menu.solid_color_dots': '単色…',
+  'photoslop.menu.outline_dots': 'アウトライン…',
 });

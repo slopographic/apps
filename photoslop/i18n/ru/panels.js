@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'photoslop.panel.step_cut': 'Вырезать',
   'photoslop.panel.step_via_cut': 'Слой через вырезание',
   'photoslop.panel.step_via_copy': 'Слой через копирование',
+  'photoslop.panel.solid_fill': 'Новый слой сплошного цвета',
+  'photoslop.panel.solid_title': 'Сплошной цвет',
+  'photoslop.panel.step_fill_color': 'Цвет заливки',
+  'photoslop.panel.outline': 'Обводка…',
 });

@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'photoslop.menu.undo_lock_layer': "Katmanı kilitle",
   'photoslop.menu.undo_unlock_layer': "Katmanın kilidini aç",
   'photoslop.menu.undo_load_selection': "Seçimi yükle",
+  'photoslop.menu.solid_color_dots': 'Düz renk…',
+  'photoslop.menu.outline_dots': 'Kontur…',
 });

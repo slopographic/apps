@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'photoslop.tool.sample_composite': 'Échantillonner la composition',
   'photoslop.tool.sample_layer': 'Échantillonner le calque',
   'photoslop.tool.transparent_here': 'Transparent à cet endroit : couleur inchangée',
+  'photoslop.tool.step_edit_shape': 'Modifier la forme',
+  'photoslop.tool.rasterized_fill': 'Calque de remplissage rastérisé',
 });

@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'photoslop.tool.sample_composite': '取樣合成結果',
   'photoslop.tool.sample_layer': '取樣圖層',
   'photoslop.tool.transparent_here': '此處透明：顏色不變',
+  'photoslop.tool.step_edit_shape': '編輯形狀',
+  'photoslop.tool.rasterized_fill': '填滿圖層已點陣化',
 });

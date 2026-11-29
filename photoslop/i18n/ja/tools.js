@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'photoslop.tool.sample_composite': '合成したサンプル',
   'photoslop.tool.sample_layer': 'レイヤーのサンプル',
   'photoslop.tool.transparent_here': 'ここは透明：色は変わりません',
+  'photoslop.tool.step_edit_shape': '図形を編集',
+  'photoslop.tool.rasterized_fill': '塗りつぶしレイヤーをラスタライズしました',
 });

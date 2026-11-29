@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'photoslop.panel.step_cut': 'Ausschneiden',
   'photoslop.panel.step_via_cut': 'Ebene durch Ausschneiden',
   'photoslop.panel.step_via_copy': 'Ebene durch Kopieren',
+  'photoslop.panel.solid_fill': 'Neue Volltonfarbe-Ebene',
+  'photoslop.panel.solid_title': 'Volltonfarbe',
+  'photoslop.panel.step_fill_color': 'Füllfarbe',
+  'photoslop.panel.outline': 'Kontur…',
 });

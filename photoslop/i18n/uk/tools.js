@@ -108,4 +108,6 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'photoslop.tool.sample_composite': 'Зразок зі зведеного',
   'photoslop.tool.sample_layer': 'Зразок із шару',
   'photoslop.tool.transparent_here': 'Тут прозоро: колір не змінено',
+  'photoslop.tool.step_edit_shape': 'Редагування фігури',
+  'photoslop.tool.rasterized_fill': 'Шар заливки растеризовано',
 });

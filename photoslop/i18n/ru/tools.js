@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'photoslop.tool.sample_composite': 'Образец из всех слоёв',
   'photoslop.tool.sample_layer': 'Образец из слоя',
   'photoslop.tool.transparent_here': 'Здесь прозрачно: цвет не изменён',
+  'photoslop.tool.step_edit_shape': 'Изменение фигуры',
+  'photoslop.tool.rasterized_fill': 'Слой заливки растрирован',
 });

@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'photoslop.chrome.avg5': 'Среднее 5 × 5',
   'photoslop.chrome.avg11': 'Среднее 11 × 11',
   'photoslop.chrome.fit_screen': 'По размеру экрана',
+  'photoslop.chrome.shape_kind': 'Фигура',
+  'photoslop.chrome.fill': 'Заливка',
+  'photoslop.chrome.fill_color': 'Цвет заливки',
+  'photoslop.chrome.stroke_color': 'Цвет обводки',
+  'photoslop.chrome.stroke_width': 'Толщина обводки',
+  'photoslop.chrome.stroke_pos': 'Расположение обводки',
+  'photoslop.chrome.pos_inside': 'Внутри',
+  'photoslop.chrome.pos_center': 'По центру',
+  'photoslop.chrome.pos_outside': 'Снаружи',
 });

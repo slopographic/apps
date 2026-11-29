@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'photoslop.chrome.avg5': '5 × 5 平均',
   'photoslop.chrome.avg11': '11 × 11 平均',
   'photoslop.chrome.fit_screen': '适合屏幕',
+  'photoslop.chrome.shape_kind': '形状类型',
+  'photoslop.chrome.fill': '填充',
+  'photoslop.chrome.fill_color': '填充颜色',
+  'photoslop.chrome.stroke_color': '描边颜色',
+  'photoslop.chrome.stroke_width': '描边宽度',
+  'photoslop.chrome.stroke_pos': '描边位置',
+  'photoslop.chrome.pos_inside': '内部',
+  'photoslop.chrome.pos_center': '居中',
+  'photoslop.chrome.pos_outside': '外部',
 });

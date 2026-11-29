@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'photoslop.menu.undo_lock_layer': "قفل الطبقة",
   'photoslop.menu.undo_unlock_layer': "فتح الطبقة",
   'photoslop.menu.undo_load_selection': "تحميل التحديد",
+  'photoslop.menu.solid_color_dots': 'لون صلب…',
+  'photoslop.menu.outline_dots': 'حد خارجي…',
 });

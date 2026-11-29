@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'photoslop.tool.sample_composite': "أخذ عينات من المركّب",
   'photoslop.tool.sample_layer': "أخذ عينات من الطبقة",
   'photoslop.tool.transparent_here': "شفاف هنا: اللون لم يتغير",
+  'photoslop.tool.step_edit_shape': 'تحرير الشكل',
+  'photoslop.tool.rasterized_fill': 'طبقة التعبئة حُوّلت إلى صورة',
 });

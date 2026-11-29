@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'photoslop.panel.step_cut': 'Taglia',
   'photoslop.panel.step_via_cut': 'Livello tramite taglio',
   'photoslop.panel.step_via_copy': 'Livello tramite copia',
+  'photoslop.panel.solid_fill': 'Nuovo livello colore unito',
+  'photoslop.panel.solid_title': 'Colore unito',
+  'photoslop.panel.step_fill_color': 'Colore di riempimento',
+  'photoslop.panel.outline': 'Contorno…',
 });

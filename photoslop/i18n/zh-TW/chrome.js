@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'photoslop.chrome.avg5': '5 × 5 平均',
   'photoslop.chrome.avg11': '11 × 11 平均',
   'photoslop.chrome.fit_screen': '符合螢幕',
+  'photoslop.chrome.shape_kind': '形狀類型',
+  'photoslop.chrome.fill': '填色',
+  'photoslop.chrome.fill_color': '填色色彩',
+  'photoslop.chrome.stroke_color': '筆畫色彩',
+  'photoslop.chrome.stroke_width': '筆畫寬度',
+  'photoslop.chrome.stroke_pos': '筆畫位置',
+  'photoslop.chrome.pos_inside': '內側',
+  'photoslop.chrome.pos_center': '置中',
+  'photoslop.chrome.pos_outside': '外側',
 });

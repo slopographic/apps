@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'photoslop.tool.sample_composite': 'Muestra compuesta',
   'photoslop.tool.sample_layer': 'Muestra de la capa',
   'photoslop.tool.transparent_here': 'Transparente aquí: color sin cambios',
+  'photoslop.tool.step_edit_shape': 'Editar forma',
+  'photoslop.tool.rasterized_fill': 'Capa de relleno rasterizada',
 });

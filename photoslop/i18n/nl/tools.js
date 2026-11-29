@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'photoslop.tool.sample_composite': 'Samengestelde afbeelding bemonsteren',
   'photoslop.tool.sample_layer': 'Laag bemonsteren',
   'photoslop.tool.transparent_here': 'Hier transparant: kleur ongewijzigd',
+  'photoslop.tool.step_edit_shape': 'Vorm bewerken',
+  'photoslop.tool.rasterized_fill': 'Vullaag gerasterd',
 });

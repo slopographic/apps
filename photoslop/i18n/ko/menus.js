@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'photoslop.menu.undo_lock_layer': '레이어 잠그기',
   'photoslop.menu.undo_unlock_layer': '레이어 잠금 해제',
   'photoslop.menu.undo_load_selection': '선택 영역 불러오기',
+  'photoslop.menu.solid_color_dots': '단색…',
+  'photoslop.menu.outline_dots': '외곽선…',
 });

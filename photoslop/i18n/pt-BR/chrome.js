@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'photoslop.chrome.avg5': 'Média 5 × 5',
   'photoslop.chrome.avg11': 'Média 11 × 11',
   'photoslop.chrome.fit_screen': 'Ajustar à tela',
+  'photoslop.chrome.shape_kind': 'Forma',
+  'photoslop.chrome.fill': 'Preenchimento',
+  'photoslop.chrome.fill_color': 'Cor de preenchimento',
+  'photoslop.chrome.stroke_color': 'Cor do traçado',
+  'photoslop.chrome.stroke_width': 'Espessura do traçado',
+  'photoslop.chrome.stroke_pos': 'Posição do traçado',
+  'photoslop.chrome.pos_inside': 'Interno',
+  'photoslop.chrome.pos_center': 'Centralizado',
+  'photoslop.chrome.pos_outside': 'Externo',
 });

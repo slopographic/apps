@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'photoslop.chrome.avg5': "متوسط 5 × 5",
   'photoslop.chrome.avg11': "متوسط 11 × 11",
   'photoslop.chrome.fit_screen': "ملاءمة للشاشة",
+  'photoslop.chrome.shape_kind': 'نوع الشكل',
+  'photoslop.chrome.fill': 'التعبئة',
+  'photoslop.chrome.fill_color': 'لون التعبئة',
+  'photoslop.chrome.stroke_color': 'لون الحد',
+  'photoslop.chrome.stroke_width': 'عرض الحد',
+  'photoslop.chrome.stroke_pos': 'موضع الحد',
+  'photoslop.chrome.pos_inside': 'داخل',
+  'photoslop.chrome.pos_center': 'وسط',
+  'photoslop.chrome.pos_outside': 'خارج',
 });

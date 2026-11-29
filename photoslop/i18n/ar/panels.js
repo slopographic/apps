@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'photoslop.panel.step_cut': "قص",
   'photoslop.panel.step_via_cut': "طبقة عبر القص",
   'photoslop.panel.step_via_copy': "طبقة عبر النسخ",
+  'photoslop.panel.solid_fill': 'طبقة لون صلب جديدة',
+  'photoslop.panel.solid_title': 'لون صلب',
+  'photoslop.panel.step_fill_color': 'لون التعبئة',
+  'photoslop.panel.outline': 'حد خارجي…',
 });
