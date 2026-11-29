@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'photoslop.chrome.avg5': '5 × 5 の平均',
   'photoslop.chrome.avg11': '11 × 11 の平均',
   'photoslop.chrome.fit_screen': '画面に合わせる',
+  'photoslop.chrome.shape_kind': '図形の種類',
+  'photoslop.chrome.fill': '塗り',
+  'photoslop.chrome.fill_color': '塗りの色',
+  'photoslop.chrome.stroke_color': '線の色',
+  'photoslop.chrome.stroke_width': '線の幅',
+  'photoslop.chrome.stroke_pos': '線の位置',
+  'photoslop.chrome.pos_inside': '内側',
+  'photoslop.chrome.pos_center': '中央',
+  'photoslop.chrome.pos_outside': '外側',
 });

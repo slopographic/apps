@@ -14,8 +14,9 @@ const lsHasSection = (typeId) => LS_SECTIONS.some((s) => s.id === typeId);
 /** A comparable copy of a layer's style: stack, blend, opacity and fill. */
 const lsSig = (x) => JSON.stringify([x.fx || [], x.blend, x.opacity, x.fillOp == null ? 1 : x.fillOp]);
 
-/** Opens the dialog for a layer at a section ('blend', 'opacity' or an effect type such as 'shadow'). */
-function openLayerStyle(layerId, section = 'blend') {
+/** Opens the dialog for a layer at a section ('blend', 'opacity' or an effect type such as 'shadow'). opts.enable: that
+ *  effect starts switched on (Outline…), so it shows on the document at once; Cancel still takes it away. */
+function openLayerStyle(layerId, section = 'blend', opts = {}) {
   const L0 = D.layers.find((l) => l.id === layerId);
   if (!L0) return;
   const orig = { fx: L0.fx || null, blend: L0.blend, opacity: L0.opacity, fillOp: L0.fillOp };
@@ -104,8 +105,10 @@ function openLayerStyle(layerId, section = 'blend') {
   const foot = body.closest('.sui-dlg') && body.closest('.sui-dlg').querySelector('.sui-foot');
   previewBtn = foot ? [...foot.querySelectorAll('button')].find((b) => b.textContent === tr('photoslop.filter.preview')) || null : null;
   syncPreviewBtn();
+  const turnOn = opts.enable && FX_BY_ID[section] && lsHasSection(section);
+  if (turnOn) { const e = at(section); if (e) e.on = true; else w.fx.push({ id: uid(), type: section, on: true, p: fxDefaults(section) }); }
   show(current);
-  drawPreview();
+  if (turnOn) changed(); else drawPreview();
 }
 
 /** Layer ▸ Layer Style ▸ <effect>: opens that effect's section (or its own dialog for the rest). */
@@ -113,4 +116,10 @@ function addStyleEffect(typeId) {
   const L = activeLayer(); if (!L) return;
   if (lsHasSection(typeId)) openLayerStyle(L.id, typeId); else openFxDialog(L.id, null, typeId);
 }
-
+/** Outline…: a shape layer turns its own stroke on (tools/shape-edit.js); any other layer gets the Stroke effect, switched
+ *  on in the Layer Style dialog (OK keeps it as one step). */
+function outlineLayer(L = activeLayer()) {
+  if (!L) return;
+  if (L.shape) outlineShapeLayer(L);
+  else openLayerStyle(L.id, 'stroke', { enable: true });
+}

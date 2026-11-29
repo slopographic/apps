@@ -19,7 +19,7 @@ const T = Object.assign({
   wand: { tol: 32, contiguous: true, sampleAll: false },
   bucket: { tol: 32, contiguous: true, sampleAll: false, opacity: 1 },
   gradient: { type: 'linear', mode: 'fgbg', reverse: false, opacity: 1 },
-  shape: { kind: 'rect', fill: true, stroke: false, strokeW: 6, radius: 0, sides: 5, strokeColor: '#000000' },
+  shape: { kind: 'rect', fill: true, fillColor: null, stroke: false, strokeColor: '#000000', strokeW: 6, strokePos: 'center', radius: 0, sides: 5 },   // fillColor null: the foreground
   type: { font: 'Archivo', size: 96, bold: true, italic: false, align: 'left', tracking: 0, leading: 120, aa: 'smooth' }, // i18n-ignore: a font name
   move: { auto: false },
   crop: { del: true },
@@ -39,7 +39,7 @@ function editableLayer(forPixels = true) {
   if (!L) { cantPaint(tr('photoslop.tool.no_layer')); return null; }
   if (!L.visible) { cantPaint(tr('photoslop.tool.layer_hidden')); return null; }
   if (L.locked) { cantPaint(tr('photoslop.tool.layer_locked')); return null; }
-  if (forPixels && (L.text || L.shape) && !UI.editMask) { const was = L.text ? 'type' : 'shape'; L = rasterizeText(L, true); toast(tr('photoslop.tool.rasterized_' + was)); }
+  if (forPixels && isLiveLayer(L) && !UI.editMask) { const was = L.text ? 'type' : L.shape ? 'shape' : 'fill'; L = rasterizeText(L, true); toast(tr('photoslop.tool.rasterized_' + was)); }
   return L;
 }
 /** Clone and heal: Alt-click sets the source. A finger or a pen has no Alt key: its first press sets the source when

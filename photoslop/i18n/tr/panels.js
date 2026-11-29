@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'photoslop.panel.step_cut': "Kes",
   'photoslop.panel.step_via_cut': "Kesmeyle katman",
   'photoslop.panel.step_via_copy': "Kopyalamayla katman",
+  'photoslop.panel.solid_fill': 'Yeni düz renk katmanı',
+  'photoslop.panel.solid_title': 'Düz renk',
+  'photoslop.panel.step_fill_color': 'Dolgu rengi',
+  'photoslop.panel.outline': 'Kontur…',
 });

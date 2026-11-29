@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'photoslop.tool.sample_composite': 'Pobierz z całości',
   'photoslop.tool.sample_layer': 'Pobierz z warstwy',
   'photoslop.tool.transparent_here': 'Tutaj przezroczyste: kolor bez zmian',
+  'photoslop.tool.step_edit_shape': 'Edycja kształtu',
+  'photoslop.tool.rasterized_fill': 'Warstwa wypełnienia zrastrowana',
 });

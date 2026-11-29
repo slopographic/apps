@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'photoslop.tool.sample_composite': '합성 샘플링',
   'photoslop.tool.sample_layer': '레이어 샘플링',
   'photoslop.tool.transparent_here': '여기는 투명합니다: 색은 바뀌지 않습니다',
+  'photoslop.tool.step_edit_shape': '도형 편집',
+  'photoslop.tool.rasterized_fill': '채우기 레이어를 래스터화했습니다',
 });

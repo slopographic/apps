@@ -97,13 +97,14 @@ function buildLayersPanel() {
   const list = h('ul', { class: 'layers', role: 'listbox', 'aria-multiselectable': 'true', 'aria-label': tr(P('layers')), 'data-i18n-attr': A('layers') });
   // title is a key: the button follows a language change through apply()
   const btn = (key, d, fn) => { const title = tr(P(key)); const b = h('button', { type: 'button', class: 'lp-btn', title, 'aria-label': title, 'data-i18n-attr': 'title:' + P(key) + ';' + A(key), html: `<svg viewBox="0 0 24 24"><path d="${d}"/></svg>` }); b.addEventListener('click', fn); return b; };
-  const fx = btn('layer_style', 'M5 19c3 0 3-14 6-14M4 10h8M14 9l6 8M20 9l-6 8', (e) => { const r = e.currentTarget.getBoundingClientRect(); closeMenus(); const m = renderMenu(filterMenu('style'), r.left, r.top, 0); m.style.top = Math.max(0, r.top - m.getBoundingClientRect().height) + 'px'; openMenu = { btn: e.currentTarget, m }; });
+  const fx = btn('layer_style', 'M5 19c3 0 3-14 6-14M4 10h8M14 9l6 8M20 9l-6 8', (e) => { const r = e.currentTarget.getBoundingClientRect(); closeMenus(); const m = renderMenu(fxButtonMenu(), r.left, r.top, 0); m.style.top = Math.max(0, r.top - m.getBoundingClientRect().height) + 'px'; openMenu = { btn: e.currentTarget, m }; });
   const foot = h('div', { class: 'lp-foot' },
     btn('lock', 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z', () => toggleLockSelected(P('step_lock'), P('step_unlock'))),   // lock, blend and opacity: every selected layer (layers/multi.js)
     fx,
     btn('add_mask', 'M3 5h18v14H3zM12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z', (e) => { if (hasMask()) { UI.editMask = !UI.editMask; emit('doc'); return; } const r = e.currentTarget.getBoundingClientRect(); showContextMenu(maskAddItems(), r.left, r.top); }),
     btn('merge_down', 'M12 4v12M7 11l5 5 5-5M5 20h14', () => mergeSelectedOrDown()),   // Merge Layers with several selected (layers/multi.js)
     btn('duplicate', 'M8 8h12v12H8zM4 16V4h12', () => duplicateSelectedLayers()),
+    btn('solid_fill', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 3v18M12 7h4M12 11h6M12 15h5', () => newSolidLayer()),   // a solid colour fill layer (layers/fill-layer.js)
     btn('new_layer', 'M4 4h16v16H4zM12 8v8M8 12h8', () => addLayer()),
     btn('delete_layer', 'M5 7h14M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3', () => deleteSelectedLayers()));
   blend.addEventListener('change', () => setSelectedProps({ blend: blend.value }, tr(P('step_blend'))));
@@ -124,7 +125,7 @@ function buildLayersPanel() {
       const tgt = (m) => L.id === D.activeId && UI.editMask === m, cur = (m) => (tgt(m) ? { 'aria-current': 'true' } : {});
       const th = h('span', Object.assign({ class: 'lp-thumb' + (tgt(false) ? ' target' : ''), title: tr(P(tgt(false) ? 'editing_pixels' : 'edit_pixels')) }, cur(false)), cachedThumb(L, false));
       th.addEventListener('click', (e) => { if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return; D.activeId = L.id; UI.editMask = false; emit('doc'); emit('tool'); });
-      th.addEventListener('dblclick', (e) => { e.stopPropagation(); if (L.text) editTypeLayer(L); else openLayerStyle(L.id); });
+      th.addEventListener('dblclick', (e) => { e.stopPropagation(); editLayerThumb(L); });
       const row = h('li', { class: 'layer' + (L.id === D.activeId ? ' active' : picked.has(L.id) ? ' selected' : ''), role: 'option', 'aria-selected': String(picked.has(L.id)), draggable: 'true', 'data-id': L.id }, eye, th);
       if (L.mask) {
         const mt = h('span', Object.assign({ class: 'lp-thumb mask' + (tgt(true) ? ' target' : '') + (L.mask.enabled === false ? ' off' : ''), title: tr(P(tgt(true) ? 'editing_mask' : 'edit_mask')) }, cur(true)), cachedThumb(L, true));
@@ -164,6 +165,8 @@ function buildLayersPanel() {
   render();
   return h('div', { class: 'lp' }, h('div', { class: 'lp-top' }, blend, h('label', { class: 'lp-opl' }, h('span', { 'data-i18n': P('opacity') }, tr(P('opacity'))), op, opN)), list, foot);
 }
+/** The Layers panel's fx button: Outline… first (one click to an outline), then every layer style. */
+const fxButtonMenu = () => [{ k: 'outline', get label() { return tr('photoslop.panel.outline'); }, need: 'layer', act: () => outlineLayer() }, '-'].concat(filterMenu('style'));
 /** Remove a custom swatch and redraw the swatch grid. */
 function removeSwatch(c) { store.set('swatches', store.get('swatches', []).filter((x) => x !== c)); emit('swatches'); }
 function renameInline(el, L) {

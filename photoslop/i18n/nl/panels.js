@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'photoslop.panel.step_cut': 'Knippen',
   'photoslop.panel.step_via_cut': 'Laag via knippen',
   'photoslop.panel.step_via_copy': 'Laag via kopiëren',
+  'photoslop.panel.solid_fill': 'Nieuwe effen kleurlaag',
+  'photoslop.panel.solid_title': 'Effen kleur',
+  'photoslop.panel.step_fill_color': 'Vulkleur',
+  'photoslop.panel.outline': 'Omlijning…',
 });

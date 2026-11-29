@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'photoslop.tool.sample_composite': '取样所有图层',
   'photoslop.tool.sample_layer': '取样当前图层',
   'photoslop.tool.transparent_here': '此处透明：颜色未改变',
+  'photoslop.tool.step_edit_shape': '编辑形状',
+  'photoslop.tool.rasterized_fill': '填充图层已栅格化',
 });

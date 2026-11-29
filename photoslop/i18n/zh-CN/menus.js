@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'photoslop.menu.undo_lock_layer': '锁定图层',
   'photoslop.menu.undo_unlock_layer': '解锁图层',
   'photoslop.menu.undo_load_selection': '载入选区',
+  'photoslop.menu.solid_color_dots': '纯色…',
+  'photoslop.menu.outline_dots': '轮廓…',
 });

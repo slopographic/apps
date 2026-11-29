@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'photoslop.chrome.avg5': '5 × 5 평균',
   'photoslop.chrome.avg11': '11 × 11 평균',
   'photoslop.chrome.fit_screen': '화면에 맞추기',
+  'photoslop.chrome.shape_kind': '도형 종류',
+  'photoslop.chrome.fill': '채우기',
+  'photoslop.chrome.fill_color': '채우기 색',
+  'photoslop.chrome.stroke_color': '획 색',
+  'photoslop.chrome.stroke_width': '획 두께',
+  'photoslop.chrome.stroke_pos': '획 위치',
+  'photoslop.chrome.pos_inside': '안쪽',
+  'photoslop.chrome.pos_center': '가운데',
+  'photoslop.chrome.pos_outside': '바깥쪽',
 });

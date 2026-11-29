@@ -99,4 +99,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'photoslop.panel.step_cut': 'Вирізати',
   'photoslop.panel.step_via_cut': 'Шар через вирізання',
   'photoslop.panel.step_via_copy': 'Шар через копіювання',
+  'photoslop.panel.solid_fill': 'Новий шар суцільного кольору',
+  'photoslop.panel.solid_title': 'Суцільний колір',
+  'photoslop.panel.step_fill_color': 'Колір заливки',
+  'photoslop.panel.outline': 'Обведення…',
 });

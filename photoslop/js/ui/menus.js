@@ -120,10 +120,10 @@ const MENUS = [
     { k: 'generate_image', cmdId: 'ps.generate', act: () => psImageGen('generate') },
     { k: 'edit_with_ai', cmdId: 'ps.edit-ai', act: () => psImageGen('edit'), en: () => !!activeLayer() },
     { k: 'new_fill_layer', sub: [
-      { k: 'solid_color_foreground', act: () => { const c = mkCanvas(D.w, D.h), g = cx(c); g.fillStyle = C.fg; g.fillRect(0, 0, D.w, D.h); addLayer({ name: nextName('photoslop.layer.color_fill'), canvas: c }, tr('photoslop.menu.undo_fill_layer')); } },
+      { k: 'solid_color_foreground', t: 'solid_color_dots', act: () => newSolidLayer() },   // an editable solid colour layer (layers/fill-layer.js)
       { k: 'gradient_foreground_background', act: () => { const keep = T.gradient.type; T.gradient.type = 'linear'; const c = gradientCanvas({ x: 0, y: 0 }, { x: 0, y: D.h }); T.gradient.type = keep; addLayer({ name: nextName('photoslop.layer.gradient_fill'), canvas: c }, tr('photoslop.menu.undo_fill_layer')); } },
     ] },
-    { k: 'layer_style', sub: [{ k: 'layer_style', t: 'layer_style_dots', need: 'layer', act: () => { const L = activeLayer(); if (L) openLayerStyle(L.id); } }, '-'].concat(filterMenu('style')) },
+    { k: 'layer_style', sub: [{ k: 'layer_style', t: 'layer_style_dots', need: 'layer', act: () => { const L = activeLayer(); if (L) openLayerStyle(L.id); } }, { k: 'outline', t: 'outline_dots', need: 'layer', act: () => outlineLayer() }, '-'].concat(filterMenu('style')) },
     '-',
     { k: 'mask', sub: [
       { k: 'add', sub: maskAddItems() },

@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'photoslop.tool.sample_composite': 'Alle Ebenen',
   'photoslop.tool.sample_layer': 'Aktive Ebene',
   'photoslop.tool.transparent_here': 'Hier transparent: Farbe unverändert',
+  'photoslop.tool.step_edit_shape': 'Form bearbeiten',
+  'photoslop.tool.rasterized_fill': 'Füllungsebene gerastert',
 });

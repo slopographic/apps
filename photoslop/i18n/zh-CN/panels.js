@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'photoslop.panel.step_cut': '剪切',
   'photoslop.panel.step_via_cut': '通过剪切的图层',
   'photoslop.panel.step_via_copy': '通过拷贝的图层',
+  'photoslop.panel.solid_fill': '新建纯色图层',
+  'photoslop.panel.solid_title': '纯色',
+  'photoslop.panel.step_fill_color': '填充颜色',
+  'photoslop.panel.outline': '轮廓…',
 });

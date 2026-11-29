@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'photoslop.tool.sample_composite': 'Amostrar composição',
   'photoslop.tool.sample_layer': 'Amostrar camada',
   'photoslop.tool.transparent_here': 'Transparente aqui: cor inalterada',
+  'photoslop.tool.step_edit_shape': 'Editar forma',
+  'photoslop.tool.rasterized_fill': 'Camada de preenchimento rasterizada',
 });

@@ -107,7 +107,7 @@ async function aiGradientFill(a) {
   await aiSettle();
   const grad = psGradientCanvas(a);
   if (a.target === 'new_layer') { const L = psNewLayer(grad, a, 'Gradient', tr('photoslop.ai.step_gradient')); return `Filled the new layer “${L.name}” with a ${a.type} gradient${D.sel ? ' inside the selection' : ''}.`; } // i18n-ignore: the assistant's commands, their docs and replies are API
-  const L0 = aiLayer(); if (L0.text || L0.shape) rasterizeText(L0, true);
+  const L0 = aiLayer(); if (isLiveLayer(L0)) rasterizeText(L0, true);
   const L = coverDoc(activeLayer());
   patchLayer(L.id, { canvas: bakeStroke(L, grad, { opacity: a.opacity == null ? 1 : a.opacity / 100, blend: psBlend(a.blend) }) });
   commit(tr('photoslop.ai.step_gradient'));

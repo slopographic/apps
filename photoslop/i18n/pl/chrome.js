@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'photoslop.chrome.avg5': 'Średnia 5 × 5',
   'photoslop.chrome.avg11': 'Średnia 11 × 11',
   'photoslop.chrome.fit_screen': 'Dopasuj do ekranu',
+  'photoslop.chrome.shape_kind': 'Kształt',
+  'photoslop.chrome.fill': 'Wypełnienie',
+  'photoslop.chrome.fill_color': 'Kolor wypełnienia',
+  'photoslop.chrome.stroke_color': 'Kolor obrysu',
+  'photoslop.chrome.stroke_width': 'Grubość obrysu',
+  'photoslop.chrome.stroke_pos': 'Położenie obrysu',
+  'photoslop.chrome.pos_inside': 'Wewnątrz',
+  'photoslop.chrome.pos_center': 'Na środku',
+  'photoslop.chrome.pos_outside': 'Na zewnątrz',
 });

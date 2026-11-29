@@ -93,14 +93,14 @@ function setLayerProps(id, patch, label) {
 function applyToLayer(label, fn, L = activeLayer()) {
   if (!L) return;
   if (L.locked) { toast(tr('photoslop.core.layer_locked')); return; }
-  if (L.text || L.shape) L = rasterizeText(L, true);
+  if (isLiveLayer(L)) L = rasterizeText(L, true);
   const proc = fn(L.canvas, L);
   if (!proc) return;
   const out = D.sel ? mixBySel(L.canvas, proc, selInLayer(L)) : proc;
   patchLayer(L.id, { canvas: out });
   commit(label);
 }
-function rasterizeText(L, quiet) { const R = patchLayer(L.id, { text: null, shape: null }); if (!quiet) commit(tr('photoslop.core.step_rasterize_type')); return R; }
+function rasterizeText(L, quiet) { const R = patchLayer(L.id, { text: null, shape: null, fill: null }); if (!quiet) commit(tr('photoslop.core.step_rasterize_type')); return R; }
 
 /** Transform every layer: kind = cw | ccw | 180 | flipH | flipV. */
 function transformCanvas(kind) {
@@ -121,10 +121,11 @@ function transformCanvas(kind) {
     const r = tf(L.canvas, L.x, L.y);
     let mask = L.mask;
     if (mask) { const m = tf(mask.canvas, mask.x, mask.y); mask = Object.assign({}, mask, { canvas: m.c, x: m.x, y: m.y }); }
-    return Object.assign({}, L, { canvas: r.c, x: r.x, y: r.y, mask, text: null });
+    return Object.assign({}, L, { canvas: r.c, x: r.x, y: r.y, mask, text: null, shape: null });
   });
   remapGuides((g) => (kind === 'flipH' ? (g.o === 'v' ? { o: 'v', pos: ow - g.pos } : g) : kind === 'flipV' ? (g.o === 'h' ? { o: 'h', pos: oh - g.pos } : g) : kind === '180' ? { o: g.o, pos: (g.o === 'v' ? ow : oh) - g.pos } : kind === 'cw' ? (g.o === 'v' ? { o: 'h', pos: g.pos } : { o: 'v', pos: oh - g.pos }) : g.o === 'v' ? { o: 'h', pos: ow - g.pos } : { o: 'v', pos: g.pos }));
   if (swap) { D.w = oh; D.h = ow; }
+  if (typeof refitFillLayers === 'function') refitFillLayers();   // solid colour layers cover the new size (layers/fill-layer.js)
   D.sel = null;
   commit(tr({ cw: 'photoslop.core.step_rotate_cw', ccw: 'photoslop.core.step_rotate_ccw', 180: 'photoslop.core.step_rotate_180', flipH: 'photoslop.core.step_flip_h', flipV: 'photoslop.core.step_flip_v' }[kind]));
 }
@@ -139,6 +140,7 @@ function cropTo(r, deletePixels = true) {
       return Object.assign({}, L, { canvas: c, x: 0, y: 0, mask, text: L.text && Object.assign({}, L.text, { x: L.text.x - r.x, y: L.text.y - r.y }), shape: null });
     });
     D.w = r.w; D.h = r.h; D.sel = null; remapGuides((g) => ({ o: g.o, pos: g.pos - (g.o === 'v' ? r.x : r.y) }));
+    if (typeof refitFillLayers === 'function') refitFillLayers();   // solid colour layers cover the new size (layers/fill-layer.js)
     commit(tr('photoslop.core.step_crop'));
   } else resizeCanvas(r.w, r.h, -r.x, -r.y, tr('photoslop.core.step_crop'));
 }
@@ -157,13 +159,13 @@ function clearSelectionPixels(label = tr('photoslop.core.step_clear')) {
   if (L.locked) { toast(tr('photoslop.core.layer_locked')); return; }
   const c = copyCanvas(L.canvas), g = cx(c);
   g.globalCompositeOperation = 'destination-out'; g.drawImage(D.sel.mask, -L.x, -L.y);
-  patchLayer(L.id, { canvas: c, text: null });
+  patchLayer(L.id, { canvas: c, text: null, shape: null, fill: null });
   commit(label);
 }
 function fillSelection(color, label = tr('photoslop.core.step_fill'), opacity = 1, blend = 'normal', ignoreSel = false) {
   const L0 = activeLayer(); if (!L0) return;
   if (L0.locked) { toast(tr('photoslop.core.layer_locked')); return; }
-  const L = coverDoc(L0.text || L0.shape ? rasterizeText(L0, true) : L0);
+  const L = coverDoc(isLiveLayer(L0) ? rasterizeText(L0, true) : L0);
   const c = copyCanvas(L.canvas), g = cx(c);
   const f = mkCanvas(D.w, D.h), fg = cx(f);
   if (color instanceof HTMLCanvasElement) fg.drawImage(color, 0, 0); else { fg.fillStyle = color; fg.fillRect(0, 0, D.w, D.h); }

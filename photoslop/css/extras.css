@@ -122,6 +122,9 @@ body.no-panels .main { grid-template-columns: 1fr; }
   .toolbox { grid-row: 4; flex-direction: row; border: 0; border-top: 1px solid var(--line); padding: 6px 10px; overflow-x: auto; gap: 10px; }
   .tools { grid-template-columns: none; grid-auto-flow: column; grid-template-rows: 32px; gap: 2px; }
   .tool { width: 32px; height: 32px; }
+  /* the Move and Shape tools first in the phone strip, so shapes are not off the right edge */
+  .tool[data-tool="move"] { order: -2; }
+  .tool[data-tool="shape"] { order: -1; }
   .swatches-fgbg { flex: none; width: 40px; height: 32px; }
   .sw-fg, .sw-bg { width: 22px; height: 22px; }
   .sw-swap, .sw-def { display: none; }
@@ -181,3 +184,5 @@ body.no-panels .main { grid-template-columns: 1fr; }
 .bs-checks { display: flex; gap: 18px; flex-wrap: wrap; }
 @media (max-width: 640px) { .bs-grid { grid-template-columns: 1fr; } }
 .top-btn[hidden] { display: none; }
+/* The Shape tool's fill and stroke colours in the options bar (tools/shape-edit.js) */
+.opt-swatch { width: 26px; height: 20px; border: 1px solid var(--line); border-radius: 3px; padding: 0; cursor: pointer; flex: none; }

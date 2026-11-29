@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'photoslop.menu.undo_lock_layer': 'Verrouiller le calque',
   'photoslop.menu.undo_unlock_layer': 'Déverrouiller le calque',
   'photoslop.menu.undo_load_selection': 'Charger la sélection',
+  'photoslop.menu.solid_color_dots': 'Couleur unie…',
+  'photoslop.menu.outline_dots': 'Contour…',
 });

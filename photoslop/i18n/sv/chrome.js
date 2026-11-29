@@ -77,4 +77,13 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.chrome.avg5': 'Medelvärde 5 × 5',
   'photoslop.chrome.avg11': 'Medelvärde 11 × 11',
   'photoslop.chrome.fit_screen': 'Anpassa',
+  'photoslop.chrome.shape_kind': 'Form',
+  'photoslop.chrome.fill': 'Fyllning',
+  'photoslop.chrome.fill_color': 'Fyllningsfärg',
+  'photoslop.chrome.stroke_color': 'Linjefärg',
+  'photoslop.chrome.stroke_width': 'Linjebredd',
+  'photoslop.chrome.stroke_pos': 'Linjens läge',
+  'photoslop.chrome.pos_inside': 'Innanför',
+  'photoslop.chrome.pos_center': 'Centrerad',
+  'photoslop.chrome.pos_outside': 'Utanför',
 });

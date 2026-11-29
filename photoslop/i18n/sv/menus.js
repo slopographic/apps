@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.menu.undo_lock_layer': 'Lås lager',
   'photoslop.menu.undo_unlock_layer': 'Lås upp lager',
   'photoslop.menu.undo_load_selection': 'Läs in markering',
+  'photoslop.menu.solid_color_dots': 'Enfärgad…',
+  'photoslop.menu.outline_dots': 'Kontur…',
 });

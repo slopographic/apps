@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'photoslop.menu.undo_lock_layer': 'Zablokuj warstwę',
   'photoslop.menu.undo_unlock_layer': 'Odblokuj warstwę',
   'photoslop.menu.undo_load_selection': 'Wczytaj zaznaczenie',
+  'photoslop.menu.solid_color_dots': 'Jednolity kolor…',
+  'photoslop.menu.outline_dots': 'Obrys…',
 });

@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'photoslop.panel.step_cut': 'Cortar',
   'photoslop.panel.step_via_cut': 'Capa por corte',
   'photoslop.panel.step_via_copy': 'Capa por copia',
+  'photoslop.panel.solid_fill': 'Nueva capa de color sólido',
+  'photoslop.panel.solid_title': 'Color sólido',
+  'photoslop.panel.step_fill_color': 'Color de relleno',
+  'photoslop.panel.outline': 'Contorno…',
 });

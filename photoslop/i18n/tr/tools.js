@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'photoslop.tool.sample_composite': "Birleşik örnek",
   'photoslop.tool.sample_layer': "Katman örneği",
   'photoslop.tool.transparent_here': "Burada saydam: renk değişmedi",
+  'photoslop.tool.step_edit_shape': 'Şekli düzenle',
+  'photoslop.tool.rasterized_fill': 'Dolgu katmanı piksel tabanlı yapıldı',
 });

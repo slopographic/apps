@@ -78,4 +78,13 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'photoslop.chrome.avg5': 'Середнє 5 × 5',
   'photoslop.chrome.avg11': 'Середнє 11 × 11',
   'photoslop.chrome.fit_screen': 'Умістити на екран',
+  'photoslop.chrome.shape_kind': 'Фігура',
+  'photoslop.chrome.fill': 'Заливка',
+  'photoslop.chrome.fill_color': 'Колір заливки',
+  'photoslop.chrome.stroke_color': 'Колір обведення',
+  'photoslop.chrome.stroke_width': 'Товщина обведення',
+  'photoslop.chrome.stroke_pos': 'Розташування обведення',
+  'photoslop.chrome.pos_inside': 'Всередині',
+  'photoslop.chrome.pos_center': 'По центру',
+  'photoslop.chrome.pos_outside': 'Зовні',
 });

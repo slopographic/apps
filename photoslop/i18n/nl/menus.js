@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'photoslop.menu.undo_lock_layer': 'Laag vergrendelen',
   'photoslop.menu.undo_unlock_layer': 'Laag ontgrendelen',
   'photoslop.menu.undo_load_selection': 'Selectie laden',
+  'photoslop.menu.solid_color_dots': 'Effen kleur…',
+  'photoslop.menu.outline_dots': 'Omlijning…',
 });

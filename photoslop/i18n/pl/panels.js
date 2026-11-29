@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'photoslop.panel.step_cut': 'Wytnij',
   'photoslop.panel.step_via_cut': 'Warstwa przez wycinanie',
   'photoslop.panel.step_via_copy': 'Warstwa przez kopiowanie',
+  'photoslop.panel.solid_fill': 'Nowa warstwa jednolitego koloru',
+  'photoslop.panel.solid_title': 'Jednolity kolor',
+  'photoslop.panel.step_fill_color': 'Kolor wypełnienia',
+  'photoslop.panel.outline': 'Obrys…',
 });

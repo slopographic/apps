@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'photoslop.panel.step_cut': '切り取り',
   'photoslop.panel.step_via_cut': '切り取りによるレイヤー',
   'photoslop.panel.step_via_copy': 'コピーによるレイヤー',
+  'photoslop.panel.solid_fill': '新規単色レイヤー',
+  'photoslop.panel.solid_title': '単色',
+  'photoslop.panel.step_fill_color': '塗りの色',
+  'photoslop.panel.outline': 'アウトライン…',
 });

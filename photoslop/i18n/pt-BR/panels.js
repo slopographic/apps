@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'photoslop.panel.step_cut': 'Recortar',
   'photoslop.panel.step_via_cut': 'Camada por recorte',
   'photoslop.panel.step_via_copy': 'Camada por cópia',
+  'photoslop.panel.solid_fill': 'Nova camada de cor sólida',
+  'photoslop.panel.solid_title': 'Cor sólida',
+  'photoslop.panel.step_fill_color': 'Cor de preenchimento',
+  'photoslop.panel.outline': 'Traçado…',
 });

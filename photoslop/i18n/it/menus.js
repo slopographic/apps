@@ -175,4 +175,6 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'photoslop.menu.undo_lock_layer': 'Blocca livello',
   'photoslop.menu.undo_unlock_layer': 'Sblocca livello',
   'photoslop.menu.undo_load_selection': 'Carica selezione',
+  'photoslop.menu.solid_color_dots': 'Colore unito…',
+  'photoslop.menu.outline_dots': 'Contorno…',
 });
