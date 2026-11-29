@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.panel.step_cut': 'Klipp ut',
   'photoslop.panel.step_via_cut': 'Lager genom urklipp',
   'photoslop.panel.step_via_copy': 'Lager genom kopiering',
+  'photoslop.panel.solid_fill': 'Nytt enfärgat lager',
+  'photoslop.panel.solid_title': 'Enfärgad',
+  'photoslop.panel.step_fill_color': 'Fyllningsfärg',
+  'photoslop.panel.outline': 'Kontur…',
 });

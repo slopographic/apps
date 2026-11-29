@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.tool.sample_composite': 'Sampla sammansatt bild',
   'photoslop.tool.sample_layer': 'Sampla lager',
   'photoslop.tool.transparent_here': 'Genomskinligt här: färgen ändrades inte',
+  'photoslop.tool.step_edit_shape': 'Redigera form',
+  'photoslop.tool.rasterized_fill': 'Fyllningslagret rastrerades',
 });

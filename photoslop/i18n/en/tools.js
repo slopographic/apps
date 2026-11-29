@@ -107,4 +107,6 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.tool.sample_composite': 'Sample Composite',
   'photoslop.tool.sample_layer': 'Sample Layer',
   'photoslop.tool.transparent_here': 'Transparent here: colour unchanged',
+  'photoslop.tool.step_edit_shape': 'Edit Shape',
+  'photoslop.tool.rasterized_fill': 'Fill layer rasterized',
 });

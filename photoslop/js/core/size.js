@@ -29,6 +29,7 @@ function imageSize(w, hh, mode = 'bicubic') {
   });
   remapGuides((g) => ({ o: g.o, pos: g.pos * (g.o === 'v' ? sx : sy) }));
   D.w = Math.round(w); D.h = Math.round(hh); D.sel = null;
+  if (typeof refitFillLayers === 'function') refitFillLayers();   // solid colour layers cover the new size (layers/fill-layer.js)
   commit(tr('photoslop.core.step_image_size'));
 }
 /** The new area of a canvas resize as one layer at the bottom (the other layers are untouched). null when nothing is new. */
@@ -52,6 +53,7 @@ function resizeCanvas(w, hh, dx, dy, label = tr('photoslop.core.step_canvas_size
     text: L.text && Object.assign({}, L.text, { x: L.text.x + dx, y: L.text.y + dy }),
   })));
   D.w = nw; D.h = nh;
+  if (typeof refitFillLayers === 'function') refitFillLayers();   // solid colour layers cover the new size (layers/fill-layer.js)
   D.sel = null; remapGuides((g) => ({ o: g.o, pos: g.pos + (g.o === 'v' ? dx : dy) }));
   commit(label);
 }

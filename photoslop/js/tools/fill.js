@@ -88,24 +88,13 @@ defTool({ id: 'shape', nk: 'shape', key: 'U', icon: ICON('M3 3h10v10H3zM16 11a5 
     live = { overlayDoc: (g) => this.paint(g, s) };
     dirty(true);
   },
-  paint(g, s) {
-    const o = T.shape;
-    if (o.kind === 'line') {
-      let b = s.b;
-      if (s.e.shiftKey) { const a = Math.atan2(b.y - s.a.y, b.x - s.a.x), sn = Math.round(a / (Math.PI / 4)) * (Math.PI / 4), d = Math.hypot(b.x - s.a.x, b.y - s.a.y); b = { x: s.a.x + Math.cos(sn) * d, y: s.a.y + Math.sin(sn) * d }; }
-      g.beginPath(); g.moveTo(s.a.x, s.a.y); g.lineTo(b.x, b.y); g.lineCap = 'round'; g.lineWidth = o.strokeW; g.strokeStyle = C.fg; g.stroke();
-      return;
-    }
-    drawShape(g, Object.assign({}, o, { r: rectFrom(s.a, s.b, s.e.shiftKey, s.e.altKey), fg: C.fg, bg: C.bg }));
-  },
+  paint(g, s) { drawShape(g, shapeFromDrag(s.a, s.b, s.e)); },
   up() {
     const s = this.s; this.s = null; live = null;
     if (!s || Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y) < 2) { dirty(true); return; }
-    const kind = T.shape.kind, rec = SHAPE_RADIUS_KINDS.includes(kind) ? shapeRecord(T.shape, rectFrom(s.a, s.b, s.e.shiftKey, s.e.altKey)) : null;
-    const c = rec ? renderShapeLayer(rec) : mkCanvas(D.w, D.h);
-    if (!rec) this.paint(cx(c), s);
-    const known = ['rect', 'rounded', 'ellipse', 'polygon', 'star', 'line', 'heart'].includes(kind);   // the default name, "Star {n}": photoslop.layer.shape_<kind>
-    addLayer({ name: nextName('photoslop.layer.shape_' + (known ? kind : 'other')), canvas: c, shape: rec }, tr('photoslop.tool.step_shape_' + (known ? kind : 'other')));
+    const kind = T.shape.kind, rec = shapeFromDrag(s.a, s.b, s.e);
+    const known = SHAPE_KINDS.includes(kind);   // the default name, "Star {n}": photoslop.layer.shape_<kind>
+    addLayer({ name: nextName('photoslop.layer.shape_' + (known ? kind : 'other')), canvas: renderShapeLayer(rec), shape: rec }, tr('photoslop.tool.step_shape_' + (known ? kind : 'other')));
   },
   cancel() { this.s = null; live = null; },
 });

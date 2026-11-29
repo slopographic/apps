@@ -98,4 +98,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.panel.step_cut': 'Cut',
   'photoslop.panel.step_via_cut': 'Layer via Cut',
   'photoslop.panel.step_via_copy': 'Layer via Copy',
+  'photoslop.panel.solid_fill': 'New solid colour layer',
+  'photoslop.panel.solid_title': 'Solid colour',
+  'photoslop.panel.step_fill_color': 'Fill Colour',
+  'photoslop.panel.outline': 'Outline…',
 });

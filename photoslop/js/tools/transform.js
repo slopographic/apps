@@ -16,7 +16,7 @@ function startTransform() {
   if (TE.el) endTypeEdit();
   const parts = [];
   for (let Q of transformLayers()) {
-    if (Q.text || Q.shape) Q = rasterizeText(Q, true);
+    if (isLiveLayer(Q)) Q = rasterizeText(Q, true);
     const part = tfPart(Q); if (part) parts.push(part);
   }
   if (!parts.length) { toast(tr('photoslop.tool.nothing_to_transform')); return; }
