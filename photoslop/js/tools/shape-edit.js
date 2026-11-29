@@ -57,7 +57,9 @@ function loadShapeLayerOptions() {
   if (shapeEdit && shapeEdit.id !== L.id) flushShapeEdit();
   shapeSeen = L.shape;
   const sh = normShape(L.shape);
+  const followFg = T.shape.fillColor == null && sh.fillColor === C.fg;   // a fill that is the foreground keeps following it
   for (const k of SHAPE_EDIT_KEYS) if (sh[k] != null) T.shape[k] = sh[k];
+  if (followFg) T.shape.fillColor = null;
   lastShapeOpts = shapeOpts();
   buildOptions();
 }
