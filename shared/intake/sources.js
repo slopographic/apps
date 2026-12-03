@@ -6,8 +6,9 @@
                 Choose files, Insert from file...; folder: true picks a whole folder, each file keeping its path in
                 webkitRelativePath)                                                                source 'picker'
      drive      SlopIntake.fromDrive({ to, accept, title, mode, data }): Open from Slop Drive        source 'drive'
-     launch     SlopIntake.launch({ to }): a file another app sent here (?drive=<id>, Slop Hub's Send to…) or the
-                files the system opened the installed app with (launchQueue)                      source 'launch'
+     launch     SlopIntake.launch({ to }): a file another app sent here (?drive=<id>, Slop Hub's Send to…), the
+                files the system opened the installed app with (launchQueue), or a file a browser extension hands
+                over (?handoff=<token>, shared/intake/handoff.js)                                  source 'launch'
      convert    SlopIntake.fromConvert(outputs, { to }): the Convert dialog's results handed back   source 'convert'
      sample     SlopIntake.sample(files, { to }): Try it with a sample                             source 'sample'
      drop       SlopIntake.dropTarget(el, { to, mode(e), data(e) }): a plain drop area without the zone UI
@@ -98,6 +99,22 @@
   };
 
   /* ---------- launch: ?drive=<id> (Send to…) and launchQueue (the installed app opened with files) ---------- */
+  // A browser extension's hand-off (?handoff=<token>; HANDOFF.md, "From a browser extension"): the token is taken out of
+  // the address now, so a reload does not wait for it again, and handoff.js is loaded only for such a page.
+  let handoff = (() => {
+    const me = document.currentScript && document.currentScript.src;
+    let token = null;
+    try {
+      const u = new URL(location.href);
+      token = u.searchParams.get('handoff');
+      if (token == null) return null;
+      u.searchParams.delete('handoff');
+      history.replaceState(history.state, '', u.pathname + u.search + u.hash);
+    } catch (e) { return null; }
+    if (!me || !/^[0-9a-f]{32}$/.test(token)) return null;
+    return () => import(new URL('handoff.js', me).href).then((M) => M.receive({ win: window, token }))
+      .catch((e) => { console.warn('SlopIntake: the hand-off did not load', e); return null; });
+  })();
   const launched = [];
   let launchWaiter = null;
   if ('launchQueue' in window && window.launchQueue && typeof window.launchQueue.setConsumer === 'function') {
@@ -107,16 +124,20 @@
       if (launchWaiter) launchWaiter(files); else launched.push(...files);
     });
   }
-  /** Takes what the page was opened with: a Slop Drive record (?drive=<id>, which also tidies the URL) and the files of a
-   *  PWA launch. Call once the app is ready for files. Later launch files (the installed app opened again) come in too.
-   *  Resolves the summary, or null when the page was opened with nothing. */
+  /** Takes what the page was opened with: a Slop Drive record (?drive=<id>, which also tidies the URL), the files of a
+   *  PWA launch and a browser extension's hand-off (asked for here, once). Call once the app is ready for files. Later
+   *  launch files (the installed app opened again) come in too. Resolves the summary, or null when the page was opened
+   *  with nothing. */
   SI.launch = async function (o) {
     o = Object.assign({}, o, { source: 'launch' });
     const H = hub();
     let recs = [];
     // every file sent (?drive=<id>,<id>: several at once, SlopOuttake.sendAll)
     if (H && H.consumeLaunch) { try { const r = await H.consumeLaunch(true); recs = Array.isArray(r) ? r : r ? [r] : []; } catch (e) { recs = []; } }
-    const items = recs.filter((r) => r && r.blob).concat(launched.splice(0));
+    const ask = handoff;
+    handoff = null;
+    const handed = ask ? await ask() : null;
+    const items = recs.filter((r) => r && r.blob).concat(handed ? [handed] : [], launched.splice(0));
     launchWaiter = (files) => SI.take(files, o);
     if (!items.length) return null;
     return SI.take(items, o);
