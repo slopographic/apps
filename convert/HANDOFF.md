@@ -78,7 +78,7 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
 | To WebP | PNG, JPG, BMP, GIF, SVG | WebP, quality, size | Needs a browser that can write WebP (Safari may not). |
 | To BMP | PNG, JPG, WebP, GIF, SVG | 24-bit BMP, size, background | No transparency; files are large. |
 | To ICO | any image | single-size ICO (16 to 256 px) | PNG-compressed single image; one size per file. |
-| Images to PDF | PNG, JPG, WebP, BMP, GIF, SVG | one PDF | A4, Letter or fit; portrait; margins. PNG is flattened onto white. Upright JPEGs are embedded unchanged; EXIF-rotated JPEGs are redrawn upright. |
+| Images to PDF (`core/images-pdf.js`) | PNG, JPG, WebP, BMP, GIF, SVG | one PDF, or one per picture | A4, Letter or fit; portrait; margins. PNG is flattened onto white. Upright JPEGs are embedded unchanged; EXIF-rotated JPEGs are redrawn upright. Find the document and crop and the Look: see "Photos of receipts". |
 | PDF to images | PDF | PNG or JPG per page | Page range, 72/144/216 dpi. Password PDFs are refused. Pages are capped at about 40 megapixels. |
 | Merge PDFs | PDF (many) | one PDF | Encrypted PDFs must be unlocked first. |
 | Split PDF | PDF | one PDF with a range, or one per page (zip) | Encrypted PDFs must be unlocked first. |
@@ -141,6 +141,38 @@ detection, routes, deck text), `tests/convert/office.test.html` (a Word file fro
 a link, Swedish and Arabic, to PDF read back with pdf.js, HTML, Markdown, text, and the dialog in Slop Docs) and
 `tests/convert/office-pptx.test.html` (a deck written by Slop Slides' PPTX writer, to PDF, PNGs and text). The Arabic font is
 served from memory (`office-helpers.js`).
+
+## Photos of receipts: Find the document and crop (`core/images-pdf.js`, `core/doc-crop.js`, `ui/scan-fix.js`)
+
+Images to PDF's entry is `core/images-pdf.js` (`IMAGES_TO_PDF`, in the catalog where it was). Its options: One file / One
+per file, **Find the document and crop** (`crop`, a checkbox, off), **Look** (`look`: Original, Clean (greyscale), Black &
+white), Page size, Margin. With the crop on, each photo goes through Slop Scan's own code: the document is found on a
+400 px copy (`scan/js/core/detect.js`), cut out of the photo (at most 2400 px long) and made flat (`warp.js`), in the
+look (`filters.js`), by `scan/js/core/crop.js`. A photo with no document found with confidence is kept whole: the status
+line names it (the run's `info`, `convert.crop.kept`) and its card says so (`missNote`). Black and white pages are PNG,
+the rest JPEG at 90. Fit with the crop on gives each page the document's own shape at A4's width (A4's height across a
+wide one; `fitWidth`, an item's `ptW` in `pdf-images.js`), like Slop Scan's Auto; ticking the crop picks Fit (`sets` on the
+option, `ui/options.js`), A4 and Letter still put each receipt on a sheet. A Look other than Original works without the
+crop too (the whole photo cleaned). It works with One per file (a PDF per receipt) and in routes that end in Images to PDF
+(HEIC to PDF: the crop is step 2's option).
+
+- **Loading.** `doc-crop.js` adds the five scan scripts (classic, `scan/js/core/{geom,detect,warp,filters,crop}.js`) the
+  first time a file converts with the crop or a look; an ordinary Images to PDF loads none of it (checked in the test).
+- **Adjust the crop in Slop Scan** (`ui/scan-fix.js`): a button at the end of the Options of a file on Images to PDF (and
+  of the bulk bar's, for the selected files) and on the line of a photo kept whole. It sends the original photos through
+  Slop Drive together (`SlopOuttake.sendAll`, loading `shared/apps.js`, `hub.js` and `intake/outtake.js` where the page
+  lacks them) and Slop Scan opens on all of them (`?drive=<id>,<id>`), its corners found, ready to drag; there is no corner
+  editor in Convert.
+- **Not offered:** Turn upright (Slop Scan's `orient` cannot tell up from down, see scan/HANDOFF.md) and several receipts
+  in one photo (not reliable with this detector; scan/HANDOFF.md).
+- **Assistant:** `set_target` takes `{"crop": true, "page": "fit", "look": "gray"}`; `run_conversion` names the photos kept
+  whole; `state()` has `documentFound` per file; `adjust_crop` sends photos (default: the ones kept whole) to Slop Scan.
+- **No receipt-to-pdf page yet:** a converter page needs `seo.cv.<slug>.*` in all 17 SEO tables at once (one missing key
+  unpublishes that whole language, `tools/seo/lang.mjs`) and `convert.card.<slug>`/`_sum` in all 17 card tables.
+- Tests: `tests/node/receipt-crop.test.mjs` (crop.js on drawn receipts, the options, Fit's width) and
+  `tests/convert/receipts.test.html` (nothing of Scan loaded before; One per file gives a PDF per receipt in its shape;
+  the table photo named and kept; One file; B&W; A4; Adjust the crop sends one or the selected photos to Slop Drive and
+  opens Slop Scan; PNG → JPG → PDF; the assistant; 390 px). The photos: `tests/scan/receipt-photos.js`.
 
 ## Finance files
 

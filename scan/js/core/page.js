@@ -9,7 +9,8 @@
  *   dpiOf(w, h, box) → number     the scan's resolution on the page (pixels per inch along its width)
  *   estimate(samples, quality) → bytes   the file to expect: for each page { px (the full size's pixel count), bytes
  *       and px of a smaller JPEG made at the same quality } scaled by pixels, plus the PDF's own share
- *   fileName(name, date) → 'Scan 2026-10-28 14.05.pdf' for no name, else the name with .pdf */
+ *   fileName(name, date) → 'Scan 2026-10-28 14.05.pdf' for no name, else the name with .pdf
+ *   eachNames(names) → one PDF name per page from its photo's name ('IMG_1.jpg' → 'IMG_1.pdf'), each unique ('IMG_1 (2).pdf') */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -47,5 +48,15 @@
     const base = String(name || '').trim().replace(/[\\/:*?"<>|]+/g, '-').replace(/\.pdf$/i, '');
     return (base || `Scan ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}.${pad(d.getMinutes())}`) + '.pdf';
   }
-  return { SIZES, MARGINS, mm, layout, dpiOf, estimate, fileName };
+  function eachNames(names) {
+    const taken = new Set();
+    return names.map((n, i) => {
+      const stem = String(n || '').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]+/g, '-').trim() || String(i + 1);
+      let out = stem + '.pdf';
+      for (let k = 2; taken.has(out.toLowerCase()); k++) out = `${stem} (${k}).pdf`;
+      taken.add(out.toLowerCase());
+      return out;
+    });
+  }
+  return { SIZES, MARGINS, mm, layout, dpiOf, estimate, fileName, eachNames };
 });

@@ -136,6 +136,9 @@
 .cv-tool .cv-step-h { margin: 6px 0 4px; font-size: 13px; font-weight: 700; letter-spacing: .02em; color: var(--muted); }
 .cv-tool .cv-route-opts .cv-opts-body { padding-block: 2px 4px; }
 .cv-tool .cv-keep { margin-block: 8px 4px; }
+.cv-tool .cv-scan-fix { flex-direction: row; flex-wrap: wrap; margin-block: 4px 6px; }
+.cv-tool .cv-crop-miss { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.cv-tool .cv-to-scan { max-inline-size: 100%; white-space: normal; text-align: start; }
 /* The page's layout (js/ui/frame.js): the files on the left, the panel on the right with Convert at its foot. The panel
  * takes the tool's colours (shared/frame paints with --sl-* tokens) and stays in sight while the page scrolls. */
 .cv-tool .cv-frame { --sl-surface: var(--panel); --sl-background: var(--bg); --sl-text: var(--ink); --sl-border: var(--line); --sl-accent: var(--accent); align-items: flex-start; gap: 0; }

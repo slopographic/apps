@@ -6,7 +6,7 @@
  *   set_page_style    the look of a page (or every page): original, color, gray, bw, photo; brightness and contrast
  *   set_corners       a page's corners, 0..1 of the photo (top-left, top-right, bottom-right, bottom-left), or find them again
  *   rotate_page       quarter turns; move_page, remove_page
- *   export_pdf        download the PDF, save it to Slop Drive, or open it in Slop PDF */
+ *   export_pdf        download the PDF, save it to Slop Drive, or open it in Slop PDF; or one PDF per page (receipts) */
 (function () {
   'use strict';
   const C = window.SlopCmd, S = window.SlopScan;
@@ -87,9 +87,17 @@
       L.remove(pageOf(a.page).id);
       return `Removed. ${L.size()} left.`;
     }, { destructive: true }),
-    add('export_pdf', 'Make the PDF', [...DOC, { name: 'to', type: 'enum', values: ['download', 'drive', 'pdf_editor'], default: 'download' }], async (a) => {
+    add('export_pdf', 'Make the PDF', [...DOC, { name: 'to', type: 'enum', values: ['download', 'drive', 'pdf_editor'], default: 'download' },
+      { name: 'per_page', type: 'boolean', description: 'one PDF per page instead, each named after its photo (receipts): a ZIP download, or each file to Slop Drive' }], async (a) => {   // i18n-ignore: for the assistant (English: API)
       L.setDoc(docPatch(a));
       if (L.doc.ocr) await S.ocr.ready();
+      if (a.per_page && a.to === 'pdf_editor') throw new Error('per_page makes several PDFs: download them or save them to Slop Drive');   // i18n-ignore: for the assistant (English: API)
+      if (a.per_page && a.to === 'drive') {
+        const files = await S.io.eachPdf();
+        for (const f of files) await window.SlopHub.put(f.blob, { name: f.name, from: 'scan' });
+        return `Saved ${files.length} PDFs to Slop Drive: ${files.map((f) => f.name).join(', ')}.`;   // i18n-ignore: for the assistant (English: API)
+      }
+      if (a.per_page) { const name = await S.io.downloadEach(); return `Downloaded ${name}${L.size() > 1 ? ` (a ZIP of ${L.size()} PDFs, one per page)` : ''}.`; }   // i18n-ignore: for the assistant (English: API)
       if (a.to === 'drive') { const r = await S.io.saveToDrive(); return `Saved ${r.name} to Slop Drive (id ${r.id}).`; }
       if (a.to === 'pdf_editor') { await S.io.toPdfEditor(); return 'Opened in Slop PDF.'; }
       const r = await S.io.downloadPdf();

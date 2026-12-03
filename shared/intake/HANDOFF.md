@@ -73,7 +73,7 @@ may not load shared/intake keeps its old picker as the fallback, marked `intake-
 | a drop on a plain area (no zone UI) | `SlopIntake.dropTarget(el, { to, mode?(e), data?(e) })` | drop |
 | a paste | automatic: the first spec (paste ≠ false) that takes the file | paste |
 | Open from Slop Drive | `SlopIntake.fromDrive({ to, mode, title, accept })` | drive |
-| ?drive=<id> (another app's Send to… / Open in…), PWA `launchQueue` (manifest `file_handlers`) | `SlopIntake.launch({ to, mode })` once the app is ready | launch |
+| ?drive=<id> (another app's Send to… / Open in…; several: ?drive=<id>,<id>, `SlopOuttake.sendAll`), PWA `launchQueue` (manifest `file_handlers`) | `SlopIntake.launch({ to, mode })` once the app is ready | launch |
 | the Convert dialog's results handed back | `SlopIntake.fromConvert(outputs, { to, mode })` | convert |
 | Try it with a sample | `SlopIntake.sample(files or fn, { to, mode })`, or the zone's `sample` option | sample |
 | code (tests, an app API) | `SlopIntake.take(files, { to })` | api |
@@ -125,7 +125,13 @@ SlopOuttake.send('code', { id: rec.id, name: rec.name, type: rec.type }) // a fi
 SlopOuttake.menu(buttonOrPoint, o); SlopOuttake.button(o, { label: 'Open in…' }); SlopOuttake.send('upscale', o)
 SlopOuttake.handover({ from: 'cutout', to: 'photoslop', types: ['image/*'], replaces: true, label: 'Send to PhotoSlop as a layer', run: async (ctx) => { … } })
 SlopOuttake.extend((ctx) => [{ label: 'Add to a workflow…', act }])
+SlopOuttake.sendAll('scan', files, { from: 'convert' })   // several files to one app in one go
 ```
+
+`sendAll` puts each file in Slop Drive and opens the app once on all of them, `?drive=<id>,<id>`: `SlopHub.consumeLaunch(true)`
+reads every id (no argument: the first record, as before) and `SlopIntake.launch` takes them as one batch. File convert's
+"Adjust the crop in Slop Scan" (convert/js/ui/scan-fix.js) uses it. Tests: `tests/scan/receipts.test.html`,
+`tests/convert/receipts.test.html`.
 
 Items, in order: the app's registered handovers (richer, and `replaces` the plain item of that target), every registry app
 that takes the type (`SlopHub.appsAccepting`; the file goes to Slop Drive and the target opens on ?drive=<id>, where its

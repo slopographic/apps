@@ -4,7 +4,8 @@
  * group of options per step (chain-opts.js); a one-step target has "+ Then…" beside its Convert to. The bulk bar does the
  * same for the selected files when they share a target.
  * Every card with a target has its own Convert (that file only; tool.runFiles), and the bulk bar Convert selected.
- * The converted files are drawn by outputs.js.
+ * The converted files are drawn by outputs.js. A file on Images to PDF has "Adjust the crop in Slop Scan" at the end of its
+ * Options (and the bulk bar's), and a line when Find the document and crop kept its photo whole (scan-fix.js).
  *   drawFiles(tool, { bulk })     tool is the ConvertTool (its items, targets and handlers); bulk: false keeps the bar */
 import { h } from './dom.js';
 import { tr } from '../core/i18n.js';
@@ -17,6 +18,7 @@ import { keepFocus } from './focus.js';
 import { isRoute, stepsOf } from '../core/chain.js';
 import { routeRow, thenButton } from './chain-row.js';
 import { routeOptionsBox } from './chain-opts.js';
+import { scanButton, missNote } from './scan-fix.js';
 
 const choice = (c) => ({ id: c.id, label: c.label, ext: c.ext || 'file', group: c.route ? c.group : groupLabel(c.group), keywords: keywordsOf(c) });   // built at each draw, so labels follow the language
 
@@ -33,11 +35,11 @@ function rowOptions(tool, it, target) {
   if (isRoute(target)) {
     return routeOptionsBox({ kind: it.kind, key: target, valuesOf: (c) => tool.valuesOf(it, c), prefix: `${it.id}-`, open: it.optsOpen,
       onToggle: (o) => { it.optsOpen = o; }, onChange: (c, v, final) => tool.rowOptions(it, c, v, final), keep: !!it.keepMid,
-      onKeep: (on) => { it.keepMid = on; tool.emit(); }, count });
+      onKeep: (on) => { it.keepMid = on; tool.emit(); }, count, extra: scanButton([it], target) });
   }
   const conv = target && target !== WITH ? conversionById(target) : null;
   return optionsBox({ conv, values: tool.valuesOf(it, conv), prefix: `${it.id}-`, label: tr('convert.opts.options'), open: it.optsOpen,
-    onToggle: (o) => { it.optsOpen = o; }, onChange: (v, final) => tool.rowOptions(it, conv, v, final), count });
+    onToggle: (o) => { it.optsOpen = o; }, onChange: (v, final) => tool.rowOptions(it, conv, v, final), count, extra: scanButton([it], target) });
 }
 
 export function drawFiles(tool, { bulk = true } = {}) {
@@ -47,7 +49,7 @@ export function drawFiles(tool, { bulk = true } = {}) {
       const reason = tool.skipReason(it), target = reason ? '' : tool.targetOf(it);
       const chain = reason ? {} : routeParts(tool, it.kind, target, it.name, (k, fmt) => tool.rowRoute(it, k, fmt), (c) => tool.valuesOf(it, c));
       return fileRow(it, { reason, run: !reason && runnable(target), choices: reason ? [] : choicesFor(it, act, only), target, selected: !reason && it.selected, ...chain,
-        onPick: (x, id) => tool.rowPick(x, id), onSelect: (x, on, range) => tool.select(x, on, range), options: reason ? null : rowOptions(tool, it, target) });
+        onPick: (x, id) => tool.rowPick(x, id), onSelect: (x, on, range) => tool.select(x, on, range), options: reason ? null : rowOptions(tool, it, target), note: reason ? null : missNote(tool, it, target) });
     }) : [h('li', { class: 'cv-empty' }, tr('convert.tool.no_files'))]));
     if (!bulk) return;
     const sel = tool.selected(), common = commonTarget(sel, act, only), conv = common ? (isRoute(common) ? lastOf(common) : conversionById(common)) : null;
@@ -57,9 +59,9 @@ export function drawFiles(tool, { bulk = true } = {}) {
     const label = tr('convert.bulk.options_sel', { n: sel.length }), onToggle = (o) => { tool.bulkOptsOpen = o; }, count = common ? countOn(tool, common) : 0;
     const options = !(sel.length > 1 && conv) ? null : isRoute(common)
       ? routeOptionsBox({ kind: sel[0].kind, key: common, valuesOf: (c) => tool.valuesOf(sel[0], c), prefix, cls: 'cv-bulk-opts', label, open: tool.bulkOptsOpen, onToggle,
-        onChange: (c, v, final) => tool.bulkOptions(mates(), c, v, final), keep: sel.every((i) => i.keepMid), onKeep: (on) => { for (const i of sel) i.keepMid = on; tool.emit(); }, count })
+        onChange: (c, v, final) => tool.bulkOptions(mates(), c, v, final), keep: sel.every((i) => i.keepMid), onKeep: (on) => { for (const i of sel) i.keepMid = on; tool.emit(); }, count, extra: scanButton(mates(), common) })
       : optionsBox({ conv, values: tool.valuesOf(sel[0], conv), prefix, cls: 'cv-bulk-opts', label, open: tool.bulkOptsOpen, onToggle,
-        onChange: (v, final) => tool.bulkOptions(mates(), conv, v, final), count });
+        onChange: (v, final) => tool.bulkOptions(mates(), conv, v, final), count, extra: scanButton(mates(), common) });
     const chain = sel.length && common ? routeParts(tool, sel[0].kind, common, tr('convert.bulk.the_n_selected', { n: sel.length }), (k, fmt) => tool.bulkRoute(k, fmt), (c) => tool.valuesOf(sel[0], c)) : {};
     drawBulk(ui.bulk, { items: act, selected: sel, target: common, choices: sharedTargets(sel, only).map(choice), options, ...chain,
       run: sel.some((i) => runnable(tool.targetOf(i))), onRun: () => tool.runSelected(), onAll: every, onNone: () => every(false), onPick: (id) => tool.bulkPick(id),

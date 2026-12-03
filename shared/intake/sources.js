@@ -113,9 +113,10 @@
   SI.launch = async function (o) {
     o = Object.assign({}, o, { source: 'launch' });
     const H = hub();
-    let rec = null;
-    if (H && H.consumeLaunch) { try { rec = await H.consumeLaunch(); } catch (e) { rec = null; } }
-    const items = (rec && rec.blob ? [rec] : []).concat(launched.splice(0));
+    let recs = [];
+    // every file sent (?drive=<id>,<id>: several at once, SlopOuttake.sendAll)
+    if (H && H.consumeLaunch) { try { const r = await H.consumeLaunch(true); recs = Array.isArray(r) ? r : r ? [r] : []; } catch (e) { recs = []; } }
+    const items = recs.filter((r) => r && r.blob).concat(launched.splice(0));
     launchWaiter = (files) => SI.take(files, o);
     if (!items.length) return null;
     return SI.take(items, o);
