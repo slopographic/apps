@@ -2,7 +2,9 @@
  * SlopCmd.prepare() (commands.js). Through EmlApp and the export module (export.js make): open_file (an .eml or .mbox from
  * Slop Drive), new_message (an .eml written from the fields, opened like any file), add_recipient and add_attachment
  * (the message's own file is rewritten and read again, EmlApp.replace), select_message, search_messages, close_message
- * and export_messages (PDF, text, HTML, Markdown, CSV list, .eml or attachments, to Slop Drive and/or a download).
+ * and export_messages (PDF, text, HTML, Markdown, CSV list, .eml or attachments, to Slop Drive and/or a download);
+ * convert_attachments (the Convert dialog with a message's attachments) and attachments_to_pdf (every attachment that can
+ * become a PDF, through File convert's catalog: eml/js/att-convert.js).
  * state() lists the open messages; the checkpoint puts back the files it changed and closes the messages it opened. */
 (function () {
   'use strict';
@@ -129,6 +131,37 @@
     if (a.to !== 'drive') { window.SlopUI.download(f.blob, f.name); out.push(`downloaded ${f.name}`); }
     return out.join(' and ') + '.' + (f.info ? ' ' + f.info : '');
   }, { description: 'Save one, the ticked or all messages as PDF (one file or one each), text, HTML, Markdown, a CSV list, the .eml files or their attachments.' });
+
+  /** The indexes of the attachments named (comma-separated, whole or part of the name); null for all. */
+  const pickAtts = (d, names) => {
+    const want = String(names || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+    if (!want.length) return null;
+    const idx = d.msg.attachments.map((x, i) => (want.some((w) => x.name.toLowerCase().includes(w)) ? i : -1)).filter((i) => i >= 0);
+    if (!idx.length) throw new Error(`No attachment “${names}” in “${d.summary.subject || d.name}”`);
+    return idx;
+  };
+  add('convert_attachments', 'Convert attachments', [MSG, S('attachments', 'attachment names, comma-separated; all when empty'),
+    S('target', 'a File convert conversion id to start on, like docx-to-pdf or to-png')], async (a) => {
+    const d = find(a.message);
+    if (!d.msg.attachments.length) throw new Error(`“${d.summary.subject || d.name}” has no attachments`);
+    const ctl = await window.EmlActions.convertAtts([d], new Map([[d, pickAtts(d, a.attachments) || []]]), { target: a.target });
+    if (!ctl || !ctl.tool) throw new Error('The Convert dialog did not open');
+    return `Opened the Convert dialog with ${ctl.tool.items.map((i) => i.name).join(', ')}; the person picks the formats and presses Convert.`;
+  }, { description: 'Open the Convert dialog (File convert) with the attachments of a message, to turn them into other formats.' });
+  add('attachments_to_pdf', 'Attachments as PDF', [{ name: 'scope', type: 'enum', values: ['current', 'checked', 'all'], default: 'current' },
+    S('attachments', 'with scope current: attachment names, comma-separated; all when empty'),
+    { name: 'to', type: 'enum', values: ['drive', 'download', 'both'], default: 'drive' }], async (a) => {
+    const docs = X().scope(a.scope).filter((d) => d.msg.attachments.length);
+    if (!docs.length) throw new Error('No attachments to convert');
+    const sel = a.scope === 'current' ? new Map([[docs[0], pickAtts(docs[0], a.attachments) || []]]) : null;
+    const r = await (await import('./att-convert.js')).allPdf(docs, sel);
+    const skip = r.skipped.length ? ` Could not make a PDF of: ${r.skipped.join(', ')}.` : '';
+    if (!r.blob) throw new Error('None of the attachments can become a PDF.' + skip);
+    const out = [];
+    if (a.to !== 'download') out.push(`Saved ${r.name} to Slop Drive (id ${await window.SlopHub.put(r.blob, { name: r.name, from: 'eml' })})`);
+    if (a.to !== 'drive') { window.SlopUI.download(r.blob, r.name); out.push(`downloaded ${r.name}`); }
+    return `${out.join(' and ')}: ${r.made.length} attachment(s) as PDF.${skip}`;
+  }, { description: 'Convert the attachments that can become a PDF (pictures, Word, PowerPoint, text, HTML, CSV, spreadsheets) to PDF: one PDF, or a ZIP of them; names the ones that cannot.' });
 
   C.register(list);
   C.provide({

@@ -1,5 +1,5 @@
 // Slop EML: many messages at once — mailbox splitting (eml/js/mbox.js) and the list helpers (eml/js/batch.js): safe and
-// unique names, sorting, search, shift-click ranges, CSV. Run: node --test tests/node/eml-batch.test.mjs
+// unique names, sorting, search, shift-click ranges, CSV, and the kinds offered as PDF. Run: node --test tests/node/eml-batch.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -107,4 +107,27 @@ test('typeOf: the extension decides when the mail says only octet-stream', () =>
   assert.equal(B.typeOf('a.xlsx', ''), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
   assert.equal(B.typeOf('a.png', 'image/png'), 'image/png');
   assert.equal(B.typeOf('noext', ''), 'application/octet-stream');
+});
+
+// Save as PDF is offered from the name alone (the side panel does not load the converter): every kind in PDF_KINDS must be
+// one File convert's catalog makes a PDF of, in one step or along a route (eml/js/att-convert.js pdfTarget).
+test('pdfKind: pictures, documents and text are offered; a PDF, a sound, an archive and an unknown file are not', () => {
+  assert.equal(B.pdfKind('photo.PNG', 'image/png'), 'png');
+  assert.equal(B.pdfKind('scan.jpeg', ''), 'jpg');
+  assert.equal(B.pdfKind('report.docx', 'application/octet-stream'), 'docx');
+  assert.equal(B.pdfKind('page.htm', ''), 'html');
+  assert.equal(B.pdfKind('noname', 'image/png'), 'png');
+  for (const n of ['scan.pdf', 'song.mp3', 'files.zip', 'clip.mp4', 'photo.tiff']) assert.equal(B.pdfKind(n, 'image/png'), '', n);
+  assert.equal(B.pdfKind('data.bin', 'application/octet-stream'), '');
+  assert.equal(B.pdfKind('', 'application/octet-stream'), '');
+});
+
+test('pdfKind: every kind in PDF_KINDS becomes a PDF in the catalog', async () => {
+  const { CONVERSIONS, outKind } = await import('../../convert/js/core/catalog.js');
+  const { ownTargets, targetFor } = await import('../../convert/js/ui/targets.js');
+  assert.ok(CONVERSIONS.length > 10);
+  for (const k of B.PDF_KINDS) {
+    const direct = ownTargets(k).find((x) => outKind(x) === 'pdf' && !x.from.includes('pdf') && !x.from.includes('*'));
+    assert.ok(direct || targetFor(k, 'pdf'), 'no way to PDF for ' + k);
+  }
 });

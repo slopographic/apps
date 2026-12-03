@@ -48,7 +48,7 @@ Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
 | Slop Image to 3D (`img3d`) | ✓ 1 | ✓ 1 | ✓ 1 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Sheets (`sheetview`) | ✓ 1 | ✓ 2 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Hex (`hex`) | ✓ 1 | ✓ 2 | ✓ 4 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
-| Slop EML (`eml`) | ✓ 1 | ✓ 2 | ✓ 4 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop EML (`eml`) | ✓ 1 | ✓ 2 | ✓ 6 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Checksum (`checksum`) | ✓ 1 | ✓ 2 | ✓ 1 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Compare (`diff`) | ✓ 1 | ✓ 2 | ✓ 2 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
 | Slopnodes (`nodes`) | ✓ 2 | ✓ 1 | ✓ 4 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
@@ -339,7 +339,7 @@ Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
 
 - create: `new_message`
 - add: `add_attachment`, `add_recipient`
-- edit: `close_message`, `open_file`, `search_messages`, `select_message`
+- edit: `attachments_to_pdf`, `close_message`, `convert_attachments`, `open_file`, `search_messages`, `select_message`
 - export: `export_messages`
 
 ### Checksum

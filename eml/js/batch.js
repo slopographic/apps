@@ -12,7 +12,10 @@
  *   csvRows(items)                [['Date', 'From', 'To', 'Subject', 'Attachments'], ...] in the given order
  *   csv(rows)                     RFC 4180 text with CRLF line ends
  *   typeOf(name, type)            a MIME type from the extension when the mail says only application/octet-stream
- *   isoDate(time)                 'YYYY-MM-DD HH:MM' (UTC) or '' */
+ *   isoDate(time)                 'YYYY-MM-DD HH:MM' (UTC) or ''
+ *   pdfKind(name, type)           the kind of an attachment that File convert's catalog can make a PDF of ('png', 'docx'…),
+ *                                 or '' (a PDF, a sound, a video, an archive…); PDF_KINDS lists them (a Node test checks
+ *                                 each one against the catalog, tests/node/eml-batch.test.mjs) */
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -128,5 +131,19 @@
     return t || byExt || 'application/octet-stream';
   }
 
-  return { safeName, uniqueNames, person, sort, chrono, search, range, stems, csvRows, csv, typeOf, isoDate };
+  // The kinds "Save as PDF" is offered for: the catalog makes a PDF of each, in one step or along a short route. Read
+  // here without loading the converter, so the side panel can show the button; eml/js/att-convert.js converts them.
+  const PDF_KINDS = ['png', 'jpg', 'webp', 'bmp', 'gif', 'svg', 'avif', 'ico', 'heic', 'txt', 'md', 'html', 'docx', 'pptx', 'csv', 'xlsx', 'ods', 'eml', 'epub'];
+  const ALIAS = { jpeg: 'jpg', jpe: 'jpg', htm: 'html', markdown: 'md', text: 'txt', log: 'txt', heif: 'heic' };
+  const MIME_KIND = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/bmp': 'bmp', 'image/gif': 'gif', 'image/svg+xml': 'svg',
+    'image/avif': 'avif', 'image/heic': 'heic', 'text/plain': 'txt', 'text/markdown': 'md', 'text/html': 'html', 'text/csv': 'csv', 'message/rfc822': 'eml' };
+  function pdfKind(name, type) {
+    const m = /\.([a-z0-9]+)$/i.exec(String(name || ''));
+    const ext = m ? m[1].toLowerCase() : '', k = ALIAS[ext] || ext;
+    if (PDF_KINDS.includes(k)) return k;
+    if (ext && EXT[ext]) return '';   // a kind the catalog cannot make a PDF of (a PDF, a sound, a ZIP…)
+    return MIME_KIND[String(type || '').toLowerCase().split(';')[0].trim()] || '';   // no name, or one that says nothing
+  }
+
+  return { safeName, uniqueNames, person, sort, chrono, search, range, stems, csvRows, csv, typeOf, isoDate, pdfKind, PDF_KINDS };
 });

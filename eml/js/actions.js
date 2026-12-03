@@ -1,5 +1,6 @@
 /* Slop EML: the actions the buttons, the menus and the commands share: open, print, convert to PDF,
- * combine, open in Slop PDF. Classic script;
+ * combine, open in Slop PDF, and converting attachments (Convert…, Save as PDF, all as PDF: eml/js/att-convert.js, loaded
+ * on first use, so the converter costs nothing until then). Classic script;
  * exposes window.EmlActions. Each one works on the message on screen (EmlApp.current()). */
 (function () {
   'use strict';
@@ -45,4 +46,69 @@
     if (!docs.length) { toast(t('eml.toast.open_first')); return null; }
     return window.EmlExport.toApp('pdf', 'pdf', docs, { attachments: true });
   };
+
+  // ---- Attachments through File convert (the Convert dialog and the catalog; eml/js/att-convert.js) ----
+  const conv = () => import('./att-convert.js');
+  const B = () => window.EmlBatch;
+  const hasAtts = (d) => d.msg.attachments.length > 0;
+  /** The attachments chosen with the side panel's check boxes (indexes, in order); none chosen means all. */
+  A.attSel = (doc) => (doc && doc.attSel ? [...doc.attSel].filter((i) => doc.msg.attachments[i]).sort((a, b) => a - b) : []);
+  A.pickAtt = function (doc, i, on) {
+    if (!doc.attSel) doc.attSel = new Set();
+    if (on) doc.attSel.add(i); else doc.attSel.delete(i);
+    if (window.EmlSide) window.EmlSide.render();
+  };
+  /** What an attachment action works on: two or more ticked messages (every attachment), else the open message (its
+   *  chosen attachments, or all), else every message shown. sel: Map doc -> indexes. */
+  A.attScope = function () {
+    const picked = app().checkedDocs().filter(hasAtts), cur = app().current();
+    if (picked.length > 1 || (picked.length && !cur)) return { docs: picked, sel: null };
+    if (cur && hasAtts(cur)) return { docs: [cur], sel: new Map([[cur, A.attSel(cur)]]) };
+    return { docs: app().visible().filter(hasAtts), sel: null };
+  };
+  const failed = (e) => toast(t('eml.conv.failed', { error: (e && e.message) || t('eml.err.unknown') }), 6000);
+  /** The Convert dialog with these attachments (default: attScope()). Resolves the dialog's controller. */
+  A.convertAtts = async function (docs, sel, o) {
+    if (!docs) ({ docs, sel } = A.attScope());
+    if (!docs.length) { toast(t('eml.conv.none')); return null; }
+    try { const ctl = (await conv()).open(docs, sel, o); await ctl.ready; return ctl; } catch (e) { failed(e); return null; }
+  };
+  A.convertAtt = (doc, i) => A.convertAtts([doc], new Map([[doc, [i]]]));
+  /** One attachment as a PDF, downloaded ("photo.png" -> "photo.pdf"). */
+  A.attPdf = async function (doc, i) {
+    const a = doc.msg.attachments[i];
+    if (!a) return null;
+    toast(t('eml.conv.making_one', { name: a.name }), 60000);
+    try {
+      const f = await (await conv()).pdfOf(a, B().safeName(a.name, 'attachment'));
+      window.SlopUI.download(f.blob, f.name);
+      toast(t('eml.toast.saved', { name: f.name }));
+      return f;
+    } catch (e) {
+      if (e && e.message === 'no-pdf') toast(t('eml.conv.cannot', { files: '“' + a.name + '”' }), 6000); else failed(e);
+      return null;
+    }
+  };
+  /** Every chosen attachment that can become a PDF: one PDF, or a ZIP of them; the toast names the ones that could not. */
+  A.attsPdf = async function (docs, sel) {
+    if (!docs) ({ docs, sel } = A.attScope());
+    if (!docs.length) { toast(t('eml.conv.none')); return null; }
+    toast(t('eml.conv.making'), 60000);
+    try {
+      const r = await (await conv()).allPdf(docs, sel);
+      const skipped = r.skipped.map((n) => '“' + n + '”').join(', ');
+      if (!r.blob) { toast(t('eml.conv.cannot', { files: skipped }), 8000); return r; }
+      window.SlopUI.download(r.blob, r.name);
+      toast(t('eml.toast.saved', { name: r.name }) + (skipped ? ' ' + t('eml.conv.skipped', { files: skipped }) : ''), skipped ? 9000 : 3000);
+      return r;
+    } catch (e) { failed(e); return null; }
+  };
+
+  // Convert… in the header (shared/convert/provided.js): the attachments an action here would take, else the open message.
+  addEventListener('slop:convert-files', (e) => e.detail.provide(async () => {
+    const { docs, sel } = A.attScope();
+    if (docs.length) return (await conv()).entries(docs, sel).map((x) => ({ name: x.name, blob: new Blob([x.att.bytes], { type: B().typeOf(x.att.name, x.att.type) }) }));
+    const d = app().current();
+    return d ? [{ name: /\.eml$/i.test(d.name) ? B().safeName(d.name, 'message.eml') : B().stems([d])[0] + '.eml', blob: new Blob([d.bytes], { type: 'message/rfc822' }) }] : null;
+  }));
 })();
