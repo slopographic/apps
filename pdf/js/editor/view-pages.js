@@ -71,7 +71,7 @@
   /** The raster key: the page's content and form state, and the zoom. A slot whose key matches needs no render. */
   S.keyOf = function (s) {
     var p = E.pageById(s.pid); if (!p) return '';
-    return (p.blank ? 'blank' : p.f + ':' + p.i + ':' + E.formKey(p.f)) + '@' + Math.round(Ed.zoom * 100);
+    return (p.blank ? 'blank' : p.f + ':' + p.i + ':' + E.formKey(p.f)) + E.cropKey(p) + '@' + Math.round(Ed.zoom * 100);
   };
   S.wantRaster = function (s) { return (s.near || s.pid === Ed.pid) && s.key !== S.keyOf(s); };
   /** Queues the renders for every near page whose raster is out of date (the active page first). Debounced while zooming. */
@@ -102,7 +102,7 @@
         off.width = Math.max(1, Math.round(g.W * scale)); off.height = Math.max(1, Math.round(g.H * scale));
         var cx = off.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, off.width, off.height);
       } else {
-        await E.renderToCanvas(E.files.get(p.f), p.i, scale, off);
+        await E.renderToCanvas(E.files.get(p.f), p.i, scale, off, p.crop ? E.viewOf(p) : null);
       }
     } catch (e) {
       if (e && e.name === 'RenderingCancelledException') return;

@@ -7,7 +7,7 @@
   'use strict';
   var SP = window.SP, U = SP.util, E = SP.engine, Ed = SP.editor, S = Ed._, C = SP.covered;
   /** What a text layer is built for: the raster's key and the page's covers. */
-  function keyOf(s, p) { return S.keyOf(s) + '|' + C.sig(p); }
+  function keyOf(s, p) { return S.keyOf(s) + '|' + C.sig(p) + E.cropKey(p); }
 
   /** Builds (or rebuilds, after a zoom) a page's text layer. Resolves without one for blank pages and failures. */
   S.buildTextLayer = async function (s) {
@@ -16,9 +16,9 @@
     var key = keyOf(s, p);
     if (s.textKey === key) return;
     s.textKey = key;
-    var lib = await E.pdfjs(), pg = await f.doc.getPage(p.i + 1), tc = C.visibleOf(p, await pg.getTextContent(), f.info[p.i].view);
+    var lib = await E.pdfjs(), pg = await f.doc.getPage(p.i + 1), tc = C.visibleOf(p, await pg.getTextContent(), E.viewOf(p));
     if (keyOf(s, E.pageById(s.pid)) !== key || !s.layer.isConnected) { if (s.textKey === key) s.textKey = null; return; } // the zoom, the covers or the page moved on
-    var vp = pg.getViewport({ scale: Ed.zoom, rotation: 0 });
+    var vp = E.viewport(pg, Ed.zoom, 0, p.crop ? E.viewOf(p) : null); // a cropped page: only its box, from its corner
     var old = s.layer.querySelector('.pv-textlayer'); if (old) old.remove();
     var div = U.h('div', { class: 'pv-textlayer textLayer' });
     div.style.setProperty('--scale-factor', String(Ed.zoom)); // pdf.js sizes and places its spans with this (the viewport scale)

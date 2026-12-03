@@ -140,7 +140,7 @@
   C.ofBuilt = async function (p, tc) {
     var E = SP.engine, f = p && !p.blank && E ? E.fileOfPage(p) : null;
     if (!f || !f.doc || !f.info[p.i]) return tc;
-    var rects = C.rects(p.annots, f.info[p.i].view);
+    var rects = C.rects(p.annots, E.viewOf ? E.viewOf(p) : f.info[p.i].view);
     if (!rects.length) return tc;
     var own = await (await f.doc.getPage(p.i + 1)).getTextContent();
     return C.visible(tc, rects, { frac: fracOf(tc), only: C.keys(own) });

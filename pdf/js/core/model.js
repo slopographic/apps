@@ -1,6 +1,6 @@
 /* Slop PDF — document model: state, geometry (view <-> page space) and page operations (undo/redo: core/history.js).
    Annotation geometry lives in the page's unrotated user space measured from the top-left of the
-   visible box (pdf.js page.view), in PDF points. Box kinds (text, rect, ellipse, image, whiteout,
+   visible box (pdf.js page.view, or the page's crop p.crop: core/crop-math.js), in PDF points. Box kinds (text, rect, ellipse, image, whiteout,
    hlbox, redact, note, callout) have cx, cy, w, h, rot (a callout also has tip, its leader-line end); path kinds (pen, marker, line, arrow) have pts [[u,v],...]. */
 (function () {
   'use strict';
@@ -25,13 +25,24 @@
   E.fileOfPage = function (p) { return p && p.f ? E.files.get(p.f) : null; };
 
   /* ------------------------------------------------------------ geometry */
-  E.geom = function (p) {
+  /** The page's whole visible box (pdf.js page.view), before any crop: W×H points, its PDF origin and /Rotate. */
+  E.baseGeom = function (p) {
     if (p.blank) return { W: p.blank.w, H: p.blank.h, x0: 0, y0: 0, base: 0 };
     var f = E.files.get(p.f), inf = f && f.info[p.i];
     if (!inf) return { W: 612, H: 792, x0: 0, y0: 0, base: 0 };
     var v = inf.view;
     return { W: v[2] - v[0], H: v[3] - v[1], x0: v[0], y0: v[1], base: inf.rotate };
   };
+  /** The page as shown and saved: its crop (p.crop, core/crop-math.js) when it has one, else the whole visible box. */
+  E.geom = function (p) {
+    var g = E.baseGeom(p), c = p.crop;
+    if (!c) return g;
+    return { W: c.w, H: c.h, x0: g.x0 + c.x, y0: g.y0 + g.H - c.y - c.h, base: g.base, crop: true };
+  };
+  /** The page's shown box in PDF user space [x0, y0, x1, y1] (as pdf.js page.view): what text positions are read from. */
+  E.viewOf = function (p) { var g = E.geom(p); return [g.x0, g.y0, g.x0 + g.W, g.y0 + g.H]; };
+  /** A short key for the crop, for raster and text caches (empty without a crop). */
+  E.cropKey = function (p) { var c = p && p.crop; return c ? '|c' + c.x + ',' + c.y + ',' + c.w + ',' + c.h : ''; };
   E.rotation = function (p) { var g = E.geom(p); return (((g.base + (p.rot || 0)) % 360) + 360) % 360; };
   E.viewSize = function (p) { var g = E.geom(p), R = E.rotation(p); return R % 180 ? { w: g.H, h: g.W } : { w: g.W, h: g.H }; };
   /** unrotated page point (u,v) → view point (x,y) at rotation R (clockwise) */

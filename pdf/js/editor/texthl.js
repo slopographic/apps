@@ -82,18 +82,18 @@
   /** Lines of a page, cached per file page. Resolves [] for blank pages. */
   var cache = new Map();
   E.pageTextLines = function (p) {
-    var key = p.f + ':' + p.i, hit = cache.get(key);
+    var key = p.f + ':' + p.i + E.cropKey(p), hit = cache.get(key);
     if (hit) return hit.p;
     var f = p.blank ? null : E.files.get(p.f), entry = { v: null, p: null };
     entry.p = !f ? Promise.resolve([]) : f.doc.getPage(p.i + 1).then(function (pg) { return pg.getTextContent(); }).then(function (tc) {
-      entry.v = E.textLinesFrom(tc, f.info[p.i].view); return entry.v;
+      entry.v = E.textLinesFrom(tc, E.viewOf(p)); return entry.v;
     });
     entry.p.catch(function () { cache.delete(key); });
     cache.set(key, entry);
     return entry.p;
   };
   /** The lines if they are already loaded, else null. */
-  E.peekTextLines = function (p) { var hit = cache.get(p.f + ':' + p.i); return hit ? hit.v : null; };
+  E.peekTextLines = function (p) { var hit = cache.get(p.f + ':' + p.i + E.cropKey(p)); return hit ? hit.v : null; };
 
   /* ----------------------------------------------------------- pointer */
   S.texthlDown = function (e, p, pt) {

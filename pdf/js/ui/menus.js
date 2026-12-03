@@ -85,6 +85,7 @@
       '-',
       { label: t('pdf.menu.rotate_right'), key: A.key('pages.rotateRight'), act: function () { A.rotate(pg ? [Ed.pid] : A.targetIds(), 90); }, disabled: !has },
       { label: t('pdf.menu.rotate_left'), key: A.key('pages.rotateLeft'), act: function () { A.rotate(pg ? [Ed.pid] : A.targetIds(), -90); }, disabled: !has },
+      { label: t('pdf.menu.crop_pages'), act: function () { A.openCrop(pg ? [Ed.pid] : O.selected()); }, disabled: !has },
       { label: t('pdf.menu.duplicate_pages'), key: A.key('edit.duplicate'), act: function () { A.duplicate(A.targetIds()); }, disabled: !has },
       { label: t('pdf.menu.delete_pages'), key: A.key('edit.delete'), act: function () { A.remove(pg ? [Ed.pid] : A.targetIds()); }, disabled: !has },
       { label: t('pdf.menu.reverse'), act: A.reverse, disabled: !has },

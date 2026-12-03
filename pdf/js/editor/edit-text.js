@@ -29,9 +29,9 @@
   }
   /** Text runs of a page: one per pdf.js text item, with its box in page space, its PDF baseline and its font. */
   function runsOf(p) {
-    var key = p.f + ':' + p.i;
+    var key = p.f + ':' + p.i + E.cropKey(p);
     if (!cache.has(key)) {
-      var f = E.fileOfPage(p), view = f.info[p.i].view;
+      var f = E.fileOfPage(p), view = E.viewOf(p);
       var pr = f.doc.getPage(p.i + 1).then(function (pg) {
         return pg.getTextContent().then(function (tc) {
           var runs = [];

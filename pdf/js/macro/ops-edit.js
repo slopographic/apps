@@ -1,4 +1,4 @@
-/* Slop PDF macros — the page-editing steps: Replace text, Rotate, Delete pages, Keep only these pages.
+/* Slop PDF macros — the page-editing steps: Replace text, Rotate, Crop, Delete pages, Keep only these pages.
    Each op takes (bytes, step, ctx) and resolves { bytes, message, warn }. The input bytes are never changed. */
 (function () {
   'use strict';
@@ -74,6 +74,20 @@
       pg.setRotation(L.degrees(a));
     });
     return { bytes: await doc.save(), message: tr('pdf.macro.msg_rotated', 'Rotated {pages} by {angle}°.', { pages: pages(idx.length), angle: String(s.angle) }), warn: false };
+  };
+
+  /** Crop: the margins (mm, as the page is shown) become the page's /CropBox; the content stays in the file. */
+  OPS.crop = async function (bytes, s) {
+    var doc = await P.load(bytes), idx = M.parsePages(s.pages, doc.getPageCount()), k = 72 / 25.4, done = 0;
+    idx.forEach(function (i) {
+      var pg = doc.getPage(i), fr = P.frame(pg), t = s.top * k, r = s.right * k, b = s.bottom * k, l = s.left * k;
+      if (l + r >= fr.VW - 9 || t + b >= fr.VH - 9) return;   // nothing (or less than 9 pt) would be left: the page stays
+      var a = fr.pt(l, t), c = fr.pt(fr.VW - r, fr.VH - b);
+      pg.setCropBox(Math.min(a[0], c[0]), Math.min(a[1], c[1]), Math.abs(a[0] - c[0]), Math.abs(a[1] - c[1]));
+      done++;
+    });
+    if (!done) throw new Error(tr('pdf.macro.err_crop_none', 'Those margins leave nothing of the chosen pages.'));
+    return { bytes: await doc.save(), message: tr('pdf.macro.msg_cropped', 'Cropped {pages}. The cut-off part stays in the file.', { pages: pages(done) }), warn: done < idx.length };
   };
 
   OPS.deletePages = async function (bytes, s) {

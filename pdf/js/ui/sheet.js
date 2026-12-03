@@ -137,7 +137,7 @@
   V.loadRaster = function (el, p, px) {
     var img = el.querySelector('.sheet-img');
     if (p.blank) { img.removeAttribute('src'); img.style.visibility = 'hidden'; return Promise.resolve(); }
-    var base = p.f + ':' + p.i + ':' + E.formKey(p.f), b = E.bucket(px), key = base + ':' + b;
+    var base = p.f + ':' + p.i + ':' + E.formKey(p.f) + E.cropKey(p), b = E.bucket(px), key = base + ':' + b;
     // zooming out keeps the sharper raster already shown instead of fetching a smaller one
     if (img._key === key || (img._base === base && img._b >= b && img._shown)) return Promise.resolve();
     img._key = key; img._base = base; img._b = b; img._shown = false;

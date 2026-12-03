@@ -11,8 +11,10 @@
   function paraFocus() { var a = document.activeElement; return !!(a && a.classList && a.classList.contains('para-frame')); }
   /** No menu, no field: the clipboard keys work (also on a focused paragraph frame). */
   function quiet() { return noMenu() && !inField(); }
-  /** ...and no focused paragraph frame: its letters, arrows and Delete are its own (editor/para-xform.js). */
-  function idle() { return quiet() && !paraFocus(); }
+  /** The Crop tool's box is on screen (crop/crop.js): Enter crops, Escape cancels, the page keys wait. */
+  function cropOpen() { return !!(SP.crop && SP.crop.isOpen()); }
+  /** ...and no focused paragraph frame (its letters, arrows and Delete are its own, editor/para-xform.js) or crop box. */
+  function idle() { return quiet() && !paraFocus() && !cropOpen(); }
   /** The page's text is selected (the browser copies it). */
   function textSel() { var s = window.getSelection && window.getSelection(); return !!(s && !s.isCollapsed); }
   /** The text selection bar is up: Escape belongs to it (sel-bar.js), not to the page. */
@@ -103,6 +105,11 @@
       cmd('view.fitWidth', t('pdf.cmd.view_fit_width'), G.view, [], function () { Ed.fit('width'); }, pg),
       cmd('view.thumbsRow', t('pdf.cmd.view_thumbs_row'), G.view, [], function () { O.zoomTo(O.maxSize()); }, grid),
       cmd('view.panel', t('pdf.cmd.view_panel'), G.view, [], function () { A.togglePanel(); }, null, { checked: function () { return !S.els.app.classList.contains('no-panel'); } }),
+      cmd('pages.crop', t('pdf.cmd.pages_crop'), G.pages, [], function () { A.openCrop(grid() ? O.selected() : [Ed.pid]); }, has, { keywords: ['crop', 'trim', 'cut', 'margins', 'cropbox', 'page size'] }),
+      cmd('pages.autoCrop', t('pdf.cmd.pages_autocrop'), G.pages, [], function () { A.autoCrop(grid() && O.sel.size ? O.selected() : null); }, has, { keywords: ['crop', 'trim', 'white', 'margins', 'auto'] }),
+      cmd('pages.cropReset', t('pdf.cmd.pages_crop_reset'), G.pages, [], function () { A.resetCrop(grid() ? (O.sel.size ? O.selected() : pageIds()) : [Ed.pid]); }, function () { return E.state.pages.some(function (p) { return !!p.crop; }); }, { keywords: ['crop', 'uncrop', 'restore', 'cropbox'] }),
+      cmd('crop.apply', t('pdf.crop.apply'), G.pages, ['Enter'], function () { SP.crop.apply(); }, function () { return cropOpen() && quiet(); }, { hidden: true }),
+      cmd('crop.cancel', t('menu.cancel'), G.pages, ['Escape'], function () { SP.crop.cancel(); }, function () { return cropOpen() && noMenu(); }, { hidden: true }),
       cmd('redact.panel', t('pdf.cmd.redact_panel'), G.redact, [], function () { A.setTool('redact'); }, has, { keywords: ['remove', 'black out', 'censor', 'privacy', 'gdpr'] }),
       cmd('redact.apply', t('pdf.cmd.redact_apply'), G.redact, [], function () { A.applyRedactions(); }, function () { return SP.redact.pending().length > 0; }),
       cmd('help.about', t('pdf.cmd.help_about'), G.help, [], function () { S.showAbout(); }),

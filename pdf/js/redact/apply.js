@@ -26,7 +26,7 @@
   R.rasterPage = async function (p, boxes, dpi) {
     var f = E.fileOfPage(p), g = E.geom(p), scale = (dpi || 200) / 72;
     var maxPx = 40e6; if (g.W * g.H * scale * scale > maxPx) scale = Math.sqrt(maxPx / (g.W * g.H));
-    var c = await E.renderToCanvas(f, p.i, scale);
+    var c = await E.renderToCanvas(f, p.i, scale, null, p.crop ? E.viewOf(p) : null); // a cropped page: only its box
     var cx = c.getContext('2d');
     cx.fillStyle = '#000';
     boxes.forEach(function (b) {
@@ -53,7 +53,7 @@
 
   /** Web links (URI actions) of a source page whose rects stay clear of every box. */
   function keptLinks(src, p, boxes) {
-    var L = PDFLib, out = [], pg = src.getPage(p.i), annots = pg.node.Annots(), v = E.files.get(p.f).info[p.i].view;
+    var L = PDFLib, out = [], pg = src.getPage(p.i), annots = pg.node.Annots(), v = E.viewOf(p);
     if (!annots) return out;
     for (var k = 0; k < annots.size(); k++) {
       var d = src.context.lookup(annots.get(k));
@@ -120,7 +120,7 @@
         var boxes = boxesOf(p), g = E.geom(p);
         // drop the marks, and any annotation that touches a redacted area
         p.annots = p.annots.filter(function (a) { return a.type !== 'redact' && !boxes.some(function (b) { return hit(b, E.annotViewRect(a, 0, g.W, g.H)); }); });
-        if (map.has(p.id)) { p.f = file.id; p.i = map.get(p.id); }
+        if (map.has(p.id)) { p.f = file.id; p.i = map.get(p.id); delete p.crop; } // the new page is the cropped box
         p.redacted = true;
       });
       if (opts.stripMeta) st.meta = { title: '', author: '', subject: '', keywords: '' };

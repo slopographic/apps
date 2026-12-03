@@ -54,6 +54,7 @@
       { label: t('pdf.act.rotate_right'), key: 'R', act: function () { A.rotate(ids, 90); } },
       { label: t('pdf.act.rotate_left'), key: 'Shift+R', act: function () { A.rotate(ids, -90); } },
       { label: t('ui.duplicate'), key: 'Ctrl+D', act: function () { A.duplicate(ids); } },
+      { label: t('pdf.act.crop_pages'), act: function () { A.openCrop(ids); } },
       { label: t('pdf.act.extract_new'), act: function () { A.extract(); } },
       one && A.sendSub ? A.sendSub(A.sendPageItems(ids[0]), t('pdf.act.send_page_to'), t('pdf.act.send_no_app')) : null,
       '-',

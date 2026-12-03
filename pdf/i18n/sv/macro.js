@@ -188,4 +188,13 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'pdf.macro.ran_warn': '”{name}” kördes med varningar',
   'pdf.macro.stopped': '”{name}” avbröts',
   'pdf.macro.ran': 'Körde ”{name}” på {file}.',
+  // macro step Crop
+  'pdf.macro.type_crop': 'Beskär',
+  'pdf.macro.field_crop_top': 'Överkant (mm)',
+  'pdf.macro.field_crop_right': 'Höger (mm)',
+  'pdf.macro.field_crop_bottom': 'Nederkant (mm)',
+  'pdf.macro.field_crop_left': 'Vänster (mm)',
+  'pdf.macro.label_crop': 'Beskär {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': 'Beskar {pages}. Den bortskurna delen finns kvar i filen.',
+  'pdf.macro.err_crop_none': 'De marginalerna lämnar inget kvar av de valda sidorna.',
 });

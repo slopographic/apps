@@ -102,4 +102,23 @@
     E.commit(U.t('pdf.cmd.undo_move_pages'), function (st) { E.ops.move(st, [id], to > t.i ? to + 1 : to); });
     return 'Page ' + a.page + ' is now page ' + (E.indexOf(id) + 1) + '.';
   });
+
+  // Crop (crop/crop.js): the page's /CropBox; the cut-off part stays in the file, so reset_crop brings it back
+  var UNIT = { name: 'unit', type: 'enum', values: ['pt', 'mm', 'in'], default: 'pt', description: 'the unit of the margins' };
+  var M = function (side) { return X.Num(side, 'how much to cut off the ' + side + ' of the page as it is shown', 0, 14400, { default: 0 }); };
+  X.add('crop_pages', 'Crop pages', [X.PAGES, M('top'), M('right'), M('bottom'), M('left'), UNIT], function (a) {
+    var ids = X.ids(a.pages), C = window.SlopPdfCrop, src = E.pageById(ids[0]), vs = SP.crop.viewSize(src), m = {};
+    ['top', 'right', 'bottom', 'left'].forEach(function (k) { m[k] = C.fromUnit(a[k] || 0, a.unit); });
+    if (m.left + m.right >= vs.w - C.MIN || m.top + m.bottom >= vs.h - C.MIN) throw new Error('Those margins leave nothing of the page (' + Math.round(vs.w) + ' × ' + Math.round(vs.h) + ' pt)');
+    var n = A.cropPages(ids, { src: src.id, rect: C.fromMargins(m, vs.w, vs.h), other: 'margins' }), now = E.viewSize(src);
+    return 'Cropped ' + n + ' page' + (n === 1 ? '' : 's') + '; page ' + (E.indexOf(src.id) + 1) + ' is now ' + Math.round(now.w) + ' × ' + Math.round(now.h) + ' pt. The cut-off part stays in the file (reset_crop restores it).';
+  }, { description: 'Crop pages by cutting margins off each edge (as the page is shown). Non-destructive: it sets the CropBox.' });
+  X.add('auto_crop', 'Trim white margins', [X.PAGES, X.Num('padding', 'points of white to keep around the content', 0, 144, { default: 6 })], async function (a) {
+    var n = await A.autoCrop(X.ids(a.pages), a.padding);
+    return n ? 'Trimmed the white margins of ' + n + ' page' + (n === 1 ? '' : 's') + '.' : 'No content found to crop to.';
+  }, { description: 'Crop each page to its content (text, pictures and annotations), keeping a little white around it.' });
+  X.add('reset_crop', 'Reset crop', [X.PAGES], function (a) {
+    var n = A.resetCrop(X.ids(a.pages));
+    return n ? 'Removed the crop from ' + n + ' page' + (n === 1 ? '' : 's') + '; the whole page shows again.' : 'None of those pages was cropped.';
+  });
 })();

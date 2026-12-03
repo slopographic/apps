@@ -252,6 +252,7 @@
     <script src="js/ui/page-acts.js" data-src="pdf/js/ui/page-acts.js"></script> <script src="js/ui/assets.js" data-src="pdf/js/ui/assets.js"></script>
     <script src="js/io/extract-more.js" data-src="pdf/js/io/extract-more.js"></script> <script src="js/tools/ocg-panel.js" data-src="pdf/js/tools/ocg-panel.js"></script>
     <script src="js/redact/panel.js" data-src="pdf/js/redact/panel.js"></script> <script src="js/ocr/layer.js" data-offline="strip"></script>
+    <script src="js/core/crop-math.js" data-src="pdf/js/core/crop-math.js"></script> <script src="js/crop/crop.js" data-src="pdf/js/crop/crop.js"></script>
     <script src="js/ocr/recognise.js" data-offline="strip"></script> <script src="js/ui/commands.js" data-src="pdf/js/ui/commands.js"></script>
     <script src="js/ui/context.js" data-src="pdf/js/ui/context.js"></script> <script src="js/ui/input.js" data-src="pdf/js/ui/input.js"></script>
     <script src="js/ui/rename.js" data-src="pdf/js/ui/rename.js"></script> <script src="js/ui/doc-tabs.js" data-src="pdf/js/ui/doc-tabs.js"></script>
@@ -268,6 +269,12 @@
     <script type="module" async src="../shared/buddy/boot.js" data-offline="strip"></script>
     <script src="../shared/pwa.js" data-offline="strip"></script>
     <script>window.SlopPWA && SlopPWA.mount();</script>
+  </template>
+  <!-- On demand: the Crop tool's screen and panel, when Crop opens (SP.crop.load, js/crop/crop.js). -->
+  <template id="pdf-crop">
+    <link rel="stylesheet" href="css/crop.css" data-src="pdf/css/crop.css">
+    <script src="js/crop/stage.js" data-src="pdf/js/crop/stage.js"></script>
+    <script src="js/crop/panel.js" data-src="pdf/js/crop/panel.js"></script>
   </template>
   <!-- On demand: the PDF writer, once a document is opened, made or saved (SP.engine.pdflib). -->
   <template id="pdf-engine">
