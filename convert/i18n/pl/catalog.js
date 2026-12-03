@@ -122,6 +122,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'convert.opt.look_bw': 'Czarno-biały',
   'convert.crop.kept': 'Nie znaleziono dokumentu na {n} zdjęciach ({names}): są zachowane w całości.',
   'convert.crop.kept#one': 'Nie znaleziono dokumentu na zdjęciu {names}: całe zdjęcie zostaje zachowane.',
+  'convert.crop.kept#few': 'Nie znaleziono dokumentu na {n} zdjęciach ({names}): są zachowane w całości.',
+  'convert.crop.kept#many': 'Nie znaleziono dokumentu na {n} zdjęciach ({names}): są zachowane w całości.',
   'convert.crop.miss_row': 'Nie znaleziono dokumentu: całe zdjęcie zostaje zachowane.',
   'convert.crop.to_scan': 'Dostosuj przycinanie w {app}',
   'convert.crop.scan_failed': 'Nie udało się wysłać zdjęć: {msg}',

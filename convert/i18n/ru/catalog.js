@@ -122,6 +122,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'convert.opt.look_bw': 'Чёрно-белый',
   'convert.crop.kept': 'Документ не найден на {n} фото ({names}): они сохраняются целиком.',
   'convert.crop.kept#one': 'Документ не найден на фото {names}: фото сохраняется целиком.',
+  'convert.crop.kept#few': 'Документ не найден на {n} фото ({names}): они сохраняются целиком.',
+  'convert.crop.kept#many': 'Документ не найден на {n} фото ({names}): они сохраняются целиком.',
   'convert.crop.miss_row': 'Документ не найден: фото сохраняется целиком.',
   'convert.crop.to_scan': 'Настройте обрезку в {app}',
   'convert.crop.scan_failed': 'Не удалось отправить фото: {msg}',

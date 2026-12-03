@@ -123,6 +123,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'convert.opt.look_bw': 'Чорно-білий',
   'convert.crop.kept': 'Документ не знайдено на {n} фото ({names}): їх залишено цілими.',
   'convert.crop.kept#one': 'Документ не знайдено на фото {names}: фото залишається цілим.',
+  'convert.crop.kept#few': 'Документ не знайдено на {n} фото ({names}): їх залишено цілими.',
+  'convert.crop.kept#many': 'Документ не знайдено на {n} фото ({names}): їх залишено цілими.',
   'convert.crop.miss_row': 'Документ не знайдено: фото залишається цілим.',
   'convert.crop.to_scan': 'Налаштуйте обрізання в {app}',
   'convert.crop.scan_failed': 'Не вдалося надіслати фото: {msg}',
