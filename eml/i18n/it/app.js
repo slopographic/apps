@@ -78,4 +78,6 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'eml.err.start': 'Impossibile avviare Slop EML: {error}',
   'eml.err.no_atts_one': 'Questo messaggio non ha allegati.',
   'eml.err.no_atts': 'Questi messaggi non hanno allegati.',
+  'eml.cmd.attconvert': 'Converti allegati…',
+  'eml.cmd.attpdf': 'Salva allegati come PDF',
 });

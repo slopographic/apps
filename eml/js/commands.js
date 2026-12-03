@@ -27,6 +27,8 @@
       C('combine', t('eml.cmd.combine'), FILE, [], { keywords: ['merge', 'join', 'pdf', 'many', 'all', 'contents'], when: many, run: () => X().combine() }),
       C('pdfzip', t('eml.cmd.pdfzip'), FILE, [], { keywords: ['pdf', 'zip', 'each', 'separate'], when: any, run: () => E().run('pdfzip', scope()) }),
       C('attzip', t('eml.cmd.attzip'), FILE, [], { keywords: ['attachments', 'files', 'zip', 'download'], when: anyAtts, run: () => E().run('atts', scope()) }),
+      C('attconvert', t('eml.cmd.attconvert'), FILE, [], { keywords: ['attachments', 'convert', 'format', 'files', 'png', 'jpg', 'docx'], when: anyAtts, run: () => X().convertAtts() }),
+      C('attpdf', t('eml.cmd.attpdf'), FILE, [], { keywords: ['attachments', 'pdf', 'convert', 'zip', 'images', 'documents'], when: anyAtts, run: () => X().attsPdf() }),
       C('csv', t('eml.cmd.csv'), FILE, [], { keywords: ['csv', 'list', 'spreadsheet', 'table', 'index'], when: any, run: () => E().run('csv', scope()) }),
       C('topdf', t('eml.cmd.topdf'), FILE, [], { keywords: ['sign', 'annotate', 'merge', 'pdf', 'send'], when: any, run: () => X().openInPdf() }),
       C('print', t('eml.cmd.print'), FILE, [], { keywords: ['printer', 'paper', 'pdf'], when: has, run: () => X().print() }),

@@ -17,6 +17,7 @@
  * onMore: () => theirSheet.open() }) (the panel needs SlopSheet on phones for the closed sheet to show the footer).
  * An action may be { el: existingButton, ...fields }: the page's own button moves in (a menu bar, a tour or a test that
  * looks the id up in the HTML still finds it); label, disabled, hidden, title and run, when given, update it.
+ * A list item may have check: { checked, aria, change(on) }, a check box before it (Slop EML chooses attachments with it).
  * Section and action shapes: see frame.js. A menu opens under its button with shared/ui/menubutton.js (SlopMenuButton);
  * items are { label, act, disabled?, keywords? } or { heading }. Classic script; styles in frame.css. */
 (function (g) {
@@ -104,6 +105,15 @@
     const ul = el('ul', 'sf-items');
     list.forEach((it, i) => {
       const li = el('li', 'sf-item');
+      if (it.check) {   // { checked, aria, change(on) }: a check box before the file, to choose some for the section's actions
+        const box = el('input', 'sf-item-check');
+        box.type = 'checkbox';
+        box.checked = !!it.check.checked;
+        box.dataset.sfKey = skey + '/' + i + '/check';
+        if (it.check.aria) box.setAttribute('aria-label', it.check.aria);
+        box.addEventListener('change', () => it.check.change(box.checked));
+        li.append(box);
+      }
       const main = el(it.open ? 'button' : 'div', 'sf-item-main');
       if (it.open) { main.type = 'button'; main.dataset.sfKey = skey + '/' + i + '/open'; main.title = it.title || it.name; main.addEventListener('click', () => it.open()); }
       main.append(el('span', 'sf-item-name', it.name));

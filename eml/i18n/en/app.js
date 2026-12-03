@@ -84,4 +84,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'eml.err.start': 'Slop EML could not start: {error}',
   'eml.err.no_atts_one': 'This message has no attachments.',
   'eml.err.no_atts': 'These messages have no attachments.',
+
+  'eml.cmd.attconvert': 'Convert attachments…',
+  'eml.cmd.attpdf': 'Save attachments as PDF',
 });
