@@ -42,6 +42,22 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
   the catalog's `options` (one source), drawn by `options.js`; control ids are `cv-o-<file id>-<key>`.
 - **Bulk bar** (`bulk.js`): always there once there are files; Select all, and for the selected rows "N selected · Convert to ·
   Remove · Clear selection", plus "Options for the N selected" when they share a target (ids `cv-o-bulk-<key>`).
+- **One file or One per file** (`core/each.js`): a 'combine' conversion that has `OUTPUT` among its options (Images to PDF,
+  Add to ZIP) can run once per file (`output: 'each'`; default `'one'`, today's single output). The option is `multi`: shown
+  only with 2+ files on that conversion (`optionsBox`/`routeOptionsBox` `count`). `ui/run.js convertAll` and
+  `core/chain-run.js` honour it (a route ending in Images to PDF makes one PDF per original file); per file, Images to PDF
+  names each PDF after its picture and Add to ZIP each ZIP after its file. Not offered: Merge PDFs (one per file is the file
+  itself) and the 3D models (every model already gives its own output; 'combine' there only shares the companions). It is
+  an ordinary option, so the assistant's `set_target` takes `{"output": "each"}`; options are not in the URL (only `?to=`).
+- **Convert all, one row, the selected** (`tool-chain.js runTool(tool, only)`, `run.js scopeGroups`): Convert (the panel's
+  main button; "Convert all (N)" while rows are selected) runs every file and starts the results again. Each card with a
+  target has its own Convert (`[data-run]`, `tool.runFiles([item])`) and the bulk bar has "Convert selected (N)"
+  (`tool.runSelected()`); a combine conversion then takes only those files (with their companions). Their results are
+  added to the list (`ui/outputs.js addOutputs`): every output carries `src` (the ids it was made from) and replaces an
+  earlier output made from exactly the same files, so converting a file again replaces its result. The results have a
+  checkbox each (from two), Select all, "Download selected (N) as zip" (one selected downloads as itself) and Download all
+  as zip. The assistant's `run_conversion` takes `files` (names or list numbers) or `selected: true`.
+  Tests: `tests/convert/each.test.html`, `tests/node/convert-each.test.mjs`, the dialog and assistant tests.
 - There is no big picker and no hidden select any more. `tool.setTarget(id)` sets the selected files, or every file (and
   the files added later) when none is selected; `tool.target` is the one they share ('' when they differ) and
   `tool.targets()` what they could all become. A set fires `cv:target` (route.js writes `?to=`).
@@ -49,7 +65,7 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
 - The flow picture's target tile opens the bulk bar's menu when rows are selected, else the first file's menu.
 - Convert runs one group per conversion in use (`groupsFor`, `run.js runGroups`, each file with its own option values).
 - `available()` on a catalog entry hides a conversion this browser cannot do (To AVIF where the canvas cannot write AVIF).
-- Files: `mount-tool.js`, `tool.js`, `tool-chain.js`, `markup.js`, `targets.js`, `file-row.js`, `file-opts.js`, `bulk.js`, `list-view.js`, `focus.js`, `chain-row.js`, `chain-opts.js` (routes: see below).
+- Files: `mount-tool.js`, `tool.js`, `tool-chain.js`, `outputs.js`, `markup.js`, `targets.js`, `file-row.js`, `file-opts.js`, `bulk.js`, `list-view.js`, `focus.js`, `chain-row.js`, `chain-opts.js` (routes: see below).
   Tests: `tests/convert/cards.test.html` (strip, card options, 390 px light), `per-file.test.html`, `mount.test.html` (two tools,
   one dialog-sized), `tests/shared/menubutton.test.html`.
 

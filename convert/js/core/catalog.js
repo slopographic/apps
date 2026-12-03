@@ -31,8 +31,8 @@ import { PDF_EXTRA } from './pdf-extra.js';
 import { PDF_LOCK } from './pdf-lock.js';
 import { TEXT_MORE, TO_UTF8, DELIM } from './text-more.js';
 import { MEDIA_GEO } from './media-geo.js';
-import { KEYWORDS } from './keywords.js';
-import { CHAIN_FLAGS } from './chain-flags.js';
+import { KEYWORDS } from './keywords.js'; import { CHAIN_FLAGS } from './chain-flags.js';
+import { OUTPUT } from './each.js';   // One file or One per file (Images to PDF, Add to ZIP)
 import { register } from '../../../shared/ops/registry.js';
 import { tr } from './i18n.js';
 
@@ -129,7 +129,7 @@ export const CONVERSIONS = [
   { id: 'to-webp', get label() { return tr('convert.conv.to_webp'); }, group: 'Images', from: ['png', 'jpg', 'bmp', 'gif', 'svg', 'avif', 'ico'], ext: 'webp', mode: 'each', options: [...SIZE, QUALITY], run: imageTo('webp') },   // i18n-ignore: group is an id (groupLabel)
   { id: 'to-bmp', get label() { return tr('convert.conv.to_bmp'); }, group: 'Images', from: ['png', 'jpg', 'webp', 'gif', 'svg', 'avif', 'ico'], ext: 'bmp', mode: 'each', options: [...SIZE, BACKGROUND], run: imageTo('bmp') },   // i18n-ignore: group is an id (groupLabel)
   { id: 'to-ico', get label() { return tr('convert.conv.to_ico'); }, group: 'Images', from: IMAGE, ext: 'ico', mode: 'each', options: [{ key: 'icoSize', type: 'select', get label() { return tr('convert.opt.icon_size'); }, value: 256, options: [[16, '16 × 16'], [32, '32 × 32'], [48, '48 × 48'], [64, '64 × 64'], [128, '128 × 128'], [256, '256 × 256']] }, BACKGROUND], run: imageTo('ico') },   // i18n-ignore: group is an id (groupLabel)
-  { id: 'images-to-pdf', get label() { return tr('convert.conv.images_to_pdf'); }, group: 'PDF', from: IMAGE, ext: 'pdf', mode: 'combine', options: [   // i18n-ignore: group is an id (groupLabel)
+  { id: 'images-to-pdf', get label() { return tr('convert.conv.images_to_pdf'); }, group: 'PDF', from: IMAGE, ext: 'pdf', mode: 'combine', options: [OUTPUT,   // i18n-ignore: group is an id (groupLabel)
     { key: 'page', type: 'select', get label() { return tr('convert.opt.page_size'); }, value: 'a4', options: [['a4', 'A4'], ch('letter', () => tr('convert.opt.page_letter')), ch('fit', () => tr('convert.opt.page_fit'))] },
     { key: 'margin', type: 'select', get label() { return tr('convert.opt.margin'); }, value: 36, options: [ch(0, () => tr('convert.opt.margin_none')), ch(18, () => tr('convert.opt.margin_small')), ch(36, () => tr('convert.opt.margin_normal'))] },
   ], run: async (files, o) => {
@@ -259,8 +259,8 @@ export const CONVERSIONS = [
   ...FINANCE,
   { id: 'unzip', get label() { return tr('convert.conv.unzip'); }, group: 'Archives', from: ['zip'], mode: 'each', options: [], run: async (files) => unzipEntries(files[0].file) },   // i18n-ignore: group is an id (groupLabel)
   { id: 'zip-files', get label() { return tr('convert.conv.zip_files'); }, group: 'Archives', from: ['*'], ext: 'zip', mode: 'combine', keywords: ['add to zip', 'archive', 'bundle'],   // i18n-ignore: group is an id (groupLabel)
-    options: [{ key: 'zipName', type: 'text', get label() { return tr('convert.opt.zip_name'); }, value: 'files', placeholder: 'files' }],
-    run: async (files, o = {}) => [{ name: `${String(o.zipName || 'files').trim().replace(/\.zip$/i, '').replace(/[\\/:*?"<>|]+/g, '_') || 'files'}.zip`, blob: await zipFiles(files) }] },
+    options: [OUTPUT, { key: 'zipName', type: 'text', get label() { return tr('convert.opt.zip_name'); }, value: 'files', placeholder: 'files' }],
+    run: async (files, o = {}) => [{ name: o.output === 'each' && files.length === 1 ? `${base(files[0].name)}.zip` : `${String(o.zipName || 'files').trim().replace(/\.zip$/i, '').replace(/[\\/:*?"<>|]+/g, '_') || 'files'}.zip`, blob: await zipFiles(files) }] },
   ...RAW,   // camera RAW photos (core/raw.js)
   ...HEIC,   // HEIC and HEIF photos (core/heic.js)
   ...MEDIA_MORE,   // OGG, Opus, FLAC, M4A, GIF to MP4, AVIF (core/media-more.js)

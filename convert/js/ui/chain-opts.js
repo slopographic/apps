@@ -2,7 +2,8 @@
  * "Step 1 · SIE → CSV", with that step's own options from the catalog (options.js draws them; values are the file's own,
  * kept per conversion like a one-step target's). A step in the middle has its Format fixed by the route, so that control is
  * left out. Last, "Also keep the in-between files" adds what the middle steps made to the results.
- *   routeOptionsBox({ kind, key, valuesOf(conv), prefix, open, onToggle, onChange(conv, values, final), keep, onKeep, cls, label })
+ *   routeOptionsBox({ kind, key, valuesOf(conv), prefix, open, onToggle, onChange(conv, values, final), keep, onKeep, cls, label, count })
+ *   count: the files on the route (One file / One per file needs two, core/each.js)
  *   control ids: cv-o-<prefix>s<step>-<key>, and cv-o-<prefix>keep */
 import { h } from './dom.js';
 import { tr } from '../core/i18n.js';
@@ -10,18 +11,19 @@ import { renderOptions, readOptions } from './options.js';
 import { changed } from './file-opts.js';
 import { stepsOf, kindsOf, stepLabel } from '../core/chain.js';
 import { CONVERSIONS } from '../core/catalog.js';
+import { shownSpecs } from '../core/each.js';
 
 /** The options a step shows: a middle step's Format is the route's. */
-export const stepSpecs = (step, last) => step.conv.options.filter((o) => last || o.key !== 'format');
+export const stepSpecs = (step, last, count = 2) => shownSpecs(step.conv.options, count).filter((o) => last || o.key !== 'format');
 
-export function routeOptionsBox({ kind, key, valuesOf, prefix, open = false, onToggle, onChange, keep = false, onKeep, cls = '', label = tr('convert.opts.options') }) {
+export function routeOptionsBox({ kind, key, valuesOf, prefix, open = false, onToggle, onChange, keep = false, onKeep, cls = '', label = tr('convert.opts.options'), count = 2 }) {
   const steps = stepsOf(key), lastVals = valuesOf(steps[steps.length - 1].conv);
   const kinds = kindsOf(kind, key, CONVERSIONS, lastVals) || [];
   const sum = h('span', { class: 'cv-file-opts-sum' });
   const vals = steps.map((s) => valuesOf(s.conv));
-  const paint = () => { sum.textContent = steps.map((s, i) => changed({ options: stepSpecs(s, i === steps.length - 1) }, vals[i])).filter(Boolean).join('; '); };
+  const paint = () => { sum.textContent = steps.map((s, i) => changed({ options: stepSpecs(s, i === steps.length - 1, count) }, vals[i])).filter(Boolean).join('; '); };
   const groups = steps.map((s, i) => {
-    const specs = stepSpecs(s, i === steps.length - 1), id = `cv-o-${prefix}s${i + 1}-h`;
+    const specs = stepSpecs(s, i === steps.length - 1, count), id = `cv-o-${prefix}s${i + 1}-h`;
     const body = h('div', { class: 'cv-opts-body' });
     if (specs.length) renderOptions(body, specs, vals[i], `${prefix}s${i + 1}-`);
     else body.append(h('p', { class: 'cv-hint' }, tr('convert.opts.no_step_opts')));

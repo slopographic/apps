@@ -1,5 +1,8 @@
 /* File convert, English: the conversions, their options and groups. Rules: shared/i18n/APPS-HOWTO.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
+  'convert.opt.output': 'Output',
+  'convert.opt.output_each': 'One per file',
+  'convert.opt.output_one': 'One file',
   'convert.opt.width_px': 'Width (px)',
   'convert.opt.width_px_hint': 'Leave blank to keep the original size. Height follows the proportions.',
   'convert.opt.height_px': 'Height (px)',

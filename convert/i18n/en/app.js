@@ -12,6 +12,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'convert.app.what_h': 'What it converts',
   'convert.app.what_p1': 'Images to PNG, JPG, WebP, BMP and ICO, and to PDF. Email messages to HTML, text and an attachments ZIP. Calendar files to CSV and JSON. XML to JSON. ZIP files unzipped, and any files zipped. PDF pages to images, and PDF merge and split. CSV to JSON, JSON to CSV, CSV to Excel. Markdown to HTML, HTML to text, Base64 and URL encoding, and line endings. Each converter also has its own page.',
   'convert.app.what_p2': 'Batches work: drop as many files as you like. Converted files download one at a time, or as one zip.',
+  'convert.frame.convert_all_n': 'Convert all ({n})',
   'convert.frame.convert_n': 'Convert {n} files',
   'convert.frame.convert_tip': 'Convert the files (Enter)',
   'convert.frame.converted_n': 'Converted ({n})',

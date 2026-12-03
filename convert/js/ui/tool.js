@@ -1,20 +1,20 @@
 /* The converter controller: the drop zone (always there; a fixed-height "Add more files" strip once there are files), the
  * file list, where every file has its own "Convert to" and its own Options (targets.js, file-row.js, file-opts.js), the
- * selection and its bulk bar (bulk.js), the batch run (each file with its own target and values), and results with one
- * download per file or a zip of all of them. The flow picture's target tile opens the first file's menu (the bulk bar's
+ * selection and its bulk bar (bulk.js), the batch run (each file with its own target and values; or one row, or the
+ * selected rows), and results with one download per file, a zip of the selected or of all of them (outputs.js). The flow picture's target tile opens the first file's menu (the bulk bar's
  * when rows are selected). setTarget(id) sets every file, or the selected ones; `target` is the one they share. A target can
  * be a route of several conversions ('sie-to-csv>csv-to-json', core/chain.js; tool-chain.js runs it). */
 import { conversionById, outKind } from '../core/catalog.js';
 import { KIND_LABEL, TEXT_KINDS, detectKind } from '../core/detect.js';
-import { writeZip } from '../io/zip.js';
-import { readHead, uniqueName, saveBlob } from '../io/files.js';
+import { readHead } from '../io/files.js';
 import { buildTool, firstVisit, relabelTool } from './markup.js';
 import { valuesOf, setValues } from './file-opts.js';
 import { ownTargets, resolve, sharedTargets, applyTarget, groupsFor, commonTarget, needsRefs, readRefs, targetFor, WITH } from './targets.js';
 import { installRoutes, runTool } from './tool-chain.js';
 import { isRoute, stepsOf, kindsOf } from '../core/chain.js';
-import { drawFiles, drawResults } from './list-view.js';
-import { frameTool } from './frame.js';
+import { drawFiles } from './list-view.js';
+import { installOutputs, wireOutputs } from './outputs.js';
+import { frameTool, runLabel } from './frame.js';
 import { tr, onLang } from '../core/i18n.js';
 
 let seq = 0, instances = 0;
@@ -58,10 +58,11 @@ export class ConvertTool {
     ui.flow.onTo(() => this.openMenu(), 'convert.tool.choose_format');
     ui.form.addEventListener('submit', (e) => { e.preventDefault(); this.run(); });
     ui.clear.addEventListener('click', () => this.clear());
-    ui.zip.addEventListener('click', () => this.zipAll());
+    wireOutputs(this);   // Download all, Download selected, Select all (outputs.js)
     ui.list.addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-remove]');
+      const b = e.target.closest('button[data-remove]'), r = e.target.closest('button[data-run]');
       if (b) this.remove(Number(b.dataset.remove));
+      if (r) this.runFiles(this.items.filter((i) => i.id === Number(r.dataset.run)));   // a row's own Convert
     });
     this.render();
     this.offLang = onLang(() => this.relabel());
@@ -224,6 +225,7 @@ export class ConvertTool {
     if (msg) msg.textContent = this.items.length ? tr('convert.tool.drop_more') : tr('convert.tool.drop');
     if (this.dropZone) this.dropZone.empty(!this.items.length);   // the preview in the drop zone is for an empty page
     ui.run.disabled = this.busy || !this.groups().length;
+    if (!this.side) ui.run.textContent = runLabel(this);   // "Convert all (10)" while rows are selected (frame.js)
     this.noteFor(cands);
     this.paintFlow();
     if (this.side) this.side.paint();
@@ -262,16 +264,11 @@ export class ConvertTool {
 
   setStatus(text) { this.ui.status.textContent = text; }
 
-  clearOutputs() {
-    for (const o of this.outputs) URL.revokeObjectURL(o.url);
-    this.outputs = [];
-    this.ui.outList.replaceChildren();
-    this.ui.results.hidden = true;
-    if (this.side) this.side.paint();
-  }
-
-  /** Converts every file with its own target: one run per conversion or route in use (tool-chain.js). */
+  /** Converts every file with its own target: one run per conversion or route in use (tool-chain.js). The results start
+   *  again; runFiles(items) (a row's Convert, Convert selected) converts only those and adds to them (outputs.js). */
   run() { return runTool(this); }
+  runFiles(items) { return items.length ? runTool(this, items) : Promise.resolve(); }
+  runSelected() { return this.runFiles(this.selected()); }
 
   summary(res) {
     const ok = res.outputs.length, bad = res.errors.reduce((n, e) => n + e.ids.length, 0);
@@ -284,14 +281,6 @@ export class ConvertTool {
   /** A language change: the drop zone's words (markup.js), the lists, the notes and the results in the new language. */
   relabel() { relabelTool(this); this.render(); this.renderResults(); }
 
-  renderResults() { drawResults(this.ui, this.outputs); if (this.side) this.side.paint(); }
-
-  async zipAll() {
-    if (!this.outputs.length) return;
-    this.setStatus(tr('convert.tool.zipping'));
-    const z = await writeZip(this.outputs.map((o) => ({ path: o.name, data: o.blob })));
-    saveBlob(z, 'slop-convert.zip');
-    this.setStatus(tr('convert.tool.zip_ready'));
-  }
 }
 installRoutes(ConvertTool);   // rowRoute, bulkRoute, routes (tool-chain.js)
+installOutputs(ConvertTool);   // clearOutputs, addOutputs, renderResults, the results' selection and zips (outputs.js)

@@ -4,7 +4,8 @@
  *   add_files        Slop Drive files, files on this site, or a text, through the tool's intake (as a drop)
  *   list_targets     what the files can become, with each conversion's options
  *   set_target       the format (a conversion id, a kind like png, or a route) and its options, for all files or some
- *   run_conversion   Convert: every file with its own target and options
+ *   run_conversion   Convert: every file with its own target and options; or only some files (by name or number in the
+ *                    list) or the selected rows, whose results are added to the list (a file converted again replaces its own)
  *   export_results   the converted files to Slop Drive and/or a download (one file or a zip); converts first if needed
  * state() lists the files, their targets and the results; the checkpoint puts the files and their choices back. */
 import { conversionById } from '../core/catalog.js';
@@ -22,10 +23,11 @@ const convOf = (t) => (isRoute(t) ? stepsOf(t).pop().conv : conversionById(t));
 const labelOf = (t) => { const c = convOf(t); return t === WITH ? 'goes with its model' : c ? (isRoute(t) ? `${c.label} (by way of ${stepsOf(t).length} steps)` : c.label) : 'none'; };   // i18n-ignore: for the assistant (API)
 const notBusy = (t) => { if (t.busy) throw new Error('A conversion is running; wait for it to finish'); return t; };
 
-/** The files a command works on: those named (a name or a part of it), else every file. */
+/** The files a command works on: those named (a name or a part of it, or the number in the list: 1 is the first), else every file. */
 function pick(t, names) {
   if (!names || !names.length) return t.active();
   return names.map((q) => {
+    if (/^\d+$/.test(String(q).trim()) && t.items[Number(q) - 1]) return t.items[Number(q) - 1];
     const s = String(q).toLowerCase(), it = t.items.find((i) => i.name.toLowerCase() === s) || t.items.find((i) => i.name.toLowerCase().includes(s));
     if (!it) throw new Error(`No file “${q}” in the list. The list has: ${t.items.map((i) => i.name).join(', ') || 'nothing'}.`);
     return it;
@@ -48,7 +50,7 @@ const optionInfo = (conv) => conv.options.filter((o) => o.type !== 'image' && o.
 
 /** What the results were made from: the files, their targets and options. */
 const sig = (t) => JSON.stringify(t.active().map((i) => [i.id, t.targetOf(i), i.opts || null]));
-async function convert(t) { await t.run(); t.outputs.sig = sig(t); }   // after the run: it forgets passwords
+async function convert(t, only = null) { await (only ? t.runFiles(only) : t.run()); t.outputs.sig = sig(t); }   // after the run: it forgets passwords
 
 const list = [];
 const add = C.aiAdder('cv', list);   // shared/commands/commands.js
@@ -115,14 +117,19 @@ add('set_target', 'Choose the format', [   // i18n-ignore: hidden assistant comm
   return `${set.map((i) => i.name).join(', ')} → ${labelOf(set[0].target)}` + (a.options ? ` with ${JSON.stringify(a.options)}` : '') + (skipped.length ? `. ${skipped.join(', ')} cannot become ${a.to} and kept their format` : '') + '.';
 }, { description: 'Choose what the files become, and that conversion\'s options. A format no single conversion makes goes by a route of several.' });   // i18n-ignore: for the assistant (API)
 
-add('run_conversion', 'Convert', [], async () => {   // i18n-ignore: hidden assistant command (API)
+add('run_conversion', 'Convert', [   // i18n-ignore: hidden assistant command (API)
+  { name: 'files', type: 'array', maxItems: 200, items: { type: 'string' }, description: 'only these files (names, or numbers in the list: 1 is the first); their results are added to the earlier ones' },   // i18n-ignore: for the assistant (API)
+  { name: 'selected', type: 'boolean', default: false, description: 'only the files selected in the list (like Convert selected)' },   // i18n-ignore: for the assistant (API)
+], async (a) => {
   const t = notBusy(tool());
   if (!t.groups().length) throw new Error('Nothing to convert: add_files first');
-  await convert(t);
+  const only = a.files && a.files.length ? pick(t, a.files) : a.selected ? t.selected() : null;
+  if (only && !only.length) throw new Error('No file is selected: select rows, name the files, or convert all');   // i18n-ignore: for the assistant (API)
+  await convert(t, only);
   const bad = t.items.filter((i) => i.error);
   if (!t.outputs.length) throw new Error(bad.length ? `${bad[0].name}: ${bad[0].error}` : 'Nothing was converted');   // i18n-ignore: for the assistant (API)
   return `${plural(t.outputs.length, 'file')} ready: ${t.outputs.slice(0, 10).map((o) => `${o.name} (${o.blob.size} bytes)`).join(', ')}` + (bad.length ? `. ${bad.length} could not be converted (${bad[0].name}: ${bad[0].error})` : '') + '. Use export_results to keep them.';
-}, { description: 'Convert every file with its own format and options. The results stay on the page until exported.' });   // i18n-ignore: for the assistant (API)
+}, { description: 'Convert every file with its own format and options (all of them, only some by name or number, or the selected rows). The results stay on the page until exported. "One per file" for Images to PDF or Add to ZIP is the option output: "each".' });   // i18n-ignore: for the assistant (API)
 
 add('export_results', 'Export the results', [   // i18n-ignore: hidden assistant command (API)
   { name: 'to', type: 'enum', options: [['drive', 'Slop Drive'], ['download', 'a download'], ['both', 'both']], default: 'drive' },   // i18n-ignore: for the assistant (API)
@@ -152,7 +159,7 @@ function state() {
     app: 'File convert', busy: t.busy, page: t.only || 'all conversions', startsOn: t.defaultTarget || null,   // i18n-ignore: for the assistant (API)
     files: t.items.slice(0, 60).map((i) => {
       const key = t.targetOf(i), conv = convOf(key);
-      return { name: i.name, kind: i.kind, bytes: i.size, target: key || null, makes: conv ? conv.ext || 'file' : null, options: conv ? shown(conv, valuesOf(i, conv)) : undefined, error: i.error || undefined };
+      return { name: i.name, kind: i.kind, bytes: i.size, selected: !!i.selected || undefined, target: key || null, makes: conv ? conv.ext || 'file' : null, options: conv ? shown(conv, valuesOf(i, conv)) : undefined, error: i.error || undefined };
     }),
     total: t.items.length,
     results: t.outputs.slice(0, 60).map((o) => ({ name: o.name, bytes: o.blob.size })),

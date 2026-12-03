@@ -1,5 +1,8 @@
 /* File convert, Swedish: the conversions, their options and groups. Rules: shared/i18n/APPS-HOWTO.md. */
 window.SlopI18n && window.SlopI18n.add('sv', {
+  'convert.opt.output': 'Resultat',
+  'convert.opt.output_each': 'En per fil',
+  'convert.opt.output_one': 'En fil',
   'convert.opt.width_px': 'Bredd (px)',
   'convert.opt.width_px_hint': 'Lämna tomt för att behålla originalstorleken. Höjden följer proportionerna.',
   'convert.opt.height_px': 'Höjd (px)',
