@@ -108,7 +108,7 @@
       cmd('pages.crop', t('pdf.cmd.pages_crop'), G.pages, [], function () { A.openCrop(grid() ? O.selected() : [Ed.pid]); }, has, { keywords: ['crop', 'trim', 'cut', 'margins', 'cropbox', 'page size'] }),
       cmd('pages.autoCrop', t('pdf.cmd.pages_autocrop'), G.pages, [], function () { A.autoCrop(grid() && O.sel.size ? O.selected() : null); }, has, { keywords: ['crop', 'trim', 'white', 'margins', 'auto'] }),
       cmd('pages.cropReset', t('pdf.cmd.pages_crop_reset'), G.pages, [], function () { A.resetCrop(grid() ? (O.sel.size ? O.selected() : pageIds()) : [Ed.pid]); }, function () { return E.state.pages.some(function (p) { return !!p.crop; }); }, { keywords: ['crop', 'uncrop', 'restore', 'cropbox'] }),
-      cmd('crop.apply', t('pdf.crop.apply'), G.pages, ['Enter'], function () { SP.crop.apply(); }, function () { return cropOpen() && quiet(); }, { hidden: true }),
+      cmd('crop.apply', t('pdf.crop.apply'), G.pages, ['Enter'], function () { SP.crop.apply(); }, function () { var a = document.activeElement; return cropOpen() && quiet() && !(a && a.closest && a.closest('button, a')); }, { hidden: true }),   // a focused button takes its own Enter
       cmd('crop.cancel', t('menu.cancel'), G.pages, ['Escape'], function () { SP.crop.cancel(); }, function () { return cropOpen() && noMenu(); }, { hidden: true }),
       cmd('redact.panel', t('pdf.cmd.redact_panel'), G.redact, [], function () { A.setTool('redact'); }, has, { keywords: ['remove', 'black out', 'censor', 'privacy', 'gdpr'] }),
       cmd('redact.apply', t('pdf.cmd.redact_apply'), G.redact, [], function () { A.applyRedactions(); }, function () { return SP.redact.pending().length > 0; }),

@@ -31,7 +31,7 @@
     var bg = E.baseGeom(p), R = E.rotation(p);
     st = { pid: p.id, sig: sigOf(p), cropKey: E.cropKey(p), R: R, W: bg.W, H: bg.H, vs: M.viewSize(R, bg.W, bg.H), s: 1 };
     st.rect = keep || K.viewRect(p);
-    st.el = h('div', { class: 'crop-stage', 'data-touch-surface': '', role: 'application', 'aria-label': t('pdf.crop.stage_aria') });
+    st.el = h('div', { class: 'crop-stage', 'data-touch-surface': '', role: 'application', tabindex: '-1', 'aria-label': t('pdf.crop.stage_aria') });
     st.canvas = h('canvas', { class: 'crop-raster' });
     st.svg = U.s('svg', { class: 'crop-annots', preserveAspectRatio: 'none', 'aria-hidden': 'true', viewBox: '0 0 ' + bg.W + ' ' + bg.H });
     st.inner = U.s('svg', { preserveAspectRatio: 'none', overflow: 'visible' });
@@ -51,6 +51,9 @@
     paintAnnots(p);
     layout();
     raster(p, st);
+    // the focus leaves the button that opened Crop, so Enter crops (ui/commands.js) instead of pressing that button again
+    var a = document.activeElement;
+    if (!a || !a.closest || !a.closest('#props, .sf-sheet, input, select, textarea')) try { st.el.focus({ preventScroll: true }); } catch (e) { /* not focusable yet */ }
     changed();
   };
   G.close = function (quiet) {
@@ -117,6 +120,7 @@
     var hd = e.target.closest && e.target.closest('.crop-h'), inBox = e.target.closest && e.target.closest('.crop-box');
     if (!hd && !(e.target.closest('.crop-sheet') || e.target === st.el)) return;   // a press beside the page starts a box at its edge
     e.preventDefault();
+    try { st.el.focus({ preventScroll: true }); } catch (er) { /* the press still drags */ }
     // in the box it moves; the whole page (no crop yet) cannot move, so a drag there draws a new box
     var k = hd ? hd.dataset.h : inBox && !M.isFull(st.rect, st.vs.w, st.vs.h) ? 'move' : 'new', r0 = Object.assign({}, st.rect), q0 = pt(e), mine = st, moved = false;
     try { st.el.setPointerCapture(e.pointerId); } catch (er) { /* a synthetic event has no pointer to capture */ }

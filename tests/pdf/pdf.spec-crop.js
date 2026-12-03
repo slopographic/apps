@@ -222,10 +222,16 @@
       const C = PT.win.SlopCmd;
       for (const id of ['pages.crop', 'pages.autoCrop', 'pages.cropReset', 'panel.crop']) expect(!!C.get(id)).toBe(true);
       PT.A.openPage(PT.E.state.pages[0].id);
-      PT.win.document.querySelector('#ctxPage [data-act="crop"]').click();
+      const btn = PT.win.document.querySelector('#ctxPage [data-act="crop"]');
+      btn.focus(); btn.click();
       await waitFor(() => K().isOpen(), { timeout: 5000 });
       expect(PT.A.tool).toBe('crop');
-      K().cancel();
+      // the focus left the toolbar button, so Enter crops (and does not press that button again)
+      expect(PT.win.document.activeElement === btn).toBe(false);
+      K().stage.setRect({ x: 5, y: 5, w: 100, h: 100 });
+      key('Enter');
+      await waitFor(() => !K().isOpen(), { timeout: 5000 });
+      nearBox(PT.E.state.pages[0].crop, { x: 5, y: 5, w: 100, h: 100 }, 0.01);
       await PT.boot('?tool=crop');
       expect(PT.A.tool).toBe('crop');
       expect(PT.win.document.querySelector('.rail-b[data-tool="crop"]').getAttribute('aria-selected')).toBe('true');
