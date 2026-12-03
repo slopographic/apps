@@ -78,4 +78,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'convert.tool.zip_all': '全部下载为 zip',
   'convert.tool.zip_ready': 'Zip 已就绪。',
   'convert.tool.zipping': '正在打包 zip…',
+  'convert.bulk.run_sel': '转换所选（{n}）',
+  'convert.row.convert_now': '立即转换 {name}',
+  'convert.tool.dl_sel_one': '下载所选（1）',
+  'convert.tool.zip_sel': '下载所选（{n}）为 zip',
 });

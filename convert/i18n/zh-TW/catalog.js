@@ -111,4 +111,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'convert.cat.other': '其他',
   'convert.cat.text_code': '文字與程式碼',
   'convert.cat.maps_and_gps': '地圖與 GPS',
+  'convert.opt.output': '輸出',
+  'convert.opt.output_one': '一個檔案',
+  'convert.opt.output_each': '每個檔案一個',
 });

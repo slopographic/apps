@@ -111,4 +111,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'convert.cat.other': 'Overig',
   'convert.cat.text_code': 'Tekst en code',
   'convert.cat.maps_and_gps': 'Kaarten en gps',
+  'convert.opt.output': 'Uitvoer',
+  'convert.opt.output_one': 'Eén bestand',
+  'convert.opt.output_each': 'Eén per bestand',
 });

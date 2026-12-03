@@ -78,4 +78,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'convert.tool.zip_all': 'すべてを ZIP でダウンロード',
   'convert.tool.zip_ready': 'ZIP の準備ができました。',
   'convert.tool.zipping': 'ZIP にまとめています…',
+  'convert.bulk.run_sel': '選択を変換（{n}）',
+  'convert.row.convert_now': '{name} を今すぐ変換',
+  'convert.tool.dl_sel_one': '選択をダウンロード（1）',
+  'convert.tool.zip_sel': '選択（{n}）を ZIP でダウンロード',
 });

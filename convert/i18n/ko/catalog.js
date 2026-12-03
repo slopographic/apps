@@ -111,4 +111,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'convert.cat.other': '기타',
   'convert.cat.text_code': '텍스트와 코드',
   'convert.cat.maps_and_gps': '지도와 GPS',
+  'convert.opt.output': '출력',
+  'convert.opt.output_one': '파일 하나로',
+  'convert.opt.output_each': '파일마다 하나씩',
 });

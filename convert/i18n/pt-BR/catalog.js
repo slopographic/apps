@@ -111,4 +111,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'convert.cat.other': 'Outros',
   'convert.cat.text_code': 'Texto e código',
   'convert.cat.maps_and_gps': 'Mapas e GPS',
+  'convert.opt.output': 'Saída',
+  'convert.opt.output_one': 'Um arquivo',
+  'convert.opt.output_each': 'Um por arquivo',
 });

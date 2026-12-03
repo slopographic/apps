@@ -111,4 +111,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'convert.cat.other': 'その他',
   'convert.cat.text_code': 'テキストとコード',
   'convert.cat.maps_and_gps': '地図と GPS',
+  'convert.opt.output': '出力',
+  'convert.opt.output_one': '1 つのファイル',
+  'convert.opt.output_each': 'ファイルごとに 1 つ',
 });

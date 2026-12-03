@@ -90,4 +90,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'convert.tool.zip_all': 'Скачать всё архивом ZIP',
   'convert.tool.zip_ready': 'Архив ZIP готов.',
   'convert.tool.zipping': 'Упаковываем архив ZIP…',
+  'convert.bulk.run_sel': 'Преобразовать выбранные ({n})',
+  'convert.row.convert_now': 'Преобразовать {name} сейчас',
+  'convert.tool.dl_sel_one': 'Скачать выбранный (1)',
+  'convert.tool.zip_sel': 'Скачать выбранные ({n}) архивом ZIP',
 });
