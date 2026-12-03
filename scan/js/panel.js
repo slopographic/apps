@@ -1,8 +1,9 @@
 /* Slop Scan: the right panel (shared/frame/panel.js, the suite's rule; a bottom sheet on phones whose foot always shows).
  * The page shown: its look (five styles), brightness and contrast, Apply to all pages. The PDF: its name, the page size
  * (Auto, A4, Letter), the margins, the JPEG quality with the size to expect, turning pages upright by themselves, and
- * searchable text (OCR). At its foot: Download PDF (the main button), Open in Slop PDF, Save pages as pictures, Open in…
- * (with Save to Slop Drive). Classic script; window.SlopScan.panel: mount(el), paint(), redraw(). */
+ * searchable text (OCR). At its foot: Download PDF (the main button), One PDF per page (receipts: a PDF per photo, in a
+ * ZIP), Open in Slop PDF, Save pages as pictures, Open in… (with Save to Slop Drive); on a phone One PDF per page is the
+ * first item of More. Classic script; window.SlopScan.panel: mount(el), paint(), redraw(). */
 (function (g) {
   'use strict';
   const S = g.SlopScan, F = () => S.filters, P = () => S.page;
@@ -120,7 +121,9 @@
     if (!side) return;
     const IO = S.io, n = S.pages.size(), none = !n || !!busy, fr = S.app && S.app.frame(), phone = !!(fr && fr.isPhone());
     const make = { id: 'sc-make', label: n && !phone ? t('scan.panel.make', { n }) : t('scan.panel.make_none'), primary: true, disabled: none, run: () => run((say) => IO.downloadPdf(say), true) };
-    const acts = phone ? [make, { id: 'sc-more', label: t('scan.panel.more'), disabled: none, menu: () => more(IO) }] : [make,
+    const each = () => run((say) => IO.downloadEach(say), true);
+    const acts = phone ? [make, { id: 'sc-more', label: t('scan.panel.more'), disabled: none, menu: () => [{ label: t('scan.panel.make_each'), act: each }, ...more(IO)] }] : [make,
+      { id: 'sc-make-each', label: t('scan.panel.make_each'), disabled: none, run: each },
       { id: 'sc-to-pdf', label: t('scan.panel.to_pdf', { app: g.slopAppName ? g.slopAppName('pdf') : 'Slop PDF' }), disabled: none, run: () => run((say) => IO.toPdfEditor(say), true) },
       { id: 'sc-images', label: t('scan.panel.images'), disabled: none, menu: () => more(IO).slice(1, 4) },
       { id: 'sc-openin', label: t('scan.panel.open_in'), disabled: none, menu: () => IO.openInItems() }];

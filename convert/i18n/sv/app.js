@@ -12,6 +12,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'convert.app.what_h': 'Det här kan konverteras',
   'convert.app.what_p1': 'Bilder till PNG, JPG, WebP, BMP och ICO, och till PDF. E-postmeddelanden till HTML, text och en ZIP med bilagorna. Kalenderfiler till CSV och JSON. XML till JSON. ZIP-filer packas upp, och alla slags filer packas till zip. PDF-sidor till bilder, och sammanfoga och dela upp PDF:er. CSV till JSON, JSON till CSV, CSV till Excel. Markdown till HTML, HTML till text, Base64- och URL-kodning, och radslut. Varje konverterare har också en egen sida.',
   'convert.app.what_p2': 'Flera filer på en gång går bra: släpp så många du vill. De konverterade filerna laddas ned en i taget, eller som en zip.',
+  'convert.frame.convert_all_n': 'Konvertera alla ({n})',
   'convert.frame.convert_n': 'Konvertera {n} filer',
   'convert.frame.convert_tip': 'Konvertera filerna (Enter)',
   'convert.frame.converted_n': 'Konverterade ({n})',

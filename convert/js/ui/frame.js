@@ -4,7 +4,9 @@
  * whose closed state still shows Convert; "Results" opens the whole sheet. A compact tool (the Convert dialog of another
  * app) keeps its one column. Convert stays the form's submit button (its `form` attribute), so Enter and the tests that
  * press it work as before.
- *   const fr = frameTool(tool)   after buildTool; fr.paint() after every render and every result */
+ *   const fr = frameTool(tool)   after buildTool; fr.paint() after every render and every result
+ *   runLabel(tool)               Convert's words: "Convert 3 files", or "Convert all (10)" while rows are selected (it
+ *                                ignores the selection; Convert selected is in the bulk bar) */
 import { h } from './dom.js';
 import { tr } from '../core/i18n.js';
 import '../../../shared/ui/sheet.js';          // window.SlopSheet: the phone sheet
@@ -42,11 +44,16 @@ export function frameTool(tool) {
         out ? { key: 'res', title: tr('convert.frame.converted_n', { n: out }), body: ui.results } : null,
       ]);
     }
-    const groups = tool.groups(), files = groups.reduce((s, g) => s + g.items.length, 0);
     panel.footer([
-      { el: ui.run, primary: true, label: files > 1 ? tr('convert.frame.convert_n', { n: files }) : tr('convert.tool.convert'), title: tr('convert.frame.convert_tip') },
+      { el: ui.run, primary: true, label: runLabel(tool), title: tr('convert.frame.convert_tip') },
       { el: ui.clear, disabled: !n },
     ], { more: out ? tr('convert.frame.results') : tr('convert.frame.details') });
   }
   return { frame: fr, panel, paint, view, side };
+}
+
+export function runLabel(tool) {
+  const files = tool.groups().reduce((s, g) => s + g.items.length, 0);
+  if (files && tool.selected().length) return tr('convert.frame.convert_all_n', { n: files });
+  return files > 1 && tool.side ? tr('convert.frame.convert_n', { n: files }) : tr('convert.tool.convert');
 }

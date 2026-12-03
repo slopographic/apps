@@ -1,8 +1,8 @@
 /* The conversion catalogue. Each entry says which file kinds it takes ('*' = any), its options, and a
  * run(files, options) that returns [{ name, blob }]. mode 'each' runs once per file, 'combine' once for
  * all files together. Pure orchestration: the work is done by the modules it imports. */
-import { convertImage, imageForPdf } from './image.js';
-import { imagesToPdf } from './pdf-images.js';
+import { convertImage } from './image.js';
+import { IMAGES_TO_PDF, IMAGE } from './images-pdf.js';   // Images to PDF, with Find the document and crop (Slop Scan's code)
 import { pdfToImages } from './pdf-raster.js';
 import { pdfToHtml } from './pdf-html.js';
 import { pdfToDocx, pdfToXlsx } from '../../../shared/convert/pdf-office.js';
@@ -31,15 +31,14 @@ import { PDF_EXTRA } from './pdf-extra.js';
 import { PDF_LOCK } from './pdf-lock.js';
 import { TEXT_MORE, TO_UTF8, DELIM } from './text-more.js';
 import { MEDIA_GEO } from './media-geo.js';
-import { KEYWORDS } from './keywords.js';
-import { CHAIN_FLAGS } from './chain-flags.js';
+import { KEYWORDS } from './keywords.js'; import { CHAIN_FLAGS } from './chain-flags.js';
+import { OUTPUT } from './each.js';   // One file or One per file (Images to PDF, Add to ZIP)
 import { register } from '../../../shared/ops/registry.js';
 import { tr } from './i18n.js';
 
 /** A select option [value, label] whose label follows the language (labels and hints of the entries are getters too). */
 const ch = (v, label) => Object.defineProperty([v], 1, { get: label, enumerable: true });
 
-const IMAGE = ['png', 'jpg', 'webp', 'bmp', 'gif', 'svg', 'avif', 'ico'];
 const SIZE = [
   { key: 'width', type: 'number', get label() { return tr('convert.opt.width_px'); }, min: 1, max: 10000, get hint() { return tr('convert.opt.width_px_hint'); } },
   { key: 'height', type: 'number', get label() { return tr('convert.opt.height_px'); }, min: 1, max: 10000 },
@@ -129,15 +128,7 @@ export const CONVERSIONS = [
   { id: 'to-webp', get label() { return tr('convert.conv.to_webp'); }, group: 'Images', from: ['png', 'jpg', 'bmp', 'gif', 'svg', 'avif', 'ico'], ext: 'webp', mode: 'each', options: [...SIZE, QUALITY], run: imageTo('webp') },   // i18n-ignore: group is an id (groupLabel)
   { id: 'to-bmp', get label() { return tr('convert.conv.to_bmp'); }, group: 'Images', from: ['png', 'jpg', 'webp', 'gif', 'svg', 'avif', 'ico'], ext: 'bmp', mode: 'each', options: [...SIZE, BACKGROUND], run: imageTo('bmp') },   // i18n-ignore: group is an id (groupLabel)
   { id: 'to-ico', get label() { return tr('convert.conv.to_ico'); }, group: 'Images', from: IMAGE, ext: 'ico', mode: 'each', options: [{ key: 'icoSize', type: 'select', get label() { return tr('convert.opt.icon_size'); }, value: 256, options: [[16, '16 × 16'], [32, '32 × 32'], [48, '48 × 48'], [64, '64 × 64'], [128, '128 × 128'], [256, '256 × 256']] }, BACKGROUND], run: imageTo('ico') },   // i18n-ignore: group is an id (groupLabel)
-  { id: 'images-to-pdf', get label() { return tr('convert.conv.images_to_pdf'); }, group: 'PDF', from: IMAGE, ext: 'pdf', mode: 'combine', options: [   // i18n-ignore: group is an id (groupLabel)
-    { key: 'page', type: 'select', get label() { return tr('convert.opt.page_size'); }, value: 'a4', options: [['a4', 'A4'], ch('letter', () => tr('convert.opt.page_letter')), ch('fit', () => tr('convert.opt.page_fit'))] },
-    { key: 'margin', type: 'select', get label() { return tr('convert.opt.margin'); }, value: 36, options: [ch(0, () => tr('convert.opt.margin_none')), ch(18, () => tr('convert.opt.margin_small')), ch(36, () => tr('convert.opt.margin_normal'))] },
-  ], run: async (files, o) => {
-    const items = [];
-    for (const f of files) items.push(await imageForPdf(f.file, f.kind));
-    const bytes = await imagesToPdf(items, { page: o.page, margin: Number(o.margin) });
-    return [{ name: files.length === 1 ? `${base(files[0].name)}.pdf` : 'images.pdf', blob: new Blob([bytes], { type: 'application/pdf' }) }];
-  } },
+  IMAGES_TO_PDF,
   { id: 'pdf-to-images', get label() { return tr('convert.conv.pdf_to_images'); }, group: 'PDF', from: ['pdf'], ext: 'png', mode: 'each', options: [   // i18n-ignore: group is an id (groupLabel)
     { key: 'format', type: 'select', get label() { return tr('convert.opt.format'); }, value: 'png', options: [['png', 'PNG'], ['jpg', 'JPG']] },
     { key: 'pages', type: 'text', get label() { return tr('convert.opt.pages'); }, get placeholder() { return tr('convert.opt.pages_ph'); }, get hint() { return tr('convert.opt.pages_hint'); } },
@@ -259,8 +250,8 @@ export const CONVERSIONS = [
   ...FINANCE,
   { id: 'unzip', get label() { return tr('convert.conv.unzip'); }, group: 'Archives', from: ['zip'], mode: 'each', options: [], run: async (files) => unzipEntries(files[0].file) },   // i18n-ignore: group is an id (groupLabel)
   { id: 'zip-files', get label() { return tr('convert.conv.zip_files'); }, group: 'Archives', from: ['*'], ext: 'zip', mode: 'combine', keywords: ['add to zip', 'archive', 'bundle'],   // i18n-ignore: group is an id (groupLabel)
-    options: [{ key: 'zipName', type: 'text', get label() { return tr('convert.opt.zip_name'); }, value: 'files', placeholder: 'files' }],
-    run: async (files, o = {}) => [{ name: `${String(o.zipName || 'files').trim().replace(/\.zip$/i, '').replace(/[\\/:*?"<>|]+/g, '_') || 'files'}.zip`, blob: await zipFiles(files) }] },
+    options: [OUTPUT, { key: 'zipName', type: 'text', get label() { return tr('convert.opt.zip_name'); }, value: 'files', placeholder: 'files' }],
+    run: async (files, o = {}) => [{ name: o.output === 'each' && files.length === 1 ? `${base(files[0].name)}.zip` : `${String(o.zipName || 'files').trim().replace(/\.zip$/i, '').replace(/[\\/:*?"<>|]+/g, '_') || 'files'}.zip`, blob: await zipFiles(files) }] },
   ...RAW,   // camera RAW photos (core/raw.js)
   ...HEIC,   // HEIC and HEIF photos (core/heic.js)
   ...MEDIA_MORE,   // OGG, Opus, FLAC, M4A, GIF to MP4, AVIF (core/media-more.js)

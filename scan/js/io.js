@@ -2,8 +2,9 @@
  * capture), the picker, a drop, a paste, Slop Drive or another app; iPhone HEIC photos are read by the browser where it
  * can (Safari) and otherwise by the shared decoder (shared/heic/engine.js, asked for before its first download). Each photo
  * becomes a page with its corners found (js/render.js); a retake replaces the photo of one page (ctx.data.replace).
- * Out: the PDF (js/pdf.js) as a download, to Slop Drive, to Slop PDF or Open in… (SlopOuttake, the one builder), and the
- * pages as JPG or PNG files (one, or a ZIP). Classic script. */
+ * Out: the PDF (js/pdf.js) as a download, to Slop Drive, to Slop PDF or Open in… (SlopOuttake, the one builder), one PDF
+ * per page (receipts: each named after its photo; a ZIP of them), and the pages as JPG or PNG files (one, or a ZIP).
+ * Several photos sent at once by another app (File convert's "Adjust the crop", ?drive=<id>,<id>) come in as one batch. Classic script. */
 (function (g) {
   'use strict';
   const S = g.SlopScan, list = () => S.pages, R = () => S.render;
@@ -66,6 +67,27 @@
     made = { blob, name: pdfName(), key: k };
     return made;
   }
+  /** One PDF per page, in the document's settings, each named after its photo (page.eachNames): [{ name, blob }]. */
+  async function eachPdf(onProgress) {
+    const pages = list().all(), say = onProgress || (() => {});
+    if (!pages.length) throw new Error(t('scan.io.no_pages'));
+    const mod = await import(new URL('js/pdf.js', BASE).href), names = S.page.eachNames(pages.map((p) => p.name)), out = [];
+    for (let i = 0; i < pages.length; i++) {
+      const doc = Object.assign({}, list().doc, { name: names[i] });
+      const blob = await mod.build([pages[i]], doc, { onProgress: (j, n, step) => say(i, pages.length, step === 'save' ? 'page' : step), render: (p) => R().render(p, R().FULL), ocr: doc.ocr ? S.ocr : null });
+      out.push({ name: names[i], blob });
+    }
+    say(pages.length, pages.length, 'save');
+    return out;
+  }
+  /** One PDF per page as a download: the PDF itself for one page, else a ZIP named like the PDF. Resolves the name. */
+  async function downloadEach(onProgress) {
+    const files = await eachPdf(onProgress);
+    if (files.length === 1) { g.SlopUI.download(files[0].blob, files[0].name); return files[0].name; }
+    const name = pdfName().replace(/\.pdf$/, '') + '.zip', zip = await g.SlopZip.zip(files.map((f) => ({ name: f.name, data: f.blob, time: Date.now() })));
+    g.SlopUI.download(zip, name);
+    return name;
+  }
   async function downloadPdf(onProgress) { const r = await pdf(onProgress); g.SlopUI.download(r.blob, r.name); return r; }
   async function saveToDrive(onProgress) {
     const r = await pdf(onProgress), id = await g.SlopHub.put(r.blob, { name: r.name, from: 'scan' });
@@ -102,5 +124,5 @@
     }
     return S.page.estimate(out, q);
   }
-  S.io = { register, decode, read, take, camera, pick, pdf, downloadPdf, saveToDrive, toPdfEditor, openInItems, downloadImages, pageImage, estimate, isHeic, forget: () => { made = null; } };
+  S.io = { register, decode, read, take, camera, pick, pdf, eachPdf, downloadEach, downloadPdf, saveToDrive, toPdfEditor, openInItems, downloadImages, pageImage, estimate, isHeic, forget: () => { made = null; } };
 })(window);

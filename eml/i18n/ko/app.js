@@ -74,4 +74,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'eml.err.start': 'Slop EML을 시작할 수 없습니다: {error}',
   'eml.err.no_atts_one': '이 메시지에는 첨부 파일이 없습니다.',
   'eml.err.no_atts': '이 메시지들에는 첨부 파일이 없습니다.',
+  'eml.cmd.attconvert': '첨부 파일 변환…',
+  'eml.cmd.attpdf': '첨부 파일을 PDF로 저장',
 });

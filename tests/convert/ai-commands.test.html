@@ -9,7 +9,7 @@
   <script>
   // Covers: convert/js/ui/ai-commands.js, convert/js/ui/mount.js, convert/index.html
   // The hub page loads SlopCmd; prepare() imports the commands. new_conversion, add_files (a text and a Slop Drive
-  // picture), list_targets, set_target with options, run_conversion and export_results drive the page's ConvertTool;
+  // picture), list_targets, set_target with options, run_conversion (all, some files, the selected) and export_results drive the page's ConvertTool;
   // state() lists the files and the checkpoint puts their choices back.
   const { describe, it, expect, waitFor } = SlopTest;
   let W, C, T;
@@ -61,6 +61,20 @@
       const rec = (await window.SlopHub.list()).find((x) => x.name === 'dot-ai-test.jpg');
       expect(!!rec).toBe(true);
       expect((await window.SlopHub.get(rec.id)).blob.type).toBe('image/jpeg');
+    }, { timeout: 60000 });
+
+    it('run_conversion of one file (by number) or the selected rows adds to the results, replacing that file\'s own', async () => {
+      const before = T.outputs.map((o) => o.name).sort();
+      await run('run_conversion', { files: ['1'] });
+      expect(T.outputs.map((o) => o.name).sort()).toEqual(before);   // people.json again: replaced, the JPG kept
+      const none = await C.exec('cv.ai.run-conversion', { selected: true });
+      expect(none.ok).toBe(false);
+      T.items[1].selected = true; T.render();
+      expect(C.state().files[1].selected).toBe(true);
+      const v = await run('run_conversion', { selected: true });
+      expect(v).toMatch(/dot-ai-test\.jpg/);
+      expect(T.outputs.length).toBe(2);
+      T.items[1].selected = false; T.render();
     }, { timeout: 60000 });
 
     it('the checkpoint puts the targets back; new_conversion clears the list', async () => {

@@ -94,7 +94,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'watermark.list.count_files#many': '{n} plików',
   'watermark.list.count_done': '{count} · ze znakiem wodnym: {done}',
   'watermark.list.then_here': '{problem} Potem pokaże się tutaj.',
-  'watermark.list.play': 'Odtwórz film, aby zobaczyÄ na nim znak wodny.',
+  'watermark.list.play': 'Odtwórz film, aby zobaczyć na nim znak wodny.',
   'watermark.list.cannot_show': 'Nie można pokaż {name} tutaj: {msg}',
   'watermark.group.portrait': 'Pionowe',
   'watermark.group.landscape': 'Poziome',

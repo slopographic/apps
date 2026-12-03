@@ -6,6 +6,8 @@ import { conversionById } from '../core/catalog.js';
 import { writeZip } from '../io/zip.js';
 import { saveBlob } from '../io/files.js';
 import { buildPreview, pickInputs } from './model.js';
+import { eachRun } from '../core/each.js';
+import { convertAll } from '../ui/run.js';
 import { buildRoutePreview, runRouteFull } from './chain.js';   // a route of several conversions
 import { createView } from './view.js';
 import { acceptsText, REVERSE, DEBOUNCE_MS } from './spec.js';
@@ -96,6 +98,7 @@ export class PreviewPanel {
     const { conv, items, opts, steps } = this.tool.previewState();
     if (!conv || !items.length) return [];
     if (steps) return runRouteFull(steps, items);
+    if (eachRun(conv, opts, items.length)) return (await convertAll(conv, items, opts)).outputs;   // One per file (core/each.js)
     return conv.run(pickInputs(conv, items).map(({ name, file, kind }) => ({ name, file, kind })), opts);
   }
 

@@ -3,7 +3,9 @@
  * type 'image' (an operation of the registry, shared/ops: Watermark's logo) is a picture chosen from the device, kept as a
  * data URL: a thumbnail and Remove beside the file field, and a bubbling 'change' once the picture is read.
  * type 'watermark' (Watermark's spec option) is a choice of My watermarks, the watermarks saved in any app
- * (shared/watermark/saved.js, loaded on first use): the chosen one's spec, as JSON, is the value. */
+ * (shared/watermark/saved.js, loaded on first use): the chosen one's spec, as JSON, is the value.
+ * A checkbox with `sets` ({ key: value }) sets those options of the same box when it is ticked (Images to PDF's Find the
+ * document and crop picks Fit), before the box reads its values. */
 import { h } from './dom.js';
 import { tr } from '../core/i18n.js';
 
@@ -21,6 +23,7 @@ export function renderOptions(container, specs, defaults = {}, prefix = '') {
     if (s.type === 'checkbox') {
       control = h('input', { type: 'checkbox', id, checked: !!value, 'aria-describedby': describe });
       wrap = h('div', { class: 'cv-opt cv-check' }, h('label', { for: id }, control, ' ', s.label), hint);
+      if (s.sets) control.addEventListener('change', () => { for (const [k, v] of control.checked ? Object.entries(s.sets) : []) { const o = container.querySelector(`#${CSS.escape(idOf(k, prefix))}`); if (o) o.value = String(v); } });
     } else if (s.type === 'select') {
       control = h('select', { id, 'aria-describedby': describe }, s.options.map(([v, l]) => h('option', { value: v, selected: String(v) === String(value) }, l)));
       wrap = h('div', { class: 'cv-opt' }, h('label', { for: id }, s.label), control, hint);

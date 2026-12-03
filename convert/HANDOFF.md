@@ -42,6 +42,22 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
   the catalog's `options` (one source), drawn by `options.js`; control ids are `cv-o-<file id>-<key>`.
 - **Bulk bar** (`bulk.js`): always there once there are files; Select all, and for the selected rows "N selected · Convert to ·
   Remove · Clear selection", plus "Options for the N selected" when they share a target (ids `cv-o-bulk-<key>`).
+- **One file or One per file** (`core/each.js`): a 'combine' conversion that has `OUTPUT` among its options (Images to PDF,
+  Add to ZIP) can run once per file (`output: 'each'`; default `'one'`, today's single output). The option is `multi`: shown
+  only with 2+ files on that conversion (`optionsBox`/`routeOptionsBox` `count`). `ui/run.js convertAll` and
+  `core/chain-run.js` honour it (a route ending in Images to PDF makes one PDF per original file); per file, Images to PDF
+  names each PDF after its picture and Add to ZIP each ZIP after its file. Not offered: Merge PDFs (one per file is the file
+  itself) and the 3D models (every model already gives its own output; 'combine' there only shares the companions). It is
+  an ordinary option, so the assistant's `set_target` takes `{"output": "each"}`; options are not in the URL (only `?to=`).
+- **Convert all, one row, the selected** (`tool-chain.js runTool(tool, only)`, `run.js scopeGroups`): Convert (the panel's
+  main button; "Convert all (N)" while rows are selected) runs every file and starts the results again. Each card with a
+  target has its own Convert (`[data-run]`, `tool.runFiles([item])`) and the bulk bar has "Convert selected (N)"
+  (`tool.runSelected()`); a combine conversion then takes only those files (with their companions). Their results are
+  added to the list (`ui/outputs.js addOutputs`): every output carries `src` (the ids it was made from) and replaces an
+  earlier output made from exactly the same files, so converting a file again replaces its result. The results have a
+  checkbox each (from two), Select all, "Download selected (N) as zip" (one selected downloads as itself) and Download all
+  as zip. The assistant's `run_conversion` takes `files` (names or list numbers) or `selected: true`.
+  Tests: `tests/convert/each.test.html`, `tests/node/convert-each.test.mjs`, the dialog and assistant tests.
 - There is no big picker and no hidden select any more. `tool.setTarget(id)` sets the selected files, or every file (and
   the files added later) when none is selected; `tool.target` is the one they share ('' when they differ) and
   `tool.targets()` what they could all become. A set fires `cv:target` (route.js writes `?to=`).
@@ -49,7 +65,7 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
 - The flow picture's target tile opens the bulk bar's menu when rows are selected, else the first file's menu.
 - Convert runs one group per conversion in use (`groupsFor`, `run.js runGroups`, each file with its own option values).
 - `available()` on a catalog entry hides a conversion this browser cannot do (To AVIF where the canvas cannot write AVIF).
-- Files: `mount-tool.js`, `tool.js`, `tool-chain.js`, `markup.js`, `targets.js`, `file-row.js`, `file-opts.js`, `bulk.js`, `list-view.js`, `focus.js`, `chain-row.js`, `chain-opts.js` (routes: see below).
+- Files: `mount-tool.js`, `tool.js`, `tool-chain.js`, `outputs.js`, `markup.js`, `targets.js`, `file-row.js`, `file-opts.js`, `bulk.js`, `list-view.js`, `focus.js`, `chain-row.js`, `chain-opts.js` (routes: see below).
   Tests: `tests/convert/cards.test.html` (strip, card options, 390 px light), `per-file.test.html`, `mount.test.html` (two tools,
   one dialog-sized), `tests/shared/menubutton.test.html`.
 
@@ -62,7 +78,7 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
 | To WebP | PNG, JPG, BMP, GIF, SVG | WebP, quality, size | Needs a browser that can write WebP (Safari may not). |
 | To BMP | PNG, JPG, WebP, GIF, SVG | 24-bit BMP, size, background | No transparency; files are large. |
 | To ICO | any image | single-size ICO (16 to 256 px) | PNG-compressed single image; one size per file. |
-| Images to PDF | PNG, JPG, WebP, BMP, GIF, SVG | one PDF | A4, Letter or fit; portrait; margins. PNG is flattened onto white. Upright JPEGs are embedded unchanged; EXIF-rotated JPEGs are redrawn upright. |
+| Images to PDF (`core/images-pdf.js`) | PNG, JPG, WebP, BMP, GIF, SVG | one PDF, or one per picture | A4, Letter or fit; portrait; margins. PNG is flattened onto white. Upright JPEGs are embedded unchanged; EXIF-rotated JPEGs are redrawn upright. Find the document and crop and the Look: see "Photos of receipts". |
 | PDF to images | PDF | PNG or JPG per page | Page range, 72/144/216 dpi. Password PDFs are refused. Pages are capped at about 40 megapixels. |
 | Merge PDFs | PDF (many) | one PDF | Encrypted PDFs must be unlocked first. |
 | Split PDF | PDF | one PDF with a range, or one per page (zip) | Encrypted PDFs must be unlocked first. |
@@ -125,6 +141,38 @@ detection, routes, deck text), `tests/convert/office.test.html` (a Word file fro
 a link, Swedish and Arabic, to PDF read back with pdf.js, HTML, Markdown, text, and the dialog in Slop Docs) and
 `tests/convert/office-pptx.test.html` (a deck written by Slop Slides' PPTX writer, to PDF, PNGs and text). The Arabic font is
 served from memory (`office-helpers.js`).
+
+## Photos of receipts: Find the document and crop (`core/images-pdf.js`, `core/doc-crop.js`, `ui/scan-fix.js`)
+
+Images to PDF's entry is `core/images-pdf.js` (`IMAGES_TO_PDF`, in the catalog where it was). Its options: One file / One
+per file, **Find the document and crop** (`crop`, a checkbox, off), **Look** (`look`: Original, Clean (greyscale), Black &
+white), Page size, Margin. With the crop on, each photo goes through Slop Scan's own code: the document is found on a
+400 px copy (`scan/js/core/detect.js`), cut out of the photo (at most 2400 px long) and made flat (`warp.js`), in the
+look (`filters.js`), by `scan/js/core/crop.js`. A photo with no document found with confidence is kept whole: the status
+line names it (the run's `info`, `convert.crop.kept`) and its card says so (`missNote`). Black and white pages are PNG,
+the rest JPEG at 90. Fit with the crop on gives each page the document's own shape at A4's width (A4's height across a
+wide one; `fitWidth`, an item's `ptW` in `pdf-images.js`), like Slop Scan's Auto; ticking the crop picks Fit (`sets` on the
+option, `ui/options.js`), A4 and Letter still put each receipt on a sheet. A Look other than Original works without the
+crop too (the whole photo cleaned). It works with One per file (a PDF per receipt) and in routes that end in Images to PDF
+(HEIC to PDF: the crop is step 2's option).
+
+- **Loading.** `doc-crop.js` adds the five scan scripts (classic, `scan/js/core/{geom,detect,warp,filters,crop}.js`) the
+  first time a file converts with the crop or a look; an ordinary Images to PDF loads none of it (checked in the test).
+- **Adjust the crop in Slop Scan** (`ui/scan-fix.js`): a button at the end of the Options of a file on Images to PDF (and
+  of the bulk bar's, for the selected files) and on the line of a photo kept whole. It sends the original photos through
+  Slop Drive together (`SlopOuttake.sendAll`, loading `shared/apps.js`, `hub.js` and `intake/outtake.js` where the page
+  lacks them) and Slop Scan opens on all of them (`?drive=<id>,<id>`), its corners found, ready to drag; there is no corner
+  editor in Convert.
+- **Not offered:** Turn upright (Slop Scan's `orient` cannot tell up from down, see scan/HANDOFF.md) and several receipts
+  in one photo (not reliable with this detector; scan/HANDOFF.md).
+- **Assistant:** `set_target` takes `{"crop": true, "page": "fit", "look": "gray"}`; `run_conversion` names the photos kept
+  whole; `state()` has `documentFound` per file; `adjust_crop` sends photos (default: the ones kept whole) to Slop Scan.
+- **No receipt-to-pdf page yet:** a converter page needs `seo.cv.<slug>.*` in all 17 SEO tables at once (one missing key
+  unpublishes that whole language, `tools/seo/lang.mjs`) and `convert.card.<slug>`/`_sum` in all 17 card tables.
+- Tests: `tests/node/receipt-crop.test.mjs` (crop.js on drawn receipts, the options, Fit's width) and
+  `tests/convert/receipts.test.html` (nothing of Scan loaded before; One per file gives a PDF per receipt in its shape;
+  the table photo named and kept; One file; B&W; A4; Adjust the crop sends one or the selected photos to Slop Drive and
+  opens Slop Scan; PNG → JPG → PDF; the assistant; 390 px). The photos: `tests/scan/receipt-photos.js`.
 
 ## Finance files
 

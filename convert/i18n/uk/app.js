@@ -29,4 +29,5 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'convert.run.i_of_n': 'Перетворення {i} з {n}…',
   'convert.run.step': 'Крок {step} з {steps}: {from} → {to}…',
   'convert.run.step_of_n': 'Крок {step} з {steps}: {from} → {to} ({i} з {n})…',
+  'convert.frame.convert_all_n': 'Перетворити всі ({n})',
 });

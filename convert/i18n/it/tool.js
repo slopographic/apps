@@ -82,4 +82,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'convert.tool.zip_all': 'Scarica tutto come zip',
   'convert.tool.zip_ready': 'Zip pronto.',
   'convert.tool.zipping': 'Creazione dello zip…',
+  'convert.bulk.run_sel': 'Converti selezionati ({n})',
+  'convert.row.convert_now': 'Converti {name} ora',
+  'convert.tool.dl_sel_one': 'Scarica selezionato (1)',
+  'convert.tool.zip_sel': 'Scarica selezionati ({n}) come zip',
 });

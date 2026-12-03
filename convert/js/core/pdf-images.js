@@ -7,7 +7,8 @@ export const PAGE_SIZES = { a4: [595.28, 841.89], letter: [612, 792] };
 const PX_TO_PT = 0.75; // 96 px per inch, 72 pt per inch
 
 /**
- * items: [{ bytes: Uint8Array, mime: 'image/jpeg' | 'image/png', width, height }] (pixels).
+ * items: [{ bytes: Uint8Array, mime: 'image/jpeg' | 'image/png', width, height, ptW? }] (pixels). ptW: the picture's width
+ * on a 'fit' page in points (a cropped receipt at A4's width, images-pdf.js); else 96 px per inch.
  * opts: { page: 'a4' | 'letter' | 'fit', margin: points }.
  * Returns Uint8Array of the PDF.
  */
@@ -20,7 +21,7 @@ export async function imagesToPdf(items, { page = 'a4', margin = 36 } = {}) {
   for (const it of items) {
     const img = it.mime === 'image/png' ? await doc.embedPng(it.bytes) : await doc.embedJpg(it.bytes);
     const m = Math.max(0, Number(margin) || 0);
-    const natW = it.width * PX_TO_PT, natH = it.height * PX_TO_PT;
+    const natW = it.ptW || it.width * PX_TO_PT, natH = it.ptW ? (it.ptW * it.height) / it.width : it.height * PX_TO_PT;
     let pw, ph;
     if (page === 'fit') { pw = natW + 2 * m; ph = natH + 2 * m; }
     else [pw, ph] = PAGE_SIZES[page] || PAGE_SIZES.a4;

@@ -78,4 +78,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'convert.tool.zip_all': '모두 zip으로 다운로드',
   'convert.tool.zip_ready': 'Zip 준비됨.',
   'convert.tool.zipping': 'Zip으로 묶는 중…',
+  'convert.bulk.run_sel': '선택한 파일 변환 ({n})',
+  'convert.row.convert_now': '{name} 지금 변환',
+  'convert.tool.dl_sel_one': '선택한 파일 다운로드 (1)',
+  'convert.tool.zip_sel': '선택한 파일 {n}개를 zip으로 다운로드',
 });

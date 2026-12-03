@@ -25,4 +25,5 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'convert.run.i_of_n': '正在转换第 {i} 个，共 {n} 个…',
   'convert.run.step': '第 {step} 步，共 {steps} 步：{from} → {to}…',
   'convert.run.step_of_n': '第 {step} 步，共 {steps} 步：{from} → {to}（第 {i} 个，共 {n} 个）…',
+  'convert.frame.convert_all_n': '全部转换（{n}）',
 });

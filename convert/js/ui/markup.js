@@ -27,8 +27,12 @@ export function buildTool(root, preset, { ns = 'cv', compact = false } = {}) {
   const status = h('p', { class: 'cv-status', id: id('status'), role: 'status' });
   const zip = h('button', { type: 'button', class: 'cv-btn', id: id('zip'), hidden: true, 'data-i18n': 'convert.tool.zip_all' }, tr('convert.tool.zip_all'));
   const outList = h('ul', { class: 'cv-out', id: id('out'), 'aria-label': tr('convert.tool.converted_files'), 'data-i18n-attr': 'aria-label:convert.tool.converted_files' });
+  // the results' selection (outputs.js): Select all, and Download selected (one file as itself, more as a zip)
+  const pickAll = h('input', { type: 'checkbox', class: 'cv-out-check', id: id('out-all') });
+  const pickBox = h('label', { class: 'cv-bulk-all cv-out-all', hidden: true }, pickAll, h('span', { 'data-i18n': 'ui.select_all' }, tr('ui.select_all')));
+  const zipSel = h('button', { type: 'button', class: 'cv-btn', id: id('zip-sel'), hidden: true });
   const results = h('section', { class: 'cv-results', 'aria-labelledby': id('res-h'), hidden: true },
-    h('div', { class: 'cv-res-head' }, h('h2', { id: id('res-h'), 'data-i18n': 'convert.tool.converted' }, tr('convert.tool.converted')), zip), outList);
+    h('div', { class: 'cv-res-head' }, h('h2', { id: id('res-h'), 'data-i18n': 'convert.tool.converted' }, tr('convert.tool.converted')), pickBox, zipSel, zip), outList);
   const picked = preset ? h('p', { class: 'cv-page-note' }, preset.note || '') : null;
   const flow = window.SlopFlow.create({ size: compact ? 'md' : 'lg' });
   const flowBox = h('div', { class: 'cv-flow' }, flow.el);
@@ -39,7 +43,7 @@ export function buildTool(root, preset, { ns = 'cv', compact = false } = {}) {
     drop, input,
     h('section', { class: 'cv-section', 'aria-label': tr('convert.tool.files'), 'data-i18n-attr': 'aria-label:convert.tool.files' }, bulk, list),
     form, status, results);
-  return { drop, input, list, bulk, note, run, clear, form, status, zip, outList, results, flow, flowBox };
+  return { drop, input, list, bulk, note, run, clear, form, status, zip, zipSel, pickAll, pickBox, outList, results, flow, flowBox };
 }
 
 /** What an empty page shows in the drop zone (SlopDrop's preview): the hub shows a CSV becoming an XLSX and offers a

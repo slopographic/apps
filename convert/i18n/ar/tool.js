@@ -99,4 +99,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'convert.tool.zip_all': 'تنزيل الكل كملف zip',
   'convert.tool.zip_ready': 'ملف zip جاهز.',
   'convert.tool.zipping': 'جارٍ إنشاء ملف zip…',
+  'convert.bulk.run_sel': 'تحويل المحدد ({n})',
+  'convert.row.convert_now': 'تحويل {name} الآن',
+  'convert.tool.dl_sel_one': 'تنزيل المحدد (1)',
+  'convert.tool.zip_sel': 'تنزيل المحدد ({n}) كملف zip',
 });

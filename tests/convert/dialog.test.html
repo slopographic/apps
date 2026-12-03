@@ -11,7 +11,7 @@
 <script src="../../vendor/pdf-lib/pdf-lib.min.js"></script>
 <script type="module">
 // Covers: shared/convert/dialog.js, shared/convert/dialog.css, shared/convert/load.js, shared/convert/provided.js,
-//   shared/convert/results.js, convert/js/core/pdf-extra.js, convert/js/ui/mount-tool.js
+//   shared/convert/results.js, convert/js/core/pdf-extra.js, convert/js/ui/mount-tool.js, convert/js/ui/outputs.js
 // The page loads no drop zone, no hub and no File convert stylesheet: the dialog brings what it needs (load.js).
 import { open, pdfMaker } from '../../shared/convert/dialog.js';
 const { describe, it, expect, waitFor } = SlopTest;
@@ -83,6 +83,25 @@ describe('Convert dialog', () => {
     runBtn(ctl).click();
     await waitFor(() => ctl.results().length === 1, { timeout: 60000 });
     expect(ctl.results()[0].name).toBe('merged.pdf');
+    ctl.close();
+    await closed();
+  }, { timeout: 90000 });
+
+  it('a row\'s own Convert works in the dialog: results add up, keep Save to Slop Drive, and can be selected', async () => {
+    const ctl = open({ files: [await samplePdf('First', 'a.pdf'), await samplePdf('Second', 'b.pdf')], target: 'pdf-to-text' });
+    await ctl.ready;
+    const runs = [...ctl.element.querySelectorAll('.cv-file .cv-file-run')];
+    expect(runs.length).toBe(2);
+    runs[1].click();
+    await waitFor(() => ctl.results().length === 1 && !ctl.tool.busy, { timeout: 60000 });
+    expect(ctl.results()[0].name).toBe('b.txt');
+    ctl.element.querySelector('.cv-file .cv-file-run').click();
+    await waitFor(() => ctl.results().length === 2 && !ctl.tool.busy, { timeout: 60000 });
+    expect(ctl.results().map((r) => r.name)).toEqual(['b.txt', 'a.txt']);
+    await waitFor(() => ctl.element.querySelectorAll('.cv-out-item .sl-cvt-save').length === 2, { timeout: 15000 });
+    ctl.element.querySelector('.cv-out-all input').click();
+    expect(ctl.tool.picked().length).toBe(2);
+    expect(ctl.element.querySelectorAll('.cv-out-item .sl-cvt-save').length).toBe(2);   // Select all draws no row again
     ctl.close();
     await closed();
   }, { timeout: 90000 });

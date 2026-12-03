@@ -6,7 +6,7 @@ export const KEYWORDS = {
   'video-to-gif': ['animation', 'animated'], 'frame-to-webp': ['still', 'screenshot', 'thumbnail'], 'frame-to-png': ['still', 'screenshot', 'thumbnail'],
   'frame-to-jpg': ['still', 'screenshot', 'thumbnail', 'jpeg'], 'to-wav': ['audio', 'sound', 'pcm'], 'to-mp3': ['audio', 'sound', 'music'],
   'to-png': ['picture', 'image', 'lossless'], 'to-jpg': ['jpeg', 'picture', 'photo', 'image'], 'to-webp': ['picture', 'image', 'web'],
-  'to-bmp': ['bitmap', 'picture', 'image'], 'to-ico': ['icon', 'favicon'], 'images-to-pdf': ['scan', 'combine', 'document'],
+  'to-bmp': ['bitmap', 'picture', 'image'], 'to-ico': ['icon', 'favicon'], 'images-to-pdf': ['scan', 'combine', 'document', 'receipt', 'crop'],
   'pdf-to-images': ['png', 'jpg', 'jpeg', 'picture', 'pages'], 'pdf-to-html': ['web', 'page'], 'pdf-to-docx': ['word', 'doc', 'edit'],
   'pdf-to-xlsx': ['excel', 'table', 'spreadsheet'], 'pdf-to-pptx': ['powerpoint', 'slides', 'presentation'], 'merge-pdf': ['combine', 'join'],
   'split-pdf': ['extract', 'pages'], 'csv-to-json': ['table'], 'json-to-csv': ['table', 'spreadsheet'], 'csv-to-xlsx': ['excel', 'spreadsheet'],

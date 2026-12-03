@@ -19,6 +19,7 @@
       { id: 'scan.camera', title: t('scan.cmd.camera'), group: t('menu.file'), keywords: ['photo', 'camera', 'scan', 'capture'], run: () => S.io.camera() },
       { id: 'scan.add', title: t('scan.cmd.add'), group: t('menu.file'), keywords: ['open', 'import', 'heic', 'jpg'], run: () => S.io.pick() },
       { id: 'scan.pdf', title: t('scan.cmd.pdf'), group: t('menu.file'), keys: ['Ctrl+Enter'], keywords: ['export', 'download', 'save'], when: has, run: () => S.panel.run((say) => S.io.downloadPdf(say), true) },
+      { id: 'scan.pdf-each', title: t('scan.cmd.pdf_each'), group: t('menu.file'), keywords: ['receipt', 'separate', 'zip', 'each'], when: has, run: () => S.panel.run((say) => S.io.downloadEach(say), true) },
       { id: 'scan.to-pdf', title: t('scan.cmd.to_pdf'), group: t('menu.file'), keywords: ['edit', 'sign', 'merge'], when: has, run: () => S.panel.run((say) => S.io.toPdfEditor(say), true) },
       { id: 'scan.drive', title: t('scan.cmd.drive'), group: t('menu.file'), when: has, run: () => S.panel.run((say) => S.io.saveToDrive(say), true) },
       { id: 'scan.jpg', title: t('scan.cmd.jpg'), group: t('menu.file'), keywords: ['image', 'picture', 'export'], when: has, run: () => S.panel.run(() => S.io.downloadImages('image/jpeg')) },
