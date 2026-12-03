@@ -12,7 +12,8 @@ ends in `SlopIntake.take(files, { source })`, runs one pipeline, and reaches the
 | `normalize.js` | `SlopIntake.normalize(input)` → `File[]` from a File, FileList, array, DataTransfer (drop), clipboard data (a paste, also `<img src="data:…">`), a Slop Drive record `{ id, name, type, blob }` (kept as `file.slopDrive`), a converted result `{ name, blob }`, a Blob, a data: URL, a launch file handle, or a Promise of these. `dataUrlFile`, `toFile`, `listOf`, `pool(items, n, fn)` (bounded pool). | yes |
 | `pipeline.js` | `SlopIntake.createPipeline(env)`: register / spec / take, the steps below. The page's side comes in as `env`. | yes |
 | `intake.js` | The page's one pipeline: the events, the first-use notice (shared/firstrun), the Add or New question (`SlopIntake.choose`, a SlopUI dialog `.si-choose`), the feedback (the drop zone's rows, else a toast). `register`, `take`, `on`, `view`, `accepts`, `acceptAttr`, and the old paste-only `attach`. | no |
-| `sources.js` | The adapters: paste (one listener per page), `pick`, `fromDrive`, `launch` (?drive= and launchQueue), `fromConvert`, `sample`, `dropTarget`. | no |
+| `sources.js` | The adapters: paste (one listener per page), `pick`, `fromDrive`, `launch` (?drive=, launchQueue and a browser extension's ?handoff=), `fromConvert`, `sample`, `dropTarget`. | no |
+| `handoff.js` | A file a browser extension hands over (below, "From a browser extension"): the message check and the exchange. ES module, loaded by `sources.js` only for a page opened with ?handoff=. | yes (Node tests) |
 | `outtake.js` | `SlopOuttake`: the one "Open in…" builder (after shared/hub.js; `SlopHub.openIn` and `SlopHub.sendMenuItems` are it). | no |
 
 Pages: `<script>` tags for rules, normalize, pipeline, intake, sources (in that order) where the page has files coming in;
@@ -73,7 +74,7 @@ may not load shared/intake keeps its old picker as the fallback, marked `intake-
 | a drop on a plain area (no zone UI) | `SlopIntake.dropTarget(el, { to, mode?(e), data?(e) })` | drop |
 | a paste | automatic: the first spec (paste ≠ false) that takes the file | paste |
 | Open from Slop Drive | `SlopIntake.fromDrive({ to, mode, title, accept })` | drive |
-| ?drive=<id> (another app's Send to… / Open in…), PWA `launchQueue` (manifest `file_handlers`) | `SlopIntake.launch({ to, mode })` once the app is ready | launch |
+| ?drive=<id> (another app's Send to… / Open in…), PWA `launchQueue` (manifest `file_handlers`), a browser extension's ?handoff=<token> | `SlopIntake.launch({ to, mode })` once the app is ready | launch |
 | the Convert dialog's results handed back | `SlopIntake.fromConvert(outputs, { to, mode })` | convert |
 | Try it with a sample | `SlopIntake.sample(files or fn, { to, mode })`, or the zone's `sample` option | sample |
 | code (tests, an app API) | `SlopIntake.take(files, { to })` | api |
@@ -101,6 +102,33 @@ chosen), so the browser never opens the file in place of the app. While the file
   browser but not taken.
 - An app needs no code for this. Use `SlopIntake.dropTarget(el, { to, data(e) })` only when a drop on one place should carry
   data (Slop Code saves a file dropped on a folder row into that folder). Test: `tests/intake/pagedrop.test.html`.
+
+## From a browser extension (handoff.js)
+
+The page capture extension (its own repository, page-capture; one build per site, made from a profile) has "Open in PDF
+editor" and "Open in image editor". They open this site's page (`/pdf/?tool=edit`, the photo editor) with
+`?handoff=<token>`, and the capture reaches the app's `SlopIntake.launch` like any launch: no code in the app. The names
+are neutral on purpose (a white-label build renames this site's words; the extension and the protocol have none).
+
+1. **The address.** The extension opens `<app page>?handoff=<token>`, the token 32 lower-case hex digits, new for each
+   hand-off. Its content script for this origin (declared in its manifest, `run_at: document_start`) reads the token
+   before the page's own scripts run. `sources.js` takes `handoff` out of the address as soon as it loads (the other
+   parameters and the hash stay), so a reload or a copied link asks for nothing, and loads `handoff.js` only then.
+2. **Ready.** When the app calls `SlopIntake.launch`, the page posts `{ type: 'handoff:ready', token }` to its own window
+   (`postMessage(…, location.origin)`) every 250 ms.
+3. **The answer.** The content script answers `{ type: 'handoff:wait', token }` at once (the page stops asking and waits up
+   to 3 minutes for the file), fetches the file from the extension, and posts `{ type: 'handoff:file', token, file }`
+   (a `File`) or `{ type: 'handoff:fail', token, reason }`. No answer within 4 s (no extension, an old link): nothing.
+4. **The check** (`check(e, win, token)`): the event's `source` is this very window (never a frame, an opener or another
+   tab) and its `origin` this origin; the data is a plain object with the address's token and one of the three types;
+   the file is a `File` of type `application/pdf`, `image/png` or `image/jpeg`, not empty and at most 512 MB. Anything
+   else is ignored, and only the first file is taken. Nothing is fetched: the file is the message. Its name is made safe
+   (no folders or control characters, at most 120 characters, the type's extension).
+5. **The take.** `launch` adds the file to what it takes (`source: 'launch'`, the caller's `to` and `mode`): Slop PDF opens
+   it in a new tab in the tool the address names (`?tool=edit`), PhotoSlop as a new document.
+
+Tests: `tests/node/intake-handoff.test.mjs` (the check, the name, the exchange on a stand-in window, the refusals and
+time-outs), `tests/intake/handoff.test.html` (the hook in `launch`, and the real Slop PDF and PhotoSlop receiving a capture).
 
 ## Extension points
 
