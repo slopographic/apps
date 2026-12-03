@@ -111,4 +111,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'convert.cat.other': '其他',
   'convert.cat.text_code': '文本和代码',
   'convert.cat.maps_and_gps': '地图和 GPS',
+  'convert.opt.output': '输出',
+  'convert.opt.output_one': '一个文件',
+  'convert.opt.output_each': '每个文件一个',
 });

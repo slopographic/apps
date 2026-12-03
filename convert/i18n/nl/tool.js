@@ -82,4 +82,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'convert.tool.zip_all': 'Alles downloaden als zip',
   'convert.tool.zip_ready': 'Zip klaar.',
   'convert.tool.zipping': 'Zip wordt gemaakt…',
+  'convert.bulk.run_sel': 'Geselecteerde converteren ({n})',
+  'convert.row.convert_now': '{name} nu converteren',
+  'convert.tool.dl_sel_one': 'Geselecteerde downloaden (1)',
+  'convert.tool.zip_sel': 'Geselecteerde ({n}) downloaden als zip',
 });

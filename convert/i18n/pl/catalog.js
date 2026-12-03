@@ -111,4 +111,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'convert.cat.other': 'Inne',
   'convert.cat.text_code': 'Tekst i kod',
   'convert.cat.maps_and_gps': 'Mapy i GPS',
+  'convert.opt.output': 'Wynik',
+  'convert.opt.output_one': 'Jeden plik',
+  'convert.opt.output_each': 'Osobny dla każdego pliku',
 });

@@ -112,4 +112,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'convert.cat.other': 'Інше',
   'convert.cat.text_code': 'Текст і код',
   'convert.cat.maps_and_gps': 'Карти й GPS',
+  'convert.opt.output': 'Результат',
+  'convert.opt.output_one': 'Один файл',
+  'convert.opt.output_each': 'Окремо для кожного файлу',
 });

@@ -111,4 +111,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'convert.cat.other': 'Sonstiges',
   'convert.cat.text_code': 'Text und Code',
   'convert.cat.maps_and_gps': 'Karten und GPS',
+  'convert.opt.output': 'Ausgabe',
+  'convert.opt.output_one': 'Eine Datei',
+  'convert.opt.output_each': 'Eine pro Datei',
 });

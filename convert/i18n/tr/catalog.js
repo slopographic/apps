@@ -112,4 +112,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'convert.cat.other': 'Diğer',
   'convert.cat.text_code': 'Metin ve kod',
   'convert.cat.maps_and_gps': 'Haritalar ve GPS',
+  'convert.opt.output': 'Çıktı',
+  'convert.opt.output_one': 'Tek dosya',
+  'convert.opt.output_each': 'Her dosya için ayrı',
 });
