@@ -82,4 +82,6 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'eml.err.start': 'Slop EML kon niet starten: {error}',
   'eml.err.no_atts_one': 'Dit bericht heeft geen bijlagen.',
   'eml.err.no_atts': 'Deze berichten hebben geen bijlagen.',
+  'eml.cmd.attconvert': 'Bijlagen omzetten…',
+  'eml.cmd.attpdf': 'Bijlagen opslaan als PDF',
 });

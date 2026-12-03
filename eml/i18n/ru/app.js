@@ -86,4 +86,6 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'eml.err.start': 'Slop EML не удалось запустить: {error}',
   'eml.err.no_atts_one': 'В этом письме нет вложений.',
   'eml.err.no_atts': 'В этих письмах нет вложений.',
+  'eml.cmd.attconvert': 'Преобразовать вложения…',
+  'eml.cmd.attpdf': 'Сохранить вложения как PDF',
 });

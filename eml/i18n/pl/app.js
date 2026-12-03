@@ -86,4 +86,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'eml.err.start': 'Slop EML nie mógł się uruchomić: {error}',
   'eml.err.no_atts_one': 'Ta wiadomość nie ma załączników.',
   'eml.err.no_atts': 'Te wiadomości nie mają załączników.',
+  'eml.cmd.attconvert': 'Konwertuj załączniki…',
+  'eml.cmd.attpdf': 'Zapisz załączniki jako PDF',
 });

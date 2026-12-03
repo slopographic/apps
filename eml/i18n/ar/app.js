@@ -84,4 +84,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'eml.err.start': "تعذّر بدء Slop EML: {error}",
   'eml.err.no_atts_one': "هذه الرسالة بلا مرفقات.",
   'eml.err.no_atts': "هذه الرسائل بلا مرفقات.",
+  'eml.cmd.attconvert': 'تحويل المرفقات…',
+  'eml.cmd.attpdf': 'حفظ المرفقات كملفات PDF',
 });

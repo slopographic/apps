@@ -82,4 +82,6 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'eml.err.start': 'Slop EML no pudo iniciarse: {error}',
   'eml.err.no_atts_one': 'Este mensaje no tiene adjuntos.',
   'eml.err.no_atts': 'Estos mensajes no tienen adjuntos.',
+  'eml.cmd.attconvert': 'Convertir adjuntos…',
+  'eml.cmd.attpdf': 'Guardar adjuntos como PDF',
 });

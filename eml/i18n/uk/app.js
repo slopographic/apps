@@ -87,4 +87,6 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'eml.err.start': 'Slop EML не вдалося запустити: {error}',
   'eml.err.no_atts_one': 'У цьому повідомленні немає вкладень.',
   'eml.err.no_atts': 'У цих повідомленнях немає вкладень.',
+  'eml.cmd.attconvert': 'Перетворити вкладення…',
+  'eml.cmd.attpdf': 'Зберегти вкладення як PDF',
 });
