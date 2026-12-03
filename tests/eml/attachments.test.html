@@ -199,9 +199,9 @@
       } finally { W().SlopUI.download = real; closeAll(); }
     });
 
-    it('the panel has a Save button and an Open in menu for each attachment', async () => {
+    it('the panel has a Save button, an Open in menu and a Convert menu for each attachment', async () => {
       const rows = [...W().document.querySelectorAll('#em-side .sf-item')];
-      expect(rows.map((r) => [...r.querySelectorAll('.sf-item-acts .sf-btn-txt')].map((b) => b.textContent).join('|'))).toEqual(NAMES.map(() => 'Save|Open in'));
+      expect(rows.map((r) => [...r.querySelectorAll('.sf-item-acts .sf-btn-txt')].map((b) => b.textContent).join('|'))).toEqual(NAMES.map(() => 'Save|Open in|Convert'));
     });
   });
 
