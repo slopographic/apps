@@ -76,4 +76,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'eml.err.start': "Slop EML başlatılamadı: {error}",
   'eml.err.no_atts_one': "Bu iletinin eki yok.",
   'eml.err.no_atts': "Bu iletilerin eki yok.",
+  'eml.cmd.attconvert': 'Ekleri dönüştür…',
+  'eml.cmd.attpdf': 'Ekleri PDF olarak kaydet',
 });

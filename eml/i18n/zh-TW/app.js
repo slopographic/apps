@@ -74,4 +74,6 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'eml.err.start': 'Slop EML 無法啟動：{error}',
   'eml.err.no_atts_one': '此郵件沒有附件。',
   'eml.err.no_atts': '這些郵件沒有附件。',
+  'eml.cmd.attconvert': '轉換附件…',
+  'eml.cmd.attpdf': '將附件儲存為 PDF',
 });

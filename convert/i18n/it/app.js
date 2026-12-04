@@ -26,4 +26,5 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'convert.run.i_of_n': 'Conversione {i} di {n}…',
   'convert.run.step': 'Passaggio {step} di {steps}: {from} → {to}…',
   'convert.run.step_of_n': 'Passaggio {step} di {steps}: {from} → {to} ({i} di {n})…',
+  'convert.frame.convert_all_n': 'Converti tutti ({n})',
 });

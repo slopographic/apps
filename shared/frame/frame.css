@@ -53,8 +53,10 @@
 .sf-item { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 7px 8px; border: 1px solid var(--sl-border); border-radius: 8px; background: var(--sl-background); }
 .sf-item-main { display: flex; flex: 1 1 140px; flex-direction: column; min-width: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: start; }
 button.sf-item-main { cursor: pointer; border-radius: 6px; }
-button.sf-item-main:hover .sf-item-name { text-decoration: underline; }
+button.sf-item-main:hover .sf-item-check { flex: 0 0 auto; inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--sl-accent); cursor: pointer; }
+.sf-item-name { text-decoration: underline; }
 button.sf-item-main:focus-visible { outline: 2px solid var(--sl-accent); outline-offset: 2px; }
+.sf-item-check { flex: 0 0 auto; inline-size: 18px; block-size: 18px; margin: 0; accent-color: var(--sl-accent); cursor: pointer; }
 .sf-item-name { font-size: 13px; overflow-wrap: anywhere; }
 .sf-item-meta { font-size: 11.5px; color: color-mix(in srgb, var(--sl-text) 62%, transparent); overflow-wrap: anywhere; }
 .sf-item-acts { display: flex; gap: 4px; flex: 0 0 auto; }

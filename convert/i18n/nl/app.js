@@ -26,4 +26,5 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'convert.run.i_of_n': 'Bezig met converteren: {i} van {n}…',
   'convert.run.step': 'Stap {step} van {steps}: {from} → {to}…',
   'convert.run.step_of_n': 'Stap {step} van {steps}: {from} → {to} ({i} van {n})…',
+  'convert.frame.convert_all_n': 'Alles converteren ({n})',
 });

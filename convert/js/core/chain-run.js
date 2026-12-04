@@ -1,7 +1,7 @@
 /* Runs a route (chain.js) or a workflow (workflows/, steps from the operation registry, shared/ops/registry.js): each
  * step's outputs are the next step's inputs. An 'each' step runs once per input, so a step that made several files (PDF
  * to images: one per page) has the next step mapped over each of them; a 'combine' step (Images to PDF) takes the whole
- * set at once. A failure stops only the files it came from, and says which step failed.
+ * set at once, or with "One per file" (core/each.js) the set of each original file. A failure stops only the files it came from, and says which step failed.
  * Pure orchestration: the work is each step's own run(files, options, { signal, progress }). No DOM.
  *   runChain(steps, items, { optsFor, progress, keep, keepStep, onUnit, signal })
  *     steps     [{ conv, fmt, to, name? }]: to is the kind the step makes (the next step's input kind), or a function
@@ -19,6 +19,7 @@
  *   -> { outputs, middles, errors: [{ ids, step, message }], info, cancelled } */
 import { TAG } from './chain.js';
 import { tr } from './i18n.js';
+import { eachRun, runOpts } from './each.js';
 
 const asFile = (o) => (typeof File === 'function' && !(o.blob instanceof File) ? new File([o.blob], o.name, { type: o.blob.type || '' }) : o.blob);
 const uniq = (list) => [...new Set(list)];
@@ -33,13 +34,14 @@ export async function runChain(steps, items, { optsFor = () => ({}), progress = 
   const unit = (d) => { if (onUnit) try { onUnit(d); } catch (e) { /* the grid must not stop the run */ } };
   for (let i = 0; i < steps.length && cur.length; i++) {
     const { conv, fmt, to, name } = steps[i], last = i === steps.length - 1;
-    const units = conv.mode === 'combine' ? [cur] : cur.map((x) => [x]), next = [];
+    const origins = uniq(cur.flatMap((x) => x.src)), each = eachRun(conv, optsFor(conv, origins[0], i), origins.length);
+    const units = conv.mode !== 'combine' ? cur.map((x) => [x]) : each ? origins.map((s) => cur.filter((x) => x.src.includes(s))).filter((u) => u.length) : [cur], next = [];
     const kindFor = (k, opts) => (typeof to === 'function' ? to(k, opts) : to) || conv.ext || k;
     const label = name || `${TAG(kinds)} → ${TAG(typeof to === 'function' ? kindFor(kinds, {}) : to || conv.ext)}`;
     for (let u = 0; u < units.length; u++) {
       const group = units[u], src = uniq(group.flatMap((x) => x.src)), ids = src.map((s) => s.id);
       if (cancelled || aborted(signal)) { cancelled = true; errors.push({ ids, step: i + 1, message: CANCELLED() }); unit({ step: i + 1, ids, state: 'error', message: CANCELLED() }); continue; }
-      const opts = { ...optsFor(conv, src[0], i), ...(fmt ? { format: fmt } : {}) };
+      const opts = runOpts(conv, { ...optsFor(conv, src[0], i), ...(fmt ? { format: fmt } : {}) }, each);
       const made = kindFor(group[0].kind, opts);
       if (progress) progress({ step: i + 1, steps: steps.length, from: kinds, to: made, done: u, total: units.length, name: label });
       unit({ step: i + 1, ids, state: 'run' });

@@ -76,4 +76,6 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'eml.err.start': 'O Slop EML não pôde iniciar: {error}',
   'eml.err.no_atts_one': 'Esta mensagem não tem anexos.',
   'eml.err.no_atts': 'Estas mensagens não têm anexos.',
+  'eml.cmd.attconvert': 'Converter anexos…',
+  'eml.cmd.attpdf': 'Salvar anexos como PDF',
 });

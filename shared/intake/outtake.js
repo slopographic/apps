@@ -22,6 +22,8 @@
      SlopOuttake.handover({ from, to, types?, label, run(ctx), replaces? }) → off()   a richer handover to one app
      SlopOuttake.extend(fn(ctx) → items | null) → off()                               items from a shared feature
      SlopOuttake.send(to, o)       the plain handover to one app (what an app item does)
+     SlopOuttake.sendAll(to, files, { from })   several files to one app at once: each into Slop Drive, then the app opened
+                                   on all of them (?drive=<id>,<id>; SlopIntake.launch takes them as one batch). Resolves the ids
    Event 'slop:outtake' on document: { phase: 'items', from, type, ctx, add(item) } while a menu is made (the menus are
    often made before the output exists: ctx.name() and ctx.blob() are read only when an item acts), and
    { phase: 'sent', from, to, type, name, id } after a file went out. */
@@ -68,6 +70,17 @@
     emit({ phase: 'sent', from: ctx.from, to, type: ctx.type, name: ctx.name(), id });
     toast(tr('ui.outtake.opened_in', 'Opened in {app}', { app: app ? app.name : to }));
     return id;
+  };
+  O.sendAll = async function (to, files, o) {
+    const hub = H(), from = (o && o.from) || (hub && hub.self && hub.self.app) || '';
+    if (!hub) throw new Error('Slop Drive is not available here');
+    const app = hub.appById(to), ids = [];
+    for (const f of files) ids.push(await hub.put(f.blob || f, { name: f.name || tr('ui.untitled', 'Untitled'), from: from || undefined }));
+    if (!ids.length) return ids;
+    await hub.sendTo(to, null, '', { id: ids.join(',') });
+    for (let i = 0; i < ids.length; i++) emit({ phase: 'sent', from, to, type: files[i].type || '', name: files[i].name, id: ids[i] });
+    toast(tr('ui.outtake.opened_in', 'Opened in {app}', { app: app ? app.name : to }));
+    return ids;
   };
   const guard = (fn) => async () => { try { await fn(); } catch (e) { toast(tr('ui.outtake.send_failed', 'Could not send: {error}', { error: (e && e.message) || e })); } };
 

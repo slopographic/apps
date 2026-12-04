@@ -60,11 +60,14 @@ addEventListener('slop:convert-files', (e) => e.detail.provide(async () => {
   To preload the header's Convert… with the open document, add a provider that returns
   `[{ name: U.safeName(S.els.fileName.value || 'document.pdf', 'pdf'), blob: await A.currentPdfBlob() }]` when pages are
   open. pdf/HANDOFF.md still names `targets.js` (deleted): the targets are the catalog's now.
-- eml/: return the open message as `{ name: '<subject>.eml', blob }` (the catalog has Email to HTML, text and attachments).
+- eml/: wired (eml/js/actions.js): the attachments an attachment action would take (the ticked messages', else the open
+  message's chosen ones, else all of them), names kept apart; with no attachments, the open message as its .eml. Slop EML
+  also opens the dialog itself from each attachment's Convert ▾ and from Convert all / Convert selected, and runs the
+  catalog's PDF conversion for Save as PDF and All as PDF (eml/js/att-convert.js, loaded on first use).
 
 ## Wired apps
 Slop Tables (XLSX), Slop Sheets (every sheet as XLSX), Docs (DOCX), Slides (PPTX), PhotoSlop (flattened PNG), Gallery
-(selected photos, else the one in the viewer), Drive (selected files), Notes (Markdown), Code (the open file), Hex (the
+(selected photos, else the one in the viewer), EML (attachments), Drive (selected files), Notes (Markdown), Code (the open file), Hex (the
 open file with edits), Music (the current track), Label (PDF), Press (PDF).
 
 Docs' DOCX starts on Word to PDF (then HTML, Markdown, text) and Slides' PPTX on PowerPoint to PDF (then PNG pictures, text):

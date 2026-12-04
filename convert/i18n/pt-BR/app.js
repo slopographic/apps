@@ -26,4 +26,5 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'convert.run.i_of_n': 'Convertendo {i} de {n}…',
   'convert.run.step': 'Etapa {step} de {steps}: {from} → {to}…',
   'convert.run.step_of_n': 'Etapa {step} de {steps}: {from} → {to} ({i} de {n})…',
+  'convert.frame.convert_all_n': 'Converter todos ({n})',
 });

@@ -7,8 +7,10 @@
  *   find({ data, width, height }) → { quad, found, score, how }
  * The steps: grayscale → blur → Sobel edges → the edge pixels in connected pieces → the convex hull of each large piece
  * → the largest quadrilateral in that hull (geom.maxQuad). A second candidate is the largest bright region (paper is
- * usually lighter than the desk). A candidate counts only when edges run along its four sides (support); the one with
- * the largest area wins. Sides that run along the photo's own border count as supported (a page cut off by the frame).
+ * usually lighter than the desk; on a light desk, the lightest of three). A candidate counts only when edges (at a third of
+ * the split the pieces use) run along its four sides (support); the one with
+ * the largest area wins, and its sides are moved onto the strongest edge near them (refine). Sides that run along the
+ * photo's own border count as supported (a page cut off by the frame).
  * Nothing found: the whole photo less a small margin, found false. */
 (function (root, factory) {
   const geom = typeof module === 'object' && module.exports ? require('./geom.js') : (root.SlopScan || {}).geom;
@@ -17,7 +19,7 @@
   else (root.SlopScan = root.SlopScan || {}).detect = api;
 })(typeof window !== 'undefined' ? window : globalThis, function (G) {
   'use strict';
-  const MIN_AREA = 0.12, MAX_AREA = 0.985, MIN_SIDE = 0.4, MIN_MEAN = 0.6, MIN_CONTRAST = 18;
+  const MIN_AREA = 0.12, MAX_AREA = 0.985, MIN_SIDE = 0.4, MIN_MEAN = 0.6, MIN_CONTRAST = 18, SOFT = 0.3;
 
   function gray(d, w, h) {
     const g = new Float32Array(w * h);
@@ -127,6 +129,33 @@
     }
     return out;
   }
+  /** The winner's sides moved along their normals (up to 6 px out, 3 px in: lines of print lie further in) to where the
+   *  edge is strongest, and the corners where the moved sides meet: the hull of edge pixels lies a blur's width outside
+   *  the paper, which on a narrow receipt is a large share of its width. A side along the photo's border stays. */
+  function refine(q, mag, w, h) {
+    const at = (x, y) => {
+      if (x < 2 || y < 2 || x > w - 3 || y > h - 3) return -1;
+      const x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0, i = y0 * w + x0;
+      return (mag[i] * (1 - fx) + mag[i + 1] * fx) * (1 - fy) + (mag[i + w] * (1 - fx) + mag[i + w + 1] * fx) * fy;
+    };
+    const lines = q.map((a, s) => {
+      const b = q[(s + 1) % 4], len = Math.hypot(b.x - a.x, b.y - a.y) || 1, nx = -(b.y - a.y) / len, ny = (b.x - a.x) / len;
+      let best = 0, off = 0;
+      for (let o = -6; o <= 3; o += 0.5) {   // the quad runs clockwise on screen: its normals point in
+        let sum = 0, n = 0;
+        for (let k = 2; k < 29; k++) { const v = at(a.x + ((b.x - a.x) * k) / 30 + nx * o, a.y + ((b.y - a.y) * k) / 30 + ny * o); if (v >= 0) { sum += v; n++; } }
+        if (n >= 12 && sum / n > best * 1.02) { best = sum / n; off = o; }
+      }
+      return [{ x: a.x + nx * off, y: a.y + ny * off }, { x: b.x + nx * off, y: b.y + ny * off }];
+    });
+    const out = q.map((p, s) => {
+      const [a, b] = lines[(s + 3) % 4], [c, d] = lines[s], den = (a.x - b.x) * (c.y - d.y) - (a.y - b.y) * (c.x - d.x);
+      if (Math.abs(den) < 1e-9) return p;
+      const u = ((a.x - c.x) * (c.y - d.y) - (a.y - c.y) * (c.x - d.x)) / den;
+      return { x: a.x + u * (b.x - a.x), y: a.y + u * (b.y - a.y) };
+    });
+    return G.convex(out) && out.every((p, i) => Math.hypot(p.x - q[i].x, p.y - q[i].y) < 12) ? out : q;
+  }
   function quadOf(list, w) {
     const pts = new Array(list.length);
     for (let i = 0; i < list.length; i++) { const x = list[i] % w; pts[i] = { x, y: (list[i] - x) / w }; }
@@ -141,18 +170,23 @@
     let max = 0;
     for (let i = 0; i < mag.length; i++) if (mag[i] > max) max = mag[i];
     const t = Math.max(otsu(mag, max), max * 0.12);
-    const edges = new Uint8Array(total);
-    for (let i = 0; i < total; i++) edges[i] = mag[i] > t ? 1 : 0;
-    const near = dilate(edges, w, h);
+    const edges = new Uint8Array(total), soft = new Uint8Array(total);
+    for (let i = 0; i < total; i++) { edges[i] = mag[i] > t ? 1 : 0; soft[i] = mag[i] > t * SOFT ? 1 : 0; }
+    // the sides are checked against weaker edges than the pieces are made of: lines of text set the split, and the border
+    // of a white receipt on a light desk is softer than its print
+    const near = dilate(soft, w, h);
     const cands = [];
     for (const list of pieces(edges, w, h, Math.max(20, (w + h) / 8))) cands.push({ q: quadOf(list, w), how: 'edges' });
     // the paper: the largest region brighter than Otsu's split of the blurred picture
     let gmax = 0;
     for (let i = 0; i < g.length; i++) if (g[i] > gmax) gmax = g[i];
-    const tb = otsu(g, gmax), bright = new Uint8Array(total);
-    for (let i = 0; i < total; i++) bright[i] = g[i] > tb ? 1 : 0;
-    const regions = pieces(bright, w, h, total * MIN_AREA).sort((a, b) => b.length - a.length);
-    if (regions.length) cands.push({ q: quadOf(regions[0], w), how: 'paper' });
+    const tb = otsu(g, gmax);
+    for (const split of [tb, otsu(g.filter((v) => v > tb), gmax)]) {   // on a light desk the paper is the brightest of three
+      const bright = new Uint8Array(total);
+      for (let i = 0; i < total; i++) bright[i] = g[i] > split ? 1 : 0;
+      const regions = pieces(bright, w, h, total * MIN_AREA).sort((a, b) => b.length - a.length);
+      if (regions.length) cands.push({ q: quadOf(regions[0], w), how: 'paper' });
+    }
     let best = null;
     for (const c of cands) {
       if (!c.q || !G.convex(c.q)) continue;
@@ -165,7 +199,8 @@
       const score = a * mean;
       if (!best || score > best.score) best = { quad: c.q, found: true, score, how: c.how };
     }
+    if (best) best.quad = refine(best.quad, mag, w, h);
     return best || { quad: G.inset(w, h), found: false, score: 0, how: 'none' };
   }
-  return { gray, blur, sobel, otsu, pieces, support, contrast, find };
+  return { gray, blur, sobel, otsu, pieces, support, contrast, refine, find };
 });

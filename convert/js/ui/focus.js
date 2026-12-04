@@ -3,7 +3,7 @@
  * control on the row now in its place does, else the one above, else the drop zone's Choose files button.
  * An option control on a card or in the bulk bar keeps it by its id. A route's tile, + Then… and × keep it too.
  *   keepFocus(hosts, fallback, draw) */
-const KINDS = ['.cv-bulk-allbox', '.cv-file-check', '.cv-to', '[data-remove]', '.cv-bulk-rm', '.cv-bulk-clear', '.cv-route-mid', '.cv-route-then', '.cv-route-x'];
+const KINDS = ['.cv-bulk-allbox', '.cv-file-check', '.cv-to', '[data-remove]', '[data-run]', '.cv-bulk-run', '.cv-bulk-rm', '.cv-bulk-clear', '.cv-route-mid', '.cv-route-then', '.cv-route-x'];
 const ROUTE = /^\.cv-route/;   // a route's controls (chain-row.js): a middle tile by its step; when gone, + Then… or Convert to
 
 export function keepFocus(hosts, fallback, draw) {

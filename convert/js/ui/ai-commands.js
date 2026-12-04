@@ -4,8 +4,11 @@
  *   add_files        Slop Drive files, files on this site, or a text, through the tool's intake (as a drop)
  *   list_targets     what the files can become, with each conversion's options
  *   set_target       the format (a conversion id, a kind like png, or a route) and its options, for all files or some
- *   run_conversion   Convert: every file with its own target and options
+ *   run_conversion   Convert: every file with its own target and options; or only some files (by name or number in the
+ *                    list) or the selected rows, whose results are added to the list (a file converted again replaces its own)
  *   export_results   the converted files to Slop Drive and/or a download (one file or a zip); converts first if needed
+ *   adjust_crop      photos on Images to PDF to Slop Scan, to set their corners by hand (by default the ones Find the
+ *                    document and crop kept whole in the last run); see scan-fix.js
  * state() lists the files, their targets and the results; the checkpoint puts the files and their choices back. */
 import { conversionById } from '../core/catalog.js';
 import { KIND_LABEL } from '../core/detect.js';
@@ -14,6 +17,8 @@ import { valuesOf, setValues } from './file-opts.js';
 import { isRoute, stepsOf } from '../core/chain.js';
 import { writeZip } from '../io/zip.js';
 import { saveBlob } from '../io/files.js';
+import { cropped } from '../core/doc-crop.js';
+import { toScan } from './scan-fix.js';
 
 const C = window.SlopCmd;
 const tool = () => { const r = document.querySelector('[data-convert-root]'); if (!r || !r.convertTool) throw new Error('The converter is not on this page'); return r.convertTool; };
@@ -22,10 +27,11 @@ const convOf = (t) => (isRoute(t) ? stepsOf(t).pop().conv : conversionById(t));
 const labelOf = (t) => { const c = convOf(t); return t === WITH ? 'goes with its model' : c ? (isRoute(t) ? `${c.label} (by way of ${stepsOf(t).length} steps)` : c.label) : 'none'; };   // i18n-ignore: for the assistant (API)
 const notBusy = (t) => { if (t.busy) throw new Error('A conversion is running; wait for it to finish'); return t; };
 
-/** The files a command works on: those named (a name or a part of it), else every file. */
+/** The files a command works on: those named (a name or a part of it, or the number in the list: 1 is the first), else every file. */
 function pick(t, names) {
   if (!names || !names.length) return t.active();
   return names.map((q) => {
+    if (/^\d+$/.test(String(q).trim()) && t.items[Number(q) - 1]) return t.items[Number(q) - 1];
     const s = String(q).toLowerCase(), it = t.items.find((i) => i.name.toLowerCase() === s) || t.items.find((i) => i.name.toLowerCase().includes(s));
     if (!it) throw new Error(`No file “${q}” in the list. The list has: ${t.items.map((i) => i.name).join(', ') || 'nothing'}.`);
     return it;
@@ -46,9 +52,11 @@ function optionValues(conv, given) {
 const optionInfo = (conv) => conv.options.filter((o) => o.type !== 'image' && o.type !== 'watermark').map((o) => ({ key: o.key, type: o.type, label: o.label, default: o.type === 'password' ? undefined : o.value,
   choices: o.options ? o.options.map(([v]) => v) : undefined, min: o.min, max: o.max }));
 
+/** The files on Images to PDF (or a route ending in it) with Find the document and crop on, whose photo was kept whole. */
+const keptWhole = (t) => t.active().filter((i) => { const c = convOf(t.targetOf(i)); return c && c.id === 'images-to-pdf' && t.valuesOf(i, c).crop && cropped(i.name) === false; });
 /** What the results were made from: the files, their targets and options. */
 const sig = (t) => JSON.stringify(t.active().map((i) => [i.id, t.targetOf(i), i.opts || null]));
-async function convert(t) { await t.run(); t.outputs.sig = sig(t); }   // after the run: it forgets passwords
+async function convert(t, only = null) { await (only ? t.runFiles(only) : t.run()); t.outputs.sig = sig(t); }   // after the run: it forgets passwords
 
 const list = [];
 const add = C.aiAdder('cv', list);   // shared/commands/commands.js
@@ -115,14 +123,31 @@ add('set_target', 'Choose the format', [   // i18n-ignore: hidden assistant comm
   return `${set.map((i) => i.name).join(', ')} → ${labelOf(set[0].target)}` + (a.options ? ` with ${JSON.stringify(a.options)}` : '') + (skipped.length ? `. ${skipped.join(', ')} cannot become ${a.to} and kept their format` : '') + '.';
 }, { description: 'Choose what the files become, and that conversion\'s options. A format no single conversion makes goes by a route of several.' });   // i18n-ignore: for the assistant (API)
 
-add('run_conversion', 'Convert', [], async () => {   // i18n-ignore: hidden assistant command (API)
+add('run_conversion', 'Convert', [   // i18n-ignore: hidden assistant command (API)
+  { name: 'files', type: 'array', maxItems: 200, items: { type: 'string' }, description: 'only these files (names, or numbers in the list: 1 is the first); their results are added to the earlier ones' },   // i18n-ignore: for the assistant (API)
+  { name: 'selected', type: 'boolean', default: false, description: 'only the files selected in the list (like Convert selected)' },   // i18n-ignore: for the assistant (API)
+], async (a) => {
   const t = notBusy(tool());
   if (!t.groups().length) throw new Error('Nothing to convert: add_files first');
-  await convert(t);
+  const only = a.files && a.files.length ? pick(t, a.files) : a.selected ? t.selected() : null;
+  if (only && !only.length) throw new Error('No file is selected: select rows, name the files, or convert all');   // i18n-ignore: for the assistant (API)
+  await convert(t, only);
   const bad = t.items.filter((i) => i.error);
   if (!t.outputs.length) throw new Error(bad.length ? `${bad[0].name}: ${bad[0].error}` : 'Nothing was converted');   // i18n-ignore: for the assistant (API)
-  return `${plural(t.outputs.length, 'file')} ready: ${t.outputs.slice(0, 10).map((o) => `${o.name} (${o.blob.size} bytes)`).join(', ')}` + (bad.length ? `. ${bad.length} could not be converted (${bad[0].name}: ${bad[0].error})` : '') + '. Use export_results to keep them.';
-}, { description: 'Convert every file with its own format and options. The results stay on the page until exported.' });   // i18n-ignore: for the assistant (API)
+  const whole = keptWhole(t).map((i) => i.name);
+  return `${plural(t.outputs.length, 'file')} ready: ${t.outputs.slice(0, 10).map((o) => `${o.name} (${o.blob.size} bytes)`).join(', ')}` + (bad.length ? `. ${bad.length} could not be converted (${bad[0].name}: ${bad[0].error})` : '')
+    + (whole.length ? `. No document was found in ${whole.join(', ')}: kept whole (adjust_crop opens them in Slop Scan to set the corners)` : '') + '. Use export_results to keep them.';   // i18n-ignore: for the assistant (API)
+}, { description: 'Convert every file with its own format and options (all of them, only some by name or number, or the selected rows). The results stay on the page until exported. "One per file" for Images to PDF or Add to ZIP is the option output: "each". Photos of receipts or papers: Images to PDF with {"crop": true} cuts each document out and makes it flat (page "fit" keeps its shape; look "gray" or "bw" cleans it).' });   // i18n-ignore: for the assistant (API)
+
+add('adjust_crop', 'Adjust the crop in Slop Scan', [   // i18n-ignore: hidden assistant command (API)
+  { name: 'files', type: 'array', maxItems: 200, items: { type: 'string' }, description: 'these photos (names or numbers); default: the ones the last crop kept whole, else every photo on Images to PDF' },   // i18n-ignore: for the assistant (API)
+], async (a) => {
+  const t = tool(), onPdf = (i) => { const c = convOf(t.targetOf(i)); return c && c.id === 'images-to-pdf'; };
+  const items = a.files && a.files.length ? pick(t, a.files) : keptWhole(t).length ? keptWhole(t) : t.active().filter(onPdf);
+  if (!items.length) throw new Error('No photo is on Images to PDF: add_files and set_target pdf first');   // i18n-ignore: for the assistant (API)
+  await toScan(items);
+  return `Opened ${plural(items.length, 'photo')} in Slop Scan (${items.map((i) => i.name).join(', ')}), in a new tab: the person drags the corners there and downloads the PDF (one, or one per page).`;   // i18n-ignore: for the assistant (API)
+}, { description: 'Send photos to Slop Scan to set the document\'s corners by hand, when Find the document and crop missed or cut wrongly.' });   // i18n-ignore: for the assistant (API)
 
 add('export_results', 'Export the results', [   // i18n-ignore: hidden assistant command (API)
   { name: 'to', type: 'enum', options: [['drive', 'Slop Drive'], ['download', 'a download'], ['both', 'both']], default: 'drive' },   // i18n-ignore: for the assistant (API)
@@ -152,7 +177,8 @@ function state() {
     app: 'File convert', busy: t.busy, page: t.only || 'all conversions', startsOn: t.defaultTarget || null,   // i18n-ignore: for the assistant (API)
     files: t.items.slice(0, 60).map((i) => {
       const key = t.targetOf(i), conv = convOf(key);
-      return { name: i.name, kind: i.kind, bytes: i.size, target: key || null, makes: conv ? conv.ext || 'file' : null, options: conv ? shown(conv, valuesOf(i, conv)) : undefined, error: i.error || undefined };
+      return { name: i.name, kind: i.kind, bytes: i.size, selected: !!i.selected || undefined, target: key || null, makes: conv ? conv.ext || 'file' : null, options: conv ? shown(conv, valuesOf(i, conv)) : undefined, error: i.error || undefined,
+        documentFound: conv && conv.id === 'images-to-pdf' && t.valuesOf(i, conv).crop ? cropped(i.name) : undefined };
     }),
     total: t.items.length,
     results: t.outputs.slice(0, 60).map((o) => ({ name: o.name, bytes: o.blob.size })),

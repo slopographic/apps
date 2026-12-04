@@ -25,4 +25,5 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'convert.run.i_of_n': '{i} / {n} 변환 중…',
   'convert.run.step': '{step} / {steps} 단계: {from} → {to}…',
   'convert.run.step_of_n': '{step} / {steps} 단계: {from} → {to} ({i} / {n})…',
+  'convert.frame.convert_all_n': '모두 변환 ({n})',
 });

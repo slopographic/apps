@@ -8,6 +8,7 @@ import { decodeBytes } from '../../../shared/finance/text.js';
 // Finance files are text in an old code page (SIE: CP437), so they are decoded before they are shown.
 const FINANCE_KINDS = ['sie', 'ofx', 'qif', 'camt053', 'mt940'];
 import { pdfToImages } from '../core/pdf-raster.js';
+import { eachRun } from '../core/each.js';
 import { parseCsv } from '../core/csv.js';
 import { fmtSize } from '../io/files.js';
 import { changedLines } from './diff.js';
@@ -18,9 +19,10 @@ import { IMAGE_KINDS, TEXT_LIMIT, IMAGE_LIMIT, PREVIEW_PX, MAX_LINES, FIRST_PAGE
 const PICTURE_EXT = ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'svg', 'ico'];
 const extOf = (name) => (/\.([^.]+)$/.exec(String(name)) || [, ''])[1].toLowerCase();
 
-/** The items a conversion runs on: all of them for a combined run, otherwise the first. Originals, untouched. */
-export function pickInputs(conv, items) {
-  return (conv.mode === 'combine' ? items : items.slice(0, 1))
+/** The items a conversion runs on: all of them for a combined run (not with "One per file", core/each.js), otherwise
+ *  the first. Originals, untouched. */
+export function pickInputs(conv, items, opts = null) {
+  return (conv.mode === 'combine' && !eachRun(conv, opts, items.length) ? items : items.slice(0, 1))
     .map((i) => ({ name: i.name, file: i.file, kind: i.kind, size: i.size }));
 }
 
@@ -104,9 +106,9 @@ export async function buildPreview(conv, items, opts) {
   if (conv.secret) return { before: await beforePanel(previewInput(pickInputs(conv, items)[0])).catch(() => ({ kind: 'info', text: tr('convert.pv.locked') })),
     after: { kind: 'info', text: tr('convert.pv.secret') }, note: '', outputs: null, secret: true };
   // 3D models are read whole (a cut model, .bin or .mtl cannot be read at all)
-  const inputs = pickInputs(conv, items).map((i) => (is3d(conv) ? { ...i, truncated: false, large: false } : previewInput(i)));
+  const inputs = pickInputs(conv, items, opts).map((i) => (is3d(conv) ? { ...i, truncated: false, large: false } : previewInput(i)));
   const runOpts = { ...opts };
-  let cut = inputs.some((i) => i.truncated);
+  let cut = inputs.some((i) => i.truncated) || (inputs.length < items.length && eachRun(conv, opts, items.length));   // the first file's of several
   if (inputs.some((i) => RAW_KINDS.includes(i.kind))) { runOpts.rawPreview = true; cut = true; }   // no engine download from a preview
   if (inputs.some((i) => i.kind === 'heic')) { runOpts.heicPreview = true; cut = true; }   // the HEIC decoder is not downloaded for a preview
   if (FIRST_PAGE_ONLY.includes(conv.id) && !String(opts.pages || '').trim()) { runOpts.pages = '1'; cut = true; }
