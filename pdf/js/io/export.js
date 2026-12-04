@@ -233,6 +233,7 @@
       }
       var g = E.geom(p);
       page.setRotation(L.degrees(E.rotation(p)));
+      if (p.crop) page.setCropBox(g.x0, g.y0, g.W, g.H); // the crop (core/crop-math.js): the /MediaBox and the content stay
       var list = (p.annots || []).filter(function (a) { return !a.hidden; }).concat(stamps ? E.stampAnnots(p, k, pages.length, stamps) : []);
       for (var j = 0; j < list.length; j++) {
         var an = list[j];

@@ -188,4 +188,13 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'pdf.macro.ran_warn': '“{name}” ran with warnings',
   'pdf.macro.stopped': '“{name}” stopped',
   'pdf.macro.ran': 'Ran “{name}” on {file}.',
+  // macro step Crop
+  'pdf.macro.type_crop': 'Crop',
+  'pdf.macro.field_crop_top': 'Top (mm)',
+  'pdf.macro.field_crop_right': 'Right (mm)',
+  'pdf.macro.field_crop_bottom': 'Bottom (mm)',
+  'pdf.macro.field_crop_left': 'Left (mm)',
+  'pdf.macro.label_crop': 'Crop {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': 'Cropped {pages}. The cut-off part stays in the file.',
+  'pdf.macro.err_crop_none': 'Those margins leave nothing of the chosen pages.',
 });

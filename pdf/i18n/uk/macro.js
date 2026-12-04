@@ -199,4 +199,12 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'pdf.macro.ran_warn': '«{name}» виконано з попередженнями',
   'pdf.macro.stopped': '«{name}» зупинено',
   'pdf.macro.ran': 'Запущено «{name}» для {file}.',
+  'pdf.macro.type_crop': 'Обрізати',
+  'pdf.macro.field_crop_top': 'Зверху (мм)',
+  'pdf.macro.field_crop_right': 'Справа (мм)',
+  'pdf.macro.field_crop_bottom': 'Знизу (мм)',
+  'pdf.macro.field_crop_left': 'Зліва (мм)',
+  'pdf.macro.label_crop': 'Обрізати {top} / {right} / {bottom} / {left} мм',
+  'pdf.macro.msg_cropped': 'Обрізано: {pages}. Відрізана частина лишається у файлі.',
+  'pdf.macro.err_crop_none': 'Ці поля не залишають нічого з вибраних сторінок.',
 });

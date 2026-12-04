@@ -51,6 +51,7 @@
     line: '<path d="M5 19 19 5"/>',
     arrow: '<path d="M5 19 19 5M10 5h9v9"/>',
     whiteout: '<rect x="3" y="6" width="18" height="12" rx="1.5" fill="currentColor" fill-opacity=".18"/><path d="M7 12h10"/>',
+    crop: '<path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/>',
     redact: '<rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M7 9h10" stroke-width="3.2"/><path d="M7 15h6" stroke-width="3.2"/>',
     texthl: '<path d="M4 19h16" stroke-width="3" opacity=".55"/><path d="M7 5h10M12 5v9M9 9h6"/>',
     hlbox: '<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 10h18M3 14h18" opacity=".5"/>',

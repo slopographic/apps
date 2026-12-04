@@ -71,7 +71,7 @@
           if (!made.map.has(q.id)) return;
           // what the page showed is in its picture now; comments, redaction marks and hidden layers stay as they were
           q.annots = q.annots.filter(function (a) { return a.hidden || a.type === 'note' || a.type === 'redact'; });
-          q.f = made.file.id; q.i = made.map.get(q.id); q.imaged = true;
+          q.f = made.file.id; q.i = made.map.get(q.id); q.imaged = true; delete q.crop;
         });
       });
       return made.map.size;

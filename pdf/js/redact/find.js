@@ -106,8 +106,9 @@
       var p = pages[k], f = E.fileOfPage(p);
       if (!f || p.redacted) continue;
       var pg = await f.doc.getPage(p.i + 1);
-      var found = await R.searchPage(pg, matchers, f.info[p.i].view, p);
-      found.forEach(function (m) { out.push(Object.assign({ pid: p.id, index: k }, m)); });
+      var found = await R.searchPage(pg, matchers, E.viewOf(p), p);
+      var g = E.geom(p), on = function (b) { return b.x < g.W && b.x + b.w > 0 && b.y < g.H && b.y + b.h > 0; };
+      found.forEach(function (m) { if (!p.crop || (m.boxes || []).some(on)) out.push(Object.assign({ pid: p.id, index: k }, m)); }); // a crop hides the rest
       if (onProgress) onProgress((k + 1) / pages.length);
     }
     return out;

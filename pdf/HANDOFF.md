@@ -694,3 +694,35 @@ Test: `tests/pdf/ai-commands.test.html`.
   cannot join a group (its frame is one selection); rotated pages: the frame's handles work in page space.
 - Tests: `tests/pdf/select-edit.test.html` (`pdf.spec-select-edit.js`, `pdf.spec-clip.js`, `select-edit.helpers.js`),
   `tests/node/pdf-xform.test.mjs`; `pdf.spec-lock-text.js` and `pdf.spec-edit-inplace.js` follow the new click / double click.
+
+## Crop (`js/crop/`, `core/crop-math.js`, `css/crop.css`)
+- **Model.** A crop is `p.crop = { x, y, w, h }` on the page: unrotated points from the top-left of the page's own visible
+  box (pdf.js `page.view`), the space annotations use. `E.baseGeom(p)` is the uncropped box; `E.geom(p)` is the crop when
+  there is one, so everything that reads `E.geom` / `E.viewSize` (page view, thumbnails, stamps, export placement, Objects
+  mode) shows and saves the cropped page. `E.viewOf(p)` is the shown box in PDF user space (`[x0, y0, x1, y1]`, as
+  `page.view`): text positions (Find, Redact ▸ find, covers, text highlight, Edit text, the text layer) are read against
+  it, and their caches carry `E.cropKey(p)`. Annotations stay where they are on the paper: `SlopPdfCrop.setCrop` moves them
+  by the change of the crop's corner (one `E.commit`, so undo and the edit log carry it).
+- **Rendering.** `E.renderToCanvas(f, i, scale, canvas, view)` and `E.viewport(pg, scale, rotation, view)` draw only the
+  crop's box (a pdf.js `PageViewport` with the crop as its `viewBox`): page view, thumbnails (their cache key has the crop),
+  the text layer, OCR, Objects ▸ save, the split-pane preview and Apply redactions. A redacted or "made a picture" page is
+  the cropped box itself, so its `crop` is dropped there.
+- **Saving.** `io/export.js` sets the page's `/CropBox` to the crop (`page.setCropBox`); the `/MediaBox`, the content and
+  the text stay, so every reader shows the cropped page and nothing is removed. The panel says so and points to Redact.
+  No "remove what's outside" option: rewriting content streams to drop it was not done (rasterising would lose the text).
+- **Tool.** Rail tool `crop` (`?tool=crop`), the Crop button in the page toolbar and the grid toolbar (the picked pages),
+  the page and grid context menus, Edit ▸ Crop pages…, and the commands `pages.crop`, `pages.autoCrop`, `pages.cropReset`.
+  `crop/crop.js` (in the later group) has the operations: `A.cropPages(ids, { rect, src, other: 'box' | 'margins', bases })`,
+  `A.resetCrop(ids)`, `A.autoCropBox(p, pad)` (the inked part of a pdf.js render plus the annotations, `SlopPdfCrop.contentBox`),
+  `A.autoCrop(ids, pad)`, `A.openCrop(ids)`. The screen (`crop/stage.js`: the page drawn whole and turned, the box with
+  eight handles, the outside dimmed, Crop / Cancel on the page) and the panel (`crop/panel.js`: margins in mm / in / pt,
+  Trim white margins, This page / All pages / Selected, "Other pages get" the same box, the same margins or their own white
+  margins trimmed, Crop, Cancel, Reset crop) load on first use from `<template id="pdf-crop">`. While the box is up, Enter
+  crops and Escape cancels (`crop.apply` / `crop.cancel` in `ui/commands.js`; the page keys wait, `idle()`), and Crop or
+  Cancel goes back to the tool (or the grid) it was opened from.
+- **Assistant and macros.** `crop_pages` (margins per edge in pt / mm / in), `auto_crop` and `reset_crop` in `ui/ai-pages.js`;
+  the macro step Crop (mm margins as the page is shown, `macro/ops-edit.js`); the macro page frame now measures from the
+  `/CropBox` (pdf-lib's `getCropBox`, the `/MediaBox` when there is none).
+- Tests: `tests/node/pdf-crop.test.mjs` (the box math at 0/90/180/270, clamping, margins, all pages, moving annotations,
+  contentBox), `tests/node/pdf-crop-macro.test.mjs` (the macro step read back with pdf.js), `tests/pdf/crop.test.html`
+  (`pdf.spec-crop.js`) and `tests/pdf/crop-phone.test.html` (390 px, a finger on the handles, no sideways scroll).

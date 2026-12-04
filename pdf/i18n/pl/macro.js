@@ -193,4 +193,12 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'pdf.macro.ran_warn': '„{name}” uruchomiono z ostrzeżeniami',
   'pdf.macro.stopped': '„{name}” zatrzymano',
   'pdf.macro.ran': 'Uruchomiono „{name}” na: {file}.',
+  'pdf.macro.type_crop': 'Przytnij',
+  'pdf.macro.field_crop_top': 'Góra (mm)',
+  'pdf.macro.field_crop_right': 'Prawa (mm)',
+  'pdf.macro.field_crop_bottom': 'Dół (mm)',
+  'pdf.macro.field_crop_left': 'Lewa (mm)',
+  'pdf.macro.label_crop': 'Przytnij {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': 'Przycięto: {pages}. Odcięta część pozostaje w pliku.',
+  'pdf.macro.err_crop_none': 'Te marginesy nie pozostawiają nic z wybranych stron.',
 });

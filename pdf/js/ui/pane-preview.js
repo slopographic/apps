@@ -29,7 +29,7 @@
       var total = doc.state.pages.length;
       return doc.state.pages.map(function (p, index) {
         var g = E.geom(p), vs = E.viewSize(p);
-        return { p: p, index: index, total: total, w: vs.w, h: vs.h, W: g.W, H: g.H, R: E.rotation(p), blank: !!p.blank, file: p.blank ? null : doc.files.get(p.f), page: p.blank ? -1 : p.i };
+        return { p: p, index: index, total: total, w: vs.w, h: vs.h, W: g.W, H: g.H, R: E.rotation(p), blank: !!p.blank, file: p.blank ? null : doc.files.get(p.f), page: p.blank ? -1 : p.i, view: p.crop ? E.viewOf(p) : null };
       });
     });
   }
@@ -110,7 +110,7 @@
       var pdfPage = entry.p.file.doc.getPage(entry.p.page + 1);
       pdfPage.then(function (pg) {
         if (mine !== gen) return null;
-        var vp = pg.getViewport({ scale: zoom * dpr, rotation: entry.p.R });
+        var vp = E.viewport(pg, zoom * dpr, entry.p.R, entry.p.view);
         var task = pg.render({ canvasContext: ctx, viewport: vp });
         tasks.set(entry, task);
         return task.promise.then(function () { if (mine === gen) { c.dataset.drawn = '1'; tasks.delete(entry); } });
@@ -126,7 +126,7 @@
         return entry.p.file.doc.getPage(entry.p.page + 1).then(function (pg) {
           return pg.getTextContent().then(function (tc) {
             if (mine !== gen || !entry.layer.isConnected) return;
-            var vp = pg.getViewport({ scale: zoom, rotation: 0 });
+            var vp = E.viewport(pg, zoom, 0, entry.p.view);
             var div = U.h('div', { class: 'pv-textlayer textLayer' }); // i18n-ignore
             div.style.setProperty('--scale-factor', String(zoom));
             div.style.setProperty('--total-scale-factor', String(zoom));

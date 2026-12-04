@@ -183,4 +183,12 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'pdf.macro.ran_warn': '“{name}”을(를) 경고와 함께 실행했습니다',
   'pdf.macro.stopped': '“{name}”이(가) 중지되었습니다',
   'pdf.macro.ran': '{file}에 “{name}”을(를) 실행했습니다.',
+  'pdf.macro.type_crop': '자르기',
+  'pdf.macro.field_crop_top': '위쪽 (mm)',
+  'pdf.macro.field_crop_right': '오른쪽 (mm)',
+  'pdf.macro.field_crop_bottom': '아래쪽 (mm)',
+  'pdf.macro.field_crop_left': '왼쪽 (mm)',
+  'pdf.macro.label_crop': '자르기 {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': '{pages} 자르기 완료. 잘린 부분은 파일에 남아 있습니다.',
+  'pdf.macro.err_crop_none': '이 여백으로는 선택한 페이지에 남는 내용이 없습니다.',
 });

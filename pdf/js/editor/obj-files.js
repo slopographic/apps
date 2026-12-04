@@ -13,7 +13,7 @@
   /** The object's area of the page drawn by pdf.js, as a PNG (scale: device px per point). */
   async function cut(p, o, scale) {
     var f = E.fileOfPage(p), r = O.rect(p, o), g = E.geom(p), k = Math.max(1, Math.min(scale || 2, 8, Math.sqrt(40e6 / (g.W * g.H))));
-    var big = await E.renderToCanvas(f, p.i, k), c = document.createElement('canvas');
+    var big = await E.renderToCanvas(f, p.i, k, null, p.crop ? E.viewOf(p) : null), c = document.createElement('canvas');
     c.width = Math.max(1, Math.round(r.w * k)); c.height = Math.max(1, Math.round(r.h * k));
     c.getContext('2d').drawImage(big, r.x * k, r.y * k, r.w * k, r.h * k, 0, 0, c.width, c.height);
     big.width = big.height = 0;

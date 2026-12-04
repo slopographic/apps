@@ -170,4 +170,12 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'pdf.macro.ran_warn': '“{name}”运行时有警告',
   'pdf.macro.stopped': '“{name}”已停止',
   'pdf.macro.ran': '已在 {file} 上运行“{name}”。',
+  'pdf.macro.type_crop': '裁剪',
+  'pdf.macro.field_crop_top': '上 (mm)',
+  'pdf.macro.field_crop_right': '右 (mm)',
+  'pdf.macro.field_crop_bottom': '下 (mm)',
+  'pdf.macro.field_crop_left': '左 (mm)',
+  'pdf.macro.label_crop': '裁剪 {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': '已裁剪{pages}。被裁掉的部分仍保留在文件中。',
+  'pdf.macro.err_crop_none': '这些边距会让所选页面不剩任何内容。',
 });

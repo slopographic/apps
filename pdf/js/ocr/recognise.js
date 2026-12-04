@@ -128,7 +128,7 @@
   /** The unrotated picture of a page at DPI (capped in pixels). Its size maps to the view box, as the layer needs. */
   function pictureOf(p) {
     var g = E.geom(p), scale = Math.min(DPI / 72, Math.sqrt(MAX_PX / (g.W * g.H)));
-    return E.renderToCanvas(E.fileOfPage(p), p.i, scale);
+    return E.renderToCanvas(E.fileOfPage(p), p.i, scale, null, p.crop ? E.viewOf(p) : null);
   }
   /** True when the page already has text the editor can see. */
   async function hasText(p) {

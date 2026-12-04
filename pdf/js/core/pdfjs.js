@@ -134,10 +134,17 @@
     }
   }
   function schedule(run) { return new Promise(function (res, rej) { queue.push({ run: run, res: res, rej: rej }); pump(); }); }
-  E.renderToCanvas = async function (f, i, scale, canvas) {
+  /** A pdf.js viewport of page pg; view [x0, y0, x1, y1] (E.viewOf: a cropped page) draws only that box. */
+  E.viewport = function (pg, scale, rotation, view) {
+    var vp = pg.getViewport({ scale: scale, rotation: rotation || 0 });
+    if (!view) return vp;
+    return new vp.constructor({ viewBox: view, userUnit: pg.userUnit || 1, scale: scale, rotation: rotation || 0 });
+  };
+  /** Draws file f's page i (0-based, unrotated) at scale; view: only that box of it (a crop, E.viewOf). */
+  E.renderToCanvas = async function (f, i, scale, canvas, view) {
     var lib = await E.pdfjs(), pg = await f.doc.getPage(i + 1);
     if (f.fields && f.fields.length) E.syncStorage(f);
-    var vp = pg.getViewport({ scale: scale, rotation: 0 });
+    var vp = E.viewport(pg, scale, 0, view);
     canvas = canvas || document.createElement('canvas');
     canvas.width = Math.max(1, Math.floor(vp.width)); canvas.height = Math.max(1, Math.floor(vp.height));
     var ctx = canvas.getContext('2d', { alpha: false });
@@ -158,13 +165,13 @@
     if (p.blank) return Promise.resolve(null);
     var f = E.files.get(p.f); if (!f) return Promise.resolve(null);
     var b = E.bucket(px);
-    var key = f.id + ':' + p.i + ':' + b + ':' + E.formKey(f.id);
+    var key = f.id + ':' + p.i + ':' + b + ':' + E.formKey(f.id) + E.cropKey(p);
     var hit = cache.get(key);
     if (hit) { cache.delete(key); cache.set(key, hit); return hit.p; }
     var g = E.geom(p), scale = b / Math.max(g.W, g.H);
     var entry = { url: null };
     entry.p = schedule(async function () {
-      var c = await E.renderToCanvas(f, p.i, scale);
+      var c = await E.renderToCanvas(f, p.i, scale, null, p.crop ? E.viewOf(p) : null);
       // big rasters as JPEG: far smaller and faster to encode/decode than PNG at these sizes
       var blob = b > 1000 ? await U.canvasToBlob(c, 'image/jpeg', 0.9) : await U.canvasToBlob(c, 'image/png');
       entry.url = URL.createObjectURL(blob); entry.size = blob.size; bytes += blob.size;

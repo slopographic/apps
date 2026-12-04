@@ -48,6 +48,8 @@
     });
   };
   /** Matches in one page's text content. measure(family, str, size) as macro/text.js uses it. */
+  /** Whether any of a match's boxes (page points from the top-left of the shown box) lies on a W×H page. */
+  F.inBox = function (boxes, W, H) { return (boxes || []).some(function (b) { return b.x < W && b.x + b.w > 0 && b.y < H && b.y + b.h > 0; }); };
   F.matchesIn = function (tc, query, opts, measure, view) {
     var ix = T.index(tc);
     return T.find(ix, query, opts, measure).map(function (m) {
@@ -56,13 +58,13 @@
   };
 
   /* ------------------------------------------------------------ document */
-  var textCache = new Map(); // file page → Promise of { tc, view }
+  var textCache = new Map(); // file page → Promise of { tc }
   F.forgetText = function () { textCache.clear(); };
   function textOf(p) {
     var f = E.fileOfPage(p); if (!f) return Promise.resolve(null);
     var key = f.id + ':' + p.i;
     if (!textCache.has(key)) {
-      var pr = f.doc.getPage(p.i + 1).then(function (pg) { return pg.getTextContent(); }).then(function (tc) { return { tc: tc, view: f.info[p.i].view }; });
+      var pr = f.doc.getPage(p.i + 1).then(function (pg) { return pg.getTextContent(); }).then(function (tc) { return { tc: tc }; });
       pr.catch(function () { textCache.delete(key); });
       textCache.set(key, pr);
     }
@@ -79,7 +81,9 @@
       if (p.blank || p.redacted) continue;
       var t = await textOf(p); if (!t) continue;
       // old text under covers (an edit could not take it out of the page) is not on the page any more: core/covered.js
-      F.matchesIn(SP.covered.visibleOf(p, t.tc, t.view), query, opts, measure, t.view).forEach(function (m) {
+      var view = E.viewOf(p), g = E.geom(p);
+      F.matchesIn(SP.covered.visibleOf(p, t.tc, view), query, opts, measure, view).forEach(function (m) {
+        if (p.crop && !F.inBox(m.boxes, g.W, g.H)) return; // outside the page's crop: not on the page as shown
         m.pid = p.id; m.page = k + 1; out.push(m);
       });
     }

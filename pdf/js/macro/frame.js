@@ -51,7 +51,7 @@
   /** The displayed page: VW and VH are its visible size, rot is the display rotation (0, 90, 180 or 270), and
    *  pt(vx, vy) maps a point measured from the displayed top-left corner (y down) to PDF user space. */
   P.frame = function (page) {
-    var mb = page.getMediaBox(), w = mb.width, h = mb.height, ox = mb.x, oy = mb.y;
+    var mb = page.getCropBox(), w = mb.width, h = mb.height, ox = mb.x, oy = mb.y;   // the visible box: a crop's, else the /MediaBox
     var rot = ((Math.round((page.getRotation().angle || 0) / 90) * 90) % 360 + 360) % 360;
     var sideways = rot === 90 || rot === 270;
     var fr = {

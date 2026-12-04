@@ -62,6 +62,12 @@
     rotate: { label: 'Rotate', lk: 'rotate', fields: [ // i18n-ignore: English fallback of M.typeLabel
       F('angle', 'select', 'angle', 'Angle', { def: 90, opts: [[90, '90° clockwise', 'pdf.macro.opt_cw'], [180, '180°'], [270, '90° anticlockwise', 'pdf.macro.opt_ccw']] }), // i18n-ignore: English fallback, shown through M.fieldLabel / M.optLabel
       F('pages', 'pages', 'pages', 'Pages', { def: '' })] }, // i18n-ignore: English fallback, shown through M.fieldLabel / M.optLabel
+    crop: { label: 'Crop', lk: 'crop', fields: [ // i18n-ignore: English fallback of M.typeLabel
+      F('top', 'num', 'crop_top', 'Top (mm)', { def: 10, min: 0, max: 2000 }), // i18n-ignore: English fallback, shown through M.fieldLabel / M.optLabel
+      F('right', 'num', 'crop_right', 'Right (mm)', { def: 10, min: 0, max: 2000 }), // i18n-ignore: English fallback, shown through M.fieldLabel / M.optLabel
+      F('bottom', 'num', 'crop_bottom', 'Bottom (mm)', { def: 10, min: 0, max: 2000 }), // i18n-ignore: English fallback, shown through M.fieldLabel / M.optLabel
+      F('left', 'num', 'crop_left', 'Left (mm)', { def: 10, min: 0, max: 2000 }), // i18n-ignore: English fallback, shown through M.fieldLabel / M.optLabel
+      F('pages', 'pages', 'pages', 'Pages', { def: '' })] }, // i18n-ignore: English fallback, shown through M.fieldLabel / M.optLabel
     deletePages: { label: 'Delete pages', lk: 'delete_pages', fields: [F('pages', 'pages', 'pages', 'Pages', { req: true, def: '' })] }, // i18n-ignore: English fallback of M.typeLabel
     extractPages: { label: 'Keep only these pages', lk: 'keep_pages', fields: [F('pages', 'pages', 'pages', 'Pages', { req: true, def: '' })] }, // i18n-ignore: English fallback of M.typeLabel
     stamp: { label: 'Stamp', lk: 'stamp', fields: [ // i18n-ignore: English fallback of M.typeLabel
@@ -80,7 +86,7 @@
   M.optLabel = function (o) { return o[2] ? tr(o[2], o[1]) : o[1]; };
   /** A page-number position's label ('bottom-center' -> "Bottom centre", in the chosen language); an unknown id as is. */
   M.posLabel = function (v) { var o = POSITIONS.find(function (p) { return p[0] === v; }); return o ? M.optLabel(o) : String(v); };
-  M.TYPE_ORDER = ['replaceText', 'addHeaderFooter', 'addWatermark', 'addPageNumbers', 'rotate', 'deletePages', 'extractPages', 'stamp'];
+  M.TYPE_ORDER = ['replaceText', 'addHeaderFooter', 'addWatermark', 'addPageNumbers', 'rotate', 'crop', 'deletePages', 'extractPages', 'stamp'];
   var IMG = /^data:image\/(png|jpeg);base64,[a-z0-9+/=]+$/i;
 
   /** One watermark layer (core/watermark.js) checked for the macro: text needs text, a logo needs a PNG or JPEG. */
@@ -182,6 +188,7 @@
       }
       case 'addPageNumbers': return tr('pdf.macro.label_numbers', 'Page numbers, {position}', { position: M.posLabel(s.position) });
       case 'rotate': return s.pages ? tr('pdf.macro.label_rotate_pages', 'Rotate {angle}° ({pages})', { angle: String(s.angle), pages: s.pages }) : tr('pdf.macro.label_rotate', 'Rotate {angle}°', { angle: String(s.angle) });
+      case 'crop': return tr('pdf.macro.label_crop', 'Crop {top} / {right} / {bottom} / {left} mm', { top: String(s.top), right: String(s.right), bottom: String(s.bottom), left: String(s.left) });
       case 'deletePages': return tr('pdf.macro.label_delete', 'Delete pages {pages}', { pages: s.pages || 'all' });
       case 'extractPages': return tr('pdf.macro.label_keep', 'Keep pages {pages}', { pages: s.pages || 'all' });
       case 'stamp': return tr('pdf.macro.label_stamp', 'Stamp {what}', { what: s.imageDataUrl ? tr('pdf.macro.label_image', 'image') : q(s.text) });

@@ -49,7 +49,7 @@
       expect(first.length < 40).toBe(true);
       expect(first.filter((s) => later.has(s))).toEqual([]);
       // the first view is whole: the rail, the menus, the Organize panel, the drop zone and the command button
-      expect(d.querySelectorAll('#rail .rail-b').length).toBe(13);
+      expect(d.querySelectorAll('#rail .rail-b').length).toBe(14);
       expect(d.querySelectorAll('#menus .menu-b').length).toBe(4);
       expect(d.querySelector('#props .pp-title h2').textContent).toBe('Organize pages');
       expect(!!d.querySelector('#pdfDrop .sd-choose')).toBe(true);

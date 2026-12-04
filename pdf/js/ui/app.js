@@ -11,12 +11,12 @@
   var S = A._ = { els: {}, fileNameTouched: false, savedSession: null }; // shared by ui/*.js
   // [tool id, label in the current language, icon, label key]; the label is set from the key again on a language switch
   // (S.labelRail) so S.RAIL's readers (ui/commands.js) and the rail buttons always have the current words.
-  var RAIL = [['organize', '', 'organize', 'pdf.app.rail_organize'], ['edit', '', 'edit', 'pdf.app.rail_edit'], ['sign', '', 'sign', 'pdf.app.rail_sign'], ['redact', '', 'redact', 'pdf.app.rail_redact'], ['numbers', '', 'numbers', 'pdf.app.rail_numbers'], ['watermark', '', 'watermark', 'pdf.app.rail_watermark'], ['comments', '', 'comments', 'pdf.app.rail_comments'],
+  var RAIL = [['organize', '', 'organize', 'pdf.app.rail_organize'], ['edit', '', 'edit', 'pdf.app.rail_edit'], ['sign', '', 'sign', 'pdf.app.rail_sign'], ['redact', '', 'redact', 'pdf.app.rail_redact'], ['crop', '', 'crop', 'pdf.app.rail_crop'], ['numbers', '', 'numbers', 'pdf.app.rail_numbers'], ['watermark', '', 'watermark', 'pdf.app.rail_watermark'], ['comments', '', 'comments', 'pdf.app.rail_comments'],
     ['forms', '', 'forms', 'pdf.app.rail_forms'], ['compress', '', 'compress', 'pdf.app.rail_compress'], ['convert', '', 'convert', 'pdf.app.rail_convert'], ['ocr', '', 'ocr', 'pdf.app.rail_ocr'], ['split', '', 'split', 'pdf.app.rail_split'], ['metadata', '', 'info', 'pdf.app.rail_metadata']];
   function railLabels() { RAIL.forEach(function (r) { r[1] = t(r[3]); }); }
   railLabels();
 
-  var PAGE_TOOLS = { edit: 1, sign: 1, redact: 1, comments: 1 };
+  var PAGE_TOOLS = { edit: 1, sign: 1, redact: 1, crop: 1, comments: 1 };
   S.RAIL = RAIL;
 
   /* ---------------------------------------------------------------- boot */
