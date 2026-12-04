@@ -188,4 +188,12 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'pdf.macro.ran_warn': '“{name}” uyarılarla çalıştı',
   'pdf.macro.stopped': '“{name}” durduruldu',
   'pdf.macro.ran': 'Makro “{name}” çalıştırıldı: {file}.',
+  'pdf.macro.type_crop': 'Kırp',
+  'pdf.macro.field_crop_top': 'Üst (mm)',
+  'pdf.macro.field_crop_right': 'Sağ (mm)',
+  'pdf.macro.field_crop_bottom': 'Alt (mm)',
+  'pdf.macro.field_crop_left': 'Sol (mm)',
+  'pdf.macro.label_crop': 'Kırp {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': 'Kırpıldı: {pages}. Kesilen kısım dosyada kalır.',
+  'pdf.macro.err_crop_none': 'Bu kenar boşlukları seçili sayfalardan hiçbir şey bırakmıyor.',
 });

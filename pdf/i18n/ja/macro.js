@@ -183,4 +183,12 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'pdf.macro.ran_warn': '「{name}」は警告付きで完了しました',
   'pdf.macro.stopped': '「{name}」は停止しました',
   'pdf.macro.ran': '{file} で「{name}」を実行しました。',
+  'pdf.macro.type_crop': '切り抜き',
+  'pdf.macro.field_crop_top': '上 (mm)',
+  'pdf.macro.field_crop_right': '右 (mm)',
+  'pdf.macro.field_crop_bottom': '下 (mm)',
+  'pdf.macro.field_crop_left': '左 (mm)',
+  'pdf.macro.label_crop': '切り抜き {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': '{pages} を切り抜きました。切り取られた部分はファイルに残ります。',
+  'pdf.macro.err_crop_none': 'この余白では、選択したページに何も残りません。',
 });

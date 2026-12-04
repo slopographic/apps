@@ -175,4 +175,12 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'pdf.macro.ran_warn': '«{name}» eseguita con avvisi',
   'pdf.macro.stopped': '«{name}» interrotta',
   'pdf.macro.ran': 'Eseguita «{name}» su {file}.',
+  'pdf.macro.type_crop': 'Ritaglia',
+  'pdf.macro.field_crop_top': 'Alto (mm)',
+  'pdf.macro.field_crop_right': 'Destra (mm)',
+  'pdf.macro.field_crop_bottom': 'Basso (mm)',
+  'pdf.macro.field_crop_left': 'Sinistra (mm)',
+  'pdf.macro.label_crop': 'Ritaglia {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': 'Ritagliate {pages}. La parte tagliata resta nel file.',
+  'pdf.macro.err_crop_none': 'Con questi margini non resta nulla delle pagine scelte.',
 });

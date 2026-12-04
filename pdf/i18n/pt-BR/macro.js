@@ -175,4 +175,12 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'pdf.macro.ran_warn': '“{name}” foi executada com avisos',
   'pdf.macro.stopped': '“{name}” parou',
   'pdf.macro.ran': '“{name}” executada em {file}.',
+  'pdf.macro.type_crop': 'Cortar',
+  'pdf.macro.field_crop_top': 'Superior (mm)',
+  'pdf.macro.field_crop_right': 'Direita (mm)',
+  'pdf.macro.field_crop_bottom': 'Inferior (mm)',
+  'pdf.macro.field_crop_left': 'Esquerda (mm)',
+  'pdf.macro.label_crop': 'Cortar {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': 'Cortado: {pages}. A parte cortada continua no arquivo.',
+  'pdf.macro.err_crop_none': 'Essas margens não deixam nada das páginas escolhidas.',
 });

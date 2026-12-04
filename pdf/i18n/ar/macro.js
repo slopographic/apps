@@ -209,4 +209,12 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'pdf.macro.ran_warn': 'تم تشغيل “{name}” مع تحذيرات',
   'pdf.macro.stopped': 'توقف “{name}”',
   'pdf.macro.ran': 'تم تشغيل “{name}” على {file}.',
+  'pdf.macro.type_crop': 'قصّ',
+  'pdf.macro.field_crop_top': 'أعلى (مم)',
+  'pdf.macro.field_crop_right': 'يمين (مم)',
+  'pdf.macro.field_crop_bottom': 'أسفل (مم)',
+  'pdf.macro.field_crop_left': 'يسار (مم)',
+  'pdf.macro.label_crop': 'قصّ {top} / {right} / {bottom} / {left} مم',
+  'pdf.macro.msg_cropped': 'تم قصّ {pages}. الجزء المقصوص يبقى في الملف.',
+  'pdf.macro.err_crop_none': 'هذه الهوامش لا تترك شيئاً من الصفحات المختارة.',
 });

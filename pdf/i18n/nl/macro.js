@@ -177,4 +177,12 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'pdf.macro.ran_warn': '‘{name}’ is uitgevoerd met waarschuwingen',
   'pdf.macro.stopped': '‘{name}’ is gestopt',
   'pdf.macro.ran': '‘{name}’ uitgevoerd op {file}.',
+  'pdf.macro.type_crop': 'Bijsnijden',
+  'pdf.macro.field_crop_top': 'Boven (mm)',
+  'pdf.macro.field_crop_right': 'Rechts (mm)',
+  'pdf.macro.field_crop_bottom': 'Onder (mm)',
+  'pdf.macro.field_crop_left': 'Links (mm)',
+  'pdf.macro.label_crop': 'Bijsnijden {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': '{pages} bijgesneden. Het afgesneden deel blijft in het bestand.',
+  'pdf.macro.err_crop_none': 'Deze marges laten niets over van de gekozen pagina’s.',
 });

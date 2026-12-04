@@ -188,4 +188,12 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'pdf.macro.ran_warn': '« {name} » s’est exécutée avec des avertissements',
   'pdf.macro.stopped': '« {name} » s’est arrêtée',
   'pdf.macro.ran': '« {name} » exécutée sur {file}.',
+  'pdf.macro.type_crop': 'Rogner',
+  'pdf.macro.field_crop_top': 'Haut (mm)',
+  'pdf.macro.field_crop_right': 'Droite (mm)',
+  'pdf.macro.field_crop_bottom': 'Bas (mm)',
+  'pdf.macro.field_crop_left': 'Gauche (mm)',
+  'pdf.macro.label_crop': 'Rogner {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': '{pages} rognées. La partie coupée reste dans le fichier.',
+  'pdf.macro.err_crop_none': 'Ces marges ne laissent rien des pages choisies.',
 });

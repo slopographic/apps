@@ -171,4 +171,12 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'pdf.macro.ran_warn': '「{name}」已執行，但有警告',
   'pdf.macro.stopped': '「{name}」已停止',
   'pdf.macro.ran': '已在 {file} 上執行「{name}」。',
+  'pdf.macro.type_crop': '裁切',
+  'pdf.macro.field_crop_top': '上方 (mm)',
+  'pdf.macro.field_crop_right': '右側 (mm)',
+  'pdf.macro.field_crop_bottom': '下方 (mm)',
+  'pdf.macro.field_crop_left': '左側 (mm)',
+  'pdf.macro.label_crop': '裁切 {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': '已裁切{pages}。被裁掉的部分仍保留在檔案中。',
+  'pdf.macro.err_crop_none': '這些邊界會讓所選頁面不剩任何內容。',
 });

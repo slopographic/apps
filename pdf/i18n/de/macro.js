@@ -189,4 +189,12 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'pdf.macro.ran_warn': '„{name}“ mit Warnungen ausgeführt',
   'pdf.macro.stopped': '„{name}“ abgebrochen',
   'pdf.macro.ran': '„{name}“ auf {file} ausgeführt.',
+  'pdf.macro.type_crop': 'Zuschneiden',
+  'pdf.macro.field_crop_top': 'Oben (mm)',
+  'pdf.macro.field_crop_right': 'Rechts (mm)',
+  'pdf.macro.field_crop_bottom': 'Unten (mm)',
+  'pdf.macro.field_crop_left': 'Links (mm)',
+  'pdf.macro.label_crop': 'Zuschneiden {top} / {right} / {bottom} / {left} mm',
+  'pdf.macro.msg_cropped': '{pages} zugeschnitten. Der abgeschnittene Teil bleibt in der Datei erhalten.',
+  'pdf.macro.err_crop_none': 'Diese Ränder lassen auf den gewählten Seiten nichts übrig.',
 });

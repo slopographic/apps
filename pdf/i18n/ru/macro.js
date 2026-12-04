@@ -185,4 +185,12 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'pdf.macro.ran_warn': '«{name}» выполнен с предупреждениями',
   'pdf.macro.stopped': '«{name}» остановлен',
   'pdf.macro.ran': 'Выполнен «{name}» для {file}.',
+  'pdf.macro.type_crop': 'Обрезать',
+  'pdf.macro.field_crop_top': 'Сверху (мм)',
+  'pdf.macro.field_crop_right': 'Справа (мм)',
+  'pdf.macro.field_crop_bottom': 'Снизу (мм)',
+  'pdf.macro.field_crop_left': 'Слева (мм)',
+  'pdf.macro.label_crop': 'Обрезать {top} / {right} / {bottom} / {left} мм',
+  'pdf.macro.msg_cropped': 'Обрезано: {pages}. Отрезанная часть остаётся в файле.',
+  'pdf.macro.err_crop_none': 'Эти поля не оставляют ничего от выбранных страниц.',
 });
