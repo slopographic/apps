@@ -1,8 +1,10 @@
 /* Slop PDF — removing text from a page's content stream and from the forms it draws. Pure (no DOM), tested alone in Node
    (tests/node/pdf-content-strip.test.mjs, pdf-content-forms.test.mjs). Works on the operators of content-lex.js and the
    glyphs of content-glyphs.js (whose glyphs, walk, inTarget and mul are here too, for content-ink.js and content-fills.js).
-     strip(src, fonts, targets, res) → { text, dropped, first, forms, unused } or null. targets: [{ x0, x1, y, fs }] in user
-       space: a glyph is dropped when its centre is in x0..x1 and its origin on the line of baseline y. Each text operator
+     strip(src, fonts, targets, res, opts) → { text, dropped, first, forms, unused } or null. targets: [{ x0, x1, y, fs }] in
+       user space: a glyph is dropped when its centre is in x0..x1 and its origin on the line of baseline y; or [{ box }]
+       (content-glyphs.js inTarget). opts.invisible: invisible glyphs in the targets go too (the All pages tool's Erase
+       covers the picture under them) instead of the null below. Each text operator
        that shows a dropped glyph is rewritten as a TJ array that keeps the other glyphs and moves the pen past the dropped
        ones by their advance (a numeric adjustment), so nothing after it moves; one left with no glyphs and no kept text
        after it in its BT goes. ' and " keep their line move (and their spacing). A marked-content span that loses a glyph
@@ -51,13 +53,13 @@
   }
 
   /** Rewrites the stream (and its forms) without the glyphs in the targets (see the header). */
-  function strip(src, fonts, targets, res) {
-    var root = node(src, Lx.lex(src), res), all = [], dropped = 0, first = -1, bad = false;
+  function strip(src, fonts, targets, res, opts) {
+    var root = node(src, Lx.lex(src), res), all = [], dropped = 0, first = -1, bad = false, hidden = !!(opts && opts.invisible);
     root.fonts = fonts;
     if (!walkTree(root, function (n) { return G.shower(all, n); })) return null;
     all.forEach(function (g) {
       if (!G.inTarget(g, targets)) return;
-      if (g.tr >= 3) bad = true; // invisible (3: what shows is a picture, as in a scan) or clipping (4 to 7)
+      if (g.tr >= 4 || (g.tr === 3 && !hidden)) bad = true; // invisible (3: what shows is a picture, as in a scan) or clipping (4 to 7)
       var n = g.n, at = n === root ? g.k : n.top;
       if (!n.drop.has(g.k)) n.drop.set(g.k, []);
       n.drop.get(g.k).push(g);

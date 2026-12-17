@@ -30,6 +30,7 @@
       S.ib('rotl', 'pdf.act.rotate_left', function () { A.rotate(A.targetIds(), -90); }),
       S.ib('rotr', 'pdf.act.rotate_right', function () { A.rotate(A.targetIds(), 90); }),
       S.ib('crop', 'pdf.act.bar_crop', function () { A.openCrop(O.selected()); }, { 'data-act': 'crop' }),
+      S.ib('bulk', 'pdf.act.bar_bulk', function () { A.openBulk({ ids: O.selected() }); }, { 'data-act': 'bulk' }),
       S.ib('copy', 'ui.duplicate', function () { A.duplicate(A.targetIds()); }),
       S.ib('trash', 'ui.delete', function () { A.remove(A.targetIds()); }), S.sep(),
       S.ibl('extract', 'pdf.act.bar_extract', function () { A.extract(); }, 'pdf.act.bar_extract_short'),
@@ -60,7 +61,8 @@
       S.ibl('organize', 'pdf.act.bar_back', function () { A.showGrid(); }, 'pdf.act.bar_back_short'), S.sep(),
       S.ib('prev', 'pdf.act.bar_prev', function () { A.gotoPage(-1); }), pageNo, S.ib('next', 'pdf.act.bar_next', function () { A.gotoPage(1); }), S.sep(),
       S.ib('rotl', 'pdf.act.bar_rot_left', function () { A.rotate([Ed.pid], -90); }), S.ib('rotr', 'pdf.act.bar_rot_right', function () { A.rotate([Ed.pid], 90); }),
-      S.ib('crop', 'pdf.act.bar_crop_page', function () { A.openCrop([Ed.pid]); }, { 'data-act': 'crop' }), S.sep(),
+      S.ib('crop', 'pdf.act.bar_crop_page', function () { A.openCrop([Ed.pid]); }, { 'data-act': 'crop' }),
+      S.ib('bulk', 'pdf.act.bar_bulk_page', function () { A.openBulk(); }, { 'data-act': 'bulk' }), S.sep(),
       objBtn, S.sep(), tools, h('span', { class: 'tb-flex' }),
       S.ib('zoomout', 'pdf.act.bar_zoom_out', function () { Ed.zoomBy(1 / 1.25); }), zoomLbl, S.ib('zoomin', 'pdf.act.bar_zoom_in', function () { Ed.zoomBy(1.25); }), S.ib('fit', 'pdf.act.bar_fit', function () { Ed.fit('fit'); }));
   }

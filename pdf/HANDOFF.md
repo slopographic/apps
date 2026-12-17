@@ -726,3 +726,46 @@ Test: `tests/pdf/ai-commands.test.html`.
 - Tests: `tests/node/pdf-crop.test.mjs` (the box math at 0/90/180/270, clamping, margins, all pages, moving annotations,
   contentBox), `tests/node/pdf-crop-macro.test.mjs` (the macro step read back with pdf.js), `tests/pdf/crop.test.html`
   (`pdf.spec-crop.js`) and `tests/pdf/crop-phone.test.html` (390 px, a finger on the handles, no sideways scroll).
+
+## All pages: the same area on many pages (`js/bulk/`, `core/bulk-math.js`, `css/bulk.css`)
+- **What it is.** Rail tool `bulk` ("All pages", `?tool=bulk`): draw one or more areas on a page, pick what to do and on
+  which pages, and it runs as one undo step. Ways in: the page toolbar and the grid toolbar (the picked pages), Edit ▸ Same
+  area on many pages…, the page context menu, the command `pages.bulk`, and "On all pages…" in the selection bars (an
+  annotation opens it with Copy to pages; a text selection, a text block or a page object with Erase), through
+  `A.openBulkAt(element or client rect, verb)`. Enter runs it, Escape cancels (`bulk.apply`, `bulk.cancel`).
+- **Model** (`bulk/bulk.js`, `SP.bulk.state`). Areas are `{ x, y, w, h }` in view points of the page they are drawn on
+  (`state.src`, as shown: its crop and its turn). Another page gets them by `SlopPdfBulk.place`: on each axis a strip near
+  both edges stretches, one about the middle keeps its distance from the middle, anything else keeps its distance from the
+  nearer edge (a header stays full width, a page number centred, a logo in its corner). A page whose areas were changed
+  while it was on screen keeps its own (`state.own[pid]`, "Adjusted here", Reset). Pages: all, this page, odd, even, a
+  range, the grid's picked pages; Skip the first page; pages ticked off in the filmstrip (`state.skip`); Skip pages with
+  nothing inside (a render and the annotations, read when it runs). Only the rail entry, the state, the ways in and Erase's
+  derived-file maker are in the later group; the screen, the panel and the actions load from `<template id="pdf-bulk">`.
+- **Actions** (`bulk/ops.js`, one `E.commit` each; long runs show progress and Stop, and a stop changes nothing):
+  - Erase (`bulk/erase.js`, `X.kinds.area`, `page: false`): one derived copy per file for all its pages at once. Each page
+    named loses the glyphs whose centre is in a box (`content-strip.js` box targets, `{ box }`; `opts.invisible` takes a
+    scan's OCR words too) and every page object wholly inside (`content-objs.js` + `content-move.js remove`). The kind is
+    in the later group so a saved session's edit log replays it. Then each page is drawn again: where ink still shows
+    (a loose line, part of a picture, a picture's background) a cover goes on in the commonest colour just outside the area
+    (`SlopPdfBulk.ring`); annotations whose centre is inside go.
+  - Cover: a `whiteout` per area, in the colour round it ("Match the page") or a chosen one. The content stays under it.
+  - Redact: a `redact` mark per area; the toast's Review opens Redact for Apply redactions.
+  - Copy to pages: the annotations whose centre is in an area of the drawn page, to the same place in that area on each
+    other page (`place(…, keep)`), turned with the page (`cross-page.js place`).
+  - Copy text (`bulk/text.js`): each page's pdf.js text items centred in its areas, line by line (`SlopPdfBulk.lines`), in
+    a table with Copy (tab-separated) and Download CSV.
+- **Screen and panel.** `bulk/stage.js`: the page drawn as shown, the areas tinted by the action (the selected one with
+  eight handles and ×; a small one keeps its corner handles), arrows nudge, Delete removes, Tab cycles; a card with the
+  strips when there is no area; a bar with the previous and next page of the choice, Cancel and the action with its page
+  count ("Erase on 12 pages"), two rows on a phone. `bulk/panel.js`: Area (strips, list with sizes, Left/Top/Width/Height
+  in the Crop tool's unit, Clear, Copy text, Crop here instead) → What to do (four tiles) → Pages (scope, Skip the first
+  page, Skip pages with nothing inside, the count, the filmstrip `bulk/strip.js`) → the button. The crop box's drag
+  arithmetic is shared: `SlopPdfCrop.dragRect`.
+- **Assistant**: `area_on_pages` (`ui/ai-bulk.js`): action erase / cover / redact / copy / text, the area in points on one
+  page, pages, skip_first, skip_empty, fill.
+- **Limits**: turned text (not upright) and clipping text are not taken out, they are covered; an object partly inside
+  stays (covered); a cover over a photo or gradient is one flat colour; a file over 80 MB is covered, not rewritten.
+- Tests: `tests/node/pdf-bulk.test.mjs` (place, presets, pages, user space at every turn, ink, ring, lines, CSV),
+  `tests/node/pdf-content-strip.test.mjs` (box targets, invisible words), `tests/node/pdf-crop.test.mjs` (dragRect),
+  `tests/pdf/bulk.test.html` (`pdf.spec-bulk.js`), `tests/pdf/bulk-erase.test.html` (`pdf.spec-bulk-erase.js`),
+  `tests/pdf/bulk-phone.test.html`, helpers `tests/pdf/bulk.helpers.js`.

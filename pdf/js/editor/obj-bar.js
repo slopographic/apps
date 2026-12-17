@@ -101,7 +101,8 @@
     document.addEventListener('pointerdown', function (e) { if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== arrangeBtn) closePop(); }, true);
     var row = h('div', { class: 'selbar-row obj-row' },
       arrangeBtn, btn(h, 'turn', 'pdf.ed.obj_turn90', function () { return N.turn(90); }), btn(h, 'duplicate', 'ui.duplicate', function () { return N.duplicate(); }), sep(),
-      btn(h, 'replace', 'pdf.ed.obj_replace_image', function () { return N.replace(); }), btn(h, 'save', 'pdf.ed.obj_save_image', function () { return N.save(); }), btn(h, 'open', 'pdf.ed.obj_open_in', function (b) { return N.openIn(b); }), sep(),
+      btn(h, 'replace', 'pdf.ed.obj_replace_image', function () { return N.replace(); }), btn(h, 'save', 'pdf.ed.obj_save_image', function () { return N.save(); }), btn(h, 'open', 'pdf.ed.obj_open_in', function (b) { return N.openIn(b); }),
+      btn(h, 'pages', 'pdf.bulk.on_pages', function () { return SP.app.openBulkAt(document.querySelector('.obj-layer .obj-box'), 'erase'); }), sep(),
       btn(h, 'delete', 'ui.delete', function () { return N.remove(); }, { tip: 'pdf.ed.delete_tip', 'aria-keyshortcuts': 'Delete', class: 'selbar-btn is-danger' }), pop);
     return row;
   }

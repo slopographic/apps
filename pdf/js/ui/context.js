@@ -21,6 +21,7 @@
         { label: t('pdf.menu.rotate_page_left'), key: KEY('pages.rotateLeft'), act: function () { A.rotate([pid], -90); } },
         { label: t('pdf.menu.duplicate_page'), key: KEY('pages.duplicate'), act: function () { A.duplicate([pid]); } },
         { label: t('pdf.menu.crop_page'), act: function () { A.openCrop([pid]); } },
+        { label: t('pdf.menu.bulk_from_page'), act: function () { A.openBulk({ ids: [pid] }); } },
         !SP.offline && window.SlopAITools ? { label: t('pdf.menu.ocr_run_page'), act: function () { A.recognisePage(); } } : null,
         !SP.offline && window.SlopAITools ? { label: t('pdf.menu.ocr_run_doc'), act: function () { A.recogniseAll(); } } : null,
         '-',

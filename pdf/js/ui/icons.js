@@ -70,7 +70,9 @@
     step: '<circle cx="12" cy="12" r="8"/><path d="M10 9.5 12 8v8"/>',
     callout: '<rect x="3" y="4" width="11" height="8" rx="1.2"/><path d="M14 12 20 20"/><circle cx="20" cy="20" r="1"/>',
     comments: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
-    selectall: '<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>'
+    selectall: '<rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="3 2.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    bulk: '<path d="M8 3h9.5L20 5.5V17"/><rect x="4" y="6" width="12.5" height="15" rx="1.5"/><rect x="6.5" y="9" width="7.5" height="3.5" stroke-dasharray="2 1.5"/><path d="M6.5 16h7.5M6.5 18.5h5"/>',
+    eraser: '<path d="M7 20h13"/><path d="M4.6 14.6 13.4 5.8a2 2 0 0 1 2.8 0l3.4 3.4a2 2 0 0 1 0 2.8L12 19.6H9.6z"/><path d="m9 10.2 5.6 5.6"/>'
   };
   U.icon = function (name, cls) {
     return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (P[name] || P.file) + '</svg>';

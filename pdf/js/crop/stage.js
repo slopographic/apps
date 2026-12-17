@@ -101,20 +101,8 @@
 
   /* ------------------------------------------------------------ dragging */
   function pt(e) { var b = st.sheet.getBoundingClientRect(); return { x: U.clamp((e.clientX - b.left) / st.s, 0, st.vs.w), y: U.clamp((e.clientY - b.top) / st.s, 0, st.vs.h) }; }
-  /** The box after dragging handle k (or 'move' / 'new') from r0 by the pointer now at q (start point q0). */
-  G.dragRect = function (k, r0, q0, q, vs) {
-    var x0 = r0.x, y0 = r0.y, x1 = r0.x + r0.w, y1 = r0.y + r0.h, dx = q.x - q0.x, dy = q.y - q0.y;
-    if (k === 'new') return M.clamp({ x: Math.min(q0.x, q.x), y: Math.min(q0.y, q.y), w: Math.abs(q.x - q0.x), h: Math.abs(q.y - q0.y) }, vs.w, vs.h);
-    if (k === 'move') {
-      var mx = U.clamp(x0 + dx, 0, vs.w - r0.w), my = U.clamp(y0 + dy, 0, vs.h - r0.h);
-      return { x: mx, y: my, w: r0.w, h: r0.h };
-    }
-    if (k.indexOf('w') >= 0) x0 = Math.min(x0 + dx, x1 - M.MIN);
-    if (k.indexOf('e') >= 0) x1 = Math.max(x1 + dx, x0 + M.MIN);
-    if (k.indexOf('n') >= 0) y0 = Math.min(y0 + dy, y1 - M.MIN);
-    if (k.indexOf('s') >= 0) y1 = Math.max(y1 + dy, y0 + M.MIN);
-    return M.clamp({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, vs.w, vs.h);
-  };
+  /** The box after dragging handle k (or 'move' / 'new'): core/crop-math.js, shared with the All pages tool. */
+  G.dragRect = M.dragRect;
   function down(e) {
     if (!st || (e.pointerType === 'mouse' && e.button !== 0)) return;
     var hd = e.target.closest && e.target.closest('.crop-h'), inBox = e.target.closest && e.target.closest('.crop-box');

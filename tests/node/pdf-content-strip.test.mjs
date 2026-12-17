@@ -135,3 +135,30 @@ test('a rectangle drawn as a closed path (m l l l h, as pdf-lib draws one) is a 
   const slant = Lx.lex('0 g 0 0 m 10 100 l 110 100 l 100 0 l h f');
   assert.equal(Fi.under(slant, { x0: 40, y0: 40, x1: 50, y1: 50 }), null);
 });
+
+test('an area (a box target, the All pages tool) takes every glyph whose centre is in it, on any line, and nothing else', () => {
+  // three lines at 700, 680 and 660, glyphs 5 pt wide from x 50; the box holds the centres at 62.5 and 67.5 of the first two
+  const src = LINE + NEXT + 'q BT /F1 10 Tf 1 0 0 1 50 660 Tm (Third) Tj ET Q\n';
+  const r = St.strip(src, fonts, [{ box: [60, 676, 70, 705] }]);
+  assert.equal(r.dropped, 4);
+  assert.equal(textOf(r.text), 'Heo' + 'Otr line' + 'Third');
+  // the rest of each line keeps its place (the gap is a TJ adjustment)
+  const at = (y) => St.glyphs(Lx.lex(r.text), fonts).filter((g) => g.y === y).map((g) => +g.x.toFixed(2));
+  assert.deepEqual(at(700), [50, 55, 70]);
+  assert.deepEqual(at(680).slice(0, 3), [50, 55, 70]);
+  assert.equal(at(660).length, 5);
+  // nothing in the box: null; a centre just outside the box stays
+  assert.equal(St.strip(src, fonts, [{ box: [200, 0, 300, 800] }]), null);
+  assert.equal(St.strip(src, fonts, [{ box: [0, 690, 52, 720] }]), null); // "H" has its centre at 52.5
+  assert.equal(St.strip(src, fonts, [{ box: [0, 690, 53, 720] }]).dropped, 1);
+});
+
+test('invisible text (a scan\'s words) in an area goes only when asked (opts.invisible); clipping text never', () => {
+  const scan = 'q 100 0 0 100 0 0 cm /Im0 Do Q BT 3 Tr /F1 10 Tf 50 700 Td (Hello) Tj ET';
+  assert.equal(St.strip(scan, fonts, [{ box: [40, 690, 90, 720] }]), null);
+  const r = St.strip(scan, fonts, [{ box: [40, 690, 90, 720] }], null, { invisible: true });
+  assert.equal(r.dropped, 5);
+  assert.equal(textOf(r.text), '');
+  assert.ok(r.text.startsWith('q 100 0 0 100 0 0 cm /Im0 Do Q')); // the picture stays byte for byte
+  assert.equal(St.strip('BT 7 Tr /F1 10 Tf 50 700 Td (Hello) Tj ET', fonts, [{ box: [40, 690, 90, 720] }], null, { invisible: true }), null);
+});
