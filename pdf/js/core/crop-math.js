@@ -67,6 +67,20 @@
     return C.clamp(r, dst.w, dst.h);
   };
 
+  /** The box after dragging handle k ('nw' … 'w', or 'move' / 'new') from r0 by the pointer now at q (start point q0), kept in
+   *  a vs ({ w, h }) area, each side at least min (default C.MIN). The Crop and All pages tools' screens share it. */
+  C.dragRect = function (k, r0, q0, q, vs, min) {
+    min = min == null ? C.MIN : min;
+    var x0 = r0.x, y0 = r0.y, x1 = r0.x + r0.w, y1 = r0.y + r0.h, dx = q.x - q0.x, dy = q.y - q0.y;
+    if (k === 'new') return C.clamp({ x: Math.min(q0.x, q.x), y: Math.min(q0.y, q.y), w: Math.abs(q.x - q0.x), h: Math.abs(q.y - q0.y) }, vs.w, vs.h, min);
+    if (k === 'move') return { x: Math.max(0, Math.min(x0 + dx, vs.w - r0.w)), y: Math.max(0, Math.min(y0 + dy, vs.h - r0.h)), w: r0.w, h: r0.h };
+    if (k.indexOf('w') >= 0) x0 = Math.min(x0 + dx, x1 - min);
+    if (k.indexOf('e') >= 0) x1 = Math.max(x1 + dx, x0 + min);
+    if (k.indexOf('n') >= 0) y0 = Math.min(y0 + dy, y1 - min);
+    if (k.indexOf('s') >= 0) y1 = Math.max(y1 + dy, y0 + min);
+    return C.clamp({ x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, vs.w, vs.h, min);
+  };
+
   /** Moves an annotation by (du, dv) page points (mutates a): boxes by their centre, paths by every point, a callout's tip. */
   C.shiftAnnot = function (a, du, dv) {
     if (typeof a.cx === 'number') { a.cx = r2(a.cx + du); a.cy = r2(a.cy + dv); }

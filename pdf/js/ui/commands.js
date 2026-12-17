@@ -13,8 +13,10 @@
   function quiet() { return noMenu() && !inField(); }
   /** The Crop tool's box is on screen (crop/crop.js): Enter crops, Escape cancels, the page keys wait. */
   function cropOpen() { return !!(SP.crop && SP.crop.isOpen()); }
-  /** ...and no focused paragraph frame (its letters, arrows and Delete are its own, editor/para-xform.js) or crop box. */
-  function idle() { return quiet() && !paraFocus() && !cropOpen(); }
+  /** All pages' screen is up (bulk/bulk.js): Enter does its action, Escape cancels, its arrows and Delete are its own. */
+  function bulkOpen() { return !!(SP.bulk && SP.bulk.isOpen()); }
+  /** ...and no focused paragraph frame (its letters, arrows and Delete are its own, editor/para-xform.js), crop box or areas. */
+  function idle() { return quiet() && !paraFocus() && !cropOpen() && !bulkOpen(); }
   /** The page's text is selected (the browser copies it). */
   function textSel() { var s = window.getSelection && window.getSelection(); return !!(s && !s.isCollapsed); }
   /** The text selection bar is up: Escape belongs to it (sel-bar.js), not to the page. */
@@ -110,6 +112,9 @@
       cmd('pages.cropReset', t('pdf.cmd.pages_crop_reset'), G.pages, [], function () { A.resetCrop(grid() ? (O.sel.size ? O.selected() : pageIds()) : [Ed.pid]); }, function () { return E.state.pages.some(function (p) { return !!p.crop; }); }, { keywords: ['crop', 'uncrop', 'restore', 'cropbox'] }),
       cmd('crop.apply', t('pdf.crop.apply'), G.pages, ['Enter'], function () { SP.crop.apply(); }, function () { var a = document.activeElement; return cropOpen() && quiet() && !(a && a.closest && a.closest('button, a')); }, { hidden: true }),   // a focused button takes its own Enter
       cmd('crop.cancel', t('menu.cancel'), G.pages, ['Escape'], function () { SP.crop.cancel(); }, function () { return cropOpen() && noMenu(); }, { hidden: true }),
+      cmd('pages.bulk', t('pdf.cmd.pages_bulk'), G.pages, [], function () { A.openBulk({ ids: grid() ? O.selected() : [] }); }, has, { keywords: ['all pages', 'bulk', 'batch', 'header', 'footer', 'remove', 'repeat', 'area'] }),
+      cmd('bulk.apply', t('pdf.bulk.apply'), G.pages, ['Enter'], function () { SP.bulk.apply(); }, function () { var a = document.activeElement; return bulkOpen() && quiet() && !!SP.bulk.canApply && SP.bulk.canApply() && !(a && a.closest && a.closest('button, a')); }, { hidden: true }),
+      cmd('bulk.cancel', t('menu.cancel'), G.pages, ['Escape'], function () { SP.bulk.cancel(); }, function () { return bulkOpen() && noMenu(); }, { hidden: true }),
       cmd('redact.panel', t('pdf.cmd.redact_panel'), G.redact, [], function () { A.setTool('redact'); }, has, { keywords: ['remove', 'black out', 'censor', 'privacy', 'gdpr'] }),
       cmd('redact.apply', t('pdf.cmd.redact_apply'), G.redact, [], function () { A.applyRedactions(); }, function () { return SP.redact.pending().length > 0; }),
       cmd('help.about', t('pdf.cmd.help_about'), G.help, [], function () { S.showAbout(); }),
@@ -146,7 +151,7 @@
     // a language change: the same ids again with the new titles and groups (register replaces by id; nothing else re-runs)
     U.onLang(function () { C.register(all()); paintBtn(); });
     // the assistant's commands with arguments (ai-pages.js, ai-commands.js, ai-objects.js), loaded when the AI panel first asks
-    if (C.provide && !SP.offline) C.provide({ prepare: function () { return SP.aiPdf ? null : ['../shared/commands/sources.js', 'js/ui/ai-pages.js', 'js/ui/ai-commands.js', 'js/ui/ai-objects.js', 'js/ui/ai-edit.js'].reduce(function (p, src) {
+    if (C.provide && !SP.offline) C.provide({ prepare: function () { return SP.aiPdf ? null : ['../shared/commands/sources.js', 'js/ui/ai-pages.js', 'js/ui/ai-commands.js', 'js/ui/ai-objects.js', 'js/ui/ai-edit.js', 'js/ui/ai-bulk.js'].reduce(function (p, src) {
       return p.then(function () { return src.indexOf('sources') >= 0 && window.SlopCmdSources ? null : new Promise(function (res, rej) {
         var s = document.createElement('script'); s.src = new URL(src, location.href).href; s.async = false;
         s.onload = res; s.onerror = function () { rej(new Error('Could not load ' + src)); }; document.head.append(s);

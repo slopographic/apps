@@ -28,6 +28,7 @@
     ['edit', 'pdf.ed.edit_text', function () { return A.editText(); }, 2],
     ['remove', 'ui.remove', function () { return A.remove(); }, 3],
     ['redact', 'pdf.ed.sb_redact', function () { return A.redact(); }, 3],
+    ['pages', 'pdf.bulk.on_pages', function () { var s = window.getSelection(); return SP.app.openBulkAt(s && s.rangeCount ? s.getRangeAt(0).getBoundingClientRect() : null, 'erase'); }, 3],
     ['replace', 'pdf.ed.sb_replace', function () { return A.replace(); }, 4],
     ['find', 'pdf.ed.sb_find', function () { return A.find(); }, 4]
   ];
@@ -100,7 +101,8 @@
     var sep = function () { return h('span', { class: 'selbar-sep', 'aria-hidden': 'true' }); };
     arow = h('div', { class: 'selbar-row is-annot', hidden: true },
       b('a-edit', 'pdf.ed.sb_edit', function () { return N.edit(); }), ac, ao, sep(),
-      b('a-comment', 'pdf.ed.sb_comment', function () { return N.comment(); }), b('a-duplicate', 'ui.duplicate', function () { return N.duplicate(); }), sep(),
+      b('a-comment', 'pdf.ed.sb_comment', function () { return N.comment(); }), b('a-duplicate', 'ui.duplicate', function () { return N.duplicate(); }),
+      b('a-pages', 'pdf.bulk.on_pages', function () { return N.onPages(); }), sep(),
       b('a-delete', 'ui.delete', function () { return N.remove(); }, { tip: 'pdf.ed.delete_tip', 'aria-keyshortcuts': 'Delete' }));
     abtns['a-delete'].classList.add('is-danger');
     apop = h('div', i18n({ class: 'selbar-pop', role: 'dialog', 'aria-label': t('pdf.ed.sb_colour'), hidden: true }, null, 'aria-label:pdf.ed.sb_colour'), COLOURS.map(function (c) {

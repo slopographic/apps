@@ -117,3 +117,12 @@ test('contentBox finds the inked rows and columns of an RGBA image; a blank imag
   const i = (2 * w + 2) * 4; data[i] = data[i + 1] = data[i + 2] = 250;
   assert.deepEqual(plain(C.contentBox(data, w, h)), { x: 5, y: 7, w: 26, h: 14 });
 });
+
+test('dragging the box: a new box from the press, a move kept on the page, an edge or a corner with the smallest side kept', () => {
+  const vs = { w: 300, h: 200 }, r0 = { x: 50, y: 40, w: 100, h: 60 };
+  near(C.dragRect('new', r0, { x: 120, y: 90 }, { x: 20, y: 10 }, vs), { x: 20, y: 10, w: 100, h: 80 });
+  near(C.dragRect('move', r0, { x: 60, y: 50 }, { x: 400, y: -50 }, vs), { x: 200, y: 0, w: 100, h: 60 });
+  near(C.dragRect('se', r0, { x: 150, y: 100 }, { x: 170, y: 130 }, vs), { x: 50, y: 40, w: 120, h: 90 });
+  near(C.dragRect('w', r0, { x: 50, y: 70 }, { x: 400, y: 70 }, vs), { x: 150 - C.MIN, y: 40, w: C.MIN, h: 60 });
+  near(C.dragRect('n', r0, { x: 80, y: 40 }, { x: 80, y: 90 }, vs, 2), { x: 50, y: 90, w: 100, h: 10 });
+});

@@ -18,7 +18,8 @@
     return h('div', { class: 'selbar-row para-row' },
       btn(h, 'edit', 'pdf.ed.edit_text', function () { return P.edit(); }), sep(), M.build(h, btn),
       btn(h, 'copy', 'ui.copy', function () { return Ed.copy(); }), btn(h, 'cut', 'pdf.se.cut', function () { return Ed.cut(); }),
-      btn(h, 'duplicate', 'ui.duplicate', function () { return Ed.duplicateSelected(); }), sep(),
+      btn(h, 'duplicate', 'ui.duplicate', function () { return Ed.duplicateSelected(); }),
+      btn(h, 'pages', 'pdf.bulk.on_pages', function () { return SP.app.openBulkAt(document.querySelector('.para-frame'), 'erase'); }), sep(),
       btn(h, 'delete', 'ui.delete', function () { return P.remove(); }, 'is-danger'));
   }
   /** The frame on screen with its turn handle (client px). */

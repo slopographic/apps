@@ -9,7 +9,8 @@
        codes; when missing, one byte each, or two for a font marked two) } or null when the font cannot be measured. A glyph
        whose width is unknown, and the ones after it up to the next line move, have no known place and are never picked.
      inTarget(g, targets) whether a glyph is in one of the targets ({ x0, x1, y, fs }: its centre in x0..x1 and its
-       origin on the line of baseline y).
+       origin on the line of baseline y; { box: [x0, y0, x1, y1] }: its centre, a third of its size above its origin, in
+       the box: the All pages tool's areas).
    Text state follows the PDF model: Tc, Tw, Tz, TL, Tf, Ts and Tr are graphics state (q/Q), Tm and Tlm are per BT. A form
    (Do) starts from the state of its Do, its matrix on the CTM. */
 (function (root, factory) {
@@ -129,6 +130,7 @@
    * to 0.6 em above: a shaped mark or accent placed above the letters is part of the line, the next line is not). */
   function inTarget(g, ts) {
     return g.up && ts.some(function (t) {
+      if (t.box) { var cy = g.y + 0.3 * (g.fs || 10); return g.cx >= t.box[0] && g.cx <= t.box[2] && cy >= t.box[1] && cy <= t.box[3]; }
       var fs = t.fs || g.fs || 10, dy = g.y - t.y;
       return dy >= -Math.max(0.6, 0.3 * fs) && dy <= Math.max(0.6, 0.6 * fs) && g.cx >= t.x0 - 0.01 && g.cx <= t.x1 + 0.01;
     });

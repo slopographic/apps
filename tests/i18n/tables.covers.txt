@@ -1924,6 +1924,7 @@ Covers: paste/i18n/zh-TW/tour.js
 Covers: pdf/i18n/ar/actions.js
 Covers: pdf/i18n/ar/actions3.js
 Covers: pdf/i18n/ar/app.js
+Covers: pdf/i18n/ar/bulk.js
 Covers: pdf/i18n/ar/commands.js
 Covers: pdf/i18n/ar/editor.js
 Covers: pdf/i18n/ar/find.js
@@ -1937,6 +1938,7 @@ Covers: pdf/i18n/ar/tools2.js
 Covers: pdf/i18n/de/actions.js
 Covers: pdf/i18n/de/actions3.js
 Covers: pdf/i18n/de/app.js
+Covers: pdf/i18n/de/bulk.js
 Covers: pdf/i18n/de/commands.js
 Covers: pdf/i18n/de/editor.js
 Covers: pdf/i18n/de/find.js
@@ -1950,6 +1952,7 @@ Covers: pdf/i18n/de/tools2.js
 Covers: pdf/i18n/en/actions.js
 Covers: pdf/i18n/en/actions3.js
 Covers: pdf/i18n/en/app.js
+Covers: pdf/i18n/en/bulk.js
 Covers: pdf/i18n/en/commands.js
 Covers: pdf/i18n/en/editor.js
 Covers: pdf/i18n/en/find.js
@@ -1963,6 +1966,7 @@ Covers: pdf/i18n/en/tools2.js
 Covers: pdf/i18n/es/actions.js
 Covers: pdf/i18n/es/actions3.js
 Covers: pdf/i18n/es/app.js
+Covers: pdf/i18n/es/bulk.js
 Covers: pdf/i18n/es/commands.js
 Covers: pdf/i18n/es/editor.js
 Covers: pdf/i18n/es/find.js
@@ -1976,6 +1980,7 @@ Covers: pdf/i18n/es/tools2.js
 Covers: pdf/i18n/fr/actions.js
 Covers: pdf/i18n/fr/actions3.js
 Covers: pdf/i18n/fr/app.js
+Covers: pdf/i18n/fr/bulk.js
 Covers: pdf/i18n/fr/commands.js
 Covers: pdf/i18n/fr/editor.js
 Covers: pdf/i18n/fr/find.js
@@ -1990,6 +1995,7 @@ Covers: pdf/i18n/index.js
 Covers: pdf/i18n/it/actions.js
 Covers: pdf/i18n/it/actions3.js
 Covers: pdf/i18n/it/app.js
+Covers: pdf/i18n/it/bulk.js
 Covers: pdf/i18n/it/commands.js
 Covers: pdf/i18n/it/editor.js
 Covers: pdf/i18n/it/find.js
@@ -2003,6 +2009,7 @@ Covers: pdf/i18n/it/tools2.js
 Covers: pdf/i18n/ja/actions.js
 Covers: pdf/i18n/ja/actions3.js
 Covers: pdf/i18n/ja/app.js
+Covers: pdf/i18n/ja/bulk.js
 Covers: pdf/i18n/ja/commands.js
 Covers: pdf/i18n/ja/editor.js
 Covers: pdf/i18n/ja/find.js
@@ -2016,6 +2023,7 @@ Covers: pdf/i18n/ja/tools2.js
 Covers: pdf/i18n/ko/actions.js
 Covers: pdf/i18n/ko/actions3.js
 Covers: pdf/i18n/ko/app.js
+Covers: pdf/i18n/ko/bulk.js
 Covers: pdf/i18n/ko/commands.js
 Covers: pdf/i18n/ko/editor.js
 Covers: pdf/i18n/ko/find.js
@@ -2029,6 +2037,7 @@ Covers: pdf/i18n/ko/tools2.js
 Covers: pdf/i18n/nl/actions.js
 Covers: pdf/i18n/nl/actions3.js
 Covers: pdf/i18n/nl/app.js
+Covers: pdf/i18n/nl/bulk.js
 Covers: pdf/i18n/nl/commands.js
 Covers: pdf/i18n/nl/editor.js
 Covers: pdf/i18n/nl/find.js
@@ -2042,6 +2051,7 @@ Covers: pdf/i18n/nl/tools2.js
 Covers: pdf/i18n/pl/actions.js
 Covers: pdf/i18n/pl/actions3.js
 Covers: pdf/i18n/pl/app.js
+Covers: pdf/i18n/pl/bulk.js
 Covers: pdf/i18n/pl/commands.js
 Covers: pdf/i18n/pl/editor.js
 Covers: pdf/i18n/pl/find.js
@@ -2055,6 +2065,7 @@ Covers: pdf/i18n/pl/tools2.js
 Covers: pdf/i18n/pt-BR/actions.js
 Covers: pdf/i18n/pt-BR/actions3.js
 Covers: pdf/i18n/pt-BR/app.js
+Covers: pdf/i18n/pt-BR/bulk.js
 Covers: pdf/i18n/pt-BR/commands.js
 Covers: pdf/i18n/pt-BR/editor.js
 Covers: pdf/i18n/pt-BR/find.js
@@ -2068,6 +2079,7 @@ Covers: pdf/i18n/pt-BR/tools2.js
 Covers: pdf/i18n/ru/actions.js
 Covers: pdf/i18n/ru/actions3.js
 Covers: pdf/i18n/ru/app.js
+Covers: pdf/i18n/ru/bulk.js
 Covers: pdf/i18n/ru/commands.js
 Covers: pdf/i18n/ru/editor.js
 Covers: pdf/i18n/ru/find.js
@@ -2081,6 +2093,7 @@ Covers: pdf/i18n/ru/tools2.js
 Covers: pdf/i18n/sv/actions.js
 Covers: pdf/i18n/sv/actions3.js
 Covers: pdf/i18n/sv/app.js
+Covers: pdf/i18n/sv/bulk.js
 Covers: pdf/i18n/sv/commands.js
 Covers: pdf/i18n/sv/editor.js
 Covers: pdf/i18n/sv/find.js
@@ -2094,6 +2107,7 @@ Covers: pdf/i18n/sv/tools2.js
 Covers: pdf/i18n/tr/actions.js
 Covers: pdf/i18n/tr/actions3.js
 Covers: pdf/i18n/tr/app.js
+Covers: pdf/i18n/tr/bulk.js
 Covers: pdf/i18n/tr/commands.js
 Covers: pdf/i18n/tr/editor.js
 Covers: pdf/i18n/tr/find.js
@@ -2107,6 +2121,7 @@ Covers: pdf/i18n/tr/tools2.js
 Covers: pdf/i18n/uk/actions.js
 Covers: pdf/i18n/uk/actions3.js
 Covers: pdf/i18n/uk/app.js
+Covers: pdf/i18n/uk/bulk.js
 Covers: pdf/i18n/uk/commands.js
 Covers: pdf/i18n/uk/editor.js
 Covers: pdf/i18n/uk/find.js
@@ -2120,6 +2135,7 @@ Covers: pdf/i18n/uk/tools2.js
 Covers: pdf/i18n/zh-CN/actions.js
 Covers: pdf/i18n/zh-CN/actions3.js
 Covers: pdf/i18n/zh-CN/app.js
+Covers: pdf/i18n/zh-CN/bulk.js
 Covers: pdf/i18n/zh-CN/commands.js
 Covers: pdf/i18n/zh-CN/editor.js
 Covers: pdf/i18n/zh-CN/find.js
@@ -2133,6 +2149,7 @@ Covers: pdf/i18n/zh-CN/tools2.js
 Covers: pdf/i18n/zh-TW/actions.js
 Covers: pdf/i18n/zh-TW/actions3.js
 Covers: pdf/i18n/zh-TW/app.js
+Covers: pdf/i18n/zh-TW/bulk.js
 Covers: pdf/i18n/zh-TW/commands.js
 Covers: pdf/i18n/zh-TW/editor.js
 Covers: pdf/i18n/zh-TW/find.js

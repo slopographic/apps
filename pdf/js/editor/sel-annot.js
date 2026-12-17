@@ -34,6 +34,8 @@
   N.setOpacity = function (v) { if (N.canOpacity(N.target())) Ed.setProp('opacity', v); };
   N.duplicate = function () { if (N.target()) Ed.duplicateSelected(); };
   N.remove = function () { if (N.target()) Ed.deleteSelected(); };
+  /** On all pages…: All pages opens with an area round it, to copy it to the other pages (bulk/bulk.js). */
+  N.onPages = function () { if (N.target()) SP.app.openBulkAt(S.overlay && S.overlay.querySelector('.sel-box'), 'copy'); };
   /** A comment beside the annotation: the comment composer at its top-right corner. */
   N.comment = function () {
     var a = N.target(), p = Ed.page();
