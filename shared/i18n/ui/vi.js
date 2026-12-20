@@ -214,6 +214,10 @@ window.SlopI18n && window.SlopI18n.add('vi', {
   'ui.tabs.close_body': '“{name}” có thay đổi chưa lưu. Vẫn đóng?',
   'ui.tabs.save_title': 'Lưu “{name}” vào Slop Drive',
   'ui.tabs.saved': 'Đã lưu {name} vào Slop Drive',
+  'ui.tabs.m_rename': 'Đổi tên',
+  'ui.tabs.m_save': 'Lưu vào Slop Drive',
+  'ui.tabs.m_close_others': 'Đóng các tab khác',
+  'ui.tabs.m_close_right': 'Đóng các tab bên phải',
   'ui.tabs.blank': '{n} thẻ không có nội dung đã lưu trên thiết bị này nên được mở trống.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Đầy đủ',

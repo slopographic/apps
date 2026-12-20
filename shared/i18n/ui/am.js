@@ -219,6 +219,10 @@ window.SlopI18n && window.SlopI18n.add('am', {
   'ui.tabs.close_body': '«{name}» ያላስቀመጧቸው ለውጦች አሉት። ቢሆንም ይዘጋ?',
   'ui.tabs.save_title': '«{name}»ን ወደ Slop Drive አስቀምጥ',
   'ui.tabs.saved': '{name} ወደ Slop Drive ተቀምጧል',
+  'ui.tabs.m_rename': 'ስም ቀይር',
+  'ui.tabs.m_save': 'ወደ Slop Drive አስቀምጥ',
+  'ui.tabs.m_close_others': 'ሌሎች ትሮችን ዝጋ',
+  'ui.tabs.m_close_right': 'ወደ ቀኝ ያሉ ትሮችን ዝጋ',
   'ui.tabs.blank': '{n} ትሮች በዚህ መሣሪያ ላይ የተቀመጠ ይዘት ስላልነበራቸው ባዶ ሆነው ተከፍተዋል።',
   'ui.tabs.blank#one': '{n} ትር በዚህ መሣሪያ ላይ የተቀመጠ ይዘት ስላልነበረው ባዶ ሆኖ ተከፍቷል።',
   // view modes (shared/viewmode/viewmode.js)

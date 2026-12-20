@@ -219,6 +219,10 @@ window.SlopI18n && window.SlopI18n.add('sw', {
   'ui.tabs.close_body': '“{name}” ina mabadiliko ambayo hujayahifadhi. Uifunge hata hivyo?',
   'ui.tabs.save_title': 'Hifadhi “{name}” kwenye Slop Drive',
   'ui.tabs.saved': '{name} imehifadhiwa kwenye Slop Drive',
+  'ui.tabs.m_rename': 'Badili jina',
+  'ui.tabs.m_save': 'Hifadhi kwenye Slop Drive',
+  'ui.tabs.m_close_others': 'Funga vichupo vingine',
+  'ui.tabs.m_close_right': 'Funga vichupo vilivyo upande wa kulia',
   'ui.tabs.blank': 'Vichupo {n} havikuwa na maudhui yaliyohifadhiwa kwenye kifaa hiki, kwa hivyo vimefunguka vitupu.',
   'ui.tabs.blank#one': 'Kichupo {n} hakikuwa na maudhui yaliyohifadhiwa kwenye kifaa hiki, kwa hivyo kimefunguka kitupu.',
   // view modes (shared/viewmode/viewmode.js)
