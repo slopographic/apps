@@ -174,6 +174,34 @@
       expect(field().value).toBe('Reload kept.pdf');
     }, { timeout: 90000 });
 
+    it('the tab and the name field always show one name: a right-click Rename, Close all, then a new file', async () => {
+      await boot();
+      await wait('earlier work to finish', () => !PT.A.isLocked(), { timeout: 30000 });
+      PT.A.newTab();
+      await PT.open(await PT.makePdf([{ text: 'Slip' }]), 'Följesedel_106531.pdf');
+      const active = () => doc().querySelector('#tabs .sl-doctab[aria-selected="true"]');
+      const same = () => active().querySelector('.sl-doctab-name').textContent + '.pdf' === field().value;
+      expect(field().value).toBe('Följesedel_106531-edited.pdf');
+      expect(same()).toBe(true);
+      // the tab's own menu: Rename edits the name in the tab, and the field follows
+      active().dispatchEvent(new PT.win.MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 90, clientY: 60 }));
+      [...doc().querySelectorAll('.sui-menu .sui-row')].find((r) => r.textContent.includes('Rename')).click();
+      const inp = doc().querySelector('#tabs input.sl-doctab-edit');
+      inp.value = 'Delivery 106531'; inp.dispatchEvent(new PT.win.Event('input'));
+      inp.dispatchEvent(new PT.win.KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true }));
+      await waitFor(() => field().value === 'Delivery 106531.pdf');
+      expect(same()).toBe(true);
+      expect(PT.SP.tabs.api().tabs().find((t) => t.active).name).toBe(null);   // the file name holds it now: nothing to go stale
+      // Close all empties the tab: its name goes with it, in the tab and the field alike
+      PT.A.closeAll();
+      clickIn(await waitFor(() => dialogTitled('Close all files')), 'Close all');
+      await waitFor(() => PT.E.state.pages.length === 0);
+      expect(field().value).toBe('document.pdf');
+      expect(active().querySelector('.sl-doctab-name').textContent).toBe('Untitled');
+      await PT.open(await PT.makePdf([{ text: 'Next' }]), 'next.pdf');
+      await waitFor(() => same() && field().value === 'next-edited.pdf');
+    }, { timeout: 60000 });
+
     it('the toolbar Convert button and File > Convert open the converter on the open document', async () => {
       await boot();
       PT.A.newTab();

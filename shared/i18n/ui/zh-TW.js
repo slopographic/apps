@@ -214,6 +214,10 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.tabs.close_body': '「{name}」有尚未儲存的變更。仍要關閉嗎？',
   'ui.tabs.save_title': '將「{name}」儲存到 Slop Drive',
   'ui.tabs.saved': '已將 {name} 儲存到 Slop Drive',
+  'ui.tabs.m_rename': '重新命名',
+  'ui.tabs.m_save': '儲存到 Slop Drive',
+  'ui.tabs.m_close_others': '關閉其他分頁',
+  'ui.tabs.m_close_right': '關閉右側分頁',
   'ui.tabs.blank': '有 {n} 個分頁在這部裝置上沒有已儲存的內容，因此以空白開啟。',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': '完整',

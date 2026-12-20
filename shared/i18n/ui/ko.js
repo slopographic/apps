@@ -214,6 +214,10 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.tabs.close_body': '“{name}”에 저장하지 않은 변경 사항이 있습니다. 그래도 닫을까요?',
   'ui.tabs.save_title': '“{name}”을(를) Slop Drive에 저장',
   'ui.tabs.saved': '{name}을(를) Slop Drive에 저장했습니다',
+  'ui.tabs.m_rename': '이름 바꾸기',
+  'ui.tabs.m_save': 'Slop Drive에 저장',
+  'ui.tabs.m_close_others': '다른 탭 닫기',
+  'ui.tabs.m_close_right': '오른쪽 탭 닫기',
   'ui.tabs.blank': '탭 {n}개는 이 기기에 저장된 내용이 없어 빈 상태로 열렸습니다.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': '전체',

@@ -214,6 +214,10 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ui.tabs.close_body': '「{name}」には保存されていない変更があります。閉じてもよろしいですか？',
   'ui.tabs.save_title': '「{name}」を Slop Drive に保存',
   'ui.tabs.saved': '{name} を Slop Drive に保存しました',
+  'ui.tabs.m_rename': '名前を変更',
+  'ui.tabs.m_save': 'Slop Drive に保存',
+  'ui.tabs.m_close_others': '他のタブを閉じる',
+  'ui.tabs.m_close_right': '右側のタブを閉じる',
   'ui.tabs.blank': '{n} 個のタブはこのデバイスに保存された内容がなかったため、空の状態で開きました。',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'フル',

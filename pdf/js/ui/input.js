@@ -17,7 +17,7 @@
     var s = S.savedSession; if (!s) return;
     return S.guarded(t('pdf.app.restoring'), async function () {
       await E.restore(s);
-      if (s.fileName) { S.els.fileName.value = s.fileName; S.fileNameTouched = true; }
+      if (s.fileName) { S.els.fileName.value = s.fileName; S.fileNameTouched = true; if (S.nameShown) S.nameShown(); }
       S.els.restore.hidden = true; S.savedSession = null;
       A.announce(t('pdf.app.restored', { n: E.state.pages.length }));
     });
@@ -27,6 +27,7 @@
       if (!ok) return;
       A.showGrid(true);
       E.closeAll(); U.idb.del('session'); S.fileNameTouched = false; S.els.fileName.value = 'document.pdf';
+      if (S.nameShown) S.nameShown();   // the tab drew its title before the name was reset
       A.setTool('organize');
     });
   };

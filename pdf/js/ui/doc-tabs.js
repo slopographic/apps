@@ -34,7 +34,7 @@
 
   function pagesOf(doc) { return doc.pending ? doc.pending.state.pages.length : (doc.live ? E.state : doc.state).pages.length; }
   function titleOf(doc) {
-    if (!pagesOf(doc) && !doc.fileNameTouched) return t('ui.untitled');
+    if (!pagesOf(doc) && !(doc.live ? S.fileNameTouched : doc.fileNameTouched)) return t('ui.untitled');   // the tab on screen: the field's own flag
     return U.baseName((doc.live ? S.els.fileName.value : doc.fileName) || 'document.pdf');
   }
 
@@ -91,7 +91,7 @@
     });
   }
 
-  /** The strip's events: a closed tab frees its files and undo stack; a rename (strip) sets the file name. */
+  /** The strip's events: a closed tab frees its files and undo stack; a rename (strip) sets the file name, the one name of the tab. */
   function onStrip(why, tab) {
     if (!api || !tab) return;
     if (why === 'close') {
@@ -105,6 +105,7 @@
     var fn = U.safeName(row.name + '.pdf', 'pdf');
     if (tab.doc === shown) { S.els.fileName.value = fn; S.fileNameTouched = true; } else tab.doc.fileName = fn;
     tab.doc.fileNameTouched = true;
+    api.setName(tab.doc, null);   // the file name holds it from now on, so the tab and the name field can never differ (Close all, a new file)
   }
 
   /** File > Rename, the top-bar name field: the open tab takes the name (its strip title, file name and Drive file). */
@@ -112,6 +113,8 @@
     if (!api || !shown) { S.els.fileName.value = U.safeName(base + '.pdf', 'pdf'); S.fileNameTouched = true; return Promise.resolve(true); }
     return api.rename(shown, base);
   };
+  /** The name field was set from code: the tab on screen shows the same name at once. */
+  S.nameShown = function () { if (shown && api) api.changed(shown); };
   DT.current = function () { return shown; };
   DT.api = function () { return api; };
   A.newDocTab = function (origName) { return api.openDoc(adapter.newDoc(), { origName: origName || null }).doc; };

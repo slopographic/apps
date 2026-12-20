@@ -93,9 +93,14 @@ body > .sr { position: fixed !important; }
 .tb-sep { width: 1px; height: 22px; background: var(--line-2); margin: 0 4px; flex: none; }
 .local-badge { display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px 0 8px; border-radius: 99px; background: var(--accent-soft); color: var(--accent-line); font: 600 11px/1 var(--mono); letter-spacing: .01em; white-space: nowrap; flex: none; }
 .local-badge .ic { width: 14px; height: 14px; }
-.fname { flex: 0 1 190px; min-width: 60px; }
-.fname input { width: 100%; min-width: 0; height: 32px; padding: 0 10px; border-radius: var(--radius-s); border: 1px solid var(--line-2); background: var(--input); color: var(--fg); font: 500 12px var(--mono); }
-.fname input:focus { outline: none; border-color: var(--accent-line); }
+/* the document's name, the same as its tab's: it reads as a title with a pencil, and becomes a field on hover and focus */
+.fname { position: relative; flex: 0 1 220px; min-width: 132px; }
+.fname::before { content: ''; position: absolute; left: 9px; top: 50%; width: 13px; height: 13px; margin-top: -6.5px; background: var(--dim); pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19 9l-4-4L4 16z'/%3E%3Cpath d='m13.5 6.5 4 4'/%3E%3C/svg%3E") center / contain no-repeat; }
+.fname input { width: 100%; min-width: 0; height: 32px; padding: 0 10px 0 28px; border-radius: var(--radius-s); border: 1px solid transparent; background: transparent; color: var(--fg); font: 500 13px var(--font-ui); text-overflow: ellipsis; }
+.fname input:hover { border-color: var(--line-2); }
+.fname input:focus { outline: none; border-color: var(--accent-line); background: var(--input); }
 #btnPanel { display: none; }
 #btnMore { display: none; }
 

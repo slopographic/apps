@@ -10,9 +10,11 @@ any tab can be saved to or opened from Slop Drive. Classic scripts, no network, 
 - `tabs.js`: `SlopDocTabs.mount(hostEl, adapter, opts)`. The strip, the keys, the overflow menu.
 - `drive.js`: `SlopDocTabs.drive`. Save to Slop Drive and Open from Slop Drive (through `window.SlopHub`).
 - `session.js`: `SlopDocTabs.session(appId, api, opts)`. Remembers the tabs across reloads.
+- `menu.js`: `SlopDocTabs.menu`. A tab's own menu: right-click, the Menu key or Shift+F10, or a long press on a touch screen.
+  Rename, Save to Slop Drive (with the hub), Close, Close other tabs, Close tabs to the right. `tabs.js` binds it to every strip it mounts.
 - `doctabs.css`: the strip's look. Colours are `--sl-*` tokens with fallbacks (`--sl-surface`, `--sl-text`, `--sl-accent`, `--sl-border`, `--sl-shadow`).
 
-Load order in the app, before the app's own scripts: `tabs.js`, `drive.js`, `session.js`, and `doctabs.css` in the head.
+Load order in the app, before the app's own scripts: `tabs.js`, `menu.js`, `drive.js`, `session.js`, and `doctabs.css` in the head.
 `SlopUI` (shared/slopui.js) is used for the confirm dialog and toasts when it is on the page; otherwise `window.confirm`.
 
 ## The adapter
@@ -52,6 +54,8 @@ nodes or canvases; encode canvases as PNG Blobs and decode them in `restore`.
 - `newTab()`, `activate(doc)`, `close(doc = current)` (async, resolves true when closed; a dirty tab asks first).
 - `current()`, `tabs()` (`[{ id, doc, title, dirty, active, driveId }]`), `tabOf(doc)`, `driveIdOf(doc)`.
 - `rename(doc, name)`: renames the tab (trimmed, 120 characters max; empty is refused). No name = edit in place. `nameOf(doc)`, `originalNameOf(doc)`.
+- `setName(doc, name)`: sets the display name without renaming a Drive file; `setName(doc, null)` clears it so the adapter's `title` shows. An app
+  that keeps the name itself (Slop PDF's file name field) takes a rename from the `content` event and clears it, so the two never differ.
 - `changed(doc)`: call after every edit or rename. It redraws the title and the dirty dot and tells the session to save.
 - `markSaved(doc)`, `setDriveId(doc, id)`, `on(fn)` (events: `open`, `close`, `activate`, `reorder`, `content`, `drive`),
   `overflowVisible()`, `destroy()`.

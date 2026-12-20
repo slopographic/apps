@@ -219,6 +219,10 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.tabs.close_body': '”{name}” har ändringar som inte har sparats. Vill du stänga det ändå?',
   'ui.tabs.save_title': 'Spara ”{name}” i Slop Drive',
   'ui.tabs.saved': 'Sparade {name} i Slop Drive',
+  'ui.tabs.m_rename': 'Byt namn',
+  'ui.tabs.m_save': 'Spara i Slop Drive',
+  'ui.tabs.m_close_others': 'Stäng andra flikar',
+  'ui.tabs.m_close_right': 'Stäng flikar till höger',
   'ui.tabs.blank': '{n} flikar hade inget sparat innehåll på den här enheten, så de öppnades tomma.',
   'ui.tabs.blank#one': 'En flik hade inget sparat innehåll på den här enheten, så den öppnades tom.',
   // view modes (shared/viewmode/viewmode.js)

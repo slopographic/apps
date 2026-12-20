@@ -218,6 +218,10 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.tabs.close_body': '« {name} » contient des modifications non enregistrées. Le fermer quand même ?',
   'ui.tabs.save_title': 'Enregistrer « {name} » dans Slop Drive',
   'ui.tabs.saved': '{name} enregistré dans Slop Drive',
+  'ui.tabs.m_rename': 'Renommer',
+  'ui.tabs.m_save': 'Enregistrer dans Slop Drive',
+  'ui.tabs.m_close_others': 'Fermer les autres onglets',
+  'ui.tabs.m_close_right': 'Fermer les onglets à droite',
   'ui.tabs.blank': '{n} onglets n’avaient aucun contenu enregistré sur cet appareil : ils se sont ouverts vides.',
   'ui.tabs.blank#one': '{n} onglet n’avait aucun contenu enregistré sur cet appareil : il s’est ouvert vide.',
   // view modes (shared/viewmode/viewmode.js)
