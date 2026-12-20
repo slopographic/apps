@@ -2,6 +2,7 @@
  * SlopDocTabs.mount(hostEl, adapter, opts) -> api. The adapter contract and the steps to use it are in HANDOFF.md.
  * Each tab keeps its own doc object. Switching calls adapter.deactivate(old) and then adapter.activate(new).
  * Rename: double-click a tab (or F2 on the active tab) edits the name in place; SlopDocTabs.rename(tabId, name) does it from code.
+ * Right-click (or the Menu key, or a long press) on a tab: its menu, from menu.js when the page loads it.
  * Each tab also keeps its original file name (set when a file is opened); a rename never changes it.
  * Load order: tabs.js, drive.js, session.js (drive and session attach themselves to window.SlopDocTabs). */
 (function () {
@@ -44,10 +45,8 @@
     const strip = make(d, 'div', { class: 'sl-doctabs-strip', role: 'tablist', 'aria-label': hostLabel || tr('ui.tabs.open_docs', 'Open documents'), 'data-i18n-attr': hostKey ? 'aria-label:' + hostKey : hostLabel ? null : 'aria-label:ui.tabs.open_docs' });
     const plus = make(d, 'button', { type: 'button', class: 'sl-doctabs-new', title: tr('ui.tabs.new_tip', 'New document (Ctrl+T)'), 'aria-label': tr('ui.new_document', 'New document'), 'data-i18n-attr': 'title:ui.tabs.new_tip;aria-label:ui.new_document' }, ['+']);
     const more = make(d, 'button', { type: 'button', class: 'sl-doctabs-more', title: tr('ui.tabs.all', 'All open documents'), 'aria-label': tr('ui.tabs.all', 'All open documents'), 'data-i18n-attr': 'title:ui.tabs.all;aria-label:ui.tabs.all', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, ['⋯']);
-    const menu = make(d, 'div', { class: 'sl-doctabs-menu', role: 'menu' });
-    more.hidden = true; menu.hidden = true;
-    host.classList.add('sl-doctabs');
-    host.append(strip, plus, more, menu);
+    const menu = make(d, 'div', { class: 'sl-doctabs-menu', role: 'menu' }); more.hidden = true; menu.hidden = true;
+    host.classList.add('sl-doctabs'); host.append(strip, plus, more, menu);
 
     const call = (name, ...a) => (typeof adapter[name] === 'function' ? adapter[name](...a) : undefined);
     const find = (doc) => tabs.find((t) => t.doc === doc) || null;
@@ -108,8 +107,7 @@
         else if (e.key === 'Escape') { e.preventDefault(); endEdit(false); }
       });
       inp.addEventListener('blur', () => endEdit(true));
-      inp.addEventListener('click', (e) => e.stopPropagation());
-      inp.addEventListener('dblclick', (e) => e.stopPropagation());
+      ['click', 'dblclick', 'contextmenu'].forEach((k) => inp.addEventListener(k, (e) => e.stopPropagation()));   // the field's own: not the tab's
       inp.addEventListener('dragstart', (e) => e.preventDefault());
       return inp;
     }
@@ -255,6 +253,8 @@
       /** The original file name of a doc (for example invoice-2026.pdf), or null for a new blank document. */
       originalNameOf: (doc) => { const t = find(doc); return t ? t.orig : null; },
       /** rename(doc, name): renames the tab (see renameTab). rename(doc) with no name edits the name in place. */
+      /** Sets or (null) clears a tab's display name without touching a Drive file: the app keeps the name itself from then on. */
+      setName(doc, name) { const t = find(doc); if (t) { t.name = name ? String(name).trim().slice(0, MAX_NAME) || null : null; changed(doc); } },
       rename: (doc, name) => {
         const t = find(doc);
         if (!t) return Promise.resolve(false);
@@ -273,13 +273,13 @@
       destroy() {
         d.removeEventListener('pointerdown', onClick, true);
         d.removeEventListener('keydown', onKey, true);
-        win.removeEventListener('resize', checkOverflow); if (offLang) offLang();
+        win.removeEventListener('resize', checkOverflow); if (offLang) offLang(); if (offMenu) offMenu();
         listeners.clear(); tabs.length = 0; cur = null; edit = null; mounts.delete(api);
         strip.remove(); plus.remove(); more.remove(); menu.remove();
         host.classList.remove('sl-doctabs');
       },
     };
-    mounts.add(api);
+    const offMenu = NS.menu ? NS.menu(host, api) : null; mounts.add(api);
     render();
     return api;
   }

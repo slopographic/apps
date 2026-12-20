@@ -220,6 +220,10 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.tabs.close_body': '‘{name}’ heeft wijzigingen die je niet hebt opgeslagen. Toch sluiten?',
   'ui.tabs.save_title': '‘{name}’ opslaan in Slop Drive',
   'ui.tabs.saved': '{name} opgeslagen in Slop Drive',
+  'ui.tabs.m_rename': 'Hernoemen',
+  'ui.tabs.m_save': 'Opslaan in Slop Drive',
+  'ui.tabs.m_close_others': 'Andere tabbladen sluiten',
+  'ui.tabs.m_close_right': 'Tabbladen rechts sluiten',
   'ui.tabs.blank': '{n} tabbladen hadden geen opgeslagen inhoud op dit apparaat en zijn leeg geopend.',
   'ui.tabs.blank#one': '{n} tabblad had geen opgeslagen inhoud op dit apparaat en is leeg geopend.',
   // view modes (shared/viewmode/viewmode.js)

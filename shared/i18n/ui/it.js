@@ -220,6 +220,10 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ui.tabs.close_body': '“{name}” ha modifiche non salvate. Chiuderlo comunque?',
   'ui.tabs.save_title': 'Salva “{name}” in Slop Drive',
   'ui.tabs.saved': '{name} salvato in Slop Drive',
+  'ui.tabs.m_rename': 'Rinomina',
+  'ui.tabs.m_save': 'Salva in Slop Drive',
+  'ui.tabs.m_close_others': 'Chiudi altre schede',
+  'ui.tabs.m_close_right': 'Chiudi schede a destra',
   'ui.tabs.blank': '{n} schede non avevano contenuto salvato su questo dispositivo, quindi si sono aperte vuote.',
   'ui.tabs.blank#one': '{n} scheda non aveva contenuto salvato su questo dispositivo, quindi si è aperta vuota.',
   // view modes (shared/viewmode/viewmode.js)

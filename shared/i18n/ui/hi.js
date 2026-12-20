@@ -218,6 +218,10 @@ window.SlopI18n && window.SlopI18n.add('hi', {
   'ui.tabs.close_body': '“{name}” में ऐसे बदलाव हैं जो आपने सहेजे नहीं हैं। फिर भी बंद करें?',
   'ui.tabs.save_title': '“{name}” को Slop Drive में सहेजें',
   'ui.tabs.saved': '{name} को Slop Drive में सहेजा गया',
+  'ui.tabs.m_rename': 'नाम बदलें',
+  'ui.tabs.m_save': 'Slop Drive में सहेजें',
+  'ui.tabs.m_close_others': 'अन्य टैब बंद करें',
+  'ui.tabs.m_close_right': 'दाईं ओर के टैब बंद करें',
   'ui.tabs.blank': '{n} टैब में इस डिवाइस पर कोई सहेजी गई सामग्री नहीं थी, इसलिए वे खाली खुले।',
   'ui.tabs.blank#one': '{n} टैब में इस डिवाइस पर कोई सहेजी गई सामग्री नहीं थी, इसलिए वह खाली खुला।',
   // view modes (shared/viewmode/viewmode.js)

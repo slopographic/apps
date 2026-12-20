@@ -221,6 +221,10 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.tabs.close_body': '“{name}” has changes you haven\'t saved. Close it anyway?',
   'ui.tabs.save_title': 'Save “{name}” to Slop Drive',
   'ui.tabs.saved': 'Saved {name} to Slop Drive',
+  'ui.tabs.m_rename': 'Rename',
+  'ui.tabs.m_save': 'Save to Slop Drive',
+  'ui.tabs.m_close_others': 'Close other tabs',
+  'ui.tabs.m_close_right': 'Close tabs to the right',
   'ui.tabs.blank': '{n} tabs had no saved content on this device, so they opened blank.',
   'ui.tabs.blank#one': 'A tab had no saved content on this device, so it opened blank.',
   // view modes (shared/viewmode/viewmode.js)

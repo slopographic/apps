@@ -220,6 +220,10 @@ window.SlopI18n && window.SlopI18n.add('af', {
   'ui.tabs.close_body': '“{name}” het veranderinge wat jy nie gestoor het nie. Maak dit tog toe?',
   'ui.tabs.save_title': 'Stoor “{name}” in Slop Drive',
   'ui.tabs.saved': '{name} in Slop Drive gestoor',
+  'ui.tabs.m_rename': 'Hernoem',
+  'ui.tabs.m_save': 'Stoor in Slop Drive',
+  'ui.tabs.m_close_others': 'Maak ander oortjies toe',
+  'ui.tabs.m_close_right': 'Maak oortjies regs toe',
   'ui.tabs.blank': '{n} oortjies het geen gestoorde inhoud op hierdie toestel gehad nie, so hulle het leeg oopgemaak.',
   'ui.tabs.blank#one': '{n} oortjie het geen gestoorde inhoud op hierdie toestel gehad nie, so dit het leeg oopgemaak.',
   // view modes (shared/viewmode/viewmode.js)

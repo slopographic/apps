@@ -219,6 +219,10 @@ window.SlopI18n && window.SlopI18n.add('ha', {
   'ui.tabs.close_body': '“{name}” tana da canje-canjen da ba ka ajiye ba. A rufe ta duk da haka?',
   'ui.tabs.save_title': 'Ajiye “{name}” a Slop Drive',
   'ui.tabs.saved': 'An ajiye {name} a Slop Drive',
+  'ui.tabs.m_rename': 'Sake suna',
+  'ui.tabs.m_save': 'Ajiye a Slop Drive',
+  'ui.tabs.m_close_others': 'Rufe sauran shafuka',
+  'ui.tabs.m_close_right': 'Rufe shafuka na dama',
   'ui.tabs.blank': 'Shafuka {n} ba su da abin da aka ajiye a wannan na’urar, don haka sun buɗe babu komai.',
   'ui.tabs.blank#one': 'Shafi {n} ba shi da abin da aka ajiye a wannan na’urar, don haka ya buɗe babu komai.',
   // view modes (shared/viewmode/viewmode.js)

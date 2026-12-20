@@ -214,6 +214,10 @@ window.SlopI18n && window.SlopI18n.add('id', {
   'ui.tabs.close_body': '“{name}” punya perubahan yang belum Anda simpan. Tetap tutup?',
   'ui.tabs.save_title': 'Simpan “{name}” ke Slop Drive',
   'ui.tabs.saved': '{name} disimpan ke Slop Drive',
+  'ui.tabs.m_rename': 'Ganti nama',
+  'ui.tabs.m_save': 'Simpan ke Slop Drive',
+  'ui.tabs.m_close_others': 'Tutup tab lain',
+  'ui.tabs.m_close_right': 'Tutup tab di sebelah kanan',
   'ui.tabs.blank': '{n} tab tidak punya konten tersimpan di perangkat ini, jadi dibuka kosong.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Penuh',

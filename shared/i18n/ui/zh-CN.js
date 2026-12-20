@@ -214,6 +214,10 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.tabs.close_body': '“{name}”有尚未保存的更改。仍要关闭吗？',
   'ui.tabs.save_title': '将“{name}”保存到 Slop Drive',
   'ui.tabs.saved': '已将 {name} 保存到 Slop Drive',
+  'ui.tabs.m_rename': '重命名',
+  'ui.tabs.m_save': '保存到 Slop Drive',
+  'ui.tabs.m_close_others': '关闭其他标签页',
+  'ui.tabs.m_close_right': '关闭右侧标签页',
   'ui.tabs.blank': '有 {n} 个标签页在此设备上没有已保存的内容，因此以空白状态打开。',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': '完整',

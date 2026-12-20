@@ -220,6 +220,10 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'ui.tabs.close_body': '“{name}” tem alterações que você não salvou. Fechar mesmo assim?',
   'ui.tabs.save_title': 'Salvar “{name}” no Slop Drive',
   'ui.tabs.saved': '{name} salvo no Slop Drive',
+  'ui.tabs.m_rename': 'Renomear',
+  'ui.tabs.m_save': 'Salvar no Slop Drive',
+  'ui.tabs.m_close_others': 'Fechar outras abas',
+  'ui.tabs.m_close_right': 'Fechar abas à direita',
   'ui.tabs.blank': '{n} abas não tinham conteúdo salvo neste dispositivo, então abriram em branco.',
   'ui.tabs.blank#one': '{n} aba não tinha conteúdo salvo neste dispositivo, então abriu em branco.',
   // view modes (shared/viewmode/viewmode.js)

@@ -218,6 +218,10 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ui.tabs.close_body': '“{name}” tiene cambios sin guardar. ¿Cerrarlo de todos modos?',
   'ui.tabs.save_title': 'Guardar “{name}” en Slop Drive',
   'ui.tabs.saved': '{name} se ha guardado en Slop Drive',
+  'ui.tabs.m_rename': 'Cambiar nombre',
+  'ui.tabs.m_save': 'Guardar en Slop Drive',
+  'ui.tabs.m_close_others': 'Cerrar otras pestañas',
+  'ui.tabs.m_close_right': 'Cerrar pestañas a la derecha',
   'ui.tabs.blank': '{n} pestañas no tenían contenido guardado en este dispositivo, así que se abrieron en blanco.',
   'ui.tabs.blank#one': '{n} pestaña no tenía contenido guardado en este dispositivo, así que se abrió en blanco.',
   // view modes (shared/viewmode/viewmode.js)

@@ -220,6 +220,10 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.tabs.close_body': '„{name}“ hat ungespeicherte Änderungen. Trotzdem schließen?',
   'ui.tabs.save_title': '„{name}“ in Slop Drive speichern',
   'ui.tabs.saved': '{name} in Slop Drive gespeichert',
+  'ui.tabs.m_rename': 'Umbenennen',
+  'ui.tabs.m_save': 'In Slop Drive speichern',
+  'ui.tabs.m_close_others': 'Andere Tabs schließen',
+  'ui.tabs.m_close_right': 'Tabs rechts schließen',
   'ui.tabs.blank': '{n} Tabs hatten auf diesem Gerät keinen gespeicherten Inhalt und wurden leer geöffnet.',
   'ui.tabs.blank#one': '{n} Tab hatte auf diesem Gerät keinen gespeicherten Inhalt und wurde leer geöffnet.',
   // view modes (shared/viewmode/viewmode.js)

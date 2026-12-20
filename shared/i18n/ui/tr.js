@@ -220,6 +220,10 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.tabs.close_body': '“{name}” belgesinde kaydedilmemiş değişiklikler var. Yine de kapatılsın mı?',
   'ui.tabs.save_title': '“{name}” belgesini Slop Drive’a kaydet',
   'ui.tabs.saved': 'Slop Drive’a kaydedildi: {name}',
+  'ui.tabs.m_rename': 'Yeniden adlandır',
+  'ui.tabs.m_save': 'Slop Drive’a kaydet',
+  'ui.tabs.m_close_others': 'Diğer sekmeleri kapat',
+  'ui.tabs.m_close_right': 'Sağdaki sekmeleri kapat',
   'ui.tabs.blank': '{n} sekmenin bu cihazda kayıtlı içeriği yoktu, bu yüzden boş açıldı.',
   'ui.tabs.blank#one': 'Bu cihazda kayıtlı içeriği olmayan bir sekme vardı, bu yüzden boş açıldı.',
   // view modes (shared/viewmode/viewmode.js)
