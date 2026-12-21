@@ -55,6 +55,15 @@
       tools.appendChild(b);
     });
     // Objects mode (editor/obj-mode.js): the page's own images and artwork can be moved, resized and turned
+    // what a selection rectangle and Shift or Ctrl+click take (editor/multi-content.js): everything, the page's content, or what was added
+    var PICK = { all: 'pdf.act.pick_all', page: 'pdf.act.pick_page', added: 'pdf.act.pick_added' }, mode = function () { return PICK[Ed.pickMode ? Ed.pickMode() : 'all']; };
+    var pick = S.ibl('selectall', 'pdf.act.pick_tip', function (e) {
+      var r = pick.getBoundingClientRect();
+      SlopUI.menu(Object.keys(PICK).map(function (m) { return { label: U.t(PICK[m]), check: Ed.pickMode() === m, radio: true, act: function () { Ed.setPickMode(m); } }; }), r.left, r.bottom + 4);
+      e.stopPropagation();
+    }, function () { return U.t(mode()); });
+    pick.id = 'btnPick'; pick.setAttribute('aria-haspopup', 'menu');
+    Ed.onPickMode = function () { pick.querySelector('span').textContent = U.t(mode()); };
     var objBtn = S.ibl('image', 'pdf.act.bar_objects', function () { if (Ed.toggleObjects) Ed.toggleObjects(); }, 'pdf.act.bar_objects_short');
     objBtn.id = 'btnObjects'; objBtn.setAttribute('aria-pressed', 'false');
     p.append(
@@ -63,7 +72,7 @@
       S.ib('rotl', 'pdf.act.bar_rot_left', function () { A.rotate([Ed.pid], -90); }), S.ib('rotr', 'pdf.act.bar_rot_right', function () { A.rotate([Ed.pid], 90); }),
       S.ib('crop', 'pdf.act.bar_crop_page', function () { A.openCrop([Ed.pid]); }, { 'data-act': 'crop' }),
       S.ib('bulk', 'pdf.act.bar_bulk_page', function () { A.openBulk(); }, { 'data-act': 'bulk' }), S.sep(),
-      objBtn, S.sep(), tools, h('span', { class: 'tb-flex' }),
+      objBtn, S.sep(), tools, pick, h('span', { class: 'tb-flex' }),
       S.ib('zoomout', 'pdf.act.bar_zoom_out', function () { Ed.zoomBy(1 / 1.25); }), zoomLbl, S.ib('zoomin', 'pdf.act.bar_zoom_in', function () { Ed.zoomBy(1.25); }), S.ib('fit', 'pdf.act.bar_fit', function () { Ed.fit('fit'); }));
   }
 })();

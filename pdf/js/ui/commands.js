@@ -39,6 +39,8 @@
     return Object.assign({ id: id, title: title, group: group, keys: keys || [], run: run, when: when }, extra || {});
   }
   /** A page object is selected in Objects mode (editor/obj-mode.js): the arrows, Delete and Escape are its. */
+  /** Something is selected on the page: an annotation, or the group's page content (editor/multi-content.js). */
+  function sel() { return !!Ed.getSelected() || !!(Ed._.multi && Ed._.multi.count()); }
   function objSel() { return pg() && idle() && !!(Ed._.obj && Ed._.obj.live() && Ed._.obj.selected()) && !Ed.getSelected(); }
   /** A label another file owns: a key once that file is translated, else its English. */
   function lbl(s) { return /^pdf\./.test(s) ? t(s) : s; }
@@ -76,10 +78,10 @@
       cmd('edit.pasteAll', t('pdf.se.cmd_paste_all'), G.edit, [], function () { Ed.pasteOnPages(); }, function () { return pg() && Ed.canPaste(); }, { keywords: ['logo', 'stamp', 'every page'] }),
       cmd('edit.pasteOnPages', t('pdf.se.cmd_paste_pages'), G.edit, [], function () { Ed.askPasteOnPages(); }, function () { return pg() && Ed.canPaste(); }, { keywords: ['logo', 'stamp', 'range'] }),
       cmd('edit.selectBlockText', t('pdf.se.cmd_select_words'), G.edit, [], function () { Ed.selectBlockText(); }, function () { return pg() && !!Ed.canSelectBlockText && Ed.canSelectBlockText(); }, { keywords: ['highlight', 'underline', 'strikethrough', 'words', 'range'] }),
-      cmd('edit.delete', t('ui.delete'), G.edit, ['Delete', 'Backspace'], function () { if (pg()) Ed.deleteSelected(); else A.remove(gridIds()); }, function () { return idle() && (pg() ? !!Ed.getSelected() : gridIds().length > 0); }, { keywords: ['remove', 'pages', 'annotation'] }),
+      cmd('edit.delete', t('ui.delete'), G.edit, ['Delete', 'Backspace'], function () { if (pg()) Ed.deleteSelected(); else A.remove(gridIds()); }, function () { return idle() && (pg() ? sel() : gridIds().length > 0); }, { keywords: ['remove', 'pages', 'annotation'] }),
       cmd('edit.escape', t('pdf.cmd.edit_escape'), G.view, ['Escape'], function () {
         if (!pg()) { O.setSelection([]); return; }
-        if (Ed.getSelected()) Ed.select(null); else if (Ed.tool !== 'select') Ed.setTool('select'); else A.showGrid();
+        if (sel()) Ed.select(null); else if (Ed.tool !== 'select') Ed.setTool('select'); else A.showGrid();
       }, function () { return idle() && !selBarOpen() && !paraFocus() && (pg() || (grid() && O.sel.size > 0)); }, { hidden: true }),
       cmd('pages.rotateRight', t('pdf.cmd.pages_rotate_right'), G.pages, ['R'], function () { A.rotate(grid() ? gridIds() : [Ed.pid], 90); }, function () { return idle() && (grid() ? gridIds().length > 0 : false); }),
       cmd('pages.rotateLeft', t('pdf.cmd.pages_rotate_left'), G.pages, ['Shift+R'], function () { A.rotate(grid() ? gridIds() : [Ed.pid], -90); }, function () { return idle() && grid() && gridIds().length > 0; }),
@@ -96,8 +98,8 @@
       cmd('view.grid', t('pdf.cmd.view_grid'), G.view, [], function () { A.showGrid(); }, has, { checked: function () { return A.mode !== 'page'; } }),
       cmd('view.page', t('pdf.cmd.view_page'), G.view, ['Enter'], function () { A.ensurePage(); }, function () { var a = document.activeElement; return grid() && idle() && !(a && a.closest && a.closest('.thumb, button, a')); }, { checked: function () { return A.mode === 'page'; } }),
       cmd('annot.editText', t('pdf.cmd.annot_edit_text'), G.annot, ['Enter'], function () { Ed.editSelectedText(); }, function () { var a = Ed.getSelected(); return pg() && idle() && !!a && a.type === 'text'; }),
-      cmd('view.next', t('pdf.cmd.view_next'), G.view, ['PageDown', 'ArrowRight'], function () { A.gotoPage(1); }, function () { return pg() && idle() && !Ed.getSelected() && !objSel(); }),
-      cmd('view.prev', t('pdf.cmd.view_prev'), G.view, ['PageUp', 'ArrowLeft'], function () { A.gotoPage(-1); }, function () { return pg() && idle() && !Ed.getSelected() && !objSel(); }),
+      cmd('view.next', t('pdf.cmd.view_next'), G.view, ['PageDown', 'ArrowRight'], function () { A.gotoPage(1); }, function () { return pg() && idle() && !sel() && !objSel(); }),
+      cmd('view.prev', t('pdf.cmd.view_prev'), G.view, ['PageUp', 'ArrowLeft'], function () { A.gotoPage(-1); }, function () { return pg() && idle() && !sel() && !objSel(); }),
       cmd('view.continuous', t('pdf.cmd.view_continuous'), G.view, [], function () { Ed.setLayout('continuous'); }, function () { return pg() && idle(); }, { checked: function () { return Ed.layoutMode === 'continuous'; } }),
       cmd('view.single', t('pdf.cmd.view_single'), G.view, [], function () { Ed.setLayout('single'); }, function () { return pg() && idle(); }, { checked: function () { return Ed.layoutMode === 'single'; } }),
       cmd('view.two', t('pdf.cmd.view_two'), G.view, [], function () { Ed.setLayout('two'); }, function () { return pg() && idle(); }, { checked: function () { return Ed.layoutMode === 'two'; } }),
@@ -126,7 +128,7 @@
     });
     [[-1, 0, 'Left', 'pdf.cmd.annot_nudge_left'], [1, 0, 'Right', 'pdf.cmd.annot_nudge_right'], [0, -1, 'Up', 'pdf.cmd.annot_nudge_up'], [0, 1, 'Down', 'pdf.cmd.annot_nudge_down']].forEach(function (d) {
       [[1, ''], [10, 'Shift+']].forEach(function (s) {
-        L.push(cmd('annot.nudge' + d[2] + (s[0] > 1 ? '10' : ''), ten(t(d[3]), s[0]), G.annot, [s[1] + 'Arrow' + d[2]], function () { Ed.nudgeSelected(d[0] * s[0], d[1] * s[0]); }, function () { return pg() && idle() && !!Ed.getSelected(); }, { repeat: true, hidden: true }));
+        L.push(cmd('annot.nudge' + d[2] + (s[0] > 1 ? '10' : ''), ten(t(d[3]), s[0]), G.annot, [s[1] + 'Arrow' + d[2]], function () { Ed.nudgeSelected(d[0] * s[0], d[1] * s[0]); }, function () { return pg() && idle() && sel(); }, { repeat: true, hidden: true }));
       });
     });
     // a selected page object (Objects mode, editor/obj-bar.js): arrows nudge, Delete deletes, Escape lets go

@@ -41,6 +41,15 @@
         { label: t('ui.delete'), key: KEY('edit.delete'), act: function () { Ed.deleteSelected(); } }
       ];
     },
+    /** Several things selected (editor/multi-content.js): a right-click on one of them acts on all of them. */
+    group: function () {
+      if (!Ed.groupSize || Ed.groupSize() < 2) return null;
+      return [
+        { label: t('pdf.menu.deselect'), act: function () { Ed.select(null); } },
+        '-',
+        { label: t('ui.delete'), key: KEY('edit.delete'), act: function () { Ed.deleteSelected(); } }
+      ];
+    },
     text: function () {
       var rest = KINDS.annotation() || [];
       return [{ label: t('pdf.menu.edit_text'), key: KEY('annot.editText'), act: function () { Ed.editSelectedText(); } }, '-'].concat(rest);
@@ -61,6 +70,7 @@
   document.addEventListener('contextmenu', function (e) {
     if (A.mode !== 'page' || !Ed.pid || !S.pageEl || !S.pageEl.contains(e.target)) return;
     e.preventDefault();
+    if (Ed.groupHit && Ed.groupHit(e) && open('group', e.clientX, e.clientY)) return;
     var g = e.target.closest('.annots [data-aid]'), id = g && g.getAttribute('data-aid');
     if (id && Ed.selId !== id) Ed.select(id);
     open(id && Ed.getSelected() ? annotKind() : 'page', e.clientX, e.clientY);
