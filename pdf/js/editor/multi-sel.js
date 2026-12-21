@@ -1,5 +1,6 @@
 /* Slop PDF — several annotations selected at once (select tool): Shift+click adds or takes one away, a mouse drag on the
-   empty page draws a selection rectangle (Shift adds to what is selected). The group moves together (a drag on any of
+   empty page draws a selection rectangle (Shift, Ctrl or ⌘ adds to what is selected; the page's own pictures, drawings
+   and text join it in multi-content.js, and Ed.pickMode says which of the two it takes). The group moves together (a drag on any of
    them), and Delete, the arrow keys, Duplicate, Copy and Cut (clip.js) act on all of them, one undo step each. The last one
    clicked is Ed.selId (its handles and properties show); the others have a plain outline. A click elsewhere, Escape or
    another tool lets the group go. Classic script, loaded after select-edit.js. */
@@ -39,7 +40,7 @@
     var id = hitId(e);
     if (id && e.shiftKey) { e.preventDefault(); if (P.sel) P.clear(); S.groupToggle(id); return; }
     if (id && group.length && group.indexOf(id) >= 0) { e.preventDefault(); Ed.select(id); moveGroup(e); return; }
-    if (group.length) { group = []; Ed.paint(); }
+    if (group.length && !e.shiftKey && !e.ctrlKey && !e.metaKey) { group = []; Ed.paint(); } // Shift, Ctrl: a rectangle adds to it
     return down.apply(this, arguments);
   };
   /** Drags every annotation of the group by the pointer's move: one undo step. */
@@ -64,13 +65,15 @@
     }
     S.pageEl.addEventListener('pointermove', mv); S.pageEl.addEventListener('pointerup', up); S.pageEl.addEventListener('pointercancel', up);
   }
-  /** A mouse drag on the empty page: a rectangle; the annotations it touches are selected. A click is a click (false). */
-  S.marquee = function (e, p) {
+  /** A mouse drag on the empty page: a rectangle; the annotations it touches are selected. A click is a click (false), or
+   * click() when one is given (a press on a big page object that a drag would have moved, multi-content.js). */
+  S.marquee = function (e, p, click) {
     if (e.pointerType !== 'mouse') return false;
     e.preventDefault();
-    var s0 = S.viewPt(e), at = S.pagePt(e), z = Ed.zoom, keep = e.shiftKey ? S.selectedIds() : [], rect = null, box = null;
+    var add = e.shiftKey || e.ctrlKey || e.metaKey, mode = Ed.pickMode ? Ed.pickMode() : 'all';
+    var s0 = S.viewPt(e), at = S.pagePt(e), z = Ed.zoom, keep = add ? S.selectedIds() : [], rect = null, box = null, last = e;
     function mv(ev) {
-      var v = S.viewPt(ev);
+      var v = S.viewPt(ev); last = ev;
       if (!rect && Math.hypot(v[0] - s0[0], v[1] - s0[1]) * z < 4) return;
       rect = { x: Math.min(s0[0], v[0]), y: Math.min(s0[1], v[1]), w: Math.abs(v[0] - s0[0]), h: Math.abs(v[1] - s0[1]) };
       if (!box) { box = U.h('div', { class: 'sel-marquee' }); S.overlay.appendChild(box); }
@@ -80,14 +83,17 @@
       window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
       if (box) box.remove();
       // a click: what was selected goes; on the page's text (between its words, or before its text layer is built) its block
+      if (!rect && click) { click(); return; }
+      if (!rect && add) return; // a Shift or Ctrl click on the empty page keeps what is selected
       if (!rect) { Ed.select(null); if (S.obj && S.obj.sel) S.obj.select(null); if (Ed.noteUI) Ed.noteUI.close(); if (S.selectTextAt && !keep.length) S.selectTextAt(p, at); return; }
-      var c = S.ctx(), ids = keep.slice();
+      var c = S.ctx(), ids = keep.slice(), b = S.pagePt(last);
       p.annots.forEach(function (a) {
-        if (a.hidden || a.type === 'texthl' || SP.layers.isCover(a) || ids.indexOf(a.id) >= 0) return;
+        if (mode === 'page' || a.hidden || a.type === 'texthl' || SP.layers.isCover(a) || ids.indexOf(a.id) >= 0) return;
         var r = E.annotViewRect(a, c.R, c.W, c.H);
         if (r.x < rect.x + rect.w && r.x + r.w > rect.x && r.y < rect.y + rect.h && r.y + r.h > rect.y) ids.push(a.id);
       });
       setGroup(ids);
+      if (S.marqueeContent) S.marqueeContent(p, at, b, add);
     }
     window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
     return true;

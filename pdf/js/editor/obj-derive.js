@@ -6,6 +6,8 @@
      S.objRead(doc, i) → { text, refs, ops, list }   the objects of page i of a pdf-lib document
      edit: { kind: 'obj', op: 'transform' | 'delete' | 'duplicate' | 'order' | 'replace', id (the object's id on the page
        the edit is made from), T (user-space matrix: transform, duplicate), dir (order), image: { mime, url, w, h } (replace) }
+       or { kind: 'obj', op: 'many', list: [{ id, op: 'transform' | 'delete', T }] }: several objects in one rewrite (a
+       group moved or deleted, multi-content.js), all or none
    Classic script. */
 (function () {
   'use strict';
@@ -36,11 +38,24 @@
     var mb = page.getMediaBox(), info = S.objInfo(doc, res);
     var list = Ob.objects(c.text, ops, info, { page: [mb.x, mb.y, mb.x + mb.width, mb.y + mb.height] });
     list.forEach(function (o) { var x = o.name != null ? info(o.name) : null; if (x && x.ref) o.ref = String(x.ref); });
-    return { text: c.text, refs: c.refs, ops: ops, list: list, info: info, res: res };
+    return { text: c.text, refs: c.refs, ops: ops, list: list, info: info, res: res, box: [mb.x, mb.y, mb.x + mb.width, mb.y + mb.height] };
   };
+  /** Several transforms and deletes, the last object in the content first (an object's id is where it starts, so the ones
+   * before it keep theirs), read again after each; null when one of them cannot be made. */
+  function many(r, list) {
+    var text = r.text, at = function (x) { return +String(x.id).split(':')[1] || 0; };
+    var todo = list.slice().sort(function (x, y) { return at(y) - at(x); });
+    for (var k = 0; k < todo.length && text != null; k++) {
+      var ops = Lx.lex(text), objs = Ob.objects(text, ops, r.info, { page: r.box }), d = todo[k];
+      var o = objs.filter(function (x) { return x.id === d.id; })[0];
+      text = !o ? null : d.op === 'delete' ? Mv.remove(text, ops, o) : d.op === 'transform' ? Mv.transform(text, ops, o, d.T) : null;
+    }
+    return text;
+  }
 
   /** The new content of page i for an edit, or null when it cannot be made (the object is not there, already in front …). */
   async function rewrite(doc, i, r, edit) {
+    if (edit.op === 'many') return many(r, edit.list || []);
     var o = r.list.filter(function (x) { return x.id === edit.id; })[0];
     if (!o) return null;
     switch (edit.op) {

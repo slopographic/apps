@@ -40,7 +40,7 @@
   };
   SE.centre = (el) => { const r = el.getBoundingClientRect(); return { clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 }; };
   const ev = (type, pt, o = {}) => new PT.win.PointerEvent(type, Object.assign({ bubbles: true, cancelable: true, pointerId: o.touch ? 21 : 9, pointerType: o.touch ? 'touch' : 'mouse',
-    isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, shiftKey: !!o.shift, altKey: !!o.alt }, pt));
+    isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1, shiftKey: !!o.shift, ctrlKey: !!o.ctrl, altKey: !!o.alt }, pt));
   /** A press and release with no movement at a client point, on what is there. */
   SE.tap = async function (pt, o = {}) {
     const el = doc().elementFromPoint(pt.clientX, pt.clientY);

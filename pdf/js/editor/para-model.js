@@ -73,8 +73,9 @@
   };
 
   function lineBox(l) { return { x: l.x0, y: l.top, w: l.x1 - l.x0, h: l.bottom - l.top }; }
-  /** A frame for blocks of one page: resolves { annot, covers }. */
-  P.fromBlocks = async function (p, bs) {
+  /** A frame for blocks of one page: resolves { annot, covers }. took: their lines already taken off the page ({ to,
+   * paper }: S.strip.take for several blocks at once, multi-content.js), else they are taken here. */
+  P.fromBlocks = async function (p, bs, given) {
     var f = E.fileOfPage(p);
     if (!(await S.fontsReady(f))) throw new Error('cancelled');
     bs = bs.slice().sort(function (a, b) { return a.top - b.top; });
@@ -97,7 +98,7 @@
     for (var k = 1; k < bs.length; k++) gaps.push(bs[k].base - bs[k - 1].lines[bs[k - 1].lines.length - 1].base - b0.lh);
     var targets = runs.map(function (r) { return S.strip.targetOfRun(r); });
     await S.strip.ready(p); // the content's colours, read before the old lines leave it
-    var took = await S.strip.take(p, targets);
+    var took = given || await S.strip.take(p, targets);
     var s = S.slots.get(p.id), box = lineBox(l0), paper = S.paperColour(s, box, took.paper[0]);
     var a = {
       id: U.uid('a'), type: 'para', rot: 0, opacity: 1, color: S.textInk(p, s, targets, box, paper), paper: S.hex(paper),
