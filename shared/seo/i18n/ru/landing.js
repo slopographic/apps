@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.landing.ocr.description': 'Slop OCR читает текст с картинок и сканов PDF на вашем устройстве при 200 dpi. Исправьте текст, скопируйте его или сохраните как .txt, .md или PDF с поиском.',
   'seo.landing.scan.title': 'Free document scanner in your browser: photo to PDF | Slop Scan',   // English until translated (Slop Scan)
   'seo.landing.scan.description': 'Free document scanner in your browser: take photos of pages, crop them automatically and download one PDF in black & white or colour. No app, no upload.',   // English until translated (Slop Scan)
+  'seo.landing.trace.title': 'Бесплатный конвертер изображения в SVG: PNG и JPG в вектор | Slop Trace',
+  'seo.landing.trace.description': 'Бесплатный конвертер изображения в SVG в браузере: обведите логотип, скан или иконку в редактируемые векторные пути, чёрно-белые или цветные. Без загрузки и регистрации.',
   'seo.landing.html2pdf.title': 'Slop HTML to PDF: печать HTML-файлов с колонтитулом и QR | Slopographic',
   'seo.landing.html2pdf.description': 'Slop HTML to PDF печатает HTML-файл в PDF в браузере, с колонтитулом на каждой странице: имя, дата и QR-код. Ничего не отправляется.',
   'seo.landing.clean.title': 'SlopClean: просмотр и удаление метаданных фото, например GPS | Slopographic',

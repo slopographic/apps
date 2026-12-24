@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.qr.title': 'QR-codegenerator', 'seo.reg.qr.tagline': 'QR-codes voor links, wifi, contacten en meer. Niets geüpload.', 'seo.mq.qr': 'QR-codegenerator',
   'seo.reg.colors.title': 'Kleurkiezer, palettengenerator en contrastcontrole', 'seo.reg.colors.tagline': 'Kleuren kiezen uit foto’s, paletten maken en contrast controleren. Niets geüpload.', 'seo.mq.colors': 'Kleurkiezer',
   'seo.reg.fontcreator.title': 'Lettertypemaker', 'seo.reg.fontcreator.tagline': 'Maak je eigen lettertype: teken het, overtrek je handschrift of bewerk een lettertype. Niets geüpload.', 'seo.mq.fontcreator': 'Lettertypemaker',
+  'seo.reg.trace.title': 'Afbeelding-naar-SVG-converter', 'seo.reg.trace.tagline': 'Maak van logo’s, scans en pictogrammen strak SVG. Er wordt niets geüpload.', 'seo.mq.trace': 'Afbeelding-naar-SVG-converter',
   'seo.reg.workflows.title': 'Batchwerkstromen over apps heen', 'seo.reg.workflows.tagline': 'Koppel apps tot één werkstroom voor een reeks bestanden. Niets geüpload.', 'seo.mq.workflows': 'Batchwerkstromen over apps heen',
   'seo.reg.convert.title': 'Bestandsconverter', 'seo.reg.convert.tagline': 'Afbeeldingen, pdf’s, gegevens en tekst, geconverteerd op je apparaat.', 'seo.mq.convert': 'Bestandsconverter',
   'seo.reg.calculator.title': 'Rekenmachine met papieren strook', 'seo.reg.calculator.tagline': 'Een rekenmachine met papieren strook, eenheden, valuta, data en tijden. Niets geüpload.', 'seo.mq.calculator': 'Rekenmachine met papieren strook',

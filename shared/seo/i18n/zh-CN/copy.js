@@ -18,6 +18,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.app.ocr.description': '在设备上从照片和扫描 PDF 中识别文字。可编辑后保存为 TXT、Markdown、Word 或可搜索的 PDF。图片不会上传。',
   'seo.app.scan.title': 'Slop Scan: turn photos of pages into a clean PDF | Slopographic',   // English until translated (Slop Scan)
   'seo.app.scan.description': 'Photos of pages to one clean PDF: edges found, pages made flat, shadows removed. Nothing is uploaded.',   // English until translated (Slop Scan)
+  'seo.app.trace.title': 'Slop Trace：在浏览器中将图片转为 SVG 矢量 | Slopographic',
+  'seo.app.trace.description': '将徽标、扫描件和图标描摹为干净的 SVG：黑白或每种颜色一层，平滑曲线和锐利角点。免费，且不会上传任何内容。',
   'seo.app.reports.title': 'Slop Reports：按月利润、未付发票和 CRM | Slopographic',
   'seo.app.reports.description': '基于你自己账目的商务报表：按月利润和现金流、按季度的销售税、未付发票，以及各供应商的支出。只读，支持 CSV 导出。',
   'seo.app.html2pdf.title': 'Slop HTML to PDF：打印带页眉和二维码的 HTML | Slopographic',

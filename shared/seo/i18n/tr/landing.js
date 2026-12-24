@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.ocr.description': 'Slop OCR cihazınızda resim ve taranmış PDF\'lerden metni 200 dpi’de okur. Düzenleyin, sonra kopyalayın ya da .txt, .md veya aranabilir PDF kaydedin.',
   'seo.landing.scan.title': 'Free document scanner in your browser: photo to PDF | Slop Scan',   // English until translated (Slop Scan)
   'seo.landing.scan.description': 'Free document scanner in your browser: take photos of pages, crop them automatically and download one PDF in black & white or colour. No app, no upload.',   // English until translated (Slop Scan)
+  'seo.landing.trace.title': 'Ücretsiz resimden SVG’ye dönüştürücü: PNG ve JPG’den vektöre | Slop Trace',
+  'seo.landing.trace.description': 'Tarayıcıda ücretsiz resimden SVG’ye dönüştürücü: bir logoyu, taramayı ya da simgeyi siyah beyaz ya da renkli, düzenlenebilir vektör yollarına izleyin. Yükleme yok, kayıt yok.',
   'seo.landing.html2pdf.title': 'Slop HTML’den PDF\'ye: üstbilgili ve QR kodlu HTML yazdırma | Slopographic',
   'seo.landing.html2pdf.description': 'Slop HTML’den PDF\'ye, bir HTML dosyasını tarayıcınızda PDF olarak yazdırır; her sayfada ad, tarih ve QR kodu gösteren bir üstbilgiyle. Hiçbir şey yüklenmez.',
   'seo.landing.clean.title': 'SlopClean: GPS gibi fotoğraf verilerini görün ve kaldırın | Slopographic',

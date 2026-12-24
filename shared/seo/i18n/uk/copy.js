@@ -18,6 +18,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.app.ocr.description': 'Читайте текст із фото та сканованих PDF на своєму пристрої. Виправте його й збережіть як TXT, Markdown, Word або PDF з пошуком. Нічого не вивантажується.',
   'seo.app.scan.title': 'Slop Scan: turn photos of pages into a clean PDF | Slopographic',   // English until translated (Slop Scan)
   'seo.app.scan.description': 'Photograph pages with your phone and get one clean PDF: edges found, pages made flat, shadows removed, in black & white or colour. Nothing is uploaded.',   // English until translated (Slop Scan)
+  'seo.app.trace.title': 'Slop Trace: перетворення зображень на векторний SVG у браузері | Slopographic',
+  'seo.app.trace.description': 'Обводьте логотипи, скани та піктограми в чистий SVG: чорно-білий режим або шар на кожен колір, плавні криві та чіткі кути. Безкоштовно, і нічого не завантажується.',
   'seo.app.reports.title': 'Slop Reports: прибуток за місяць, неоплачені рахунки, CRM | Slopographic',
   'seo.app.reports.description': 'Звіти з ваших книг: прибуток і рух коштів за місяцями, податок з продажів за кварталами, неоплачені рахунки та витрати за постачальниками. Експорт CSV.',
   'seo.app.html2pdf.title': 'Slop HTML to PDF: друк HTML з колонтитулом і QR-кодом | Slopographic',
