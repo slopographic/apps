@@ -20,7 +20,7 @@
     if (!AI.TABS.some((t) => t[0] === tab)) tab = 'chat';
     AI.tab = tab;
     if (opts.save !== false) { AI.prefs.tab = tab; AI.savePrefs(); }
-    for (const b of AI.$('tabs').children) b.setAttribute('aria-selected', String(b.dataset.tab === tab));
+    if (AI.tabStrip) AI.tabStrip.show(tab);   // SlopTabs: the selected tab, the one tabbable tab, the panels' hidden
     for (const v of document.querySelectorAll('.view')) v.classList.toggle('on', v.dataset.view === tab);
     const first = !rendered.has(tab); rendered.add(tab);
     AI.emit('tab', { tab, first });
@@ -100,9 +100,12 @@
   AI.initShell = function () {
     const tabs = AI.$('tabs');
     for (const [id, , icon] of AI.TABS) {
-      const b = AI.el('button', { type: 'button', class: 'tab', role: 'tab', 'data-tab': id, id: 'tab-' + id, onclick: () => AI.setTab(id) }, AI.icon(icon), AI.el('span', { 'data-i18n': 'ai.tab.' + id }, AI.tabLabel(id)));
+      const b = AI.el('button', { type: 'button', class: 'tab', role: 'tab', 'data-tab': id, 'data-view': id, id: 'tab-' + id, 'aria-controls': 'view-' + id, tabindex: '-1' }, AI.icon(icon), AI.el('span', { 'data-i18n': 'ai.tab.' + id }, AI.tabLabel(id)));
       tabs.append(b);
     }
+    // the shared tab strip (shared/ui/tabs.js): a click, the arrow keys, Home and End pick a section (the #view-<id> panels)
+    AI.tabStrip = window.SlopTabs ? SlopTabs.mount(tabs, { select: (id) => AI.setTab(id) }) : null;
+    for (const v of document.querySelectorAll('.view')) v.setAttribute('role', 'tabpanel');
     AI.$('btnCmd').append(AI.icon('cmd')); AI.$('btnMore').append(AI.icon('more'));
     AI.$('btnMore').onclick = AI.moreMenu;
     AI.$('btnCmd').onclick = () => AI.openPalette();
