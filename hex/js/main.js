@@ -70,6 +70,8 @@
       onSelect: () => A().refresh(),
       onChange: () => A().changed(),
       onCopy: () => A().copySel(),
+      onDelete: () => A().deleteSel(),
+      onPaste: (text, insert) => A().pasteBytes(text, insert),
     });
     A().app.grid = grid;
     wire();
