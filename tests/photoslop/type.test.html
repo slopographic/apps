@@ -126,6 +126,49 @@
       expect(W.activeLayer()).toBe(L); expect(W.Hist.idx).toBe(n);
     });
   });
+  // Covers: photoslop/js/tools/transform.js, photoslop/js/tools/select.js, photoslop/js/tools/fill.js, photoslop/js/core/model.js
+  describe('Edits that change nothing keep a type, shape or fill layer live, with no step', () => {
+    it('Free Transform then Escape keeps the text editable', async () => {
+      await makeType(); const n = W.Hist.idx;
+      W.startTransform(); expect(W.TRANSFORM.active).toBe(true);
+      W.cancelTransform();
+      expect(W.activeLayer().text.str).toBe('Slop type'); expect(W.Hist.idx).toBe(n);
+    });
+    it('a Move click with no drag inside a selection keeps the text', async () => {
+      await makeType(); W.selectAll(); const n = W.Hist.idx;
+      W.selectTool('move'); W.TOOL.move.down({ x: 60, y: 60 }, {}); W.TOOL.move.up();
+      expect(W.activeLayer().text.str).toBe('Slop type'); expect(W.Hist.idx).toBe(n);
+      W.TOOL.move.down({ x: 60, y: 60 }, {}); W.TOOL.move.move({ x: 70, y: 60 }, {}); W.TOOL.move.up();
+      expect(W.activeLayer().text).toBe(null); expect(W.Hist.idx).toBe(n + 1);
+    });
+    it('a Gradient click with no drag keeps a colour fill layer', async () => {
+      W.newDocTab(200, 120, '#ffffff', 'Grad'); await W.newSolidLayer('#3366cc'); const n = W.Hist.idx;
+      W.selectTool('gradient'); W.TOOL.gradient.down({ x: 50, y: 50 }, {}); W.TOOL.gradient.up();
+      expect(W.activeLayer().fill.color).toBe('#3366cc'); expect(W.Hist.idx).toBe(n);
+    });
+    it('Undo during Free Transform cancels it, and Enter afterwards changes nothing', async () => {
+      const L = await makeType(); const n = W.Hist.idx;
+      W.startTransform(); W.TRANSFORM.sx = 0.5;
+      W.undo();
+      expect(W.TRANSFORM.active).toBe(false); expect(W.Hist.idx).toBe(n);
+      expect(W.activeLayer().text.str).toBe('Slop type'); expect(W.activeLayer().canvas).toBe(L.canvas);
+      W.commitTransform(); expect(W.Hist.idx).toBe(n);
+      W.undo(); expect(W.Hist.idx).toBe(n - 1);
+    });
+  });
+  // Covers: photoslop/js/type/edit.js, photoslop/js/type/props.js, photoslop/js/ui/menus.js
+  describe('A locked type layer', () => {
+    it('the Type tool, Edit Text, the options and the colour leave it unchanged, with no step', async () => {
+      const L = await makeType(); W.setLayerProps(L.id, { locked: true }, 'Lock'); const n = W.Hist.idx, text = W.activeLayer().text;
+      W.TOOL.type.down({ x: L.x + 10, y: L.y + 10 }, {}); expect(!!W.TE.el).toBe(false);
+      W.editTypeLayer(); expect(!!W.TE.el).toBe(false);
+      expect(await W.setTypeProps({ size: 30 })).toBe(false);
+      W.setColor('fg', '#ff0000'); await sleep(700);
+      expect(W.activeLayer().text).toBe(text); expect(W.Hist.idx).toBe(n);
+      const item = W.MENUS.find(([m]) => m === 'Layer')[1].find((it) => it && it.k === 'edit_text');
+      expect(!!item.en()).toBe(false);
+    }, { timeout: 15000 });
+  });
   SlopTest.run({ name: 'PhotoSlop type' });
   </script>
 </body>

@@ -35,7 +35,6 @@ defTool({ id: 'move', nk: 'move', key: 'V', icon: ICON('M12 2v20M2 12h20M12 2l-3
     const s = this.s = { L, start: p, dx: 0, dy: 0, box: D.sel ? D.sel.bounds : layerBoundsDoc(L) };
     if (D.sel && !e.altKey) {
       // Lift the selected pixels and float them.
-      if (isLiveLayer(L)) s.L = L = rasterizeText(L, true);
       const sel = selInLayer(L);
       s.lift = copyCanvas(L.canvas); const lg = cx(s.lift); lg.globalCompositeOperation = 'destination-in'; lg.drawImage(sel, 0, 0);
       s.rest = copyCanvas(L.canvas); const rg = cx(s.rest); rg.globalCompositeOperation = 'destination-out'; rg.drawImage(sel, 0, 0);
@@ -89,7 +88,7 @@ function moveBy(s, dx, dy) {
     const c = mkCanvas(x1 - x0, y1 - y0), g = cx(c);
     g.drawImage(s.rest, -x0, -y0); g.drawImage(s.lift, dx - x0, dy - y0);
     let mask = L.mask;
-    patchLayer(L.id, { canvas: c, x: L.x + x0, y: L.y + y0, mask });
+    patchLayer(L.id, { canvas: c, x: L.x + x0, y: L.y + y0, mask, text: null, shape: null, fill: null });   // moved pixels rasterize a type, shape or fill layer
     const m = mkCanvas(D.w, D.h); cx(m).drawImage(s.sel.mask, dx, dy);
     D.sel = makeSel(m);
   } else {

@@ -14,16 +14,16 @@ function startTransform() {
   if (L.locked) { toast(tr('photoslop.tool.locked')); return; }
   if (!L.visible) { toast(tr('photoslop.tool.show_layer_first')); return; }
   if (TE.el) endTypeEdit();
-  const parts = [];
+  const parts = [], orig = [];   // orig: the type, shape and fill records, put back if the transform is cancelled
   for (let Q of transformLayers()) {
-    if (isLiveLayer(Q)) Q = rasterizeText(Q, true);
+    if (isLiveLayer(Q)) { orig.push(Q); Q = rasterizeText(Q, true); }
     const part = tfPart(Q); if (part) parts.push(part);
   }
-  if (!parts.length) { toast(tr('photoslop.tool.nothing_to_transform')); return; }
+  if (!parts.length) { restoreLive(orig); toast(tr('photoslop.tool.nothing_to_transform')); return; }
   L = D.layers.find((l) => l.id === L.id);
   const x = Math.min(...parts.map((q) => q.x)), y = Math.min(...parts.map((q) => q.y));
   const w = Math.max(...parts.map((q) => q.x + q.float.width)) - x, hh = Math.max(...parts.map((q) => q.y + q.float.height)) - y;
-  Object.assign(TRANSFORM, { active: true, L, parts, x, y, w, h: hh, cx: x + w / 2, cy: y + hh / 2, tx: 0, ty: 0, sx: 1, sy: 1, rot: 0, sel: D.sel, drag: null });
+  Object.assign(TRANSFORM, { active: true, L, parts, orig, x, y, w, h: hh, cx: x + w / 2, cy: y + hh / 2, tx: 0, ty: 0, sx: 1, sy: 1, rot: 0, sel: D.sel, drag: null });
   live = { layerId: parts[0].id, ids: new Set(parts.map((q) => q.id)), hideSel: true, surface: (LL) => transformSurface(LL) };
   emit('tool'); dirty(true);
 }
@@ -85,7 +85,9 @@ function commitTransform(label) {
   commit(typeof label === 'string' ? label : TRANSFORM_TOOL.name);
   emit('tool');
 }
-function cancelTransform() { if (!TRANSFORM.active) return; TRANSFORM.active = false; live = null; emit('tool'); dirty(true); }
+function cancelTransform() { if (!TRANSFORM.active) return; TRANSFORM.active = false; live = null; restoreLive(TRANSFORM.orig); emit('tool'); dirty(true); }
+/** Puts back the type, shape and fill records a cancelled edit rasterized (its pixels were not changed). */
+function restoreLive(orig) { for (const o of orig || []) patchLayer(o.id, { text: o.text, shape: o.shape, fill: o.fill }); }
 /** The source ratio of the transform: the pixels' own proportions when this Free Transform started (TRANSFORM.w : h). */
 const tfSource = () => ({ src: { w: TRANSFORM.w, h: TRANSFORM.h } });
 /** Restore original aspect ratio is on when a transform runs and its source has a ratio. */

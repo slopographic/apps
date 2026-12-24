@@ -105,6 +105,8 @@ function trimHistory() {
     Hist.states.shift(); Hist.idx--;
   }
 }
-function undo() { if (Hist.idx > 0) { Hist.idx--; restore(Hist.states[Hist.idx]); D.dirty = true; emit('history'); } }
-function redo() { if (Hist.idx < Hist.states.length - 1) { Hist.idx++; restore(Hist.states[Hist.idx]); D.dirty = true; emit('history'); } }
-function jumpHistory(i) { if (i >= 0 && i < Hist.states.length) { Hist.idx = i; restore(Hist.states[i]); emit('history'); } }
+/** An open Free Transform is dropped first (tools/transform.js): Undo only cancels it, as Photoshop's first step back does. */
+const dropTransform = () => typeof TRANSFORM !== 'undefined' && TRANSFORM.active && (cancelTransform(), true);
+function undo() { if (dropTransform()) return; if (Hist.idx > 0) { Hist.idx--; restore(Hist.states[Hist.idx]); D.dirty = true; emit('history'); } }
+function redo() { dropTransform(); if (Hist.idx < Hist.states.length - 1) { Hist.idx++; restore(Hist.states[Hist.idx]); D.dirty = true; emit('history'); } }
+function jumpHistory(i) { dropTransform(); if (i >= 0 && i < Hist.states.length) { Hist.idx = i; restore(Hist.states[i]); emit('history'); } }
