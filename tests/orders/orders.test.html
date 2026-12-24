@@ -9,6 +9,7 @@
   <script src="../harness.js"></script>
   <script src="../../shared/profile/profile.js"></script>
   <script src="../../shared/i18n/i18n.js"></script>   <!-- the records' messages (shared/i18n/ui/en/data.js) -->
+  <script src="../../orders/i18n/en/views.js"></script>   <!-- the fulfilment's refusal -->
   <script src="../../shared/data/money.js"></script>
   <script src="../../shared/data/barcode.js"></script>
   <script src="../../shared/data/schema-checks.js"></script><script src="../../shared/data/schema-defs.js"></script>
@@ -122,6 +123,20 @@
       expect(r.code).toBe('insufficient_stock');
       expect((await NS.orders.get(o.id)).value.status).toBe('open');
       expect(await S.stock.onHand(w.id, 'main')).toEqual({ ok: true, value: 0 });
+    });
+    it('two lines of one product are checked together: a refused fulfilment writes no stock movement at all', async () => {
+      // Covers: orders/js/core/fulfil.js
+      const c = await acme(), w = await widget();
+      must(await S.stock.move({ productId: w.id, qty: 5, reason: 'receipt' }));
+      const line = { productId: w.id, sku: 'W-1', description: 'Widget', qty: 3, unitPrice: 1000, taxRate: 0 };
+      const o = must(await NS.orders.confirm({ customerId: c.id, date: '2026-10-11', lines: [line, { ...line }] }));
+      expect(NS.fulfil.needs(o.lines).map((n) => n.qty)).toEqual([6]);
+      const r = await NS.fulfil.fulfil(o.id);
+      expect(r.code).toBe('insufficient_stock');
+      expect(r.message).toBe('Widget has 5 on hand, the order needs 6');
+      const mv = must(await S.store.list('stockMovements', { index: 'productId', value: w.id }));
+      expect(mv.map((m) => m.reason)).toEqual(['receipt']);
+      expect((await NS.orders.get(o.id)).value.status).toBe('open');
     });
     it('convert to invoice copies the lines and links both records; a second convert is refused', async () => {
       const c = await acme(), w = await widget(), g2 = await gadget();

@@ -61,4 +61,5 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'orders.core.status': 'Status',
   'orders.core.gone': 'ordern finns inte längre',
   'orders.core.only_confirmed': 'bara en bekräftad order kan levereras',
+  'orders.core.short': '{name} har {have} i lager, ordern behöver {need}',
 });
