@@ -60,6 +60,9 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ai.ws.open_tab_tip': 'Bu uygulamayı yeni sekmede aç',
   'ai.ws.hide': 'Çalışma alanını gizle',
   'ai.ws.hide_tip': 'Çalışma alanını gizle (uygulamalar açık kalır)',
+  'ai.ws.close_unsaved_title': '{name} kapatılsın mı?',
+  'ai.ws.close_unsaved_body': '{name} içinde kaydedilmemiş değişiklikler var. Sekmesini burada kapatırsanız bunlar kaybolur.',
+  'ai.ws.close_anyway': 'Yine de kapat',
 
   'ai.launch.section': 'Bir uygulama aç',
   'ai.launch.apps': 'Uygulamalar',

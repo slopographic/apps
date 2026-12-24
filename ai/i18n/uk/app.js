@@ -60,6 +60,9 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'ai.ws.open_tab_tip': 'Відкрити цей застосунок у новій вкладці',
   'ai.ws.hide': 'Сховати робочий простір',
   'ai.ws.hide_tip': 'Сховати робочий простір (застосунки залишаться відкритими)',
+  'ai.ws.close_unsaved_title': 'Закрити {name}?',
+  'ai.ws.close_unsaved_body': '{name} має незбережені зміни. Якщо закрити його вкладку тут, вони буде втрачено.',
+  'ai.ws.close_anyway': 'Все одно закрити',
 
   'ai.launch.section': 'Відкрити застосунок',
   'ai.launch.apps': 'Застосунки',

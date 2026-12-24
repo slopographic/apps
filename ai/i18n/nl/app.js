@@ -60,6 +60,9 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ai.ws.open_tab_tip': 'Deze app in een nieuw tabblad openen',
   'ai.ws.hide': 'De werkruimte verbergen',
   'ai.ws.hide_tip': 'De werkruimte verbergen (de apps blijven open)',
+  'ai.ws.close_unsaved_title': '{name} sluiten?',
+  'ai.ws.close_unsaved_body': '{name} heeft niet-opgeslagen wijzigingen. Als je het tabblad hier sluit, gaan die verloren.',
+  'ai.ws.close_anyway': 'Toch sluiten',
 
   'ai.launch.section': 'Een app openen',
   'ai.launch.apps': 'Apps',
