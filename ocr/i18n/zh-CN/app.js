@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ocr.app.again_q': '重新读取文字？',
   'ocr.app.again_body': '新文字将替换每一页上的文字，你所做的更正将丢失。',
   'ocr.app.again': '重新读取',
+  'ocr.app.clear_q': '清除所有页面及其文本？',
+  'ocr.app.clear_body': '页面、从中识别出的文本以及你所做的更正都将被删除。',
   'ocr.app.making_pdf': '正在生成可搜索的 PDF…',
   'ocr.app.pdf_saved': '可搜索的 PDF 已保存。其文字层不可见，仅用于搜索和复制。',
   'ocr.app.pdf_failed': '无法生成可搜索的 PDF：{error}',

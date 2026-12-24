@@ -66,6 +66,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'hex.app.empty_file': '{name} فارغ',
   'hex.app.drive_title': 'فتح في Slop Hex',
   'hex.app.saved': 'تم حفظ {name} في Slop Drive',
+  'hex.app.save_failed': 'تعذّر الحفظ في Slop Drive: {error}',
   'hex.app.downloaded': 'تم تنزيل {name}',
   'hex.app.select_first': 'حدِّد بعض البايتات أولًا',
   'hex.app.copy_max': 'حدِّد حتى 1 MB للنسخ',

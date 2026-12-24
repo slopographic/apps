@@ -81,6 +81,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
 
   'eml.err.already_open': 'jest już otwarty',
   'eml.err.no_messages': 'nie zawiera wiadomości',
+  'eml.app.reading': 'Czytanie wiadomości {n} z {total}…',
   'eml.err.unreadable': 'nie udało się odczytać',
   'eml.err.unknown': 'nieznany błąd',
   'eml.err.start': 'Slop EML nie mógł się uruchomić: {error}',

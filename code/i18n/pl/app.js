@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'code.toast.no_cmds': 'Polecenia nie zostały wczytane',
   'code.toast.start_failed': 'Nie udało się uruchomić Slop Code: {error}',
   'code.toast.in_trash': '„{name}” jest w Koszu',
+  'code.toast.in_trash_unsaved': '„{name}” jest w Koszu. Użyj Zapisz jako, aby zachować zmiany',
   'code.toast.restored': 'Przywrócono niezapisane zmiany',
   'code.toast.save_failed': 'Nie udało się zapisać: {error}',
   'code.toast.saved': 'Zapisano na Slop Drive',

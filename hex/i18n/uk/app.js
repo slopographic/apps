@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'hex.app.empty_file': '{name} порожній',
   'hex.app.drive_title': 'Відкрити в Slop Hex',
   'hex.app.saved': '{name} збережено в Slop Drive',
+  'hex.app.save_failed': 'Не вдалося зберегти в Slop Drive: {error}',
   'hex.app.downloaded': '{name} завантажено',
   'hex.app.select_first': 'Спершу виділіть байти',
   'hex.app.copy_max': 'Щоб скопіювати, виділіть до 1 МБ',

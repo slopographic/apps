@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'signature.msg.no_copy_html': "لم يسمح المتصفح بالنسخ: استخدم «تنزيل HTML».",
   'signature.msg.no_copy': "لم يسمح المتصفح بالنسخ: حدّد التوقيع أعلاه واضغط Ctrl+C (⌘C على Mac).",
   'signature.msg.cleared': "تم المسح. اكتب بياناتك.",
+  'signature.msg.replaced': 'تم استبدال توقيعك',
   'signature.msg.seed': "بذرة العينة {seed}. اكتب البذرة نفسها مرة أخرى للحصول على التوقيع نفسه.",
 });

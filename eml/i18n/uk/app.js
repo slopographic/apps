@@ -82,6 +82,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
 
   'eml.err.already_open': 'уже відкрито',
   'eml.err.no_messages': 'не містить повідомлень',
+  'eml.app.reading': 'Читання листа {n} з {total}…',
   'eml.err.unreadable': 'не вдалося прочитати',
   'eml.err.unknown': 'невідома помилка',
   'eml.err.start': 'Slop EML не вдалося запустити: {error}',

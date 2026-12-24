@@ -79,6 +79,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'eml.cmd.images': "إظهار الصور المضمّنة",
   'eml.err.already_open': "مفتوح بالفعل",
   'eml.err.no_messages': "لا يحتوي على رسائل",
+  'eml.app.reading': 'جارٍ قراءة الرسالة {n} من {total}…',
   'eml.err.unreadable': "تعذّرت قراءته",
   'eml.err.unknown': "خطأ غير معروف",
   'eml.err.start': "تعذّر بدء Slop EML: {error}",

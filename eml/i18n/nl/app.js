@@ -77,6 +77,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
 
   'eml.err.already_open': 'is al geopend',
   'eml.err.no_messages': 'bevat geen berichten',
+  'eml.app.reading': 'Bericht {n} van {total} wordt gelezen…',
   'eml.err.unreadable': 'kon niet worden gelezen',
   'eml.err.unknown': 'onbekende fout',
   'eml.err.start': 'Slop EML kon niet starten: {error}',

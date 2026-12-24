@@ -46,6 +46,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ocr.app.again_q': 'De tekst opnieuw lezen?',
   'ocr.app.again_body': 'De nieuwe tekst vervangt de tekst op elke pagina, en de correcties die je hebt gemaakt, gaan verloren.',
   'ocr.app.again': 'Opnieuw lezen',
+  'ocr.app.clear_q': 'Alle pagina’s en hun tekst wissen?',
+  'ocr.app.clear_body': 'De pagina’s en de tekst die ervan is gelezen, met je correcties, worden verwijderd.',
   'ocr.app.making_pdf': 'De doorzoekbare pdf wordt gemaakt…',
   'ocr.app.pdf_saved': 'Doorzoekbare pdf opgeslagen. De tekstlaag is onzichtbaar; die is er voor zoeken en kopiëren.',
   'ocr.app.pdf_failed': 'De doorzoekbare pdf kon niet worden gemaakt: {error}',

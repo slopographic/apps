@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'signature.msg.no_copy_html': 'Le navigateur n’a pas autorisé la copie : utilisez Télécharger le HTML.',
   'signature.msg.no_copy': 'Le navigateur n’a pas autorisé la copie : sélectionnez la signature ci-dessus et appuyez sur Ctrl+C (⌘C sur Mac).',
   'signature.msg.cleared': 'Vidé. Saisissez vos coordonnées.',
+  'signature.msg.replaced': 'Votre signature a été remplacée',
   'signature.msg.seed': 'Graine d’exemple {seed}. Saisissez à nouveau cette graine pour obtenir la même signature.',
 });

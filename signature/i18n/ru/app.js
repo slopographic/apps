@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'signature.msg.no_copy_html': 'Браузер не разрешил копирование: воспользуйтесь командой «Скачать HTML».',
   'signature.msg.no_copy': 'Браузер не разрешил копирование: выделите подпись выше и нажмите Ctrl+C (⌘C на Mac).',
   'signature.msg.cleared': 'Очищено. Введите ваши данные.',
+  'signature.msg.replaced': 'Ваша подпись заменена',
   'signature.msg.seed': 'Код образца: {seed}. Введите этот код снова, чтобы получить ту же подпись.',
 });

@@ -46,6 +46,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ocr.app.again_q': 'Text erneut lesen?',
   'ocr.app.again_body': 'Der neue Text ersetzt den Text auf allen Seiten. Die vorgenommenen Korrekturen gehen verloren.',
   'ocr.app.again': 'Erneut lesen',
+  'ocr.app.clear_q': 'Alle Seiten und ihren Text löschen?',
+  'ocr.app.clear_body': 'Die Seiten und der daraus gelesene Text sowie deine Korrekturen werden entfernt.',
   'ocr.app.making_pdf': 'Durchsuchbares PDF wird erstellt…',
   'ocr.app.pdf_saved': 'Durchsuchbares PDF gespeichert. Seine Textebene ist unsichtbar; sie dient zum Suchen und Kopieren.',
   'ocr.app.pdf_failed': 'Das durchsuchbare PDF konnte nicht erstellt werden: {error}',

@@ -64,6 +64,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'code.toast.no_cmds': 'الأوامر غير محمّلة',
   'code.toast.start_failed': 'تعذّر تشغيل Slop Code: {error}',
   'code.toast.in_trash': '“{name}” موجود في المهملات',
+  'code.toast.in_trash_unsaved': '“{name}” موجود في المهملات. استخدم «حفظ باسم» للاحتفاظ بتغييراتك',
   'code.toast.restored': 'استُعيدت تغييراتك غير المحفوظة',
   'code.toast.save_failed': 'تعذّر الحفظ: {error}',
   'code.toast.saved': 'تم الحفظ في Slop Drive',

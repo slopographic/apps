@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'code.toast.no_cmds': 'Los comandos no están cargados',
   'code.toast.start_failed': 'Slop Code no pudo iniciarse: {error}',
   'code.toast.in_trash': '«{name}» está en la papelera',
+  'code.toast.in_trash_unsaved': '«{name}» está en la papelera. Usa «Guardar como» para conservar tus cambios',
   'code.toast.restored': 'Se restauraron tus cambios sin guardar',
   'code.toast.save_failed': 'No se pudo guardar: {error}',
   'code.toast.saved': 'Guardado en Slop Drive',

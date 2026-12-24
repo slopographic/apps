@@ -47,6 +47,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ocr.app.again_q': '¿Leer el texto de nuevo?',
   'ocr.app.again_body': 'El texto nuevo sustituye el texto de todas las páginas, y las correcciones que hiciste se pierden.',
   'ocr.app.again': 'Leer de nuevo',
+  'ocr.app.clear_q': '¿Borrar todas las páginas y su texto?',
+  'ocr.app.clear_body': 'Se eliminarán las páginas y el texto leído de ellas, junto con las correcciones que hiciste.',
   'ocr.app.making_pdf': 'Creando el PDF con texto buscable…',
   'ocr.app.pdf_saved': 'PDF con texto buscable guardado. Su capa de texto es invisible; está para buscar y copiar.',
   'ocr.app.pdf_failed': 'No se pudo crear el PDF con texto buscable: {error}',

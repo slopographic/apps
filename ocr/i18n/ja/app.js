@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ocr.app.again_q': 'テキストをもう一度読み取りますか？',
   'ocr.app.again_body': '新しいテキストはすべてのページのテキストに置き換わり、行った修正は失われます。',
   'ocr.app.again': '再読み取り',
+  'ocr.app.clear_q': 'すべてのページとそのテキストを消去しますか？',
+  'ocr.app.clear_body': 'ページと、そこから読み取ったテキスト、および行った修正が削除されます。',
   'ocr.app.making_pdf': '検索可能な PDF を作成しています…',
   'ocr.app.pdf_saved': '検索可能な PDF を保存しました。テキストの層は見えませんが、検索とコピーに使えます。',
   'ocr.app.pdf_failed': '検索可能な PDF を作成できませんでした：{error}',

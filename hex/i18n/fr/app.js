@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'hex.app.empty_file': '{name} est vide',
   'hex.app.drive_title': 'Ouvrir dans Slop Hex',
   'hex.app.saved': '{name} enregistré dans Slop Drive',
+  'hex.app.save_failed': 'Impossible d’enregistrer dans Slop Drive : {error}',
   'hex.app.downloaded': '{name} téléchargé',
   'hex.app.select_first': 'Sélectionnez d’abord des octets',
   'hex.app.copy_max': 'Sélectionnez 1 Mo au maximum pour copier',

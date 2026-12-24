@@ -58,6 +58,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'code.toast.no_cmds': '명령을 불러오지 못했습니다',
   'code.toast.start_failed': 'Slop Code를 시작할 수 없습니다: {error}',
   'code.toast.in_trash': '“{name}”은(는) 휴지통에 있습니다',
+  'code.toast.in_trash_unsaved': '“{name}”은(는) 휴지통에 있습니다. 변경 사항을 남기려면 ‘다른 이름으로 저장’을 사용하세요',
   'code.toast.restored': '저장하지 않은 변경 내용을 복원했습니다',
   'code.toast.save_failed': '저장할 수 없습니다: {error}',
   'code.toast.saved': 'Slop Drive에 저장했습니다',

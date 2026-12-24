@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'signature.msg.no_copy_html': "Tarayıcı kopyalamaya izin vermedi: HTML indir’i kullanın.",
   'signature.msg.no_copy': "Tarayıcı kopyalamaya izin vermedi: yukarıdaki imzayı seçip Ctrl+C’ye basın (Mac’te ⌘C).",
   'signature.msg.cleared': "Temizlendi. Bilgilerinizi yazın.",
+  'signature.msg.replaced': 'İmzanız değiştirildi',
   'signature.msg.seed': "Örnek tohum {seed}. Aynı imzayı almak için bu tohumu yeniden yazın.",
 });

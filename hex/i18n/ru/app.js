@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'hex.app.empty_file': '{name} пуст',
   'hex.app.drive_title': 'Открыть в Slop Hex',
   'hex.app.saved': '{name} сохранён в Slop Drive',
+  'hex.app.save_failed': 'Не удалось сохранить в Slop Drive: {error}',
   'hex.app.downloaded': 'Скачан {name}',
   'hex.app.select_first': 'Сначала выделите байты',
   'hex.app.copy_max': 'Для копирования выделите не более 1 МБ',

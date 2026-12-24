@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ocr.app.again_q': '要重新辨識文字嗎？',
   'ocr.app.again_body': '新文字會取代每一頁的文字，您所做的修正將會遺失。',
   'ocr.app.again': '重新辨識',
+  'ocr.app.clear_q': '清除所有頁面及其文字？',
+  'ocr.app.clear_body': '頁面、從中辨識的文字以及您所做的更正都將被刪除。',
   'ocr.app.making_pdf': '正在製作可搜尋的 PDF…',
   'ocr.app.pdf_saved': '已儲存可搜尋的 PDF。文字層是隱形的，僅供搜尋與複製使用。',
   'ocr.app.pdf_failed': '無法製作可搜尋的 PDF：{error}',
