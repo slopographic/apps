@@ -81,13 +81,16 @@
 
   /**
    * The top-level tasks for a view, sorted. view: 'today' | 'upcoming' | 'all' | { list: name }. Done tasks are left out
-   * unless showDone is true. Subtasks are not listed here; use children() under their parent.
+   * unless showDone is true. Subtasks are not listed here; use children() under their parent. A search (text) keeps a
+   * parent whose own title or notes match, or one of whose shown subtasks match.
    */
   function forView(tasks, view, today, { showDone = false, text = '' } = {}) {
     const q = text.trim().toLowerCase();
+    const matches = (t) => String(t.title).toLowerCase().includes(q) || String(t.notes || '').toLowerCase().includes(q);
+    const hit = new Set(q ? tasks.filter((t) => t.parentId && (showDone || !t.done) && matches(t)).map((t) => t.parentId) : []);
     const keep = (t) => {
       if (t.parentId) return false;
-      if (q && !(String(t.title).toLowerCase().includes(q) || String(t.notes || '').toLowerCase().includes(q))) return false;
+      if (q && !matches(t) && !hit.has(t.id)) return false;
       if (view === 'today') return inToday(t, today) || (showDone && t.done && t.doneAt && T.parts(t.doneAt).day === today);
       if (view === 'upcoming') return inUpcoming(t, today);
       if (view && typeof view === 'object' && view.list) return t.list === view.list && (showDone || !t.done);

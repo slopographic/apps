@@ -20,6 +20,7 @@ read-only layer (toggle on the calendar page), and completing a task in either a
   reminders. Only a due time puts a task on the Calendar.
 - Today: open tasks due today or earlier. Upcoming: open tasks due later. All: every top-level task. A list: the tasks in it.
   Subtasks sit under their parent. Done tasks show only with Show done (and in Today, only when done today).
+- Find: a task shows when its title or notes match, or when one of its shown subtasks matches (then under its parent).
 - Complete: a one-off task is marked done. A repeating task moves its due date to the next occurrence and stays open. The
   repeat stops after its end day. Reopen clears done.
 - Sort: due date, then due time, then priority (high first), then title. Lists: Inbox first, then alphabetical.
