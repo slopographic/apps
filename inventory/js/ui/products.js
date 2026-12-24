@@ -84,12 +84,19 @@
         return [
           { label: t('inventory.pr.edit'), act: () => openEdit(id) },
           { label: t('inventory.pr.moves'), act: () => NS.app.show('stock', id) },
-          { label: t('inventory.pr.reorder'), act: () => { location.href = `../purchases/#reorder/${id}`; } },
+          { label: t('inventory.pr.reorder'), act: () => reorder(id) },
           '-',
           { label: t('inventory.pr.del_q'), act: () => remove(id) },
         ];
       });
     }
+  }
+
+  /** Slop Purchases with a reorder for the product; in a new tab while a count is open, so the count stays in view. */
+  function reorder(id) {
+    const url = `../purchases/#reorder/${id}`;
+    if (NS.count.isOpen()) g.open(url, '_blank');
+    else location.href = url;
   }
 
   NS.views = NS.views || {};

@@ -39,6 +39,41 @@
       expect(W.SlopInv.state.view).toBe('reports');
       expect(W.document.getElementById('pSearch').value).toBe('widget');
     }, { timeout: 90000 });
+
+    it('an open count comes back after the page is left, and is forgotten once cancelled', async () => {
+      // Covers: inventory/js/core/count.js, inventory/js/ui/products.js
+      let W = await open('../../inventory/index.html');
+      await waitFor(() => W.SlopInv.app && W.SlopInv.app.booted, { timeout: 10000 });
+      expect(W.SlopInv.count.start('back').ok).toBe(true);
+      W.SlopInv.count.set('p-counted', 7);
+      W.SlopInv.count.add('p-scanned');
+      await sleep(300);
+      await open('../drive/frame.html');
+      W = await open('../../inventory/index.html#count');
+      await waitFor(() => W.SlopInv.count.isOpen(), { timeout: 10000 });
+      expect(W.SlopInv.count.snapshot().location).toBe('back');
+      expect(W.SlopInv.count.snapshot().lines).toEqual([{ productId: 'p-counted', counted: 7 }, { productId: 'p-scanned', counted: 1 }]);
+      await waitFor(() => !W.document.getElementById('cOpen').hidden, { timeout: 10000 });
+      // Reorder from a product row opens Slop Purchases in a new tab while the count is open
+      let opened = null;
+      W.open = (url, target) => { opened = [url, target]; };
+      await W.SlopData.store.put('products', { sku: `RO-${Date.now()}`, name: 'Reorder me', price: 100, taxRate: 0 });
+      W.SlopInv.app.show('products');
+      await waitFor(() => W.document.querySelector('#pRows [data-id]'), { timeout: 10000 });
+      const row = W.document.querySelector('#pRows [data-id]');
+      const r = row.getBoundingClientRect();
+      row.dispatchEvent(new W.MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: r.left + 4, clientY: r.top + 4, button: 2 }));
+      const item = () => [...W.document.querySelectorAll('.sui-menu .sui-row')].find((x) => x.textContent.includes('Reorder'));
+      await waitFor(item);
+      item().click();
+      expect(opened).toEqual([`../purchases/#reorder/${row.dataset.id}`, '_blank']);
+      W.SlopInv.count.cancel();
+      await sleep(300);
+      W = await open('../../inventory/index.html#count');
+      await waitFor(() => W.SlopInv.app && W.SlopInv.app.booted, { timeout: 10000 });
+      await sleep(300);
+      expect(W.SlopInv.count.isOpen()).toBe(false);
+    }, { timeout: 90000 });
   });
   run({ name: 'Slop Inventory · saved place' });
   </script>

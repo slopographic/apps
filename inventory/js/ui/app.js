@@ -36,9 +36,10 @@
   if (g.SlopBiz.panel && document.getElementById('pForm')) {
     NS.productPanel = g.SlopBiz.panel.form({ app: 'inventory', key: 'product', view: '#view-products', form: '#pForm', foot: ['#pCancel', '#pSave'], label: 'inventory.ap.product' });
   }
+  const counted = NS.count.restore();   // the count left open last time; the open view is redrawn once it is back
   const app = g.SlopBiz.router.start({
     ns: NS, app: 'inventory', parse: (h) => ({ view: VIEWS.includes(h) ? h : 'products' }),
-    start, refresh, ready: () => NS.viewState.restoreScroll(place),
+    start, refresh, ready: () => { NS.viewState.restoreScroll(place); counted.then((back) => { if (back) refresh(); }); },
     after: (t) => { if (t.view !== 'scan') NS.views.scan.hide(); },   // the camera stops when you leave Scan
   });
   NS.app = Object.assign(app, { refresh, refreshSoon: () => refresh() });

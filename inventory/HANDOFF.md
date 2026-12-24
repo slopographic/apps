@@ -18,7 +18,7 @@ for backups. No second product or stock model exists here.
   - `import.js`: plan a CSV import (validation report, nothing written), apply it all or nothing, export rows.
   - `rows.js`: product rows with on hand, low-stock flag and stock value (`money.mulDiv`, integer minor units).
   - `stock-ops.js`: receive, sell, adjust, transfer through `stock.move` and `stock.transfer`; undo as a counter-movement.
-  - `count.js`: the open count (in memory), review, and `stock.postCount` in one step.
+  - `count.js`: the open count (kept in SlopSession), review, and `stock.postCount` in one step.
   - `scan.js`: one scan: lookup, the chosen action, a log entry; undo.
 - `js/scan/wedge.js`: keyboard-wedge capture on the scan field.
 - `js/scan/camera.js`: BarcodeDetector plus getUserMedia, about 5 frames a second.
@@ -70,7 +70,8 @@ more). A product with no reorder level is never flagged low. `shared/apps.js` ga
 
 ## Limits
 
-- The scan log, the count and the scan field's state are in memory. A reload clears them. Stock movements persist.
+- The scan log and the scan field's state are in memory. A reload clears them. Stock movements persist. An open
+  count is kept in SlopSession after every change, so a reload or a closed tab brings it back (core/count.js).
   After a reload, an old scan cannot be undone from the log; reverse it with Adjust in the Stock tab.
 - Count mode is not a movement. Each scan adds to the count's counted quantity, and nothing changes until the count is
   posted. So Count scans are undone by taking them back out of the count, not by a counter-movement.
@@ -83,11 +84,12 @@ more). A product with no reorder level is never flagged low. `shared/apps.js` ga
 - Locations are free text (any name), listed from the movements already stored. There is no location manager.
 - Camera mode is tested with a stub (the missing-API message) and by reading the code; it has not been run against a
   real camera in these tests. Only Chromium has BarcodeDetector.
-- Multiple tabs: store changes from another tab redraw the open view. The count session stays in the tab that opened it.
+- Multiple tabs: store changes from another tab redraw the open view. An open count is shared through SlopSession: the
+  tab that changes it last wins. Reorder from a product row opens Slop Purchases in a new tab while a count is open.
 
 ## Next steps
 
-- Keep the scan log and an open count in IndexedDB so a reload does not lose them.
+- Keep the scan log in IndexedDB so a reload does not lose it.
 - Cost price and a stock value at cost; price history.
 - Revenue account per product (the ledger still credits 4000 for every sale).
 - Print or export product labels from a list (SlopLabel can read the CSV).
