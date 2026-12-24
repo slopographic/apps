@@ -1,7 +1,8 @@
 // The event editor: a new or existing event, in the calendar's right panel (ui/panel.js: edit(); a bottom sheet on a
 // phone), Cancel, Delete and Save at its foot. It shows the time in the viewer's zone and in the event's own zone as you
 // type, links a CRM customer and a call, meeting or event kind, and sets the repeat and the reminder. Saving validates
-// first, and a bad form stays open. Escape cancels. Exposes window.SlopCal.editor.
+// first, and a bad form stays open. Escape cancels. Opening another event, or a new one, over a form with edits asks
+// first (SlopFormReset tells whether it has any). Exposes window.SlopCal.editor.
 (function (g) {
   'use strict';
   const S = g.SlopData, T = g.SlopTime, UI = g.SlopUI, el = UI.el;
@@ -9,6 +10,7 @@
   const FALLBACK_ZONES = ['UTC', 'Europe/London', 'Europe/Paris', 'Europe/Berlin', 'America/New_York', 'America/Chicago', 'America/Los_Angeles', 'Asia/Dubai', 'Asia/Kolkata', 'Asia/Tokyo', 'Australia/Sydney'];
   const pad = (n) => String(n).padStart(2, '0');
   const t = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
+  let shown = null;   // the form in the panel now: opening another one asks first when it has edits
   const plusHour = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); const hr = (h + 1) % 24; return `${pad(hr)}:${pad(m)}`; };
 
   /** The zones offered: every zone Intl knows, or a short list where it cannot say. Always includes the given ones. */
@@ -29,6 +31,10 @@
    * new one, from midnight), customerId, kind, title, zone (viewer's zone), onSaved(record), onRemoved(id) }.
    */
   async function open(opts = {}) {
+    if (shown && NS.panel.editing() && g.SlopFormReset && g.SlopFormReset.isDirty(shown)) {
+      const yes = await UI.confirm(t('calendar.views.ed.discard_q'), t('calendar.views.ed.discard_body'), t('calendar.views.ed.discard'), { danger: true });
+      if (!yes) return null;
+    }
     const zone = opts.zone || T.deviceZone();
     const base = opts.event ? g.SlopEvents.toForm(opts.event) : defaults(opts, zone);
     const cust = await S.store.list('customers');
@@ -98,6 +104,8 @@
     body.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
     body.addEventListener('submit', (e) => { e.preventDefault(); save(); });
     h = NS.panel.edit({ title: opts.event ? t('calendar.views.ed.edit') : t('calendar.views.ed.new'), body, buttons });
+    if (g.SlopFormReset) g.SlopFormReset.snapshot(body);
+    shown = body;
     setTimeout(() => { if (titleInput.isConnected) titleInput.focus({ preventScroll: true }); }, 40);
     return h;
   }
