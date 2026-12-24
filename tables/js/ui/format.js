@@ -3,7 +3,7 @@
    fg and bg '#rrggbb', bd the sides with a line ('t', 'r', 'b', 'l'). The grid paints them (grid.js), the XLSX export
    writes them (io/xlsx-styles.js). Every change is one undo step. */
 import { S, sheet, range, redraw, toast } from './state.js';
-import { transact } from './history.js';
+import { transact, rectScope } from './history.js';
 import { applyStyle, activeStyle } from './actions.js';
 import { t } from '../i18n.js';
 
@@ -30,7 +30,7 @@ export function setBorders(kind) {
       const bd = kind === 'none' ? '' : 'trbl'.split('').filter((s) => have.includes(s) || add.includes(s)).join('');
       cell.s = wb.patchStyle(cell.s, { bd: bd || undefined });
     }
-  }));
+  }), rectScope(g));
   redraw();
 }
 

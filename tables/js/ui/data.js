@@ -4,6 +4,8 @@
  * a value list and a condition; Clear filter shows them again. Each action is one undo step. */
 import { S, sheet, range, redraw, toast } from './state.js';
 import { transact } from './history.js';
+// a sort or a filter changes the range's cells and its rows' filter flags: the step keeps just those (history-scope.js)
+const scopeOf = (g) => ({ cells: [g], rows: [g.r1, g.r2] });
 import { sortRange, guessHeader, distinct, filterRange } from './data-ops.js';
 import { OPS, clearFilter, filteredCount } from './ai-ops.js';
 import { currentRegion } from '../objects/region.js';
@@ -36,7 +38,7 @@ const tooSmall = (g) => !g || g.r2 <= g.r1;
 export function sortBy(desc, c = S.sel.c) {
   const g = target(c), sh = sheet();
   if (tooSmall(g)) { toast(t('tables.toast.nothing_to_sort')); return 0; }
-  const n = transact(() => sortRange(S.wb, sh, g, [{ c: Math.min(Math.max(c, g.c1), g.c2), desc }], { header: guessHeader(S.wb, sh, g) }));
+  const n = transact(() => sortRange(S.wb, sh, g, [{ c: Math.min(Math.max(c, g.c1), g.c2), desc }], { header: guessHeader(S.wb, sh, g) }), scopeOf(g));
   redraw();
   return n;
 }
@@ -68,7 +70,7 @@ export function sortDialog() {
     title: t('tables.sort.title', { range: rangeText(g.r1, g.c1, g.r2, g.c2) }), body, cls: 'sort-dlg',
     buttons: [{ label: t('menu.cancel') }, { label: t('tables.sort.ok'), primary: true, act: () => {
       const keys = rows.filter((x) => x.col.value !== '').map((x) => ({ c: Number(x.col.value), desc: x.dir.value === 'desc' }));
-      const n = transact(() => sortRange(S.wb, sh, g, keys, { header: head.checked }));
+      const n = transact(() => sortRange(S.wb, sh, g, keys, { header: head.checked }), scopeOf(g));
       redraw();
       res(n);
     } }],
@@ -94,7 +96,7 @@ export function filterDialog(c = S.sel.c) {
       const keep = boxes.map((l) => l.firstChild).filter((b) => b.checked).map((b) => b.dataset.v);
       const spec = { values: keep.length === values.length ? null : new Set(keep), op: op.value, value: val.value };
       if (spec.op && !['is_blank', 'not_blank'].includes(spec.op) && !String(spec.value).trim()) { toast(t('tables.filter.need_value')); return false; }
-      const r = transact(() => filterRange(S.wb, sh, g, c, spec, header));
+      const r = transact(() => filterRange(S.wb, sh, g, c, spec, header), scopeOf(g));
       redraw();
       toast(t('tables.toast.filtered', { shown: r.shown, total: r.total }));
       res(r);
@@ -105,7 +107,7 @@ export function filterDialog(c = S.sel.c) {
 
 export const hasFilter = () => filteredCount(sheet()) > 0;
 export function clearFilters() {
-  const n = transact(() => clearFilter(sheet()));
+  const n = transact(() => clearFilter(sheet()), { rows: [0, MAX_ROWS - 1] });
   redraw();
   if (n) toast(t('tables.toast.filter_cleared', { n }));
   return n;

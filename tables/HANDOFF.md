@@ -18,7 +18,10 @@ conditional formats, validation, find and comments are not built yet (see "Known
 - `js/ui/nav.js`: `moveTo`, `jumpEdge` (Excel rules).
 - `js/ui/editor.js`: in-cell editor and formula bar, sharing one `S.edit`. Enter/Shift+Enter, Tab/Shift+Tab, Escape, Up/Down (when not a formula) commit; blur commits.
 - `js/ui/actions.js`: style patches, clear, copy/cut/paste (formulas shifted), freeze, select all, selection stats, clipboard events.
-- `js/ui/history.js`: undo/redo by workbook snapshots (native JSON + active sheet + selection), up to 200 steps. `transact(fn)` records one step if anything changed; `beginStep`/`commitStep` for drags.
+- `js/ui/history.js`, `js/ui/history-scope.js`: undo/redo. `transact(fn, scope)` records one step if anything changed. With a scope
+  (the cells, rows, columns or charts of the active sheet an edit touches: typing, styles, clear, paste, borders, sort, filter,
+  hide, resize, chart moves) the step keeps that part before and after; without one (sheet add/rename/delete, insert or
+  delete lines, pivots, freeze, the assistant) a snapshot of the native JSON. Capped at 500 steps or 48 MB. `beginStep(scope)`/`commitStep` for drags.
 - `js/ui/sheets.js`: tabs: switch, add, rename (double-click or menu), delete, right-click menu.
 - `js/ui/chrome.js`: toolbar state, name box (type `B7` or `A1:C9` to jump), formula bar sync, status (Count, Sum, Average), save state, document title.
 - `js/ui/commands.js`: every command (id, title, group, keys, `when`). Registered with SlopCmd (palette and remappable keys, ⌘K button). Without SlopCmd, `runShortcut` handles the Ctrl/⌘ keys. The menus (File, Edit, Format, View, Sheets, Help) are built from the same list.
