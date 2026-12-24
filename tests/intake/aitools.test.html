@@ -77,6 +77,42 @@
       });
     });
   }
+  // A new file while a job runs: the old job's result is dropped, never shown (or saved) for the new file.
+  describe('AI tools: a new file while a job runs', () => {
+    const later = () => { let done; const p = new Promise((r) => { done = r; }); return { p, done }; };
+    it('speech: the first file\'s transcript is not shown, or downloaded, under the second file', async () => {
+      const t = TOOLS.find((x) => x.dir === 'speech'), P = await open(t), T = P.W.SlopAITools, hold = later();
+      P.D.getElementById('ui').hidden = false;
+      T.audioSamples = async () => new Float32Array(16000);
+      T.ensure = async () => {}; T.release = async () => {};
+      T.call = (kind) => (kind === 'detect' ? Promise.resolve({ languages: [{ code: 'en' }] }) : hold.p);
+      await P.W.SlopIntake.take([new P.W.File([new Uint8Array(64)], 'first.wav', { type: 'audio/wav' })], { to: t.id, source: 'drop' });
+      P.D.getElementById('run').click();
+      await SlopTest.sleep(50);
+      await P.W.SlopIntake.take([new P.W.File([new Uint8Array(64)], 'second.wav', { type: 'audio/wav' })], { to: t.id, source: 'drop' });
+      hold.done({ segments: [{ start: 0, end: 1, text: 'from the first file' }], language: 'en' });
+      await SlopTest.sleep(100);
+      expect(P.D.getElementById('out').value).toBe('');
+      expect(P.D.getElementById('srt').disabled).toBe(true);
+      expect(P.D.getElementById('run').disabled).toBe(false);
+      P.fr.remove();
+    }, { timeout: 40000 });
+    it('tags: the first photo\'s suggestions are not offered for the second photo', async () => {
+      const t = TOOLS.find((x) => x.dir === 'tags'), P = await open(t), T = P.W.SlopAITools, hold = later();
+      P.D.getElementById('ui').hidden = false;
+      T.ensure = async () => {};
+      T.image = async () => ({ bitmap: null, w: 1, h: 1 });
+      T.call = () => hold.p;
+      await P.W.SlopIntake.take([await fileIn(P, t)], { to: t.id, source: 'drop' });
+      P.D.getElementById('run').click();
+      await SlopTest.sleep(50);
+      await P.W.SlopIntake.take([await fileIn(P, t)], { to: t.id, source: 'drop' });
+      hold.done({ tags: [{ label: 'tabby cat', p: 0.9 }] });
+      await SlopTest.sleep(100);
+      expect(P.D.querySelectorAll('#sugg button').length).toBe(0);
+      P.fr.remove();
+    }, { timeout: 40000 });
+  });
   run({ name: 'Shared intake: AI tools' });
 </script>
 </body>
