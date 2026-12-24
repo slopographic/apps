@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds Slop Unzip's archive engine: vendor/libarchive/slop-libarchive.js and slop-libarchive.wasm, from
+# Builds Slop Unzip's archive engine: vendor/libarchive/libarchive.js and libarchive.wasm, from
 # tools/libarchive/wrapper.c and pinned releases of libarchive (BSD-2-Clause), liblzma from XZ Utils (0BSD), and
 # Emscripten's zlib (zlib) and bzip2 (bzip2-1.0.6, BSD-style) ports. No crypto library is linked (no OpenSSL).
 # Run by hand when a version changes; the outputs are committed. Needs curl, tar, make and about 1 GB for emsdk.
@@ -53,7 +53,7 @@ emcc "$HERE/wrapper.c" -I"$PREFIX/include" "$PREFIX/lib/libarchive.a" "$PREFIX/l
   -O3 -sMODULARIZE=1 -sEXPORT_NAME=SlopLibarchive -sENVIRONMENT=worker -sALLOW_MEMORY_GROWTH=1 -sINITIAL_MEMORY=16MB \
   -sSTACK_SIZE=1MB -sDYNAMIC_EXECUTION=0 -sEXPORTED_FUNCTIONS="$FUNCS" \
   -sEXPORTED_RUNTIME_METHODS='["cwrap","UTF8ToString","stringToNewUTF8","HEAPU8"]' \
-  -o "$OUT/slop-libarchive.js"
+  -o "$OUT/libarchive.js"
 cp "libarchive-$LIBARCHIVE/COPYING" "$OUT/LICENSE-libarchive.txt"
 cp "xz-$XZ/COPYING.0BSD" "$OUT/LICENSE-xz.txt"
 cp "$(em-config CACHE)/ports/zlib/zlib-1.3.1/LICENSE" "$OUT/LICENSE-zlib.txt" 2>/dev/null || cp "$(find "$(em-config CACHE)/ports/zlib" -name LICENSE | head -1)" "$OUT/LICENSE-zlib.txt"

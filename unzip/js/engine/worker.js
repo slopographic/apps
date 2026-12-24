@@ -1,4 +1,4 @@
-/* Slop Unzip's archive engine, in a worker: libarchive built to WebAssembly (vendor/libarchive/slop-libarchive.js and
+/* Slop Unzip's archive engine, in a worker: libarchive built to WebAssembly (vendor/libarchive/libarchive.js and
  * .wasm, made by tools/libarchive/build.sh from tools/libarchive/wrapper.c) for RAR, 7z, XZ, BZIP2, CAB, ISO, CPIO, AR,
  * LHA and the rest. libarchive asks for the archive's bytes as it needs them and this worker reads them from the File
  * with FileReaderSync, so nothing is copied whole and a big archive opens in little memory. Classic worker script.
@@ -11,7 +11,7 @@
  *   { op: 'skip', h } { op: 'close', h }     → {}
  * The page side is unzip/js/engine/client.js. */
 'use strict';
-importScripts('../../../vendor/libarchive/slop-libarchive.js');
+importScripts('../../../vendor/libarchive/libarchive.js');
 const files = [], handles = new Map(), reader = new FileReaderSync();
 let nextHandle = 1, M = null;
 const ready = self.SlopLibarchive({

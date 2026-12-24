@@ -23,5 +23,6 @@
   "slopisolate/js/ui/view-state.js": {"P1":1},
   "slopvector/js/ui/ctxmenu.js": {"P5":1},
   "slopvector/js/ui/dock.js": {"P4":1},
-  "slopvector/js/ui/init.js": {"P5":1}
+  "slopvector/js/ui/init.js": {"P5":1},
+  "unzip/index.html": {"P4":1}
 }

@@ -7,8 +7,8 @@ bzip2, LZMA or XZ. `unzip/js/engine/worker.js` runs it in a worker; ZIP, TAR and
 
 | File | What |
 |---|---|
-| `slop-libarchive.js` | Emscripten's loader (a classic script for a worker: `SlopLibarchive(options) → Promise<module>`) |
-| `slop-libarchive.wasm` | libarchive, liblzma, zlib and bzip2, with `tools/libarchive/wrapper.c` (the `uz_*` functions) |
+| `libarchive.js` | Emscripten's loader (a classic script for a worker: `SlopLibarchive(options) → Promise<module>`) |
+| `libarchive.wasm` | libarchive, liblzma, zlib and bzip2, with `tools/libarchive/wrapper.c` (the `uz_*` functions) |
 | `LICENSE-*.txt` | the licence of each part |
 
 What is inside and its licence (all permissive):

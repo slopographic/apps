@@ -57,7 +57,7 @@
     ['stems', 'Sångborttagning', 'Ta bort sången ur en låt, dela upp den i stämmor och hitta BPM och tonart.'],
     ['signature', 'E-postsignatur', 'En e-postsignatur för Gmail, Outlook eller Apple Mail.'],
     ['qr', 'QR-koder', 'QR-koder för länkar, wifi, kontakter och mer.'],
-    ['wheel', 'Lyckohjul', 'Snurra ett hjul med namn, gör lag, singla slant eller slå tärning.'],
+    ['wheel', 'Slumpväljare', 'Snurra ett hjul med namn, gör lag, singla slant eller slå tärning.'],
     ['colors', 'Färger', 'Plocka färger, skapa paletter och kontrollera kontrast.'],
     ['text', 'Ordräknare', 'Räkna ord och tecken, ändra skiftläge, sortera rader, sök och ersätt.'],
     ['diagram', 'Diagram', 'Rita flödesscheman och diagram, eller skriv dem som Mermaid-text.'],

@@ -1,5 +1,5 @@
 /* Slop Unzip's archive engine: a thin C layer over libarchive, built to WebAssembly by tools/libarchive/build.sh into
- * vendor/libarchive/slop-libarchive.js and .wasm. It reads RAR, 7z, XZ, BZ2, CAB, ISO, CPIO, AR, LHA and the rest of
+ * vendor/libarchive/libarchive.js and .wasm. It reads RAR, 7z, XZ, BZ2, CAB, ISO, CPIO, AR, LHA and the rest of
  * libarchive's formats for unzip/js/engine/worker.js.
  *
  * The archive is never copied into the WebAssembly memory as a whole: libarchive asks for bytes through the read, skip

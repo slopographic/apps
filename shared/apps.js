@@ -262,24 +262,16 @@
    * tagline. Every visible app name reads through these: apps.js swaps them in (name, title, tagline; the brand name stays
    * in brandName), and slopAppName(app) adds the chosen language's 'app.<id>' string (shared/i18n/<lang>-apps.js). */
   const PLAIN = {
-    photoslop: ['Image Editor', 'Edit photos with layers, masks and filters.'], vector: ['Vector Editor', 'Draw vector graphics with pens, shapes and layers.'],
-    pdf: ['PDF Editor'], label: ['Label Designer'], cutout: ['Background Remover'], aitools: ['AI Tools'], reports: ['Reports'],
-    ocr: ['OCR'], scan: ['Document Scanner'], html2pdf: ['HTML to PDF'], clean: ['Metadata Remover'], ai: ['Assistant'],
-    docs: ['Documents', 'Write documents with pages, styles and lists. Opens and saves DOCX.'],
-    tables: ['Spreadsheets', 'Spreadsheets with formulas, charts and pivot tables. Opens and saves XLSX.'],
-    slides: ['Presentations', 'Build slide decks with themes and layouts. Opens and saves PPTX.'],
-    press: ['Page Layout', 'Lay out pages for print with master pages and text frames.'],
-    remix: ['Video Remix', 'Clips and photos in, an automatic edit out, then fine-tune in the video editor.'],
-    slopedit: ['Video Editor'], resize: ['Resizer'], upscale: ['Upscaler'], watermark: ['Watermark'], compress: ['Image Compressor'], contacts: ['Contacts'],
-    inventory: ['Inventory'], orders: ['Orders'], quotes: ['Quotes'], purchases: ['Purchase Orders'], timesheets: ['Timesheets'],
-    expenses: ['Expenses'], invoices: ['Invoices'], notes: ['Notes'], paste: ['Paste'], effects: ['Motion Graphics'],
-    img3d: ['Image to 3D'], sheetview: ['Spreadsheet Viewer'], hex: ['Hex Editor'], eml: ['Email Viewer'], checksum: ['Checksum'], unzip: ['Archive Extractor'],
+    photoslop: ['Image Editor', 'Edit photos with layers, masks and filters.'], vector: ['Vector Editor', 'Draw vector graphics with pens, shapes and layers.'], pdf: ['PDF Editor'], label: ['Label Designer'], cutout: ['Background Remover'], aitools: ['AI Tools'], reports: ['Reports'],
+    ocr: ['OCR'], scan: ['Document Scanner'], html2pdf: ['HTML to PDF'], clean: ['Metadata Remover'], ai: ['Assistant'], docs: ['Documents', 'Write documents with pages, styles and lists. Opens and saves DOCX.'],
+    tables: ['Spreadsheets', 'Spreadsheets with formulas, charts and pivot tables. Opens and saves XLSX.'], slides: ['Presentations', 'Build slide decks with themes and layouts. Opens and saves PPTX.'],
+    press: ['Page Layout', 'Lay out pages for print with master pages and text frames.'], remix: ['Video Remix', 'Clips and photos in, an automatic edit out, then fine-tune in the video editor.'],
+    slopedit: ['Video Editor'], resize: ['Resizer'], upscale: ['Upscaler'], watermark: ['Watermark'], compress: ['Image Compressor'], contacts: ['Contacts'], inventory: ['Inventory'], orders: ['Orders'], quotes: ['Quotes'], purchases: ['Purchase Orders'], timesheets: ['Timesheets'],
+    expenses: ['Expenses'], invoices: ['Invoices'], notes: ['Notes'], paste: ['Paste'], effects: ['Motion Graphics'], img3d: ['Image to 3D'], sheetview: ['Spreadsheet Viewer'], hex: ['Hex Editor'], eml: ['Email Viewer'], checksum: ['Checksum'], unzip: ['Archive Extractor'],
     diff: ['Compare'], text: ['Word Counter'], nodes: ['Node Calculator'], serials: ['Serial Counter'], transcribe: ['Transcription'], speak: ['Text to Speech'], translate: ['Translator'],
     recorder: ['Screen Recorder'], shrink: ['Video Compressor'], audio: ['Audio Editor'], stems: ['Vocal Remover'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'], trace: ['Image to SVG'], diagram: ['Diagram Editor'],
-    workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'],
-    calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
-    admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'],
-    sorter: ['Photo Sorter'], collage: ['Collage Maker'], gallery: ['Gallery'], '3d': ['3D Modeller'], music: ['Music Player'], wheel: ['Wheel Spinner'],
+    workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'], calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
+    admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'], sorter: ['Photo Sorter'], collage: ['Collage Maker'], gallery: ['Gallery'], '3d': ['3D Modeller'], music: ['Music Player'], wheel: ['Random Picker'],
     authenticator: ['AI Text Detector', 'Check whether a text reads as machine-written.'], 'paint-classic': ['Paint Classic', 'A simple paint program in the classic style.'],
   };
   window.SLOP_ALL_APPS = window.SLOP_APPS;   // with the apps a profile hides (registry checks read this one)

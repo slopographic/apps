@@ -9,7 +9,7 @@ that this file is up to date and that no covered app loses a create, add or expo
 the picture look_at_canvas and app_snapshot take (`own` or `page`), **Driven** whether those commands reach an assistant
 in another app (the Slop AI workspace, open_in_app, agents). **Full** is all of it. ✗ marks a gap.
 
-Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
+Covered: 75 of 75 apps. Full suite: 75 of 75 apps.
 
 | App | Create | Add | Edit | Export | Operations | State | Snapshot | Driven | Covered | Full |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -58,14 +58,18 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 | Serial counter (`serials`) | ✓ 1 | ✓ 3 | ✓ 4 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Transcribe (`transcribe`) | ✓ 1 | ✓ 1 | ✓ 6 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Speak (`speak`) | ✓ 1 | ✓ 2 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Translate (`translate`) | ✓ 1 | ✓ 1 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Recorder (`recorder`) | ✓ 1 | ✓ 1 | ✓ 6 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Shrink (`shrink`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Audio (`audio`) | ✓ 1 | ✓ 2 | ✓ 8 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Stems (`stems`) | ✓ 1 | ✓ 1 | ✓ 2 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Signature (`signature`) | ✓ 1 | ✓ 2 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | QR SLOP (`qr`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Wheel (`wheel`) | ✓ 1 | ✓ 1 | ✓ 9 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Colors (`colors`) | ✓ 1 | ✓ 2 | ✓ 10 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Font (`fontcreator`) | ✓ 1 | ✓ 6 | ✓ 17 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Trace (`trace`) | ✓ 1 | ✓ 1 | ✓ 1 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Diagram (`diagram`) | ✓ 1 | ✓ 2 | ✓ 6 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Workflows (`workflows`) | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | File convert (`convert`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slopculator (`calculator`) | ✓ 1 | ✓ 1 | ✓ 1 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
@@ -415,6 +419,13 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 - edit: `pause_reading`, `read_aloud`, `set_audio`, `set_voice`, `stop_reading`
 - export: `export_audio`
 
+### Slop Translate
+
+- create: `new_translation`
+- add: `add_glossary_terms`
+- edit: `set_languages`, `set_line`, `set_options`, `swap_languages`, `translate_text`
+- export: `export_translation`
+
 ### Slop Recorder
 
 - create: `new_recording`
@@ -428,6 +439,20 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 - add: `add_video`
 - edit: `remove_video`, `set_goal`, `shrink_video`
 - export: `export_video`
+
+### Slop Audio
+
+- create: `new_audio`
+- add: `add_audio`, `insert_silence`
+- edit: `change_speed`, `change_volume`, `edit_selection`, `equalise`, `fade`, `move_file`, `reduce_noise`, `select_range`
+- export: `export_audio`
+
+### Slop Stems
+
+- create: `new_split`
+- add: `add_song`
+- edit: `set_stem`, `split_song`
+- export: `export_stems`
 
 ### Slop Signature
 
@@ -471,6 +496,13 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 - add: `add_picture`
 - edit: `set_trace_settings`
 - export: `export_svg`
+
+### Slop Diagram
+
+- create: `new_diagram`
+- add: `add_box`, `add_link`
+- edit: `align_boxes`, `delete_items`, `set_mermaid`, `tidy_layout`, `update_box`, `update_link`
+- export: `export_diagram`
 
 ### Slop Workflows
 
