@@ -55,6 +55,8 @@
     appUrl: (app) => new URL(app.path, ROOT).href,
     navigate(url) { location.assign(window.SlopParent ? window.SlopParent.href(url) : url); },   // a hidden app's: on the parent site
     recent: readRecent,
+    /** Loads a script by its site-root path (resolves true, or false when it fails): a module's late parts. */
+    load: (src) => addScript(src),
     /** Text made safe inside HTML (the one escape of the shell's modules). */
     esc: (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]),
     ready: null,

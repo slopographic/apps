@@ -93,6 +93,25 @@
         closeIfOpen();
       });
 
+      it('finds an app by what it does, as the homepage finder does: keywords, title, description, accents ignored', async () => {
+        // it matched only the name, id and tagline: "background remover" or "exif" found nothing
+        closeIfOpen();
+        key(' ', { code: 'Space', ctrl: true });
+        await window.SlopSwitcher.searchReady();
+        expect(!!window.SlopFinderModel && !!window.SLOP_APP_SEARCH).toBe(true);
+        typeQuery('background remover');
+        expect(names().includes(nm('cutout'))).toBe(true);
+        typeQuery('EXIF');
+        expect(names().includes(nm('clean'))).toBe(true);
+        typeQuery('merge pdf');
+        expect(names().includes(nm('pdf'))).toBe(true);
+        typeQuery('screen recorder');
+        expect(names().includes(nm('recorder'))).toBe(true);
+        typeQuery('mùsïc');   // accents and case do not matter
+        expect(names()).toEqual([nm('music')]);
+        closeIfOpen();
+      });
+
       it('Enter opens the app that is highlighted', () => {
         closeIfOpen();
         navigated = null;

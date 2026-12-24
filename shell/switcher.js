@@ -16,14 +16,34 @@
     return vars ? en.replace(/\{(\w+)\}/g, (m, n) => (n in vars ? String(vars[n]) : m)) : en;
   };
 
+  /* The words an app is found by, the ones the homepage finder searches (home/browse.js): its names and taglines (the
+   * chosen language's and the English), its title, the long description and keywords (shared/finder/app-search.js) and
+   * its features. Matched case and accent blind, every word somewhere (SlopFinderModel). Both files load on first open. */
+  const own = (fn, a) => (window[fn] ? window[fn](a) : '');
+  const SPEC = { fields: [{ key: 'all', get: (a) => {
+    const d = (window.SLOP_APP_SEARCH || {})[a.id] || {};
+    return [a.name, a.id, a.plain, a.title, a.tagline, own('slopAppName', a), own('slopAppTitle', a), own('slopAppTagline', a), d.desc, ...(d.keywords || []), ...(a.features || [])].filter(Boolean);
+  } }] };
+  let searchData = null;
+  function loadSearch() {
+    if (!searchData) {
+      searchData = Promise.all([window.SlopFinderModel || S.load('shared/finder/model.js'), window.SLOP_APP_SEARCH || S.load('shared/finder/app-search.js')])
+        .then(() => { if (isOpen && input.value.trim()) render(); });
+    }
+    return searchData;
+  }
+  const matches = (a, q) => {
+    const M = window.SlopFinderModel;
+    return M ? M.matchesSearch(a, q, SPEC) : SPEC.fields[0].get(a).join(' ').toLowerCase().includes(q.trim().toLowerCase());   // before model.js is in
+  };
+
   /** Sections for the current query. Each item: { kind: 'app', app } or { kind: 'tab', tab }. */
   function sections(q) {
     const all = S.apps();
     const query = q.trim().toLowerCase();
     if (query) {
-      const sub = (a) => (window.slopAppTagline ? window.slopAppTagline(a) + ' ' : '') + (a.tagline || '');   // the chosen language's words and the English
-      const hits = all.filter((a) => (a.name + ' ' + a.id + ' ' + sub(a)).toLowerCase().includes(query))
-        .sort((a, b) => Number(!a.name.toLowerCase().startsWith(query)) - Number(!b.name.toLowerCase().startsWith(query)));
+      const starts = (a) => Number(!(a.name.toLowerCase().startsWith(query) || own('slopAppName', a).toLowerCase().startsWith(query)));
+      const hits = all.filter((a) => matches(a, query)).sort((a, b) => starts(a) - starts(b));
       return [{ title: hits.length ? tr('nav.apps', 'Apps') : '', items: hits.map((app) => ({ kind: 'app', app })) }];
     }
     const cur = S.currentApp && S.currentApp.id;
@@ -123,6 +143,7 @@
     back.hidden = false;
     input.value = '';
     render();
+    loadSearch();
     requestAnimationFrame(() => input.focus({ preventScroll: true }));
   }
   function close() {
@@ -142,5 +163,5 @@
     toggle();
   });
 
-  window.SlopSwitcher = { open, close, toggle, isOpen: () => isOpen, items: () => items.slice() };
+  window.SlopSwitcher = { open, close, toggle, isOpen: () => isOpen, items: () => items.slice(), searchReady: loadSearch };
 })();
