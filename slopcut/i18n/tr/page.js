@@ -60,6 +60,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'slopedit.io.saved': '{name} kaydedildi',
   'slopedit.io.saved_drive': '{name}, Slop Drive’a kaydedildi',
   'slopedit.io.save_failed': 'Kaydedilemedi: {error}',
+  'slopedit.io.autosave_failed': 'Bu proje bu tarayıcıda tutulmuyor (depolama dolu ya da engellenmiş). Tutmak için proje dosyası olarak kaydedin.',
+  'slopedit.io.other_tab': 'SlopCut başka bir sekmede açık ve projesini bu tarayıcıda tutuyor. Burada yaptıklarınız tutulmaz: proje dosyası olarak kaydedin.',
   'slopedit.io.recording': 'Gerçek zamanlı kaydediliyor · {at} / {of}',
   'slopedit.io.reel_failed': 'Reel açılamadı: {error}',
   'slopedit.io.reel_two': 'Reel için en az iki fotoğraf gerekir; {n} tanesi okunabildi',

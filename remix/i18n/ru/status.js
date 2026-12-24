@@ -36,6 +36,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'remix.send.no_drive': 'Slop Drive здесь недоступен',
   'remix.send.sending': 'Отправляем в SlopCut…',
   'remix.send.opened': 'Открыто в SlopCut: клипов {n}, манифест {name}',
+  'remix.send.failed': 'Не удалось отправить в SlopCut: {msg}',
   'remix.export.first': 'Сначала нажмите «Ремикс», затем экспортируйте',
   'remix.export.unsupported': 'Этот браузер здесь не может записать видео. Для экспорта используйте «Отправить в SlopCut».',
   'remix.export.stop': 'Остановить экспорт',

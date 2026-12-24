@@ -26,6 +26,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'recorder.app.to_drive': 'Zapisz na Slop Drive',
   'recorder.app.open_in': 'Otwórz w…',
   'recorder.app.discard': 'Odrzuć',
+  'recorder.app.discard_q': 'Odrzucić nagranie, którego nie zapisałeś?',
+  'recorder.app.discard_body': 'Jest tylko w tej karcie. Aby go zachować, najpierw pobierz go lub zapisz na Slop Drive.',
   'recorder.app.open': 'Otwórz nagranie…',
   'recorder.app.making': 'Tworzenie pliku…',
   'recorder.app.save_failed': 'Nie udało się zapisać: {why}',

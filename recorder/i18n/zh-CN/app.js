@@ -25,6 +25,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'recorder.app.to_drive': '保存到 Slop Drive',
   'recorder.app.open_in': '打开方式…',
   'recorder.app.discard': '放弃',
+  'recorder.app.discard_q': '放弃尚未保存的录制？',
+  'recorder.app.discard_body': '它只在这个标签页中。要保留，请先下载或保存到 Slop Drive。',
   'recorder.app.open': '打开录制内容…',
   'recorder.app.making': '正在生成文件…',
   'recorder.app.save_failed': '无法保存：{why}',

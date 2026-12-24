@@ -76,6 +76,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'slopedit.io.saved': 'تم حفظ {name}',
   'slopedit.io.saved_drive': 'تم حفظ {name} في Slop Drive',
   'slopedit.io.save_failed': 'تعذّر الحفظ: {error}',
+  'slopedit.io.autosave_failed': 'هذا المشروع غير محفوظ في هذا المتصفح (التخزين ممتلئ أو محجوب). احفظه كملف مشروع للاحتفاظ به.',
+  'slopedit.io.other_tab': 'SlopCut مفتوح في تبويب آخر، وهو يحتفظ بمشروعه في هذا المتصفح. ما تصنعه هنا لا يُحفظ: احفظه كملف مشروع.',
   'slopedit.io.recording': 'تسجيل في الوقت الفعلي · {at} / {of}',
   'slopedit.io.reel_failed': 'تعذّر فتح البكرة: {error}',
   'slopedit.io.reel_two': 'تحتاج البكرة إلى صورتين على الأقل، وقد تمت قراءة {n} فقط',

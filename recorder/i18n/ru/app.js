@@ -25,6 +25,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'recorder.app.to_drive': 'Сохранить в Slop Drive',
   'recorder.app.open_in': 'Открыть в…',
   'recorder.app.discard': 'Отбросить',
+  'recorder.app.discard_q': 'Отбросить несохранённую запись?',
+  'recorder.app.discard_body': 'Она только в этой вкладке. Чтобы сохранить, сначала скачайте её или сохраните в Slop Drive.',
   'recorder.app.open': 'Открыть запись…',
   'recorder.app.making': 'Создаём файл…',
   'recorder.app.save_failed': 'Не удалось сохранить: {why}',

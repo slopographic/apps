@@ -57,6 +57,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'slopedit.io.saved': '已保存 {name}',
   'slopedit.io.saved_drive': '已将 {name} 保存到 Slop Drive',
   'slopedit.io.save_failed': '无法保存：{error}',
+  'slopedit.io.autosave_failed': '此项目未保存在此浏览器中（存储空间已满或被阻止）。请将其保存为项目文件以保留。',
+  'slopedit.io.other_tab': 'SlopCut 已在另一个标签页中打开，该标签页将其项目保存在此浏览器中。此处所做的内容不会保留：请将其保存为项目文件。',
   'slopedit.io.recording': '正在实时录制 · {at} / {of}',
   'slopedit.io.reel_failed': '无法打开短片：{error}',
   'slopedit.io.reel_two': '短片至少需要两张照片；只能读取 {n} 张',

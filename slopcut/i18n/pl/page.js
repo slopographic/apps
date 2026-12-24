@@ -70,6 +70,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'slopedit.io.saved': 'Zapisano: {name}',
   'slopedit.io.saved_drive': 'Zapisano {name} na Slop Drive',
   'slopedit.io.save_failed': 'Nie udało się zapisać: {error}',
+  'slopedit.io.autosave_failed': 'Ten projekt nie jest zapisywany w tej przeglądarce (pamięć jest pełna lub zablokowana). Zapisz go jako plik projektu, aby go zachować.',
+  'slopedit.io.other_tab': 'SlopCut jest otwarte w innej karcie, która trzyma swój projekt w tej przeglądarce. To, co tworzysz tutaj, nie jest zachowywane: zapisz to jako plik projektu.',
   'slopedit.io.recording': 'Nagrywanie w czasie rzeczywistym · {at} / {of}',
   'slopedit.io.reel_failed': 'Nie udało się otworzyć rolki: {error}',
   'slopedit.io.reel_two': 'Rolka potrzebuje co najmniej dwóch zdjęć; udało się odczytać: {n}',

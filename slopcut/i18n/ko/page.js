@@ -56,6 +56,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'slopedit.io.saved': '{name}을(를) 저장했습니다',
   'slopedit.io.saved_drive': '{name}을(를) Slop Drive에 저장했습니다',
   'slopedit.io.save_failed': '저장할 수 없습니다: {error}',
+  'slopedit.io.autosave_failed': '이 프로젝트는 이 브라우저에 보관되지 않습니다(저장 공간이 가득 찼거나 차단됨). 보관하려면 프로젝트 파일로 저장하세요.',
+  'slopedit.io.other_tab': 'SlopCut이 다른 탭에서 열려 있으며, 그 탭이 이 브라우저에 프로젝트를 보관합니다. 여기서 만든 내용은 보관되지 않습니다: 프로젝트 파일로 저장하세요.',
   'slopedit.io.recording': '실시간 녹화 중 · {at} / {of}',
   'slopedit.io.reel_failed': '릴을 열 수 없습니다: {error}',
   'slopedit.io.reel_two': '릴에는 사진이 최소 두 장 필요합니다. 읽을 수 있었던 사진은 {n}장입니다',

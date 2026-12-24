@@ -60,6 +60,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'slopedit.io.saved': '{name} guardado',
   'slopedit.io.saved_drive': '{name} guardado en Slop Drive',
   'slopedit.io.save_failed': 'No se pudo guardar: {error}',
+  'slopedit.io.autosave_failed': 'Este proyecto no se guarda en este navegador (el almacenamiento está lleno o bloqueado). Guárdalo como archivo de proyecto para conservarlo.',
+  'slopedit.io.other_tab': 'SlopCut está abierto en otra pestaña, que guarda su proyecto en este navegador. Lo que hagas aquí no se guarda: guárdalo como archivo de proyecto.',
   'slopedit.io.recording': 'Grabando en tiempo real · {at} / {of}',
   'slopedit.io.reel_failed': 'No se pudo abrir el carrete: {error}',
   'slopedit.io.reel_two': 'El carrete necesita al menos dos fotos; se pudieron leer {n}',
