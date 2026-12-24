@@ -100,6 +100,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.app.serials.description': 'Lee números de serie de un lote de fotos y cuenta cada número único una vez, con una tabla de totales. Funciona en tu navegador; no se sube nada.',
   'seo.app.qr.title': 'QR SLOP: códigos QR para enlaces, Wi-Fi y contactos | Slopographic',
   'seo.app.qr.description': 'Códigos QR para texto, enlaces, correo, Wi-Fi, contactos, ubicaciones y eventos. Descarga SVG o PNG, con transparencia si la necesitas. No se sube nada.',
+  'seo.app.wheel.title': 'Slop Wheel: gira la ruleta, selector aleatorio de nombres | Slopographic',
+  'seo.app.wheel.description': 'Gira una ruleta de nombres, quita al ganador para un sorteo, forma equipos, lanza una moneda, tira dados o elige un número. Gratis, no se sube nada.',
   'seo.app.colors.title': 'Slop Colors: cuentagotas, paletas y contraste | Slopographic',
   'seo.app.colors.description': 'Toma colores de cualquier imagen, crea paletas en una rueda (RGB, RYB u OKLCH), comprueba el contraste WCAG y exporta CSS, Tailwind, ASE o GPL.',
   'seo.app.fontcreator.title': 'Slop Font: crea tu propia fuente en el navegador | Slopographic',

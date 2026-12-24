@@ -11,6 +11,7 @@
 // Covers: shared/seo/tasks/fontcreator.mjs
 // Covers: shared/seo/tasks/filemaker.mjs
 // Covers: shared/seo/tasks/compress.mjs
+// Covers: shared/seo/tasks/wheel.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';

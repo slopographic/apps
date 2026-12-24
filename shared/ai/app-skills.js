@@ -53,6 +53,7 @@
     "shrink": {"create":["new_shrink"],"add":["add_video"],"ops":[]},
     "signature": {"create":["new_signature"],"add":["add_links","add_picture"],"ops":[]},
     "qr": {"create":["new_qr"],"add":["add_logo"],"ops":[]},
+    "wheel": {"create":["new_wheel"],"add":["add_entries"],"ops":[]},
     "colors": {"create":["new_palette"],"add":["add_colors","add_from_picture"],"ops":["colors.palette"]},
     "fontcreator": {"create":["new_font"],"add":["add_characters","add_kerning","add_shape","draw_glyph","draw_glyphs","draw_strokes"],"ops":[]},
     "workflows": {"create":["new_workflow"],"add":["add_step"],"ops":[]},

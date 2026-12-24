@@ -104,6 +104,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.landing.serials.description': 'O contador de séries lê números de série de um lote de fotos neste dispositivo, lista cada série única uma vez e totaliza a quantidade. Nada é enviado.',
   'seo.landing.qr.title': 'Gerador grátis de QR code com logotipo, Wi-Fi e vCard | QR SLOP',
   'seo.landing.qr.description': 'Gerador grátis de QR code: links, Wi-Fi, vCard, SMS e eventos, com o seu logotipo, cores, modo lote e download em SVG ou PNG. Sem conta, nada é enviado.',
+  'seo.landing.wheel.title': 'Gire a roleta grátis e sorteador aleatório de nomes | Slop Wheel',
+  'seo.landing.wheel.description': 'Roleta grátis e sorteador aleatório: nomes com peso, giro justo, remoção do vencedor, gerador de equipes, moeda, dados e números aleatórios. Nada é enviado.',
   'seo.landing.colors.title': 'Seletor de cores, paletas e verificador de contraste grátis | Slop Colors',
   'seo.landing.colors.description': 'Seletor de cores e gerador de paletas grátis: uma roda de cores com harmonias, conta-gotas nas suas imagens, escala de 50 a 950, verificador WCAG e exportações.',
   'seo.landing.fontcreator.title': 'Criador de fontes grátis: faça uma fonte com a sua letra de mão | Slop Font',

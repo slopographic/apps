@@ -54,6 +54,7 @@
     ['audio', 'Ljudredigerare', 'Klipp, sätt ihop och snygga till ljud, och spara som MP3 eller WAV.'],
     ['signature', 'E-postsignatur', 'En e-postsignatur för Gmail, Outlook eller Apple Mail.'],
     ['qr', 'QR-koder', 'QR-koder för länkar, wifi, kontakter och mer.'],
+    ['wheel', 'Lyckohjul', 'Snurra ett hjul med namn, gör lag, singla slant eller slå tärning.'],
     ['colors', 'Färger', 'Plocka färger, skapa paletter och kontrollera kontrast.'],
     ['text', 'Ordräknare', 'Räkna ord och tecken, ändra skiftläge, sortera rader, sök och ersätt.'],
     ['fontcreator', 'Typsnittsverktyg', 'Skapa ett eget typsnitt: rita, spåra din handstil eller redigera ett typsnitt.'],

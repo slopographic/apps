@@ -104,6 +104,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.serials.description': 'Seri sayacı, bu cihazdaki bir grup fotoğraftan seri numaralarını okur, her benzersiz seriyi bir kez listeler ve adedi toplar. Hiçbir şey yüklenmez.',
   'seo.landing.qr.title': 'Logolu, Wi-Fi ve vCard destekli ücretsiz QR kodu oluşturucu | QR SLOP',
   'seo.landing.qr.description': 'Ücretsiz QR kodu oluşturucu: bağlantılar, Wi-Fi, vCard, SMS ve etkinlikler; logonuz, renkleriniz, toplu kip ve SVG ya da PNG indirme. Hesap yok, yükleme yok.',
+  'seo.landing.wheel.title': 'Çarkı ücretsiz çevirin ve rastgele isim seçici | Slop Wheel',
+  'seo.landing.wheel.description': 'Ücretsiz çark ve rastgele seçici: ağırlıklı isimler, kazananı çıkarma, takım oluşturucu, para atma, zar ve sayılar. Hiçbir şey yüklenmez.',
   'seo.landing.colors.title': 'Ücretsiz renk seçici, palet ve kontrast denetleyicisi | Slop Colors',
   'seo.landing.colors.description': 'Renk çemberinde uyumlu paletler, resimlerinizde damlalık, 50’den 950’ye skala, WCAG kontrast denetleyicisi ve dışa aktarmalar. Ücretsiz, yükleme yok.',
   'seo.landing.fontcreator.title': 'Ücretsiz yazı tipi yapıcı: el yazınızdan yazı tipi | Slop Font',

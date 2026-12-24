@@ -48,6 +48,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.appdesc.sorter': '一次滑過一疊照片：為每一張標示喜歡、不喜歡或加上標籤，然後將最好的照片儲存為 ZIP 或放入 Slop Drive。',
   'ui.appdesc.serials': '從一批照片中計算不重複的序號：不重複序號表、總計表與 CSV 匯出，全部在此裝置上完成。',
   'ui.appdesc.qr': '為連結、Wi-Fi、聯絡人、活動等製作 QR 碼，可上色、以 SVG 或 PNG 輸出，或批次製作。',
+  'ui.appdesc.wheel': '轉動帶有姓名或選項及權重的轉盤，抽獎時將中獎者移出轉盤，把清單分成小組，擲硬幣，擲骰子，並選出隨機數字。',
   'ui.appdesc.colors': '從圖片中挑選顏色、找出主要色彩、製作色盤與配色、檢查 WCAG 對比，並在 HEX、RGB、HSL、OKLCH 與 CMYK 之間轉換。',
   'ui.appdesc.fontcreator': '在瀏覽器中製作您自己的字型：以鋼筆與形狀繪製字形，從可列印的表單描摹您的手寫字，編輯 TTF、OTF、WOFF 或 WOFF2，調整字偶距，並匯出 TTF、OTF、WOFF2 與 CSS。',
   'ui.appdesc.workflows': '將應用程式串成一個批次工作流程：去背、加浮水印、調整大小、轉換、壓縮，並一次將許多檔案打包為 ZIP。',

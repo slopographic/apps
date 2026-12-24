@@ -60,6 +60,7 @@
     sorter: ['photo sorter', 'image sorter', 'swipe photos', 'tinder for photos', 'cull photos', 'keep or delete', 'pick best photos', 'tag photos'],
     serials: ['serial', 'serial number', 'cisco', 'inventory', 'count', 'photos', 'ocr', 'asset', 'label', 'quantity'],
     qr: ['qr', 'qr code', 'barcode', 'wifi', 'wi-fi', 'vcard', 'link code', 'generate'],
+    wheel: ['spin the wheel', 'wheel of names', 'random name picker', 'random picker', 'team generator', 'coin flip', 'dice roller', 'random number', 'raffle', 'decision wheel'],
     colors: ['color picker', 'colour picker', 'palette', 'eyedropper', 'contrast checker', 'wcag', 'hex to rgb', 'oklch', 'swatches', 'tailwind colors'],
     fontcreator: ['font maker', 'font creator', 'make a font', 'handwriting font', 'typeface', 'glyph editor', 'ttf', 'woff2', 'fontforge', 'kerning'],
     scan: ['scanner', 'document scanner', 'scan to pdf', 'photo to pdf', 'camera scanner', 'scan document', 'receipt scan', 'heic to pdf', 'crop document', 'black and white'],

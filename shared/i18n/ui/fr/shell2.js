@@ -48,6 +48,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.appdesc.sorter': 'Parcourez une pile de photos une à une : aimez, n’aimez pas ou étiquetez chacune, puis gardez les meilleures en ZIP ou dans Slop Drive.',
   'ui.appdesc.serials': 'Comptez les numéros de série uniques dans un lot de photos : un tableau des numéros uniques, un tableau des totaux et un export CSV, le tout sur cet appareil.',
   'ui.appdesc.qr': 'Créez des codes QR pour liens, Wi-Fi, contacts, événements et plus, en couleur, en SVG ou en PNG, ou par lots.',
+  'ui.appdesc.wheel': 'Fais tourner une roue de noms ou d’options avec des poids, retire le gagnant pour un tirage, répartis une liste en équipes, lance des pièces, jette des dés et tire des nombres au hasard.',
   'ui.appdesc.colors': 'Prélevez des couleurs sur une image, trouvez ses couleurs principales, créez des palettes et harmonies, vérifiez le contraste WCAG et convertissez en HEX, RGB, HSL, OKLCH et CMJN.',
   'ui.appdesc.fontcreator': 'Créez votre propre police dans le navigateur : dessinez des glyphes à la plume et avec des formes, tracez votre écriture à partir d’une feuille imprimable, modifiez une TTF, OTF, WOFF ou WOFF2, ajustez les crénages et exportez en TTF, OTF, WOFF2 et CSS.',
   'ui.appdesc.workflows': 'Enchaînez les applications en un flux de travail par lots : retirer les arrière-plans, filigrane, redimensionner, convertir, compresser et zipper de nombreux fichiers à la fois.',

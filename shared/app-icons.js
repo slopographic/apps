@@ -78,6 +78,7 @@
     shrink: '<rect x="16" y="18" width="16" height="12" rx="2"/><path d="M22 21v6l5-3z"/><path d="M6 6l8 8M14 7v7H7M42 6l-8 8M34 7v7h7M6 42l8-8M14 41v-7H7M42 42l-8-8M34 41v-7h7"/>',
     serials: '<path d="M8 10v28M13 10v28M17 10v28M23 10v28M27 10v28M33 10v28M38 10v28M42 10v28"/>',
     qr: '<rect x="6" y="6" width="14" height="14" rx="1.5"/><rect x="11" y="11" width="4" height="4"/><rect x="28" y="6" width="14" height="14" rx="1.5"/><rect x="33" y="11" width="4" height="4"/><rect x="6" y="28" width="14" height="14" rx="1.5"/><rect x="11" y="33" width="4" height="4"/><path d="M28 28h4v4h-4zM36 28h6M28 36v6h4M36 36h6v6h-6z"/>',
+    wheel: '<circle cx="24" cy="27" r="14"/><circle cx="24" cy="27" r="3"/><path d="M24 13v11M24 30v11M10 27h11M27 27h11M14.1 17.1l7.8 7.8M26.1 29.1l7.8 7.8M33.9 17.1l-7.8 7.8M21.9 29.1l-7.8 7.8"/><path d="M20 6h8l-4 7z"/>',
     colors: '<path d="M24 6c-10 0-18 7.5-18 17 0 8 6 13 12 13h3a3 3 0 0 1 2.2 5A2 2 0 0 0 24 44c10 0 18-8 18-19S34 6 24 6z"/><circle cx="15" cy="20" r="3"/><circle cx="23" cy="14" r="3"/><circle cx="32" cy="17" r="3"/><circle cx="34" cy="27" r="3"/>',
     fontcreator: '<path d="M6 41 18 8h4l12 33M11 29h18"/><path d="M31 13h11M36.5 7.5v11"/><circle cx="36.5" cy="13" r="2.5"/>',
     scan: '<path d="M6 14V8a2 2 0 0 1 2-2h6M34 6h6a2 2 0 0 1 2 2v6M42 34v6a2 2 0 0 1-2 2h-6M14 42H8a2 2 0 0 1-2-2v-6"/><path d="M15 11h14l5 5v21H15z"/><path d="M19 22h11M19 27h11M19 32h7"/>',

@@ -100,6 +100,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.app.serials.description': '从一批照片中读取序列号，并将每个唯一序列号只计一次，附带汇总表。在浏览器中运行，不上传任何内容。',
   'seo.app.qr.title': 'QR SLOP：链接、Wi-Fi 和联系人的二维码 | Slopographic',
   'seo.app.qr.description': '为文本、链接、电子邮件、Wi-Fi、联系人、位置和活动生成二维码。可下载 SVG 或 PNG，需要时保留透明背景。不上传任何内容。',
+  'seo.app.wheel.title': 'Slop Wheel：转动轮盘，随机姓名抽选 | Slopographic',
+  'seo.app.wheel.description': '转动带权重姓名的轮盘，抽奖时移除中奖者，随机分组，抛硬币，掷骰子或选一个数字。免费，不上传任何内容。',
   'seo.app.colors.title': 'Slop Colors：取色器、调色板和对比度 | Slopographic',
   'seo.app.colors.description': '从任意图片取色，在色轮（RGB、RYB 或 OKLCH）上制作调色板，检查 WCAG 对比度，并导出 CSS、Tailwind、ASE 或 GPL。不上传任何内容。',
   'seo.app.fontcreator.title': 'Slop Font：在浏览器中制作你自己的字体 | Slopographic',

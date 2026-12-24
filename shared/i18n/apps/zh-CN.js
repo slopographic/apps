@@ -49,6 +49,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.reg.shrink.title': '目标大小视频压缩工具', 'seo.reg.shrink.tagline': '把视频压缩到符合 Discord、邮件或任何大小限制。无需上传任何内容。', 'seo.mq.shrink': '目标大小视频压缩工具',
   'seo.reg.signature.title': '电子邮件签名生成器', 'seo.reg.signature.tagline': '适用于 Gmail、Outlook 或 Apple Mail 的电子邮件签名。不上传任何内容。', 'seo.mq.signature': '电子邮件签名生成器',
   'seo.reg.qr.title': '二维码生成器', 'seo.reg.qr.tagline': '用于链接、Wi-Fi、联系人等的二维码。不上传任何内容。', 'seo.mq.qr': '二维码生成器',
+  'seo.reg.wheel.title': '转动轮盘：随机姓名抽选', 'seo.reg.wheel.tagline': '转动姓名轮盘，分组，抛硬币或掷骰子。不会上传任何内容。', 'seo.mq.wheel': '转动轮盘：随机姓名抽选',
   'seo.reg.colors.title': '取色器、调色板生成器和对比度检查工具', 'seo.reg.colors.tagline': '从图片中取色，制作调色板并检查对比度。不上传任何内容。', 'seo.mq.colors': '取色器、调色板生成器和对比度检查工具',
   'seo.reg.fontcreator.title': '字体制作工具', 'seo.reg.fontcreator.tagline': '制作你自己的字体：绘制、描摹手写字迹或编辑字体。不上传任何内容。', 'seo.mq.fontcreator': '字体制作工具',
   'seo.reg.workflows.title': '跨应用的批量工作流', 'seo.reg.workflows.tagline': '把多个应用串成一个工作流，用于处理一批文件。不上传任何内容。', 'seo.mq.workflows': '跨应用的批量工作流',

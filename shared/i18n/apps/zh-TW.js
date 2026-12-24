@@ -49,6 +49,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.shrink.title': '目標大小影片壓縮工具', 'seo.reg.shrink.tagline': '將影片壓縮到符合 Discord、電子郵件或任何大小限制。無需上傳任何內容。', 'seo.mq.shrink': '目標大小影片壓縮工具',
   'seo.reg.signature.title': '電子郵件簽名檔產生器', 'seo.reg.signature.tagline': '適用於 Gmail、Outlook 或 Apple Mail 的電子郵件簽名檔。不會上傳任何內容。', 'seo.mq.signature': '電子郵件簽名檔產生器',
   'seo.reg.qr.title': 'QR Code 產生器', 'seo.reg.qr.tagline': '為連結、Wi-Fi、聯絡人等製作 QR Code。不會上傳任何內容。', 'seo.mq.qr': 'QR Code 產生器',
+  'seo.reg.wheel.title': '轉動轉盤：隨機姓名抽選', 'seo.reg.wheel.tagline': '轉動姓名轉盤，分組，擲硬幣或擲骰子。不會上傳任何內容。', 'seo.mq.wheel': '轉動轉盤：隨機姓名抽選',
   'seo.reg.colors.title': '顏色選取器、調色盤產生器與對比檢查工具', 'seo.reg.colors.tagline': '從圖片取色、製作調色盤並檢查對比。不會上傳任何內容。', 'seo.mq.colors': '顏色選取器、調色盤產生器與對比檢查工具',
   'seo.reg.fontcreator.title': '字型製作工具', 'seo.reg.fontcreator.tagline': '製作您自己的字型：繪製、描摹手寫字或編輯字型。不會上傳任何內容。', 'seo.mq.fontcreator': '字型製作工具',
   'seo.reg.workflows.title': '跨應用程式的批次工作流程', 'seo.reg.workflows.tagline': '將多款應用程式串成一條工作流程，處理一批檔案。不會上傳任何內容。', 'seo.mq.workflows': '跨應用程式的批次工作流程',

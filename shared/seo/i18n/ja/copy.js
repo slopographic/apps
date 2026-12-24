@@ -100,6 +100,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.app.serials.description': '一連の写真からシリアル番号を読み取り、一意のシリアルを1回ずつ数えて合計表にします。ブラウザーで動き、アップロードはありません。',
   'seo.app.qr.title': 'QR SLOP：リンク、Wi-Fi、連絡先のQRコード | Slopographic',
   'seo.app.qr.description': 'テキスト、リンク、メール、Wi-Fi、連絡先、位置情報、イベントのQRコードを作成できます。SVGまたはPNGでダウンロードでき、必要なら背景を透過できます。アップロードはありません。',
+  'seo.app.wheel.title': 'Slop Wheel: ルーレット、ランダムな名前選び | Slopographic',
+  'seo.app.wheel.description': '重み付きの名前でルーレットを回し、抽選の当選者を外し、ランダムなチームを作り、コインを投げ、サイコロを振り、数字を選べます。無料、アップロードなし。',
   'seo.app.colors.title': 'Slop Colors：色の抽出、パレット、コントラスト確認 | Slopographic',
   'seo.app.colors.description': '任意の画像から色を抽出し、色相環（RGB、RYB、OKLCH）でパレットを作れます。WCAGのコントラストを確認でき、CSS、Tailwind、ASE、GPLで書き出せます。アップロードはありません。',
   'seo.app.fontcreator.title': 'Slop Font：ブラウザーで自分のフォントを作成 | Slopographic',

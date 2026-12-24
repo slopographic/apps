@@ -4449,6 +4449,7 @@ Covers: shared/seo/i18n/ar/task-raw.js
 Covers: shared/seo/i18n/ar/task-recorder.js
 Covers: shared/seo/i18n/ar/task-shrink.js
 Covers: shared/seo/i18n/ar/task-threed.js
+Covers: shared/seo/i18n/ar/task-wheel.js
 Covers: shared/seo/i18n/ar/ui.js
 Covers: shared/seo/i18n/de/about-a.js
 Covers: shared/seo/i18n/de/about-b.js
@@ -4525,6 +4526,7 @@ Covers: shared/seo/i18n/de/task-raw.js
 Covers: shared/seo/i18n/de/task-recorder.js
 Covers: shared/seo/i18n/de/task-shrink.js
 Covers: shared/seo/i18n/de/task-threed.js
+Covers: shared/seo/i18n/de/task-wheel.js
 Covers: shared/seo/i18n/de/ui.js
 Covers: shared/seo/i18n/en/about-a.js
 Covers: shared/seo/i18n/en/about-b.js
@@ -4601,6 +4603,7 @@ Covers: shared/seo/i18n/en/task-raw.js
 Covers: shared/seo/i18n/en/task-recorder.js
 Covers: shared/seo/i18n/en/task-shrink.js
 Covers: shared/seo/i18n/en/task-threed.js
+Covers: shared/seo/i18n/en/task-wheel.js
 Covers: shared/seo/i18n/en/ui.js
 Covers: shared/seo/i18n/es/about-a.js
 Covers: shared/seo/i18n/es/about-b.js
@@ -4677,6 +4680,7 @@ Covers: shared/seo/i18n/es/task-raw.js
 Covers: shared/seo/i18n/es/task-recorder.js
 Covers: shared/seo/i18n/es/task-shrink.js
 Covers: shared/seo/i18n/es/task-threed.js
+Covers: shared/seo/i18n/es/task-wheel.js
 Covers: shared/seo/i18n/es/ui.js
 Covers: shared/seo/i18n/fr/about-a.js
 Covers: shared/seo/i18n/fr/about-b.js
@@ -4753,6 +4757,7 @@ Covers: shared/seo/i18n/fr/task-raw.js
 Covers: shared/seo/i18n/fr/task-recorder.js
 Covers: shared/seo/i18n/fr/task-shrink.js
 Covers: shared/seo/i18n/fr/task-threed.js
+Covers: shared/seo/i18n/fr/task-wheel.js
 Covers: shared/seo/i18n/fr/ui.js
 Covers: shared/seo/i18n/index.js
 Covers: shared/seo/i18n/it/about-a.js
@@ -4830,6 +4835,7 @@ Covers: shared/seo/i18n/it/task-raw.js
 Covers: shared/seo/i18n/it/task-recorder.js
 Covers: shared/seo/i18n/it/task-shrink.js
 Covers: shared/seo/i18n/it/task-threed.js
+Covers: shared/seo/i18n/it/task-wheel.js
 Covers: shared/seo/i18n/it/ui.js
 Covers: shared/seo/i18n/ja/about-a.js
 Covers: shared/seo/i18n/ja/about-b.js
@@ -4906,6 +4912,7 @@ Covers: shared/seo/i18n/ja/task-raw.js
 Covers: shared/seo/i18n/ja/task-recorder.js
 Covers: shared/seo/i18n/ja/task-shrink.js
 Covers: shared/seo/i18n/ja/task-threed.js
+Covers: shared/seo/i18n/ja/task-wheel.js
 Covers: shared/seo/i18n/ja/ui.js
 Covers: shared/seo/i18n/ko/about-a.js
 Covers: shared/seo/i18n/ko/about-b.js
@@ -4982,6 +4989,7 @@ Covers: shared/seo/i18n/ko/task-raw.js
 Covers: shared/seo/i18n/ko/task-recorder.js
 Covers: shared/seo/i18n/ko/task-shrink.js
 Covers: shared/seo/i18n/ko/task-threed.js
+Covers: shared/seo/i18n/ko/task-wheel.js
 Covers: shared/seo/i18n/ko/ui.js
 Covers: shared/seo/i18n/nl/about-a.js
 Covers: shared/seo/i18n/nl/about-b.js
@@ -5058,6 +5066,7 @@ Covers: shared/seo/i18n/nl/task-raw.js
 Covers: shared/seo/i18n/nl/task-recorder.js
 Covers: shared/seo/i18n/nl/task-shrink.js
 Covers: shared/seo/i18n/nl/task-threed.js
+Covers: shared/seo/i18n/nl/task-wheel.js
 Covers: shared/seo/i18n/nl/ui.js
 Covers: shared/seo/i18n/pl/about-a.js
 Covers: shared/seo/i18n/pl/about-b.js
@@ -5134,6 +5143,7 @@ Covers: shared/seo/i18n/pl/task-raw.js
 Covers: shared/seo/i18n/pl/task-recorder.js
 Covers: shared/seo/i18n/pl/task-shrink.js
 Covers: shared/seo/i18n/pl/task-threed.js
+Covers: shared/seo/i18n/pl/task-wheel.js
 Covers: shared/seo/i18n/pl/ui.js
 Covers: shared/seo/i18n/pt-BR/about-a.js
 Covers: shared/seo/i18n/pt-BR/about-b.js
@@ -5210,6 +5220,7 @@ Covers: shared/seo/i18n/pt-BR/task-raw.js
 Covers: shared/seo/i18n/pt-BR/task-recorder.js
 Covers: shared/seo/i18n/pt-BR/task-shrink.js
 Covers: shared/seo/i18n/pt-BR/task-threed.js
+Covers: shared/seo/i18n/pt-BR/task-wheel.js
 Covers: shared/seo/i18n/pt-BR/ui.js
 Covers: shared/seo/i18n/ru/about-a.js
 Covers: shared/seo/i18n/ru/about-b.js
@@ -5286,6 +5297,7 @@ Covers: shared/seo/i18n/ru/task-raw.js
 Covers: shared/seo/i18n/ru/task-recorder.js
 Covers: shared/seo/i18n/ru/task-shrink.js
 Covers: shared/seo/i18n/ru/task-threed.js
+Covers: shared/seo/i18n/ru/task-wheel.js
 Covers: shared/seo/i18n/ru/ui.js
 Covers: shared/seo/i18n/sv/about-a.js
 Covers: shared/seo/i18n/sv/about-b.js
@@ -5362,6 +5374,7 @@ Covers: shared/seo/i18n/sv/task-raw.js
 Covers: shared/seo/i18n/sv/task-recorder.js
 Covers: shared/seo/i18n/sv/task-shrink.js
 Covers: shared/seo/i18n/sv/task-threed.js
+Covers: shared/seo/i18n/sv/task-wheel.js
 Covers: shared/seo/i18n/sv/ui.js
 Covers: shared/seo/i18n/tr/about-a.js
 Covers: shared/seo/i18n/tr/about-b.js
@@ -5438,6 +5451,7 @@ Covers: shared/seo/i18n/tr/task-raw.js
 Covers: shared/seo/i18n/tr/task-recorder.js
 Covers: shared/seo/i18n/tr/task-shrink.js
 Covers: shared/seo/i18n/tr/task-threed.js
+Covers: shared/seo/i18n/tr/task-wheel.js
 Covers: shared/seo/i18n/tr/ui.js
 Covers: shared/seo/i18n/uk/about-a.js
 Covers: shared/seo/i18n/uk/about-b.js
@@ -5514,6 +5528,7 @@ Covers: shared/seo/i18n/uk/task-raw.js
 Covers: shared/seo/i18n/uk/task-recorder.js
 Covers: shared/seo/i18n/uk/task-shrink.js
 Covers: shared/seo/i18n/uk/task-threed.js
+Covers: shared/seo/i18n/uk/task-wheel.js
 Covers: shared/seo/i18n/uk/ui.js
 Covers: shared/seo/i18n/zh-CN/about-a.js
 Covers: shared/seo/i18n/zh-CN/about-b.js
@@ -5590,6 +5605,7 @@ Covers: shared/seo/i18n/zh-CN/task-raw.js
 Covers: shared/seo/i18n/zh-CN/task-recorder.js
 Covers: shared/seo/i18n/zh-CN/task-shrink.js
 Covers: shared/seo/i18n/zh-CN/task-threed.js
+Covers: shared/seo/i18n/zh-CN/task-wheel.js
 Covers: shared/seo/i18n/zh-CN/ui.js
 Covers: shared/seo/i18n/zh-TW/about-a.js
 Covers: shared/seo/i18n/zh-TW/about-b.js
@@ -5666,6 +5682,7 @@ Covers: shared/seo/i18n/zh-TW/task-raw.js
 Covers: shared/seo/i18n/zh-TW/task-recorder.js
 Covers: shared/seo/i18n/zh-TW/task-shrink.js
 Covers: shared/seo/i18n/zh-TW/task-threed.js
+Covers: shared/seo/i18n/zh-TW/task-wheel.js
 Covers: shared/seo/i18n/zh-TW/ui.js
 Covers: sheetview/i18n/ar/app.js
 Covers: sheetview/i18n/de/app.js
@@ -6636,6 +6653,41 @@ Covers: watermark/i18n/tr/app.js
 Covers: watermark/i18n/uk/app.js
 Covers: watermark/i18n/zh-CN/app.js
 Covers: watermark/i18n/zh-TW/app.js
+Covers: wheel/i18n/ar/app.js
+Covers: wheel/i18n/ar/panel.js
+Covers: wheel/i18n/de/app.js
+Covers: wheel/i18n/de/panel.js
+Covers: wheel/i18n/en/app.js
+Covers: wheel/i18n/en/panel.js
+Covers: wheel/i18n/es/app.js
+Covers: wheel/i18n/es/panel.js
+Covers: wheel/i18n/fr/app.js
+Covers: wheel/i18n/fr/panel.js
+Covers: wheel/i18n/index.js
+Covers: wheel/i18n/it/app.js
+Covers: wheel/i18n/it/panel.js
+Covers: wheel/i18n/ja/app.js
+Covers: wheel/i18n/ja/panel.js
+Covers: wheel/i18n/ko/app.js
+Covers: wheel/i18n/ko/panel.js
+Covers: wheel/i18n/nl/app.js
+Covers: wheel/i18n/nl/panel.js
+Covers: wheel/i18n/pl/app.js
+Covers: wheel/i18n/pl/panel.js
+Covers: wheel/i18n/pt-BR/app.js
+Covers: wheel/i18n/pt-BR/panel.js
+Covers: wheel/i18n/ru/app.js
+Covers: wheel/i18n/ru/panel.js
+Covers: wheel/i18n/sv/app.js
+Covers: wheel/i18n/sv/panel.js
+Covers: wheel/i18n/tr/app.js
+Covers: wheel/i18n/tr/panel.js
+Covers: wheel/i18n/uk/app.js
+Covers: wheel/i18n/uk/panel.js
+Covers: wheel/i18n/zh-CN/app.js
+Covers: wheel/i18n/zh-CN/panel.js
+Covers: wheel/i18n/zh-TW/app.js
+Covers: wheel/i18n/zh-TW/panel.js
 Covers: workflows/i18n/ar/run.js
 Covers: workflows/i18n/ar/tool.js
 Covers: workflows/i18n/de/run.js

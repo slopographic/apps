@@ -23,5 +23,6 @@ import { TASKS as shrink } from './shrink.mjs';
 import { TASKS as fontcreator } from './fontcreator.mjs';
 import { TASKS as filemaker } from './filemaker.mjs';
 import { TASKS as compress } from './compress.mjs';
+import { TASKS as wheel } from './wheel.mjs';
 
-export const FACTS = [...cutout, ...creative, ...creative2, ...creative3, ...documents, ...documents2, ...documents3, ...documents4, ...business, ...business2, ...business3, ...everyday, ...everyday2, ...threed, ...finance, ...raw, ...compare, ...recorder, ...shrink, ...colors, ...fontcreator, ...filemaker, ...compress];
+export const FACTS = [...cutout, ...creative, ...creative2, ...creative3, ...documents, ...documents2, ...documents3, ...documents4, ...business, ...business2, ...business3, ...everyday, ...everyday2, ...threed, ...finance, ...raw, ...compare, ...recorder, ...shrink, ...colors, ...fontcreator, ...filemaker, ...compress, ...wheel];

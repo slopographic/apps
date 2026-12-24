@@ -100,6 +100,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.app.serials.description': 'Розпізнайте серійні номери з пакета фото й порахуйте кожен унікальний номер один раз, з таблицею підсумків. Працює у браузері, нічого не вивантажується.',
   'seo.app.qr.title': 'QR SLOP: QR-коди для посилань, Wi-Fi і контактів | Slopographic',
   'seo.app.qr.description': 'QR-коди для тексту, посилань, е-пошти, Wi-Fi, контактів, місць і подій. Завантажуйте SVG або PNG, за потреби з прозорим фоном. Нічого не вивантажується.',
+  'seo.app.wheel.title': 'Slop Wheel: крутіть колесо, випадковий вибір імен | Slopographic',
+  'seo.app.wheel.description': 'Крутіть колесо з іменами, прибирайте переможця, створюйте команди, кидайте монету, кубик або обирайте число. Безкоштовно, нічого не завантажується.',
   'seo.app.colors.title': 'Slop Colors: піпетка, палітри й контраст | Slopographic',
   'seo.app.colors.description': 'Беріть кольори з будь-якого зображення, створюйте палітри на колі кольорів (RGB, RYB, OKLCH), перевіряйте контраст WCAG і експортуйте CSS, Tailwind, ASE чи GPL.',
   'seo.app.fontcreator.title': 'Slop Font: створіть власний шрифт у браузері | Slopographic',
