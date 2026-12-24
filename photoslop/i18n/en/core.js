@@ -39,6 +39,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.core.step_move_layer': 'Move Layer',
   'photoslop.core.no_layer_below': 'There is no layer below to merge into',
   'photoslop.core.show_before_merge': 'Show the layer before merging it',
+  'photoslop.core.show_below_before_merge': 'Show the layer below before merging into it',
+  'photoslop.core.show_hidden_before_merge': 'Show the hidden layers before merging them',
   'photoslop.core.step_merge_down': 'Merge Down',
   'photoslop.core.step_merge_visible': 'Merge Visible',
   'photoslop.core.step_flatten': 'Flatten Image',

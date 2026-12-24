@@ -74,6 +74,7 @@ function mergeDown() {
   if (i <= 0) { toast(tr('photoslop.core.no_layer_below')); return; }
   const below = D.layers[i - 1], top = D.layers[i];
   if (!top.visible) { toast(tr('photoslop.core.show_before_merge')); return; }
+  if (!below.visible) { toast(tr('photoslop.core.show_below_before_merge')); return; }   // merging skips hidden pixels, so they would be lost
   mergeLayers([below, top], below.name, tr('photoslop.core.step_merge_down'));
 }
 function mergeVisible() { const v = D.layers.filter((l) => l.visible); if (v.length) mergeLayers(v, v[0].name, tr('photoslop.core.step_merge_visible')); }

@@ -77,6 +77,7 @@ function duplicateSelectedLayers() {
 /** Ctrl+E: Merge Layers with two or more selected (into one layer named after the top one), else Merge Down. */
 function mergeSelectedOrDown() {
   const list = selectedLayers(); if (list.length < 2) { mergeDown(); return; }
+  if (list.some((L) => !L.visible)) { toast(tr('photoslop.core.show_hidden_before_merge')); return; }   // their pixels would be lost
   clearLayerSelection(); mergeLayers(list, list[list.length - 1].name, tr('photoslop.menu.merge_layers'));
 }
 const mergeLabel = () => tr(multiSelected() ? 'photoslop.menu.merge_layers' : 'photoslop.menu.merge_down');
