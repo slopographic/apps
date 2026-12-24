@@ -76,7 +76,7 @@
       { label: AI.t('ai.more.import'), act: () => AI.importConv() },
       { label: AI.t('ai.more.open_drive'), act: () => AI.openChatFromDrive(), disabled: !window.SlopHub },
       { label: AI.t('ai.more.save_drive'), act: () => AI.saveChatToDrive(), disabled: !window.SlopHub || !(AI.chat && AI.chat.conv && AI.chat.conv.messages.length) },
-      { label: AI.t('ai.more.export'), sub: AI.exportItems ? AI.exportItems() : [], disabled: !AI.conv },
+      { label: AI.t('ai.more.export'), sub: AI.exportItems ? AI.exportItems() : [], disabled: !(AI.chat && AI.chat.conv && AI.chat.conv.messages.length) },
       '-',
       { label: AI.t('ai.more.theme'), sub: AI.THEMES.map(([t]) => ({ label: AI.themeLabel(t), check: document.documentElement.getAttribute('data-theme') === t, act: () => AI.setTheme(t) })) },
       { label: AI.t(E.isFake() ? 'ai.more.real_engine' : 'ai.more.demo_engine'), act: () => AI.switchEngine(E.isFake() ? 'webllm' : 'fake') },
