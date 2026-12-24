@@ -30,4 +30,5 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'press.app.paste_hint': 'Для вставки используйте Ctrl/Cmd+V',
   'press.app.master_left': '{name} (левая)',
   'press.app.master_right': '{name} (правая)',
+  'press.app.autosave_failed': 'Этот браузер не сохраняет автоматическую копию вашей работы. Сохраните её в файл или на Slop Drive, прежде чем закрыть вкладку.',
 });

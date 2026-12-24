@@ -27,4 +27,5 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'press.app.paste_hint': '使用 Ctrl/Cmd+V 粘贴',
   'press.app.master_left': '{name}（左页）',
   'press.app.master_right': '{name}（右页）',
+  'press.app.autosave_failed': '此浏览器不会保留你的工作的自动副本。关闭标签页前，请将其保存到文件或 Slop Drive。',
 });

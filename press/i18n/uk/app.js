@@ -29,4 +29,5 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'press.app.paste_hint': 'Натисніть Ctrl/Cmd+V, щоб вставити',
   'press.app.master_left': '{name} (ліва)',
   'press.app.master_right': '{name} (права)',
+  'press.app.autosave_failed': 'Цей браузер не зберігає автоматичну копію вашої роботи. Збережіть її у файл або на Slop Drive, перш ніж закрити вкладку.',
 });

@@ -23,4 +23,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'press.io.building_offline': 'Offline kopie wordt gemaakt…',
   'press.io.offline_done': '{name} gedownload: open hem vanaf schijf, dan werkt hij offline',
   'press.io.offline_failed': 'Kon offline kopie niet maken: {error}',
+  'press.io.replace_title': 'Niet-opgeslagen wijzigingen verwijderen?',
+  'press.io.replace_body': '{name} heeft wijzigingen die niet zijn opgeslagen in een bestand of op Slop Drive. Een ander document openen vervangt het, en ongedaan maken kan het niet terughalen.',
+  'press.io.replace_discard': 'Verwijderen en openen',
 });

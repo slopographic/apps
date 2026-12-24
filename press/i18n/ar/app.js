@@ -31,4 +31,5 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'press.app.paste_hint': 'استخدم Ctrl/Cmd+V للصق',
   'press.app.master_left': '{name} (يسار)',
   'press.app.master_right': '{name} (يمين)',
+  'press.app.autosave_failed': 'هذا المتصفح لن يحتفظ بنسخة تلقائية من عملك. احفظه في ملف أو في Slop Drive قبل إغلاق علامة التبويب.',
 });

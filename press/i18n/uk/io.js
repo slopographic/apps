@@ -27,4 +27,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'press.io.building_offline': 'Створення офлайн-копії…',
   'press.io.offline_done': '{name} завантажено — відкрийте його з диска, він працює офлайн',
   'press.io.offline_failed': 'Не вдалося створити офлайн-копію: {error}',
+  'press.io.replace_title': 'Відкинути незбережені зміни?',
+  'press.io.replace_body': 'У {name} є зміни, не збережені у файл або на Slop Drive. Відкриття іншого документа замінить його, і скасування не поверне зміни.',
+  'press.io.replace_discard': 'Відкинути та відкрити',
 });

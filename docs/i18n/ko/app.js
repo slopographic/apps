@@ -83,4 +83,10 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'docs.buf.select_first': '버퍼에 복사할 텍스트를 먼저 선택하세요',
   'docs.buf.copied': '버퍼에 복사했습니다',
   'docs.buf.failed': '버퍼에 복사할 수 없습니다',
+  'docs.sr.selected': '{n}자 선택됨',
+  'docs.sr.selected#one': '{n}자 선택됨',
+  'docs.sr.space': '공백',
+  'docs.sr.blank': '빈칸',
+  'docs.sr.mark_on': '{name} 켜짐',
+  'docs.sr.mark_off': '{name} 꺼짐',
 });

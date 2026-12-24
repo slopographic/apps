@@ -23,4 +23,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'press.io.building_offline': 'Çevrimdışı kopya hazırlanıyor…',
   'press.io.offline_done': '{name} indirildi — diskten açın, çevrimdışı çalışır',
   'press.io.offline_failed': 'Çevrimdışı kopya hazırlanamadı: {error}',
+  'press.io.replace_title': 'Kaydedilmemiş değişiklikler silinsin mi?',
+  'press.io.replace_body': '{name} üzerinde bir dosyaya veya Slop Drive\'a kaydedilmemiş değişiklikler var. Başka bir belge açmak bunun yerine geçer ve geri al ile geri getirilemez.',
+  'press.io.replace_discard': 'Sil ve aç',
 });

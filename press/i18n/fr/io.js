@@ -23,4 +23,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'press.io.building_offline': 'Création de la copie hors ligne…',
   'press.io.offline_done': '{name} téléchargé : ouvrez-le depuis le disque, il fonctionne hors ligne',
   'press.io.offline_failed': 'Impossible de créer la copie hors ligne : {error}',
+  'press.io.replace_title': 'Abandonner les modifications non enregistrées ?',
+  'press.io.replace_body': '{name} contient des modifications non enregistrées dans un fichier ou sur Slop Drive. Ouvrir un autre document le remplace, et annuler ne peut pas le restaurer.',
+  'press.io.replace_discard': 'Abandonner et ouvrir',
 });

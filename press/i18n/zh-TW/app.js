@@ -26,4 +26,5 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'press.app.paste_hint': '使用 Ctrl/Cmd+V 貼上',
   'press.app.master_left': '{name}（左頁）',
   'press.app.master_right': '{name}（右頁）',
+  'press.app.autosave_failed': '此瀏覽器不會保留你的工作自動副本。關閉分頁前，請將它儲存到檔案或 Slop Drive。',
 });

@@ -23,4 +23,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'press.io.building_offline': 'Creando copia sin conexión…',
   'press.io.offline_done': '{name} descargado: ábrelo desde el disco, funciona sin conexión',
   'press.io.offline_failed': 'No se pudo crear la copia sin conexión: {error}',
+  'press.io.replace_title': '¿Descartar los cambios sin guardar?',
+  'press.io.replace_body': '{name} tiene cambios que no están guardados en un archivo ni en Slop Drive. Al abrir otro documento se reemplaza, y deshacer no puede recuperarlo.',
+  'press.io.replace_discard': 'Descartar y abrir',
 });

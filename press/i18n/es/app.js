@@ -27,4 +27,5 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'press.app.paste_hint': 'Usa Ctrl/Cmd+V para pegar',
   'press.app.master_left': '{name} (izquierda)',
   'press.app.master_right': '{name} (derecha)',
+  'press.app.autosave_failed': 'Este navegador no guardará una copia automática de tu trabajo. Guárdalo en un archivo o en Slop Drive antes de cerrar la pestaña.',
 });

@@ -84,4 +84,10 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'docs.buf.select_first': 'Sélectionnez du texte à copier dans le presse-papiers',
   'docs.buf.copied': 'Copié dans le presse-papiers',
   'docs.buf.failed': 'Copie dans le presse-papiers impossible',
+  'docs.sr.selected': '{n} caractères sélectionnés',
+  'docs.sr.selected#one': '{n} caractère sélectionné',
+  'docs.sr.space': 'espace',
+  'docs.sr.blank': 'vide',
+  'docs.sr.mark_on': '{name} activé',
+  'docs.sr.mark_off': '{name} désactivé',
 });

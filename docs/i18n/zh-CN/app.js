@@ -83,4 +83,10 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'docs.buf.select_first': '请先选择要复制到剪贴板的文字',
   'docs.buf.copied': '已复制到剪贴板',
   'docs.buf.failed': '无法复制到剪贴板',
+  'docs.sr.selected': '已选择 {n} 个字符',
+  'docs.sr.selected#one': '已选择 {n} 个字符',
+  'docs.sr.space': '空格',
+  'docs.sr.blank': '空白',
+  'docs.sr.mark_on': '{name} 开',
+  'docs.sr.mark_off': '{name} 关',
 });
