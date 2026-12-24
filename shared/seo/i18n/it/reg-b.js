@@ -53,6 +53,12 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.reg.transcribe.features.0': 'Registra la tua voce oppure aggiungi file MP3, WAV, M4A, OGG, FLAC o video, più file insieme',
   'seo.reg.transcribe.features.1': 'Trascrizione vocale Whisper sul dispositivo, in 99 lingue o con rilevamento automatico',
   'seo.reg.transcribe.features.2': 'Correggi il testo, poi salvalo come testo, Word, SRT o WebVTT, oppure aprilo in Slop Docs',
+  'seo.reg.speak.title': 'Text to speech: read aloud',   // English until translated (Slop Speak)
+  'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.0': 'Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.1': 'Your browser\'s voices in many languages, with speed and pitch',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.2': 'Each sentence and word lights up as it is read; pause, skip, read from any sentence',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.3': 'Save as WAV or MP3 with a natural English voice model on your device',   // English until translated (Slop Speak)
   'seo.reg.recorder.title': 'Registratore dello schermo',
   'seo.reg.recorder.tagline': 'Registra lo schermo, la webcam o il microfono. Nulla viene caricato.',
   'seo.reg.recorder.features.0': 'Schermo, finestra, scheda, webcam, microfono, o schermo con la webcam in un angolo',

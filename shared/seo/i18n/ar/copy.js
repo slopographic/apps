@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.app.signature.description': 'أنشئ توقيعاً للبريد ببياناتك وشعارك وروابط التواصل في أربعة قوالب، ثم انسخه إلى Gmail أو Outlook أو Apple Mail، وكل ذلك مجاناً وفي متصفحك دون أي حساب.',
   'seo.app.transcribe.title': 'Slop Transcribe: الصوت وMP3 والفيديو إلى نص | Slopographic',
   'seo.app.transcribe.description': 'سجّل صوتك أو أضف ملفات MP3 أو WAV أو فيديو، واحصل على النص على جهازك بواسطة Whisper. صحّحه، ثم احفظه نصاً أو Word أو ترجمة مصاحبة.',
+  'seo.app.speak.title': 'Slop Speak: free text to speech in your browser | Slopographic',   // English until translated (Slop Speak)
+  'seo.app.speak.description': 'Paste text or open a PDF, Word or subtitle file and hear it read aloud, each sentence highlighted. Save it as WAV or MP3 on your device. Nothing uploaded.',   // English until translated (Slop Speak)
   'seo.app.recorder.title': 'Slop Recorder: مسجّل شاشة مجاني في متصفحك | Slopographic',
   'seo.app.recorder.description': 'سجّل شاشتك أو تبويباً أو كاميرتك أو ميكروفونك، أو الشاشة مع كاميرتك في إحدى الزوايا. اقصّه واحفظه بصيغة WebM أو MP4 أو GIF. ولا يُرفع شيء.',
   'seo.app.serials.title': 'عدّاد الأرقام التسلسلية: عدّ الأرقام الفريدة من الصور | Slopographic',

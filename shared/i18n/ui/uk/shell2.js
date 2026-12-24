@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'ui.appdesc.nodes': 'Калькулятор вузлів: кожен вузол — це назва і формула, назва, використана в іншій формулі, є дротом, а зміна оновлює кожен наступний вузол. Одиниці, валюта й дати — як у Slopculator.',
   'ui.appdesc.signature': 'Створіть підпис е-пошти з вашим іменем, посадою, компанією, контактами, логотипом і посиланнями на соцмережі, потім скопіюйте його в Gmail, Outlook або Apple Mail.',
   'ui.appdesc.transcribe': 'Перетворіть голосовий запис, MP3 або звук відео на текст на цьому пристрої, потім збережіть його як текст, Word або субтитри.',
+  'ui.appdesc.speak': 'Hear any text read aloud with your browser\'s voices, each sentence highlighted as it is read, or save it as a WAV or MP3 file made on this device.',   // English until translated (Slop Speak)
   'ui.appdesc.recorder': 'Записуйте екран, вікно або вкладку, вашу веб-камеру чи мікрофон або екран із веб-камерою в кутку. Обріжте запис і збережіть як WebM, MP4 або GIF.',
   'ui.appdesc.sorter': 'Перегортайте купу фото по одному: позначайте кожне як подобається, не подобається або тегом, потім збережіть найкращі як ZIP або в Slop Drive.',
   'ui.appdesc.serials': 'Порахуйте унікальні серійні номери з пачки фото: таблиця унікальних номерів, таблиця підсумків і експорт CSV, усе на цьому пристрої.',

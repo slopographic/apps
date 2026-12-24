@@ -70,6 +70,7 @@
     diff: '<rect x="6" y="8" width="15" height="32" rx="2"/><rect x="27" y="8" width="15" height="32" rx="2"/><path d="M10 15h7M10 21h4M10 27h7M31 15h7M31 21h7M31 27h3"/><path d="M21 24h6"/>',
     nodes: '<circle cx="12" cy="14" r="3"/><circle cx="36" cy="14" r="3"/><circle cx="24" cy="34" r="3"/><path d="M15 14h18M13 17l9 14M35 17l-9 14"/>',
     signature: '<rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 13l18 13 18-13"/><path d="M14 33c3-5 5-5 6-2s3 3 5-1 4-3 5 0 3 2 6-1"/>',
+    speak: '<path d="M8 18v12h7l10 8V10l-10 8z"/><path d="M31 18a8 8 0 0 1 0 12M35 13a14 14 0 0 1 0 22"/>',
     transcribe: '<rect x="18" y="6" width="12" height="22" rx="6"/><path d="M12 22a12 12 0 0 0 24 0M24 34v6M17 40h14"/>',
     recorder: '<rect x="5" y="9" width="38" height="26" rx="3"/><path d="M17 41h14M24 35v6"/><circle cx="24" cy="22" r="6"/>',
     serials: '<path d="M8 10v28M13 10v28M17 10v28M23 10v28M27 10v28M33 10v28M38 10v28M42 10v28"/>',

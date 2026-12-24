@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.landing.signature.description': 'Slop Signature 可製作專業的電子郵件簽名檔，包含您的標誌、聯絡資料與社群連結，並可複製到 Gmail、Outlook 或 Apple Mail。免費。',
   'seo.landing.transcribe.title': '語音轉文字：在您的裝置上錄音並轉錄 | Slopographic',
   'seo.landing.transcribe.description': '錄下您的聲音，或加入音訊與影片檔，Whisper 會在瀏覽器中將語音轉為文字。校正後可儲存為 TXT、Word、SRT 或 VTT。',
+  'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
+  'seo.landing.speak.description': 'Free text to speech in your browser: hear any text, PDF or Word file read aloud with the sentence highlighted, then save it as MP3 or WAV. No upload.',   // English until translated (Slop Speak)
   'seo.landing.recorder.title': '免費線上螢幕錄影，附網路攝影機，無需安裝 | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder 可在瀏覽器中錄製您的螢幕、視窗或分頁、網路攝影機與麥克風，並提供倒數計時、暫停與修剪。無需註冊，也沒有浮水印。',
   'seo.landing.serials.title': '免費照片序號計數工具 | Slopographic',

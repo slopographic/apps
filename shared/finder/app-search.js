@@ -51,6 +51,7 @@
     diff: ['diff', 'compare', 'difference', 'text compare', 'file compare', 'pdf compare', 'image compare', 'json diff', 'csv diff', 'patch'],
     nodes: ['node', 'graph', 'calculator', 'formula', 'spreadsheet', 'variables', 'wire', 'flow', 'live'],
     signature: ['email signature', 'signature generator', 'gmail signature', 'outlook signature', 'apple mail signature', 'html signature', 'business signature', 'email footer'],
+    speak: ['text to speech', 'tts', 'read aloud', 'read out loud', 'narrate', 'audiobook', 'voice over', 'text to mp3', 'listen', 'natural reader'],
     transcribe: ['transcribe', 'transcription', 'speech to text', 'voice to text', 'audio to text', 'mp3 to text', 'dictation', 'subtitles', 'srt', 'meeting notes'],
     recorder: ['screen recorder', 'record screen', 'screen capture', 'webcam recorder', 'voice recorder', 'loom', 'screencast', 'record tab'],
     sorter: ['photo sorter', 'image sorter', 'swipe photos', 'tinder for photos', 'cull photos', 'keep or delete', 'pick best photos', 'tag photos'],

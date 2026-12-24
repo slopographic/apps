@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.landing.signature.description': 'Slop Signature створює професійний підпис для е-пошти з логотипом, контактами й посиланнями на соцмережі. Скопіюйте в Gmail, Outlook або Apple Mail.',
   'seo.landing.transcribe.title': 'Голос у текст: запис і розшифровка на вашому пристрої | Slopographic',
   'seo.landing.transcribe.description': 'Запишіть голос або додайте аудіо- та відеофайли, а Whisper перетворить мовлення на текст у вашому браузері. Виправте його й збережіть як TXT, Word, SRT або VTT.',
+  'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
+  'seo.landing.speak.description': 'Free text to speech in your browser: hear any text, PDF or Word file read aloud with the sentence highlighted, then save it as MP3 or WAV. No upload.',   // English until translated (Slop Speak)
   'seo.landing.recorder.title': 'Безкоштовний запис екрана з веб-камерою онлайн | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder записує екран, вікно чи вкладку, веб-камеру й мікрофон у браузері з відліком, паузою й обрізанням. Без реєстрації та знаків.',
   'seo.landing.serials.title': 'Безкоштовний підрахунок серійних номерів із фото | Slopographic',

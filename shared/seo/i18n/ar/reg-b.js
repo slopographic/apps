@@ -53,6 +53,12 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.transcribe.features.0': 'سجّل صوتك، أو أضف ملفات MP3 وWAV وM4A وOGG وFLAC أو فيديو، عدة ملفات معاً',
   'seo.reg.transcribe.features.1': 'تحويل الكلام إلى نص بـ Whisper على هذا الجهاز، بـ 99 لغة أو بكشف تلقائي',
   'seo.reg.transcribe.features.2': 'صحّح النص، ثم احفظه نصاً أو Word أو SRT أو WebVTT، أو افتحه في Slop Docs',
+  'seo.reg.speak.title': 'Text to speech: read aloud',   // English until translated (Slop Speak)
+  'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.0': 'Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.1': 'Your browser\'s voices in many languages, with speed and pitch',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.2': 'Each sentence and word lights up as it is read; pause, skip, read from any sentence',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.3': 'Save as WAV or MP3 with a natural English voice model on your device',   // English until translated (Slop Speak)
   'seo.reg.recorder.title': 'مسجّل الشاشة',
   'seo.reg.recorder.tagline': 'سجّل شاشتك أو كاميرتك أو ميكروفونك. لا يُرفع أي شيء.',
   'seo.reg.recorder.features.0': 'الشاشة أو نافذة أو تبويب أو الكاميرا أو الميكروفون، أو الشاشة مع الكاميرا في زاوية',

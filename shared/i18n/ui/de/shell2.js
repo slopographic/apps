@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.appdesc.nodes': 'Ein Knoten-Rechner: Jeder Knoten ist ein Name mit einer Formel; ein Name, der in einer anderen Formel vorkommt, ist ein Draht, und eine Änderung aktualisiert jeden nachgelagerten Knoten. Einheiten, Währung und Datum wie in Slopculator.',
   'ui.appdesc.signature': 'Eine E-Mail-Signatur mit Name, Titel, Firma, Kontaktdaten, Logo und Social-Links erstellen und dann in Gmail, Outlook oder Apple Mail einfügen.',
   'ui.appdesc.transcribe': 'Eine Sprachaufnahme, eine MP3 oder den Ton eines Videos auf diesem Gerät in Text verwandeln und dann als Text, Word oder Untertitel speichern.',
+  'ui.appdesc.speak': 'Hear any text read aloud with your browser\'s voices, each sentence highlighted as it is read, or save it as a WAV or MP3 file made on this device.',   // English until translated (Slop Speak)
   'ui.appdesc.recorder': 'Den Bildschirm, ein Fenster oder einen Tab, die Webcam oder das Mikrofon aufnehmen oder den Bildschirm mit der Webcam in einer Ecke. Zuschneiden und als WebM, MP4 oder GIF speichern.',
   'ui.appdesc.sorter': 'Einen Stapel Fotos nach dem anderen durchblättern: jedes mit Gefällt mir, Gefällt nicht oder Schlagwort versehen und dann das Beste als ZIP oder in Slop Drive behalten.',
   'ui.appdesc.serials': 'Eindeutige Seriennummern aus einer Reihe von Fotos zählen: eine Tabelle der eindeutigen Seriennummern, eine Summentabelle und ein CSV-Export, alles auf diesem Gerät.',

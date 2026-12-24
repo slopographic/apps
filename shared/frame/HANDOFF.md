@@ -161,6 +161,7 @@ Kind: tool (open → settings → run → save), editor, records (list + form), 
 | SlopIsolate | slopisolate/ | editor | queue left, #props right; Download, Send back in the header | done | Send back, Open in… and Download at the settings panel's foot (the shared footer); one main button: Download (Export N pictures (ZIP) with two or more selected), the Export section keeps Export all; the closed phone sheet shows them; #props resizable |
 | Slop OCR | ocr/ | tool | settings row above the work area, Read in it | done | the model prompt shows before the tool, as before |
 | Slop Transcribe | transcribe/ | tool | controls above, list left, text right | done | the file list stays in the view, left of the transcript |
+| Slop Speak | speak/ | tool | new: SlopFrame from the start | done | the text (or the reader, sentence by sentence) in the view; voice, speed and pitch, the reading view and the audio file settings in the panel, Read aloud at its foot with Stop, Save as audio and, once made, Download, Save to Slop Drive and Open in… |
 | Slop Recorder | recorder/ | tool | new: stage centre, settings right, Record at the panel's foot | done | |
 | SlopClean | clean/ | tool | choices panel right, Copy and clean in the header | done | |
 | Slop HTML to PDF | html2pdf/ | tool | settings LEFT, Print in the header | done | |

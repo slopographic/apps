@@ -53,6 +53,12 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.transcribe.features.0': '錄下您的聲音，或一次加入多個 MP3、WAV、M4A、OGG、FLAC 或影片檔',
   'seo.reg.transcribe.features.1': '在此裝置上以 Whisper 進行語音轉文字，支援 99 種語言或自動偵測',
   'seo.reg.transcribe.features.2': '校正文字後，可另存為文字、Word、SRT 或 WebVTT，或在 Slop Docs 中開啟',
+  'seo.reg.speak.title': 'Text to speech: read aloud',   // English until translated (Slop Speak)
+  'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.0': 'Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.1': 'Your browser\'s voices in many languages, with speed and pitch',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.2': 'Each sentence and word lights up as it is read; pause, skip, read from any sentence',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.3': 'Save as WAV or MP3 with a natural English voice model on your device',   // English until translated (Slop Speak)
   'seo.reg.recorder.title': '螢幕錄影工具',
   'seo.reg.recorder.tagline': '錄製您的螢幕、網路攝影機或麥克風。不會上傳任何內容。',
   'seo.reg.recorder.features.0': '螢幕、視窗、分頁、網路攝影機、麥克風，或角落疊加網路攝影機的螢幕',

@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.reg.nodes.title': 'Slopnodes: калькулятор узлов', 'seo.reg.nodes.tagline': 'Калькулятор узлов: именованные связанные формулы, которые обновляются на лету. Ничего не отправляется.', 'seo.mq.nodes': 'калькулятор узлов',
   'seo.reg.serials.title': 'Счётчик серийных номеров по фото', 'seo.reg.serials.tagline': 'Подсчитывайте уникальные серийные номера в пачке фото. Ничего не отправляется.', 'seo.mq.serials': 'Счётчик серийных номеров по фото',
   'seo.reg.transcribe.title': 'Голос и аудио в текст', 'seo.reg.transcribe.tagline': 'Голос, MP3 или видео в текст на вашем устройстве. Ничего не отправляется.', 'seo.mq.transcribe': 'Голос и аудио в текст',
+  'seo.reg.speak.title': 'Text to speech: read aloud', 'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.', 'seo.mq.speak': 'Text to speech',
   'seo.reg.recorder.title': 'Запись экрана', 'seo.reg.recorder.tagline': 'Запишите экран, веб-камеру или микрофон. Ничего не отправляется.', 'seo.mq.recorder': 'Запись экрана',
   'seo.reg.signature.title': 'Генератор подписи письма', 'seo.reg.signature.tagline': 'Подпись письма для Gmail, Outlook или Apple Mail. Ничего не отправляется.', 'seo.mq.signature': 'Генератор подписи письма',
   'seo.reg.qr.title': 'Генератор QR-кодов', 'seo.reg.qr.tagline': 'QR-коды для ссылок, Wi-Fi, контактов и других данных. Ничего не отправляется.', 'seo.mq.qr': 'Генератор QR-кодов',

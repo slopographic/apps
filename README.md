@@ -63,6 +63,7 @@ Congratulations: you now run a software suite, and your hosting bill is still ze
 | `/notes/`, `/paste/` | **Slop Notes** (Markdown notebooks) and **Paste** (share text, code and images by link) |
 | `/calculator/`, `/nodes/`, `/serials/` | **Slopculator**, **Slopnodes** and the **Serial counter** |
 | `/transcribe/` | **Slop Transcribe**: voice, MP3 and video to text on the device (Whisper), corrected and saved as TXT, Word, SRT or VTT |
+| `/speak/` | **Slop Speak**: text to speech, read aloud with the sentence highlighted, or saved as WAV or MP3 with a voice model on the device |
 | `/ocr/`, `/aitools/`, `/ai/` | **Slop OCR**, **AI Tools** (OCR, transcription, denoise) and **Slop AI** (chat with a model on your own computer) |
 
 ### Utilities

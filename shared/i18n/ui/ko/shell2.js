@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.appdesc.nodes': '노드 계산기입니다. 각 노드는 이름과 수식이며, 다른 수식에서 쓰인 이름은 연결선이 되고, 변경 사항은 아래쪽 노드를 모두 업데이트합니다. 단위, 통화, 날짜는 Slopculator와 같습니다.',
   'ui.appdesc.signature': '이름, 직함, 회사, 연락처, 로고, 소셜 링크를 담은 이메일 서명을 만든 다음 Gmail, Outlook, Apple Mail에 복사합니다.',
   'ui.appdesc.transcribe': '음성 녹음, MP3 또는 동영상의 소리를 이 기기에서 텍스트로 바꾸고, 텍스트, Word 또는 자막으로 저장합니다.',
+  'ui.appdesc.speak': 'Hear any text read aloud with your browser\'s voices, each sentence highlighted as it is read, or save it as a WAV or MP3 file made on this device.',   // English until translated (Slop Speak)
   'ui.appdesc.recorder': '화면, 창이나 탭, 웹캠, 마이크를 녹화하거나 모서리에 웹캠이 있는 화면을 녹화합니다. 다듬은 다음 WebM, MP4 또는 GIF로 저장합니다.',
   'ui.appdesc.sorter': '사진 더미를 한 장씩 넘기며 각 사진에 좋아요, 싫어요 또는 태그를 붙이고, 가장 좋은 사진을 ZIP 또는 Slop Drive에 보관합니다.',
   'ui.appdesc.serials': '사진 묶음에서 고유한 일련번호를 셉니다. 고유 일련번호 표, 합계 표, CSV 내보내기를 모두 이 기기에서 처리합니다.',

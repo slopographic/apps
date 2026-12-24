@@ -53,6 +53,12 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.reg.transcribe.features.0': 'Ihre Stimme aufnehmen oder MP3-, WAV-, M4A-, OGG-, FLAC- oder Videodateien hinzufügen, mehrere auf einmal',
   'seo.reg.transcribe.features.1': 'Whisper-Spracherkennung auf diesem Gerät, in 99 Sprachen oder automatisch erkannt',
   'seo.reg.transcribe.features.2': 'Text korrigieren, dann als Text, Word, SRT oder WebVTT speichern oder in Slop Docs öffnen',
+  'seo.reg.speak.title': 'Text to speech: read aloud',   // English until translated (Slop Speak)
+  'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.0': 'Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.1': 'Your browser\'s voices in many languages, with speed and pitch',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.2': 'Each sentence and word lights up as it is read; pause, skip, read from any sentence',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.3': 'Save as WAV or MP3 with a natural English voice model on your device',   // English until translated (Slop Speak)
   'seo.reg.recorder.title': 'Bildschirmrecorder',
   'seo.reg.recorder.tagline': 'Bildschirm, Webcam oder Mikrofon aufnehmen. Nichts wird hochgeladen.',
   'seo.reg.recorder.features.0': 'Bildschirm, Fenster, Tab, Webcam, Mikrofon oder Bildschirm mit Webcam in einer Ecke',

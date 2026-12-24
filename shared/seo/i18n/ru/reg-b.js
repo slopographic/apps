@@ -53,6 +53,12 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.reg.transcribe.features.0': 'Запишите голос или добавьте файлы MP3, WAV, M4A, OGG, FLAC или видео, сразу несколько',
   'seo.reg.transcribe.features.1': 'Речь в текст через Whisper на этом устройстве, на 99 языках или с определением языка',
   'seo.reg.transcribe.features.2': 'Исправьте текст и сохраните как текст, Word, SRT или WebVTT, или откройте в Slop Docs',
+  'seo.reg.speak.title': 'Text to speech: read aloud',   // English until translated (Slop Speak)
+  'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.0': 'Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.1': 'Your browser\'s voices in many languages, with speed and pitch',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.2': 'Each sentence and word lights up as it is read; pause, skip, read from any sentence',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.3': 'Save as WAV or MP3 with a natural English voice model on your device',   // English until translated (Slop Speak)
   'seo.reg.recorder.title': 'Запись экрана',
   'seo.reg.recorder.tagline': 'Запишите экран, веб-камеру или микрофон. Ничего не отправляется.',
   'seo.reg.recorder.features.0': 'Экран, окно, вкладка, веб-камера, микрофон или экран с веб-камерой в углу',

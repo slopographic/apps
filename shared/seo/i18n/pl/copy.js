@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.app.signature.description': 'Zrób podpis e-mail z danymi, logo i linkami do mediów społecznościowych w czterech szablonach, potem wklej go do Gmaila, Outlooka lub Apple Mail. Za darmo.',
   'seo.app.transcribe.title': 'Slop Transcribe: głos, MP3 i wideo na tekst | Slopographic',
   'seo.app.transcribe.description': 'Nagraj głos albo dodaj pliki MP3, WAV lub wideo i otrzymaj tekst na urządzeniu dzięki Whisperowi. Popraw go i zapisz jako tekst, Word lub napisy.',
+  'seo.app.speak.title': 'Slop Speak: free text to speech in your browser | Slopographic',   // English until translated (Slop Speak)
+  'seo.app.speak.description': 'Paste text or open a PDF, Word or subtitle file and hear it read aloud, each sentence highlighted. Save it as WAV or MP3 on your device. Nothing uploaded.',   // English until translated (Slop Speak)
   'seo.app.recorder.title': 'Slop Recorder: darmowy rejestrator ekranu w przeglądarce | Slopographic',
   'seo.app.recorder.description': 'Nagrywaj ekran, kartę, kamerę lub mikrofon albo ekran z kamerą w rogu. Przytnij nagranie i zapisz jako WebM, MP4 lub GIF. Nic nie jest przesyłane.',
   'seo.app.serials.title': 'Licznik numerów seryjnych: zlicz unikalne numery ze zdjęć | Slopographic',

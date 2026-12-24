@@ -1,9 +1,8 @@
 /* The Slopographic app registry: the single source of truth for every app, game and experiment.
  * Used by the homepage, the cross-app "Send to…" menus (hub.js) and the status board.
  * Classic script: sets window.SLOP_APPS. Paths are relative to the site root.
- *   kind:    app | game | experiment
+ *   kind:    app | game | experiment; status: live | beta | building
  *   group:   business | creative (how the homepage groups apps; headings from GROUP_LABELS)
- *   status:  live | beta | building
  *   accepts: MIME patterns the app can open from Slop Drive (for "Send to…")
  *   weight:  1, or 2 for the apps most people come for: drawn larger on the homepage globe and listed first by the
  *            homepage finder when nothing is searched (home/globe/globe.js, home/browse.js) */
@@ -173,6 +172,7 @@
       accepts: ['audio/*', 'video/*'],
       features: ['Record your voice, or add MP3, WAV, M4A, OGG, FLAC or video files, several at once', 'Whisper speech to text on this device, in 99 languages or detected', 'Correct the text, then save as Text, Word, SRT or WebVTT, or open it in Slop Docs'],
       icon: 'spark', status: 'beta' }),
+    A('speak', 'app', 'Slop Speak', 'speak/', 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.', { title: 'Text to speech: read aloud', group: 'business', tool: true, accepts: ['text/plain', 'text/markdown', 'application/x-subrip', 'text/vtt', 'text/html', 'application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'], features: ['Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files', 'Your browser\'s voices in many languages, with speed and pitch', 'Each sentence and word lights up as it is read; pause, skip, read from any sentence', 'Save as WAV or MP3 with a natural English voice model on your device'], icon: 'spark', status: 'beta' }),
     A('recorder', 'app', 'Slop Recorder', 'recorder/', 'Record your screen, webcam or microphone. Nothing uploaded.', { title: 'Screen recorder', group: 'creative', tool: true,
       accepts: ['video/webm', 'video/mp4', 'audio/webm'],
       features: ['Screen, window, tab, webcam, microphone, or screen with webcam in a corner', 'Countdown, pause and resume, and a live timer', 'Trim the start and end after recording', 'WebM, MP4 or GIF; save to Slop Drive or open in SlopCut'],
@@ -266,7 +266,7 @@
     inventory: ['Inventory'], orders: ['Orders'], quotes: ['Quotes'], purchases: ['Purchase Orders'], timesheets: ['Timesheets'],
     expenses: ['Expenses'], invoices: ['Invoices'], notes: ['Notes'], paste: ['Paste'], effects: ['Motion Graphics'],
     img3d: ['Image to 3D'], sheetview: ['Spreadsheet Viewer'], hex: ['Hex Editor'], eml: ['Email Viewer'], checksum: ['Checksum'],
-    diff: ['Compare'], nodes: ['Node Calculator'], serials: ['Serial Counter'], transcribe: ['Transcription'],
+    diff: ['Compare'], nodes: ['Node Calculator'], serials: ['Serial Counter'], transcribe: ['Transcription'], speak: ['Text to Speech'],
     recorder: ['Screen Recorder'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'],
     workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'],
     calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],

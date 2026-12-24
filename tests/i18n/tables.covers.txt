@@ -6097,6 +6097,11 @@ Covers: sorter/i18n/tr/app.js
 Covers: sorter/i18n/uk/app.js
 Covers: sorter/i18n/zh-CN/app.js
 Covers: sorter/i18n/zh-TW/app.js
+Covers: speak/i18n/en/app.js
+Covers: speak/i18n/en/save.js
+Covers: speak/i18n/index.js
+Covers: speak/i18n/sv/app.js
+Covers: speak/i18n/sv/save.js
 Covers: tables/i18n/ar/app.js
 Covers: tables/i18n/ar/commands.js
 Covers: tables/i18n/ar/io.js

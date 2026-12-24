@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.mq.nodes': 'node calculator',
   'seo.mq.serials': 'count unique serials',
   'seo.mq.transcribe': 'Voice and audio to text',
+  'seo.mq.speak': 'Text to speech',
   'seo.mq.recorder': 'Screen recorder',
   'seo.mq.signature': 'Email signature generator',
   'seo.mq.qr': 'QR code generator',

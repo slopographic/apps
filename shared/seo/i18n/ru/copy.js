@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.app.signature.description': 'Создайте подпись письма с вашими данными, логотипом и ссылками на соцсети в четырёх шаблонах, затем вставьте её в Gmail, Outlook или Apple Mail. Бесплатно.',
   'seo.app.transcribe.title': 'Slop Transcribe: голос, MP3 и видео в текст | Slopographic',
   'seo.app.transcribe.description': 'Запишите голос или добавьте файлы MP3, WAV или видео: Whisper расшифрует их на вашем устройстве. Исправьте текст и сохраните как текст, Word или субтитры.',
+  'seo.app.speak.title': 'Slop Speak: free text to speech in your browser | Slopographic',   // English until translated (Slop Speak)
+  'seo.app.speak.description': 'Paste text or open a PDF, Word or subtitle file and hear it read aloud, each sentence highlighted. Save it as WAV or MP3 on your device. Nothing uploaded.',   // English until translated (Slop Speak)
   'seo.app.recorder.title': 'Slop Recorder: бесплатная запись экрана в браузере | Slopographic',
   'seo.app.recorder.description': 'Запишите экран, вкладку, веб-камеру или микрофон либо экран с веб-камерой в углу. Обрежьте запись и сохраните в WebM, MP4 или GIF. Ничего не загружается.',
   'seo.app.serials.title': 'Счётчик серийных номеров: подсчёт уникальных номеров по фото | Slopographic',

@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.landing.signature.description': 'Slop Signature crea una firma de correo profesional con tu logotipo, datos de contacto y enlaces sociales. Cópiala en Gmail, Outlook o Apple Mail. Gratis.',
   'seo.landing.transcribe.title': 'De voz a texto: graba y transcribe en tu dispositivo | Slopographic',
   'seo.landing.transcribe.description': 'Graba tu voz o añade archivos de audio y vídeo, y Whisper convierte el habla en texto en tu navegador. Corrígelo y guarda TXT, Word, SRT o VTT.',
+  'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
+  'seo.landing.speak.description': 'Free text to speech in your browser: hear any text, PDF or Word file read aloud with the sentence highlighted, then save it as MP3 or WAV. No upload.',   // English until translated (Slop Speak)
   'seo.landing.recorder.title': 'Grabador de pantalla online gratis con cámara web | Slopographic',
   'seo.landing.recorder.description': 'Graba tu pantalla, una pestaña, tu cámara web y micrófono en el navegador, con cuenta atrás, pausa y recorte. Sin registro ni marcas de agua.',
   'seo.landing.serials.title': 'Contador gratis de números de serie desde fotos | Slopographic',

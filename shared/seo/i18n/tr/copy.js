@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.signature.description': 'Bilgilerinizi, logonuzu ve sosyal bağlantılarınızı dört şablonlu bir e-posta imzasına koyun, sonra Gmail, Outlook ya da Apple Mail’e kopyalayın. Ücretsiz.',
   'seo.app.transcribe.title': 'Slop Transcribe: ses, MP3 ve videodan metne | Slopographic',
   'seo.app.transcribe.description': 'Sesinizi kaydedin ya da MP3, WAV veya video dosyaları ekleyin; Whisper ile metni cihazınızda alın. Düzeltin, sonra metin, Word ya da altyazı olarak kaydedin.',
+  'seo.app.speak.title': 'Slop Speak: free text to speech in your browser | Slopographic',   // English until translated (Slop Speak)
+  'seo.app.speak.description': 'Paste text or open a PDF, Word or subtitle file and hear it read aloud, each sentence highlighted. Save it as WAV or MP3 on your device. Nothing uploaded.',   // English until translated (Slop Speak)
   'seo.app.recorder.title': 'Slop Recorder: tarayıcınızda ücretsiz ekran kaydedici | Slopographic',
   'seo.app.recorder.description': 'Ekranınızı, bir sekmeyi, web kameranızı ya da mikrofonunuzu kaydedin; ekranı köşede web kameranızla da. Kırpın, WebM, MP4 ya da GIF olarak kaydedin.',
   'seo.app.serials.title': 'Seri sayacı: fotoğraflardan benzersiz seri sayın | Slopographic',

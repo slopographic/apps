@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.app.signature.description': '以四種範本製作電子郵件簽名檔，加入您的資料、標誌與社群連結，再複製到 Gmail、Outlook 或 Apple Mail。免費。',
   'seo.app.transcribe.title': 'Slop Transcribe：語音、MP3 與影片轉文字 | Slopographic',
   'seo.app.transcribe.description': '錄下您的聲音，或加入 MP3、WAV 或影片檔，即可用 Whisper 在裝置上取得文字。校正後可另存為文字、Word 或字幕。',
+  'seo.app.speak.title': 'Slop Speak: free text to speech in your browser | Slopographic',   // English until translated (Slop Speak)
+  'seo.app.speak.description': 'Paste text or open a PDF, Word or subtitle file and hear it read aloud, each sentence highlighted. Save it as WAV or MP3 on your device. Nothing uploaded.',   // English until translated (Slop Speak)
   'seo.app.recorder.title': 'Slop Recorder：瀏覽器中的免費螢幕錄影 | Slopographic',
   'seo.app.recorder.description': '錄製螢幕、分頁、網路攝影機或麥克風，也能在角落疊加網路攝影機的螢幕畫面。可剪輯，並儲存為 WebM、MP4 或 GIF。不會上傳。',
   'seo.app.serials.title': '序號計數器：從照片計算不重複的序號 | Slopographic',

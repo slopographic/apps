@@ -94,6 +94,7 @@
       "nodes",
       "serials",
       "transcribe",
+      "speak",
       "recorder",
       "signature",
       "qr",

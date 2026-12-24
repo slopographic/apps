@@ -53,6 +53,12 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.transcribe.features.0': '목소리를 녹음하거나 MP3, WAV, M4A, OGG, FLAC, 영상 파일을 여러 개 한꺼번에 추가',
   'seo.reg.transcribe.features.1': '이 기기에서 Whisper 음성 텍스트 변환, 99개 언어 또는 자동 감지',
   'seo.reg.transcribe.features.2': '텍스트를 고친 뒤 텍스트, Word, SRT, WebVTT로 저장하거나 Slop Docs에서 열기',
+  'seo.reg.speak.title': 'Text to speech: read aloud',   // English until translated (Slop Speak)
+  'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.0': 'Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.1': 'Your browser\'s voices in many languages, with speed and pitch',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.2': 'Each sentence and word lights up as it is read; pause, skip, read from any sentence',   // English until translated (Slop Speak)
+  'seo.reg.speak.features.3': 'Save as WAV or MP3 with a natural English voice model on your device',   // English until translated (Slop Speak)
   'seo.reg.recorder.title': '화면 녹화기',
   'seo.reg.recorder.tagline': '화면, 웹캠, 마이크를 녹화하세요. 업로드되지 않습니다.',
   'seo.reg.recorder.features.0': '화면, 창, 탭, 웹캠, 마이크, 또는 구석에 웹캠을 띄운 화면',
