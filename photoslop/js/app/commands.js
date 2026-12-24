@@ -85,8 +85,8 @@ function toolCommands() {
 // Space-to-pan and tool keys (Enter/Esc/Backspace in transforms, crop, lassos) win over shortcuts, as before.
 /** Keys pressed in an open menu (SlopUI or the menu bar) belong to the menu, not the tools. */
 function inMenu(e) { return !!(e.target.closest && e.target.closest('[role="menu"]')); }
-/** Focus is on a row of the Layers list, which takes its own arrows and Space (ui/panels.js). */
-const inLayerList = () => !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('ul.layers'));
+/** Focus is on a row of the Layers list or a menu-bar button, which take their own arrows and Space (ui/panels.js, ui/chrome.js). */
+const inLayerList = () => !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('ul.layers, #menubar'));
 function onEarlyKey(e) {
   if (!CMD_ON || SlopUI.openDialogs || isTyping(e.target) || inMenu(e) || inLayerList() || (window.SlopCmd && SlopCmd.isOpen)) return;
   if (e.code === 'Space' && !e.ctrlKey && !e.metaKey) { if (!e.repeat) { V.space = true; V.el.classList.add('space'); } e.preventDefault(); e.stopImmediatePropagation(); return; }   // i18n-ignore: ids, class names, key names or text for agents

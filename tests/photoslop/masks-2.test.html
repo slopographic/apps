@@ -184,7 +184,9 @@
       html.setAttribute('dir', 'rtl');
       try {
         const bar = [...win.document.querySelectorAll('.mb-item')].find((b) => b.textContent === 'Layer');
+        bar.focus();   // with the Move tool on, ArrowDown on the bar opens the menu, it does not nudge
         bar.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+        expect(W.activeLayer().y).toBe(0);
         const row = [...win.document.querySelectorAll('.menu .menu-row')].find((r) => r.querySelector('.menu-label').textContent === 'Mask');
         expect(row.querySelector('.menu-key').textContent).toBe('◂');
         row.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));

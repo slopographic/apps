@@ -111,7 +111,7 @@ function buildLayersPanel() {
   op.addEventListener('input', () => { opN.value = op.value; setSelectedProps({ opacity: op.value / 100 }); });
   op.addEventListener('change', () => commit(tr(P('step_opacity'))));
   opN.addEventListener('change', () => setSelectedProps({ opacity: clamp(+opN.value, 0, 100) / 100 }, tr(P('step_opacity'))));
-  let dragId = null, focusId = null;   // focusId: the row that takes Tab (a roving tabindex), the active layer by default
+  let dragId = null, focusId = null, focusFor = null, focusDoc = null;   // focusId: the row that takes Tab (a roving tabindex), the active layer by default; focusFor/focusDoc: the active layer and document it was set beside
   // Keys on a focused row: Up/Down make the layer above or below active (Shift extends the selection), Space adds or removes
   // the row, Left/Right edit the pixels or the mask (mirrored in right-to-left), F2 renames. The Menu key opens its menu.
   const focusRow = () => { const r = list.querySelector(`li.layer[data-id="${focusId}"]`); if (r) { $$('li.layer', list).forEach((x) => { x.tabIndex = -1; }); r.tabIndex = 0; r.focus(); } };
@@ -130,7 +130,8 @@ function buildLayersPanel() {
     if (L0) { blend.value = L0.blend; if (document.activeElement !== op) op.value = Math.round(L0.opacity * 100); if (document.activeElement !== opN) opN.value = Math.round(L0.opacity * 100); }
     list.textContent = '';
     const picked = new Set(selectedLayerIds());   // the layers selected with the active one (layers/multi.js)
-    if (layerIndex(focusId) < 0) focusId = D.activeId;
+    if (layerIndex(focusId) < 0 || focusFor !== D.activeId || focusDoc !== D) focusId = D.activeId;   // another document or a new active layer: Tab goes to it
+    focusFor = D.activeId; focusDoc = D;
     for (let i = D.layers.length - 1; i >= 0; i--) {
       const L = D.layers[i];
       const eye = h('button', { type: 'button', class: 'lp-eye' + (L.visible ? ' on' : ''), title: tr(P(L.visible ? 'hide' : 'show')), 'aria-label': tr(P(L.visible ? 'hide_named' : 'show_named'), { name: L.name }), html: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>' });

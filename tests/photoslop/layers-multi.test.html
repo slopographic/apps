@@ -246,6 +246,7 @@
   });
 
   // Covers: photoslop/js/app/commands.js
+  // Covers: photoslop/js/ui/panels.js
   describe('The Layers list from the keyboard', () => {
     /** A key pressed on the focused row (it bubbles through the window's capture listeners first, as a real one does). */
     const rowKey = (k, mods = {}) => win.document.activeElement.dispatchEvent(new win.KeyboardEvent('keydown', Object.assign({ key: k, code: k === ' ' ? 'Space' : k, bubbles: true, cancelable: true }, mods)));
