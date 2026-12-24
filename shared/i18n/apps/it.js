@@ -42,7 +42,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.reg.nodes.title': 'Slopnodes: calcolatrice a nodi', 'seo.reg.nodes.tagline': 'Una calcolatrice a nodi: formule con nome, collegate tra loro, che si aggiornano dal vivo. Nulla viene caricato.', 'seo.mq.nodes': 'calcolatrice a nodi',
   'seo.reg.serials.title': 'Contatore di seriali: conta i numeri unici dalle foto', 'seo.reg.serials.tagline': 'Conta i numeri di serie unici in un lotto di foto. Nulla viene caricato.', 'seo.mq.serials': 'Contatore di seriali',
   'seo.reg.transcribe.title': 'Da voce e audio a testo', 'seo.reg.transcribe.tagline': 'Voce, MP3 o video in testo, sul tuo dispositivo. Nulla viene caricato.', 'seo.mq.transcribe': 'Da voce e audio a testo',
-  'seo.reg.speak.title': 'Text to speech: read aloud', 'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.', 'seo.mq.speak': 'Text to speech',
+  'seo.reg.speak.title': 'Sintesi vocale: lettura ad alta voce', 'seo.reg.speak.tagline': 'Sintesi vocale: ascolta qualsiasi testo letto ad alta voce o salvalo come audio. Nessun caricamento.', 'seo.mq.speak': 'Sintesi vocale',
   'seo.reg.recorder.title': 'Registratore dello schermo', 'seo.reg.recorder.tagline': 'Registra lo schermo, la webcam o il microfono. Nulla viene caricato.', 'seo.mq.recorder': 'Registratore dello schermo',
   'seo.reg.signature.title': 'Generatore di firme email', 'seo.reg.signature.tagline': 'Una firma email per Gmail, Outlook o Apple Mail. Nulla viene caricato.', 'seo.mq.signature': 'Generatore di firme email',
   'seo.reg.qr.title': 'Generatore di codici QR', 'seo.reg.qr.tagline': 'Codici QR per link, Wi-Fi, contatti e altro. Nulla viene caricato.', 'seo.mq.qr': 'Generatore di codici QR',

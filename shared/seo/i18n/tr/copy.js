@@ -85,7 +85,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.transcribe.title': 'Slop Transcribe: ses, MP3 ve videodan metne | Slopographic',
   'seo.app.transcribe.description': 'Sesinizi kaydedin ya da MP3, WAV veya video dosyaları ekleyin; Whisper ile metni cihazınızda alın. Düzeltin, sonra metin, Word ya da altyazı olarak kaydedin.',
   'seo.app.speak.title': 'Slop Speak: tarayıcıda ücretsiz metinden sese | Slopographic',
-  'seo.app.speak.description': 'Metin yapıştırın ya da bir PDF, Word veya altyazı dosyası açın, her cümle vurgulanırken sesli okunmasını dinleyin. Cihazınıza WAV ya da MP3 olarak kaydedin. Hiçbir şey yüklenmez.',
+  'seo.app.speak.description': 'Metin yapıştırın ya da bir PDF, Word veya altyazı dosyası açın, sesli okunmasını dinleyin. Cihazınıza WAV ya da MP3 olarak kaydedin. Hiçbir şey yüklenmez.',
   'seo.app.recorder.title': 'Slop Recorder: tarayıcınızda ücretsiz ekran kaydedici | Slopographic',
   'seo.app.recorder.description': 'Ekranınızı, bir sekmeyi, web kameranızı ya da mikrofonunuzu kaydedin; ekranı köşede web kameranızla da. Kırpın, WebM, MP4 ya da GIF olarak kaydedin.',
   'seo.app.serials.title': 'Seri sayacı: fotoğraflardan benzersiz seri sayın | Slopographic',

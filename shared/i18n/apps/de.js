@@ -42,7 +42,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.reg.nodes.title': 'Slopnodes: Knotenrechner', 'seo.reg.nodes.tagline': 'Ein Knotenrechner: benannte Formeln, miteinander verbunden, die sich live aktualisieren. Nichts wird hochgeladen.', 'seo.mq.nodes': 'Knotenrechner',
   'seo.reg.serials.title': 'Seriennummern-Zähler: eindeutige Nummern aus Fotos zählen', 'seo.reg.serials.tagline': 'Eindeutige Seriennummern in einer Reihe Fotos zählen. Nichts wird hochgeladen.', 'seo.mq.serials': 'Seriennummern-Zähler',
   'seo.reg.transcribe.title': 'Sprache und Ton zu Text', 'seo.reg.transcribe.tagline': 'Sprache, MP3 oder Video in Text, auf Ihrem Gerät. Nichts wird hochgeladen.', 'seo.mq.transcribe': 'Sprache und Ton zu Text',
-  'seo.reg.speak.title': 'Text to speech: read aloud', 'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.', 'seo.mq.speak': 'Text to speech',
+  'seo.reg.speak.title': 'Text-zu-Sprache: vorlesen', 'seo.reg.speak.tagline': 'Text-zu-Sprache: beliebigen Text vorlesen lassen oder als Audio speichern. Nichts wird hochgeladen.', 'seo.mq.speak': 'Text-zu-Sprache',
   'seo.reg.recorder.title': 'Bildschirmrecorder', 'seo.reg.recorder.tagline': 'Bildschirm, Webcam oder Mikrofon aufnehmen. Nichts wird hochgeladen.', 'seo.mq.recorder': 'Bildschirmrecorder',
   'seo.reg.signature.title': 'E-Mail-Signatur-Generator', 'seo.reg.signature.tagline': 'Eine E-Mail-Signatur für Gmail, Outlook oder Apple Mail. Nichts wird hochgeladen.', 'seo.mq.signature': 'E-Mail-Signatur-Generator',
   'seo.reg.qr.title': 'QR-Code-Generator', 'seo.reg.qr.tagline': 'QR-Codes für Links, WLAN, Kontakte und mehr. Nichts wird hochgeladen.', 'seo.mq.qr': 'QR-Code-Generator',

@@ -42,7 +42,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.nodes.title': 'Slopnodes：節點計算機', 'seo.reg.nodes.tagline': '節點計算機：以名稱串連的命名公式，即時更新。不會上傳任何內容。', 'seo.mq.nodes': 'Slopnodes：節點計算機',
   'seo.reg.serials.title': '序號計數器：從照片計算不重複的序號', 'seo.reg.serials.tagline': '計算一批照片中不重複的序號。不會上傳任何內容。', 'seo.mq.serials': '序號計數器：從照片計算不重複的序號',
   'seo.reg.transcribe.title': '語音與音訊轉文字', 'seo.reg.transcribe.tagline': '在您的裝置上將語音、MP3 或影片轉為文字。不會上傳任何內容。', 'seo.mq.transcribe': '語音與音訊轉文字',
-  'seo.reg.speak.title': 'Text to speech: read aloud', 'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.', 'seo.mq.speak': 'Text to speech',
+  'seo.reg.speak.title': '文字轉語音：朗讀', 'seo.reg.speak.tagline': '文字轉語音：朗讀任何文字，或存成音訊。不會上傳任何內容。', 'seo.mq.speak': '文字轉語音：朗讀',
   'seo.reg.recorder.title': '螢幕錄影工具', 'seo.reg.recorder.tagline': '錄製您的螢幕、網路攝影機或麥克風。不會上傳任何內容。', 'seo.mq.recorder': '螢幕錄影工具',
   'seo.reg.signature.title': '電子郵件簽名檔產生器', 'seo.reg.signature.tagline': '適用於 Gmail、Outlook 或 Apple Mail 的電子郵件簽名檔。不會上傳任何內容。', 'seo.mq.signature': '電子郵件簽名檔產生器',
   'seo.reg.qr.title': 'QR Code 產生器', 'seo.reg.qr.tagline': '為連結、Wi-Fi、聯絡人等製作 QR Code。不會上傳任何內容。', 'seo.mq.qr': 'QR Code 產生器',

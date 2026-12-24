@@ -85,7 +85,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.app.transcribe.title': 'Slop Transcribe: głos, MP3 i wideo na tekst | Slopographic',
   'seo.app.transcribe.description': 'Nagraj głos albo dodaj pliki MP3, WAV lub wideo i otrzymaj tekst na urządzeniu dzięki Whisperowi. Popraw go i zapisz jako tekst, Word lub napisy.',
   'seo.app.speak.title': 'Slop Speak: darmowa zamiana tekstu na mowę w przeglądarce | Slopographic',
-  'seo.app.speak.description': 'Wklej tekst albo otwórz plik PDF, Word lub napisów i posłuchaj, jak jest czytany na głos, z podświetlonym każdym zdaniem. Zapisz jako WAV lub MP3 na swoim urządzeniu. Nic nie jest wysyłane.',
+  'seo.app.speak.description': 'Wklej tekst albo otwórz plik PDF, Word lub napisów i posłuchaj, jak jest czytany na głos. Zapisz jako WAV lub MP3 na swoim urządzeniu. Nic nie jest wysyłane.',
   'seo.app.recorder.title': 'Slop Recorder: darmowy rejestrator ekranu w przeglądarce | Slopographic',
   'seo.app.recorder.description': 'Nagrywaj ekran, kartę, kamerę lub mikrofon albo ekran z kamerą w rogu. Przytnij nagranie i zapisz jako WebM, MP4 lub GIF. Nic nie jest przesyłane.',
   'seo.app.serials.title': 'Licznik numerów seryjnych: zlicz unikalne numery ze zdjęć | Slopographic',

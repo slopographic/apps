@@ -42,7 +42,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.nodes.title': 'Slopnodes: kalkulator węzłów', 'seo.reg.nodes.tagline': 'Kalkulator węzłów: nazwane formuły połączone ze sobą, aktualizowane na żywo. Nic nie jest przesyłane.', 'seo.mq.nodes': 'kalkulator węzłów',
   'seo.reg.serials.title': 'Licznik numerów seryjnych: zlicz unikalne numery ze zdjęć', 'seo.reg.serials.tagline': 'Zlicz unikalne numery seryjne w partii zdjęć. Nic nie jest przesyłane.', 'seo.mq.serials': 'Licznik numerów seryjnych',
   'seo.reg.transcribe.title': 'Głos i audio na tekst', 'seo.reg.transcribe.tagline': 'Głos, MP3 lub wideo na tekst, na Twoim urządzeniu. Nic nie jest przesyłane.', 'seo.mq.transcribe': 'Głos i audio na tekst',
-  'seo.reg.speak.title': 'Text to speech: read aloud', 'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.', 'seo.mq.speak': 'Text to speech',
+  'seo.reg.speak.title': 'Zamiana tekstu na mowę: czytanie na głos', 'seo.reg.speak.tagline': 'Zamiana tekstu na mowę: słuchaj dowolnego tekstu czytanego na głos lub zapisz go jako audio. Nic nie jest wysyłane.', 'seo.mq.speak': 'Zamiana tekstu na mowę',
   'seo.reg.recorder.title': 'Rejestrator ekranu', 'seo.reg.recorder.tagline': 'Nagrywaj ekran, kamerę lub mikrofon. Nic nie jest przesyłane.', 'seo.mq.recorder': 'Rejestrator ekranu',
   'seo.reg.signature.title': 'Generator podpisu e-mail', 'seo.reg.signature.tagline': 'Podpis e-mail do Gmaila, Outlooka lub Apple Mail. Nic nie jest przesyłane.', 'seo.mq.signature': 'Generator podpisu e-mail',
   'seo.reg.qr.title': 'Generator kodów QR', 'seo.reg.qr.tagline': 'Kody QR do linków, Wi-Fi, kontaktów i nie tylko. Nic nie jest przesyłane.', 'seo.mq.qr': 'Generator kodów QR',

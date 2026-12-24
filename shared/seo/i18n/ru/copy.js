@@ -85,7 +85,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.app.transcribe.title': 'Slop Transcribe: голос, MP3 и видео в текст | Slopographic',
   'seo.app.transcribe.description': 'Запишите голос или добавьте файлы MP3, WAV или видео: Whisper расшифрует их на вашем устройстве. Исправьте текст и сохраните как текст, Word или субтитры.',
   'seo.app.speak.title': 'Slop Speak: синтез речи бесплатно в браузере | Slopographic',
-  'seo.app.speak.description': 'Вставьте текст или откройте файл PDF, Word или субтитров и послушайте, как он читается вслух, с подсветкой каждого предложения. Сохраните как WAV или MP3 на своём устройстве. Ничего не загружается.',
+  'seo.app.speak.description': 'Вставьте текст или откройте файл PDF, Word или субтитров и послушайте, как он читается вслух. Сохраните как WAV или MP3. Ничего не загружается.',
   'seo.app.recorder.title': 'Slop Recorder: бесплатная запись экрана в браузере | Slopographic',
   'seo.app.recorder.description': 'Запишите экран, вкладку, веб-камеру или микрофон либо экран с веб-камерой в углу. Обрежьте запись и сохраните в WebM, MP4 или GIF. Ничего не загружается.',
   'seo.app.serials.title': 'Счётчик серийных номеров: подсчёт уникальных номеров по фото | Slopographic',
