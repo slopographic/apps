@@ -17,6 +17,7 @@
   <script src="../../shared/intake/outtake.js"></script>
   <script src="../../shared/ops/entry.js"></script>
   <script>
+  // Covers: hex/js/actions.js, hex/i18n/en/app.js, hex/i18n/sv/app.js
   const { describe, it, expect, waitFor, sleep, run } = SlopTest;
   const f = document.getElementById('app');
   const W = () => f.contentWindow;
@@ -186,6 +187,20 @@
       const original = await H().get(id);
       expect(Array.from(await bytesFrom(original.blob))).toEqual([1, 2, 3, 4]);
       expect(w.HexApp.doc().dirty()).toBeFalsy();
+    });
+    it('a version Slop Drive refuses (storage full) says so, and the edit stays unsaved', async () => {
+      const id = await H().put(new Blob([new Uint8Array([5, 6, 7])]), { name: 'full.bin', from: 'hex' });
+      const w = await open(SRC + '?drive=' + id);
+      await waitFor(() => w.HexApp.doc() && w.HexApp.doc().name === 'full.bin', { timeout: 5000 });
+      w.HexApp.grid().select(0, 0);
+      key(q('#hx-scroll'), 'A'); key(q('#hx-scroll'), 'A');
+      await sleep(30);
+      w.SlopHub.put = () => Promise.reject(new Error('The quota has been exceeded.'));
+      await w.HexApp.saveVersion();
+      await waitFor(() => (q('.sui-toast') || {}).textContent && q('.sui-toast').textContent.includes('quota has been exceeded'), { timeout: 3000 });
+      expect(q('.sui-toast').textContent).toContain('Could not save to Slop Drive');
+      expect(w.HexApp.doc().dirty()).toBeTruthy();
+      expect(w.HexApp.doc().name).toBe('full.bin');
     });
     it('download makes a file of the current bytes', async () => {
       const w = await openBytes(new Uint8Array([9, 8, 7]), 'dl.bin');
