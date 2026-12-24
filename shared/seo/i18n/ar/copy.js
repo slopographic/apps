@@ -76,6 +76,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.app.checksum.description': 'احسب SHA-256 أو SHA-384 أو SHA-512 أو SHA-1 لأي ملف في متصفحك، وقارنها بالبصمة التي نشرها الناشر لتعرف هل الملف سليم. ولا يُرفع أي شيء.',
   'seo.app.diff.title': 'Slop Compare: قارن نصين أو ملفين أو PDF أو صورتين | Slopographic',
   'seo.app.diff.description': 'قارن نصين أو ملفات شيفرة أو JSON أو CSV أو PDF أو صوراً في متصفحك: كل تغيير كلمةً بكلمة، وتقرير وملف .patch. ولا يُرفع أي شيء.',
+  'seo.app.text.title': 'Slop Text: عداد كلمات مجاني وأدوات نصية | Slopographic',
+  'seo.app.text.description': 'عدّ الكلمات والأحرف وزمن القراءة أثناء الكتابة، وتحقق من كثافة الكلمات المفتاحية، وغيّر حالة الأحرف، ورتّب الأسطر، وابحث واستبدل داخل متصفحك. لا يتم رفع أي شيء.',
   'seo.app.nodes.title': 'Slopnodes: آلة حاسبة عقدية بمعادلات حية | Slopographic',
   'seo.app.nodes.description': 'آلة حاسبة بالعقد: معادلات مسمّاة مربوطة ببعضها بأسمائها. غيّر قيمة فتتحدث كل العقد التي تعتمد عليها فوراً، وتعمل في متصفحك دون اتصال بالإنترنت.',
   'seo.app.sorter.title': 'Slop Photo Sorter: مرّر لتحتفظ بأفضل الصور | Slopographic',

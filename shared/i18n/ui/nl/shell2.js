@@ -37,6 +37,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.appdesc.eml': 'Bekijk e-mailbestanden (.eml), druk ze af, of sla ze op als pdf. Externe afbeeldingen worden geblokkeerd.',
   'ui.appdesc.checksum': 'Bereken SHA-256-, SHA-1-, SHA-384- of SHA-512-hashes van elk bestand op dit apparaat, en controleer een bestand tegen een gepubliceerde hash.',
   'ui.appdesc.diff': 'Vergelijk twee teksten, codebestanden, JSON, csv, pdf’s of afbeeldingen en zie elke wijziging, woord voor woord, en download daarna een rapport of een .patch.',
+  'ui.appdesc.text': 'Telt woorden, tekens, zinnen en leestijd terwijl je typt, toont de dichtheid van sleutelwoorden, wijzigt hoofdletters, sorteert en ruimt regels op, en zoekt en vervangt met reguliere expressies.',
   'ui.appdesc.nodes': 'Een knopenrekenmachine: elke knoop is een naam en een formule, een naam die in een andere formule wordt gebruikt is een draad, en een wijziging werkt elke knoop daarna bij. Eenheden, valuta en datums zoals in Slopculator.',
   'ui.appdesc.signature': 'Maak een e-mailhandtekening met je naam, functie, bedrijf, contactgegevens, logo en social-links, en kopieer die daarna in Gmail, Outlook of Apple Mail.',
   'ui.appdesc.transcribe': 'Zet een spraakopname, een mp3 of het geluid van een video op dit apparaat om in tekst, en sla die op als tekst, Word of ondertitels.',

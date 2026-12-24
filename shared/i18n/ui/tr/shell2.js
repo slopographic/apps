@@ -37,6 +37,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.appdesc.eml': 'E-posta dosyalarını (.eml) önizleyin, yazdırın ya da PDF olarak kaydedin. Uzak resimler engellenir.',
   'ui.appdesc.checksum': 'Bu cihazdaki herhangi bir dosya için SHA-256, SHA-1, SHA-384 ya da SHA-512 karmaları hesaplayın ve bir dosyayı yayımlanmış bir karmayla denetleyin.',
   'ui.appdesc.diff': 'İki metni, kod dosyasını, JSON, CSV, PDF ya da resmi karşılaştırın; her değişikliği kelime kelime görün, sonra bir rapor ya da .patch indirin.',
+  'ui.appdesc.text': 'Yazarken kelime, karakter, cümle ve okuma süresini sayar, anahtar sözcük yoğunluğunu gösterir, büyük-küçük harfi değiştirir, satırları sıralayıp temizler ve düzenli ifadelerle bul ve değiştirir.',
   'ui.appdesc.nodes': 'Bir düğüm hesap makinesi: her düğüm bir ad ve bir formüldür; başka bir formülde kullanılan ad bir bağlantıdır ve bir değişiklik altındaki tüm düğümleri günceller. Birimler, para birimi ve tarihler Slopculator’daki gibi.',
   'ui.appdesc.signature': 'Adınız, unvanınız, şirketiniz, iletişim bilgileriniz, logonuz ve sosyal bağlantılarınızla bir e-posta imzası oluşturun, ardından Gmail, Outlook ya da Apple Mail’e kopyalayın.',
   'ui.appdesc.transcribe': 'Bir ses kaydını, bir MP3’ü ya da bir videonun sesini bu cihazda metne çevirin; ardından metin, Word ya da altyazı olarak kaydedin.',

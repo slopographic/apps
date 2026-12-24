@@ -80,6 +80,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.landing.checksum.description': 'يحسب Checksum بصمات SHA-256 وSHA-384 وSHA-512 وSHA-1 لأي ملف في متصفحك، ويتحقق من الملف مقارنةً ببصمة منشورة. ولا يُرفع أي شيء.',
   'seo.landing.diff.title': 'أداة مقارنة مجانية: قارن النصوص والملفات وPDF والصور | Slopographic',
   'seo.landing.diff.description': 'يُظهر Slop Compare ما تغيّر بين نصين أو ملفي شيفرة أو JSON أو CSV أو PDF أو صورتين، جنباً إلى جنب وكلمةً بكلمة، مجاناً. ولا يُرفع أي شيء.',
+  'seo.landing.text.title': 'عداد كلمات وعداد أحرف مجاني عبر الإنترنت | Slop Text',
+  'seo.landing.text.description': 'عداد كلمات مجاني: الكلمات والأحرف والجمل وزمن القراءة وكثافة الكلمات المفتاحية، مع محوّل لحالة الأحرف ومرتّب للأسطر والبحث والاستبدال. لا يتم رفع أي شيء.',
   'seo.landing.nodes.title': 'آلة حاسبة عقدية مجانية: معادلات حية مربوطة ببعضها | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes آلة حاسبة بالعقد: معادلات مسمّاة مربوطة بأسمائها، مع الوحدات والعملات والتواريخ. تحدّث التغييرات كل العقد دفعة واحدة. ولا يُرفع أي شيء.',
   'seo.landing.sorter.title': 'أداة فرز الصور: مرّر لتحتفظ بالأفضل مجاناً | Slop Photo Sorter',

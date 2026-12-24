@@ -80,6 +80,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.checksum.description': 'Checksum, herhangi bir dosya için SHA-256, SHA-384, SHA-512 ve SHA-1 özetlerini tarayıcınızda hesaplar ve yayımlanmış bir özetle denetler. Yükleme yok.',
   'seo.landing.diff.title': 'Ücretsiz fark aracı: metin, dosya, PDF ve resim | Slopographic',
   'seo.landing.diff.description': 'Slop Compare iki metin, kod dosyası, JSON ya da CSV, PDF ya da resim arasındaki değişiklikleri yan yana ve kelime kelime gösterir. Ücretsiz; yükleme yok.',
+  'seo.landing.text.title': 'Ücretsiz kelime sayacı ve karakter sayacı çevrimiçi | Slop Text',
+  'seo.landing.text.description': 'Ücretsiz kelime sayacı: kelime, karakter, cümle, okuma süresi ve anahtar sözcük yoğunluğu; ayrıca bir büyük-küçük harf dönüştürücü, satır sıralayıcı ve bul ve değiştir. Hiçbir şey yüklenmez.',
   'seo.landing.nodes.title': 'Ücretsiz düğüm hesap makinesi: canlı formüller | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes bir düğüm hesap makinesidir: adlarıyla birbirine bağlanan formüller, birimler, para birimi ve tarihler. Değişiklikler her düğümü günceller.',
   'seo.landing.sorter.title': 'Fotoğraf eleme aracı: en iyileri tutmak için kaydırın | Slop Photo Sorter',

@@ -80,6 +80,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.landing.checksum.description': 'Checksum 可在瀏覽器中為任何檔案計算 SHA-256、SHA-384、SHA-512 與 SHA-1 雜湊值，並與公布的雜湊值核對。不會上傳任何內容。',
   'seo.landing.diff.title': '免費比對工具：比較文字、檔案、PDF 與圖片 | Slopographic',
   'seo.landing.diff.description': 'Slop Compare 以並排與逐字的方式，顯示兩段文字、程式碼檔、JSON 或 CSV 檔、PDF 或圖片之間的變更。免費，不會上傳任何內容。',
+  'seo.landing.text.title': '線上免費字數統計與字元統計 | Slop Text',
+  'seo.landing.text.description': '免費字數統計：字數、字元數、句子、閱讀時間和關鍵字密度，另有大小寫轉換、行排序和搜尋取代。內容不會上傳。',
   'seo.landing.nodes.title': '免費節點計算機：即時公式以連線串接 | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes 是節點計算機：以名稱連結的命名公式，並支援單位、貨幣與日期。變更一個數值，所有節點會同時更新。不會上傳任何內容。',
   'seo.landing.sorter.title': '照片篩選工具：滑動挑出最佳照片，免費 | Slop Photo Sorter',

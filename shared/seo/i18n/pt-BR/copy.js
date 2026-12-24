@@ -76,6 +76,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.app.checksum.description': 'Calcule SHA-256, SHA-384, SHA-512 ou SHA-1 de qualquer arquivo no seu navegador e confira com um hash publicado. Nada é enviado.',
   'seo.app.diff.title': 'Slop Compare: compare dois textos, arquivos, PDFs ou imagens | Slopographic',
   'seo.app.diff.description': 'Compare dois textos, arquivos de código, JSON, CSV, PDFs ou imagens no navegador: cada mudança palavra por palavra, um relatório e um .patch. Nada é enviado.',
+  'seo.app.text.title': 'Slop Text: contador de palavras e ferramentas de texto grátis | Slopographic',
+  'seo.app.text.description': 'Conte palavras, caracteres e tempo de leitura enquanto digita, confira a densidade de palavras-chave, mude maiúsculas, ordene linhas e busque e substitua no navegador. Nada é enviado.',
   'seo.app.nodes.title': 'Slopnodes: calculadora de nós com fórmulas ao vivo | Slopographic',
   'seo.app.nodes.description': 'Uma calculadora de nós: fórmulas com nome, ligadas pelos nomes. Mude um valor e todos os nós seguintes são atualizados. Roda no seu navegador.',
   'seo.app.sorter.title': 'Slop Photo Sorter: deslize para guardar as melhores fotos | Slopographic',

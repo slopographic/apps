@@ -76,6 +76,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.checksum.description': 'Bereken SHA-256, SHA-384, SHA-512 of SHA-1 voor elk bestand in je browser en vergelijk het met een gepubliceerde hash. Er wordt niets geüpload.',
   'seo.app.diff.title': 'Slop Compare: bestanden, PDF’s en afbeeldingen vergelijken | Slopographic',
   'seo.app.diff.description': 'Vergelijk teksten, codebestanden, JSON, CSV, PDF’s of afbeeldingen in je browser: elke wijziging woord voor woord, met rapport en .patch. Niets geüpload.',
+  'seo.app.text.title': 'Slop Text: gratis woordenteller en teksthulpmiddelen | Slopographic',
+  'seo.app.text.description': 'Tel woorden, tekens en leestijd terwijl je typt, controleer de dichtheid van sleutelwoorden, wijzig hoofdletters, sorteer regels en zoek en vervang in je browser. Er wordt niets geüpload.',
   'seo.app.nodes.title': 'Slopnodes: knooppuntcalculator, live formules | Slopographic',
   'seo.app.nodes.description': 'Een knooppuntcalculator: benoemde formules die je aan hun namen koppelt. Verander een waarde en elk knooppunt daarna werkt bij. Draait in je browser.',
   'seo.app.sorter.title': 'Slop Photo Sorter: swipen om de beste foto’s te houden | Slopographic',

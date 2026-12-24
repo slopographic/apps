@@ -76,6 +76,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.app.checksum.description': 'ブラウザーで任意のファイルのSHA-256、SHA-384、SHA-512、SHA-1を計算し、公開されたハッシュ値と照合できます。ファイルはアップロードされません。',
   'seo.app.diff.title': 'Slop Compare：2つのテキスト、ファイル、PDF、画像を比較 | Slopographic',
   'seo.app.diff.description': 'ブラウザーで2つのテキスト、コードファイル、JSON、CSV、PDF、画像を比較できます。変更は単語ごとに表示され、レポートと.patchも作れます。ファイルはアップロードされません。',
+  'seo.app.text.title': 'Slop Text: 無料の文字数カウントとテキストツール | Slopographic',
+  'seo.app.text.description': '入力しながら単語数、文字数、読む時間を数え、キーワード密度の確認、大文字小文字の変更、行の並べ替え、検索と置換をブラウザで行えます。アップロードはされません。',
   'seo.app.nodes.title': 'Slopnodes：数式が即時に反映されるノード計算機 | Slopographic',
   'seo.app.nodes.description': '名前を付けた数式を名前でつなげるノード計算機です。値を変えると、後ろに続くすべてのノードが更新されます。ブラウザーで動きます。',
   'seo.app.sorter.title': 'Slop Photo Sorter：スワイプで良い写真を残す | Slopographic',

@@ -76,6 +76,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.app.checksum.description': '在浏览器中为任意文件计算 SHA-256、SHA-384、SHA-512 或 SHA-1，并与已发布的哈希值比对。图片不会上传。',
   'seo.app.diff.title': 'Slop Compare：比较两段文本、文件、PDF 或图片 | Slopographic',
   'seo.app.diff.description': '在浏览器中比较两段文本、代码、JSON、CSV、PDF 或图片：逐词显示每处改动，生成报告和 .patch 文件。不上传任何内容。',
+  'seo.app.text.title': 'Slop Text：免费字数统计和文本工具 | Slopographic',
+  'seo.app.text.description': '边输入边统计字数、字符数和阅读时间，检查关键词密度，切换大小写，排序行，并在浏览器中查找和替换。内容不会上传。',
   'seo.app.nodes.title': 'Slopnodes：带实时公式的节点计算器 | Slopographic',
   'seo.app.nodes.description': '节点计算器：用名称相互引用的命名公式。修改一个值，其下游的所有节点都会自动更新。在浏览器中运行。',
   'seo.app.sorter.title': 'Slop Photo Sorter：左右滑动保留最佳照片 | Slopographic',

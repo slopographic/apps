@@ -80,6 +80,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.checksum.description': 'Checksumは、ブラウザーで任意のファイルのSHA-256、SHA-384、SHA-512、SHA-1のハッシュを計算し、公開されたハッシュとファイルを照合します。アップロードはありません。',
   'seo.landing.diff.title': '無料の差分ツール：テキスト、ファイル、PDF、画像を比較 | Slopographic',
   'seo.landing.diff.description': 'Slop Compareは、2つのテキスト、コードファイル、JSONやCSVのファイル、PDF、画像の変更点を、左右に並べて単語単位で示します。無料で、アップロードはありません。',
+  'seo.landing.text.title': '無料の文字数カウントをオンラインで | Slop Text',
+  'seo.landing.text.description': '無料の文字数カウント: 単語、文字、文、読む時間、キーワード密度に加え、大文字小文字の変換、行の並べ替え、検索と置換ができます。アップロードはされません。',
   'seo.landing.nodes.title': '無料のノード計算機：数式がつながるライブ計算 | Slopographic',
   'seo.landing.nodes.description': 'Slopnodesは、名前を付けた数式を名前でつなぐノード計算機です。単位、通貨、日付に対応し、値を変えるとすべてのノードが同時に更新されます。アップロードはありません。',
   'seo.landing.sorter.title': '写真の選別ツール：スワイプで良い写真を残す、無料 | Slop Photo Sorter',

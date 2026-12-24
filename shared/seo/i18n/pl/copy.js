@@ -76,6 +76,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.app.checksum.description': 'Oblicz SHA-256, SHA-384, SHA-512 lub SHA-1 dla dowolnego pliku w przeglądarce i porównaj go z opublikowanym skrótem. Nic nie jest przesyłane.',
   'seo.app.diff.title': 'Slop Compare: porównaj dwa teksty, pliki, PDF-y lub obrazy | Slopographic',
   'seo.app.diff.description': 'Porównuj dwa teksty, pliki kodu, JSON, CSV, PDF-y lub obrazy w przeglądarce: każda zmiana słowo po słowie, raport i plik .patch. Nic nie jest przesyłane.',
+  'seo.app.text.title': 'Slop Text: darmowy licznik słów i narzędzia tekstowe | Slopographic',
+  'seo.app.text.description': 'Licz słowa, znaki i czas czytania podczas pisania, sprawdzaj gęstość słów kluczowych, zmieniaj wielkość liter, sortuj wiersze oraz szukaj i zamieniaj w przeglądarce. Nic nie jest wysyłane.',
   'seo.app.nodes.title': 'Slopnodes: kalkulator węzłów z formułami | Slopographic',
   'seo.app.nodes.description': 'Kalkulator węzłów: nazwane formuły połączone nazwami. Zmień wartość, a każdy węzeł poniżej się zaktualizuje. Działa w przeglądarce.',
   'seo.app.sorter.title': 'Slop Photo Sorter: przesuwaj, by zostawić najlepsze zdjęcia | Slopographic',
