@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -63,6 +60,13 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.recorder.features.1': 'Countdown, pause and resume, and a live timer',
   'seo.reg.recorder.features.2': 'Trim the start and end after recording',
   'seo.reg.recorder.features.3': 'WebM, MP4 or GIF; save to Slop Drive or open in SlopCut',
+  'seo.reg.audio.title': 'Audio editor and MP3 cutter',
+  'seo.reg.audio.tagline': 'Cut, join and clean up audio, then save MP3 or WAV. Nothing uploaded.',
+  'seo.reg.audio.features.0': 'A wave with zoom: select, cut, copy, paste, trim, delete or silence',
+  'seo.reg.audio.features.1': 'Join files in order, with a gap or a crossfade, and move them',
+  'seo.reg.audio.features.2': 'Fades, volume, normalise, speed and pitch, equaliser, reverse',
+  'seo.reg.audio.features.3': 'Noise reduction that learns the hiss or hum',
+  'seo.reg.audio.features.4': 'MP3, WAV, M4A and iPhone ringtones; Undo and Redo',
   'seo.reg.signature.title': 'Email signature generator',
   'seo.reg.signature.tagline': 'An email signature for Gmail, Outlook or Apple Mail. Nothing uploaded.',
   'seo.reg.signature.features.0': 'Name, title, company, phone, email, website, address and social links',

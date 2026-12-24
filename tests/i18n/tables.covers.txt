@@ -259,6 +259,11 @@ Covers: aitools/i18n/zh-CN/tour.js
 Covers: aitools/i18n/zh-TW/hub.js
 Covers: aitools/i18n/zh-TW/pages.js
 Covers: aitools/i18n/zh-TW/tour.js
+Covers: audio/i18n/en/app.js
+Covers: audio/i18n/en/panel.js
+Covers: audio/i18n/index.js
+Covers: audio/i18n/sv/app.js
+Covers: audio/i18n/sv/panel.js
 Covers: calculator/i18n/ar/app.js
 Covers: calculator/i18n/de/app.js
 Covers: calculator/i18n/en/app.js

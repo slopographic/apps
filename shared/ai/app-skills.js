@@ -47,6 +47,7 @@
     "serials": {"create":["new_count"],"add":["add_photos","add_serial","add_text"],"ops":[]},
     "transcribe": {"create":["new_batch"],"add":["add_from_drive"],"ops":["transcribe.text"]},
     "recorder": {"create":["new_recording"],"add":["add_recording"],"ops":[]},
+    "audio": {"create":["new_audio"],"add":["add_audio","insert_silence"],"ops":[]},
     "signature": {"create":["new_signature"],"add":["add_links","add_picture"],"ops":[]},
     "qr": {"create":["new_qr"],"add":["add_logo"],"ops":[]},
     "colors": {"create":["new_palette"],"add":["add_colors","add_from_picture"],"ops":["colors.palette"]},

@@ -3,8 +3,10 @@
  * shares its sources (core/doc.js), so a step costs only the sound an effect made. The oldest steps go when there are more
  * than limit, or when the sound the steps keep alive passes budget bytes (size(states) measures it), so a long session
  * of effects on a big file does not fill the memory; the newest step is always kept.
- *   create({ limit, budget, size }) → { reset(state), push(state, label), undo(), redo(), current, canUndo, canRedo,
- *                                       undoLabel, redoLabel, steps }
+ *   create({ limit, budget, size }) → { reset(state), push(state, label, before), undo(), redo(), current, canUndo,
+ *                                       canRedo, undoLabel, redoLabel, steps }
+ *   push's before: the state just before the step, when it moved on since the last push (a selection made between
+ *   edits), so Undo goes back to it, selection and all; without it, the state pushed or reset last.
  *   undo() and redo() give { state, label } (the label of the step undone or redone), or null when there is none. */
 (function (root, factory) {
   const api = factory();
@@ -22,8 +24,8 @@
     }
     return {
       reset(state) { past = []; future = []; cur = state; },
-      push(state, label) {
-        past.push({ state: cur, label: String(label || '') });
+      push(state, label, before) {
+        past.push({ state: before === undefined ? cur : before, label: String(label || '') });
         cur = state;
         future = [];
         fit();

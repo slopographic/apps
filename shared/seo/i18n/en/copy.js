@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.app.transcribe.description': 'Record your voice or add MP3, WAV or video files and get the text on your device with Whisper. Correct it, then save as text, Word or subtitles.',
   'seo.app.recorder.title': 'Slop Recorder: free screen recorder in your browser | Slopographic',
   'seo.app.recorder.description': 'Record your screen, a tab, your webcam or microphone, or the screen with your webcam in a corner. Trim it, save as WebM, MP4 or GIF. Nothing uploaded.',
+  'seo.app.audio.title': 'Slop Audio: free audio editor and MP3 cutter in your browser | Slopographic',
+  'seo.app.audio.description': 'Cut, trim and join MP3 and WAV files, fade them, change the speed and pitch, take out noise and make ringtones in your browser. Nothing is uploaded.',
   'seo.app.serials.title': 'Serial counter: count unique serials from photos | Slopographic',
   'seo.app.serials.description': 'Read serial numbers from a batch of photos and count each unique serial once, with a table of totals. Runs in your browser; nothing is uploaded.',
   'seo.app.qr.title': 'QR SLOP: QR codes for links, Wi-Fi and contacts | Slopographic',

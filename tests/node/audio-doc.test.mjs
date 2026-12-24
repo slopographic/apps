@@ -78,6 +78,8 @@ test('history: undo and redo step through states with their labels; a new step d
   h.push('t1', 'Delete');
   assert.equal(h.canRedo, false);
   assert.equal(h.current, 't1');
+  h.push('t2', 'Fade', 't1 with a selection');   // the state moved on (a selection) since the last step
+  assert.deepEqual(h.undo(), { state: 't1 with a selection', label: 'Fade' });
 });
 
 test('history: the oldest steps go past the step limit, and past the memory budget (the newest is kept)', () => {

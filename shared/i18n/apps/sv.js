@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.serials.title': 'Serial counter: räkna unika serienummer i foton', 'seo.reg.serials.tagline': 'Räkna unika serienummer i en mängd foton. Inget laddas upp.', 'seo.mq.serials': 'räkna unika serienummer i foton',
   'seo.reg.transcribe.title': 'Tal och ljud till text', 'seo.reg.transcribe.tagline': 'Tal, MP3 eller video till text på din enhet. Inget laddas upp.', 'seo.mq.transcribe': 'Tal och ljud till text',
   'seo.reg.recorder.title': 'Skärminspelning', 'seo.reg.recorder.tagline': 'Spela in skärmen, webbkameran eller mikrofonen. Inget laddas upp.', 'seo.mq.recorder': 'Skärminspelning',
+  'seo.reg.audio.title': 'Ljudredigerare och MP3-klippare', 'seo.reg.audio.tagline': 'Klipp, sätt ihop och snygga till ljud, och spara som MP3 eller WAV. Inget laddas upp.', 'seo.mq.audio': 'Ljudredigerare och MP3-klippare',
   'seo.reg.signature.title': 'Skapa e-postsignatur', 'seo.reg.signature.tagline': 'En e-postsignatur för Gmail, Outlook eller Apple Mail. Inget laddas upp.', 'seo.mq.signature': 'Skapa e-postsignatur',
   'seo.reg.qr.title': 'Skapa QR-koder', 'seo.reg.qr.tagline': 'QR-koder för länkar, Wi-Fi, kontakter med mera. Inget laddas upp.', 'seo.mq.qr': 'Skapa QR-koder',
   'seo.reg.colors.title': 'Färgväljare, palettgenerator och kontrastkontroll', 'seo.reg.colors.tagline': 'Hämta färger från bilder, skapa paletter och kontrollera kontrast. Inget laddas upp.', 'seo.mq.colors': 'Färgväljare',

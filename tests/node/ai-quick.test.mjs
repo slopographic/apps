@@ -4,7 +4,7 @@
 // declared one is used, and the choices, hints and conditions have their words.
 // Covers: shared/ai/quick/engine.js, shared/ai/quick/shared.js, shared/ai/i18n/index.js
 // The lists (each run by the tests below):
-// Covers: shared/ai/quick/apps/3d.js, shared/ai/quick/apps/admin.js, shared/ai/quick/apps/aitools.js
+// Covers: shared/ai/quick/apps/3d.js, shared/ai/quick/apps/admin.js, shared/ai/quick/apps/aitools.js, shared/ai/quick/apps/audio.js
 //    shared/ai/quick/apps/calculator.js, shared/ai/quick/apps/calendar.js, shared/ai/quick/apps/checksum.js
 //    shared/ai/quick/apps/clean.js, shared/ai/quick/apps/code.js, shared/ai/quick/apps/colors.js
 //    shared/ai/quick/apps/contacts.js, shared/ai/quick/apps/convert.js, shared/ai/quick/apps/crm.js
