@@ -3,11 +3,12 @@ body { margin: 0; background: var(--sl-background, #f4f2ec); color: var(--sl-tex
   height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
 /* SlopFrame's view (the file and its hash) and the settings panel on the right (shared/frame/frame.css) */
 .ck-frame { flex: 1 1 auto; min-height: 0; }
-.ck-top { flex: none; }
-/* header: home link (the app icon, brand/brand.js) and the name; the shell adds Theme, Apps and the bell at the end */
-.ck-top { display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: var(--sl-surface, #fff); border-bottom: 1px solid var(--sl-border, #ddd); min-width: 0; }
-.ck-top .brand { display: grid; place-items: center; width: 32px; height: 32px; flex: none; color: var(--sl-accent, #2a6df4); text-decoration: none; }
-.ck-top h1 { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+/* the header (shared/appbar): home link (the app icon, brand/brand.js) and the name; the shell adds Theme, Apps and the bell
+   at the end, in the look of the bar's own buttons (shared/ui/hbtn.css) */
+.ck-top { flex: none; padding: 0 16px; background: var(--sl-surface, #fff); border-bottom: 1px solid var(--sl-border, #ddd); min-width: 0;
+  --slop-hbtn-h: 36px; --slop-hbtn-radius: 8px; --slop-hbtn-bg: var(--sl-surface); --slop-hbtn-line: var(--sl-border); --slop-hbtn-fs: 13px; }
+.ck-top .brand { display: grid; place-items: center; width: 36px; height: 36px; flex: none; color: var(--sl-accent, #2a6df4); text-decoration: none; }
+@media (max-width: 560px) { .ck-top { --slop-hbtn-h: 32px; } }
 .ck { padding: 20px 16px 48px; display: grid; gap: 16px; align-content: start; }
 .ck > * { width: 100%; max-width: 680px; justify-self: center; box-sizing: border-box; }
 .ck-lede, .ck-note { margin: 0; color: var(--sl-muted, #555); font-size: 14px; line-height: 1.5; }

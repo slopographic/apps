@@ -31,13 +31,12 @@
   <link rel="stylesheet" href="../shared/slopui.css">
   <link rel="stylesheet" href="../shared/frame/frame.css">
   <link rel="stylesheet" href="../shared/commands/commands.css">
+  <link rel="stylesheet" href="../shared/appbar/appbar.css">
   <link rel="stylesheet" href="css/checksum.css">
 </head>
 <body>
-  <header class="ck-top">
-    <a class="brand" href="../" title="Slopographic home" aria-label="Slopographic home" data-i18n-attr="title:checksum.app.home;aria-label:checksum.app.home"></a>
-    <h1>Checksum</h1>
-  </header>
+  <!-- the header (shared/appbar, mounted by js/layout.js): the home link and the name; the shell adds its buttons at the end -->
+  <div class="ck-top" id="ck-bar"></div>
   <!-- View · Panel (shared/frame): the file and its hash; the algorithm, the hash to check and Copy hash on the right -->
   <div class="ck-frame" id="ck-frame">
   <main class="ck" id="ck-view">
@@ -89,6 +88,7 @@
   <script src="../shared/ui/resize-panel.js"></script>
   <script src="../shared/frame/frame.js"></script>
   <script src="../shared/frame/panel.js"></script>
+  <script src="../shared/appbar/appbar.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/checksum.js"></script>
   <script src="../shell/shell.js"></script>

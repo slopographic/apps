@@ -6,6 +6,8 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const t = (k) => (g.SlopI18n ? g.SlopI18n.t(k) : k);
+  // the header (shared/appbar): the home link and the name (Checksum has no header actions)
+  const bar = g.SlopAppBar.mount($('ck-bar'), { home: '../', title: 'Checksum' });   // i18n-ignore: the app's name
   const fr = g.SlopFrame.mount($('ck-frame'), {
     list: null, view: $('ck-view'), panel: $('ck-side'), phone: '(max-width: 760px)', panelLabel: 'checksum.app.settings',
     storageKey: 'checksum', phoneButton: false, width: 300, min: 260,
@@ -19,5 +21,5 @@
   }
   draw();
   if (g.SlopI18n && g.SlopI18n.on) g.SlopI18n.on(draw);
-  g.SlopChecksumFrame = { frame: fr, panel };
+  g.SlopChecksumFrame = { frame: fr, panel, bar };
 })(typeof window !== 'undefined' ? window : globalThis);
