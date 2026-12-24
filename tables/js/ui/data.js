@@ -105,7 +105,7 @@ export function filterDialog(c = S.sel.c) {
   }));
 }
 
-export const hasFilter = () => filteredCount(sheet()) > 0;
+export const hasFilter = () => !!S.wb && filteredCount(sheet()) > 0;   // the menu bar is built before the first workbook opens
 export function clearFilters() {
   const n = transact(() => clearFilter(sheet()), { rows: [0, MAX_ROWS - 1] });
   redraw();

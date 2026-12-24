@@ -1,7 +1,7 @@
 // Slop Tables: sort and filter of a range for the Data menu (no browser). Several keys, the header row kept on top,
 // formulas that move with their row, blanks last, the header guess, a column's distinct texts and the value filter.
 // Run: node --test tests/node/tables-data-ops.test.mjs
-// Covers: tables/js/ui/data-ops.js, tables/js/ui/ai-ops.js
+// Covers: tables/js/ui/data-ops.js, tables/js/ui/ai-ops.js, tables/js/ui/data.js
 import './tables-dom-shim.mjs';
 import './tables-i18n-en.mjs';
 import { test } from 'node:test';
@@ -9,6 +9,8 @@ import assert from 'node:assert/strict';
 import { Workbook } from '../../tables/js/engine/index.js';
 import { sortRange, guessHeader, distinct, filterRange } from '../../tables/js/ui/data-ops.js';
 import { sortRows } from '../../tables/js/ui/ai-ops.js';
+import { hasFilter } from '../../tables/js/ui/data.js';
+import { S } from '../../tables/js/ui/state.js';
 
 function people() {
   const wb = new Workbook(), sh = wb.sheets[0];
@@ -57,4 +59,17 @@ test('distinct texts of a column, and a value filter combined with a condition',
   assert.deepEqual(r2, { shown: 1, total: 4 });
   assert.equal(sh.isRowHidden(3), false);
   assert.equal(sh.isRowHidden(0), false);   // the header row is never hidden
+});
+
+test('Clear filter can be asked about before the first workbook opens (the menu bar is built at start-up)', () => {
+  const was = { wb: S.wb, si: S.si };
+  try {
+    S.wb = null;
+    assert.equal(hasFilter(), false);
+    const { wb, sh, g } = people();
+    S.wb = wb; S.si = 0;
+    assert.equal(hasFilter(), false);
+    filterRange(wb, sh, g, 1, { values: new Set(['Red']), op: '', value: '' }, true);
+    assert.equal(hasFilter(), true);
+  } finally { S.wb = was.wb; S.si = was.si; }
 });
