@@ -13,9 +13,14 @@
     if (i >= 0) hidden.splice(i, 1); else hidden.push(fill);
     return S().set({ hidden });
   }
-  /** The palette of the current result, or a note while there is none (black and white, or still tracing). */
+  let drawn = '';
+  /** The palette of the current result, or a note while there is none (black and white, or still tracing). Drawn again
+   *  only when it changed, so a row being clicked while a trace runs stays the same element. */
   function paint(box) {
     const r = S().result, list = r && r.mode === 'color' ? r.palette : null;
+    const sig = JSON.stringify([list, S().opts.hidden, !!S().pic, g.SlopI18n && g.SlopI18n.get ? g.SlopI18n.get() : '']);
+    if (sig === drawn && box.firstChild) return;
+    drawn = sig;
     if (!list || !list.length) {
       box.replaceChildren(Object.assign(document.createElement('p'), { className: 'sf-note', textContent: S().pic ? t('trace.palette.wait') : t('trace.palette.none') }));
       return;
