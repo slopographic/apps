@@ -77,7 +77,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.app.diff.title': 'Slop Compare: confronta due testi, file, PDF o immagini | Slopographic',
   'seo.app.diff.description': 'Confronta due testi, file di codice, JSON, CSV, PDF o immagini nel browser: ogni modifica parola per parola, un report e una .patch. Nulla viene caricato.',
   'seo.app.text.title': 'Slop Text: contatore di parole e strumenti di testo gratis | Slopographic',
-  'seo.app.text.description': 'Conta parole, caratteri e tempo di lettura mentre scrivi, controlla la densità delle parole chiave, cambia le maiuscole, ordina le righe e cerca e sostituisci nel browser. Non si carica nulla.',
+  'seo.app.text.description': 'Conta parole, caratteri e tempo di lettura mentre scrivi, controlla la densità delle parole chiave, cambia maiuscole, cerca e sostituisci. Non si carica nulla.',
   'seo.app.nodes.title': 'Slopnodes: calcolatrice a nodi con formule in tempo reale | Slopographic',
   'seo.app.nodes.description': 'Una calcolatrice a nodi: formule con nome, collegate tra loro per nome. Cambia un valore e ogni nodo a valle si aggiorna. Gira nel browser.',
   'seo.app.sorter.title': 'Slop Photo Sorter: scorri per tenere le foto migliori | Slopographic',

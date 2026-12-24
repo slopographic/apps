@@ -81,7 +81,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.landing.diff.title': 'Gratis vergelijkingstool: teksten, pdf’s en afbeeldingen | Slopographic',
   'seo.landing.diff.description': 'Slop Compare toont wat er tussen twee teksten, bestanden, JSON- of CSV-bestanden, pdf’s of afbeeldingen is veranderd, naast elkaar en woord voor woord. Gratis.',
   'seo.landing.text.title': 'Gratis woordenteller en tekenteller online | Slop Text',
-  'seo.landing.text.description': 'Gratis woordenteller: woorden, tekens, zinnen, leestijd en dichtheid van sleutelwoorden, plus een hoofdlettersconverter, een regelsorteerder en zoeken en vervangen. Er wordt niets geüpload.',
+  'seo.landing.text.description': 'Gratis woordenteller: tekens, zinnen, leestijd en dichtheid van sleutelwoorden, plus hoofdletters wijzigen en zoeken en vervangen. Er wordt niets geüpload.',
   'seo.landing.nodes.title': 'Gratis knooppuntrekenmachine: live formules verbonden | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes is een knooppuntrekenmachine: benoemde formules die via hun namen zijn verbonden, met eenheden en data. Wijzigingen werken alles bij. Niets geüpload.',
   'seo.landing.sorter.title': 'Fotoselectie: vegen om de beste te houden, gratis | Slop Photo Sorter',

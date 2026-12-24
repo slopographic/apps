@@ -81,7 +81,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.landing.diff.title': 'Comparação grátis de textos, arquivos, PDFs e imagens | Slopographic',
   'seo.landing.diff.description': 'O Slop Compare mostra o que mudou entre dois textos, arquivos de código, JSON ou CSV, PDFs ou imagens, lado a lado e palavra por palavra. Nada é enviado.',
   'seo.landing.text.title': 'Contador de palavras e de caracteres grátis online | Slop Text',
-  'seo.landing.text.description': 'Contador de palavras grátis: palavras, caracteres, frases, tempo de leitura e densidade de palavras-chave, além de conversor de maiúsculas, ordenador de linhas e buscar e substituir. Nada é enviado.',
+  'seo.landing.text.description': 'Contador de palavras grátis: caracteres, frases, tempo de leitura e densidade de palavras-chave, com troca de maiúsculas e buscar e substituir. Nada é enviado.',
   'seo.landing.nodes.title': 'Calculadora de nós grátis: fórmulas ao vivo ligadas entre si | Slopographic',
   'seo.landing.nodes.description': 'O Slopnodes é uma calculadora de nós: fórmulas com nome, ligadas entre si, com unidades, moedas e datas. Uma mudança atualiza tudo. Nada é enviado.',
   'seo.landing.sorter.title': 'Seleção de fotos: guarde as melhores, grátis | Slop Photo Sorter',

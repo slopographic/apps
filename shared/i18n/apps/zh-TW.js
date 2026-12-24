@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.eml.title': 'EML 預覽與轉換工具', 'seo.reg.eml.tagline': '預覽、列印與轉換電子郵件檔（.eml）。不會上傳任何內容。', 'seo.mq.eml': 'EML 預覽與轉換工具',
   'seo.reg.checksum.title': 'Checksum：檔案雜湊值檢查工具', 'seo.reg.checksum.tagline': '任何檔案的 SHA-256 與其他雜湊值。不會上傳任何內容。', 'seo.mq.checksum': 'Checksum：檔案雜湊值檢查工具',
   'seo.reg.diff.title': 'Slop Compare：比對兩段文字、檔案、PDF 或圖片', 'seo.reg.diff.tagline': '比較兩段文字、檔案、PDF 或圖片，查看每一項變更。不會上傳任何內容。', 'seo.mq.diff': 'Slop Compare：比對兩段文字、檔案、PDF 或圖片',
+  'seo.reg.text.title': '字數統計與文字工具', 'seo.reg.text.tagline': '計算字數與字元數，切換大小寫，排序行，搜尋與取代。內容不會上傳。', 'seo.mq.text': '字數統計與文字工具',
   'seo.reg.nodes.title': 'Slopnodes：節點計算機', 'seo.reg.nodes.tagline': '節點計算機：以名稱串連的命名公式，即時更新。不會上傳任何內容。', 'seo.mq.nodes': 'Slopnodes：節點計算機',
   'seo.reg.serials.title': '序號計數器：從照片計算不重複的序號', 'seo.reg.serials.tagline': '計算一批照片中不重複的序號。不會上傳任何內容。', 'seo.mq.serials': '序號計數器：從照片計算不重複的序號',
   'seo.reg.transcribe.title': '語音與音訊轉文字', 'seo.reg.transcribe.tagline': '在您的裝置上將語音、MP3 或影片轉為文字。不會上傳任何內容。', 'seo.mq.transcribe': '語音與音訊轉文字',

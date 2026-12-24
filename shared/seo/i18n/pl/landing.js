@@ -81,7 +81,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.diff.title': 'Darmowe porównywanie: teksty, pliki, PDF-y i obrazy | Slopographic',
   'seo.landing.diff.description': 'Slop Compare pokazuje zmiany między dwoma tekstami, plikami kodu, JSON, CSV, PDF-ami lub obrazami, obok siebie i słowo po słowie. Za darmo, bez wysyłania.',
   'seo.landing.text.title': 'Darmowy licznik słów i znaków online | Slop Text',
-  'seo.landing.text.description': 'Darmowy licznik słów: słowa, znaki, zdania, czas czytania i gęstość słów kluczowych, a do tego konwerter wielkości liter, sortowanie wierszy oraz szukaj i zamień. Nic nie jest wysyłane.',
+  'seo.landing.text.description': 'Darmowy licznik słów: znaki, zdania, czas czytania i gęstość słów kluczowych, a do tego zmiana wielkości liter oraz szukaj i zamień. Nic nie jest wysyłane.',
   'seo.landing.nodes.title': 'Darmowy kalkulator węzłów: połączone formuły na żywo | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes to kalkulator węzłów: nazwane formuły połączone nazwami, z jednostkami, walutami i datami. Zmiana aktualizuje wszystkie węzły naraz. Bez wysyłania.',
   'seo.landing.sorter.title': 'Selekcja zdjęć: przesuń, by zostawić najlepsze | Slop Photo Sorter',
