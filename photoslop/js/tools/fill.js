@@ -3,7 +3,7 @@
 
 /* Fill tools */
 defTool({ id: 'gradient', nk: 'gradient', key: 'G', icon: ICON('M3 3h18v18H3zM3 21 21 3'),
-  down(p, e) { const L = editableLayer(); if (!L) return; this.s = { L: coverDoc(L), a: p, b: p }; },
+  down(p, e) { const L = editableLayer(false); if (!L) return; this.s = { L: coverDoc(L), a: p, b: p }; },   // rasterized on up, if it draws
   move(p, e) {
     const s = this.s; if (!s) return;
     let b = p;
@@ -20,6 +20,7 @@ defTool({ id: 'gradient', nk: 'gradient', key: 'G', icon: ICON('M3 3h18v18H3zM3 
     const s = this.s; this.s = null; if (!s) return;
     live = null;
     if (Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y) < 1) return;
+    if (!maskTarget(s.L)) editableLayer();
     const L = D.layers.find((l) => l.id === s.L.id), grad = gradientCanvas(s.a, s.b);
     if (maskTarget(L)) { const t = copyCanvas(L.mask.canvas); applyGradToMask(t, L.mask, grad); patchLayer(L.id, { mask: Object.assign({}, L.mask, { canvas: t }) }); }
     else patchLayer(L.id, { canvas: bakeStroke(L, grad, { opacity: T.gradient.opacity }) });

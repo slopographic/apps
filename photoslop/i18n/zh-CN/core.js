@@ -38,6 +38,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'photoslop.core.step_move_layer': '移动图层',
   'photoslop.core.no_layer_below': '下方没有可合并到的图层',
   'photoslop.core.show_before_merge': '合并前请先显示该图层',
+  'photoslop.core.show_below_before_merge': '合并前请先显示下方图层',
+  'photoslop.core.show_hidden_before_merge': '合并前请先显示隐藏的图层',
   'photoslop.core.step_merge_down': '向下合并',
   'photoslop.core.step_merge_visible': '合并可见图层',
   'photoslop.core.step_flatten': '拼合图像',

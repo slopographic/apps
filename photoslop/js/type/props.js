@@ -15,6 +15,8 @@ function typeStyleNow() {
   return Object.assign({}, TYPE_DEFAULTS, T.type, { color: C.fg, warp: Object.assign({}, TYPE_DEFAULTS.warp) });
 }
 const typeTarget = () => !!TE.el || !!(activeLayer() && activeLayer().text);
+/** A locked type layer is selected (and not being edited): nothing restyles it. */
+const typeLocked = () => !TE.el && !!(activeLayer() && activeLayer().locked);
 function flushTypePending() { if (typePending) { clearTimeout(typePending.timer); const l = typePending.label; typePending = null; commit(l); } }
 /** Apply a patch of type properties. final=false previews (layer mode) and commits once it settles. */
 async function setTypeProps(patch, final = true) {
@@ -25,6 +27,7 @@ async function setTypeProps(patch, final = true) {
   if (TE.el) { teApply(patch); emit('typeprops'); return true; }
   const L = activeLayer();
   if (!L || !L.text) { emit('typeprops'); return false; }
+  if (L.locked) { toast(tr('photoslop.core.layer_locked')); emit('typeprops'); return false; }
   const t = setTextStyle(L.text, 0, L.text.str.length, patch), r = renderTextCanvas(t);
   patchLayer(L.id, { text: t, canvas: r.canvas, x: r.x, y: r.y });
   if (typePending && typePending.id !== L.id) flushTypePending();
@@ -45,7 +48,7 @@ function revertTypePreview(orig) {
 listeners.add((w) => { if (w === 'history' && typePending && Hist.states[Hist.idx] && Hist.states[Hist.idx].label !== typePending.label) { clearTimeout(typePending.timer); typePending = null; } });
 // The foreground colour is the text colour while the Type tool works on a type layer (as in Photoshop's editing mode).
 let typeColorSync = false;
-listeners.add((w) => { if (w === 'color' && !typeColorSync && UI.tool === 'type' && typeTarget() && typeStyleNow().color !== C.fg) setTypeProps({ color: C.fg }, false); });
+listeners.add((w) => { if (w === 'color' && !typeColorSync && UI.tool === 'type' && typeTarget() && !typeLocked() && typeStyleNow().color !== C.fg) setTypeProps({ color: C.fg }, false); });
 
 /* ---------- controls (options bar and Character panel share them) ---------- */
 function typeControls(full) {
@@ -103,6 +106,7 @@ function showCharacterPanel() {
 }
 function dlgWarpText() {
   if (!typeTarget()) { toast(tr('photoslop.type.select_layer_first')); return; }
+  if (typeLocked()) { toast(tr('photoslop.core.layer_locked')); return; }
   const start = typeStyleNow().warp || { style: 'none', bend: 0 }, L0 = activeLayer(), editing = !!TE.el, origT = editing ? TE.t : null;
   const sty = SlopUI.select(WARP_STYLES, start.style), bend = h('input', { type: 'range', min: -100, max: 100, value: start.bend, 'aria-label': tr('photoslop.type.bend') });
   const val = () => ({ style: sty.value, bend: +bend.value });

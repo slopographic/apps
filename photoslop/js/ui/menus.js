@@ -133,8 +133,8 @@ const MENUS = [
       { k: 'disable', dyn: () => tr(hasMask() && activeLayer().mask.enabled === false ? 'photoslop.menu.enable' : 'photoslop.menu.disable'), act: () => { const L = activeLayer(); setLayerProps(L.id, { mask: Object.assign({}, L.mask, { enabled: L.mask.enabled === false }) }, tr('photoslop.menu.undo_toggle_mask')); }, en: () => hasMask() },
     ] },
     { k: 'create_clipping_mask', key: 'Alt+Ctrl+G', dyn: () => tr(activeLayer() && activeLayer().clip ? 'photoslop.menu.release_clipping_mask' : 'photoslop.menu.create_clipping_mask'), act: () => { const L = activeLayer(); setClipping(L.id, !L.clip); }, need: 'layer' },
-    { k: 'edit_text', act: () => editTypeLayer(), en: () => activeLayer() && !!activeLayer().text },
-    { k: 'warp_text', act: () => dlgWarpText(), en: () => activeLayer() && !!activeLayer().text },
+    { k: 'edit_text', act: () => editTypeLayer(), en: () => activeLayer() && !!activeLayer().text && !activeLayer().locked },
+    { k: 'warp_text', act: () => dlgWarpText(), en: () => activeLayer() && !!activeLayer().text && !activeLayer().locked },
     { k: 'rasterize_type', act: () => rasterizeText(activeLayer()), en: () => activeLayer() && !!activeLayer().text },
     { k: 'rotate_and_flip', sub: [
       { k: 'rotate_180', act: () => transformLayerQuick('180') },

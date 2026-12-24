@@ -41,6 +41,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'photoslop.core.step_move_layer': 'Переместить слой',
   'photoslop.core.no_layer_below': 'Нет нижнего слоя, с которым можно объединить',
   'photoslop.core.show_before_merge': 'Сделайте слой видимым перед объединением',
+  'photoslop.core.show_below_before_merge': 'Сделайте нижний слой видимым перед объединением',
+  'photoslop.core.show_hidden_before_merge': 'Сделайте скрытые слои видимыми перед объединением',
   'photoslop.core.step_merge_down': 'Объединить с нижним',
   'photoslop.core.step_merge_visible': 'Объединить видимые',
   'photoslop.core.step_flatten': 'Выполнить сведение',

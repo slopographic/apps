@@ -38,6 +38,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'photoslop.core.step_move_layer': '移動圖層',
   'photoslop.core.no_layer_below': '下方沒有可合併的圖層',
   'photoslop.core.show_before_merge': '合併前請先顯示該圖層',
+  'photoslop.core.show_below_before_merge': '合併前請先顯示下方圖層',
+  'photoslop.core.show_hidden_before_merge': '合併前請先顯示隱藏的圖層',
   'photoslop.core.step_merge_down': '向下合併',
   'photoslop.core.step_merge_visible': '合併可見圖層',
   'photoslop.core.step_flatten': '合併影像',

@@ -91,6 +91,16 @@
       const p = pixel(W.D.layers[0].canvas, 5, 5);
       expect(p[0]).toBeLessThan(80); // 128×128/255 ≈ 64
     });
+    it('Merge Down onto a hidden layer, or Merge Layers with a hidden one, keeps every layer', () => {
+      W.newDocTab(10, 10, '#808080', 'Hidden');
+      const bottom = W.D.layers[0]; W.addLayer({ canvas: solid(10, 10, '#ff0000') });
+      W.setLayerProps(bottom.id, { visible: false }, 'Hide'); const n = W.Hist.idx;
+      W.mergeDown();
+      expect(W.D.layers.length).toBe(2); expect(W.Hist.idx).toBe(n);
+      W.setLayerSelection(W.activeLayer().id, W.D.layers.map((l) => l.id)); W.mergeSelectedOrDown();
+      expect(W.D.layers.length).toBe(2); expect(W.Hist.idx).toBe(n);
+      W.clearLayerSelection();
+    });
     it('resizes, crops and rotates the canvas', () => {
       W.newDocTab(40, 20, '#ffffff', 'Geo');
       W.transformCanvas('cw'); expect([W.D.w, W.D.h]).toEqual([20, 40]);

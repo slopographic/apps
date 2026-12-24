@@ -41,6 +41,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'photoslop.core.step_move_layer': 'Przenieś warstwę',
   'photoslop.core.no_layer_below': 'Nie ma warstwy poniżej, z którą można scalić',
   'photoslop.core.show_before_merge': 'Pokaż warstwę przed scaleniem',
+  'photoslop.core.show_below_before_merge': 'Pokaż warstwę poniżej przed scaleniem z nią',
+  'photoslop.core.show_hidden_before_merge': 'Pokaż ukryte warstwy przed ich scaleniem',
   'photoslop.core.step_merge_down': 'Scal w dół',
   'photoslop.core.step_merge_visible': 'Scal widoczne',
   'photoslop.core.step_flatten': 'Spłaszcz obraz',

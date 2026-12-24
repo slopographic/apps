@@ -111,12 +111,27 @@ function buildLayersPanel() {
   op.addEventListener('input', () => { opN.value = op.value; setSelectedProps({ opacity: op.value / 100 }); });
   op.addEventListener('change', () => commit(tr(P('step_opacity'))));
   opN.addEventListener('change', () => setSelectedProps({ opacity: clamp(+opN.value, 0, 100) / 100 }, tr(P('step_opacity'))));
-  let dragId = null;
+  let dragId = null, focusId = null, focusFor = null, focusDoc = null;   // focusId: the row that takes Tab (a roving tabindex), the active layer by default; focusFor/focusDoc: the active layer and document it was set beside
+  // Keys on a focused row: Up/Down make the layer above or below active (Shift extends the selection), Space adds or removes
+  // the row, Left/Right edit the pixels or the mask (mirrored in right-to-left), F2 renames. The Menu key opens its menu.
+  const focusRow = () => { const r = list.querySelector(`li.layer[data-id="${focusId}"]`); if (r) { $$('li.layer', list).forEach((x) => { x.tabIndex = -1; }); r.tabIndex = 0; r.focus(); } };
+  list.addEventListener('keydown', (e) => {
+    const row = e.target, i = row.matches && row.matches('li.layer') ? layerIndex(+row.dataset.id) : -1, L = D.layers[i]; if (!L) return;
+    const rtl = getComputedStyle(list).direction === 'rtl';
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') { const N = D.layers[i + (e.key === 'ArrowUp' ? 1 : -1)]; if (N) { focusId = N.id; layerRowPick(N.id, { shiftKey: e.shiftKey }); } }
+    else if (e.key === ' ') { focusId = L.id; layerRowPick(L.id, { ctrlKey: true }); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const mask = (e.key === 'ArrowRight') !== rtl; if (mask && !L.mask) return; layerRowPick(L.id, {}); UI.editMask = mask; emit('doc'); emit('tool'); }
+    else if (e.key === 'F2') { const n = row.querySelector('.lp-name'); if (n) renameInline(n, L); return; }
+    else return;
+    e.preventDefault(); e.stopPropagation(); focusRow();
+  });
   const render = () => {
     const L0 = activeLayer();
     if (L0) { blend.value = L0.blend; if (document.activeElement !== op) op.value = Math.round(L0.opacity * 100); if (document.activeElement !== opN) opN.value = Math.round(L0.opacity * 100); }
     list.textContent = '';
     const picked = new Set(selectedLayerIds());   // the layers selected with the active one (layers/multi.js)
+    if (layerIndex(focusId) < 0 || focusFor !== D.activeId || focusDoc !== D) focusId = D.activeId;   // another document or a new active layer: Tab goes to it
+    focusFor = D.activeId; focusDoc = D;
     for (let i = D.layers.length - 1; i >= 0; i--) {
       const L = D.layers[i];
       const eye = h('button', { type: 'button', class: 'lp-eye' + (L.visible ? ' on' : ''), title: tr(P(L.visible ? 'hide' : 'show')), 'aria-label': tr(P(L.visible ? 'hide_named' : 'show_named'), { name: L.name }), html: '<svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg>' });
@@ -126,7 +141,7 @@ function buildLayersPanel() {
       const th = h('span', Object.assign({ class: 'lp-thumb' + (tgt(false) ? ' target' : ''), title: tr(P(tgt(false) ? 'editing_pixels' : 'edit_pixels')) }, cur(false)), cachedThumb(L, false));
       th.addEventListener('click', (e) => { if (e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return; D.activeId = L.id; UI.editMask = false; emit('doc'); emit('tool'); });
       th.addEventListener('dblclick', (e) => { e.stopPropagation(); editLayerThumb(L); });
-      const row = h('li', { class: 'layer' + (L.id === D.activeId ? ' active' : picked.has(L.id) ? ' selected' : ''), role: 'option', 'aria-selected': String(picked.has(L.id)), draggable: 'true', 'data-id': L.id }, eye, th);
+      const row = h('li', { class: 'layer' + (L.id === D.activeId ? ' active' : picked.has(L.id) ? ' selected' : ''), role: 'option', 'aria-selected': String(picked.has(L.id)), tabindex: L.id === focusId ? '0' : '-1', draggable: 'true', 'data-id': L.id }, eye, th);
       if (L.mask) {
         const mt = h('span', Object.assign({ class: 'lp-thumb mask' + (tgt(true) ? ' target' : '') + (L.mask.enabled === false ? ' off' : ''), title: tr(P(tgt(true) ? 'editing_mask' : 'edit_mask')) }, cur(true)), cachedThumb(L, true));
         mt.addEventListener('click', (e) => { e.stopPropagation(); if (e.shiftKey) { setLayerProps(L.id, { mask: Object.assign({}, L.mask, { enabled: L.mask.enabled === false }) }, tr(P('step_toggle_mask'))); return; } if (e.altKey) { toggleMaskOverlay(L.id); return; } const was = tgt(true); D.activeId = L.id; UI.editMask = true; UI.maskOverlay = false; emit('doc'); emit('tool'); dirty(); if (!was) toast(tr(P('mask_toast'))); });
@@ -144,7 +159,7 @@ function buildLayersPanel() {
       // Double-click on the row (not the name, which renames, or the thumbnail) opens the Layer Style dialog, or edits a type layer.
       row.addEventListener('dblclick', (e) => { if (L.text) editTypeLayer(L); else openLayerStyle(L.id); });
       // Alt+click clips; Shift+click selects a range, Ctrl/Cmd+click toggles one layer, a plain click selects only this one
-      row.addEventListener('click', (e) => { if (e.altKey) { toggleClippingAt(L.id); return; } layerRowPick(L.id, e); });
+      row.addEventListener('click', (e) => { if (e.altKey) { toggleClippingAt(L.id); return; } focusId = L.id; layerRowPick(L.id, e); });
       ctxTarget(row, L.text ? 'text' : 'layer', () => (L.text ? textItems(L) : layerItems(L)));
       row.addEventListener('dragstart', (e) => { dragId = L.id; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', String(L.id)); row.classList.add('dragging'); if (picked.has(L.id)) $$('.layer.selected, .layer.active', list).forEach((r) => r.classList.add('dragging')); });
       row.addEventListener('dragend', () => { dragId = null; $$('.layer', list).forEach((r) => r.classList.remove('dragging', 'drop-above', 'drop-below')); });

@@ -39,6 +39,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'photoslop.core.step_move_layer': 'Mover capa',
   'photoslop.core.no_layer_below': 'No hay una capa debajo en la que combinar',
   'photoslop.core.show_before_merge': 'Muestra la capa antes de combinarla',
+  'photoslop.core.show_below_before_merge': 'Muestra la capa de debajo antes de combinarla con ella',
+  'photoslop.core.show_hidden_before_merge': 'Muestra las capas ocultas antes de combinarlas',
   'photoslop.core.step_merge_down': 'Combinar con la inferior',
   'photoslop.core.step_merge_visible': 'Combinar visibles',
   'photoslop.core.step_flatten': 'Aplanar imagen',

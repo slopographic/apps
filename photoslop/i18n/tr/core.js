@@ -39,6 +39,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'photoslop.core.step_move_layer': "Katmanı taşı",
   'photoslop.core.no_layer_below': "Birleştirilecek altta katman yok",
   'photoslop.core.show_before_merge': "Birleştirmeden önce katmanı gösterin",
+  "photoslop.core.show_below_before_merge": "Altındaki katmanı birleştirmeden önce gösterin",
+  "photoslop.core.show_hidden_before_merge": "Birleştirmeden önce gizli katmanları gösterin",
   'photoslop.core.step_merge_down': "Aşağı birleştir",
   'photoslop.core.step_merge_visible': "Görünenleri birleştir",
   'photoslop.core.step_flatten': "Resmi düzleştir",

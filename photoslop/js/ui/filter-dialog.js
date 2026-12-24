@@ -12,7 +12,9 @@ async function runFilter(id, presetParams) {
   if (TE.el) await endTypeEdit();
   if (TRANSFORM.active) commitTransform();
   L = activeLayer();
-  const wasText = !!L.text; // rasterized only if the filter is actually applied
+  // A type, shape or fill layer is rasterized only if the filter is actually applied (its record goes, so nothing redraws it).
+  const was = L.text ? 'type' : L.shape ? 'shape' : L.fill ? 'fill' : null;
+  const RASTER = { text: null, shape: null, fill: null };
   if (f.cover) L = coverDoc(L);
   const env = { fg: C.fg, bg: C.bg };
   const base = L.canvas;
@@ -25,9 +27,9 @@ async function runFilter(id, presetParams) {
       const out = await f.fn(base, params, env);
       const LL = D.layers.find((l) => l.id === L.id);
       live = null;
-      patchLayer(L.id, { canvas: D.sel ? mixBySel(LL.canvas, out, selInLayer(LL)) : out, text: null });
+      patchLayer(L.id, Object.assign({ canvas: D.sel ? mixBySel(LL.canvas, out, selInLayer(LL)) : out }, RASTER));
       commit(f.name.replace('…', ''));
-      if (wasText) toast(tr('photoslop.filter.type_rasterized'));
+      if (was) toast(tr('photoslop.tool.rasterized_' + was));
       LAST_FILTER.id = id; LAST_FILTER.params = params;
       if (window.SlopMacros) SlopMacros.note('ps.ai.filter', { filter: id, params: JSON.stringify(params) }, f.name.replace('…', ''));   // a macro step (app/macros.js)
     } catch (e) { console.warn(e); toast(tr('photoslop.filter.failed', { error: e.message })); live = null; dirty(true); }
@@ -74,19 +76,23 @@ async function runFilter(id, presetParams) {
   };
   const buttons = [{ label: tr('menu.cancel') }, { label: tr('menu.ok'), primary: true }];
   if (f.auto) buttons.splice(1, 0, { label: tr('photoslop.filter.reset_auto'), act: reset });
-  dialog({ title: f.name.replace('…', ''), body, cls: 'dlg-filter' + (plist.some((p) => p.type === 'curve') ? ' dlg-curve' : ''),
+  // The dialog is docked and modeless: a tab switch, an undo or a stroke on the layer cancels it, so OK never applies stale pixels.
+  const doc = CUR;
+  const onModel = () => { const LL = D.layers.find((l) => l.id === L.id); if (CUR !== doc || !LL || LL.canvas !== base) dlg.close(false); };
+  const dlg = dialog({ title: f.name.replace('…', ''), body, cls: 'dlg-filter' + (plist.some((p) => p.type === 'curve') ? ' dlg-curve' : ''),
     buttons,
     onClose: async (ok) => {
-      token++;
+      token++; listeners.delete(onModel);
       if (!ok) { live = null; dirty(true); return; }
       if (lastOut && lastOut.key === JSON.stringify(params) && preview) {
         live = null;
         const LL = D.layers.find((l) => l.id === L.id);
-        patchLayer(L.id, { canvas: D.sel ? mixBySel(LL.canvas, lastOut.out, selInLayer(LL)) : lastOut.out, text: null });
-        if (wasText) toast(tr('photoslop.filter.type_rasterized'));
+        patchLayer(L.id, Object.assign({ canvas: D.sel ? mixBySel(LL.canvas, lastOut.out, selInLayer(LL)) : lastOut.out }, RASTER));
+        if (was) toast(tr('photoslop.tool.rasterized_' + was));
         commit(f.name.replace('…', '')); LAST_FILTER.id = id; LAST_FILTER.params = JSON.parse(JSON.stringify(params));
       } else { await finish(params); LAST_FILTER.params = JSON.parse(JSON.stringify(params)); }
     } });
+  listeners.add(onModel);
   runPreview();
 }
 function paramControl(p, params, base, changed) {
