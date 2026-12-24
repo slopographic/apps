@@ -7,9 +7,10 @@
   const f = () => document.getElementById('app');
   const W = () => f().contentWindow, doc = () => W().document;
   const q = (sel) => doc().querySelector(sel), qa = (sel) => [...doc().querySelectorAll(sel)];
-  /** Loads the page fresh at a size (phone: 390 wide) and in a language, and waits for its boot. */
+  /** Loads the page fresh at a size (phone: 390 wide) and in a language, and waits for its boot. Without a language it
+   *  opens in English, also in a build that starts in another one (SlopTest.english stores English as the choice). */
   async function open({ width = 1280, height = 800, lang = null } = {}) {
-    try { localStorage.removeItem('slopunzip.settings'); if (lang) localStorage.setItem('slop-profile', JSON.stringify({ v: 1, data: { lang: { mode: lang } } })); else localStorage.removeItem('slop-profile'); } catch (e) { /* storage blocked */ }
+    try { localStorage.removeItem('slopunzip.settings'); if (lang) localStorage.setItem('slop-profile', JSON.stringify({ v: 1, data: { lang: { mode: lang } } })); else { localStorage.removeItem('slop-profile'); SlopTest.english(); } } catch (e) { /* storage blocked */ }
     f().style.width = width + 'px'; f().style.height = height + 'px';
     f().src = 'about:blank';
     await waitFor(() => f().contentWindow && f().contentWindow.location.href === 'about:blank', { timeout: 5000 });

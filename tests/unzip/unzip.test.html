@@ -237,7 +237,7 @@
       W.SlopI18n.set('en');
       await waitFor(() => H.q('#uz-extract').textContent === 'Extract all 6 files', { timeout: 20000 });
       expect(H.q('#uz-find').getAttribute('placeholder')).toBe('Find in the archive');
-      localStorage.removeItem('slop-profile');
+      localStorage.removeItem('slop-profile'); SlopTest.english();
     }, { timeout: 40000 });
 
     it('the assistant: lists the files, ticks by pattern, reads a text, adds a text file to a new ZIP', async () => {
