@@ -9,7 +9,7 @@
   <iframe id="app"></iframe>
   <script src="../harness.js"></script>
   <script>
-  // Covers: expenses/js/ui/pay.js, expenses/js/ui/editor.js, expenses/js/ui/list.js, expenses/js/core/expenses.js, expenses/index.html, shared/data/expenses.js
+  // Covers: expenses/js/ui/commands.js, expenses/js/ui/pay.js, expenses/js/ui/editor.js, expenses/js/ui/list.js, expenses/js/core/expenses.js, expenses/index.html, shared/data/expenses.js
   const { describe, it, expect, waitFor, run } = SlopTest;
   let W, D;
   const $ = (id) => D.getElementById(id);
@@ -60,6 +60,19 @@
       const tb = (await W.SlopData.ledger.trialBalance()).value.rows;
       expect(tb.find((r) => r.code === '2000').balance).toBe(0);
       expect(tb.find((r) => r.code === '1010').balance).toBe(-12000);
+    });
+    it('the open bill follows Mark as paid from the list beside it; the palette offers Void and Mark as paid for a bill owed', async () => {
+      const r = await W.SlopData.expenses.record({ date: W.SlopData.ledger.today(), supplier: 'Ink Ltd', account: '5000', amount: 5000, tax: 0, currency: 'USD', method: 'bank', payLater: true });
+      W.SlopExpenses.app.go(`e/${r.value.id}`);
+      await waitFor(() => !$('ePay').hidden && $('eView').textContent.includes('Ink Ltd'));
+      const cmds = W.SlopExpenses.commands.list, cmd = (id) => cmds.find((c) => c.id === id);
+      expect(cmd('expense.void').when()).toBe(true);
+      expect(cmd('expense.pay').when()).toBe(true);
+      W.SlopExpenses.listView.menu(r.value).find((i) => i.label === 'Mark as paid…').act();
+      await waitFor(() => D.querySelector('.sui-dlg'));
+      [...D.querySelectorAll('.sui-dlg button')].find((b) => b.textContent === 'Mark as paid').click();
+      await waitFor(() => $('ePay').hidden && $('eView').textContent.includes('Recorded in the books'));
+      expect(cmd('expense.pay').when()).toBe(false);
     });
   });
   run();

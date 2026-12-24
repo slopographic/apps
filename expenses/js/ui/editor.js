@@ -11,7 +11,12 @@
   const FIELDS = { get supplier() { return t('expenses.f.supplier'); }, get date() { return t('expenses.f.date'); }, get amount() { return t('expenses.f.amount'); },
     get tax() { return t('expenses.f.tax'); }, get account() { return t('expenses.f.category'); }, get currency() { return t('expenses.f.currency'); } };
   const METHOD = () => ({ bank: t('expenses.m.bank'), card: t('expenses.m.card'), cash: t('expenses.m.cash'), other: t('expenses.m.other') });
-  let taxTouched = false, cur = null;
+  let taxTouched = false, cur = null, dirty = false, here = 'new';   // here: the route of the open form, put back when leaving is cancelled
+
+  /** Marks the new expense's form changed or not (SlopGuard then asks before the tab is closed or reloaded). */
+  function setDirty(v) { dirty = !!v; if (g.SlopGuard) g.SlopGuard.setUnsaved('expenses-entry', dirty); }
+  /** Typed or scanned into the form and not recorded yet. */
+  const isDirty = () => !$('eForm').hidden && (dirty || !!(NS.receiptScan && NS.receiptScan.current()));
 
   const today = () => S.ledger.today();
   // amounts and the tax rate are typed in the page's language ("24,00" in sv): SlopData.money.parseTyped and typedMinor
@@ -62,6 +67,7 @@
     let src = null;
     if (copyOf) { const r = await S.store.get('expenses', copyOf); src = r.ok ? r.value : null; }
     cur = null; taxTouched = !!src; setForm(true); say('');
+    here = location.hash.slice(1) || 'new'; setDirty(false);
     if (NS.receiptScan) NS.receiptScan.clear();
     $('eTitle').textContent = src ? t('expenses.ed.copy_of', { name: src.supplier }) : t('expenses.ed.new');
     $('eDate').value = today();
@@ -115,6 +121,7 @@
       receiptId: (NS.receiptScan && NS.receiptScan.current()) || undefined });
     if (!r.ok) { say(B.refusal(r, { fields: FIELDS }), true); return; }
     if (NS.receiptScan) NS.receiptScan.clear();
+    setDirty(false);
     UI.toast(t('expenses.ed.recorded_toast', { name: r.value.supplier }));
     NS.app.go(`e/${r.value.id}`);
   }
@@ -126,6 +133,7 @@
     examples();
     if (g.SlopI18n && g.SlopI18n.on) g.SlopI18n.on(examples);
     $('eRecord').addEventListener('click', record);
+    for (const ev of ['input', 'change']) $('eForm').addEventListener(ev, () => setDirty(true));
     $('eForm').addEventListener('submit', (ev) => { ev.preventDefault(); record(); });
     $('eVoid').addEventListener('click', async () => { if (cur) { await NS.listView.voidOne(cur); showOne(cur.id); } });
     $('ePay').addEventListener('click', () => cur && NS.payDialog.open(cur, () => showOne(cur.id)));
@@ -138,7 +146,9 @@
     if (NS.receiptScan) NS.receiptScan.mount(say);   // From a receipt… (ui/receipt.js)
   }
 
-  NS.editor = { record, current: () => cur };
+  NS.editor = { record, current: () => cur, isDirty, clean: () => { setDirty(false); if (NS.receiptScan) NS.receiptScan.clear(); }, route: () => here };
   NS.views = NS.views || {};
-  NS.views.edit = { mount, show: (id, opts) => (id ? showOne(id) : showNew(opts && opts.copyOf)) };
+  // refresh: a recorded expense drawn again after a change from elsewhere (paid or voided from the list or the palette);
+  // a new expense's form is left as typed
+  NS.views.edit = { mount, show: (id, opts) => (id ? showOne(id) : showNew(opts && opts.copyOf)), refresh: () => (cur && $('eForm').hidden ? showOne(cur.id) : undefined) };
 })(typeof window !== 'undefined' ? window : globalThis);
