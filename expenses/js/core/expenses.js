@@ -40,7 +40,13 @@
     return [...months.values()].sort((a, b) => (a.month === b.month ? (a.currency < b.currency ? -1 : 1) : a.month < b.month ? 1 : -1));
   }
 
-  const cell = (v) => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  /** One CSV cell, quoted when needed; text a spreadsheet would run as a formula (= + - @, a tab or CR first) starts with '
+   *  (a supplier or a bank line's text can be anything), while a number such as -12.50 stays a number. */
+  const cell = (v) => {
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
+    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
   /** CSV of expenses (a header line, then one line per expense, oldest first). names: account code -> name; plain(minor, currency)
    *  is the plain decimal text (SlopData.money.plainMinor). Amounts are plain decimals, so spreadsheets read them as numbers. */
   function csv(list, names, plain) {
