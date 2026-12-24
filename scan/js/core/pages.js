@@ -6,6 +6,8 @@
  *   list.add(photo, { name, quad, found, turn }) → page   with the look of the page chosen last (new scans keep it)
  *   list.set(id, patch) / list.replace(id, photo, info)   change a page; a retake keeps its place and its look
  *   list.remove(id), list.move(id, to), list.get(id), list.all(), list.index(id), list.size()
+ *   list.insert(page, index)                             a removed page back at its place (its Undo), shown
+ *   list.looks() / list.setLooks(looks)                  every page's look, and those looks back (Apply to all's Undo)
  *   list.select(id), list.current()                       the page shown
  *   list.applyAll(id)                                     every page takes that page's look (style, brightness, contrast)
  *   list.doc, list.setDoc(patch)                          { size: auto | a4 | letter, margin, quality (0.3..0.95), ocr, name, autoTurn }
@@ -68,6 +70,14 @@
         emit('remove', p);
         return true;
       },
+      insert(page, index) {
+        if (!page || get(page.id)) return null;
+        pages.splice(Math.max(0, Math.min(pages.length, Math.round(Number(index) || 0))), 0, page);
+        page.v++;
+        cur = page.id;
+        emit('add', page);
+        return page;
+      },
       move(id, to) {
         const i = pages.findIndex((p) => p.id === id);
         if (i < 0) return false;
@@ -85,6 +95,11 @@
         for (const p of pages) if (p !== src && LOOK.some((k) => p[k] !== src[k])) { for (const k of LOOK) p[k] = src[k]; p.v++; n++; }
         emit('set', src);
         return n;
+      },
+      looks: () => pages.map((p) => ({ id: p.id, style: p.style, brightness: p.brightness, contrast: p.contrast })),
+      setLooks(looks) {
+        for (const l of looks || []) { const p = get(l.id); if (p) { for (const k of LOOK) p[k] = l[k]; p.v++; } }
+        emit('set', api.current());
       },
       setDoc(patch) {
         const o = Object.assign({}, patch);

@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'signature.msg.no_copy_html': 'Der Browser erlaubt kein Kopieren: HTML herunterladen nutzen.',
   'signature.msg.no_copy': 'Der Browser erlaubt kein Kopieren: Die Signatur oben markieren und Strg+C (⌘C auf dem Mac) drücken.',
   'signature.msg.cleared': 'Geleert. Die Angaben eingeben.',
+  'signature.msg.replaced': 'Deine Signatur wurde ersetzt',
   'signature.msg.seed': 'Beispiel-Startwert {seed}. Diesen Startwert erneut eingeben, um dieselbe Signatur zu erhalten.',
 });

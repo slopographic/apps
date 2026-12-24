@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'signature.msg.no_copy_html': '浏览器不允许复制：请使用“下载 HTML”。',
   'signature.msg.no_copy': '浏览器不允许复制：请选择上方的签名，然后按 Ctrl+C（Mac 上为 ⌘C）。',
   'signature.msg.cleared': '已清除。请输入你的信息。',
+  'signature.msg.replaced': '已替换你的签名',
   'signature.msg.seed': '示例种子 {seed}。再次输入该种子即可获得相同的签名。',
 });

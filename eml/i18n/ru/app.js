@@ -81,6 +81,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
 
   'eml.err.already_open': 'уже открыт',
   'eml.err.no_messages': 'не содержит писем',
+  'eml.app.reading': 'Чтение письма {n} из {total}…',
   'eml.err.unreadable': 'не удалось прочитать',
   'eml.err.unknown': 'неизвестная ошибка',
   'eml.err.start': 'Slop EML не удалось запустить: {error}',

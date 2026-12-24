@@ -69,6 +69,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'eml.cmd.images': '顯示內嵌圖片',
   'eml.err.already_open': '已開啟',
   'eml.err.no_messages': '不含任何郵件',
+  'eml.app.reading': '正在讀取第 {n} 封郵件，共 {total} 封…',
   'eml.err.unreadable': '無法讀取',
   'eml.err.unknown': '未知的錯誤',
   'eml.err.start': 'Slop EML 無法啟動：{error}',

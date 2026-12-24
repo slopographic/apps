@@ -59,6 +59,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'code.toast.no_cmds': 'Les commandes ne sont pas chargées',
   'code.toast.start_failed': 'Slop Code n’a pas pu démarrer : {error}',
   'code.toast.in_trash': '« {name} » est dans la corbeille',
+  'code.toast.in_trash_unsaved': '« {name} » est dans la corbeille. Utilisez « Enregistrer sous » pour garder vos modifications',
   'code.toast.restored': 'Vos modifications non enregistrées ont été restaurées',
   'code.toast.save_failed': 'Enregistrement impossible : {error}',
   'code.toast.saved': 'Enregistré dans Slop Drive',

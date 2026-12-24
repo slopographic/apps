@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'signature.msg.no_copy_html': 'Webbläsaren tillät inte kopiering: använd Ladda ned HTML.',
   'signature.msg.no_copy': 'Webbläsaren tillät inte kopiering: markera signaturen ovan och tryck på Ctrl+C (⌘C på Mac).',
   'signature.msg.cleared': 'Rensade. Skriv in dina uppgifter.',
+  'signature.msg.replaced': 'Din signatur ersattes',
   'signature.msg.seed': 'Exempelfrö {seed}. Skriv samma frö igen för att få samma signatur.',
 });

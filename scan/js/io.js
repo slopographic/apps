@@ -80,22 +80,24 @@
     say(pages.length, pages.length, 'save');
     return out;
   }
+  /** Every page went out (a download, Slop Drive, Slop PDF): leaving the page need not ask now (main.js). Passes r on. */
+  const kept = (r) => { if (S.app && S.app.saved) S.app.saved(); return r; };
   /** One PDF per page as a download: the PDF itself for one page, else a ZIP named like the PDF. Resolves the name. */
   async function downloadEach(onProgress) {
     const files = await eachPdf(onProgress);
-    if (files.length === 1) { g.SlopUI.download(files[0].blob, files[0].name); return files[0].name; }
+    if (files.length === 1) { g.SlopUI.download(files[0].blob, files[0].name); return kept(files[0].name); }
     const name = pdfName().replace(/\.pdf$/, '') + '.zip', zip = await g.SlopZip.zip(files.map((f) => ({ name: f.name, data: f.blob, time: Date.now() })));
     g.SlopUI.download(zip, name);
-    return name;
+    return kept(name);
   }
-  async function downloadPdf(onProgress) { const r = await pdf(onProgress); g.SlopUI.download(r.blob, r.name); return r; }
+  async function downloadPdf(onProgress) { const r = await pdf(onProgress); g.SlopUI.download(r.blob, r.name); return kept(r); }
   async function saveToDrive(onProgress) {
     const r = await pdf(onProgress), id = await g.SlopHub.put(r.blob, { name: r.name, from: 'scan' });
     g.SlopUI.toast(t('scan.io.saved', { name: r.name }));
-    return { id, name: r.name };
+    return kept({ id, name: r.name });
   }
   /** The PDF to Slop PDF: saved to Slop Drive and the editor opened on it (SlopOuttake's plain handover). */
-  async function toPdfEditor(onProgress) { const r = await pdf(onProgress); return g.SlopOuttake.send('pdf', { get: () => r.blob, name: r.name, type: 'application/pdf', from: 'scan' }); }
+  async function toPdfEditor(onProgress) { const r = await pdf(onProgress); return kept(await g.SlopOuttake.send('pdf', { get: () => r.blob, name: r.name, type: 'application/pdf', from: 'scan' })); }
   function openInItems() {
     if (!list().size() || !g.SlopOuttake) return [];
     return g.SlopOuttake.items({ get: () => pdf().then((r) => r.blob), name: pdfName, type: 'application/pdf', from: 'scan', folder: true });
@@ -109,10 +111,10 @@
     if (!pages.length) throw new Error(t('scan.io.no_pages'));
     const files = [];
     for (let i = 0; i < pages.length; i++) files.push({ name: pages.length > 1 ? `${base} ${String(i + 1).padStart(2, '0')}.${ext}` : `${base}.${ext}`, data: await pageImage(pages[i], type) });
-    if (files.length === 1) { g.SlopUI.download(files[0].data, files[0].name); return files[0].name; }
+    if (files.length === 1) { g.SlopUI.download(files[0].data, files[0].name); return only && list().size() > 1 ? files[0].name : kept(files[0].name); }
     const zip = await g.SlopZip.zip(files.map((f) => ({ name: f.name, data: f.data, time: Date.now() })));
     g.SlopUI.download(zip, base + '.zip');
-    return base + '.zip';
+    return kept(base + '.zip');
   }
   /** The file size to expect: each page's preview made as it would be stored, scaled to the full size's pixels. */
   async function estimate() {

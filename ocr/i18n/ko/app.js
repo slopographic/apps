@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ocr.app.again_q': '텍스트를 다시 읽을까요?',
   'ocr.app.again_body': '새 텍스트가 모든 페이지의 텍스트를 대신하며, 직접 한 수정 내용은 사라집니다.',
   'ocr.app.again': '다시 읽기',
+  'ocr.app.clear_q': '모든 페이지와 그 텍스트를 지울까요?',
+  'ocr.app.clear_body': '페이지와 여기서 읽은 텍스트, 그리고 수정한 내용이 삭제됩니다.',
   'ocr.app.making_pdf': '검색 가능한 PDF 만드는 중…',
   'ocr.app.pdf_saved': '검색 가능한 PDF를 저장했습니다. 텍스트 층은 보이지 않으며, 검색과 복사를 위한 것입니다.',
   'ocr.app.pdf_failed': '검색 가능한 PDF를 만들 수 없습니다: {error}',

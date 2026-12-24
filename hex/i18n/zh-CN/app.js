@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'hex.app.empty_file': '{name} 为空',
   'hex.app.drive_title': '在 Slop Hex 中打开',
   'hex.app.saved': '已将 {name} 保存到 Slop Drive',
+  'hex.app.save_failed': '无法保存到 Slop Drive：{error}',
   'hex.app.downloaded': '已下载 {name}',
   'hex.app.select_first': '请先选中一些字节',
   'hex.app.copy_max': '请选择不超过 1 MB 的内容再复制',

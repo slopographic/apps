@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'signature.msg.no_copy_html': 'ブラウザーがコピーを許可しなかったため、「HTML をダウンロード」を使用してください。',
   'signature.msg.no_copy': 'ブラウザーがコピーを許可しなかったため、上の署名を選択して Ctrl+C（Mac では ⌘C）を押してください。',
   'signature.msg.cleared': 'クリアしました。詳細を入力してください。',
+  'signature.msg.replaced': '署名を置き換えました',
   'signature.msg.seed': 'サンプルのシード {seed} です。同じ署名を得るには、このシードをもう一度入力してください。',
 });

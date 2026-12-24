@@ -59,6 +59,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'code.toast.no_cmds': 'Befehle sind nicht geladen',
   'code.toast.start_failed': 'Slop Code konnte nicht gestartet werden: {error}',
   'code.toast.in_trash': '„{name}“ liegt im Papierkorb',
+  'code.toast.in_trash_unsaved': '„{name}“ liegt im Papierkorb. Mit „Speichern unter“ bleiben deine Änderungen erhalten',
   'code.toast.restored': 'Nicht gespeicherte Änderungen wiederhergestellt',
   'code.toast.save_failed': 'Speichern nicht möglich: {error}',
   'code.toast.saved': 'In Slop Drive gespeichert',

@@ -1,12 +1,16 @@
 /* Slop Code: the Slop Drive side. Reads and writes records through window.SlopHub (shared/hub.js), builds the
  * folder tree the way Drive shows it (trashed items hidden), and gathers a folder's files for Run. */
 import { mimeFor, extOf } from './lang.js';
+import { t } from './dom.js';
 
 const H = () => window.SlopHub;
 const APP = 'code';
 
-/** Write bytes back to a record: the same id, the same name, a new blob. Throws if the record is gone. */
+/** Write bytes back to a record: the same id, the same name, a new blob. Throws if the record is gone or in the Trash
+ *  (it, or a folder above it): a save there would say Saved while the file is no longer in the tree. */
 export async function writeBlob(id, bytes, name) {
+  const rec = await H().get(id);
+  if (rec && H().inTrash(rec, new Map((await H().listFolders()).map((f) => [f.id, f])))) throw new Error(t('code.toast.in_trash', { name: rec.name || name }));
   const out = await H().update(id, { blob: new Blob([bytes], { type: mimeFor(name) }) });
   if (!out) throw new Error('this file is no longer in Slop Drive');
   return out;

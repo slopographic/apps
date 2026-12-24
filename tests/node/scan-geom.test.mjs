@@ -123,3 +123,22 @@ test('a retake keeps the page\'s place and look; the document settings are clamp
   assert.equal(list.setDoc({ quality: 3 }).quality, 0.95);
   assert.equal(list.setDoc({ size: 'letter' }).size, 'letter');
 });
+test('Undo for the list: a removed page goes back at its place, and the looks from before Apply to all come back', () => {
+  const list = L.create();
+  const a = list.add({ n: 1 }, { name: 'a.jpg' }), b = list.add({ n: 2 }, { name: 'b.jpg' }), c = list.add({ n: 3 }, { name: 'c.jpg' });
+  list.set(b.id, { style: 'bw', brightness: 30 });
+  const before = list.looks();
+  list.applyAll(b.id);
+  assert.ok(list.all().every((p) => p.style === 'bw' && p.brightness === 30));
+  list.setLooks(before);
+  assert.deepEqual(list.all().map((p) => [p.style, p.brightness]), [['color', 0], ['bw', 30], ['color', 0]]);
+  const i = list.index(b.id);
+  list.remove(b.id);
+  assert.equal(list.insert(b, i), b);
+  assert.deepEqual(list.all().map((p) => p.name), ['a.jpg', 'b.jpg', 'c.jpg']);
+  assert.equal(list.current().id, b.id);
+  assert.equal(list.get(b.id).photo.n, 2);
+  assert.equal(list.insert(b, 0), null, 'a page already in the list is not added twice');
+  assert.equal(list.size(), 3);
+  assert.ok(a && c);
+});

@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'hex.app.empty_file': '{name} 是空的',
   'hex.app.drive_title': '在 Slop Hex 中開啟',
   'hex.app.saved': '已將 {name} 儲存到 Slop Drive',
+  'hex.app.save_failed': '無法儲存到 Slop Drive：{error}',
   'hex.app.downloaded': '已下載 {name}',
   'hex.app.select_first': '請先選取一些位元組',
   'hex.app.copy_max': '請選取最多 1 MB 才能複製',

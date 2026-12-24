@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'code.toast.no_cmds': 'Kommandona är inte inlästa',
   'code.toast.start_failed': 'Slop Code kunde inte starta: {error}',
   'code.toast.in_trash': '”{name}” ligger i papperskorgen',
+  'code.toast.in_trash_unsaved': '”{name}” ligger i papperskorgen. Använd Spara som för att behålla dina ändringar',
   'code.toast.restored': 'Återställde dina osparade ändringar',
   'code.toast.save_failed': 'Kunde inte spara: {error}',
   'code.toast.saved': 'Sparade i Slop Drive',

@@ -46,6 +46,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ocr.app.again_q': 'Relire le texte ?',
   'ocr.app.again_body': 'Le nouveau texte remplace celui de chaque page, et les corrections que vous avez faites sont perdues.',
   'ocr.app.again': 'Relire',
+  'ocr.app.clear_q': 'Effacer toutes les pages et leur texte ?',
+  'ocr.app.clear_body': 'Les pages, le texte lu à partir de celles-ci et les corrections que vous avez faites seront supprimés.',
   'ocr.app.making_pdf': 'Création du PDF recherchable…',
   'ocr.app.pdf_saved': 'PDF recherchable enregistré. Sa couche de texte est invisible ; elle sert à la recherche et à la copie.',
   'ocr.app.pdf_failed': 'Le PDF recherchable n’a pas pu être créé : {error}',

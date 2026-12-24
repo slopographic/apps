@@ -129,10 +129,12 @@
     const T = app.cur; if (!T) return;
     if (!app.driveId) return saveAs();
     const d = T.doc, n = T.version + 1, name = versionName(d.name, n);
-    let folderId;
+    let folderId, id;
     const prev = await SlopHub.get(app.driveId).catch(() => null);
     if (prev) folderId = prev.folderId;
-    const id = await SlopHub.put(d.toBlob(), { name, from: 'hex', folderId, meta: { versionOf: app.driveId, version: n } });
+    // a full copy of the file: storage may be full, and the person must hear that the version was not kept
+    try { id = await SlopHub.put(d.toBlob(), { name, from: 'hex', folderId, meta: { versionOf: app.driveId, version: n } }); }
+    catch (e) { SlopUI.toast(t('hex.app.save_failed', { error: (e && e.message) || String(e) })); return; }
     tabs().api().setDriveId(T, id);
     T.version = n; d.name = name; d.markSaved();
     tabs().changed(T);
@@ -145,7 +147,8 @@
     const T = app.cur; if (!T) return;
     const api = tabs().api(), prev = api.driveIdOf(T);
     api.setDriveId(T, null);
-    const id = await api.saveToDrive(T);
+    let id = null;
+    try { id = await api.saveToDrive(T); } catch (e) { SlopUI.toast(t('hex.app.save_failed', { error: (e && e.message) || String(e) })); }
     if (!id) { api.setDriveId(T, prev); return; }
     T.version = 1;
     refresh();

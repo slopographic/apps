@@ -12,6 +12,7 @@
   // Part 1 runs with no model: the outputs with fixed text, and the searchable PDF checked by pdf.js.
   // Part 2 loads ocr/index.html. With no model installed it checks the Get more prompt and that nothing downloads.
   // If the model is installed in this browser, it also reads a generated picture of text end to end.
+  // Covers: ocr/js/app.js, ocr/index.html, ocr/i18n/en/app.js, ocr/i18n/sv/app.js (Clear asks first; leaving asks while read text is unsaved)
   import { plainText, markdownText, docxFile, searchablePdf, jpegBytes, copyText } from '../../ocr/js/export.js';
   import { paragraphsOf, linesToText, pairBoxes, groupLines } from '../../ocr/js/layout.js';
   import { readZip, readText } from '../../shared/office/zip.js';
@@ -153,6 +154,31 @@
       [...dlg.querySelectorAll('button')].find((b) => b.textContent === 'Cancel').click();
       expect(doc().querySelector('.ai-dlg')).toBe(null);
       expect(await win().SlopAIManager.status('ppocr-v4')).toBe('needs-download');
+    });
+  });
+
+  describe('Clear and leaving the page', () => {
+    it('Clear asks before it drops read text; Cancel keeps it, and leaving asks until the text is saved', async () => {
+      await load();
+      const P = await waitFor(() => win().SlopOcrPage, { timeout: 10000 });
+      await waitFor(() => win().SlopGuard, { timeout: 5000 });
+      P.state.pages.push({ label: 'page.png', done: true, edited: true, text: 'Fixed by hand', lines: [] });
+      P.refresh();
+      expect(win().SlopGuard.hasUnsaved()).toBe(true);
+      // the open dialog only: one that was just cancelled stays in the page while it fades out
+      const button = (label) => [...doc().querySelectorAll('.sui-back:not(.sui-out) .sui-dlg .sui-btn')].find((b) => b.textContent.trim() === label);
+      doc().getElementById('clear').click();
+      await waitFor(() => button('Cancel'), { timeout: 3000 });
+      expect(doc().querySelector('.sui-back:not(.sui-out) .sui-dlg').textContent).toContain('Clear every page');
+      button('Cancel').click();
+      await sleep(50);
+      expect(P.state.pages.length).toBe(1);
+      await waitFor(() => !button('Cancel'), { timeout: 3000 });
+      doc().getElementById('clear').click();
+      await waitFor(() => button('Clear'), { timeout: 3000 });
+      button('Clear').click();
+      await waitFor(() => P.state.pages.length === 0, { timeout: 3000 });
+      expect(win().SlopGuard.hasUnsaved()).toBe(false);
     });
   });
 

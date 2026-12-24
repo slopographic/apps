@@ -27,7 +27,7 @@
       { id: 'scan.corners', title: t('scan.cmd.corners'), group: t('menu.edit'), keywords: ['crop', 'edges', 'perspective'], when: has, run: () => S.view.mode(S.view.mode() === 'corners' ? 'result' : 'corners') },
       { id: 'scan.turn-left', title: t('scan.cmd.turn_left'), group: t('menu.edit'), keys: ['['], keywords: ['rotate'], when: has, run: turn(-1) },
       { id: 'scan.turn-right', title: t('scan.cmd.turn_right'), group: t('menu.edit'), keys: [']'], keywords: ['rotate'], when: has, run: turn(1) },
-      { id: 'scan.remove', title: t('scan.cmd.remove'), group: t('menu.edit'), keywords: ['delete'], when: has, run: () => S.pages.remove(cur().id) },
+      { id: 'scan.remove', title: t('scan.cmd.remove'), group: t('menu.edit'), keywords: ['delete'], when: has, run: () => S.list.remove(cur().id) },
       ...S.filters.STYLES.map((s) => ({ id: 'scan.style.' + s, title: t('scan.cmd.style', { style: t('scan.style.' + s) }), group: t('scan.panel.style'), keywords: ['filter', 'look', s], when: has, run: () => S.pages.set(cur().id, { style: s }) })),
     ];
     C.register(list());

@@ -47,6 +47,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ocr.app.again_q': 'Read the text again?',
   'ocr.app.again_body': 'The new text replaces the text on every page, and the corrections you made are lost.',
   'ocr.app.again': 'Read again',
+  'ocr.app.clear_q': 'Clear every page and its text?',
+  'ocr.app.clear_body': 'The pages and the text read from them, with the corrections you made, are removed.',
   'ocr.app.making_pdf': 'Making the searchable PDF…',
   'ocr.app.pdf_saved': 'Searchable PDF saved. Its text layer is invisible; it is there for search and copy.',
   'ocr.app.pdf_failed': 'The searchable PDF could not be made: {error}',

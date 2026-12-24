@@ -1,6 +1,6 @@
 /* Slop Scan: the pages, in the order of the PDF. Each row: a thumbnail of the page as it will be, its number, and buttons
  * to move it up or down, take its photo again, or remove it (big enough for a finger). A tap on a row shows that page
- * (on a phone, over the list). Under the rows: Take photo and Add photos. Classic script; window.SlopScan.list: wire(), paint(). */
+ * (on a phone, over the list). Under the rows: Take photo and Add photos. Classic script; window.SlopScan.list: wire(), paint(), remove(id). */
 (function (g) {
   'use strict';
   const S = g.SlopScan, $ = (id) => document.getElementById(id);
@@ -37,7 +37,7 @@
       button('sc-up', t('scan.list.up'), '↑', () => S.pages.move(p.id, i - 1), i === 0),
       button('sc-down', t('scan.list.down'), '↓', () => S.pages.move(p.id, i + 1), i === n - 1),
       button('sc-retake', t('scan.list.retake'), '⟳', () => S.io.camera(p.id)),
-      button('sc-remove', t('scan.list.remove'), '✕', () => S.pages.remove(p.id)),
+      button('sc-remove', t('scan.list.remove'), '✕', () => remove(p.id)),
     );
     li.append(open, tools);
     return { li, thumb, p };
@@ -55,6 +55,13 @@
     };
     requestAnimationFrame(next);
   }
+  /** Removes a page; the toast's Undo puts the same page (its photo, corners and look) back where it was. */
+  function remove(id) {
+    const p = S.pages.get(id), i = S.pages.index(id);
+    if (!p || !S.pages.remove(id)) return false;
+    if (g.SlopUndo) g.SlopUndo.toast(t('scan.list.removed', { n: i + 1 }), () => S.pages.insert(p, i));
+    return true;
+  }
   function paint() {
     const all = S.pages.all(), cur = S.pages.current(), ol = $('sc-pages');
     const rows = all.map((p, i) => row(p, i, all.length, !!cur && cur.id === p.id));
@@ -69,5 +76,5 @@
     S.pages.on(() => { clearTimeout(timer); timer = setTimeout(paint, 60); });
     if (g.SlopI18n && g.SlopI18n.on) g.SlopI18n.on(paint);
   }
-  S.list = { wire, paint };
+  S.list = { wire, paint, remove };
 })(window);

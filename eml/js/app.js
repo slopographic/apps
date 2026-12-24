@@ -39,7 +39,15 @@
       const parts = X.split(bytes);
       if (!parts.length) throw new Error(t('eml.err.no_messages'));
       const stem = name.replace(/\.(mbox|mbx)$/i, '') || 'mailbox', w = String(parts.length).length;
-      parts.forEach((p, i) => { const d = add(p, stem + ' ' + String(i + 1).padStart(w, '0') + '.eml', { fromMbox: name }); if (!first) first = d; });
+      // every message is parsed here: a large mailbox yields to the page every 50, with a progress line, so it does not freeze
+      for (let i = 0; i < parts.length; i++) {
+        const d = add(parts[i], stem + ' ' + String(i + 1).padStart(w, '0') + '.eml', { fromMbox: name });
+        if (!first) first = d;
+        if (i % 50 === 49 && i + 1 < parts.length) {
+          if (window.SlopUI) window.SlopUI.toast(t('eml.app.reading', { n: i + 1, total: parts.length }), 4000);
+          await new Promise((r) => setTimeout(r, 0));
+        }
+      }
     } else {
       first = add(bytes, name, { pinned: opts.pin !== false });
     }
