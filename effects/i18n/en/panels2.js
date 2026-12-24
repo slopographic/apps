@@ -69,6 +69,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'effects.io.cannot_open': 'Cannot open: {why}',
   'effects.io.opened': 'Opened {name}',
   'effects.io.saved': 'Saved to Slop Drive',
+  'effects.io.save_failed': 'Could not save to Slop Drive: {msg}',
   'effects.io.save_to': 'Save “{name}” to Slop Drive',
   'effects.io.open_title': 'Open a Slop Effects project',
   'effects.undo.edit_layer': 'Edit layer',

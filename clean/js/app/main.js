@@ -61,9 +61,15 @@
   async function saveAll(only) {
     const ready = (only ? [only] : S.items).filter((x) => x.out);
     if (!ready.length) return UI().toast(t('clean.toast.nothing'));
-    const folderId = await H().pickFolder({ title: t('clean.dlg.save_title'), start: await H().appFolderId('clean') });
-    if (folderId === undefined) return;
-    for (const it of ready) await H().put(blobOf(it), { name: CL.io.copyName(it.name), from: 'clean', folderId });
+    let done = 0;
+    try {
+      const folderId = await H().pickFolder({ title: t('clean.dlg.save_title'), start: await H().appFolderId('clean') });
+      if (folderId === undefined) return;
+      for (const it of ready) { await H().put(blobOf(it), { name: CL.io.copyName(it.name), from: 'clean', folderId }); done++; }
+    } catch (e) {   // storage full or blocked: say so, with how many were written first
+      const msg = (e && e.message) || String(e);
+      return UI().toast(done ? t('clean.toast.save_partial', { done, n: ready.length, msg }) : t('clean.toast.save_failed', { msg }));
+    }
     UI().toast(t('clean.toast.saved_n', { n: ready.length }));
   }
   /** Overwrites the Drive file this picture was opened from. Asks first, and says it cannot be undone. */
@@ -72,7 +78,9 @@
     const ok = await UI().confirm(t('clean.dlg.replace_title'), t('clean.dlg.replace_body', { name: item.name }),
       t('clean.dlg.replace_ok'), { danger: true });
     if (!ok) return;
-    await H().update(item.driveId, { blob: blobOf(item), type: item.out.mime });
+    try { await H().update(item.driveId, { blob: blobOf(item), type: item.out.mime }); } catch (e) {
+      return UI().toast(t('clean.toast.replace_failed', { msg: (e && e.message) || String(e) }));
+    }
     item.blob = blobOf(item); item.bytes = item.out.bytes;
     item.findings = window.SlopClean.inspect(item.bytes).findings; item.size = item.bytes.length; item.out = null;
     UI().toast(t('clean.toast.replaced'));

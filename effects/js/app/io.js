@@ -96,7 +96,11 @@
       return true;
     }
 
-    async function saveDrive() {
+    /** Save to Slop Drive (Ctrl+S, File ▸ Save). A failure (storage full or blocked) is said in a toast, never thrown. */
+    function saveDrive() {
+      return writeDrive().catch((e) => toast(T('effects.io.save_failed', { msg: (e && e.message) || String(e) })));
+    }
+    async function writeDrive() {
       const doc = S.doc;
       const blob = new Blob([P().toFile(doc)], { type: 'application/json' });
       const name = fileName(doc);

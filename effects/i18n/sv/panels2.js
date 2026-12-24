@@ -69,6 +69,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'effects.io.cannot_open': 'Kan inte öppna: {why}',
   'effects.io.opened': 'Öppnade {name}',
   'effects.io.saved': 'Sparade i Slop Drive',
+  'effects.io.save_failed': 'Kunde inte spara i Slop Drive: {msg}',
   'effects.io.save_to': 'Spara ”{name}” i Slop Drive',
   'effects.io.open_title': 'Öppna ett Slop Effects-projekt',
   'effects.undo.edit_layer': 'Redigera lager',
