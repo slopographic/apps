@@ -39,6 +39,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'photoslop.core.step_move_layer': 'Sposta livello',
   'photoslop.core.no_layer_below': 'Non c’è un livello sotto con cui unire',
   'photoslop.core.show_before_merge': 'Mostra il livello prima di unirlo',
+  'photoslop.core.show_below_before_merge': 'Mostra il livello sottostante prima di unirci questo',
+  'photoslop.core.show_hidden_before_merge': 'Mostra i livelli nascosti prima di unirli',
   'photoslop.core.step_merge_down': 'Unisci con il livello sotto',
   'photoslop.core.step_merge_visible': 'Unisci livelli visibili',
   'photoslop.core.step_flatten': 'Appiattisci immagine',
