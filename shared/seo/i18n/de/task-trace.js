@@ -2,7 +2,7 @@
 window.SlopI18n && window.SlopI18n.add('de', {
   'seo.task.trace.png-to-svg.crumb': 'PNG zu SVG',
   'seo.task.trace.png-to-svg.title': 'PNG-zu-SVG-Konverter: Bild in Vektorpfade nachzeichnen, kostenlos',
-  'seo.task.trace.png-to-svg.description': 'Konvertiere ein PNG oder JPG im Browser in SVG: Schwarzweiß oder eine Ebene pro Farbe, glatte Kurven und scharfe Ecken, dann lade es herunter. Nichts wird hochgeladen.',
+  'seo.task.trace.png-to-svg.description': 'Wandle ein PNG oder JPG im Browser in SVG um: Schwarzweiß oder eine Ebene pro Farbe, glatte Kurven und scharfe Ecken, dann herunterladen. Ohne Upload.',
   'seo.task.trace.png-to-svg.h1': 'PNG oder JPG kostenlos im Browser in SVG umwandeln',
   'seo.task.trace.png-to-svg.lead': 'Slop Trace zeichnet Vektorpfade über die Formen eines Bildes, sodass es ohne Unschärfe auf jede Größe skaliert. Es läuft auf diesem Gerät: Das Bild wird nirgendwohin gesendet.',
   'seo.task.trace.png-to-svg.cta': 'Ein Bild umwandeln',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.task.trace.png-to-svg.faq.3.1': 'Nein. Das Bild wird im Browser auf diesem Gerät nachgezeichnet; nichts wird irgendwohin gesendet, und es gibt kein Konto.',
   'seo.task.trace.logo-to-vector.crumb': 'Logo zu Vektor',
   'seo.task.trace.logo-to-vector.title': 'Ein Logo in einen Vektor umwandeln: JPG- oder PNG-Logo zu SVG, kostenlos',
-  'seo.task.trace.logo-to-vector.description': 'Verwandle ein kleines JPG- oder PNG-Logo in einen sauberen, skalierbaren Vektor: seine Farben werden erkannt, der Hintergrund wird auf Wunsch entfernt, das SVG ist für Druck oder Web bereit.',
+  'seo.task.trace.logo-to-vector.description': 'Verwandle ein kleines JPG- oder PNG-Logo in einen skalierbaren Vektor: Farben erkannt, Hintergrund auf Wunsch entfernt, das SVG bereit für Druck oder Web.',
   'seo.task.trace.logo-to-vector.h1': 'Ein Logo in eine Vektordatei umwandeln',
   'seo.task.trace.logo-to-vector.lead': 'Ein als kleines JPG oder PNG gespeichertes Logo wird beim großen Drucken unscharf. Slop Trace findet seine Farben und zeichnet jede als glatte Vektorform neu, die du skalieren und bearbeiten kannst.',
   'seo.task.trace.logo-to-vector.cta': 'Ein Logo vektorisieren',

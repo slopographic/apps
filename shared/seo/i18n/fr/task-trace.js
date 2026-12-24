@@ -1,8 +1,8 @@
 /* Textes SEO, français : task-trace. Lu par tools/seo (shared/seo/i18n.mjs), jamais par une page. Règles : shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.trace.png-to-svg.crumb': 'PNG vers SVG',
-  'seo.task.trace.png-to-svg.title': 'Convertisseur PNG vers SVG : tracer une image en chemins vectoriels, gratuit',
-  'seo.task.trace.png-to-svg.description': 'Convertissez un PNG ou JPG en SVG dans le navigateur : noir et blanc ou une couche par couleur, courbes lisses et angles nets, puis téléchargez-le. Rien n’est envoyé.',
+  'seo.task.trace.png-to-svg.title': 'Convertisseur PNG vers SVG : une image en chemins vectoriels, gratuit',
+  'seo.task.trace.png-to-svg.description': 'Convertissez un PNG ou JPG en SVG : noir et blanc ou une couche par couleur, courbes lisses et angles nets, puis téléchargez-le. Rien n’est envoyé.',
   'seo.task.trace.png-to-svg.h1': 'Convertir un PNG ou JPG en SVG, gratuitement, dans le navigateur',
   'seo.task.trace.png-to-svg.lead': 'Slop Trace trace des chemins vectoriels sur les formes d’une image, qui s’agrandit sans flou. Tout se fait sur cet appareil : l’image n’est jamais envoyée.',
   'seo.task.trace.png-to-svg.cta': 'Convertir une image',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.trace.png-to-svg.faq.3.1': 'Non. L’image est tracée dans votre navigateur, sur cet appareil ; rien n’est envoyé et il n’y a pas de compte.',
   'seo.task.trace.logo-to-vector.crumb': 'Logo vers vecteur',
   'seo.task.trace.logo-to-vector.title': 'Transformer un logo en vecteur : logo JPG ou PNG vers SVG, gratuit',
-  'seo.task.trace.logo-to-vector.description': 'Transformez un petit logo JPG ou PNG en vecteur net et redimensionnable : ses couleurs sont trouvées, le fond retiré si vous le souhaitez, le SVG prêt pour l’impression ou le web.',
+  'seo.task.trace.logo-to-vector.description': 'Transformez un petit logo JPG ou PNG en vecteur redimensionnable : ses couleurs trouvées, le fond retiré au besoin, le SVG prêt pour l’impression ou le web.',
   'seo.task.trace.logo-to-vector.h1': 'Transformer un logo en fichier vectoriel',
   'seo.task.trace.logo-to-vector.lead': 'Un logo enregistré en petit JPG ou PNG devient flou une fois imprimé en grand. Slop Trace trouve ses couleurs et redessine chacune en forme vectorielle lisse que vous pouvez agrandir et modifier.',
   'seo.task.trace.logo-to-vector.cta': 'Vectoriser un logo',

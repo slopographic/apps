@@ -25,7 +25,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.landing.scan.title': 'Free document scanner in your browser: photo to PDF | Slop Scan',   // English until translated (Slop Scan)
   'seo.landing.scan.description': 'Free document scanner in your browser: take photos of pages, crop them automatically and download one PDF in black & white or colour. No app, no upload.',   // English until translated (Slop Scan)
   'seo.landing.trace.title': 'Безкоштовний конвертер зображення в SVG: PNG і JPG у вектор | Slop Trace',
-  'seo.landing.trace.description': 'Безкоштовний конвертер зображення в SVG у браузері: обведіть логотип, скан або піктограму в редаговані векторні шляхи, чорно-білі або кольорові. Без завантаження і реєстрації.',
+  'seo.landing.trace.description': 'Безкоштовний конвертер зображення в SVG у браузері: обведіть логотип, скан або іконку у векторні шляхи, чорно-білі чи кольорові. Без завантаження і реєстрації.',
   'seo.landing.html2pdf.title': 'Slop HTML to PDF: друк HTML-файлів з колонтитулом і QR-кодом | Slopographic',
   'seo.landing.html2pdf.description': 'Slop HTML to PDF друкує HTML-файл у PDF у вашому браузері з колонтитулом на кожній сторінці: назва, дата й QR-код. Нічого не вивантажується.',
   'seo.landing.clean.title': 'SlopClean: перегляд і видалення метаданих фото, як-от GPS | Slopographic',

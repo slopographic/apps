@@ -20,6 +20,7 @@
     ['3d', 'Slop 3D'], ['img3d', 'Slop Image to 3D'], ['effects', 'Slop Effects'], ['docs', 'Slop Docs'],
     ['slides', 'Slop Slides'], ['tables', 'Slop Tables'], ['label', 'Slop Label'], ['gallery', 'Slop Gallery'],
     ['hex', 'Slop Hex'], ['code', 'Slop Code'], ['fontcreator', 'Slop Font'], ['scan', 'Slop Scan'],
+    ['trace', 'Slop Trace'],
   ];
   const NAME = Object.fromEntries(TOURS);
   let loading = null;

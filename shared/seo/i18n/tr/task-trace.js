@@ -2,7 +2,7 @@
 window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.task.trace.png-to-svg.crumb': 'PNG’den SVG’ye',
   'seo.task.trace.png-to-svg.title': 'PNG’den SVG’ye dönüştürücü: bir resmi vektör yollarına izleyin, ücretsiz',
-  'seo.task.trace.png-to-svg.description': 'Bir PNG ya da JPG’yi tarayıcıda SVG’ye dönüştürün: siyah beyaz ya da renk başına bir katman, pürüzsüz eğriler ve keskin köşeler; sonra indirin. Hiçbir şey yüklenmez.',
+  'seo.task.trace.png-to-svg.description': 'Bir PNG ya da JPG’yi tarayıcıda SVG’ye dönüştürün: siyah beyaz ya da renk başına bir katman, pürüzsüz eğriler ve keskin köşeler; sonra indirin. Yükleme yok.',
   'seo.task.trace.png-to-svg.h1': 'PNG ya da JPG’yi tarayıcıda, ücretsiz olarak SVG’ye dönüştürün',
   'seo.task.trace.png-to-svg.lead': 'Slop Trace, bir resmin şekillerinin üzerine vektör yolları çizer; böylece bulanıklaşmadan her boyuta ölçeklenir. Bu cihazda çalışır: resim hiçbir yere gönderilmez.',
   'seo.task.trace.png-to-svg.cta': 'Bir resmi dönüştürün',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.task.trace.png-to-svg.faq.3.1': 'Hayır. Resim tarayıcınızda, bu cihazda izlenir; hiçbir yere bir şey gönderilmez ve hesap gerekmez.',
   'seo.task.trace.logo-to-vector.crumb': 'Logodan vektöre',
   'seo.task.trace.logo-to-vector.title': 'Bir logoyu vektöre dönüştürün: JPG ya da PNG logodan SVG’ye, ücretsiz',
-  'seo.task.trace.logo-to-vector.description': 'Küçük bir JPG ya da PNG logoyu ölçeklenebilir temiz bir vektöre dönüştürün: renkleri bulunur, isterseniz arka plan kaldırılır, SVG baskı ya da web için hazır olur.',
+  'seo.task.trace.logo-to-vector.description': 'Küçük bir JPG veya PNG logoyu ölçeklenebilir temiz bir vektöre dönüştürün: renkleri bulunur, isterseniz arka plan kaldırılır, SVG baskı veya web için hazır.',
   'seo.task.trace.logo-to-vector.h1': 'Bir logoyu vektör dosyasına dönüştürün',
   'seo.task.trace.logo-to-vector.lead': 'Küçük bir JPG ya da PNG olarak kaydedilen logo, büyük basıldığında bulanıklaşır. Slop Trace renklerini bulur ve her birini ölçeklenebilir, düzenlenebilir pürüzsüz bir şekil olarak yeniden çizer.',
   'seo.task.trace.logo-to-vector.cta': 'Bir logoyu vektörleştirin',

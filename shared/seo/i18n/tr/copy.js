@@ -19,7 +19,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.scan.title': 'Slop Scan: turn photos of pages into a clean PDF | Slopographic',   // English until translated (Slop Scan)
   'seo.app.scan.description': 'Photograph pages with your phone and get one clean PDF: edges found, pages made flat, shadows removed, in black & white or colour. Nothing is uploaded.',   // English until translated (Slop Scan)
   'seo.app.trace.title': 'Slop Trace: tarayıcıda resimleri SVG vektörlerine dönüştürün | Slopographic',
-  'seo.app.trace.description': 'Logoları, taramaları ve simgeleri temiz SVG’ye izleyin: siyah beyaz ya da renk başına bir katman, pürüzsüz eğriler ve keskin köşeler. Ücretsiz, ve hiçbir şey yüklenmez.',
+  'seo.app.trace.description': 'Logoları, taramaları ve simgeleri temiz SVG’ye izleyin: siyah beyaz ya da renk başına bir katman, pürüzsüz eğriler ve keskin köşeler. Ücretsiz, yükleme yok.',
   'seo.app.reports.title': 'Slop Reports: aylık kâr, ödenmemiş faturalar ve CRM | Slopographic',
   'seo.app.reports.description': 'Kendi defterlerinizden raporlar: aylık kâr ve nakit akışı, üç aylık satış vergisi, ödenmemiş faturalar, tedarikçi harcamaları. Salt okunur, CSV dışa aktarma.',
   'seo.app.html2pdf.title': 'Slop HTML’den PDF\'ye: üstbilgili ve QR kodlu yazdırma | Slopographic',

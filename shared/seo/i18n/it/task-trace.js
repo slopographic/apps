@@ -1,7 +1,7 @@
 /* Testi SEO, italiano: task-trace. Letto da tools/seo (shared/seo/i18n.mjs), mai da una pagina. Regole: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('it', {
   'seo.task.trace.png-to-svg.crumb': 'PNG in SVG',
-  'seo.task.trace.png-to-svg.title': 'Convertitore da PNG a SVG: traccia un’immagine in percorsi vettoriali, gratis',
+  'seo.task.trace.png-to-svg.title': 'Convertitore da PNG a SVG: un’immagine in percorsi vettoriali, gratis',
   'seo.task.trace.png-to-svg.description': 'Converti un PNG o JPG in SVG nel browser: bianco e nero o un livello per colore, curve morbide e angoli netti, poi scaricalo. Nulla viene caricato.',
   'seo.task.trace.png-to-svg.h1': 'Converti un PNG o JPG in SVG, gratis, nel browser',
   'seo.task.trace.png-to-svg.lead': 'Slop Trace disegna percorsi vettoriali sulle forme di un’immagine, così si ridimensiona senza sfocarsi. Funziona su questo dispositivo: l’immagine non viene mai inviata.',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.task.trace.png-to-svg.faq.3.1': 'No. L’immagine viene tracciata nel browser, su questo dispositivo; non viene inviato nulla e non c’è un account.',
   'seo.task.trace.logo-to-vector.crumb': 'Logo in vettoriale',
   'seo.task.trace.logo-to-vector.title': 'Trasforma un logo in vettoriale: logo JPG o PNG in SVG, gratis',
-  'seo.task.trace.logo-to-vector.description': 'Trasforma un piccolo logo JPG o PNG in un vettore pulito e scalabile: i suoi colori vengono trovati, lo sfondo rimosso se lo vuoi, e l’SVG è pronto per la stampa o il web.',
+  'seo.task.trace.logo-to-vector.description': 'Trasforma un piccolo logo JPG o PNG in un vettore pulito e scalabile: colori trovati, sfondo rimosso se vuoi e l’SVG pronto per la stampa o il web.',
   'seo.task.trace.logo-to-vector.h1': 'Trasforma un logo in un file vettoriale',
   'seo.task.trace.logo-to-vector.lead': 'Un logo salvato come JPG o PNG piccolo si sfoca quando viene stampato in grande. Slop Trace trova i suoi colori e ridisegna ciascuno come forma vettoriale liscia che puoi ridimensionare e modificare.',
   'seo.task.trace.logo-to-vector.cta': 'Vettorializza un logo',

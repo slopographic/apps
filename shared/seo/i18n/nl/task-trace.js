@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.task.trace.png-to-svg.faq.3.1': 'Nee. De afbeelding wordt in je browser op dit apparaat omgezet; er wordt niets naartoe gestuurd en er is geen account.',
   'seo.task.trace.logo-to-vector.crumb': 'Logo naar vector',
   'seo.task.trace.logo-to-vector.title': 'Een logo omzetten naar vector: JPG- of PNG-logo naar SVG, gratis',
-  'seo.task.trace.logo-to-vector.description': 'Zet een klein JPG- of PNG-logo om in een strakke, schaalbare vector: de kleuren worden gevonden, de achtergrond verwijderd als je wilt, en het SVG is klaar voor druk of web.',
+  'seo.task.trace.logo-to-vector.description': 'Zet een klein JPG- of PNG-logo om in een strakke, schaalbare vector: kleuren gevonden, achtergrond verwijderd als je wilt, het SVG klaar voor druk of web.',
   'seo.task.trace.logo-to-vector.h1': 'Zet een logo om in een vectorbestand',
   'seo.task.trace.logo-to-vector.lead': 'Een logo dat als klein JPG of PNG is opgeslagen wordt wazig als het groot wordt afgedrukt. Slop Trace vindt de kleuren en tekent elke kleur opnieuw als gladde vormen die je kunt schalen en bewerken.',
   'seo.task.trace.logo-to-vector.cta': 'Een logo vectoriseren',

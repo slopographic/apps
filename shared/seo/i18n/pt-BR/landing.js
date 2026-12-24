@@ -25,7 +25,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.landing.scan.title': 'Free document scanner in your browser: photo to PDF | Slop Scan',   // English until translated (Slop Scan)
   'seo.landing.scan.description': 'Free document scanner in your browser: take photos of pages, crop them automatically and download one PDF in black & white or colour. No app, no upload.',   // English until translated (Slop Scan)
   'seo.landing.trace.title': 'Conversor gratuito de imagem para SVG: PNG e JPG para vetor | Slop Trace',
-  'seo.landing.trace.description': 'Conversor gratuito de imagem para SVG no navegador: converta um logotipo, uma digitalização ou um ícone em caminhos vetoriais editáveis, em preto e branco ou em cores. Sem envio e sem cadastro.',
+  'seo.landing.trace.description': 'Conversor gratuito de imagem para SVG no navegador: um logotipo, digitalização ou ícone em caminhos vetoriais editáveis, em preto e branco ou cores. Sem envio.',
   'seo.landing.html2pdf.title': 'Slop HTML to PDF: imprima arquivos HTML com cabeçalho e QR | Slopographic',
   'seo.landing.html2pdf.description': 'O Slop HTML to PDF imprime um arquivo HTML em PDF no navegador, com um cabeçalho em cada página mostrando nome, data e QR code. Nada é enviado.',
   'seo.landing.clean.title': 'SlopClean: veja e remova metadados de fotos, como o GPS | Slopographic',

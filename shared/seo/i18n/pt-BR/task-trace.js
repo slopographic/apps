@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.task.trace.png-to-svg.faq.3.1': 'Não. A imagem é traçada no seu navegador, neste dispositivo; nada é enviado para lugar nenhum e não há conta.',
   'seo.task.trace.logo-to-vector.crumb': 'Logotipo para vetor',
   'seo.task.trace.logo-to-vector.title': 'Transforme um logotipo em vetor: logotipo JPG ou PNG para SVG, grátis',
-  'seo.task.trace.logo-to-vector.description': 'Transforme um logotipo pequeno em JPG ou PNG em um vetor limpo e escalável: suas cores são encontradas, o fundo removido se quiser, e o SVG fica pronto para impressão ou web.',
+  'seo.task.trace.logo-to-vector.description': 'Transforme um logotipo pequeno em JPG ou PNG em um vetor limpo e escalável: cores encontradas, fundo removido se quiser e o SVG pronto para impressão ou web.',
   'seo.task.trace.logo-to-vector.h1': 'Transforme um logotipo em um arquivo vetorial',
   'seo.task.trace.logo-to-vector.lead': 'Um logotipo salvo como JPG ou PNG pequeno fica borrado quando impresso em tamanho grande. O Slop Trace encontra as cores dele e desenha cada uma de novo como forma vetorial suave, que você pode escalar e editar.',
   'seo.task.trace.logo-to-vector.cta': 'Vetorizar um logotipo',

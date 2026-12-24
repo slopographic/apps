@@ -1,7 +1,7 @@
 /* Textos SEO, español: task-trace. Lo lee tools/seo (shared/seo/i18n.mjs), nunca una página. Reglas: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('es', {
   'seo.task.trace.png-to-svg.crumb': 'PNG a SVG',
-  'seo.task.trace.png-to-svg.title': 'Convertidor de PNG a SVG: traza una imagen en trayectorias vectoriales, gratis',
+  'seo.task.trace.png-to-svg.title': 'Convertidor de PNG a SVG: una imagen en trayectorias vectoriales, gratis',
   'seo.task.trace.png-to-svg.description': 'Convierte un PNG o JPG a SVG en el navegador: blanco y negro o una capa por color, curvas suaves y esquinas nítidas, y luego descárgalo. No se sube nada.',
   'seo.task.trace.png-to-svg.h1': 'Convierte un PNG o JPG a SVG, gratis, en el navegador',
   'seo.task.trace.png-to-svg.lead': 'Slop Trace dibuja trayectorias vectoriales sobre las formas de una imagen, así que escala a cualquier tamaño sin difuminarse. Funciona en este dispositivo: la imagen nunca se envía.',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.task.trace.png-to-svg.faq.3.1': 'No. La imagen se traza en tu navegador, en este dispositivo; no se envía nada a ningún sitio y no hay cuenta.',
   'seo.task.trace.logo-to-vector.crumb': 'Logotipo a vector',
   'seo.task.trace.logo-to-vector.title': 'Convierte un logotipo en vector: logotipo JPG o PNG a SVG, gratis',
-  'seo.task.trace.logo-to-vector.description': 'Convierte un logotipo pequeño en JPG o PNG en un vector limpio y escalable: se encuentran sus colores, se quita el fondo si lo deseas, y el SVG queda listo para imprimir o la web.',
+  'seo.task.trace.logo-to-vector.description': 'Convierte un logotipo JPG o PNG pequeño en un vector limpio y escalable: con sus colores, sin fondo si lo deseas y el SVG listo para imprimir o la web.',
   'seo.task.trace.logo-to-vector.h1': 'Convierte un logotipo en un archivo vectorial',
   'seo.task.trace.logo-to-vector.lead': 'Un logotipo guardado como JPG o PNG pequeño se difumina al imprimirlo grande. Slop Trace encuentra sus colores y dibuja cada uno de nuevo como una forma vectorial suave que puedes escalar y editar.',
   'seo.task.trace.logo-to-vector.cta': 'Vectorizar un logotipo',

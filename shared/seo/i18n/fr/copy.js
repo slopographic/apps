@@ -18,7 +18,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.app.ocr.description': 'Lisez le texte de photos et de PDF numérisés sur votre appareil. Corrigez-le, puis enregistrez-le en TXT, Markdown, Word ou PDF consultable. Rien n’est envoyé.',
   'seo.app.scan.title': 'Slop Scan: turn photos of pages into a clean PDF | Slopographic',   // English until translated (Slop Scan)
   'seo.app.scan.description': 'Photograph pages with your phone and get one clean PDF: edges found, pages made flat, shadows removed, in black & white or colour. Nothing is uploaded.',   // English until translated (Slop Scan)
-  'seo.app.trace.title': 'Slop Trace : convertir des images en vecteurs SVG dans le navigateur | Slopographic',
+  'seo.app.trace.title': 'Slop Trace : images en vecteurs SVG dans le navigateur | Slopographic',
   'seo.app.trace.description': 'Tracez logos, scans et icônes en SVG propre : noir et blanc ou une couche par couleur, courbes lisses et angles nets. Gratuit, et rien n’est envoyé.',
   'seo.app.reports.title': 'Slop Reports : bénéfice par mois, factures impayées et CRM | Slopographic',
   'seo.app.reports.description': 'Rapports tirés de vos comptes : bénéfice et trésorerie par mois, taxe de vente par trimestre, factures impayées. Lecture seule, export CSV.',
