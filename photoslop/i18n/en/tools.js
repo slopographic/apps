@@ -110,4 +110,9 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.tool.step_edit_shape': 'Edit Shape',
   'photoslop.tool.rasterized_fill': 'Fill layer rasterized',
   'photoslop.tool.crop_hint': '{w} × {h} px · Enter to crop',
+  'photoslop.tool.tf_mode': 'Mode',
+  'photoslop.tool.tf_free': 'Free',
+  'photoslop.tool.tf_skew': 'Skew',
+  'photoslop.tool.tf_distort': 'Distort',
+  'photoslop.tool.tf_perspective': 'Perspective',
 });

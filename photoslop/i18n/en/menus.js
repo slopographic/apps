@@ -177,4 +177,6 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.menu.undo_load_selection': 'Load Selection',
   'photoslop.menu.solid_color_dots': 'Solid Color…',
   'photoslop.menu.outline_dots': 'Outline…',
+  'photoslop.menu.skew': 'Skew',
+  'photoslop.menu.perspective': 'Perspective',
 });
