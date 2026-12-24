@@ -51,7 +51,7 @@ Shared code (shell/, shared/) still has 3088 hard-coded strings; most belong to 
 | 21 | Reel Remix | remix | 336 | 221 | 115 | 0 of 29 |
 | 22 | Slop Code | code | 335 | 277 | 58 | 0 of 29 |
 | 23 | Slop Inventory | inventory | 299 | 294 | 5 | 0 of 29 |
-| 24 | Slop Ledger | ledger | 275 | 272 | 3 | 0 of 29 |
+| 24 | Slop Ledger | ledger | 281 | 278 | 3 | 0 of 29 |
 | 25 | Slop Resize | resize | 275 | 202 | 73 | 0 of 29 |
 | 26 | Slop Invoices | invoices | 259 | 259 | 0 | 17 of 29 |
 | 27 | Slop Paint Classic | paint-classic | 257 | 228 | 29 | 0 of 29 |
@@ -89,13 +89,13 @@ Shared code (shell/, shared/) still has 3088 hard-coded strings; most belong to 
 | 59 | Slop Quotes | quotes | 104 | 104 | 0 | 17 of 29 |
 | 60 | Slopculator | calculator | 94 | 79 | 15 | 0 of 29 |
 | 61 | Slop HTML to PDF | html2pdf | 85 | 49 | 36 | 0 of 29 |
-| 62 | Slop Photo Sorter | sorter | 75 | 48 | 27 | 0 of 29 |
-| 63 | Serial counter | serials | 71 | 47 | 24 | 0 of 29 |
+| 62 | Serial counter | serials | 75 | 52 | 23 | 0 of 29 |
+| 63 | Slop Photo Sorter | sorter | 75 | 48 | 27 | 0 of 29 |
 | 64 | Slop Reminders | reminders | 44 | 44 | 0 | 17 of 29 |
 | 65 | Checksum | checksum | 42 | 25 | 17 | 0 of 29 |
 | 66 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 22804 strings in 66 apps.
+Total: 22814 strings in 66 apps.
 
 ## Apps with tables, per language
 
@@ -162,8 +162,8 @@ Total: 22804 strings in 66 apps.
 | quotes | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | calculator | 84% | 84% | 84% | 84% | 84% | 84% | 84% | 84% | 84% | 84% | 84% | 84% | 0% | 84% | 84% | 84% | 84% | 84% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | html2pdf | 57% | 57% | 57% | 57% | 57% | 57% | 57% | 57% | 57% | 57% | 57% | 57% | 0% | 57% | 57% | 57% | 57% | 57% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| serials | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 0% | 69% | 69% | 69% | 69% | 69% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | sorter | 64% | 64% | 64% | 64% | 64% | 64% | 64% | 64% | 64% | 64% | 64% | 64% | 0% | 64% | 64% | 64% | 64% | 64% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| serials | 66% | 66% | 66% | 66% | 66% | 66% | 66% | 66% | 66% | 66% | 66% | 66% | 0% | 66% | 66% | 66% | 66% | 66% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | reminders | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | checksum | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 0% | 59% | 59% | 59% | 59% | 59% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | privacy | 80% | 0% | 0% | 0% | 0% | 0% | 0% | 80% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
