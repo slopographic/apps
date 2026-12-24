@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.qr.title': 'QRコード作成ツール', 'seo.reg.qr.tagline': 'リンク、Wi-Fi、連絡先などのQRコード。アップロードはありません。', 'seo.mq.qr': 'QRコード作成ツール',
   'seo.reg.colors.title': 'カラーピッカー、パレット作成、コントラスト確認', 'seo.reg.colors.tagline': '写真から色を選び、パレットを作り、コントラストを確認します。アップロードはありません。', 'seo.mq.colors': 'カラーピッカー、パレット作成、コントラスト確認',
   'seo.reg.fontcreator.title': 'フォント作成ツール', 'seo.reg.fontcreator.tagline': '自分のフォントを作ります。描く、手書きをトレースする、フォントを編集するに対応。アップロードはありません。', 'seo.mq.fontcreator': 'フォント作成ツール',
+  'seo.reg.diagram.title': '図とフローチャートのエディタ', 'seo.reg.diagram.tagline': 'フローチャートと図を、描画するか Mermaid のテキストで書けます。アップロードはありません。', 'seo.mq.diagram': '図とフローチャートのエディタ',
   'seo.reg.workflows.title': 'アプリをまたぐ一括処理ワークフロー', 'seo.reg.workflows.tagline': 'アプリをつなげて、大量のファイルを1つのワークフローで処理します。アップロードはありません。', 'seo.mq.workflows': 'アプリをまたぐ一括処理ワークフロー',
   'seo.reg.convert.title': 'ファイル変換ツール', 'seo.reg.convert.tagline': '画像、PDF、データ、テキストを、端末上で変換します。', 'seo.mq.convert': 'ファイル変換ツール',
   'seo.reg.calculator.title': '計算テープ付きの電卓', 'seo.reg.calculator.tagline': '計算テープ、単位、通貨、日付と時刻に対応した電卓です。アップロードはありません。', 'seo.mq.calculator': '計算テープ付きの電卓',

@@ -1,8 +1,8 @@
 /* SEO copy, українська: task-diagram. Перекладено з shared/seo/i18n/en/task-diagram.js. Правила: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.task.diagram.flowchart-maker.crumb': 'Безкоштовний редактор блок-схем',
-  'seo.task.diagram.flowchart-maker.title': 'Безкоштовний редактор блок-схем онлайн: без реєстрації, нічого не завантажується',
-  'seo.task.diagram.flowchart-maker.description': 'Створіть блок-схему в браузері: блоки, рішення та з’єднання, що тримаються на місці й обходять блоки, потім завантажте її в SVG або PNG. Безкоштовно, без облікового запису.',
+  'seo.task.diagram.flowchart-maker.title': 'Безкоштовний редактор блок-схем: без реєстрації, нічого не завантажується',
+  'seo.task.diagram.flowchart-maker.description': 'Створіть блок-схему в браузері: блоки, рішення та з’єднання, що тримаються й обходять блоки, потім завантажте в SVG або PNG. Безкоштовно, без реєстрації.',
   'seo.task.diagram.flowchart-maker.h1': 'Створіть блок-схему безкоштовно, у браузері',
   'seo.task.diagram.flowchart-maker.lead': 'Slop Diagram малює блок-схеми так, як ви їх уявляєте: додайте блок, з’єднайте з ним наступний, і з’єднання слідують за блоками, коли ви їх пересуваєте. Нічого не треба встановлювати, і ніщо не покидає ваш пристрій.',
   'seo.task.diagram.flowchart-maker.cta': 'Почати блок-схему',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.task.diagram.flowchart-maker.faq.3.1': 'Ні. Діаграма малюється, зберігається й експортується у вашому браузері; ніщо нікуди не надсилається.',
   'seo.task.diagram.mermaid-editor.crumb': 'Редактор блок-схем Mermaid',
   'seo.task.diagram.mermaid-editor.title': 'Редактор блок-схем Mermaid: введіть текст, побачте діаграму',
-  'seo.task.diagram.mermaid-editor.description': 'Напишіть блок-схему Mermaid і дивіться, як вона малюється поруч із текстом; потім пересувайте блоки вручну, і текст слідує за змінами. Експорт у SVG або PNG. У браузері, без завантаження.',
+  'seo.task.diagram.mermaid-editor.description': 'Напишіть блок-схему Mermaid і дивіться, як малюється біля тексту; рухайте блоки вручну, текст слідує. Експорт SVG або PNG. У браузері, без завантаження.',
   'seo.task.diagram.mermaid-editor.h1': 'Редагуйте блок-схему Mermaid як текст і як малюнок',
   'seo.task.diagram.mermaid-editor.lead': 'Slop Diagram читає й записує текст блок-схем Mermaid в обидва боки: введіть текст, і малюнок слідує за ним; змініть малюнок, і текст буде записано заново. Вставте текст у README або вікі, коли закінчите.',
   'seo.task.diagram.mermaid-editor.cta': 'Відкрити текстовий режим',
@@ -40,7 +40,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.task.diagram.mermaid-editor.faq.3.1': 'Ні. Текст читається і малюється в браузері власним кодом Slop Diagram.',
   'seo.task.diagram.flowchart-to-png.crumb': 'Блок-схема в PNG або SVG',
   'seo.task.diagram.flowchart-to-png.title': 'Збережіть блок-схему як PNG або SVG, чітку, на білому чи прозорому тлі',
-  'seo.task.diagram.flowchart-to-png.description': 'Експортуйте блок-схему в чіткий PNG у 1×, 2× або 3× чи в масштабований SVG, на білому або прозорому тлі. Обидва відкриваються знову для редагування. Безкоштовно, у браузері.',
+  'seo.task.diagram.flowchart-to-png.description': 'Експортуйте блок-схему в чіткий PNG у 1×, 2× або 3× чи SVG, на білому або прозорому тлі. Обидва відкриваються для редагування. Безкоштовно, у браузері.',
   'seo.task.diagram.flowchart-to-png.h1': 'Експортуйте блок-схему в PNG або SVG',
   'seo.task.diagram.flowchart-to-png.lead': 'Slop Diagram експортує всю діаграму, обрізану по блоках, світлими кольорами, які добре друкуються, і зберігає діаграму всередині файла, щоб її можна було відкрити й змінити знову.',
   'seo.task.diagram.flowchart-to-png.cta': 'Створити блок-схему',

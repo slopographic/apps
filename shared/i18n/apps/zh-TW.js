@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.qr.title': 'QR Code 產生器', 'seo.reg.qr.tagline': '為連結、Wi-Fi、聯絡人等製作 QR Code。不會上傳任何內容。', 'seo.mq.qr': 'QR Code 產生器',
   'seo.reg.colors.title': '顏色選取器、調色盤產生器與對比檢查工具', 'seo.reg.colors.tagline': '從圖片取色、製作調色盤並檢查對比。不會上傳任何內容。', 'seo.mq.colors': '顏色選取器、調色盤產生器與對比檢查工具',
   'seo.reg.fontcreator.title': '字型製作工具', 'seo.reg.fontcreator.tagline': '製作您自己的字型：繪製、描摹手寫字或編輯字型。不會上傳任何內容。', 'seo.mq.fontcreator': '字型製作工具',
+  'seo.reg.diagram.title': '圖表與流程圖編輯器', 'seo.reg.diagram.tagline': '流程圖和圖表，可以繪製，也可以用 Mermaid 文字撰寫。不上傳任何內容。', 'seo.mq.diagram': '圖表與流程圖編輯器',
   'seo.reg.workflows.title': '跨應用程式的批次工作流程', 'seo.reg.workflows.tagline': '將多款應用程式串成一條工作流程，處理一批檔案。不會上傳任何內容。', 'seo.mq.workflows': '跨應用程式的批次工作流程',
   'seo.reg.convert.title': '檔案轉換器', 'seo.reg.convert.tagline': '圖片、PDF、資料與文字，在您的裝置上轉換。', 'seo.mq.convert': '檔案轉換器',
   'seo.reg.calculator.title': '附紙帶的計算機', 'seo.reg.calculator.tagline': '附紙帶、單位、貨幣、日期與時間的計算機。不會上傳任何內容。', 'seo.mq.calculator': '附紙帶的計算機',

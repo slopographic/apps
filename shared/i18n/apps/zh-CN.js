@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.reg.qr.title': '二维码生成器', 'seo.reg.qr.tagline': '用于链接、Wi-Fi、联系人等的二维码。不上传任何内容。', 'seo.mq.qr': '二维码生成器',
   'seo.reg.colors.title': '取色器、调色板生成器和对比度检查工具', 'seo.reg.colors.tagline': '从图片中取色，制作调色板并检查对比度。不上传任何内容。', 'seo.mq.colors': '取色器、调色板生成器和对比度检查工具',
   'seo.reg.fontcreator.title': '字体制作工具', 'seo.reg.fontcreator.tagline': '制作你自己的字体：绘制、描摹手写字迹或编辑字体。不上传任何内容。', 'seo.mq.fontcreator': '字体制作工具',
+  'seo.reg.diagram.title': '图表与流程图编辑器', 'seo.reg.diagram.tagline': '流程图和图表，可以绘制，也可以用 Mermaid 文本编写。不上传任何内容。', 'seo.mq.diagram': '图表与流程图编辑器',
   'seo.reg.workflows.title': '跨应用的批量工作流', 'seo.reg.workflows.tagline': '把多个应用串成一个工作流，用于处理一批文件。不上传任何内容。', 'seo.mq.workflows': '跨应用的批量工作流',
   'seo.reg.convert.title': '文件转换器', 'seo.reg.convert.tagline': '图片、PDF、数据和文本，在你的设备上转换。', 'seo.mq.convert': '文件转换器',
   'seo.reg.calculator.title': '带纸带的计算器', 'seo.reg.calculator.tagline': '带纸带、单位、货币、日期和时间的计算器。不上传任何内容。', 'seo.mq.calculator': '带纸带的计算器',

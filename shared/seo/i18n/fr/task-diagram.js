@@ -1,8 +1,8 @@
 /* SEO copy, français : task-diagram. Traduit de shared/seo/i18n/en/task-diagram.js. Règles : shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.diagram.flowchart-maker.crumb': 'Créateur d’organigrammes gratuit',
-  'seo.task.diagram.flowchart-maker.title': 'Créateur d’organigrammes gratuit en ligne : sans inscription, rien n’est envoyé',
-  'seo.task.diagram.flowchart-maker.description': 'Créez un organigramme dans votre navigateur : blocs, décisions et liens qui restent attachés et contournent les blocs, puis téléchargez-le en SVG ou PNG. Gratuit, sans compte.',
+  'seo.task.diagram.flowchart-maker.title': 'Créateur d’organigrammes gratuit : sans inscription, rien n’est envoyé',
+  'seo.task.diagram.flowchart-maker.description': 'Créez un organigramme dans le navigateur : blocs, décisions et liens attachés qui les contournent, puis téléchargez-le en SVG ou PNG. Gratuit, sans compte.',
   'seo.task.diagram.flowchart-maker.h1': 'Créer un organigramme, gratuitement, dans votre navigateur',
   'seo.task.diagram.flowchart-maker.lead': 'Slop Diagram dessine les organigrammes comme vous les pensez : ajoutez un bloc, reliez-y le suivant, et les liens suivent quand vous déplacez les choses. Rien à installer, et rien ne quitte votre appareil.',
   'seo.task.diagram.flowchart-maker.cta': 'Commencer un organigramme',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.diagram.flowchart-maker.faq.3.1': 'Non. Le diagramme est dessiné, enregistré et exporté dans votre navigateur ; rien n’est envoyé nulle part.',
   'seo.task.diagram.mermaid-editor.crumb': 'Éditeur d’organigrammes Mermaid',
   'seo.task.diagram.mermaid-editor.title': 'Éditeur d’organigrammes Mermaid : tapez le texte, voyez le diagramme',
-  'seo.task.diagram.mermaid-editor.description': 'Écrivez un organigramme Mermaid et regardez-le se dessiner à côté du texte ; déplacez ensuite les blocs à la main et le texte suit. Exportez en SVG ou PNG. Dans votre navigateur, sans envoi.',
+  'seo.task.diagram.mermaid-editor.description': 'Écrivez un organigramme Mermaid et voyez-le se tracer près du texte ; glissez les blocs, le texte suit. Exportez SVG ou PNG. Dans le navigateur, sans envoi.',
   'seo.task.diagram.mermaid-editor.h1': 'Modifier un organigramme Mermaid en texte et en dessin',
   'seo.task.diagram.mermaid-editor.lead': 'Slop Diagram lit et écrit le texte des organigrammes Mermaid dans les deux sens : tapez le texte et le dessin suit, modifiez le dessin et le texte est réécrit. Collez le texte dans un README ou un wiki une fois terminé.',
   'seo.task.diagram.mermaid-editor.cta': 'Ouvrir le mode texte',
@@ -40,7 +40,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.diagram.mermaid-editor.faq.3.1': 'Non. Le texte est lu et dessiné dans votre navigateur par le propre code de Slop Diagram.',
   'seo.task.diagram.flowchart-to-png.crumb': 'Organigramme en PNG ou SVG',
   'seo.task.diagram.flowchart-to-png.title': 'Enregistrer un organigramme en PNG ou SVG, net, sur blanc ou transparent',
-  'seo.task.diagram.flowchart-to-png.description': 'Exportez un organigramme en PNG net en 1×, 2× ou 3×, ou en SVG redimensionnable, sur blanc ou transparent. Les deux se rouvrent pour être modifiés. Gratuit, dans votre navigateur.',
+  'seo.task.diagram.flowchart-to-png.description': 'Exportez un organigramme en PNG net en 1×, 2× ou 3×, ou en SVG, sur blanc ou transparent. Les deux se rouvrent à modifier. Gratuit, dans le navigateur.',
   'seo.task.diagram.flowchart-to-png.h1': 'Exporter un organigramme en PNG ou SVG',
   'seo.task.diagram.flowchart-to-png.lead': 'Slop Diagram exporte tout le diagramme, recadré sur ses blocs, dans des couleurs claires qui s’impriment bien, et garde le diagramme dans le fichier pour que vous puissiez le rouvrir et le modifier.',
   'seo.task.diagram.flowchart-to-png.cta': 'Créer un organigramme',

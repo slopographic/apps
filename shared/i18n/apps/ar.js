@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.qr.title': 'مولّد رموز QR', 'seo.reg.qr.tagline': 'رموز QR للروابط وWi-Fi وجهات الاتصال وغيرها. لا يُرفع أي شيء.', 'seo.mq.qr': 'مولّد رموز QR',
   'seo.reg.colors.title': 'منتقي ألوان ومولّد لوحات وفاحص تباين', 'seo.reg.colors.tagline': 'التقط ألواناً من الصور، وأنشئ لوحات، وافحص التباين. لا يُرفع أي شيء.', 'seo.mq.colors': 'منتقي ألوان ومولّد لوحات وفاحص تباين',
   'seo.reg.fontcreator.title': 'صانع الخطوط', 'seo.reg.fontcreator.tagline': 'أنشئ خطك الخاص: ارسمه، أو تتبّع خطك اليدوي، أو حرّر خطاً. لا يُرفع أي شيء.', 'seo.mq.fontcreator': 'صانع الخطوط',
+  'seo.reg.diagram.title': 'محرر المخططات ومخططات التدفق', 'seo.reg.diagram.tagline': 'مخططات التدفق والمخططات، مرسومة أو مكتوبة كنص Mermaid. لا يُرفع أي شيء.', 'seo.mq.diagram': 'محرر المخططات ومخططات التدفق',
   'seo.reg.workflows.title': 'سير عمل دفعي عبر التطبيقات', 'seo.reg.workflows.tagline': 'اربط التطبيقات في سير عمل واحد لدفعة من الملفات. لا يُرفع أي شيء.', 'seo.mq.workflows': 'سير عمل دفعي عبر التطبيقات',
   'seo.reg.convert.title': 'محوّل الملفات', 'seo.reg.convert.tagline': 'صور وPDF وبيانات ونصوص، تُحوَّل على جهازك.', 'seo.mq.convert': 'محوّل الملفات',
   'seo.reg.calculator.title': 'آلة حاسبة بشريط ورق', 'seo.reg.calculator.tagline': 'آلة حاسبة بشريط ورق ووحدات وعملات وتواريخ وأوقات. لا يُرفع أي شيء.', 'seo.mq.calculator': 'آلة حاسبة بشريط ورق',

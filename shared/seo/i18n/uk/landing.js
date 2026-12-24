@@ -97,7 +97,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.landing.colors.title': 'Безкоштовна піпетка, генератор палітр і перевірка контрасту | Slop Colors',
   'seo.landing.colors.description': 'Безкоштовна піпетка та генератор палітр: коло кольорів із гармоніями, піпетка для ваших зображень, шкала від 50 до 950, перевірка контрасту WCAG і експорт.',
   'seo.landing.diagram.title': 'Безкоштовний редактор блок-схем і Mermaid у браузері | Slop Diagram',
-  'seo.landing.diagram.description': 'Безкоштовний редактор блок-схем і діаграм: перетягуйте блоки, з’єднуйте їх, і з’єднання тримаються, або вводьте текст Mermaid і дивіться, як він малюється. SVG, PNG і JSON, без завантаження.',
+  'seo.landing.diagram.description': 'Безкоштовний редактор блок-схем: тягніть блоки, з’єднуйте, зв’язки тримаються, або пишіть Mermaid і дивіться, як малюється. SVG, PNG, JSON, без завантаження.',
   'seo.landing.fontcreator.title': 'Безкоштовний конструктор шрифтів з вашого рукопису | Slop Font',
   'seo.landing.fontcreator.description': 'Безкоштовний конструктор шрифтів у браузері: малюйте літери, оцифровуйте рукопис, кернуйте пари й завантажуйте TTF, OTF, WOFF2 з CSS.',
   'seo.landing.workflows.title': 'Пакетні сценарії для фото й PDF у браузері, безкоштовно | Slopographic',

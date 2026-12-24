@@ -97,7 +97,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.landing.colors.title': 'Kostenloser Farbwähler, Palettengenerator und Kontrastprüfung | Slop Colors',
   'seo.landing.colors.description': 'Kostenloser Farbwähler und Palettengenerator: Farbkreis mit Harmonien, Pipette für Bilder, Abstufung 50 bis 950, WCAG-Kontrast und Exporte.',
   'seo.landing.diagram.title': 'Kostenloser Flussdiagramm- und Mermaid-Editor im Browser | Slop Diagram',
-  'seo.landing.diagram.description': 'Kostenloser Flussdiagramm- und Diagrammeditor: Felder ziehen und verbinden, die Verbindungen bleiben haften, oder Mermaid-Text tippen und zusehen, wie er gezeichnet wird. SVG, PNG und JSON, ohne Upload.',
+  'seo.landing.diagram.description': 'Gratis-Flussdiagrammeditor: Felder ziehen, verbinden, Verbinder haften, oder Mermaid-Text tippen und zusehen, wie er entsteht. SVG, PNG, JSON, ohne Upload.',
   'seo.landing.fontcreator.title': 'Kostenloser Schriftgestalter aus Ihrer Handschrift | Slop Font',
   'seo.landing.fontcreator.description': 'Kostenloser Schriftgestalter im Browser: Buchstaben zeichnen, ein Handschriftblatt nachzeichnen, Paare unterschneiden, TTF, OTF und WOFF2 mit CSS laden.',
   'seo.landing.workflows.title': 'Stapel-Workflows für Fotos und PDFs im Browser, kostenlos | Slopographic',

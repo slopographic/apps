@@ -93,7 +93,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.app.colors.title': 'Slop Colors: Farbwähler, Paletten und Kontrast | Slopographic',
   'seo.app.colors.description': 'Farben aus jedem Bild aufnehmen, Paletten auf einem Farbkreis bauen (RGB, RYB oder OKLCH), WCAG-Kontrast prüfen, als CSS, Tailwind, ASE oder GPL exportieren.',
   'seo.app.diagram.title': 'Slop Diagram: Flussdiagramm-Editor mit Mermaid-Text | Slopographic',
-  'seo.app.diagram.description': 'Zeichne Flussdiagramme und Diagramme im Browser: Felder, Entscheidungen und Verbindungen, die um sie herumlaufen, oder Mermaid-Text. Export als SVG und PNG. Nichts wird hochgeladen.',
+  'seo.app.diagram.description': 'Zeichne Flussdiagramme im Browser: Felder, Entscheidungen und Verbindungen, die um sie herumlaufen, oder Mermaid-Text. SVG und PNG exportieren. Kein Upload.',
   'seo.app.fontcreator.title': 'Slop Font: Schriften im Browser zeichnen | Slopographic',
   'seo.app.fontcreator.description': 'Eine Schrift zeichnen, Ihre Handschrift nachzeichnen oder eine TTF, OTF oder WOFF2 bearbeiten. Export als TTF, OTF, WOFF2 und CSS. Nichts wird hochgeladen.',
   'seo.app.workflows.title': 'Slop Workflows: Stapel über alle Apps | Slopographic',
