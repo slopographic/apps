@@ -14,15 +14,18 @@ function safeUrl(u, kind = 'link') {
 }
 
 function inline(src) {
-  const codes = [];
+  const codes = [], tags = [];
+  // the made tags (with their addresses) wait as placeholders, so the emphasis passes do not reach into a URL
+  const keep = (html) => { tags.push(html); return `\u0001${tags.length - 1}\u0001`; };
   let s = esc(src).replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
-  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, alt, url, title) => `<img src="${safeUrl(url, 'image')}" alt="${alt}"${title ? ` title="${title}"` : ''}>`);
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, t, url, title) => `<a href="${safeUrl(url)}"${title ? ` title="${title}"` : ''}>${t}</a>`);
-  s = s.replace(/&lt;((?:https?|mailto):[^\s&]+)&gt;/g, (_, u) => `<a href="${safeUrl(u)}">${u}</a>`);
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, alt, url, title) => keep(`<img src="${safeUrl(url, 'image')}" alt="${alt}"${title ? ` title="${title}"` : ''}>`));
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g, (_, t, url, title) => `${keep(`<a href="${safeUrl(url)}"${title ? ` title="${title}"` : ''}>`)}${t}${keep('</a>')}`);
+  s = s.replace(/&lt;((?:https?|mailto):[^\s&]+)&gt;/g, (_, u) => keep(`<a href="${safeUrl(u)}">${u}</a>`));
   s = s.replace(/\*\*(?=\S)([\s\S]*?\S)\*\*|__(?=\S)([\s\S]*?\S)__/g, (_, a, b) => `<strong>${a ?? b}</strong>`);
   s = s.replace(/\*(?=\S)([\s\S]*?\S)\*|(?<![\w])_(?=\S)([\s\S]*?\S)_(?![\w])/g, (_, a, b) => `<em>${a ?? b}</em>`);
   s = s.replace(/~~(?=\S)([\s\S]*?\S)~~/g, '<del>$1</del>');
   s = s.replace(/ {2,}$/gm, '<br>');
+  s = s.replace(/\u0001(\d+)\u0001/g, (_, i) => tags[Number(i)]);
   return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[Number(i)]}</code>`);
 }
 
