@@ -24,4 +24,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'press.io.building_offline': 'Criando cópia offline…',
   'press.io.offline_done': '{name} baixado — abra-o do disco, ele funciona offline',
   'press.io.offline_failed': 'Não foi possível criar a cópia offline: {error}',
+  'press.io.replace_title': 'Descartar alterações não salvas?',
+  'press.io.replace_body': '{name} tem alterações que não foram salvas em um arquivo nem no Slop Drive. Abrir outro documento o substitui, e desfazer não consegue recuperá-lo.',
+  'press.io.replace_discard': 'Descartar e abrir',
 });

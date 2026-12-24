@@ -30,4 +30,5 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'press.app.paste_hint': 'Użyj Ctrl/Cmd+V, aby wkleić',
   'press.app.master_left': '{name} (lewa)',
   'press.app.master_right': '{name} (prawa)',
+  'press.app.autosave_failed': 'Ta przeglądarka nie zachowa automatycznej kopii Twojej pracy. Zapisz ją w pliku lub na Slop Drive, zanim zamkniesz kartę.',
 });

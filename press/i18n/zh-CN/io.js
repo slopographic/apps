@@ -22,4 +22,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'press.io.building_offline': '正在生成离线副本…',
   'press.io.offline_done': '已下载 {name}：从磁盘打开即可离线使用',
   'press.io.offline_failed': '无法生成离线副本：{error}',
+  'press.io.replace_title': '放弃未保存的更改？',
+  'press.io.replace_body': '{name} 有未保存到文件或 Slop Drive 的更改。打开另一个文档会将其替换，且无法通过撤销找回。',
+  'press.io.replace_discard': '放弃并打开',
 });

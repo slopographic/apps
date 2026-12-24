@@ -74,6 +74,19 @@
       expect(W.SS.app.deck.title).toBe('Untitled presentation');
       expect(title()).toContain('Untitled presentation');
     }, { timeout: 60000 });
+    it('renaming the tab names the deck (title field, downloads), as one undo step', async () => {
+      const W = f.contentWindow;
+      W.document.querySelector('#tabs .sl-doctabs-new').click();
+      await sleep(30);
+      await W.SlopDocTabs.rename(null, 'Q4 pitch');   // File > Rename, F2 and a double-click on the tab end here
+      await sleep(30);
+      expect(W.SS.app.deck.title).toBe('Q4 pitch');
+      expect(W.document.getElementById('title').value).toBe('Q4 pitch');
+      expect(W.SS.app.doc.name).toBe('Q4 pitch.sslide');
+      W.SS.app.undo();
+      await sleep(30);
+      expect(W.SS.app.deck.title).toBe('Untitled presentation');
+    }, { timeout: 60000 });
   });
   run({ name: 'Slop Slides tabs' });
   </script>

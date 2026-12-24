@@ -38,6 +38,17 @@
     if (!tabs.driveIdOf(T)) T.doc.name = N.fileName(t);
     tabs.rename(T, t);
   }
+  /** The other way: a rename on the strip (File > Rename, F2, a double-click) names the deck, which the title field, the
+   * PowerPoint and PDF downloads read. The open deck takes it as one undo step (followTitle then keeps the tab with it). */
+  function takeTabName(why, tab) {
+    if (why !== 'content' || !tab) return;
+    var T = tab.doc, row = tabs.tabs().find(function (r) { return r.doc === T; });
+    var name = row && row.name && String(row.name).trim();
+    if (!name || name === String(T.deck.title || '').trim()) return;
+    if (T === cur()) { SS.ops.setTitle(name); return; }
+    T.deck.title = name; T.title0 = name; T.doc.dirty = true;
+    if (!tabs.driveIdOf(T)) T.doc.name = N.fileName(name);
+  }
   function copyOut(T) {
     T.deck = A.deck; T.doc = A.doc; T.doc.dirty = !!A.dirty;
     T.idx = A.idx; T.sel = A.sel; T.hist = A.hist;
@@ -116,6 +127,7 @@
         tabs.changed(cur());
       });
       tabs.on(guard);
+      tabs.on(takeTabName);
       session = SlopDocTabs.session('slides', tabs, { notice: function (msg) { D.toast(msg, 4200); } });
       return session;
     },

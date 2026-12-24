@@ -28,4 +28,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'press.io.building_offline': 'Сборка офлайн-копии…',
   'press.io.offline_done': 'Скачано: {name}. Откройте с диска, работает без сети',
   'press.io.offline_failed': 'Не удалось собрать офлайн-копию: {error}',
+  'press.io.replace_title': 'Отменить несохранённые изменения?',
+  'press.io.replace_body': 'В {name} есть изменения, не сохранённые в файл или на Slop Drive. Открытие другого документа заменит его, и отмена действий не вернёт изменения.',
+  'press.io.replace_discard': 'Отменить и открыть',
 });

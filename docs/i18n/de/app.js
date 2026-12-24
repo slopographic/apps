@@ -84,4 +84,10 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'docs.buf.select_first': 'Zuerst Text markieren, der in die Zwischenablage kopiert werden soll',
   'docs.buf.copied': 'In die Zwischenablage kopiert',
   'docs.buf.failed': 'Konnte nicht in die Zwischenablage kopiert werden',
+  'docs.sr.selected': '{n} Zeichen ausgewählt',
+  'docs.sr.selected#one': '{n} Zeichen ausgewählt',
+  'docs.sr.space': 'Leerzeichen',
+  'docs.sr.blank': 'leer',
+  'docs.sr.mark_on': '{name} an',
+  'docs.sr.mark_off': '{name} aus',
 });

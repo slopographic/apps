@@ -97,4 +97,10 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'docs.buf.select_first': 'Selecteer eerst tekst om naar het klembord te kopiëren',
   'docs.buf.copied': 'Naar het klembord gekopieerd',
   'docs.buf.failed': 'Kopiëren naar het klembord lukte niet',
+  'docs.sr.selected': '{n} tekens geselecteerd',
+  'docs.sr.selected#one': '{n} teken geselecteerd',
+  'docs.sr.space': 'spatie',
+  'docs.sr.blank': 'leeg',
+  'docs.sr.mark_on': '{name} aan',
+  'docs.sr.mark_off': '{name} uit',
 });

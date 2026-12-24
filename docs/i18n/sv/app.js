@@ -98,4 +98,10 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'docs.buf.select_first': 'Markera text att kopiera till bufferten',
   'docs.buf.copied': 'Kopierat till bufferten',
   'docs.buf.failed': 'Kunde inte kopiera till bufferten',
+  'docs.sr.selected': '{n} tecken markerade',
+  'docs.sr.selected#one': '{n} tecken markerat',
+  'docs.sr.space': 'mellanslag',
+  'docs.sr.blank': 'tom',
+  'docs.sr.mark_on': '{name} på',
+  'docs.sr.mark_off': '{name} av',
 });

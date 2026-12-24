@@ -28,4 +28,5 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'press.app.paste_hint': 'Klistra in med Ctrl/Cmd+V',
   'press.app.master_left': '{name} (vänster)',
   'press.app.master_right': '{name} (höger)',
+  'press.app.autosave_failed': 'Webbläsaren sparar ingen automatisk kopia av ditt arbete. Spara det i en fil eller i Slop Drive innan du stänger fliken.',
 });

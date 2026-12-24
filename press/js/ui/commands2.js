@@ -6,7 +6,13 @@
   var textTarget = function () { return FM.hasText(); };
   function goPage(i) { if (!S.doc.pages.length) return; S.editMaster = null; S.page = U.clamp(i, 0, S.doc.pages.length - 1); PR.emit('page', S.page); V.showPage(S.page); PR.touch(); }
   PR.goPage = goPage;
-  function setTheme(t) { document.documentElement.setAttribute('data-theme', t); ST.pref('theme', t); V.request(); PR.emit('theme', t); }
+  /** A theme chosen here is the shared Slop theme (SlopTheme paints data-theme and the --sl-* colours the chrome reads), so
+      the whole page changes, not only Press's own tokens. Pro is the shared Dark. */
+  function setTheme(t) {
+    var TH = window.SlopTheme, shared = { pro: 'dark', light: 'light', classic: 'classic' }[t], r = TH && shared ? TH.set(shared) : null;
+    if (!r || !r.ok) { if (TH && shared) TH.apply(shared); else document.documentElement.setAttribute('data-theme', t); }
+    ST.pref('theme', t); V.request(); PR.emit('theme', t);
+  }
   function toggle(key, on, off) { V.show[key] = !V.show[key]; ST.pref('show', V.show); V.request(); PR.emit('view'); if (on) U.toast(U.t(V.show[key] ? on : off)); }
   function special(ch, key) { return function () { PR.textEdit.insert(ch, U.t(key)); }; }
 

@@ -83,4 +83,10 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'docs.buf.select_first': 'バッファーにコピーするテキストを選択してください',
   'docs.buf.copied': 'バッファーにコピーしました',
   'docs.buf.failed': 'バッファーにコピーできませんでした',
+  'docs.sr.selected': '{n} 文字を選択',
+  'docs.sr.selected#one': '{n} 文字を選択',
+  'docs.sr.space': 'スペース',
+  'docs.sr.blank': '空白',
+  'docs.sr.mark_on': '{name} オン',
+  'docs.sr.mark_off': '{name} オフ',
 });

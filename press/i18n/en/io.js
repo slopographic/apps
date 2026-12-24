@@ -24,4 +24,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'press.io.building_offline': 'Building offline copy…',
   'press.io.offline_done': 'Downloaded {name} — open it from disk, it works offline',
   'press.io.offline_failed': 'Could not build offline copy: {error}',
+  'press.io.replace_title': 'Discard unsaved changes?',
+  'press.io.replace_body': '{name} has changes that are not saved to a file or Slop Drive. Opening another document replaces it, and undo cannot bring it back.',
+  'press.io.replace_discard': 'Discard and open',
 });

@@ -1,6 +1,6 @@
 /* Slop Docs — ui/buffer: the shared copy-and-drop buffer (window.SlopBuffer, see shared/buffer/). Copy to buffer puts the
  * selected text as text/html (paragraphs, bold and italic kept) and text/plain. Paste (when the buffer is newer than the
- * last copy made in this document) and drop insert it at the caret. Adds SlopDocs.A.copyToBuffer and A.pasteBuffer.
+ * last copy made in this document, and the system clipboard holds no other text) and drop insert it at the caret. Adds SlopDocs.A.copyToBuffer and A.pasteBuffer.
  * Classic script; reads SlopBuffer only. */
 (function () {
   'use strict';
@@ -48,21 +48,24 @@
       .then(() => toast(S.t('docs.buf.copied')), () => toast(S.t('docs.buf.failed')));
   };
 
-  /** Inserts a parsed HTML block list at the caret: each run with its marks, a new paragraph between blocks. */
+  /** Inserts a parsed HTML block list at the caret: each run with its marks, a new paragraph between blocks. The whole
+   * paste is built first and goes in as one edit: one undo step and one layout. */
   function insertRich(paras) {
     const base = A.baseMarks();
+    let blocks = S.doc.blocks, sel = S.sel;
+    const put = (text, marks) => { const res = O().replaceText(blocks, sel, text, marks); blocks = res.blocks; sel = { a: res.pos, f: res.pos }; };
     paras.forEach((runs, pi) => {
-      if (pi) A.enter();
+      if (pi) put('\n', {});
       runs.forEach((r) => {
+        if (!r.t) return;
         const m = Object.assign({}, base);
         delete m.b; delete m.i;
         if (r.b) m.b = true;
         if (r.i) m.i = true;
-        S.pending = m;
-        A.type(r.t, 'paste');
+        put(r.t, m);
       });
     });
-    S.pending = null;
+    S.edit(blocks, sel, 'paste');
   }
 
   /** The HTML a buffer item holds, as paragraphs of runs. Anything that is not a paragraph is read as text. */
@@ -82,10 +85,16 @@
     return Array.from(blocks).map((b) => walk(b, {}, []));
   }
 
-  /** Paste: the buffer when it is newer than this document's last copy. Returns true when it handled the paste. */
-  A.pasteBuffer = function () {
+  const norm = (s) => String(s || '').replace(/\r\n?/g, '\n').replace(/\s+$/, '');
+  /** Paste: the buffer when it is newer than this document's last copy, and the system clipboard (clip, the paste event's
+   * clipboardData) holds no other text. The buffer is kept across reloads, so text copied since in another app or page
+   * must win: the clipboard still holds the buffer's own copy only when its text is the buffer's text/plain.
+   * Returns true when it handled the paste. */
+  A.pasteBuffer = function (clip) {
     const rec = SB && SB.get();
     if (!rec || rec.t <= lastCopyT) return false;
+    const sys = clip ? norm(clip.getData('text/plain')) : '';
+    if (sys && sys !== norm(SB.plainFor ? SB.plainFor(rec) : '')) return false;
     const c = SB.choose(rec, ['text/html', 'text/plain']);
     if (!c) return false;
     if (c.type === 'text/plain') A.paste(c.data);

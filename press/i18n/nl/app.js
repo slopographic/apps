@@ -27,4 +27,5 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'press.app.paste_hint': 'Gebruik Ctrl/Cmd+V om te plakken',
   'press.app.master_left': '{name} (links)',
   'press.app.master_right': '{name} (rechts)',
+  'press.app.autosave_failed': 'Deze browser bewaart geen automatische kopie van je werk. Sla het op in een bestand of op Slop Drive voordat je het tabblad sluit.',
 });

@@ -39,7 +39,14 @@
       try { return { doc: JSON.parse(rec.json), time: rec.time, fileName: rec.fileName }; } catch (e) { return null; }
     });
   };
-  ST.schedule = U.debounce(function () { ST.autosave(); }, 1200);
+  var warned = false;
+  /** The debounced autosave. A failed write (a private window, a full disk) is said once, so nobody counts on it. */
+  ST.schedule = U.debounce(function () {
+    ST.autosave().then(function (ok) {
+      if (ok || warned || !ST.enabled || !PR.state.doc) return;
+      warned = true; U.toast(U.t('press.app.autosave_failed'), 8000);
+    });
+  }, 1200);
 
   /* ---------- preferences ---------- */
   ST.pref = function (k, v) {

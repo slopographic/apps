@@ -99,4 +99,12 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'docs.buf.select_first': 'Zaznacz tekst, który chcesz skopiować do schowka',
   'docs.buf.copied': 'Skopiowano do schowka',
   'docs.buf.failed': 'Nie udało się skopiować do schowka',
+  'docs.sr.selected': 'Zaznaczono {n} znaków',
+  'docs.sr.selected#one': 'Zaznaczono {n} znak',
+  'docs.sr.selected#few': 'Zaznaczono {n} znaki',
+  'docs.sr.selected#many': 'Zaznaczono {n} znaków',
+  'docs.sr.space': 'spacja',
+  'docs.sr.blank': 'pusty',
+  'docs.sr.mark_on': '{name} włączone',
+  'docs.sr.mark_off': '{name} wyłączone',
 });
