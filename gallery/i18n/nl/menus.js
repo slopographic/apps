@@ -10,6 +10,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'gallery.menu.disliked': 'Niet gewaardeerd',
   'gallery.menu.clear_like': 'Waardering of afkeuring wissen',
   'gallery.menu.add_tag': 'Label toevoegen…',
+  'gallery.menu.remove_tag': 'Tag verwijderen',
   'gallery.menu.add_to_album': 'Toevoegen aan album',
   'gallery.menu.new_album': 'Nieuw album…',
   'gallery.menu.remove_from_album': 'Uit dit album verwijderen',

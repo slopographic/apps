@@ -9,6 +9,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'gallery.menu.disliked': 'Non mi piace',
   'gallery.menu.clear_like': 'Rimuovi mi piace o non mi piace',
   'gallery.menu.add_tag': 'Aggiungi tag…',
+  'gallery.menu.remove_tag': 'Rimuovi tag',
   'gallery.menu.add_to_album': 'Aggiungi all’album',
   'gallery.menu.new_album': 'Nuovo album…',
   'gallery.menu.remove_from_album': 'Rimuovi da questo album',

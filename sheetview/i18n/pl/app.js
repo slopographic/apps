@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'sheetview.app.commands_label': 'Polecenia (przeszukaj wszystkie polecenia)',
   'sheetview.app.menu': 'Menu',
   'sheetview.app.open_files': 'Otwarte pliki',
+  'sheetview.tabs.blank': 'Nowy arkusz',
   'sheetview.app.sheets': 'Arkusze',
   'sheetview.app.sheet': 'Arkusz',
   'sheetview.app.empty_title': 'Otwórz arkusz, aby go przejrzeć.',
