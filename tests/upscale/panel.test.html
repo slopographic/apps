@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><title>Slop Upscale: the right panel (settings and the Upscale button), the files list, the phone sheet, the keys</title>
 <style>body { margin: 0; } iframe { border: 0; display: block; height: 800px; }</style></head>
 <body>
-  <!-- Covers: upscale/js/app/layout.js, upscale/js/app/main.js, upscale/js/app/output.js, upscale/js/app/io.js, upscale/index.html, upscale/css/upscale.css, shared/frame/panel.js, shared/frame/frame.js, shared/frame/frame.css -->
+  <!-- Covers: upscale/js/app/layout.js, upscale/js/app/main.js, upscale/js/app/output.js, upscale/js/app/io.js, upscale/js/app/commands.js, upscale/index.html, upscale/css/upscale.css, shared/frame/panel.js, shared/frame/frame.js, shared/frame/frame.css -->
   <script>try { localStorage.setItem('slop-firstrun:upscale', '1'); localStorage.removeItem('slop-frame:upscale'); } catch (e) { /* private window */ }</script>
   <script src="../harness.js"></script>
   <script>
@@ -91,8 +91,11 @@
 
     it('keys: Ctrl+Enter upscales; while it runs the button is Cancel and Esc stops it', async () => {
       const W = await open(1280), D = W.document;
+      // the keys are SlopCmd commands, so the palette and the shortcut editor show them and they can be rebound
+      expect(W.SlopCmd.keysFor('up.run')).toEqual([W.SlopCmd.format('Mod+Enter')]);
+      expect(W.SlopCmd.keysFor('up.cancel')).toEqual([W.SlopCmd.format('Escape')]);
       await W.SlopUpscale.controller.open(await picture(W, 'k.png', 40, 40, '#963'));
-      D.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: true, bubbles: true, cancelable: true }));
+      D.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: !W.SlopCmd.mac, metaKey: W.SlopCmd.mac, bubbles: true, cancelable: true }));
       await waitFor(() => done(W) && W.SlopUpscale.app.S.item.out, { timeout: 40000 });
       expect(W.SlopUpscale.app.S.item.out.canvas.width).toBe(80);
       await W.SlopUpscale.controller.open(await picture(W, 'big.png', 1200, 900, '#246'));

@@ -261,10 +261,6 @@
       // The city at night (the fourth scene), small: its lit windows show the sharper edges best.
       sample: { label: 'upscale.drop.sample', files: async () => (await window.SlopSamples.photos(4, { width: 400, height: 260 })).slice(3) },
     });
-    document.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); run(); }
-      else if (e.key === 'Escape' && S.busy) cancel();
-    });
   }
 
   /** Every way in (Open, the zone, drops, a paste, Slop Drive, ?drive=<id>, a launch, the sample, controller.open) is a

@@ -28,7 +28,7 @@ Layout (the suite rule, shared/frame/HANDOFF.md): the header holds only Open… 
 buttons and SlopFrame's "Settings" show/hide button). Everything else is in the right panel: Size, Model, Output, Result
 (Download, Download all (ZIP) with two or more done, Save to Slop Drive, Open in…, Remove/Clear) and, stuck to its foot,
 the main button. Phones (≤900 px): the list is the page, the panel is a bottom sheet; while closed it still shows its foot
-(Settings + Upscale). Keys: Ctrl+Enter upscales, Esc cancels a run.
+(Settings + Upscale). Keys: Ctrl+Enter upscales, Esc cancels a run (SlopCmd commands up.run and up.cancel in js/app/commands.js).
 
 Tests: `tests/upscale/panel.test.html` (the panel on the right at 1280, a real 2× Fast and 4× Lanczos run from the
 panel's button, two files, Ctrl+Enter and Esc, the phone sheet at 390), `tests/node/upscale-tiling.test.mjs` (tiling, stitching, Lanczos; no browser) and
