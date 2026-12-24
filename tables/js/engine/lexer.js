@@ -2,7 +2,9 @@
 import { parseCell, parseR1C1, colIndex, MAX_ROWS, MAX_COLS } from './refs.js';
 import { ERR_CODES } from './values.js';
 
-export class FormulaError extends Error { constructor(msg, pos) { super(msg); this.pos = pos; } }
+/** A syntax error: the English message, its place in the text, and a code with values for the app's words
+ *  (tables.formula.<code> in tables/i18n), so the engine itself stays free of the page. */
+export class FormulaError extends Error { constructor(msg, pos, code = '', vars = {}) { super(msg); this.pos = pos; this.code = code; this.vars = vars; } }
 
 const SHEET = /^(?:'((?:[^']|'')+)'|([A-Za-z_À-￿][\w.À-￿]*))!/;
 const CELLR = /^\$?[A-Za-z]{1,3}\$?\d{1,7}/;
@@ -31,7 +33,7 @@ export function tokenize(src, opts = {}) {
     if (ch === '"') {
       let j = i + 1, s = '';
       for (;;) {
-        if (j >= src.length) throw new FormulaError('Unterminated text', i);
+        if (j >= src.length) throw new FormulaError('Unterminated text', i, 'unterminated');
         if (src[j] === '"') { if (src[j + 1] === '"') { s += '"'; j += 2; continue; } break; }
         s += src[j++];
       }
@@ -64,7 +66,7 @@ export function tokenize(src, opts = {}) {
       }
       tok.end = k; out.push(tok); i = k; continue;
     }
-    if (sheet) throw new FormulaError('Bad reference after sheet name', i);
+    if (sheet) throw new FormulaError('Bad reference after sheet name', i, 'bad_sheet_ref');
     if ((m = NUM.exec(rest)) && (/\d/.test(ch) || ch === '.')) { out.push({ t: 'num', v: parseFloat(m[0]), pos: start, end: i + m[0].length }); i += m[0].length; continue; }
     if ((m = IDENT.exec(rest))) {
       const name = m[0], after = src.slice(i + name.length);
@@ -79,7 +81,7 @@ export function tokenize(src, opts = {}) {
     if (ch === '\\' && opts.sep === ';') { out.push({ t: ',', pos: start, end: i + 1, col: true }); i++; continue; }
     const op = OPS.find((o) => rest.startsWith(o));
     if (op) { out.push({ t: 'op', v: op, pos: start, end: i + op.length }); i += op.length; continue; }
-    throw new FormulaError('Unexpected character ' + ch, i);
+    throw new FormulaError('Unexpected character ' + ch, i, 'bad_char', { ch });
   }
   return out;
 }

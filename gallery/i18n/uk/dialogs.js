@@ -42,6 +42,9 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'gallery.act.restore_failed_body': '{error} Нічого не змінено.',
   'gallery.act.nothing_sort': 'Тут нічого впорядковувати.',
   'gallery.act.backup_saved': 'Резервну копію збережено ({kb} КБ)',
+  'gallery.act.backup_making': 'Створюємо резервну копію…',
+  'gallery.act.backup_failed': 'Не вдалося створити резервну копію',
+  'gallery.act.backup_missing': 'Оригіналу {name} немає в цій бібліотеці, тому його не можна зберегти в резервну копію.',
 
   'gallery.album.new_title': 'Новий альбом',
   'gallery.album.name': 'Назва альбому',

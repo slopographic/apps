@@ -128,7 +128,7 @@ export function mountGrid(host, options = {}) {
     const cols = sheet ? sheet.width + 1 : 1;
     if (!sheet || st.order.length === 0) {
       const tr = el('tr', 'ss-empty-row');
-      const td = el('td', 'ss-empty', sheet && sheet.height && st.order.length === 0 ? 'No rows match the filters.' : st.emptyText);
+      const td = el('td', 'ss-empty', sheet && sheet.height && st.order.length === 0 ? say('ui.sheets.no_match') : st.emptyText);
       td.colSpan = cols;
       tr.append(td);
       tbody.replaceChildren(tr);

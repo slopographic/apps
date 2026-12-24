@@ -12,8 +12,8 @@ export function parse(src, opts = {}) {
   let p = 0, depth = 0;
   const peek = () => toks[p];
   const next = () => toks[p++];
-  const fail = (msg, t) => { throw new FormulaError(msg, t ? t.pos : src.length); };
-  const expect = (t) => { const k = next(); if (!k || k.t !== t) fail('Expected ' + t, k); return k; };
+  const fail = (msg, t, code, vars) => { throw new FormulaError(msg, t ? t.pos : src.length, code, vars); };
+  const expect = (t) => { const k = next(); if (!k || k.t !== t) fail('Expected ' + t, k, 'expected', { tok: t }); return k; };
   const atEnd = (k) => !k || k.t === ')' || k.t === ',' || k.t === ';' || k.t === '}';
 
   function expr(rbp = 0) {
@@ -44,13 +44,13 @@ export function parse(src, opts = {}) {
       if (k && (k.t === ',' || k.t === ')')) out.push({ t: 'empty' });
       else out.push(expr());
       const s = next();
-      if (!s) fail('Missing )');
+      if (!s) fail('Missing )', null, 'missing_paren');
       if (s.t === ')') return out;
-      if (s.t !== ',') fail('Expected , or )', s);
+      if (s.t !== ',') fail('Expected , or )', s, 'expected_arg');
     }
   }
   function nud(k) {
-    if (!k) fail('Unexpected end of formula');
+    if (!k) fail('Unexpected end of formula', null, 'unexpected_end');
     switch (k.t) {
       case 'num': return { t: 'num', v: k.v };
       case 'str': return { t: 'str', v: k.v };
@@ -59,7 +59,7 @@ export function parse(src, opts = {}) {
       case 'ref': { const n = { t: 'ref', sheet: k.sheet, r1: k.r1, c1: k.c1, r2: k.r2, c2: k.c2, abs: k.abs, kind: k.kind }; return n; }
       case 'name': return { t: 'name', name: k.v };
       case 'fn': {
-        if (++depth > 256) fail('Formula too deeply nested', k);
+        if (++depth > 256) fail('Formula too deeply nested', k, 'too_deep');
         expect('('); const n = { t: 'fn', name: k.v.toUpperCase().replace(/^_XLFN\.|^_XLWS\./, ''), args: args() }; depth--; return n;
       }
       case '(': {
@@ -78,15 +78,15 @@ export function parse(src, opts = {}) {
           let neg = false;
           if (k2 && k2.t === 'op' && (k2.v === '-' || k2.v === '+')) { neg = k2.v === '-'; next(); k2 = peek(); }
           const v = next();
-          if (!v || !['num', 'str', 'bool', 'err'].includes(v.t)) fail('Array constants may only hold values', v);
+          if (!v || !['num', 'str', 'bool', 'err'].includes(v.t)) fail('Array constants may only hold values', v, 'array_values');
           rows[rows.length - 1].push(v.t === 'num' ? { t: 'num', v: neg ? -v.v : v.v } : nud(v));
           const s = next();
-          if (!s) fail('Missing }');
+          if (!s) fail('Missing }', null, 'missing_brace');
           if (s.t === '}') break;
           if (s.t === ';') rows.push([]);
-          else if (s.t !== ',') fail('Expected , ; or }', s);
+          else if (s.t !== ',') fail('Expected , ; or }', s, 'expected_array');
         }
-        if (rows.some((r) => r.length !== rows[0].length)) fail('Array rows must be the same length');
+        if (rows.some((r) => r.length !== rows[0].length)) fail('Array rows must be the same length', null, 'array_rows');
         return { t: 'arr', rows };
       }
       case 'op':
@@ -95,12 +95,12 @@ export function parse(src, opts = {}) {
         if (k.v === '=' && p === 1) return expr();
         break;
     }
-    if (atEnd(k)) fail('Missing value', k);
-    fail('Unexpected ' + (k.v || k.t), k);
+    if (atEnd(k)) fail('Missing value', k, 'missing_value');
+    fail('Unexpected ' + (k.v || k.t), k, 'unexpected', { tok: String(k.v || k.t) });
   }
-  if (!toks.length) throw new FormulaError('Empty formula', 0);
+  if (!toks.length) throw new FormulaError('Empty formula', 0, 'empty');
   const ast = expr();
-  if (p < toks.length) fail('Unexpected ' + (toks[p].v || toks[p].t), toks[p]);
+  if (p < toks.length) fail('Unexpected ' + (toks[p].v || toks[p].t), toks[p], 'unexpected', { tok: String(toks[p].v || toks[p].t) });
   return ast;
 }
 

@@ -17,6 +17,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'tables.app.name_box': 'Name box',
   'tables.app.formula_bar': 'Formula bar',
   'tables.app.grid': 'Spreadsheet grid',
+  'tables.a11y.cell': '{ref}, {text}',
+  'tables.a11y.cell_empty': '{ref}, blank',
   'tables.app.cell_editor': 'Cell editor',
   'tables.app.about': 'A spreadsheet that runs entirely in this browser. Workbooks are saved to Slop Drive on this device; nothing is uploaded. Formulas: the engine has over 300 functions.',
 
@@ -52,6 +54,23 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'tables.toast.invalid_entry': 'That entry is not valid',
   'tables.toast.bad_formula': '{error}',
   'tables.toast.copy_too_large': 'That selection is too large to copy. Select fewer cells.',
+
+  // formula syntax errors (FormulaError codes, tables/js/engine/lexer.js and parser.js), shown in the bad_formula toast
+  'tables.formula.expected': 'Expected {tok}',
+  'tables.formula.missing_paren': 'Missing )',
+  'tables.formula.expected_arg': 'Expected , or )',
+  'tables.formula.unexpected_end': 'Unexpected end of formula',
+  'tables.formula.too_deep': 'Formula too deeply nested',
+  'tables.formula.array_values': 'Array constants may only hold values',
+  'tables.formula.missing_brace': 'Missing }',
+  'tables.formula.expected_array': 'Expected , ; or }',
+  'tables.formula.array_rows': 'Array rows must be the same length',
+  'tables.formula.missing_value': 'Missing value',
+  'tables.formula.unexpected': 'Unexpected {tok}',
+  'tables.formula.empty': 'Empty formula',
+  'tables.formula.unterminated': 'Unterminated text',
+  'tables.formula.bad_sheet_ref': 'Bad reference after sheet name',
+  'tables.formula.bad_char': 'Unexpected character {ch}',
 
   'tables.menu.sheets': 'Sheets',
   'tables.menu.config': 'Config',

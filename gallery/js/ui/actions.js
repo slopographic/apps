@@ -82,6 +82,25 @@
     G.sortmode.open(list);
   }
 
+  /** Back up the whole library: the status bar says it is working (a large library takes a while), and a failure is
+   *  shown in a dialog rather than lost in the console. A second click while it runs does nothing. */
+  let backingUp = false;
+  async function backup() {
+    if (backingUp) return;
+    backingUp = true;
+    const busy = document.getElementById('busy');
+    if (busy) { busy.hidden = false; busy.textContent = t('gallery.act.backup_making'); }
+    try {
+      const n = await G.export.downloadBackup();
+      toast(t('gallery.act.backup_saved', { kb: Math.round(n / 1024) }));
+    } catch (e) {
+      await SlopUI.alert(t('gallery.act.backup_failed'), (e && e.message) || String(e));
+    } finally {
+      backingUp = false;
+      if (busy) busy.hidden = true;
+    }
+  }
+
   G.actions = {
     targets, importOne, registerBackup, importFiles, importFolder, importDrive, removeIds, tagPrompt, exportIds, restoreBackup, sortIds,
     selectAll: () => G.state.select(G.timeline.visibleIds(), true),
@@ -89,7 +108,7 @@
     toggleFav: (ids) => G.library.toggleFav(ids),
     like: (ids, v) => G.library.setLiked(ids, v),
     dupes: () => G.dupes.open(),
-    backup: () => G.export.downloadBackup().then((n) => toast(t('gallery.act.backup_saved', { kb: Math.round(n / 1024) }))),
+    backup,
     makeReel: (ids) => G.reel.open(ids),
   };
 })();

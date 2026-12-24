@@ -27,7 +27,7 @@
     entries.push({ name: 'manifest.json', data: new TextEncoder().encode(JSON.stringify(manifest)) });
     for (const p of photos) {
       const o = await G.db.get('originals', p.id), t = await G.db.get('thumbs', p.id);
-      if (!o || !o.blob) throw new Error('Missing original for ' + p.name);
+      if (!o || !o.blob) throw new Error(window.SlopI18n ? SlopI18n.t('gallery.act.backup_missing', { name: p.name }) : 'Missing original for ' + p.name);
       entries.push({ name: 'originals/' + p.id, data: o.blob });
       if (t && t.blob) entries.push({ name: 'thumbs/' + p.id, data: t.blob });
     }

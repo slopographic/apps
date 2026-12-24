@@ -9,6 +9,7 @@ import * as cmd from './commands.js';
 import { startEdit } from './editor.js';
 import { cellAt } from './pointer.js';
 import * as OBJ from './objects.js';
+import { MAX_ROWS, MAX_COLS } from '../engine/refs.js';
 import { t } from '../i18n.js';
 
 const pick = (menu, ids) => ids.map((id) => menu.find((i) => i && i.id === id)).filter((i) => i !== undefined);
@@ -16,6 +17,10 @@ const isMulti = () => { const g = range(); return g.r1 !== g.r2 || g.c1 !== g.c2
 const rowIn = (r) => { const g = range(); return r >= g.r1 && r <= g.r2; };
 const colIn = (c) => { const g = range(); return c >= g.c1 && c <= g.c2; };
 const cellIn = (r, c) => rowIn(r) && colIn(c);
+// a header keeps the selection only when it is whole rows (or columns) that include it, so the header menu's insert and
+// delete act on that line and never on a selected column it crosses
+const wholeRowIn = (r) => { const g = range(); return rowIn(r) && g.c1 === 0 && g.c2 === MAX_COLS - 1; };
+const wholeColIn = (c) => { const g = range(); return colIn(c) && g.r1 === 0 && g.r2 === MAX_ROWS - 1; };
 
 /** The cell menu (one cell) or the selection menu (a range): clipboard, clear, and the common formats. */
 function cellItems(multi) {
@@ -29,6 +34,8 @@ function rowItems(r) {
     { label: t('tables.ctx.select_row'), act: () => A.selectLine('row', r) },
     { label: t('tables.cmd.edit_clear'), act: () => { A.selectLine('row', r); A.clearRange('contents'); } },
     '-',
+    ...pick(cmd.menus().Edit, ['rows.insertAbove', 'rows.insertBelow', 'rows.delete']),
+    '-',
     { label: t('tables.ctx.hide_row'), act: () => A.setHidden('row', r, r, true) },
     ...showAllItem(),
   ];
@@ -37,6 +44,8 @@ function colItems(c) {
   return [
     { label: t('tables.ctx.select_col'), act: () => A.selectLine('col', c) },
     { label: t('tables.cmd.edit_clear'), act: () => { A.selectLine('col', c); A.clearRange('contents'); } },
+    '-',
+    ...pick(cmd.menus().Edit, ['cols.insertLeft', 'cols.insertRight', 'cols.delete']),
     '-',
     { label: t('tables.ctx.hide_col'), act: () => A.setHidden('col', c, c, true) },
     ...showAllItem(),
@@ -66,9 +75,9 @@ function resolve(target, ev) {
   const box = target.closest('.chart-box');
   if (box) return OBJ.chartItems(box.dataset.id);
   const ch = target.closest('.ch[data-c]');
-  if (ch) { const c = +ch.dataset.c; if (!colIn(c)) A.selectLine('col', c); return colItems(c); }
+  if (ch) { const c = +ch.dataset.c; if (!wholeColIn(c)) A.selectLine('col', c); return colItems(c); }
   const rh = target.closest('.rh[data-r]');
-  if (rh) { const r = +rh.dataset.r; if (!rowIn(r)) A.selectLine('row', r); return rowItems(r); }
+  if (rh) { const r = +rh.dataset.r; if (!wholeRowIn(r)) A.selectLine('row', r); return rowItems(r); }
   const cell = target.closest('[data-rc]'), under = !cell && target.closest('#vp') ? cellAt(ev) : null;
   if (cell || under) {
     const [r, c] = cell ? cell.dataset.rc.split(',').map(Number) : [under.r, under.c];

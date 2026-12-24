@@ -10,11 +10,10 @@ import { tabs } from './tabs.js';
 import { applyStyle } from './actions.js';
 import * as Sh from './sheets.js';
 import { workbookFrom, writeRows, boldRow } from '../io/build.js';
-import { toNative, fromNative, toBlob } from '../io/native.js';
+import { removeLines } from '../io/structure.js';
+import { toBlob } from '../io/native.js';
 import { toCsv } from '../io/csv.js';
 import { toXlsx } from '../io/xlsx.js';
-import { parse } from '../engine/parser.js';
-import { print, adjustForStructure } from '../engine/printer.js';
 import { parseRange, parseCell, rangeText, colName, MAX_ROWS } from '../engine/refs.js';
 import { TYPES } from '../objects/chart-data.js';
 import { newId } from '../objects/store.js';
@@ -92,27 +91,6 @@ function createChart(a) {
   return `Added a ${a.type} chart of ${ch.range} (id ${id}).`;
 }
 
-/** The workbook with `count` rows or columns removed at `at` on sheet si: cells, sizes, merges, frozen panes, formulas
-    in every sheet, names, chart ranges and pivots move or become #REF!, as Excel does (through the native JSON). */
-function removeLines(wb, si, axis, at, count) {
-  const obj = toNative(wb), target = obj.sheets[si], name = target.name, R = axis === 'r' ? 0 : 1, end = at + count;
-  const fix = (f, cur) => { try { return print(adjustForStructure(parse(String(f).replace(/^=/, '')), name, cur, axis, at, -count)); } catch (e) { return f; } };
-  target.cells = target.cells.filter((e) => e[R] < at || e[R] >= end).map((e) => { if (e[R] >= end) e[R] -= count; return e; }).sort((x, y) => x[0] - y[0] || x[1] - y[1]);
-  const lines = axis === 'r' ? 'rows' : 'cols';
-  target[lines] = target[lines].filter(([i]) => i < at || i >= end).map(([i, p]) => [i >= end ? i - count : i, p]);
-  const lo = axis === 'r' ? 'r1' : 'c1', hi = axis === 'r' ? 'r2' : 'c2', fz = axis === 'r' ? 'r' : 'c';
-  target.merges = target.merges.filter((m) => m[hi] < at || m[lo] >= end).map((m) => (m[lo] >= end ? { ...m, [lo]: m[lo] - count, [hi]: m[hi] - count } : m));
-  if (target.freeze[fz] > at) target.freeze[fz] = Math.max(at, target.freeze[fz] - count);
-  for (const so of obj.sheets) {
-    for (const e of so.cells) if (e[2].f !== undefined) e[2].f = fix(e[2].f, so.name);
-    for (const ch of so.charts || []) ch.range = fix(ch.range, so.name);
-    for (const p of so.pivots || []) p.source.ref = fix(p.source.ref, p.source.sheet || so.name);
-  }
-  for (const d of obj.names || []) d.ref = fix(d.ref, d.scope != null && obj.sheets[d.scope] ? obj.sheets[d.scope].name : '');
-  const out = fromNative(obj);
-  out.active = wb.active;
-  return out;
-}
 function deleteRows(a) {
   const at = a.from_row - 1, n = Math.min(a.count, MAX_ROWS - at);
   step(() => { S.wb = removeLines(S.wb, S.si, 'r', at, n); S.sel = { r: at, c: 0, er: at, ec: 0 }; });

@@ -1,4 +1,5 @@
-/* Slop Tables: boot, the grid, typing and formulas, selection, styles, undo, freeze panes, sheets. */
+/* Slop Tables: boot, the grid, typing and formulas, selection, styles, undo, freeze panes, sheets.
+ * Covers: tables/js/ui/chrome.js (the active cell read out to screen readers) */
 (function () {
   'use strict';
   const { describe, it, expect, sleep } = SlopTest;
@@ -114,6 +115,19 @@
       T().select('D1');
       TB.key('Delete');
       expect(T().value('D1')).toBe(null);
+    });
+    it('screen readers hear the active cell and its text as it moves (a polite live region)', () => {
+      T().setCell('G1', '42');
+      T().select('G1');
+      doc().getElementById('grid').focus();
+      TB.key('ArrowDown');
+      T().flush();
+      const live = doc().getElementById('cellLive');
+      expect(live.getAttribute('aria-live')).toBe('polite');
+      expect(live.textContent).toBe('G2, blank');
+      TB.key('ArrowUp');
+      T().flush();
+      expect(live.textContent).toBe('G1, 42');
     });
   });
 

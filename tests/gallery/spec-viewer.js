@@ -1,5 +1,6 @@
 /* Slop Gallery tests for the viewer: its picture is SlopPreview (shared/preview/), driven through real pointer, wheel
- * and key events in the app's iframe. Each test boots the gallery afresh on its own database. */
+ * and key events in the app's iframe. Each test boots the gallery afresh on its own database.
+ * Covers: gallery/js/ui/viewer.js, gallery/js/ui/commands.js */
 (function () {
   'use strict';
   const { describe, it, expect, waitFor, sleep } = SlopTest;
@@ -116,6 +117,19 @@
       expect(D.querySelector('.v-pic .spv')).toBe(null);
       expect(revoked).toContain(url);
       W.URL.revokeObjectURL = realRevoke;
+    });
+    it('after the viewer closes, the gallery commands work again (current() is null)', async () => {
+      await boot();
+      const enabled = (id) => W.SlopCmd.list().find((c) => c.id === id).enabled;
+      G.viewer.open([idOf('wide.jpg'), idOf('next.jpg')], 0);
+      await waitPicture('wide.jpg');
+      expect(enabled('gallery.selectAll')).toBe(false); // an overlay is open
+      G.viewer.close();
+      expect(G.viewer.current()).toBe(null);
+      expect(enabled('gallery.selectAll')).toBe(true);
+      G.state.select(idOf('wide.jpg'));
+      expect(enabled('gallery.remove')).toBe(true);
+      G.state.clearSelection();
     });
   });
 })();

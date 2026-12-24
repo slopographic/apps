@@ -1,5 +1,6 @@
 /* Slop Gallery tests against the real app, in a same-origin iframe with its own test database (?db=).
- * Covers: gallery/index.html, gallery/js/ui/main.js, gallery/js/ui/timeline.js, gallery/css/gallery.css, assets/shots/gallery.jpg */
+ * Covers: gallery/index.html, gallery/js/ui/main.js, gallery/js/ui/timeline.js, gallery/css/gallery.css, assets/shots/gallery.jpg,
+ * gallery/js/ui/actions.js (backup), gallery/js/io/backup.js, gallery/js/io/zip.js */
 (function () {
   'use strict';
   const { describe, it, expect, waitFor, sleep } = SlopTest;
@@ -206,6 +207,35 @@
       expect(G.sortmode.state().pos).toBe(0);
       expect(G.library.photo(ids[0]).tags).toEqual([]);
       expect(D.activeElement).toBe(deck);
+    });
+  });
+  describe('backing up the whole library', () => {
+    it('a backup that fails says so in a dialog: no unhandled rejection, and the status bar is cleared', async () => {
+      await boot();
+      const f = await T.jpegFile('lost.jpg', 120, 90);
+      await G.importer.run([{ file: f, name: f.name }]);
+      const id = G.library.list()[0].id;
+      await G.db.write('originals', (s) => s.originals.delete(id)); // its original is gone
+      const alerts = [], rejected = [];
+      const realAlert = W.SlopUI.alert, realDownload = W.SlopUI.download;
+      W.SlopUI.alert = (title, body) => { alerts.push([title, body]); return Promise.resolve(); };
+      W.SlopUI.download = () => { throw new Error('nothing should be downloaded'); };
+      const onRej = (e) => rejected.push(e.reason);
+      W.addEventListener('unhandledrejection', onRej);
+      try {
+        const run = G.actions.backup();
+        expect(D.getElementById('busy').hidden).toBe(false);
+        await run;
+        await sleep(50);
+        expect(alerts.length).toBe(1);
+        expect(alerts[0][0]).toBe(W.SlopI18n.t('gallery.act.backup_failed'));
+        expect(alerts[0][1]).toContain('lost.jpg');
+        expect(rejected.length).toBe(0);
+        expect(D.getElementById('busy').hidden).toBe(true);
+      } finally {
+        W.removeEventListener('unhandledrejection', onRej);
+        W.SlopUI.alert = realAlert; W.SlopUI.download = realDownload;
+      }
     });
   });
 })();

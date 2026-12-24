@@ -21,4 +21,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.sheets.sort_col': 'Spalte {col} sortieren',
   'ui.sheets.filter_col': 'Spalte {col} filtern',
   'ui.sheets.col_filtered': 'Spalte {col} ist gefiltert',
+  'ui.sheets.sorted_asc': 'Sortiert nach Spalte {col} (A bis Z)',
+  'ui.sheets.sorted_desc': 'Sortiert nach Spalte {col} (Z bis A)',
+  'ui.sheets.no_match': 'Keine Zeilen entsprechen den Filtern.',
 });

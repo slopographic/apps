@@ -20,4 +20,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.sheets.sort_col': '按 {col} 列排序',
   'ui.sheets.filter_col': '筛选 {col} 列',
   'ui.sheets.col_filtered': '{col} 列已筛选',
+  'ui.sheets.sorted_asc': '按第 {col} 列排序（A 到 Z）',
+  'ui.sheets.sorted_desc': '按第 {col} 列排序（Z 到 A）',
+  'ui.sheets.no_match': '没有符合筛选条件的行。',
 });

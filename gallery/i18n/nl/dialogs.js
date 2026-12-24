@@ -32,6 +32,9 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'gallery.act.restore_failed_body': '{error} Er is niets gewijzigd.',
   'gallery.act.nothing_sort': 'Hier valt niets te sorteren.',
   'gallery.act.backup_saved': 'Back-up opgeslagen ({kb} KB)',
+  'gallery.act.backup_making': 'Back-up maken…',
+  'gallery.act.backup_failed': 'Back-up mislukt',
+  'gallery.act.backup_missing': 'Het origineel van {name} ontbreekt in deze bibliotheek, dus er kan geen back-up van worden gemaakt.',
 
   'gallery.album.new_title': 'Nieuw album',
   'gallery.album.name': 'Albumnaam',

@@ -47,6 +47,24 @@
         expect([...got]).toEqual(WANT);
       } finally { f.remove(); }
     }, { timeout: 45000 });
+    it('drive: picking a theme in its own menu paints the shared colours too, not only data-theme', async () => {
+      const f = document.createElement('iframe');
+      f.src = '../../drive/index.html';
+      document.body.appendChild(f);
+      let W = null, before;
+      try {
+        W = await waitFor(() => { try { return f.contentWindow.DR && f.contentWindow.DR.setTheme && f.contentWindow.SlopTheme && f.contentWindow; } catch (e) { return null; } }, { timeout: 30000 });
+        before = W.SlopTheme.get();
+        const root = W.document.documentElement, was = root.getAttribute('data-slop-theme');
+        const pick = was === 'light' ? 'pro' : 'light';
+        if (!WANT.includes(pick)) return;
+        W.DR.setTheme(pick);
+        expect(root.getAttribute('data-theme')).toBe(pick);
+        expect(root.getAttribute('data-slop-theme')).toBe(SHARED[pick]);
+        const css = W.getComputedStyle(root);
+        expect(css.getPropertyValue('--sl-surface').trim()).toBe(W.SlopTheme.THEMES.find((x) => x.id === SHARED[pick]).tokens.surface);
+      } finally { if (W && before !== undefined) W.SlopTheme.set(before); f.remove(); }
+    }, { timeout: 45000 });
   });
   run({ name: 'Theme · the apps\' own theme menus' });
   </script>
