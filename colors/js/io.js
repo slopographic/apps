@@ -21,8 +21,10 @@
   }
   async function take(file) {
     if (isPalette(file)) {
-      const p = await readPalette(file);
-      S().set({ palette: p, current: p.colors[0].hex });
+      const p = await readPalette(file), max = S().MAX;
+      // the page keeps MAX colours: a longer file says how many it had, not only what is left
+      S().replace({ palette: p, current: p.colors[0].hex }, p.colors.length > max ? t('colors.io.capped', { name: p.name, n: p.colors.length, max })
+        : t('colors.io.opened', { name: p.name }));
       return `palette ${p.name}`;
     }
     if (!/^image\//.test(file.type || '') && !/\.(png|jpe?g|webp|gif|bmp|avif|svg)$/i.test(file.name)) throw new Error(t('colors.io.not_supported', { name: file.name }));
