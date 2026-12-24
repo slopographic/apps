@@ -83,6 +83,31 @@
       expect(T.S.sel.ec).toBe(1);
     });
 
+    it('Clear and Hide from a header act on every selected row or column, and keep the selection', () => {
+      for (let r = 1; r <= 6; r++) T.setCell('H' + r, String(r));
+      T.S.sel = { r: 1, c: 0, er: 5, ec: 16383 };   // rows 2-6, as a drag over their headers selects
+      rightClick(doc.querySelector('.rh[data-r="3"]'));
+      expect(labels()).toContain('Hide rows 2–6');
+      pick('Clear contents');
+      expect([2, 3, 4, 5, 6].map((r) => T.value('H' + r))).toEqual([null, null, null, null, null]);
+      expect(T.value('H1')).toBe(1);
+      expect([T.S.sel.r, T.S.sel.er]).toEqual([1, 5]);
+      rightClick(doc.querySelector('.rh[data-r="3"]'));
+      pick('Hide rows 2–6');
+      expect([1, 2, 3, 4, 5].every((r) => T.sheet.isRowHidden(r))).toBe(true);
+      expect(T.sheet.isRowHidden(0) || T.sheet.isRowHidden(6)).toBe(false);
+      T.undo();
+      expect(T.sheet.isRowHidden(3)).toBe(false);
+      T.undo();
+      expect(T.value('H4')).toBe(4);
+      T.S.sel = { r: 0, c: 6, er: 1048575, ec: 7 };   // columns G and H
+      rightClick(doc.querySelector('.ch[data-c="7"]'));
+      pick('Hide columns G–H');
+      expect(T.sheet.isColHidden(6) && T.sheet.isColHidden(7)).toBe(true);
+      T.undo();
+      expect(T.sheet.isColHidden(6)).toBe(false);
+    });
+
     it('the row header menu inserts a row above: the cells move down, formulas follow, and undo takes it back', () => {
       for (let r = 1; r <= 9; r++) T.setCell('D' + r, String(r));
       T.setCell('D10', '=SUM(D1:D9)');

@@ -81,6 +81,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'tables.ctx.select_col': 'Markera kolumn',
   'tables.ctx.hide_row': 'Dölj rad',
   'tables.ctx.hide_col': 'Dölj kolumn',
+  'tables.ctx.hide_rows': 'Dölj raderna {from}–{to}',
+  'tables.ctx.hide_cols': 'Dölj kolumnerna {from}–{to}',
   'tables.ctx.show_all': 'Visa alla rader och kolumner',
   'tables.ctx.pivot_refresh': 'Uppdatera pivottabell',
   'tables.ctx.pivot_edit': 'Redigera pivottabell…',

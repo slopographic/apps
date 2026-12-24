@@ -81,6 +81,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'tables.ctx.select_col': 'Select column',
   'tables.ctx.hide_row': 'Hide row',
   'tables.ctx.hide_col': 'Hide column',
+  'tables.ctx.hide_rows': 'Hide rows {from}–{to}',
+  'tables.ctx.hide_cols': 'Hide columns {from}–{to}',
   'tables.ctx.show_all': 'Show all rows and columns',
   'tables.ctx.pivot_refresh': 'Refresh pivot table',
   'tables.ctx.pivot_edit': 'Edit pivot table…',
