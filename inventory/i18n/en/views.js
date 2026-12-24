@@ -48,6 +48,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'inventory.pr.delete': 'Delete',
   'inventory.pr.not_deleted': 'Not deleted',
   'inventory.pr.cannot': '{name} cannot be deleted: {why}.',
+  'inventory.pr.e_history#one': 'it has {n} stock movement, and stock history must stay for the record',
+  'inventory.pr.e_history': 'it has {n} stock movements, and stock history must stay for the record',
   'inventory.pr.deleted': 'Deleted {name}',
   'inventory.pr.edit': 'Edit product',
   'inventory.pr.moves': 'Show movements',
@@ -186,6 +188,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'inventory.im.e_errors': 'the file has errors, so nothing was imported',
   'inventory.im.e_quote': 'a quoted cell is not closed',
   'inventory.im.e_again': 'appears again, first on line {n}',
+  'inventory.im.e_ean_taken': 'already belongs to product {sku}',
   'inventory.ap.stock': 'Stock actions',
   'inventory.ap.product': 'Product',
 });

@@ -48,6 +48,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'inventory.pr.delete': 'Ta bort',
   'inventory.pr.not_deleted': 'Inte borttagen',
   'inventory.pr.cannot': '{name} kan inte tas bort: {why}.',
+  'inventory.pr.e_history#one': 'den har {n} lagerrörelse, och lagerhistoriken måste finnas kvar',
+  'inventory.pr.e_history': 'den har {n} lagerrörelser, och lagerhistoriken måste finnas kvar',
   'inventory.pr.deleted': 'Tog bort {name}',
   'inventory.pr.edit': 'Redigera produkt',
   'inventory.pr.moves': 'Visa förflyttningar',
@@ -186,6 +188,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'inventory.im.e_errors': 'filen har fel, så inget importerades',
   'inventory.im.e_quote': 'en cell inom citattecken är inte stängd',
   'inventory.im.e_again': 'förekommer igen, först på rad {n}',
+  'inventory.im.e_ean_taken': 'tillhör redan produkten {sku}',
   'inventory.ap.stock': 'Lageråtgärder',
   'inventory.ap.product': 'Produkt',
 });

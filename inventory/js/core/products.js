@@ -6,6 +6,7 @@
   const S = g.SlopData;
   const NS = (g.SlopInv = g.SlopInv || {});
   const { ok, fail } = S.result;
+  const say = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
 
   /** Saves one product. Pass the whole record for an edit (the schema keeps only the fields it is given). */
   function save(input) {
@@ -23,7 +24,7 @@
     const n = await movementCount(productId);
     if (!n.ok) return n;
     if (n.value > 0) {
-      return fail('in_use', `it has ${NS.util.plural(n.value, 'stock movement')}, and stock history must stay for the record`);
+      return fail('in_use', say('inventory.pr.e_history', { n: n.value }));
     }
     return S.store.remove('products', productId);
   }

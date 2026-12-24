@@ -55,9 +55,9 @@
       const eanText = get('ean');
       const ean = eanText === undefined ? (existing ? existing.ean : undefined) : S.barcode.normalizeEan(eanText) || undefined;
       if (sku && seenSku.has(sku)) errors.push({ field: 'sku', message: t('inventory.im.e_again', { n: seenSku.get(sku) }) });
-      if (ean && seenEan.has(ean)) errors.push({ field: 'ean', message: `appears again, first on line ${seenEan.get(ean)}` });
+      if (ean && seenEan.has(ean)) errors.push({ field: 'ean', message: t('inventory.im.e_again', { n: seenEan.get(ean) }) });
       if (ean && byEan.get(ean) && (!existing || byEan.get(ean).id !== existing.id)) {
-        errors.push({ field: 'ean', message: `already belongs to product ${byEan.get(ean).sku}` });
+        errors.push({ field: 'ean', message: t('inventory.im.e_ean_taken', { sku: byEan.get(ean).sku }) });
       }
       const base = existing ? { ...existing } : { taxRate: settings.defaultTaxRate, unit: 'each' };
       const input = { ...base, sku, name, ean, reorderLevel, price: price === null ? undefined : price };
