@@ -170,4 +170,6 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.page.how-it-works.title': 'Cómo funciona Slopographic: archivos locales y red | Slopographic',
   'seo.page.how-it-works.crumb': 'Cómo funciona',
   'seo.page.how-it-works.description': 'Cómo funcionan las apps de Slopographic: los archivos se quedan en tu dispositivo, qué API del navegador usan, cada petición de red y cómo comprobarlo.',
+  'seo.app.translate.title': 'Slop Translate: traductor privado de texto y subtítulos | Slopographic',
+  'seo.app.translate.description': 'Traduzca texto, Markdown y subtítulos SRT o VTT en su navegador, con los tiempos y un glosario para sus términos. No se sube nada.',
 });

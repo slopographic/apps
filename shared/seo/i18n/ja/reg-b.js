@@ -190,4 +190,10 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.authenticator.tagline': '文章はこっそりslopになっていませんか？ 認定を受けましょう。',
   'seo.reg.paint-classic.title': 'Paint Classic：1998年のペイントソフト',
   'seo.reg.paint-classic.tagline': '1998年の体験。MS Paintのすべてのツール。',
+  'seo.reg.translate.title': 'テキストと字幕のプライベート翻訳',
+  'seo.reg.translate.tagline': 'テキストと字幕を端末上で翻訳。何もアップロードされません。',
+  'seo.reg.translate.features.0': 'テキスト、Markdown、時間を保つ字幕（.srt、.vtt）',
+  'seo.reg.translate.features.1': 'ブラウザの翻訳機能、またはこの端末の AI モデル',
+  'seo.reg.translate.features.2': '言語を自動判定。残す用語を登録できる用語集',
+  'seo.reg.translate.features.3': '2 つの欄または行ごと。コピー、ダウンロード、1 ファイルで両言語',
 });

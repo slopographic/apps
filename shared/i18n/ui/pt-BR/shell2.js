@@ -69,4 +69,5 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'ui.appdesc.paint_classic': 'A experiência de 1998: cada ferramenta do MS Paint, em uma janela que parece a original.',
   'ui.theme.not_listed': 'Esse tema não está na lista.',
   'ui.theme.no_storage': 'Não foi possível salvar: o armazenamento do navegador está bloqueado.',
+  'ui.appdesc.translate': 'Traduz texto, Markdown e legendas neste dispositivo, com o tradutor do navegador ou um modelo de IA; as legendas mantêm os horários e um glossário guarda os seus termos.',
 });

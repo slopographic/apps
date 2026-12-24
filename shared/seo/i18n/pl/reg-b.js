@@ -191,4 +191,10 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.authenticator.tagline': 'Czy Twój tekst to potajemnie slop? Sprawdź go i uzyskaj certyfikat.',
   'seo.reg.paint-classic.title': 'Paint Classic: program graficzny z 1998',
   'seo.reg.paint-classic.tagline': 'Doświadczenie z 1998 roku. Każde narzędzie MS Paint.',
+  'seo.reg.translate.title': 'Prywatny tłumacz tekstu i napisów',
+  'seo.reg.translate.tagline': 'Tłumacz tekst i napisy na swoim urządzeniu. Nic nie jest wysyłane.',
+  'seo.reg.translate.features.0': 'Tekst, Markdown i napisy (.srt, .vtt) zachowujące swoje czasy',
+  'seo.reg.translate.features.1': 'Tłumacz przeglądarki albo model AI na tym urządzeniu',
+  'seo.reg.translate.features.2': 'Wykrywa język; słownik terminów do zachowania',
+  'seo.reg.translate.features.3': 'Dwa pola albo wiersz po wierszu; kopiowanie, pobieranie lub oba języki w jednym pliku',
 });

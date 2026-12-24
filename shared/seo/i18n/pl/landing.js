@@ -138,4 +138,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.creative-slop-pro.description': 'Darmowe alternatywy w przeglądarce dla edycji zdjęć, rysowania wektorowego i montażu wideo. To nie są produkty Adobe; bez konta i instalacji.',
   'seo.landing.compare.title': 'Wszystkie aplikacje Slopographic i ich porównanie z innymi | Slopographic',
   'seo.landing.compare.description': 'Wszystkie aplikacje Slopographic w jednej tabeli z linkami do porównań z Photopea, Acrobatem czy QuickBooks, ich funkcjami i typami plików.',
+  'seo.landing.translate.title': 'Prywatny tłumacz w przeglądarce: tekst i napisy | Slop Translate',
+  'seo.landing.translate.description': 'Tłumacz tekst oraz napisy SRT lub VTT na swoim urządzeniu, za pomocą tłumacza przeglądarki albo modelu AI. Czasy i terminy zachowane, nic nie jest wysyłane.',
 });

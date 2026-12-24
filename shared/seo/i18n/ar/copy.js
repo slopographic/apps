@@ -170,4 +170,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.page.how-it-works.title': 'كيف تعمل Slopographic: الملفات المحلية والتخزين والشبكة | Slopographic',
   'seo.page.how-it-works.crumb': 'كيف تعمل',
   'seo.page.how-it-works.description': 'كيف تعمل تطبيقات Slopographic: تبقى الملفات على جهازك، وواجهات المتصفح التي تستخدمها، وكل طلب شبكة، وكيف تتحقق من ذلك بنفسك.',
+  'seo.app.translate.title': 'Slop Translate: مترجم خاص للنصوص والترجمات | Slopographic',
+  'seo.app.translate.description': 'ترجم النص وMarkdown وترجمات SRT أو VTT في متصفحك، مع الاحتفاظ بالتوقيت ومسرد لمصطلحاتك. لا يُرفع أي شيء.',
 });

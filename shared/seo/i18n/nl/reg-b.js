@@ -190,4 +190,10 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.authenticator.tagline': 'Is je tekst stiekem slop? Laat hem certificeren.',
   'seo.reg.paint-classic.title': 'Paint Classic: het tekenprogramma uit 1998',
   'seo.reg.paint-classic.tagline': 'De ervaring uit 1998. Elk MS Paint-gereedschap.',
+  'seo.reg.translate.title': 'Privévertaler voor tekst en ondertitels',
+  'seo.reg.translate.tagline': 'Vertaal tekst en ondertitels op je apparaat. Niets geüpload.',
+  'seo.reg.translate.features.0': 'Tekst, Markdown en ondertitels (.srt, .vtt) die hun tijden behouden',
+  'seo.reg.translate.features.1': 'De vertaler van de browser, of een AI-model op dit apparaat',
+  'seo.reg.translate.features.2': 'Herkent de taal; een glossarium van termen om te behouden',
+  'seo.reg.translate.features.3': 'Twee vakken of regel voor regel; kopiëren, downloaden, of beide talen in één bestand',
 });

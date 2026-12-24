@@ -190,4 +190,10 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.authenticator.tagline': 'هل نصك slop مخفي؟ احصل على شهادة له.',
   'seo.reg.paint-classic.title': 'Paint Classic: برنامج الرسم من عام 1998',
   'seo.reg.paint-classic.tagline': 'تجربة عام 1998. كل أدوات MS Paint.',
+  'seo.reg.translate.title': 'مترجم خاص للنصوص والترجمات',
+  'seo.reg.translate.tagline': 'ترجم النصوص والترجمات على جهازك. لا يُرفع أي شيء.',
+  'seo.reg.translate.features.0': 'نصوص وMarkdown وترجمات (.srt، .vtt) تحتفظ بتوقيتها',
+  'seo.reg.translate.features.1': 'مترجم المتصفح، أو نموذج ذكاء اصطناعي على هذا الجهاز',
+  'seo.reg.translate.features.2': 'يكتشف اللغة؛ ومسرد للمصطلحات التي تُحفظ',
+  'seo.reg.translate.features.3': 'مربعان أو سطرًا بسطر؛ نسخ وتنزيل، أو اللغتان في ملف واحد',
 });

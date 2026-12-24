@@ -69,4 +69,5 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ui.appdesc.paint_classic': 'Doświadczenie z 1998 roku: każde narzędzie MS Paint, w oknie, które się tak czuje.',
   'ui.theme.not_listed': 'Tego motywu nie ma na liście.',
   'ui.theme.no_storage': 'Nie udało się zapisać: pamięć przeglądarki jest zablokowana.',
+  'ui.appdesc.translate': 'Tłumaczy tekst, Markdown i napisy na tym urządzeniu, tłumaczem przeglądarki albo modelem AI; napisy zachowują czasy, a słownik pilnuje twoich terminów.',
 });

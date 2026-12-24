@@ -190,4 +190,10 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.authenticator.tagline': '您的文字是否暗藏 slop？取得認證。',
   'seo.reg.paint-classic.title': 'Paint Classic：1998 年的繪圖程式',
   'seo.reg.paint-classic.tagline': '1998 年的繪圖體驗，包含每一項 MS Paint 工具。',
+  'seo.reg.translate.title': '文字與字幕的私密翻譯工具',
+  'seo.reg.translate.tagline': '在您的裝置上翻譯文字和字幕。不會上傳任何內容。',
+  'seo.reg.translate.features.0': '文字、Markdown 以及保留時間碼的字幕（.srt、.vtt）',
+  'seo.reg.translate.features.1': '瀏覽器內建的翻譯器，或這台裝置上的 AI 模型',
+  'seo.reg.translate.features.2': '自動偵測語言；可保留術語的術語表',
+  'seo.reg.translate.features.3': '雙文字框或逐行；複製、下載，或將兩種語言放在一個檔案中',
 });

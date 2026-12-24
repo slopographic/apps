@@ -170,4 +170,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.page.how-it-works.title': 'Slopographic nasıl çalışır: yerel dosyalar, depolama ve ağ | Slopographic',
   'seo.page.how-it-works.crumb': 'Nasıl çalışır',
   'seo.page.how-it-works.description': 'Slopographic uygulamaları nasıl çalışır: dosyalar cihazınızda kalır, kullandıkları tarayıcı API’leri, her ağ isteği ve bunu nasıl denetleyeceğiniz.',
+  'seo.app.translate.title': 'Slop Translate: metin ve altyazılar için özel çevirmen | Slopographic',
+  'seo.app.translate.description': 'Metni, Markdown’ı ve SRT ya da VTT altyazılarını tarayıcınızda çevirin; zamanlar korunur, terimleriniz için bir sözlük vardır. Hiçbir şey yüklenmez.',
 });

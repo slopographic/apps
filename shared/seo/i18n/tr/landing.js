@@ -138,4 +138,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.creative-slop-pro.description': 'Photoshop tarzı fotoğraf düzenleme, Illustrator tarzı vektör çizimi ve video düzenleme için ücretsiz tarayıcı alternatifleri. Adobe ürünü değil; kurulum yok.',
   'seo.landing.compare.title': 'Tüm Slopographic uygulamaları ve karşılaştırmaları | Slopographic',
   'seo.landing.compare.description': 'Tüm Slopographic uygulamaları tek tabloda; Photopea, Acrobat ve QuickBooks gibi araçlarla karşılaştırma bağlantısı, özellikler ve dosya türleri.',
+  'seo.landing.translate.title': 'Tarayıcınızda özel çevirmen: metin ve altyazılar | Slop Translate',
+  'seo.landing.translate.description': 'Metni ve SRT ya da VTT altyazılarını cihazınızda, tarayıcının çevirmeni ya da bir yapay zekâ modeliyle çevirin. Zamanlar ve terimler korunur, hiçbir şey yüklenmez.',
 });

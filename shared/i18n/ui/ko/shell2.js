@@ -67,4 +67,5 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.appdesc.paint_classic': '1998년의 경험입니다. 창에서 MS Paint의 모든 도구를 그대로 사용할 수 있습니다.',
   'ui.theme.not_listed': '그 테마는 목록에 없습니다.',
   'ui.theme.no_storage': '저장할 수 없습니다. 브라우저 저장공간이 차단되어 있습니다.',
+  'ui.appdesc.translate': '이 기기에서 텍스트, Markdown, 자막을 브라우저 번역기나 AI 모델로 번역합니다. 자막은 시간을 유지하고, 용어집이 용어를 지켜 줍니다.',
 });

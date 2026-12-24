@@ -190,4 +190,10 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.reg.authenticator.tagline': 'Ваш текст тайно сделан ИИ? Проверьте его.',
   'seo.reg.paint-classic.title': 'Paint Classic: программа рисования 1998 года',
   'seo.reg.paint-classic.tagline': 'Опыт 1998 года. Каждый инструмент MS Paint.',
+  'seo.reg.translate.title': 'Приватный переводчик текста и субтитров',
+  'seo.reg.translate.tagline': 'Переводите текст и субтитры на своём устройстве. Ничего не загружается.',
+  'seo.reg.translate.features.0': 'Текст, Markdown и субтитры (.srt, .vtt) с сохранением таймингов',
+  'seo.reg.translate.features.1': 'Собственный переводчик браузера или модель ИИ на этом устройстве',
+  'seo.reg.translate.features.2': 'Определяет язык; глоссарий терминов, которые нужно сохранить',
+  'seo.reg.translate.features.3': 'Два поля или построчно; копирование, загрузка или оба языка в одном файле',
 });

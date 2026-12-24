@@ -170,4 +170,6 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.page.how-it-works.title': 'Hoe Slopographic werkt: lokale bestanden, opslag en netwerk | Slopographic',
   'seo.page.how-it-works.crumb': 'Hoe het werkt',
   'seo.page.how-it-works.description': 'Hoe de Slopographic-apps werken: bestanden blijven op je apparaat, welke browser-API’s ze gebruiken, elk netwerkverzoek en hoe je het zelf controleert.',
+  'seo.app.translate.title': 'Slop Translate: privévertaler voor tekst en ondertitels | Slopographic',
+  'seo.app.translate.description': 'Vertaal tekst, Markdown en SRT- of VTT-ondertitels in je browser, met behouden tijden en een glossarium voor je termen. Er wordt niets geüpload.',
 });

@@ -190,4 +190,10 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.authenticator.tagline': 'Seu texto é slop por dentro? Peça um certificado.',
   'seo.reg.paint-classic.title': 'Paint Classic: o programa de pintura de 1998',
   'seo.reg.paint-classic.tagline': 'A experiência de 1998. Todas as ferramentas do MS Paint.',
+  'seo.reg.translate.title': 'Tradutor privado de texto e legendas',
+  'seo.reg.translate.tagline': 'Traduza texto e legendas no seu dispositivo. Nada é enviado.',
+  'seo.reg.translate.features.0': 'Texto, Markdown e legendas (.srt, .vtt) que mantêm os horários',
+  'seo.reg.translate.features.1': 'O tradutor do navegador, ou um modelo de IA neste dispositivo',
+  'seo.reg.translate.features.2': 'Detecta o idioma; um glossário de termos para manter',
+  'seo.reg.translate.features.3': 'Duas caixas ou linha por linha; copiar, baixar, ou os dois idiomas em um arquivo',
 });

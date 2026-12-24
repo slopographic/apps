@@ -191,4 +191,10 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.reg.authenticator.tagline': 'Metniniz gizlice slop mu? Onaylatın.',
   'seo.reg.paint-classic.title': 'Paint Classic: 1998 boyama programı',
   'seo.reg.paint-classic.tagline': '1998 deneyimi. Her MS Paint aracı.',
+  'seo.reg.translate.title': 'Metin ve altyazılar için özel çevirmen',
+  'seo.reg.translate.tagline': 'Metni ve altyazıları cihazınızda çevirin. Hiçbir şey yüklenmez.',
+  'seo.reg.translate.features.0': 'Zamanlarını koruyan metin, Markdown ve altyazılar (.srt, .vtt)',
+  'seo.reg.translate.features.1': 'Tarayıcının kendi çevirmeni ya da bu cihazdaki bir yapay zekâ modeli',
+  'seo.reg.translate.features.2': 'Dili algılar; korunacak terimler için bir sözlük',
+  'seo.reg.translate.features.3': 'İki kutu ya da satır satır; kopyalama, indirme ya da tek dosyada iki dil',
 });

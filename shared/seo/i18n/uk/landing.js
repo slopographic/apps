@@ -138,4 +138,6 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.landing.creative-slop-pro.description': 'Безкоштовні браузерні аналоги Photoshop для фото, Illustrator для векторів і монтажу відео. Не продукти Adobe; без облікового запису й встановлення.',
   'seo.landing.compare.title': 'Усі застосунки Slopographic і порівняння з іншими | Slopographic',
   'seo.landing.compare.description': 'Усі застосунки Slopographic в одній таблиці з посиланнями на порівняння з Photopea, Acrobat, QuickBooks, їхніми функціями й типами файлів.',
+  'seo.landing.translate.title': 'Приватний перекладач у браузері: текст і субтитри | Slop Translate',
+  'seo.landing.translate.description': 'Перекладайте текст і субтитри SRT чи VTT на своєму пристрої: перекладачем браузера або моделлю ШІ. Тайминги й терміни зберігаються, нічого не завантажується.',
 });

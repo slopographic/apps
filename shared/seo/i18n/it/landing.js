@@ -138,4 +138,6 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.landing.creative-slop-pro.description': 'Alternative gratuite nel browser a modifica foto stile Photoshop, vettori stile Illustrator e montaggio video. Non sono prodotti Adobe. Senza account.',
   'seo.landing.compare.title': 'Tutte le app Slopographic e il confronto con altri strumenti | Slopographic',
   'seo.landing.compare.description': 'Ogni app Slopographic in un’unica tabella, con il link al confronto affiancato con strumenti come Photopea, Acrobat e QuickBooks, funzioni e tipi di file.',
+  'seo.landing.translate.title': 'Traduttore privato nel browser: testo e sottotitoli | Slop Translate',
+  'seo.landing.translate.description': 'Traduci testo e sottotitoli SRT o VTT sul tuo dispositivo con il traduttore del browser o un modello IA. Tempi e termini mantenuti, nulla viene caricato.',
 });

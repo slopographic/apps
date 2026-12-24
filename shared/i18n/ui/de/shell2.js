@@ -69,4 +69,5 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.appdesc.paint_classic': 'Das Erlebnis von 1998: jedes Werkzeug von MS Paint, in einem Fenster, das sich genauso anfühlt.',
   'ui.theme.not_listed': 'Dieses Design ist nicht in der Liste.',
   'ui.theme.no_storage': 'Nicht gespeichert: Der Browserspeicher ist blockiert.',
+  'ui.appdesc.translate': 'Übersetzt Text, Markdown und Untertitel auf diesem Gerät, mit dem Übersetzer des Browsers oder einem KI-Modell; die Untertitel behalten ihre Zeiten, und ein Glossar bewahrt Ihre Begriffe.',
 });

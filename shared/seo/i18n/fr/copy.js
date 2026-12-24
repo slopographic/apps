@@ -170,4 +170,6 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.page.how-it-works.title': 'Fonctionnement : fichiers locaux, stockage et réseau | Slopographic',
   'seo.page.how-it-works.crumb': 'Fonctionnement',
   'seo.page.how-it-works.description': 'Le fonctionnement des applications Slopographic : fichiers sur votre appareil, API du navigateur utilisées, chaque requête réseau et comment la vérifier.',
+  'seo.app.translate.title': 'Slop Translate : traducteur privé de texte et de sous-titres | Slopographic',
+  'seo.app.translate.description': 'Traduisez texte, Markdown et sous-titres SRT ou VTT dans votre navigateur, temps et glossaire conservés. Rien n’est envoyé.',
 });

@@ -191,4 +191,10 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.reg.authenticator.tagline': 'Чи ваш текст таємно slop? Отримайте сертифікат.',
   'seo.reg.paint-classic.title': 'Paint Classic: програма для малювання 1998 року',
   'seo.reg.paint-classic.tagline': 'Досвід 1998 року. Кожен інструмент MS Paint.',
+  'seo.reg.translate.title': 'Приватний перекладач тексту й субтитрів',
+  'seo.reg.translate.tagline': 'Перекладайте текст і субтитри на своєму пристрої. Нічого не завантажується.',
+  'seo.reg.translate.features.0': 'Текст, Markdown і субтитри (.srt, .vtt), що зберігають тайминги',
+  'seo.reg.translate.features.1': 'Власний перекладач браузера або модель ШІ на цьому пристрої',
+  'seo.reg.translate.features.2': 'Визначає мову; глосарій термінів, які треба зберегти',
+  'seo.reg.translate.features.3': 'Два поля або рядок за рядком; копіювання, завантаження або обидві мови в одному файлі',
 });
