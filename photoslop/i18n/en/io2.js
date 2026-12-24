@@ -1,4 +1,4 @@
-/* PhotoSlop, English: the Camera RAW dialog, recovery and the offline copy. Rules: shared/i18n/APPS-HOWTO.md. */
+/* PhotoSlop, English: the Camera RAW dialog, recovery, the offline copy and why a file cannot be opened. Rules: shared/i18n/APPS-HOWTO.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.raw.wb_camera': 'As shot',
   'photoslop.raw.wb_auto': 'Auto',
@@ -35,4 +35,20 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.save.offline_fonts': 'Offline, the brand fonts fall back to your system fonts. Everything else is identical.',
   'photoslop.save.nice': 'Nice',
   'photoslop.save.offline_failed': 'Could not build the offline file',
+  'photoslop.io.err_no_unzip': 'This browser cannot unzip this file',
+  'photoslop.io.err_zip': 'Not a valid ZIP-based file',
+  'photoslop.io.err_zip_compression': 'Unsupported ZIP compression',
+  'photoslop.io.err_kra_merged': 'This Krita file has no merged image',
+  'photoslop.io.err_bigtiff': 'BigTIFF files are not supported',
+  'photoslop.io.err_not_tiff': 'Not a TIFF file',
+  'photoslop.io.err_tiff_planar': 'Planar (separate-plane) TIFFs are not supported',
+  'photoslop.io.err_tiff_bits': '{bits}-bit TIFFs are not supported',
+  'photoslop.io.err_tiff_jpeg': 'JPEG-compressed TIFFs are not supported',
+  'photoslop.io.err_tiff_compression': 'Unsupported TIFF compression ({n})',
+  'photoslop.io.err_unreadable': '“{name}” isn\'t an image this browser can read',
+  'photoslop.io.err_not_psd': 'Not a Photoshop file',
+  'photoslop.io.err_psb': 'Large-document .psb files are not supported',
+  'photoslop.io.err_psd_bits': '{bits}-bit PSDs are not supported',
+  'photoslop.io.err_psd_mode': 'Only RGB, Grayscale and CMYK PSDs are supported',
+  'photoslop.io.err_psd_compression': 'This PSD uses a compression PhotoSlop cannot read',
 });

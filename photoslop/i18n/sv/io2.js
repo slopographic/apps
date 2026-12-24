@@ -1,4 +1,4 @@
-/* PhotoSlop, Swedish: the Camera RAW dialog, recovery and the offline copy. Rules: shared/i18n/APPS-HOWTO.md. */
+/* PhotoSlop, Swedish: the Camera RAW dialog, recovery, the offline copy and why a file cannot be opened. Rules: shared/i18n/APPS-HOWTO.md. */
 window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.raw.wb_camera': 'Som tagen',
   'photoslop.raw.wb_auto': 'Auto',
@@ -35,4 +35,20 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.save.offline_fonts': 'Offline ersätts varumärkets teckensnitt av systemets teckensnitt. Allt annat är likadant.',
   'photoslop.save.nice': 'Toppen',
   'photoslop.save.offline_failed': 'Det gick inte att skapa offlinefilen',
+  'photoslop.io.err_no_unzip': 'Den här webbläsaren kan inte packa upp filen',
+  'photoslop.io.err_zip': 'Ingen giltig ZIP-baserad fil',
+  'photoslop.io.err_zip_compression': 'ZIP-komprimeringen stöds inte',
+  'photoslop.io.err_kra_merged': 'Krita-filen har ingen sammanslagen bild',
+  'photoslop.io.err_bigtiff': 'BigTIFF-filer stöds inte',
+  'photoslop.io.err_not_tiff': 'Ingen TIFF-fil',
+  'photoslop.io.err_tiff_planar': 'TIFF-filer med separata färgplan stöds inte',
+  'photoslop.io.err_tiff_bits': 'TIFF-filer med {bits} bitar stöds inte',
+  'photoslop.io.err_tiff_jpeg': 'JPEG-komprimerade TIFF-filer stöds inte',
+  'photoslop.io.err_tiff_compression': 'TIFF-komprimeringen stöds inte ({n})',
+  'photoslop.io.err_unreadable': '”{name}” är ingen bild som den här webbläsaren kan läsa',
+  'photoslop.io.err_not_psd': 'Ingen Photoshop-fil',
+  'photoslop.io.err_psb': 'Stora .psb-dokument stöds inte',
+  'photoslop.io.err_psd_bits': 'PSD-filer med {bits} bitar stöds inte',
+  'photoslop.io.err_psd_mode': 'Bara PSD-filer i RGB, gråskala och CMYK stöds',
+  'photoslop.io.err_psd_compression': 'PSD-filen använder en komprimering som PhotoSlop inte kan läsa',
 });
