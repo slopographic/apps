@@ -3,12 +3,16 @@
  * A quad is four corners { x, y } in the order top-left, top-right, bottom-right, bottom-left. */
 'use strict';
 
-/** The 3 × 3 homography (row-major, h[8] = 1) that takes the four points `from` to the four points `to`, or null when
- *  three of them are on one line (no such map). Solved as 8 linear equations by Gaussian elimination. */
+/** The 3 × 3 homography (row-major, up to scale) that takes the four points `from` to the four points `to`, or null
+ *  when three of them are on one line (no such map). Solved as 8 linear equations by Gaussian elimination, with `from`
+ *  moved so its centre is the origin: fixing h[8] = 1 needs the origin off the line the map sends to infinity, and a
+ *  quad's centre always is (a Perspective trapezoid's sides can meet on the line through 0, 0). */
 function homography(from, to) {
+  if (threeOnALine(from) || threeOnALine(to)) return null;
+  const cx = (from[0].x + from[1].x + from[2].x + from[3].x) / 4, cy = (from[0].y + from[1].y + from[2].y + from[3].y) / 4;
   const A = [];
   for (let i = 0; i < 4; i++) {
-    const { x, y } = from[i], u = to[i].x, v = to[i].y;
+    const x = from[i].x - cx, y = from[i].y - cy, u = to[i].x, v = to[i].y;
     A.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u]);
     A.push([0, 0, 0, x, y, 1, -v * x, -v * y, v]);
   }
@@ -23,7 +27,15 @@ function homography(from, to) {
       for (let k = c; k < 9; k++) A[r][k] -= f * A[c][k];
     }
   }
-  return A.map((row, i) => row[8] / row[i]).concat([1]);
+  const h = A.map((row, i) => row[8] / row[i]).concat([1]);
+  // Back to the caller's points: H · translate(-cx, -cy) moves only the third column.
+  for (const r of [0, 3, 6]) h[r + 2] -= h[r] * cx + h[r + 1] * cy;
+  return h;
+}
+/** True when three of a quad's four corners are on one line (twice the area of a triangle of them is about 0). */
+function threeOnALine(q) {
+  const area = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
+  return [[0, 1, 2], [1, 2, 3], [2, 3, 0], [3, 0, 1]].some(([i, j, k]) => Math.abs(area(q[i], q[j], q[k])) < 1e-9);
 }
 /** A point through the homography H. */
 function mapPoint(H, x, y) {

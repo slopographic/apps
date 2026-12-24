@@ -33,6 +33,19 @@ test('the homography takes each of the four corners to its quad corner, and the 
   assert.ok(Math.abs((g.x - f.x) * (c.y - f.y) - (g.y - f.y) * (c.x - f.x)) < 1e-6);
 });
 
+test('a Perspective trapezoid whose sides meet on the line through 0, 0 still has a map, both ways', () => {
+  // The sides of 70,30 90,30 100,60 60,60 meet at 80, 0, so a map that fixes its last term at 1 from there has none.
+  const box = rectQuad(60, 30, 40, 30), trap = [{ x: 70, y: 30 }, { x: 90, y: 30 }, { x: 100, y: 60 }, { x: 60, y: 60 }];
+  for (const [from, to] of [[box, trap], [trap, rectQuad(0, 0, 40, 30)]]) {
+    const H = homography(from, to);
+    assert.ok(H, 'a map');
+    from.forEach((p, i) => { const q = mapPoint(H, p.x, p.y); assert.ok(Math.abs(q.x - to[i].x) < 1e-6 && Math.abs(q.y - to[i].y) < 1e-6); });
+  }
+  const out = warpToQuad(image(40, 30, () => [255, 0, 0, 255]), trap, 200, 100);
+  assert.equal(at(out, 80, 31)[3], 255);
+  assert.equal(at(out, 62, 31)[3], 0);
+});
+
 test('three corners on one line have no map; a bow tie is not convex, a skewed box is', () => {
   assert.equal(homography([{ x: 0, y: 0 }, { x: 5, y: 0 }, { x: 10, y: 0 }, { x: 0, y: 10 }], rectQuad(0, 0, 10, 10)), null);
   assert.equal(quadConvex([{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 0, y: 10 }, { x: 10, y: 10 }]), false);
