@@ -29,10 +29,12 @@
       today = T.todayIn(zone);
       const at = (h) => T.dayTimeToUtc(today, `${String(h).padStart(2, '0')}:00`, zone);
       for (let h = 8; h < 12; h++) await cw().SlopData.store.put('events', { title: 'Möte ' + h, allDay: false, start: at(h), end: at(h) + 1800000, tz: zone, color: 'blue', kind: 'event' });
-      await cw().SlopData.store.put('events', { title: 'Semester', allDay: true, start: at(0), end: at(0) + 86400000, tz: zone, color: 'green', kind: 'event' });
+      // an all-day event is stored by its days (startDay/endDay), so it goes through SlopEvents.save like the editor's
+      const allDay = await cw().SlopEvents.save({ title: 'Semester', allDay: true, startDay: today, endDay: today, tz: zone, color: 'green', kind: 'event', freq: 'none' });
+      expect(allDay.ok).toBe(true);
       await app().setView('month');
       const cell = () => cd().querySelector(`.mo-cell[data-day="${today}"]`);
-      await waitFor(() => cell() && cell().querySelector('.mo-more'), { timeout: 8000 });
+      await waitFor(() => cell() && cell().querySelector('.mo-more') && cell().querySelectorAll('.mo-chip').length === 3, { timeout: 8000 });
       expect(cell().querySelector('.mo-more').textContent).toBe('2 till');
       await app().setView('day');
       const chip = await waitFor(() => [...cd().querySelectorAll('.chip')].find((c) => c.textContent.includes('Semester')), { timeout: 8000 });
