@@ -83,6 +83,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'crm.bk.exported': 'Exported {what}',
   'crm.bk.del_q': 'Delete {what}?',
   'crm.bk.del_body': 'They move to the deleted list. Their orders and invoices are kept.',
+  'crm.bk.del_keep': 'Their quotes, orders and invoices are kept and still show their names. This cannot be undone.',
   'crm.bk.deleted': 'Deleted',
   'crm.bk.stage_aria': 'Change stage of selected customers',
   'crm.bk.stage': 'Change stage…',

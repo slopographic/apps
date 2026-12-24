@@ -212,6 +212,27 @@
     });
   });
 
+  describe('deleting a customer', () => {
+    it('the confirmation names what is still owed and says it cannot be undone', async () => {
+      // Covers: crm/js/ui/menu.js, crm/js/core/customers.js
+      const c = (await S().store.put('customers', { name: 'Owe Co', stage: 'customer' })).value;
+      const d = (await S().store.put('invoices', { customerId: c.id, date: '2026-10-01', dueDate: '2026-10-31', lines: [{ description: 'Work', qty: 1, unitPrice: 1250, taxRate: 0 }] })).value;
+      expect((await S().billing.issue(d.id)).ok).toBe(true);
+      const UI = win().SlopUI, real = UI.confirm, asked = [];
+      UI.confirm = async (title, body) => { asked.push(body); return false; };
+      try {
+        await win().SlopCrm.menu.removeCustomer(c);
+        const free = (await S().store.put('customers', { name: 'Free Co', stage: 'lead' })).value;
+        await win().SlopCrm.menu.removeCustomer(free);
+      } finally { UI.confirm = real; }
+      expect(asked[0]).toContain('Owe Co still owes $12.50');
+      expect(asked[0]).toContain('cannot be undone');
+      expect(asked[1]).not.toContain('owes');
+      expect(asked.join(' ')).not.toContain('deleted list');
+      expect(await customerNamed('Owe Co')).toBeTruthy();   // No keeps the customer
+    });
+  });
+
   describe('the local-only rule', () => {
     it('no error reached the page', () => {
       expect(errors).toHaveLength(0);
