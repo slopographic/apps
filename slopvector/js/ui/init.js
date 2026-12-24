@@ -15,7 +15,6 @@
   function buildStatus() { return $.buildStatus.apply(this, arguments); }
   function buildToolbar() { return $.buildToolbar.apply(this, arguments); }
   function loadPrefs() { return $.loadPrefs.apply(this, arguments); }
-  function setTheme() { return $.setTheme.apply(this, arguments); }
   function togglePanels() { return $.togglePanels.apply(this, arguments); }
 
   /* ================= init ================= */
@@ -29,10 +28,10 @@
     D.artShadow = document.getElementById('artShadow');
     D.grid = document.getElementById('grid');
     D.textEditor = document.getElementById('textEditor');
-    // The saved theme, else the one shared/theme/theme.js already painted (it follows the system), else Pro.
+    // The one shared/theme/theme.js already painted (SlopTheme's choice for this page), else the saved theme, else Pro.
     var ok = function (t) { return t === 'light' || t === 'classic' || t === 'pro'; };
     var th = SV.lsGet('slopvector.theme'), shown = document.documentElement.getAttribute('data-theme');
-    UI.st.currentTheme = ok(th) ? th : ok(shown) ? shown : 'pro';
+    UI.st.currentTheme = window.SlopTheme && ok(shown) ? shown : ok(th) ? th : ok(shown) ? shown : 'pro';
     document.documentElement.setAttribute('data-theme', UI.st.currentTheme);
     loadPrefs();
     buildMenubar(); buildToolbar(); buildDock(); buildStatus(); bindRulers(); applyRulers();
@@ -47,7 +46,7 @@
     SV.restoreView(recovered);
     SV.hub.init();
     if (recovered && !/[?&]drive=/.test(location.search)) { S.savedIdx = -1; setTimeout(function () { UI.toast(SV.t('vector.msg.recovered', { name: S.doc.name })); }, 300); }
-    setTheme(UI.st.currentTheme);
+    UI.paintTheme(UI.st.currentTheme);   // paints only: booting never saves a theme choice
     SV.updateCursor();
     SV.fitArtboard();
     SV.renderNow();
