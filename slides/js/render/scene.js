@@ -78,7 +78,7 @@
     } else if (o.type === 'image') {
       kids = S.imageNodes(deck, theme, o, opts);
     } else if (o.type === 'table') {
-      kids = SS.tableScene.nodes(theme, o);
+      kids = SS.tableScene.nodes(theme, o, opts.hide && opts.hide[o.id]);
     } else if (o.type === 'chart') {
       kids = SS.chartScene.nodes(theme, o);
     } else if (o.type === 'media') {

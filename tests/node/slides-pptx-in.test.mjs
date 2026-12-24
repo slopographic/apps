@@ -163,6 +163,24 @@ test('notes, hidden slides, transitions and the report of what was left out', as
   assert.equal(SS.pptxIn.summary(report), 'Not imported: 1 chart. 1 shape is drawn as a rectangle (Slop Slides has no such outline).');
 });
 
+test('a table the app made is written to PPTX and comes back with its grid, text and fills', async () => {
+  const d = SS.model.newDeck({ theme: 'paper', title: 'Table' });
+  const t = SS.objects.make('table', { x: 60, y: 80, w: 480, h: 180, rowsN: 3, cols: 3, name: 'Prices' });
+  t.cells[1][0].text = SS.objects.defaultText('Apples');
+  t.cells[2][2].text = SS.objects.defaultText('12');
+  t.cells[2][1].fill = '#ffcc00';
+  d.slides[0].objects.push(t);
+  const r = await SS.pptx.write(d);
+  assert.equal(r.skipped, 0);
+  const { deck } = await roundTrip(d);
+  const back = deck.slides[0].objects.find((o) => o.type === 'table');
+  assert.ok(back, 'the table is in the imported deck');
+  assert.deepEqual([back.x, back.y].map(Math.round), [60, 80]);
+  back.colW.forEach((w) => near(w, 160, 0.1));
+  assert.deepEqual(back.cells.map((row) => row.map((c) => plain(c))), [['Header 1', 'Header 2', 'Header 3'], ['Apples', '', ''], ['', '', '12']]);
+  assert.deepEqual([back.header, back.banded, back.cells[2][1].fill], [true, true, '#ffcc00']);
+});
+
 test('a file that is not a presentation is refused with a reason', async () => {
   const blob = await lib.writeZip([{ path: 'hello.txt', data: 'hi' }]);
   assert.throws(() => SS.pptxIn.fromFiles(new Map(), lib, {}), /not a PowerPoint presentation/);
