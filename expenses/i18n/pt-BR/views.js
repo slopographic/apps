@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'expenses.ed.copy_of': 'Cópia de {name}',
   'expenses.ed.new': 'Nova despesa',
   'expenses.ed.gone': 'Essa despesa não existe mais.',
+  'expenses.ed.unsaved': 'Esta despesa ainda não foi registrada. Sair mesmo assim?',
   'expenses.ed.description': 'Descrição',
   'expenses.ed.without_tax': 'Sem imposto',
   'expenses.ed.paid_by': 'Pago por',

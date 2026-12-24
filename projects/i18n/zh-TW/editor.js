@@ -35,6 +35,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'projects.ed.waits': '需等待（在此開始前完成）',
   'projects.ed.waiting': '正在等待此任務：{names}。',
   'projects.ed.task': '任務',
+  'projects.ed.unsaved': '此任務有未儲存的變更。仍要離開嗎？',
   'projects.pr.blue': '藍色',
   'projects.pr.green': '綠色',
   'projects.pr.amber': '琥珀色',

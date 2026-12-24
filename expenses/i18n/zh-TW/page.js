@@ -62,5 +62,6 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'expenses.cmd.new': '費用：新增費用',
   'expenses.cmd.csv': '費用：下載 CSV',
   'expenses.cmd.void': '費用：作廢…',
+  'expenses.cmd.pay': '費用：標記為已付款…',
   'expenses.cmd.copy': '費用：記錄副本',
 });

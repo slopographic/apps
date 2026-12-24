@@ -61,5 +61,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'expenses.cmd.new': 'Giderler: yeni gider',
   'expenses.cmd.csv': 'Giderler: CSV indir',
   'expenses.cmd.void': 'Gider: geçersiz kıl…',
+  'expenses.cmd.pay': 'Gider: ödendi olarak işaretle…',
   'expenses.cmd.copy': 'Gider: bir kopyasını kaydet',
 });

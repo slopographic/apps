@@ -61,5 +61,6 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'expenses.cmd.new': 'Витрати: нова витрата',
   'expenses.cmd.csv': 'Витрати: завантажити CSV',
   'expenses.cmd.void': 'Витрата: анулювати…',
+  'expenses.cmd.pay': 'Витрата: позначити як сплачену…',
   'expenses.cmd.copy': 'Витрата: записати копію',
 });

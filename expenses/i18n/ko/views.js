@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'expenses.ed.copy_of': '{name} 사본',
   'expenses.ed.new': '새 지출',
   'expenses.ed.gone': '그 지출은 더 이상 없습니다.',
+  'expenses.ed.unsaved': '이 지출은 아직 기록되지 않았습니다. 그래도 나가시겠습니까?',
   'expenses.ed.description': '설명',
   'expenses.ed.without_tax': '세금 제외',
   'expenses.ed.paid_by': '결제 수단',

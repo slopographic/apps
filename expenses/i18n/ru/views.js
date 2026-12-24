@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'expenses.ed.copy_of': 'Копия: {name}',
   'expenses.ed.new': 'Новый расход',
   'expenses.ed.gone': 'Этого расхода больше нет.',
+  'expenses.ed.unsaved': 'Этот расход ещё не записан. Всё равно выйти?',
   'expenses.ed.description': 'Описание',
   'expenses.ed.without_tax': 'Без налога',
   'expenses.ed.paid_by': 'Оплачено',

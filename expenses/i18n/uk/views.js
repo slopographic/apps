@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'expenses.ed.copy_of': 'Копія: {name}',
   'expenses.ed.new': 'Нова витрата',
   'expenses.ed.gone': 'Цієї витрати більше немає.',
+  'expenses.ed.unsaved': 'Цю витрату ще не записано. Все одно вийти?',
   'expenses.ed.description': 'Опис',
   'expenses.ed.without_tax': 'Без податку',
   'expenses.ed.paid_by': 'Оплачено',

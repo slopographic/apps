@@ -61,5 +61,6 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'expenses.cmd.new': '経費：新規経費',
   'expenses.cmd.csv': '経費：CSV をダウンロード',
   'expenses.cmd.void': '経費：無効にする…',
+  'expenses.cmd.pay': '経費：支払済みにする…',
   'expenses.cmd.copy': '経費：コピーを記録',
 });

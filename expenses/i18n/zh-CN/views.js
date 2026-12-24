@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'expenses.ed.copy_of': '{name} 的副本',
   'expenses.ed.new': '新建费用',
   'expenses.ed.gone': '该费用已不存在。',
+  'expenses.ed.unsaved': '此费用尚未记录。仍要离开吗？',
   'expenses.ed.description': '说明',
   'expenses.ed.without_tax': '不含税',
   'expenses.ed.paid_by': '付款方式',

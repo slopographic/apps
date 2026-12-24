@@ -35,6 +35,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'projects.ed.waits': '待つ相手（完了してから開始）',
   'projects.ed.waiting': 'このタスクを待っているもの：{names}。',
   'projects.ed.task': 'タスク',
+  'projects.ed.unsaved': 'このタスクには未保存の変更があります。それでも離れますか？',
   'projects.pr.blue': '青',
   'projects.pr.green': '緑',
   'projects.pr.amber': 'アンバー',

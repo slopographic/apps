@@ -36,6 +36,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'projects.ed.waits': 'Зависит от (завершить до начала этой)',
   'projects.ed.waiting': 'Ждёт эту задачу: {names}.',
   'projects.ed.task': 'Задача',
+  'projects.ed.unsaved': 'В этой задаче есть несохранённые изменения. Всё равно выйти?',
   'projects.pr.blue': 'Синий',
   'projects.pr.green': 'Зелёный',
   'projects.pr.amber': 'Янтарный',
