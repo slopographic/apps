@@ -67,11 +67,14 @@ async function infer(entry, rgba, w, h, scale) {
   const out = new Uint8ClampedArray(on * 4);
   if (m.channels === 'rgb') {
     const x = new Float32Array(3 * n);
-    for (let p = 0; p < n; p++) { x[p] = rgba[p * 4] / 255; x[n + p] = rgba[p * 4 + 1] / 255; x[2 * n + p] = rgba[p * 4 + 2] / 255; }
+    let clear = false;
+    for (let p = 0; p < n; p++) { x[p] = rgba[p * 4] / 255; x[n + p] = rgba[p * 4 + 1] / 255; x[2 * n + p] = rgba[p * 4 + 2] / 255; if (rgba[p * 4 + 3] < 255) clear = true; }
     const res = await s.run({ [s.inputNames[0]]: new o.Tensor('float32', x, [1, 3, h, w]) });
     const y = res[s.outputNames[0]].data;
+    // the network has no alpha: a tile with transparency takes it from Lanczos (an opaque one stays 255)
+    const alpha = clear ? LZ.resizeRGBA(rgba, w, h, ow, oh) : null;
     for (let p = 0; p < on; p++) {
-      out[p * 4] = y[p] * 255; out[p * 4 + 1] = y[on + p] * 255; out[p * 4 + 2] = y[2 * on + p] * 255; out[p * 4 + 3] = 255;
+      out[p * 4] = y[p] * 255; out[p * 4 + 1] = y[on + p] * 255; out[p * 4 + 2] = y[2 * on + p] * 255; out[p * 4 + 3] = alpha ? alpha[p * 4 + 3] : 255;
     }
     return out;
   }

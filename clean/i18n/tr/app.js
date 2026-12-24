@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'clean.err.unsupported': "{format} dosyaları desteklenmez. Önce resmi JPEG, PNG, WebP ya da TIFF olarak dışa aktarın.",
   'clean.err.not_picture': "Bu bir JPEG, PNG, WebP ya da TIFF resmi değil.",
   'clean.err.unreadable': "Bu dosya okunamadı.",
+  "clean.err.damaged": "Bu resim bozuk ve okunamadı ({reason}).",
   'clean.err.clean_failed': "Bu resim temizlenemedi: {reason}. Özgün dosyaya dokunulmadı.",
   'clean.err.cannot_write': "Bu resim temizlenemedi: {format} dosyaları desteklenmez. Önce JPEG, PNG, WebP ya da TIFF olarak dışa aktarın. Özgün dosyaya dokunulmadı.",
 });

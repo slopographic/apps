@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'clean.err.unsupported': 'Les fichiers {format} ne sont pas pris en charge. Exportez d’abord l’image en JPEG, PNG, WebP ou TIFF.',
   'clean.err.not_picture': 'Ce n’est pas une image JPEG, PNG, WebP ou TIFF.',
   'clean.err.unreadable': 'Ce fichier n’a pas pu être lu.',
+  'clean.err.damaged': 'Cette image est endommagée et n’a pas pu être lue ({reason}).',
   'clean.err.clean_failed': 'Impossible de nettoyer cette image : {reason}. L’original n’a pas été modifié.',
   'clean.err.cannot_write': 'Impossible de nettoyer cette image : les fichiers {format} ne sont pas pris en charge. Exportez-les d’abord en JPEG, PNG, WebP ou TIFF. L’original n’a pas été modifié.',
 });

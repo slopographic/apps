@@ -139,3 +139,19 @@ test('Lanczos keeps flat colour flat and its weights add up to 1', () => {
   const same = picture(5, 4);
   assert.deepEqual(LZ.resizeRGBA(same, 5, 4, 5, 4), same, 'same size is the identity');
 });
+
+test('Lanczos resamples colour premultiplied: a red edge next to transparent pixels stays red, with no dark fringe', () => {
+  const W = 8, H = 1, src = new Uint8ClampedArray(W * H * 4);
+  for (let x = 0; x < 4; x++) src.set([255, 0, 0, 255], x * 4);   // 4 opaque red, then 4 transparent (RGB 0)
+  const out = LZ.resizeRGBA(src, W, H, W * 2, H * 2);
+  let edge = 0;
+  for (let p = 0; p < out.length; p += 4) {
+    if (out[p + 3] === 0) continue;
+    edge++;
+    assert.equal(out[p], 255, `pixel ${p / 4}: red ${out[p]} at alpha ${out[p + 3]}`);
+    assert.equal(out[p + 1], 0); assert.equal(out[p + 2], 0);
+  }
+  assert.ok(edge >= 8);
+  const opaque = picture(5, 4), lz = LZ.resizeRGBA(opaque, 5, 4, 10, 8);
+  for (let p = 3; p < lz.length; p += 4) assert.equal(lz[p], 255);   // an opaque picture stays opaque
+});

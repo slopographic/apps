@@ -29,13 +29,16 @@
       openIn && openIn.length ? { id: 'wm-openin', label: t('watermark.foot.open_in'), menu: openIn } : null,
     ], { stack: true, more: t('watermark.app.settings') });
     frame.setList(n > 1);
+    // a run uses the setup it started with: the panel and the list stay read-only until it ends
+    $('wm-settings-box').toggleAttribute('inert', busy); $('wm-list').toggleAttribute('inert', busy);
+    if (window.SlopGuard && SlopGuard.setUnsaved) SlopGuard.setUnsaved('watermark', busy || outs > 0);
     const panel = window.WMSettings.panel();
     if (panel) panel.setMedia(window.WMItems.kinds());
   }
   const saveAll = () => window.WMExport.saveAllToDrive(window.WMItems.all()).catch((e) => toast(t('watermark.toast.save_failed', { msg: e.message })));
   /** Changing the setup makes earlier results out of date: they are dropped, and the page says so. */
   function changed() {
-    if (window.WMItems.outCount()) { window.WMItems.clearOuts(); $('wm-run-note').textContent = t('watermark.run.changed'); }
+    if (!busy && window.WMItems.outCount()) { window.WMItems.clearOuts(); $('wm-run-note').textContent = t('watermark.run.changed'); }
     window.WMList.render();
     window.WMPreview.schedule();
     syncBar();
@@ -46,9 +49,10 @@
     const problem = window.SlopWatermarkSpec.check(window.WMSettings.spec());
     if (problem) { toast(problem); return; }
     busy = true; run = new AbortController(); syncBar(); showRun(true);
-    const pbar = $('wm-prog-bar');
+    const pbar = $('wm-prog-bar'), specs = new Map();
+    for (const item of window.WMItems.all()) if (!specs.has(item.group)) specs.set(item.group, window.WMSettings.specFor(item.group));
     try {
-      const res = await window.WMExport.applyAll(window.WMItems.all(), (item) => window.WMSettings.specFor(item.group),
+      const res = await window.WMExport.applyAll(window.WMItems.all(), (item) => specs.get(item.group),
         (done, total, name, part) => { pbar.max = total; pbar.value = done + (part || 0); $('wm-prog-text').textContent = t(part ? 'watermark.run.writing_part' : 'watermark.run.writing', { i: done + 1, total, name, pct: Math.round(part * 100) }); },
         run.signal);
       const n = res.done;
@@ -119,7 +123,7 @@
     $('wm-panel-open').addEventListener('click', () => frame.openSheet());
     $('wm-back').addEventListener('click', () => frame.showList());
     window.WMSettings.init({ onChange: changed, toWorkflow: addToWorkflow });
-    window.WMList.wire((id) => { window.WMItems.remove(id); window.WMList.render(); window.WMPreview.schedule(); syncBar(); });
+    window.WMList.wire((id) => { if (busy) return; window.WMItems.remove(id); window.WMList.render(); window.WMPreview.schedule(); syncBar(); });
     $('wm-cancel').addEventListener('click', () => { if (run) run.abort(); });
     wireDrop();
     window.WMSettings.restore();

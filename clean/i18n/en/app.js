@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'clean.err.unsupported': '{format} files are not supported. Export the picture as JPEG, PNG, WebP or TIFF first.',
   'clean.err.not_picture': 'This is not a JPEG, PNG, WebP or TIFF picture.',
   'clean.err.unreadable': 'This file could not be read.',
+  'clean.err.damaged': 'This picture is damaged and could not be read ({reason}).',
   'clean.err.clean_failed': 'Could not clean this picture: {reason}. The original is untouched.',
   'clean.err.cannot_write': 'Could not clean this picture: {format} files are not supported. Export them as JPEG, PNG, WebP or TIFF first. The original is untouched.',
 });

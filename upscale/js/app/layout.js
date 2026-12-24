@@ -41,6 +41,8 @@
    * moved while someone is in them) and the footer (always; it is small). */
   function paint() {
     const s = S(), it = s.item;
+    // leaving asks first (SlopGuard) while a run goes or results are waiting to be downloaded or saved
+    if (g.SlopGuard && g.SlopGuard.setUnsaved) g.SlopGuard.setUnsaved('upscale', !!s.busy || s.items.some((x) => x.out));
     const now = JSON.stringify([s.items.length, s.items.map((x) => (x.out ? 2 : x.running ? 1 : 0)), s.busy, it && it.id, U.drive.available()]);
     if (now !== shape) {
       shape = now;

@@ -5,7 +5,8 @@
  *   items() / busy()             the list (in order) / whether a run is going
  *   remove(id) / clear()         not while a run is going
  *   run(opt)                     Promise   opt = { spec, image: { mime, quality }, video: { format, fps, quality, audio } }
- *   cancel()                     stops after the current step; the items not yet started become 'cancelled'
+ *   cancel()                     stops after the current step; the items not yet started become 'cancelled' (one done
+ *                                in an earlier run stays 'done' with that result)
  *   on(fn)                       fn(items) after each change (progress is throttled)
  * An item: { id, name, file, kind, status, src, progress, msg, note, err, out, outName, drive, thumb }
  *   status  loading | waiting | working | done | error | cancelled */
@@ -71,7 +72,7 @@
     try {
       for (const it of list.slice()) {
         if (!it.src) continue; // unreadable: nothing to resize
-        if (sig.cancelled) { it.status = 'cancelled'; emit(); continue; }
+        if (sig.cancelled) { if (it.status !== 'done') { it.status = 'cancelled'; emit(); } continue; }   // a done one keeps its result
         await one(it, opt);
       }
     } finally {
@@ -82,6 +83,8 @@
   };
 
   async function one(it, opt) {
+    // a re-run that is cancelled puts the earlier result back, so it can still be downloaded and saved
+    const prev = it.status === 'done' ? { out: it.out, outName: it.outName, note: it.note, drive: it.drive } : null;
     it.status = 'working';
     it.progress = 0; it.msg = ''; it.note = ''; it.err = ''; it.out = null; it.outName = ''; it.drive = null;
     emit();
@@ -100,7 +103,7 @@
       it.progress = 1;
       it.status = 'done';
     } catch (e) {
-      if (e && e.name === 'AbortError') { it.status = 'cancelled'; }
+      if (e && e.name === 'AbortError') { if (prev) Object.assign(it, prev, { status: 'done', progress: 1 }); else it.status = 'cancelled'; }
       else { it.status = 'error'; it.err = (e && e.message) || tr('resize.err.failed', 'Could not resize this file'); }
     }
     emit();

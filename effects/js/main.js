@@ -57,6 +57,12 @@
 
     // Status toasts from the store (undo labels etc.) are not needed; the toolbar shows undo state.
     S.on((what) => { if (what === 'doc') document.title = `${S.doc.name} — Slop Effects`; });
+    // The project lives in this tab until it is saved: leaving asks first (SlopGuard) while it has layers that are not
+    // saved. A save, an open and New all end in setFile, so the document at that moment is the saved one.
+    let saved = S.doc;
+    const setFile = S.setFile;
+    S.setFile = (f) => { saved = S.doc; setFile(f); };
+    S.on((what) => { if ((what === 'doc' || what === 'view') && g.SlopGuard && g.SlopGuard.setUnsaved) g.SlopGuard.setUnsaved('effects', S.doc !== saved && S.doc.layers.length > 0); });
     g.addEventListener('keydown', (e) => { if (e.key === 'Escape' && S.isDragging()) S.cancelLive(); });
     S.emit('doc');
     S.emit('sel');

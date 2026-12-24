@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'clean.err.unsupported': 'Los archivos {format} no se admiten. Exporta primero la imagen como JPEG, PNG, WebP o TIFF.',
   'clean.err.not_picture': 'Esto no es una imagen JPEG, PNG, WebP o TIFF.',
   'clean.err.unreadable': 'No se pudo leer este archivo.',
+  'clean.err.damaged': 'Esta imagen está dañada y no se pudo leer ({reason}).',
   'clean.err.clean_failed': 'No se pudo limpiar esta imagen: {reason}. El original no se ha tocado.',
   'clean.err.cannot_write': 'No se pudo limpiar esta imagen: los archivos {format} no se admiten. Expórtalos primero como JPEG, PNG, WebP o TIFF. El original no se ha tocado.',
 });

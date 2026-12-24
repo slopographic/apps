@@ -84,7 +84,9 @@
     select(S.items[Math.min(i, S.items.length - 1)] || null);
   }
   /** Show one file: its picture (or the before and after when done), its line, its result. */
+  let afterUrl = '';   // the video result on screen: revoked when another file shows, or the list empties
   function select(it) {
+    if (afterUrl) { URL.revokeObjectURL(afterUrl); afterUrl = ''; }
     S.item = it || null;
     if (!it) {
       $('up-stage').replaceChildren(); $('up-stage').hidden = true;
@@ -199,7 +201,8 @@
   }
   function showAfterVideo() {
     const it = S.item, box = $('up-stage'), before = document.createElement('video'), after = document.createElement('video');
-    before.src = it.url; after.src = URL.createObjectURL(it.outBlob);
+    if (afterUrl) URL.revokeObjectURL(afterUrl);
+    before.src = it.url; after.src = afterUrl = URL.createObjectURL(it.outBlob);
     for (const v of [before, after]) { v.controls = true; v.muted = true; v.playsInline = true; }
     before.setAttribute('aria-label', t('upscale.stage.original_video')); after.setAttribute('aria-label', t('upscale.stage.upscaled_video'));
     const row = document.createElement('div'); row.className = 'up-videos';

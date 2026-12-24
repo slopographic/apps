@@ -2,6 +2,7 @@
 <html lang="en">
 <head><meta charset="utf-8"><title>Slop Clean page: launch, choices, view</title></head>
 <body>
+  <!-- Covers: clean/js/app/main.js, clean/js/io/files.js, clean/js/ui/report.js -->
   <script src="../harness.js"></script>
   <script src="../../shared/profile/profile.js"></script>
   <script src="../../shared/i18n/i18n.js"></script>   <!-- the shared components' words (shared/i18n/ui) -->
@@ -85,6 +86,40 @@
       await waitFor(() => cards().some((c) => c.classList.contains('is-error')), { timeout: 5000 });
       const err = cards().find((c) => c.classList.contains('is-error'));
       expect(err.querySelector('.cl-sum').textContent).toContain('HEIC files are not supported');
+    });
+
+    it('a GIF and a PNG cut short stay errors after cleaning, and say why (not "No metadata found")', async () => {
+      const gif = new TextEncoder().encode('GIF89a\x01\x00\x01\x00\x00\x00\x00;');
+      const png = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 0x49, 0x48, 0x44, 0x52, 0, 0]);
+      await W.CL.app.addFiles([new W.File([gif], 'anim.gif', { type: 'image/gif' }), new W.File([png], 'broken.png', { type: 'image/png' })]);
+      const byName = (n) => cards().find((c) => c.querySelector('.cl-name').textContent === n);
+      await waitFor(() => byName('anim.gif') && byName('broken.png'), { timeout: 5000 });
+      for (const n of ['anim.gif', 'broken.png']) {
+        expect(byName(n).classList.contains('is-error')).toBe(true);
+        expect(byName(n).textContent).not.toContain('No metadata found');
+      }
+      expect(byName('anim.gif').querySelector('.cl-sum').textContent).toContain('This is not a JPEG, PNG, WebP or TIFF picture');
+      expect(byName('broken.png').querySelector('.cl-sum').textContent).toContain('damaged');
+      const item = W.CL.state.items.find((x) => x.name === 'broken.png');
+      await W.CL.io.clean(item, W.CL.state.remove);   // a second pass (a choice change) keeps the reason
+      expect(item.error).toContain('Damaged PNG');
+      for (const n of ['anim.gif', 'broken.png']) [...byName(n).querySelectorAll('button')].find((b) => b.textContent === 'Remove from list').click();
+      expect(cards().some((c) => ['anim.gif', 'broken.png'].includes(c.querySelector('.cl-name').textContent))).toBe(false);
+    });
+
+    it('adding a picture cleans only that one, not the whole list again', async () => {
+      const strip = W.SlopClean.strip;
+      let calls = 0;
+      W.SlopClean.strip = (...a) => { calls++; return strip(...a); };
+      try {
+        const before = W.CL.state.items.length;
+        expect(before).toBeGreaterThan(0);
+        const jpeg = W.CL.state.items.find((x) => x.name === 'beach.jpg').bytes;
+        await W.CL.app.addFiles([new W.File([jpeg], 'second.jpg', { type: 'image/jpeg' })]);
+        expect(W.CL.state.items.length).toBe(before + 1);
+        expect(calls).toBe(1);
+      } finally { W.SlopClean.strip = strip; }
+      [...cards().find((c) => c.querySelector('.cl-name').textContent === 'second.jpg').querySelectorAll('button')].find((b) => b.textContent === 'Remove from list').click();
     });
 
     it('Download appears once a picture is cleaned, and the stat line counts what was removed', async () => {

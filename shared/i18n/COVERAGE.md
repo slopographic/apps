@@ -30,7 +30,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 |---:|---|---|---:|---:|---:|---:|
 | 1 | File convert | convert | 1958 | 995 | 963 | 0 of 29 |
 | 2 | Slop PDF | pdf | 1893 | 1687 | 206 | 0 of 29 |
-| 3 | PhotoSlop | photoslop | 1384 | 1379 | 5 | 0 of 29 |
+| 3 | PhotoSlop | photoslop | 1382 | 1377 | 5 | 0 of 29 |
 | 4 | SlopLabel | label | 1146 | 693 | 453 | 0 of 29 |
 | 5 | SlopCut | slopedit | 1101 | 745 | 356 | 0 of 29 |
 | 6 | Slop Press | press | 1019 | 772 | 247 | 0 of 29 |
@@ -46,7 +46,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 | 16 | Slop Font | fontcreator | 365 | 340 | 25 | 0 of 29 |
 | 17 | Slop Gallery | gallery | 364 | 323 | 41 | 0 of 29 |
 | 18 | SlopIsolate | cutout | 362 | 300 | 62 | 0 of 29 |
-| 19 | SlopClean | clean | 360 | 178 | 182 | 0 of 29 |
+| 19 | SlopClean | clean | 361 | 179 | 182 | 0 of 29 |
 | 20 | Slop CRM | crm | 336 | 335 | 1 | 0 of 29 |
 | 21 | Reel Remix | remix | 335 | 220 | 115 | 0 of 29 |
 | 22 | Slop Code | code | 334 | 276 | 58 | 0 of 29 |
@@ -95,7 +95,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 | 65 | Checksum | checksum | 42 | 24 | 18 | 0 of 29 |
 | 66 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 22665 strings in 66 apps.
+Total: 22664 strings in 66 apps.
 
 ## Apps with tables, per language
 
