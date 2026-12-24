@@ -212,7 +212,7 @@
       if (!f) throw new Error(U.t('pdf.io.source_missing'));
       if (f.locked) throw new Error(U.t('pdf.io.locked', { name: f.name, why: f.locked }));
       var src = await L.PDFDocument.load(f.bytes, { updateMetadata: false, ignoreEncryption: true, throwOnInvalidObject: false });
-      var vals = st.forms[fid];
+      var vals = st.forms[E.formRoot(fid)]; // a derived copy has its opened file's answers (io/forms.js)
       if ((vals && Object.keys(vals).length) || st.flattenForms) E.fillForm(src, vals || {}, !!st.flattenForms);
       prepareLinks(src);
       copied.set(fid, await E.copyPagesWith(out, src, entry[1], fid)); // one copier per file: its layers and attachments follow (export-oc.js)

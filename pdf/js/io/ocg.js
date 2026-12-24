@@ -12,7 +12,7 @@
   var X = SP.ocg = {};
 
   /** The opened file a file id was derived from (text, object or layer edits make derived copies). */
-  X.root = function (fid) { var f = E.files.get(fid); while (f && f.derived && E.files.get(f.derived.from)) f = E.files.get(f.derived.from); return f ? f.id : fid; };
+  X.root = E.formRoot;
   /** The layers of a file: a Promise of [{ id, name, on (the file's default) }] in the file's order, read once. */
   X.list = function (f) {
     if (!f || !f.doc) return Promise.resolve([]);

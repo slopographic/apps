@@ -27,6 +27,9 @@
         } else {
           fld.value = ws[0].value == null ? '' : String(ws[0].value);
           fld.multiline = !!ws[0].multiline;
+          // the field's /MaxLen (a ZIP code, a comb field of boxes): the panel takes no more, and pdf-lib would refuse it
+          if (ws[0].charLimit > 0) fld.maxLen = ws[0].charLimit;
+          fld.password = !!ws[0].password;
         }
         list.push(fld);
       });
@@ -53,10 +56,13 @@
       });
     } catch (e) { console.warn('Slop PDF: could not read radio labels', e); }
   }
-  E.formKey = function (fid) { var v = E.state.forms[fid]; return v && Object.keys(v).length ? JSON.stringify(v) : ''; };
+  /** The opened file a file id was derived from (an edit of a page's text, a picture or a layer makes a derived copy,
+   * editor/text-strip.js): the answers of a form are kept under it, so the copy's fields show the same answers. */
+  E.formRoot = function (fid) { var f = E.files.get(fid); while (f && f.derived && E.files.get(f.derived.from)) f = E.files.get(f.derived.from); return f ? f.id : fid; };
+  E.formKey = function (fid) { var v = E.state.forms[E.formRoot(fid)]; return v && Object.keys(v).length ? JSON.stringify(v) : ''; };
   E.syncStorage = function (f) {
     if (!f.fields || !f.fields.length) return;
-    var vals = E.state.forms[f.id] || {}, st = f.doc.annotationStorage;
+    var vals = E.state.forms[E.formRoot(f.id)] || {}, st = f.doc.annotationStorage;
     f.fields.forEach(function (fld) {
       var has = Object.prototype.hasOwnProperty.call(vals, fld.name), v = has ? vals[fld.name] : fld.value;
       fld.widgets.forEach(function (w) {
@@ -75,7 +81,11 @@
       var v = vals[name];
       try {
         var fld = form.getField(name);
-        if (fld instanceof L.PDFTextField) { var s = E.sanitize(String(v == null ? '' : v), 'Helvetica'); if (s) fld.setText(s); else fld.setText(undefined); } // i18n-ignore: PDF names / font names / producer, not UI
+        if (fld instanceof L.PDFTextField) {
+          var s = E.sanitize(String(v == null ? '' : v), 'Helvetica'), max = fld.getMaxLength(); // i18n-ignore: PDF names / font names / producer, not UI
+          if (max != null && s.length > max) s = s.slice(0, max); // longer than its /MaxLen: setText would throw and keep nothing
+          if (s) fld.setText(s); else fld.setText(undefined);
+        }
         else if (fld instanceof L.PDFCheckBox) { if (v) fld.check(); else fld.uncheck(); }
         else if (fld instanceof L.PDFRadioGroup) { if (v && v !== 'Off') fld.select(String(v)); else fld.clear(); } // i18n-ignore: PDF names / font names / producer, not UI
         else if (fld instanceof L.PDFDropdown || fld instanceof L.PDFOptionList) { if (v) fld.select(String(v)); else fld.clear(); }

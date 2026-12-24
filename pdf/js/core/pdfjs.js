@@ -143,6 +143,8 @@
   /** Draws file f's page i (0-based, unrotated) at scale; view: only that box of it (a crop, E.viewOf). */
   E.renderToCanvas = async function (f, i, scale, canvas, view) {
     var lib = await E.pdfjs(), pg = await f.doc.getPage(i + 1);
+    // answers kept for the file (a restored tab, a replayed edit log) are drawn before the Forms panel has read its fields
+    if (f.fields === undefined && E.formRoot && (E.state.forms || {})[E.formRoot(f.id)]) await E.loadFields(f);
     if (f.fields && f.fields.length) E.syncStorage(f);
     var vp = E.viewport(pg, scale, 0, view);
     canvas = canvas || document.createElement('canvas');

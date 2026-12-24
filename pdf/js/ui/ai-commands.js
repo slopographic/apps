@@ -75,7 +75,8 @@
       if (fld.readOnly) throw new Error('The field “' + a.name + '” is read-only');
       var v = fld.type === 'checkbox' ? /^(true|yes|on|1|x)$/i.test(a.value) : String(a.value);
       if (fld.options && fld.type !== 'checkbox') { var hit = fld.options.map(function (o) { return Array.isArray(o) ? o[0] : o; }).filter(function (o) { return String(o).toLowerCase() === String(v).toLowerCase(); })[0]; if (hit == null) throw new Error('“' + a.value + '” is not a choice of “' + a.name + '”'); v = hit; }
-      E.commit(U.t('pdf.cmd.undo_fill_field', { name: a.name }), function (st) { st.forms[f.id] = Object.assign({}, st.forms[f.id] || {}); st.forms[f.id][a.name] = v; if (a.flatten != null) st.flattenForms = !!a.flatten; });
+      var fid = E.formRoot(f.id); // a derived copy's answers are its opened file's (io/forms.js)
+      E.commit(U.t('pdf.cmd.undo_fill_field', { name: a.name }), function (st) { st.forms[fid] = Object.assign({}, st.forms[fid] || {}); st.forms[fid][a.name] = v; if (a.flatten != null) st.flattenForms = !!a.flatten; });
       return 'Filled “' + a.name + '” with ' + JSON.stringify(v) + '.';
     }
     throw new Error('No form field “' + a.name + '”');
@@ -112,8 +113,8 @@
 
   function state() {
     var st = E.state, fields = [];
-    E.files.forEach(function (f) { (f.fields || []).forEach(function (x) { fields.push({ name: x.name, type: x.type, value: (st.forms[f.id] || {})[x.name] != null ? st.forms[f.id][x.name] : x.value, options: x.options }); }); });
-    return { app: 'Slop PDF', pages: st.pages.length, meta: st.meta, files: Array.from(E.files.values()).map(function (f) { return f.name; }),
+    E.files.forEach(function (f) { if (f.derived) return; var v = st.forms[f.id] || {}; (f.fields || []).forEach(function (x) { fields.push({ name: x.name, type: x.type, value: v[x.name] != null ? v[x.name] : x.value, options: x.options }); }); });
+    return { app: 'Slop PDF', pages: st.pages.length, meta: st.meta, files: Array.from(E.files.values()).filter(function (f) { return !f.derived; }).map(function (f) { return f.name; }),
       currentPage: A.mode === 'page' && SP.editor.pid ? E.indexOf(SP.editor.pid) + 1 : null, canUndo: E.canUndo(), formFields: fields.slice(0, 80),
       pageList: st.pages.slice(0, 60).map(function (p, i) { var vs = E.viewSize(p); return { page: i + 1, width: Math.round(vs.w), height: Math.round(vs.h), rotation: E.rotation(p), blank: !!p.blank,
         // a cover over old text is part of its edit, not an addition of its own (core/layers.js L.isCover)

@@ -11,11 +11,13 @@
       var flatten = check(t('pdf.tool.forms.flatten'), E.state.flattenForms, function (v) { E.commit(t(v ? 'pdf.tool.forms.undo_flatten' : 'pdf.tool.forms.undo_keep'), function (st) { st.flattenForms = v; }); });
       b.appendChild(section(t('pdf.tool.forms.output'), [flatten, h('div', { class: 'btn-row' }, btn(t('pdf.tool.forms.reset'), 'undo', function () { E.commit(t('pdf.tool.forms.undo_reset'), function (st) { st.forms = {}; }); P.rebuild(); }))]));
       (async function () {
-        var used = new Set(E.state.pages.map(function (p) { return p.f; })), any = false;
+        // a derived copy (a page whose text or pictures were edited) is its opened file's form: listed once, under it
+        var used = new Set(E.state.pages.filter(function (p) { return p.f; }).map(function (p) { return E.formRoot(p.f); })), any = false;
         list.innerHTML = '';
         for (var f of E.files.values()) {
-          if (!used.has(f.id)) continue;
+          if (!used.has(f.id) || f.derived) continue;
           var fields = await E.loadFields(f);
+          if (!list.isConnected) return; // another tool's panel is up now
           if (!fields.length) continue;
           any = true;
           list.appendChild(section(null, [h('div', { class: 'form-file' }, h('span', { class: 'fdot', style: { '--fc': f.color } }), h('b', null, f.name), h('span', { class: 'fi-meta' }, t('pdf.tool.forms.fields_n', { n: fields.length })))].concat(fields.map(function (fld) { return fieldRow(f, fld); }))));
@@ -25,20 +27,29 @@
     }
   };
   function fieldRow(f, fld) {
-    var vals = E.state.forms[f.id] || {}, has = Object.prototype.hasOwnProperty.call(vals, fld.name), v = has ? vals[fld.name] : fld.value;
+    function now() { var vals = E.state.forms[f.id] || {}; return Object.prototype.hasOwnProperty.call(vals, fld.name) ? vals[fld.name] : fld.value; }
+    var v = now();
     function set(val) { E.commit(t('pdf.tool.forms.undo_fill', { name: fld.name }), function (st) { st.forms[f.id] = Object.assign({}, st.forms[f.id] || {}); st.forms[f.id][fld.name] = val; }, 'form:' + f.id + ':' + fld.name); }
     var ctrl, label = fld.name.split('.').pop();
     if (fld.type === 'checkbox') ctrl = check(label, !!v, set);
     else if (fld.type === 'radiobutton') ctrl = row(label, select([['', '—']].concat(fld.options.map(function (o) { return [o, o]; })), v || '', set));
     else if (fld.type === 'combobox' || fld.type === 'listbox') ctrl = row(label, select([['', '—']].concat(fld.options.map(function (o) { return [o[0], o[1] || o[0]]; })), v || '', set));
     else {
-      var inp = fld.multiline ? h('textarea', { class: 'inp', rows: 3 }) : h('input', { class: 'inp', type: 'text' });
+      var inp = fld.multiline ? h('textarea', { class: 'inp', rows: 3 }) : h('input', { class: 'inp', type: fld.password ? 'password' : 'text' });
+      if (fld.maxLen) inp.maxLength = fld.maxLen; // the field's /MaxLen (io/forms.js): no more is kept in the file
       inp.value = v == null ? '' : v;
       inp.addEventListener('input', function () { set(inp.value); });
       ctrl = row(label, inp);
     }
     var wrap = h('div', { class: 'form-field' + (fld.readOnly ? ' ro' : '') }, ctrl, h('span', { class: 'ff-page' }, t('pdf.tool.forms.field_page', { page: String((fld.page || 0) + 1) })));
     wrap.title = fld.name;
+    // undo, redo or a History step: the control shows the answer now (the one being typed in keeps its text)
+    var el = wrap.querySelector('input, select, textarea');
+    onRefresh(function () {
+      if (el === document.activeElement) return;
+      var cur = now();
+      if (el.type === 'checkbox') el.checked = !!cur; else el.value = cur == null ? '' : String(cur);
+    });
     return wrap;
   }
 
@@ -160,7 +171,9 @@
       var np = needPages(); if (np) { b.appendChild(np); return; }
       var m = E.state.meta;
       function field(k, label, undo, ph) {
-        return row(t(label), text(m[k], function (v) { E.commit(t(undo), function (st) { st.meta[k] = v; }, 'meta:' + k); }, ph));
+        var inp = text(m[k], function (v) { E.commit(t(undo), function (st) { st.meta[k] = v; }, 'meta:' + k); }, ph);
+        onRefresh(function () { if (inp !== document.activeElement) inp.value = E.state.meta[k] || ''; }); // undo, redo, a History step
+        return row(t(label), inp);
       }
       b.appendChild(section(t('pdf.tool.meta.props'), [field('title', 'pdf.tool.meta.f_title', 'pdf.tool.meta.undo_title', t('pdf.tool.meta.title_ph')),
         field('author', 'pdf.tool.meta.f_author', 'pdf.tool.meta.undo_author', ''), field('subject', 'pdf.tool.meta.f_subject', 'pdf.tool.meta.undo_subject', ''),
