@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.landing.transcribe.description': 'سجّل صوتك أو أضف ملفات صوت وفيديو، ويحوّل Whisper الكلام إلى نص في متصفحك. صحّحه، ثم احفظه بصيغة TXT أو Word أو SRT أو VTT.',
   'seo.landing.recorder.title': 'مسجّل شاشة مجاني على الإنترنت مع الكاميرا دون تثبيت | Slopographic',
   'seo.landing.recorder.description': 'يسجّل Slop Recorder شاشتك أو نافذة أو تبويباً وكاميرتك وميكروفونك في المتصفح، مع عدّ تنازلي وإيقاف مؤقت واقتطاع. دون تسجيل أو علامة مائية.',
+  'seo.landing.audio.title': 'مقصّ MP3 ووصّل الصوت مجانًا عبر الإنترنت، بلا رفع | Slopographic',
+  'seo.landing.audio.description': 'يقصّ Slop Audio الصوت ويقطّعه ويوصّله في المتصفح: تلاشٍ تدريجي، ومستوى الصوت، والسرعة والطبقة، والمعادل، وتقليل الضجيج، ونغمات الرنين، ويُحفظ بصيغة MP3 أو WAV.',
   'seo.landing.serials.title': 'عدّاد أرقام تسلسلية مجاني من الصور | Slopographic',
   'seo.landing.serials.description': 'يقرأ عدّاد الأرقام التسلسلية الأرقام من دفعة صور على هذا الجهاز، ويسرد كل رقم فريد مرة واحدة، ويجمع الكميات. ولا يُرفع أي شيء.',
   'seo.landing.qr.title': 'مولّد رموز QR مجاني مع شعار وWi-Fi وvCard | QR SLOP',

@@ -41,6 +41,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.appdesc.signature': 'Maak een e-mailhandtekening met je naam, functie, bedrijf, contactgegevens, logo en social-links, en kopieer die daarna in Gmail, Outlook of Apple Mail.',
   'ui.appdesc.transcribe': 'Zet een spraakopname, een mp3 of het geluid van een video op dit apparaat om in tekst, en sla die op als tekst, Word of ondertitels.',
   'ui.appdesc.recorder': 'Neem je scherm, een venster of tabblad, je webcam of microfoon op, of het scherm met de webcam in een hoek. Knip het bij en sla op als WebM, MP4 of GIF.',
+  'ui.appdesc.audio': 'Knip, snijd bij en voeg audiobestanden samen op dit apparaat: fades, volume, snelheid en toonhoogte, equalizer en ruisonderdrukking, opgeslagen als MP3, WAV of beltoon.',
   'ui.appdesc.sorter': 'Blader per foto door een stapel: vind je iets leuk of niet, of tag elke foto, en bewaar de beste als ZIP of in Slop Drive.',
   'ui.appdesc.serials': 'Tel unieke serienummers uit een reeks foto’s: een tabel met unieke serienummers, een tabel met totalen en een csv-export, alles op dit apparaat.',
   'ui.appdesc.qr': 'Maak QR-codes voor links, wifi, contacten, afspraken en meer, in kleur, als SVG of PNG, of in groepen.',

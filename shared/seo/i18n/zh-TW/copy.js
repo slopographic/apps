@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.app.transcribe.description': '錄下您的聲音，或加入 MP3、WAV 或影片檔，即可用 Whisper 在裝置上取得文字。校正後可另存為文字、Word 或字幕。',
   'seo.app.recorder.title': 'Slop Recorder：瀏覽器中的免費螢幕錄影 | Slopographic',
   'seo.app.recorder.description': '錄製螢幕、分頁、網路攝影機或麥克風，也能在角落疊加網路攝影機的螢幕畫面。可剪輯，並儲存為 WebM、MP4 或 GIF。不會上傳。',
+  'seo.app.audio.title': 'Slop Audio：瀏覽器中的免費音訊編輯器與 MP3 剪輯工具 | Slopographic',
+  'seo.app.audio.description': '在瀏覽器中剪輯、修剪與合併 MP3 和 WAV 檔案，加入淡入淡出、變更速度與音高、去除雜訊並製作鈴聲。不會上傳任何內容。',
   'seo.app.serials.title': '序號計數器：從照片計算不重複的序號 | Slopographic',
   'seo.app.serials.description': '從一批照片讀取序號，並將每個不重複的序號只計算一次，附總數表格。在瀏覽器中執行，不會上傳任何檔案。',
   'seo.app.qr.title': 'QR SLOP：連結、Wi-Fi 與聯絡人的 QR Code | Slopographic',

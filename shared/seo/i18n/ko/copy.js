@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.app.transcribe.description': '목소리를 녹음하거나 MP3, WAV, 영상 파일을 넣고 Whisper로 기기에서 텍스트를 얻으세요. 고친 뒤 텍스트, Word, 자막으로 저장할 수 있습니다.',
   'seo.app.recorder.title': 'Slop Recorder: 브라우저용 무료 화면 녹화 | Slopographic',
   'seo.app.recorder.description': '화면, 탭, 웹캠, 마이크 또는 구석에 웹캠을 띄운 화면을 녹화하세요. 자른 뒤 WebM, MP4, GIF로 저장할 수 있습니다. 업로드되지 않습니다.',
+  'seo.app.audio.title': 'Slop Audio: 브라우저에서 쓰는 무료 오디오 편집기·MP3 자르기 | Slopographic',
+  'seo.app.audio.description': '브라우저에서 MP3와 WAV를 자르고, 다듬고, 이어 붙입니다. 페이드를 넣고, 속도와 음높이를 바꾸고, 잡음을 제거하고, 벨소리를 만들 수 있습니다. 아무것도 업로드되지 않습니다.',
   'seo.app.serials.title': '일련번호 계수기: 사진에서 고유한 일련번호 세기 | Slopographic',
   'seo.app.serials.description': '사진 묶음에서 일련번호를 읽고, 고유한 번호마다 한 번씩 세어 합계표를 만듭니다. 브라우저에서 실행되며 업로드되지 않습니다.',
   'seo.app.qr.title': 'QR SLOP: 링크, Wi-Fi, 연락처용 QR 코드 | Slopographic',

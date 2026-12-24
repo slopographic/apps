@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ui.appdesc.signature': 'Crea una firma e-mail con nome, qualifica, azienda, recapiti, logo e link social, poi copiala in Gmail, Outlook o Apple Mail.',
   'ui.appdesc.transcribe': 'Trasforma una registrazione vocale, un MP3 o l’audio di un video in testo sul tuo dispositivo, poi salvalo come testo, Word o sottotitoli.',
   'ui.appdesc.recorder': 'Registra lo schermo, una finestra o una scheda, la webcam o il microfono, oppure lo schermo con la webcam in un angolo. Taglia e salva come WebM, MP4 o GIF.',
+  'ui.appdesc.audio': 'Taglia, ritaglia e unisci file audio su questo dispositivo: dissolvenze, volume, velocità e tonalità, equalizzatore e riduzione del rumore, salvati come MP3, WAV o suoneria.',
   'ui.appdesc.sorter': 'Scorri una pila di foto una alla volta: metti mi piace, non mi piace o un’etichetta a ciascuna, poi tieni le migliori come ZIP o in Slop Drive.',
   'ui.appdesc.serials': 'Conta i numeri di serie unici da un gruppo di foto: una tabella dei seriali unici, una tabella dei totali ed esportazione CSV, tutto su questo dispositivo.',
   'ui.appdesc.qr': 'Crea codici QR per link, Wi-Fi, contatti, eventi e altro, a colori, come SVG o PNG, o in serie.',

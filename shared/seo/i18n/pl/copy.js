@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.app.transcribe.description': 'Nagraj głos albo dodaj pliki MP3, WAV lub wideo i otrzymaj tekst na urządzeniu dzięki Whisperowi. Popraw go i zapisz jako tekst, Word lub napisy.',
   'seo.app.recorder.title': 'Slop Recorder: darmowy rejestrator ekranu w przeglądarce | Slopographic',
   'seo.app.recorder.description': 'Nagrywaj ekran, kartę, kamerę lub mikrofon albo ekran z kamerą w rogu. Przytnij nagranie i zapisz jako WebM, MP4 lub GIF. Nic nie jest przesyłane.',
+  'seo.app.audio.title': 'Slop Audio: darmowy edytor dźwięku i cięcie MP3 w przeglądarce | Slopographic',
+  'seo.app.audio.description': 'Tnij, przycinaj i łącz pliki MP3 i WAV, dodawaj wyciszenia, zmieniaj szybkość i wysokość, usuwaj szumy i twórz dzwonki w przeglądarce. Nic nie jest wysyłane.',
   'seo.app.serials.title': 'Licznik numerów seryjnych: zlicz unikalne numery ze zdjęć | Slopographic',
   'seo.app.serials.description': 'Odczytaj numery seryjne z partii zdjęć i policz każdy unikalny numer raz, z tabelą sum. Działa w przeglądarce; nic nie jest przesyłane.',
   'seo.app.qr.title': 'QR SLOP: kody QR do linków, Wi-Fi i kontaktów | Slopographic',
