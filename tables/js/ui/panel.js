@@ -56,7 +56,7 @@ function footer() {
 
 /** Draws the panel when what it shows changed (the paint calls it on every frame it repaints). */
 export function render(force = false) {
-  if (!p || (shut && !(sheetUi && sheetUi.isPhone()))) return;
+  if (!p || !S.wb || (shut && !(sheetUi && sheetUi.isPhone()))) return;   // nothing to show before the first workbook opens
   const sig = signature();
   if (!force && sig === drawn) return;
   drawn = sig;
