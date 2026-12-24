@@ -14,14 +14,19 @@
   const changed = () => AI.emit('engine', E);
   const friendly = (e) => {
     const m = String((e && e.message) || e);
+    if (/context.?window|ContextWindowSizeExceeded/i.test(m + ((e && e.name) || ''))) return AI.t('ai.chat.too_long');
     if (/failed to fetch|networkerror|load failed|err_/i.test(m)) return AI.t('ai.engine.err_network');
     if (/quota|storage|no space/i.test(m)) return AI.t('ai.engine.err_full');
     if (/device|adapter|webgpu|gpu/i.test(m)) return AI.t('ai.engine.err_gpu', { msg: m });
     return m;
   };
 
+  E.friendly = friendly;   // an engine's error in the person's words (a reply that failed shows it too)
+
   /** The engine chats go to: the local one, else one borrowed from another tab. */
   E.active = () => (E.engine && E.engine.loaded ? E.engine : E.remote);
+  /** The context window, in tokens, of the model chats go to (the catalog's ctx; 4096 when unknown or none is loaded). */
+  E.ctx = () => { const a = E.active(), m = a ? E.modelFor(a.info().id) : E.model; return (m && m.ctx) || 4096; };
   E.ready = () => !!E.active();
   E.label = () => {
     const a = E.active(); if (!a) return null;
