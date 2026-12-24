@@ -17,11 +17,6 @@
   const appName = () => (g.slopAppName ? g.slopAppName('unzip') : 'Slop Unzip');   // i18n-ignore: the app's name
 
   function field(label, control) { return el('label', { class: 'sf-field' }, el('span', { class: 'sf-lab' }, label), control); }
-  function select(opts, value, onChange) {
-    const s = el('select', { class: 'uz-select' }, opts.map(([v, l]) => el('option', { value: v }, l)));
-    s.value = value; s.addEventListener('change', () => onChange(s.value));
-    return s;
-  }
   /** The controls, made once and moved into the sections by render() (their state stays). */
   function controls() {
     const s = load();
