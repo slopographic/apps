@@ -82,9 +82,9 @@
     try {
       const glossary = T.glossary.parse(S.gloss);
       const r = await T.run.run(model, { engine, from: src, to, glossary, cache, signal: ctl.signal,
-        onUnit: (u, out) => { outs[u.i] = out; if (!painted) painted = requestAnimationFrame(paintNow); },
+        onUnit: (u, out) => { outs[u.i] = out; if (!painted) painted = setTimeout(paintNow, 120); },   // a long file: a few paints a second
         onProgress: (done, total) => V.progress(done, total) });
-      cancelAnimationFrame(painted);   // a newer run (or Stop) owns the boxes now; this one's last paint must not land
+      clearTimeout(painted);   // a newer run (or Stop) owns the boxes now; this one's last paint must not land
       if (my !== seq) return;
       S.outs = r.outs; S.flags = r.flags;
       $('tl-out').value = r.stopped ? T.units.rebuild(model, r.outs, { partial: true, lang: to }) : T.units.rebuild(model, r.outs, { lang: to });
