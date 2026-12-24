@@ -30,6 +30,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'remix.send.no_drive': '此处无法使用 Slop Drive',
   'remix.send.sending': '正在发送到 SlopCut…',
   'remix.send.opened': '已在 SlopCut 中打开：{n} 个素材，清单 {name}',
+  'remix.send.failed': '无法发送到 SlopCut：{msg}',
   'remix.export.first': '请先按“混剪”，然后再导出',
   'remix.export.unsupported': '此浏览器无法在此处录制视频。请使用“发送到 SlopCut”进行导出。',
   'remix.export.stop': '停止导出',

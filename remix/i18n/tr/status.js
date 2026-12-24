@@ -33,6 +33,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'remix.send.no_drive': 'Slop Drive burada kullanılamıyor',
   'remix.send.sending': 'SlopCut’a gönderiliyor…',
   'remix.send.opened': 'SlopCut’ta açıldı: {n} klip, manifest {name}',
+  'remix.send.failed': 'SlopCut’a gönderilemedi: {msg}',
   'remix.export.first': 'Önce Remix düğmesine basın, sonra dışa aktarın',
   'remix.export.unsupported': 'Bu tarayıcı burada video kaydedemez. Dışa aktarmak için SlopCut’a gönder’i kullanın.',
   'remix.export.stop': 'Dışa aktarmayı durdur',

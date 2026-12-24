@@ -30,6 +30,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'remix.send.no_drive': '여기서는 Slop Drive를 사용할 수 없습니다',
   'remix.send.sending': 'SlopCut으로 보내는 중…',
   'remix.send.opened': 'SlopCut에서 열었습니다: 클립 {n}개, 매니페스트 {name}',
+  'remix.send.failed': 'SlopCut으로 보내지 못했습니다: {msg}',
   'remix.export.first': '먼저 리믹스를 누른 다음 내보내세요',
   'remix.export.unsupported': '이 브라우저에서는 동영상을 녹화할 수 없습니다. 내보내려면 SlopCut으로 보내기를 사용하세요.',
   'remix.export.stop': '내보내기 중지',

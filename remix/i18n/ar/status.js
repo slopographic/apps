@@ -41,6 +41,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'remix.send.no_drive': 'Slop Drive غير متاح هنا',
   'remix.send.sending': 'جارٍ الإرسال إلى SlopCut…',
   'remix.send.opened': 'فُتح في SlopCut: {n} مقاطع، والبيان {name}',
+  'remix.send.failed': 'تعذّر الإرسال إلى SlopCut: {msg}',
   'remix.export.first': 'اضغط «مزج» أولًا، ثم صدِّر',
   'remix.export.unsupported': 'لا يستطيع هذا المتصفح تسجيل الفيديو هنا. استخدم «إرسال إلى SlopCut» للتصدير.',
   'remix.export.stop': 'إيقاف التصدير',

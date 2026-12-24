@@ -38,6 +38,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'remix.send.no_drive': 'Slop Drive тут недоступний',
   'remix.send.sending': 'Надсилання в SlopCut…',
   'remix.send.opened': 'Відкрито в SlopCut: кліпів {n}, маніфест {name}',
+  'remix.send.failed': 'Не вдалося надіслати в SlopCut: {msg}',
   'remix.export.first': 'Спершу натисніть «Ремікс», потім експортуйте',
   'remix.export.unsupported': 'Цей браузер тут не може записувати відео. Щоб експортувати, скористайтеся «Надіслати в SlopCut».',
   'remix.export.stop': 'Зупинити експорт',

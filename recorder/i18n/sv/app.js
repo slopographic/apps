@@ -26,6 +26,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'recorder.app.to_drive': 'Spara i Slop Drive',
   'recorder.app.open_in': 'Öppna i…',
   'recorder.app.discard': 'Släng',
+  'recorder.app.discard_q': 'Släng inspelningen du inte har sparat?',
+  'recorder.app.discard_body': 'Den finns bara i den här fliken. Ladda ner den eller spara den i Slop Drive först om du vill behålla den.',
   'recorder.app.open': 'Öppna inspelning…',
   'recorder.app.making': 'Skapar filen…',
   'recorder.app.save_failed': 'Kunde inte spara: {why}',

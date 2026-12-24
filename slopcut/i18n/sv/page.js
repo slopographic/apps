@@ -60,6 +60,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'slopedit.io.saved': 'Sparade {name}',
   'slopedit.io.saved_drive': 'Sparade {name} i Slop Drive',
   'slopedit.io.save_failed': 'Kunde inte spara: {error}',
+  'slopedit.io.autosave_failed': 'Projektet sparas inte i den här webbläsaren (lagringen är full eller blockerad). Spara det som en projektfil för att behålla det.',
+  'slopedit.io.other_tab': 'SlopCut är öppet i en annan flik, som sparar sitt projekt i den här webbläsaren. Det du gör här sparas inte: spara det som en projektfil.',
   'slopedit.io.recording': 'Spelar in i realtid · {at} / {of}',
   'slopedit.io.reel_failed': 'Kunde inte öppna reelen: {error}',
   'slopedit.io.reel_two': 'Reelen behöver minst två foton; {n} kunde läsas',

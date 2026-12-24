@@ -56,6 +56,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'slopedit.io.saved': '已儲存 {name}',
   'slopedit.io.saved_drive': '已將 {name} 儲存到 Slop Drive',
   'slopedit.io.save_failed': '無法儲存：{error}',
+  'slopedit.io.autosave_failed': '此專案未保存在此瀏覽器中（儲存空間已滿或被封鎖）。請將其儲存為專案檔案以保留。',
+  'slopedit.io.other_tab': 'SlopCut 已在另一個分頁中開啟，該分頁將其專案保存在此瀏覽器中。此處所做的內容不會保留：請將其儲存為專案檔案。',
   'slopedit.io.recording': '即時錄製中 · {at} / {of}',
   'slopedit.io.reel_failed': '無法開啟影片捲：{error}',
   'slopedit.io.reel_two': '影片捲至少需要兩張照片；只能讀取 {n} 張',

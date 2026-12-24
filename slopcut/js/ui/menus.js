@@ -17,7 +17,7 @@
       it('file.new'), it('file.open'), it('file.save'), it('file.saveDrive'), it('file.download'), '-',
       it('file.export'), it('file.gif'), it('file.snapshot'), sendSub(), '-',
       it('file.sample'), it('file.offline'), { label: U.t('slopedit.menu.config'), sub: SE.config ? SE.config.menu() : [] }, '-',
-      { label: U.t('slopedit.menu.autosave_project_in_this_browser'), check: U.store.get('autosave', true), act: () => { const v = !U.store.get('autosave', true); U.store.set('autosave', v); if (!v) U.idb.del('project').catch(() => null); SlopUI.toast(v ? U.t('slopedit.menu.autosave_on_stored_only_in') : U.t('slopedit.menu.autosave_off_saved_project_deleted')); } }
+      { label: U.t('slopedit.menu.autosave_project_in_this_browser'), check: U.store.get('autosave', true), act: () => { const v = !U.store.get('autosave', true); SE.session.setEnabled(v); SlopUI.toast(v ? U.t('slopedit.menu.autosave_on_stored_only_in') : U.t('slopedit.menu.autosave_off_saved_project_deleted')); } }
     ],
     Edit: () => [
       it('edit.undo', SE.history.canUndo() ? U.t('ui.undo_what', { what: SE.history.undoLabel() }) : U.t('slopedit.cmd.undo')),

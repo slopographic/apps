@@ -26,6 +26,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'recorder.app.to_drive': 'Save to Slop Drive',
   'recorder.app.open_in': 'Open in…',
   'recorder.app.discard': 'Discard',
+  'recorder.app.discard_q': 'Discard the recording you have not saved?',
+  'recorder.app.discard_body': 'It is only in this tab. Download it or save it to Slop Drive first to keep it.',
   'recorder.app.open': 'Open recording…',
   'recorder.app.making': 'Making the file…',
   'recorder.app.save_failed': 'Could not save: {why}',

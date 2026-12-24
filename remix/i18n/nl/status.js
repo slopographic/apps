@@ -32,6 +32,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'remix.send.no_drive': 'Slop Drive is hier niet beschikbaar',
   'remix.send.sending': 'Verzenden naar SlopCut…',
   'remix.send.opened': 'Geopend in SlopCut: {n} clips, manifest {name}',
+  'remix.send.failed': 'Kon niet naar SlopCut sturen: {msg}',
   'remix.export.first': 'Druk eerst op Remix en exporteer dan',
   'remix.export.unsupported': 'Deze browser kan hier geen video opnemen. Gebruik Naar SlopCut sturen om te exporteren.',
   'remix.export.stop': 'Export stoppen',

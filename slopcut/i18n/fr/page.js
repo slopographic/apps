@@ -60,6 +60,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'slopedit.io.saved': '{name} enregistré',
   'slopedit.io.saved_drive': '{name} enregistré dans Slop Drive',
   'slopedit.io.save_failed': 'Enregistrement impossible : {error}',
+  'slopedit.io.autosave_failed': 'Ce projet n’est pas conservé dans ce navigateur (le stockage est plein ou bloqué). Enregistrez-le comme fichier de projet pour le garder.',
+  'slopedit.io.other_tab': 'SlopCut est ouvert dans un autre onglet, qui conserve son projet dans ce navigateur. Ce que vous faites ici n’est pas conservé : enregistrez-le comme fichier de projet.',
   'slopedit.io.recording': 'Enregistrement en temps réel · {at} / {of}',
   'slopedit.io.reel_failed': 'Impossible d’ouvrir la bobine : {error}',
   'slopedit.io.reel_two': 'La bobine a besoin d’au moins deux photos ; {n} ont pu être lues',

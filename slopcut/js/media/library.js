@@ -5,6 +5,9 @@
   'use strict';
   const SE = window.SE, U = SE.util, A = SE.analyze;
   const L = SE.media = { items: new Map() };
+  // Items taken out of the bin, kept (with their blob) so Undo can bring them back with their clips: id → { it, meta }.
+  // Their stored copies are deleted when the page goes; untrash() stores the blob again if it was.
+  const trash = new Map();
 
   L.get = (id) => L.items.get(id);
   L.ready = (id) => { const it = L.items.get(id); return !!it && it.status === 'ready'; };
@@ -107,20 +110,34 @@
     notify(null);
     await Promise.all(jobs);
   };
-  /** Remove an item from the bin (and its clips, as one undoable step). */
+  /** Remove an item from the bin and its clips, as one undoable step (history.js calls untrash/trash on undo/redo). */
   L.remove = function (id) {
-    const it = L.items.get(id);
-    SE.change(U.t('slopedit.bin.remove_media'), (p) => { p.clips = p.clips.filter((c) => c.media !== id); });
-    SE.doc.media = SE.doc.media.filter((m) => m.id !== id);
-    if (it) { URL.revokeObjectURL(it.url); L.items.delete(id); }
-    U.idb.delMedia(id).catch(() => null);
+    SE.change(U.t('slopedit.bin.remove_media'), (p) => { p.clips = p.clips.filter((c) => c.media !== id); }, { media: id });
+    L.trash(id);
+  };
+  L.trash = function (id) {
+    const meta = SE.doc.media.find((m) => m.id === id), it = L.items.get(id);
+    if (!meta) return;
+    trash.set(id, { it, meta });
+    SE.doc.media = SE.doc.media.filter((m) => m !== meta);
+    L.items.delete(id);
     notify(null); SE.emit('autosave');
   };
-  /** Forget everything (new project). Blobs are deleted from IndexedDB too. */
+  L.untrash = function (id) {
+    const t = trash.get(id);
+    if (!t) return;
+    trash.delete(id);
+    if (!SE.doc.media.some((m) => m.id === id)) SE.doc.media.push(t.meta);
+    if (t.it) { L.items.set(id, t.it); if (t.it.blob && t.it.blob.size) U.idb.putMedia({ id, name: t.meta.name, type: t.meta.type, blob: t.it.blob }).catch(() => null); }
+    notify(null); SE.emit('autosave');
+  };
+  addEventListener('pagehide', () => { for (const id of trash.keys()) U.idb.delMedia(id).catch(() => null); });
+  /** Forget this project's media (new project, open): its blobs are deleted from IndexedDB, and only its own, so a
+   *  project open in another SlopCut tab keeps its files. */
   L.clear = function () {
-    for (const it of L.items.values()) URL.revokeObjectURL(it.url);
-    L.items.clear();
-    U.idb.clearMedia().catch(() => null);
+    for (const [id, it] of L.items) { URL.revokeObjectURL(it.url); U.idb.delMedia(id).catch(() => null); }
+    for (const [id, t] of trash) { if (t.it) URL.revokeObjectURL(t.it.url); U.idb.delMedia(id).catch(() => null); }
+    L.items.clear(); trash.clear();
     notify(null);
   };
   /** Delete stored blobs no longer referenced by the project. */
