@@ -219,6 +219,11 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.tabs.m_close_others': '다른 탭 닫기',
   'ui.tabs.m_close_right': '오른쪽 탭 닫기',
   'ui.tabs.blank': '탭 {n}개는 이 기기에 저장된 내용이 없어 빈 상태로 열렸습니다.',
+  'ui.tabs.what': '열린 탭',
+  'ui.tabs.save_failed': '열린 탭을 이 기기에 보관하지 못해, 새로고침하면 최신 변경 사항이 복원되지 않을 수 있습니다.',
+  'ui.pwa.persist_granted': '브라우저가 보관합니다. 브라우저가 Slop Drive를 보관하기로 동의했으므로 공간 확보를 위해 삭제되지 않습니다. 이 사이트의 데이터를 지우면 파일도 함께 삭제됩니다.',
+  'ui.pwa.persist_denied': '브라우저가 Slop Drive를 보관하겠다고 약속하지 않았습니다. 저장 공간이 부족해지면 삭제될 수 있습니다. 안전을 위해 백업 및 복원으로 사본을 내보내세요.',
+  'ui.pwa.persist_unsupported': '이 브라우저는 저장 공간을 보관하겠다고 보장할 수 없습니다. 백업 및 복원으로 가끔 사본을 내보내세요.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': '전체',
   'ui.viewmode.focus': '집중',

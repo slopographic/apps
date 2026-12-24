@@ -219,6 +219,11 @@ window.SlopI18n && window.SlopI18n.add('id', {
   'ui.tabs.m_close_others': 'Tutup tab lain',
   'ui.tabs.m_close_right': 'Tutup tab di sebelah kanan',
   'ui.tabs.blank': '{n} tab tidak punya konten tersimpan di perangkat ini, jadi dibuka kosong.',
+  'ui.tabs.what': 'tab terbuka Anda',
+  'ui.tabs.save_failed': 'Tab terbuka Anda tidak dapat disimpan di perangkat ini, jadi memuat ulang mungkin tidak mengembalikan perubahan terbaru.',
+  'ui.pwa.persist_granted': 'Disimpan oleh browser. Browser sudah setuju menyimpan Slop Drive, jadi tidak akan dihapus untuk mengosongkan ruang. Menghapus data situs ini tetap akan menghapus file Anda.',
+  'ui.pwa.persist_denied': 'Browser belum berjanji menyimpan Slop Drive. Browser masih bisa menghapusnya saat ruang hampir habis. Untuk amannya, ekspor salinan dengan Cadangan & pemulihan.',
+  'ui.pwa.persist_unsupported': 'Browser ini tidak bisa menjamin penyimpanan akan tetap ada. Ekspor salinan dengan Cadangan & pemulihan sesekali.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Penuh',
   'ui.viewmode.focus': 'Fokus',

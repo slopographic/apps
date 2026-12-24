@@ -219,6 +219,11 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.tabs.m_close_others': '关闭其他标签页',
   'ui.tabs.m_close_right': '关闭右侧标签页',
   'ui.tabs.blank': '有 {n} 个标签页在此设备上没有已保存的内容，因此以空白状态打开。',
+  'ui.tabs.what': '你打开的标签页',
+  'ui.tabs.save_failed': '你打开的标签页无法保存在此设备上，因此重新加载后可能无法恢复最新的更改。',
+  'ui.pwa.persist_granted': '已由浏览器保留。浏览器已同意保留 Slop Drive，因此不会为释放空间而被清除。清除此网站的数据仍会删除你的文件。',
+  'ui.pwa.persist_denied': '浏览器并未承诺保留 Slop Drive，空间不足时仍可能清除它。为保险起见，请使用“备份与恢复”导出一份副本。',
+  'ui.pwa.persist_unsupported': '此浏览器无法保证保留存储数据。请不时使用“备份与恢复”导出一份副本。',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': '完整',
   'ui.viewmode.focus': '专注',

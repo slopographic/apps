@@ -226,6 +226,11 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.tabs.m_close_right': 'Tabbladen rechts sluiten',
   'ui.tabs.blank': '{n} tabbladen hadden geen opgeslagen inhoud op dit apparaat en zijn leeg geopend.',
   'ui.tabs.blank#one': '{n} tabblad had geen opgeslagen inhoud op dit apparaat en is leeg geopend.',
+  'ui.tabs.what': 'je open tabbladen',
+  'ui.tabs.save_failed': 'Je open tabbladen konden op dit apparaat niet worden bewaard, dus na opnieuw laden zijn de laatste wijzigingen mogelijk niet terug.',
+  'ui.pwa.persist_granted': 'Bewaard door de browser. Die heeft beloofd Slop Drive te bewaren, dus het wordt niet gewist om ruimte vrij te maken. Het wissen van de gegevens van deze site verwijdert je bestanden alsnog.',
+  'ui.pwa.persist_denied': 'De browser heeft niet beloofd Slop Drive te bewaren. Hij kan het nog wissen als de ruimte bijna op is. Exporteer voor de zekerheid een kopie met Back-up en herstel.',
+  'ui.pwa.persist_unsupported': 'Deze browser kan niet beloven opslag te bewaren. Exporteer af en toe een kopie met Back-up en herstel.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Volledig',
   'ui.viewmode.focus': 'Focus',

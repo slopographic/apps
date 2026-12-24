@@ -226,6 +226,11 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.tabs.m_close_right': 'Sağdaki sekmeleri kapat',
   'ui.tabs.blank': '{n} sekmenin bu cihazda kayıtlı içeriği yoktu, bu yüzden boş açıldı.',
   'ui.tabs.blank#one': 'Bu cihazda kayıtlı içeriği olmayan bir sekme vardı, bu yüzden boş açıldı.',
+  'ui.tabs.what': 'açık sekmelerin',
+  'ui.tabs.save_failed': 'Açık sekmelerin bu cihazda saklanamadı, bu yüzden sayfayı yeniden yüklemek son değişiklikleri geri getirmeyebilir.',
+  'ui.pwa.persist_granted': 'Tarayıcı tarafından saklanıyor. Slop Drive’ı saklamayı kabul etti, bu yüzden yer açmak için silinmeyecek. Bu sitenin verilerini temizlemek yine de dosyalarını siler.',
+  'ui.pwa.persist_denied': 'Tarayıcı Slop Drive’ı saklayacağına dair söz vermedi. Alan azaldığında yine de temizleyebilir. Emin olmak için Yedekleme ve geri yükleme ile bir kopya dışa aktar.',
+  'ui.pwa.persist_unsupported': 'Bu tarayıcı depolamayı saklayacağını garanti edemez. Yedekleme ve geri yükleme ile ara sıra bir kopya dışa aktar.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Tam',
   'ui.viewmode.focus': 'Odak',

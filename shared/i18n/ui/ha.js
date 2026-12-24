@@ -225,6 +225,11 @@ window.SlopI18n && window.SlopI18n.add('ha', {
   'ui.tabs.m_close_right': 'Rufe shafuka na dama',
   'ui.tabs.blank': 'Shafuka {n} ba su da abin da aka ajiye a wannan na’urar, don haka sun buɗe babu komai.',
   'ui.tabs.blank#one': 'Shafi {n} ba shi da abin da aka ajiye a wannan na’urar, don haka ya buɗe babu komai.',
+  'ui.tabs.what': 'shafukan ku da aka buɗe',
+  'ui.tabs.save_failed': 'Ba a iya ajiye shafukan ku da aka buɗe a wannan na’urar ba, don haka sake loda shafin bazai dawo da sabbin canje-canje ba.',
+  'ui.pwa.persist_granted': 'Mai bincike ne ke ajiye shi. Ya amince ya ajiye Slop Drive, don haka ba za a share shi don samun wuri ba. Share bayanan wannan shafi zai goge fayilolinku duk da haka.',
+  'ui.pwa.persist_denied': 'Mai binciken bai yi alkawarin ajiye Slop Drive ba. Yana iya share shi idan wuri ya ƙare. Don tsaro, fitar da kwafi ta amfani da Ajiyar baya & mayarwa.',
+  'ui.pwa.persist_unsupported': 'Wannan mai binciken ba zai iya tabbatar da ajiyar ajiya ba. Fitar da kwafi ta amfani da Ajiyar baya & mayarwa lokaci-lokaci.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Cikakke',
   'ui.viewmode.focus': 'Mayar da hankali',

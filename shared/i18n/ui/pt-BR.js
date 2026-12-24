@@ -226,6 +226,11 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'ui.tabs.m_close_right': 'Fechar abas à direita',
   'ui.tabs.blank': '{n} abas não tinham conteúdo salvo neste dispositivo, então abriram em branco.',
   'ui.tabs.blank#one': '{n} aba não tinha conteúdo salvo neste dispositivo, então abriu em branco.',
+  'ui.tabs.what': 'suas abas abertas',
+  'ui.tabs.save_failed': 'Suas abas abertas não puderam ser mantidas neste dispositivo, então um recarregamento pode não trazer de volta as alterações mais recentes.',
+  'ui.pwa.persist_granted': 'Mantido pelo navegador. Ele concordou em manter o Slop Drive, então não será limpo para liberar espaço. Limpar os dados deste site ainda assim apagaria seus arquivos.',
+  'ui.pwa.persist_denied': 'O navegador não prometeu manter o Slop Drive. Ele ainda pode limpá-lo quando o espaço acabar. Por segurança, exporte uma cópia com Backup e restauração.',
+  'ui.pwa.persist_unsupported': 'Este navegador não pode garantir a manutenção do armazenamento. Exporte uma cópia com Backup e restauração de vez em quando.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Completo',
   'ui.viewmode.focus': 'Foco',
