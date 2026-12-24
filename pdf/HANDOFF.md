@@ -224,7 +224,7 @@ Site-only scripts in `index.html` (fonts.css, `shared/guard.js`) carry `data-off
 file stays self-contained; the guard/backup cannot work from file:// anyway.
 
 ## Known limitations
-- Bookmarks/outlines and tagged structure are not carried over; non-WinAnsi text (CJK, emoji) in added text
+- Tagged structure is not carried over (bookmarks are: see below); non-WinAnsi text (CJK, emoji) in added text
   becomes "?" (standard fonts only); cMaps/standard fonts are not embedded in the offline file (only the
   Symbol/Dingbats fonts are), so CJK PDFs without embedded fonts may render with fallback glyphs offline.
 - Classic 98 on phones ellipsises "Page numbers" in the bottom rail.
@@ -769,3 +769,26 @@ Test: `tests/pdf/ai-commands.test.html`.
   `tests/node/pdf-content-strip.test.mjs` (box targets, invisible words), `tests/node/pdf-crop.test.mjs` (dragRect),
   `tests/pdf/bulk.test.html` (`pdf.spec-bulk.js`), `tests/pdf/bulk-erase.test.html` (`pdf.spec-bulk-erase.js`),
   `tests/pdf/bulk-phone.test.html`, helpers `tests/pdf/bulk.helpers.js`.
+
+## Bookmarks, links, form fields on the page, context menus (`core/outline.js`, `tools/outline-panel.js`, `editor/links.js`, `io/export-links.js`, `editor/form-layer.js`, `ui/context.js`)
+- Bookmarks live in `E.state.outline` (`{ id, title, pid, kids }`, pid = page id), so every edit is an undo step and an
+  entry follows its page when pages move; a deleted page drops its entry (its own entries move up, `SlopPdfOutline.prune`).
+  Opening reads the file's outline through pdf.js (`A.readOutline`, named destinations too); a merge puts each file's
+  bookmarks under one named after the file (`A.mergeOutline`). `E.build` writes `/Outlines` from the output page refs
+  (`SlopPdfOutline.write`). The Bookmarks dock section adds, renames, moves (up, down, in, out) and deletes. Node:
+  `tests/node/pdf-outline.test.mjs`; browser: `tests/pdf/pdf.spec-outline.js`.
+- Links are annotations of type `link` (a box like the others, `url` or `pid`). Link… on the text selection bar, the
+  `annot.link` command and Edit link… on a link's right-click menu ask for a web or mail address or a page number;
+  `SlopPdfLinks.safeUrl` keeps only http, https and mailto. Saved as `/Link` (`/A /URI` or `/Dest [page /Fit]`) after
+  every page is placed. Node: `tests/node/pdf-links.test.mjs`.
+- Form fields are filled on the page too: with the Forms tool or the select tool, `editor/form-layer.js` puts a control
+  over each widget (`fld.widgets[].rect` from pdf.js) in the sheet layer; it commits through `E.setFormValue`, the same
+  step as the Forms panel. The panel labels a field by its tooltip (`fld.label`, /TU) and its page number is a Show on
+  page button (`A.showField`). Creating new fields is not done yet.
+- Right-click and the Menu key go through `SlopCtx.bind(document.body, …)` in `ui/context.js` for the organizer's
+  thumbnails and the page view: a selected page picture gets its selection bar's actions (`object`), a selected text
+  block its own (`block`). With nothing focused in page view a small keydown handler opens the selection's or the page's
+  menu (SlopCtx only handles a focused element).
+- Undo and Redo wait while a page-content rewrite is being built (`E.holdBegin/holdEnd/held`, core/history.js), so the
+  commit cannot bring back what they took away.
+

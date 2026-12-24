@@ -8,7 +8,7 @@
 (function () {
   'use strict';
   var SP = window.SP, U = SP.util, E = SP.engine, Ed = SP.editor, S = Ed._, h = U.h;
-  var layerEl = null, drawn = '', want = null; // drawn: the key the controls were made for; want: a field to focus once drawn
+  var layerEl = null, drawn = '', want = null, reading = new WeakSet(); // drawn: the key the controls were made for; want: a field to focus once drawn
 
   /** Whether the page view takes clicks on fields: the Forms tool, or the select tool. */
   function on() { var A = SP.app; return !!A && A.mode === 'page' && (A.tool === 'forms' || Ed.tool === 'select'); }
@@ -53,7 +53,10 @@
   function paintFields() {
     var p = Ed.page(), s = p && S.slots.get(p.id), m = on() && formOf(p);
     if (!m || !s) { if (layerEl) { layerEl.remove(); drawn = ''; } return; }
-    if (m.fields === undefined) { E.loadFields(m.f).then(function () { if (Ed.pid === p.id) paintFields(); }); return; }
+    if (m.fields === undefined) { // read once (a file with no form has none at once), then drawn
+      if (!reading.has(m.f)) { reading.add(m.f); E.loadFields(m.f).then(function () { if (Ed.pid === p.id) paintFields(); }); }
+      return;
+    }
     var mine = (m.fields || []).filter(function (fld) { return fld.widgets.some(function (w) { return w.page === p.i && w.rect; }); });
     if (!mine.length) { if (layerEl) { layerEl.remove(); drawn = ''; } return; }
     if (!layerEl) layerEl = h('div', { class: 'pf-layer', role: 'group', 'aria-label': U.t('pdf.tool.forms.on_page') });
