@@ -50,6 +50,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'convert.row.with': 'З {name}',
   'convert.tool.choose_format': 'Виберіть формат для створення',
   'convert.tool.clear': 'Очистити',
+  'convert.tool.clear_q': 'Очистити файли та їх результати?',
+  'convert.tool.clear_body': 'Також буде видалено перетворені файли, які не було завантажено, а поточне перетворення зупиниться.',
   'convert.tool.convert': 'Перетворити',
   'convert.tool.converted': 'Перетворено',
   'convert.tool.converted_files': 'Перетворені файли',

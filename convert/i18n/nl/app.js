@@ -12,6 +12,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'convert.app.what_h': 'Wat het converteert',
   'convert.app.what_p1': 'Afbeeldingen naar PNG, JPG, WebP, BMP en ICO, en naar PDF. E-mailberichten naar HTML, tekst en een ZIP met bijlagen. Agendabestanden naar CSV en JSON. XML naar JSON. ZIP-bestanden uitpakken, en elk bestand inpakken. PDF-pagina’s naar afbeeldingen, en pdf’s samenvoegen en splitsen. CSV naar JSON, JSON naar CSV, CSV naar Excel. Markdown naar HTML, HTML naar tekst, Base64- en URL-codering, en regeleindes. Elke converter heeft ook een eigen pagina.',
   'convert.app.what_p2': 'Batches werken: zet zoveel bestanden neer als je wilt. Geconverteerde bestanden download je een voor een, of als één zip.',
+  'convert.frame.cancel': 'Annuleren',
+  'convert.frame.cancel_tip': 'Stop de conversie (de tot nu toe voltooide bestanden blijven bewaard)',
   'convert.frame.convert_n': '{n} bestanden converteren',
   'convert.frame.convert_tip': 'De bestanden converteren (Enter)',
   'convert.frame.converted_n': 'Geconverteerd ({n})',

@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'convert.row.with': '{name}과(와) 함께',
   'convert.tool.choose_format': '만들 형식을 고르세요',
   'convert.tool.clear': '지우기',
+  'convert.tool.clear_q': '파일과 결과를 지울까요?',
+  'convert.tool.clear_body': '다운로드하지 않은 변환 파일도 함께 지워지며, 진행 중인 변환은 중지됩니다.',
   'convert.tool.convert': '변환',
   'convert.tool.converted': '변환됨',
   'convert.tool.converted_files': '변환된 파일',

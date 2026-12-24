@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'checksum.app.settings': '설정',
   'checksum.app.a_file': '파일',
   'checksum.app.reading': '{name} 읽는 중 ({mb} MB)…',
+  'checksum.app.read_failed': '{name}을(를) 읽을 수 없습니다. 다시 선택하거나 복사본을 선택하세요.',
   'checksum.app.hash_of': '{name}의 {alg}',
   'checksum.app.choose_first': '먼저 파일을 선택하세요.',
   'checksum.app.not_hash': '해시처럼 보이지 않습니다(a부터 f까지의 문자와 숫자만 사용할 수 있습니다).',

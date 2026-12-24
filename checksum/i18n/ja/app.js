@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'checksum.app.settings': '設定',
   'checksum.app.a_file': 'ファイル',
   'checksum.app.reading': '{name}（{mb} MB）を読み込んでいます…',
+  'checksum.app.read_failed': '{name} を読み込めませんでした。もう一度選ぶか、そのコピーを選んでください。',
   'checksum.app.hash_of': '{name} の {alg}',
   'checksum.app.choose_first': '先にファイルを選択してください。',
   'checksum.app.not_hash': 'ハッシュの形式ではありません（使用できるのは a から f までの英字と数字だけです）。',

@@ -12,6 +12,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'convert.app.what_h': '可转换的内容',
   'convert.app.what_p1': '图片可转为 PNG、JPG、WebP、BMP 和 ICO，也可转为 PDF。电子邮件可转为 HTML、文本和附件 ZIP。日历文件可转为 CSV 和 JSON。XML 可转为 JSON。ZIP 文件可解压，任意文件可压缩。PDF 页面可转为图片，并可合并和拆分 PDF。CSV 可转为 JSON，JSON 可转为 CSV，CSV 可转为 Excel。Markdown 可转为 HTML，HTML 可转为文本，并支持 Base64 和 URL 编码以及行尾格式转换。每个转换器还有各自的页面。',
   'convert.app.what_p2': '支持批量处理：可拖入任意数量的文件。转换后的文件可逐个下载，也可打包为一个 zip 下载。',
+  'convert.frame.cancel': '取消',
+  'convert.frame.cancel_tip': '停止转换（已完成的文件会保留）',
   'convert.frame.convert_n': '转换 {n} 个文件',
   'convert.frame.convert_tip': '转换文件（Enter）',
   'convert.frame.converted_n': '已转换（{n}）',

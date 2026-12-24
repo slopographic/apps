@@ -12,6 +12,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'convert.app.what_h': 'Co można konwertować',
   'convert.app.what_p1': 'Obrazy do PNG, JPG, WebP, BMP i ICO oraz do PDF. Wiadomości e-mail do HTML, tekstu i archiwum ZIP z załącznikami. Pliki kalendarza do CSV i JSON. XML do JSON. Pliki ZIP są rozpakowywane, a dowolne pliki można spakować do ZIP. Strony PDF do obrazów, a także scalanie i dzielenie PDF. CSV do JSON, JSON do CSV, CSV do Excela. Markdown do HTML, HTML do tekstu, kodowanie i dekodowanie Base64 oraz URL, a także zakończenia wierszy. Każdy konwerter ma też własną stronę.',
   'convert.app.what_p2': 'Konwersja wielu plików naraz działa: upuść tyle plików, ile chcesz. Przekonwertowane pliki pobierane są pojedynczo albo jako jedno archiwum ZIP.',
+  'convert.frame.cancel': 'Anuluj',
+  'convert.frame.cancel_tip': 'Zatrzymaj konwersję (dotychczas gotowe pliki zostaną zachowane)',
   'convert.frame.convert_n': 'Konwertuj pliki: {n}',
   'convert.frame.convert_tip': 'Konwertuj pliki (Enter)',
   'convert.frame.converted_n': 'Przekonwertowane ({n})',

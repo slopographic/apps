@@ -18,6 +18,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'checksum.app.settings': 'الإعدادات',
   'checksum.app.a_file': 'ملف',
   'checksum.app.reading': 'جارٍ قراءة {name} ({mb} ميغابايت)…',
+  'checksum.app.read_failed': 'تعذّرت قراءة {name}. اختره مرة أخرى، أو اختر نسخة منه.',
   'checksum.app.hash_of': '{alg} لـ {name}',
   'checksum.app.choose_first': 'اختر ملفًا أولًا.',
   'checksum.app.not_hash': 'لا يبدو هذا قيمة تجزئة (الحروف من a إلى f والأرقام فقط).',

@@ -45,6 +45,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'convert.row.with': 'Met {name}',
   'convert.tool.choose_format': 'Kies het formaat om te maken',
   'convert.tool.clear': 'Leegmaken',
+  'convert.tool.clear_q': 'De bestanden en hun resultaten wissen?',
+  'convert.tool.clear_body': 'Ook de geconverteerde bestanden die niet zijn gedownload, worden verwijderd, en een lopende conversie stopt.',
   'convert.tool.convert': 'Converteren',
   'convert.tool.converted': 'Geconverteerd',
   'convert.tool.converted_files': 'Geconverteerde bestanden',
