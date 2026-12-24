@@ -1,7 +1,8 @@
 // Reminder engine: while a page is open, it checks the reminders every 15 seconds and whenever the store changes. A due
 // reminder shows as an in-app notification (SlopNotify.show({ title, body }) when that is loaded, otherwise a toast), and as a
 // browser notification when the person has allowed it. Nothing here touches the network. Snoozes, dismissals and fired
-// marks are written to the 'reminders' collection; the reminders themselves are read from events and tasks.
+// marks are written to the 'reminders' collection; the reminders themselves are read from events and tasks. A dismissed
+// reminder can be restored, and a custom one edited or deleted.
 // Exposes window.SlopReminderEngine. Load after SlopData, SlopUI, tz.js, rrule.js, tasks/logic.js and reminders/core.js.
 (function (g) {
   'use strict';
@@ -84,6 +85,36 @@
     return patch(it, { dismissedAt: NS.now(), firedAt: it.firedAt || undefined, snoozedUntil: undefined });
   }
 
+  /**
+   * Brings a dismissed reminder back on the timeline. was (optional) is the item as it was before the dismiss, so Undo
+   * puts back its fired and snoozed marks too; without it the reminder keeps the marks it has.
+   */
+  async function restore(it, was = it) {
+    const r = await patch(it, { firedAt: was.firedAt || undefined, snoozedUntil: was.snoozedUntil || undefined });
+    if (r.ok) scan();
+    return r;
+  }
+
+  /** Changes a custom reminder's title and time. A new time sets it going again (not fired, snoozed or dismissed). */
+  async function editCustom(it, title, at) {
+    const cur = await S.store.get('reminders', it.stateId);
+    if (!cur.ok) return cur;
+    if (!cur.value || cur.value.source !== 'custom') return { ok: false, code: 'not_found', message: tr('ui.data.err.no_record', { name: 'reminders', id: String(it.stateId) }) };
+    const fresh = cur.value.at !== at ? { firedAt: undefined, snoozedUntil: undefined, dismissedAt: undefined } : {};
+    const r = await S.store.put('reminders', { ...cur.value, ...fresh, title: String(title || '').trim(), at });
+    if (r.ok) scan();
+    return r;
+  }
+
+  /** Deletes a custom reminder. Resolves to the record it deleted, so it can be put back (S.store.put). */
+  async function removeCustom(it) {
+    const cur = await S.store.get('reminders', it.stateId);
+    if (!cur.ok) return cur;
+    if (!cur.value || cur.value.source !== 'custom') return { ok: false, code: 'not_found', message: tr('ui.data.err.no_record', { name: 'reminders', id: String(it.stateId) }) };
+    const r = await S.store.remove('reminders', it.stateId);
+    return r.ok ? { ok: true, value: cur.value } : r;
+  }
+
   /** Adds a custom reminder, not tied to an event or task. at is an instant. */
   async function addCustom(title, at) {
     const r = await S.store.put('reminders', { source: 'custom', title: String(title || '').trim(), at });
@@ -116,6 +147,9 @@
   E.snapshot = snapshot;
   E.snooze = snooze;
   E.dismiss = dismiss;
+  E.restore = restore;
+  E.editCustom = editCustom;
+  E.removeCustom = removeCustom;
   E.addCustom = addCustom;
   E.setNotifier = setNotifier;
   E.onFire = onFire;

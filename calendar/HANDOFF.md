@@ -73,6 +73,7 @@ Year, month, week, day, split and agenda views over the shared store. Events, th
 ## Reminders
 - Event reminders come from `remind`, per occurrence. The popup is `SlopReminderEngine` (`shared/reminders/engine.js`).
   Snooze and dismiss are written to `reminders`. See `reminders/HANDOFF.md`.
+- A link with `?event=id` (Reminders' row menu, Open in Calendar) opens that event's editor. Test: `tests/calendar/link.test.html`.
 
 ## CRM
 - Customer detail: Schedule adds a call or meeting event linked to the customer (`crm/js/ui/detail.js`).

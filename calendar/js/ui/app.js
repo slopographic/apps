@@ -186,6 +186,15 @@
     await render();
     if (g.SlopI18n) g.SlopI18n.on(() => render());   // the views and the panel in the new language
     $('cBoot').hidden = true;
+    openFromLink();
+  }
+
+  /** A link from Reminders: ?event=id opens that event's editor. */
+  async function openFromLink() {
+    const id = new URLSearchParams(location.search).get('event');
+    if (!id) return;
+    const r = await S.store.get('events', id);
+    if (r.ok && r.value) NS.editor.open({ event: r.value, zone: state.zone });
   }
 
   NS.app = { boot, render, step, setView, select, setSplit, goToday, toggleTasks, setZone, newAt, importIcs, open, undo };
