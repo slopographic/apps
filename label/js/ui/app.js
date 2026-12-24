@@ -96,7 +96,7 @@ function deleteSel() {
   if (!ids.size) return;
   App.doc.objects = App.doc.objects.filter((o) => !ids.has(o.id));
   App.sel = [];
-  pruneAssets(App.doc);
+  // the picture data stays: Undo brings the object back (saving prunes a copy, io/files.js)
   commit(ids.size > 1 ? LT('label.undo.delete_n', { n: ids.size }) : LT('ui.delete'));
 }
 function duplicateSel(dx = 2, dy = 2) {

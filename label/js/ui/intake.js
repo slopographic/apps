@@ -43,8 +43,7 @@ function registerLabelIntake() {
     process: async (f) => {
       const a = await addImageAsset(App.doc, f);
       await preloadImages(App.doc);
-      editSel((x) => { x.asset = a.id; x.aspect = a.aspect; }, LT('label.intake.replace_image'));
-      pruneAssets(App.doc);
+      editSel((x) => { x.asset = a.id; x.aspect = a.aspect; }, LT('label.intake.replace_image')); // the old picture stays for Undo
       return f.name;
     } });
   SI.register({ id: 'label.configs', main: false, paste: false, accept: { types: ['application/json'], exts: ['.json'], noun: 'label.intake.a_configs_file' }, limit: 1,

@@ -42,15 +42,17 @@ function nudge(dx, dy) {
 function copySel() {
   const objs = selObjs(); if (!objs.length) return false;
   const assets = {}; for (const o of objs) if (o.asset && App.doc.assets[o.asset]) assets[o.asset] = App.doc.assets[o.asset];
-  App.clip = { objects: deepClone(objs), assets };
+  // text: what the system clipboard gets (the objects' contents, else names); a paste of the same text is this clip
+  const text = objs.map((o) => o.content || o.name).filter(Boolean).join('\n') || objs.map((o) => o.type).join('\n');
+  App.clip = { objects: deepClone(objs), assets, text };
   lsSet('sloplabel-clip', JSON.stringify(App.clip).length < 2e6 ? JSON.stringify(App.clip) : '');
   status(LT('label.keys.copied', { n: objs.length }), '', 1500);
   return true;
 }
 function cutSel() { if (copySel()) deleteSel(); }
+function lastClip() { if (App.clip) return App.clip; try { return JSON.parse(lsGet('sloplabel-clip') || 'null'); } catch (e) { return null; } }
 function pasteClip() {
-  let c = App.clip;
-  if (!c) { try { c = JSON.parse(lsGet('sloplabel-clip') || 'null'); } catch (e) { c = null; } }
+  const c = lastClip();
   if (!c || !c.objects || !c.objects.length) return false;
   Object.assign(App.doc.assets, c.assets || {});
   const off = c.objects.some((o) => App.doc.objects.some((p) => p.x === o.x && p.y === o.y)) ? 2 : 0, gmap = {};
@@ -67,8 +69,9 @@ function pasteClip() {
 async function onPaste(e) {
   if (e.defaultPrevented || isTyping(e.target)) return;
   e.preventDefault();
-  if (pasteClip()) return;
-  const text = e.clipboardData && e.clipboardData.getData('text/plain');
+  const text = e.clipboardData && e.clipboardData.getData('text/plain'), c = lastClip();
+  // the app's own clip only when the system clipboard still holds what it put there (or nothing): a newer copy wins
+  if ((!text || (c && text === c.text)) && pasteClip()) return;
   if (text && /^\s*\^XA/.test(text)) { await importZPLText(text); return; }
   if (text) { const kind = text.length > 40 || text.includes('\n') ? 'para' : 'text'; addObject(makeObject(kind, Object.assign(styleProps(App.doc, kind), { content: text.slice(0, 2000), x: 4, y: 4 }))); }
 }
@@ -116,6 +119,7 @@ function initKeys() {
   addEventListener('keyup', onKeyUp);
   addEventListener('blur', () => { spaceDown = false; });
   document.addEventListener('paste', onPaste); // intake-ok: the app's own clipboard, ZPL and text (files go to the intake)
-  document.addEventListener('copy', (e) => { if (!isTyping(e.target) && copySel()) e.preventDefault(); });
-  document.addEventListener('cut', (e) => { if (!isTyping(e.target) && App.sel.length) { e.preventDefault(); cutSel(); } });
+  const toSystem = (e) => { e.preventDefault(); try { e.clipboardData.setData('text/plain', App.clip.text); } catch (er) { /* no clipboardData */ } };
+  document.addEventListener('copy', (e) => { if (!isTyping(e.target) && copySel()) toSystem(e); });
+  document.addEventListener('cut', (e) => { if (!isTyping(e.target) && App.sel.length && copySel()) { toSystem(e); deleteSel(); } });
 }

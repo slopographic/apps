@@ -125,6 +125,30 @@
       W.undo(); W.undo(); await frame();
       expect(W.App.doc.objects.length).toBe(n);
     });
+    it('a newer system copy wins over the app\'s own clip on paste', async () => {
+      const D = WIN.document, n = W.App.doc.objects.length;
+      const clip = (type, text) => { const dt = new WIN.DataTransfer(); if (text != null) dt.setData('text/plain', text); D.body.dispatchEvent(new WIN.ClipboardEvent(type, { bubbles: true, cancelable: true, clipboardData: dt })); return dt; };
+      W.select([W.App.doc.objects[0].id]);
+      const put = clip('copy');
+      expect(put.getData('text/plain')).toBe(W.App.clip.text);
+      clip('paste', W.App.clip.text); await frame();         // the clip's own text: the copied object
+      expect(W.App.doc.objects.length).toBe(n + 1);
+      expect(W.App.doc.objects[n].type).toBe(W.App.doc.objects[0].type);
+      clip('paste', 'Copied somewhere else'); await sleep(50); // something newer: a text object
+      expect(W.App.doc.objects.length).toBe(n + 2);
+      expect(W.App.doc.objects[n + 1].content).toBe('Copied somewhere else');
+      W.undo(); W.undo(); await frame();
+    });
+    it('keeps the picture data when an image is deleted, so Undo brings it back whole', async () => {
+      W.App.doc.assets['a-undo'] = 'data:image/png;base64,iVBORw0KGgo=';
+      const o = W.addObject(W.makeObject('image', { x: 2, y: 2, w: 10, h: 10, asset: 'a-undo', aspect: 1 }));
+      W.select([o.id]); W.deleteSel();
+      expect(W.objById(o.id)).toBeFalsy();
+      W.undo(); await frame();
+      expect(W.objById(o.id).asset).toBe('a-undo');
+      expect(W.App.doc.assets['a-undo']).toBe('data:image/png;base64,iVBORw0KGgo=');
+      W.undo();
+    });
     it('shows label properties when nothing is selected and changes the size', async () => {
       W.deselect(); await frame();
       expect(W.$('dockBody').textContent).toContain('Safe margin');
