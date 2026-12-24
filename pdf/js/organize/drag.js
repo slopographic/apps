@@ -165,16 +165,10 @@
     void gr;
   }
 
-  function onContext(e) {
-    var t = e.target.closest('.thumb'); if (!t) return;
-    e.preventDefault();
-    if (drag || (press && press.touch)) return; // long-press on touch starts a drag, not a menu
-    var id = t.dataset.id;
-    if (!O.sel.has(id)) O.setSelection([id], id);
-    SlopUI.menu(SP.app.pageMenuItems(), e.clientX, e.clientY);
-  }
+  /** A long press on touch starts a drag, not a menu (ui/context.js asks before it opens the page menu). */
+  S.ctxHeld = function () { return !!(drag || (press && press.touch)); };
 
-  S.onDown = onDown; S.onContext = onContext; S.rangeSelect = rangeSelect;
+  S.onDown = onDown; S.rangeSelect = rangeSelect;
   S.dragging = function () { return !!drag; };
   S.cancelPress = function () { if (press || drag) onCancel(); };
 })();

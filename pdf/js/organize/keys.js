@@ -43,7 +43,6 @@
     }
     if (e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); if (mod) S.toggle(t.dataset.id); else if (O.sel.has(t.dataset.id) && O.sel.size === 1) S.toggle(t.dataset.id); else S.toggle(t.dataset.id); return; }
     if (e.key === 'Enter') { e.preventDefault(); SP.app.openPage(t.dataset.id); return; }
-    if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) { e.preventDefault(); var r = t.getBoundingClientRect(); if (!O.sel.has(t.dataset.id)) O.setSelection([t.dataset.id], t.dataset.id); SlopUI.menu(SP.app.pageMenuItems(), r.left + 20, r.top + 20); }
   }
   S.onKey = onKey;
 })();

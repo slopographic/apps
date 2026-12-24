@@ -3,8 +3,10 @@
    (a drag, the arrow keys) and Delete (or the right-click menu) deletes all of it, one undo step each, and the saved file
    follows; the Select setting picks everything, the page's content only, or only what was added; a drag on a big picture
    behind the text draws a box, a click still selects it; Undo waits while a move is still being made; pictures painted
-   with no q/cm of their own (and an inline image) move and delete together in one rewrite.
-   Covers: pdf/js/core/history.js, pdf/js/tools/history-panel.js, pdf/js/ui/app.js, pdf/js/editor/multi-content.js, pdf/js/editor/multi-sel.js, pdf/js/editor/obj-derive.js, pdf/js/editor/para-model.js,
+   with no q/cm of their own (and an inline image) move and delete together in one rewrite; a right-click on a selected
+   picture or text block opens its own menu (SlopCtx), not the page's.
+   Covers: shared/ctxmenu.js, pdf/js/editor/block-mark.js, pdf/js/organize/drag.js, pdf/js/organize/grid.js,
+     pdf/js/organize/keys.js, pdf/js/core/history.js, pdf/js/tools/history-panel.js, pdf/js/ui/app.js, pdf/js/editor/multi-content.js, pdf/js/editor/multi-sel.js, pdf/js/editor/obj-derive.js, pdf/js/editor/para-model.js,
      pdf/js/ui/commands.js, pdf/js/ui/context.js, pdf/js/ui/ctxbars.js */
 (function () {
   'use strict';
@@ -96,6 +98,28 @@
       expect(all(await PT.painted(await PT.E.build()))).toEqual([]);
       PT.A.undo();
       expect(all(await PT.painted(await PT.E.build()))).toEqual(['image 170,60', 'image 50,60', 'inline 310,200']);
+    }, { timeout: 90000 });
+
+    it('a right-click on a selected picture or text block opens its own menu, whose items act on it', async () => {
+      await open('mc-ctx.pdf');
+      const menu = () => [...doc().querySelectorAll('.sui-menu .sui-row')].map((r) => r.querySelector('.sui-lbl').textContent);
+      const right = (el) => { const r = el.getBoundingClientRect(); el.dispatchEvent(new PT.win.MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })); };
+      await SE.tap(SE.at(300, 60)); // picture A
+      const box = await waitFor(() => doc().querySelector('.obj-layer .obj-box'), { timeout: 5000 });
+      right(box);
+      expect(menu()).toContain('Arrange');
+      expect(menu()).toContain('Turn 90°');
+      expect(menu()).not.toContain('Fit page');
+      [...doc().querySelectorAll('.sui-menu .sui-row')].find((r) => r.textContent.includes('Delete')).click();
+      await waitFor(() => /^Delete/.test(PT.E.undoLabel()), { timeout: 20000 });
+      expect(boxes(await PT.painted(await PT.E.build()))).toEqual(['260,60']);
+      await SE.tap(SE.at(60, 45)); // the first paragraph
+      const frame = await waitFor(() => SE.P().sel && SE.P().sel.blocks && doc().querySelector('.para-frame'), { timeout: 5000 });
+      right(frame);
+      expect(menu()).toContain('Edit text');
+      expect(menu()).toContain('Mark up');
+      expect(menu()).not.toContain('Fit page');
+      PT.win.SlopUI.closeMenu();
     }, { timeout: 90000 });
 
     it('Delete deletes the whole group in one step; the arrow keys move it in one step', async () => {
