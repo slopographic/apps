@@ -115,4 +115,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'watermark.cmd.apply': 'Tillämpa på alla',
   'watermark.cmd.zip': 'Ladda ned alla (ZIP)',
   'watermark.cmd.clear': 'Rensa listan',
+  'watermark.undo.change': 'Ändra vattenstämpeln',
+  'watermark.undo.group': 'Ändra en grupp',
+  'watermark.undo.undone': 'Ångrat: {what}.',
+  'watermark.undo.reset_done': 'Vattenstämpeln har standardvärdena igen',
 });
