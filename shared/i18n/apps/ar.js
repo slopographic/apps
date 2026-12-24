@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.resize.title': 'مغيّر حجم الصور والفيديوهات', 'seo.reg.resize.tagline': 'غيّر حجم الصور والفيديوهات إلى مقاس أو نسبة مئوية أو حد للملف. لا يُرفع أي شيء.', 'seo.mq.resize': 'مغيّر حجم الصور والفيديوهات',
   'seo.reg.upscale.title': 'مكبّر الصور والفيديوهات', 'seo.reg.upscale.tagline': 'صور أكبر ومقاطع فيديو قصيرة، بذكاء اصطناعي يعمل على جهازك.', 'seo.mq.upscale': 'مكبّر الصور والفيديوهات',
   'seo.reg.watermark.title': 'علامات مائية دفعة واحدة للصور والفيديوهات وملفات PDF', 'seo.reg.watermark.tagline': 'ضع علامة مائية على الصور والفيديوهات وملفات PDF دفعة واحدة بشعارك أو نصك. لا يُرفع أي شيء.', 'seo.mq.watermark': 'علامات مائية دفعة واحدة للصور والفيديوهات وملفات PDF',
+  'seo.reg.compress.title': 'ضغط الصور', 'seo.reg.compress.tagline': 'صغّر الصور: JPEG وPNG وWebP وAVIF، عدة صور دفعة واحدة. لا يتم رفع شيء.', 'seo.mq.compress': 'ضغط الصور',
   'seo.reg.contacts.title': 'جهات الاتصال (دفتر العناوين)', 'seo.reg.contacts.tagline': 'دفتر عناوين: استيراد vCard وCSV وتصديرهما، ودمج المكررات.', 'seo.mq.contacts': 'جهات الاتصال',
   'seo.reg.inventory.title': 'المخزون ومسح الباركود', 'seo.reg.inventory.tagline': 'المنتجات والمخزون ومسح الباركود. لا يُرفع أي شيء.', 'seo.mq.inventory': 'المخزون ومسح الباركود',
   'seo.reg.orders.title': 'الطلبات', 'seo.reg.orders.tagline': 'العملاء والمنتجات والطلبات. لا يُرفع أي شيء.', 'seo.mq.orders': 'الطلبات',

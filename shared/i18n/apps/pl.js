@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.resize.title': 'Zmiana rozmiaru obrazów i wideo', 'seo.reg.resize.tagline': 'Zmieniaj rozmiar zdjęć i wideo do wymiaru, procentu lub limitu pliku. Nic nie jest przesyłane.', 'seo.mq.resize': 'Zmiana rozmiaru obrazów i wideo',
   'seo.reg.upscale.title': 'Powiększanie obrazów i wideo', 'seo.reg.upscale.tagline': 'Większe zdjęcia i krótkie wideo dzięki AI działającemu na Twoim urządzeniu.', 'seo.mq.upscale': 'Powiększanie obrazów i wideo',
   'seo.reg.watermark.title': 'Hurtowe znaki wodne na zdjęciach, wideo i PDF-ach', 'seo.reg.watermark.tagline': 'Dodawaj znaki wodne do zdjęć, wideo i PDF-ów naraz, z logo lub tekstem. Nic nie jest przesyłane.', 'seo.mq.watermark': 'Hurtowe znaki wodne na zdjęciach',
+  'seo.reg.compress.title': 'Kompresja obrazów', 'seo.reg.compress.tagline': 'Zmniejsz obrazy: JPEG, PNG, WebP i AVIF, wiele naraz. Nic nie jest wysyłane.', 'seo.mq.compress': 'Kompresja obrazów',
   'seo.reg.contacts.title': 'Kontakty (książka adresowa)', 'seo.reg.contacts.tagline': 'Książka adresowa: vCard i CSV na wejściu i wyjściu, duplikaty scalone.', 'seo.mq.contacts': 'Kontakty',
   'seo.reg.inventory.title': 'Magazyn i skanowanie kodów kreskowych', 'seo.reg.inventory.tagline': 'Produkty, stany i skanowanie kodów kreskowych. Nic nie jest przesyłane.', 'seo.mq.inventory': 'Magazyn i skanowanie kodów kreskowych',
   'seo.reg.orders.title': 'Zamówienia', 'seo.reg.orders.tagline': 'Klienci, produkty i zamówienia. Nic nie jest przesyłane.', 'seo.mq.orders': 'Zamówienia',

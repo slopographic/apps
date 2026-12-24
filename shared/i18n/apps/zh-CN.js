@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.reg.resize.title': '图片和视频调整工具', 'seo.reg.resize.tagline': '把图片和视频调整为指定尺寸、百分比或文件大小上限。不上传任何内容。', 'seo.mq.resize': '图片和视频调整工具',
   'seo.reg.upscale.title': '图片和视频放大工具', 'seo.reg.upscale.tagline': '借助在你的设备上运行的 AI，放大图片和短视频。', 'seo.mq.upscale': '图片和视频放大工具',
   'seo.reg.watermark.title': '照片、视频和 PDF 批量加水印', 'seo.reg.watermark.tagline': '用你的徽标或文字一次为照片、视频和 PDF 加水印。不上传任何内容。', 'seo.mq.watermark': '照片、视频和 PDF 批量加水印',
+  'seo.reg.compress.title': '图片压缩', 'seo.reg.compress.tagline': '缩小图片：JPEG、PNG、WebP 和 AVIF，可一次处理多张。不上传任何内容。', 'seo.mq.compress': '图片压缩',
   'seo.reg.contacts.title': '联系人（通讯录）', 'seo.reg.contacts.tagline': '通讯录：支持 vCard 和 CSV 导入导出，合并重复项。', 'seo.mq.contacts': '联系人（通讯录）',
   'seo.reg.inventory.title': '库存和条码扫描', 'seo.reg.inventory.tagline': '产品、库存和条码扫描。不上传任何内容。', 'seo.mq.inventory': '库存和条码扫描',
   'seo.reg.orders.title': '订单', 'seo.reg.orders.tagline': '客户、产品和订单。不上传任何内容。', 'seo.mq.orders': '订单',
