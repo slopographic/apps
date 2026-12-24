@@ -83,4 +83,9 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.layer.shape_other': 'Form {n}',
   'photoslop.layer.auto_enhance': 'Autoförbättring {n}',
   'photoslop.layer.remove_object': 'Ta bort objekt {n}',
+  'photoslop.core.too_large': 'Bilden är för stor för den här webbläsaren: {w} × {h} px',
+  'photoslop.core.too_large_title': 'Bilden är för stor',
+  'photoslop.core.too_large_open': '”{name}” är {w} × {h} px, mer än den här webbläsaren kan rymma i en bild. Öppna den i {sw} × {sh} px i stället?',
+  'photoslop.core.open_smaller': 'Öppna mindre',
+  'photoslop.core.size_capped': 'Gjordes {w} × {h} px, det största den här webbläsaren kan rymma',
 });

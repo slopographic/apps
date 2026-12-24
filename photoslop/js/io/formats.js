@@ -188,7 +188,7 @@ async function readAnyFile(f) {
     if (/\.kra$/.test(n)) return readKRA(await f.arrayBuffer());
     return readORA(await f.arrayBuffer());
   }
-  const c = await fileToCanvas(f).catch(() => { throw new Error(tr('photoslop.io.err_unreadable', { name: f.name })); });
+  const c = await fileToCanvas(f).catch((e) => { throw e && e.code === 'cancelled' ? e : new Error(tr('photoslop.io.err_unreadable', { name: f.name })); });
   return { w: c.width, h: c.height, layers: [{ name: tr('photoslop.layer.background'), canvas: c }] };
 }
 function flattenDocLayers(doc) {

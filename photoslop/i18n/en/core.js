@@ -83,4 +83,9 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.layer.shape_other': 'Shape {n}',
   'photoslop.layer.auto_enhance': 'Auto Enhance {n}',
   'photoslop.layer.remove_object': 'Remove Object {n}',
+  'photoslop.core.too_large': 'This picture is too large for this browser: {w} × {h} px',
+  'photoslop.core.too_large_title': 'Picture too large',
+  'photoslop.core.too_large_open': '“{name}” is {w} × {h} px, more than this browser can hold in one picture. Open it at {sw} × {sh} px instead?',
+  'photoslop.core.open_smaller': 'Open smaller',
+  'photoslop.core.size_capped': 'Made {w} × {h} px, the largest this browser can hold',
 });
