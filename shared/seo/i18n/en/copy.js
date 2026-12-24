@@ -76,6 +76,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.app.checksum.description': 'Compute SHA-256, SHA-384, SHA-512 or SHA-1 for any file in your browser, and check it against a published hash. Nothing is uploaded.',
   'seo.app.diff.title': 'Slop Compare: compare two texts, files, PDFs or images | Slopographic',
   'seo.app.diff.description': 'Compare two texts, code files, JSON, CSV, PDFs or images in your browser: every change word by word, a report and a .patch. Nothing is uploaded.',
+  'seo.app.text.title': 'Slop Text: free word counter and text tools | Slopographic',
+  'seo.app.text.description': 'Count words, characters and reading time as you type, check keyword density, change case, sort lines and find and replace in your browser. Nothing is uploaded.',
   'seo.app.nodes.title': 'Slopnodes: node calculator with live formulas | Slopographic',
   'seo.app.nodes.description': 'A node calculator: named formulas joined by their names. Change a value and every node downstream updates. Runs in your browser.',
   'seo.app.sorter.title': 'Slop Photo Sorter: swipe to keep the best photos | Slopographic',

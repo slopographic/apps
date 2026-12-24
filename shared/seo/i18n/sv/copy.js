@@ -76,6 +76,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.app.checksum.description': 'Beräkna SHA-256, SHA-384, SHA-512 eller SHA-1 för valfri fil i webbläsaren och jämför med en publicerad hash. Inget laddas upp, allt sker lokalt.',
   'seo.app.diff.title': 'Slop Compare: jämför två texter, filer, PDF:er eller bilder | Slopographic',
   'seo.app.diff.description': 'Jämför två texter, kodfiler, JSON, CSV, PDF:er eller bilder i webbläsaren: varje ändring ord för ord, en rapport och en .patch. Inget laddas upp.',
+  'seo.app.text.title': 'Slop Text: gratis ordräknare och textverktyg | Slopographic',
+  'seo.app.text.description': 'Räkna ord, tecken och lästid medan du skriver, se nyckelordstätheten, ändra skiftläge, sortera rader och sök och ersätt i webbläsaren. Inget laddas upp.',
   'seo.app.nodes.title': 'Slopnodes: nodkalkylator med levande formler | Slopographic',
   'seo.app.nodes.description': 'En nodkalkylator: namngivna formler som kopplas ihop via sina namn. Ändra ett värde så uppdateras alla noder längre ned. Körs i din webbläsare.',
   'seo.app.sorter.title': 'Slop Photo Sorter: svep för att behålla de bästa fotona | Slopographic',

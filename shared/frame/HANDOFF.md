@@ -173,6 +173,7 @@ Kind: tool (open → settings → run → save), editor, records (list + form), 
 | Slop Effects | effects/ | editor | properties right, Render in the header | done | its own panel and SlopSheet, the shared footer (bare) |
 | Checksum | checksum/ | tool | three stacked cards, Copy under the hash | done | |
 | Slop Compare | diff/ | tool | new: A and B and the result in the view | done | Compare and Export at the panel's foot; the settings and the report's Save and Open in in the panel |
+| Slop Text | text/ | tool | new: SlopFrame from the start | done | the counts, the text, the keyword density and Compare in the view; the tools (case, lines, clean-up, find and replace, reading speed) in the panel, Copy text at its foot with Download, Save to Slop Drive… and Open in… |
 | Serial counter | serials/ | tool | one column, bar + actions | done | |
 | Slop Photo Sorter | sorter/ | tool | one column, Start and downloads in bars | done | the view filters stay above the photos |
 | File convert | convert/ | tool | tool built in JS, one column | done | js/ui/frame.js: files left, results right, Convert + Clear in the panel footer; the Convert dialog (compact) keeps one column |

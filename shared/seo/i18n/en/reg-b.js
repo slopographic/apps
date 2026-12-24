@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -42,6 +39,13 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.diff.features.2': 'PDF text per page, and the pages as pictures',
   'seo.reg.diff.features.3': 'Pictures side by side, with a slider and the changed pixels',
   'seo.reg.diff.features.4': 'A report (HTML or PDF) and a .patch',
+  'seo.reg.text.title': 'Word counter and text tools',
+  'seo.reg.text.tagline': 'Count words and characters, change case, sort lines, find and replace. Nothing uploaded.',
+  'seo.reg.text.features.0': 'Words, characters, sentences, paragraphs, lines, reading and speaking time, as you type',
+  'seo.reg.text.features.1': 'Keyword density for words and two- and three-word phrases',
+  'seo.reg.text.features.2': 'UPPER, lower, Title and Sentence case, camelCase, snake_case and kebab-case',
+  'seo.reg.text.features.3': 'Sort, shuffle, number and remove duplicate or empty lines',
+  'seo.reg.text.features.4': 'Find and replace with regular expressions; compare with another text',
   'seo.reg.nodes.title': 'Slopnodes: node calculator',
   'seo.reg.nodes.tagline': 'A node calculator: named formulas, wired together, that update live. Nothing uploaded.',
   'seo.reg.nodes.features.0': 'Named formulas wired by their names',

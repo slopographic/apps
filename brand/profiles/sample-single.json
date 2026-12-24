@@ -91,6 +91,7 @@
       "eml",
       "checksum",
       "diff",
+      "text",
       "nodes",
       "serials",
       "transcribe",
