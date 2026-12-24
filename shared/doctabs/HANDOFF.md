@@ -7,7 +7,7 @@ any tab can be saved to or opened from Slop Drive. Classic scripts, no network, 
 
 ## Files
 
-- `tabs.js`: `SlopDocTabs.mount(hostEl, adapter, opts)`. The strip, the keys, the overflow menu.
+- `tabs.js`: `SlopDocTabs.mount(hostEl, adapter, opts)`. The strip, the keys, the overflow menu (a `SlopUI.menu` under the ⋯ button, so the page needs `shared/slopui.js`). While a modal SlopUI dialog is open the strip's shortcuts (Ctrl+W, Ctrl+T, Ctrl+Tab) wait; a second Close of a tab that is asking gets the same answer.
 - `drive.js`: `SlopDocTabs.drive`. Save to Slop Drive and Open from Slop Drive (through `window.SlopHub`).
 - `session.js`: `SlopDocTabs.session(appId, api, opts)`. Remembers the tabs across reloads.
 - `menu.js`: `SlopDocTabs.menu`. A tab's own menu: right-click, the Menu key or Shift+F10, or a long press on a touch screen.
@@ -58,7 +58,7 @@ nodes or canvases; encode canvases as PNG Blobs and decode them in `restore`.
   that keeps the name itself (Slop PDF's file name field) takes a rename from the `content` event and clears it, so the two never differ.
 - `changed(doc)`: call after every edit or rename. It redraws the title and the dirty dot and tells the session to save.
 - `markSaved(doc)`, `setDriveId(doc, id)`, `on(fn)` (events: `open`, `close`, `activate`, `reorder`, `content`, `drive`),
-  `overflowVisible()`, `destroy()`.
+  `overflowVisible()`, `openMenu()`, `destroy()`.
 - `saveToDrive(doc = current)`: the Drive save (see below). Open from Slop Drive is the app's intake (`SlopIntake.fromDrive`, shared/intake), whose reader calls `openDoc(doc, { driveId, origName })`.
 
 ## Steps to add it to an app (second pass)

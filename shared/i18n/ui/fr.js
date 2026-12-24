@@ -224,6 +224,11 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.tabs.m_close_right': 'Fermer les onglets à droite',
   'ui.tabs.blank': '{n} onglets n’avaient aucun contenu enregistré sur cet appareil : ils se sont ouverts vides.',
   'ui.tabs.blank#one': '{n} onglet n’avait aucun contenu enregistré sur cet appareil : il s’est ouvert vide.',
+  'ui.tabs.what': 'vos onglets ouverts',
+  'ui.tabs.save_failed': 'Vos onglets ouverts n’ont pas pu être conservés sur cet appareil, donc un rechargement pourrait ne pas restaurer les dernières modifications.',
+  'ui.pwa.persist_granted': 'Conservé par le navigateur. Il a accepté de conserver Slop Drive, donc il ne sera pas effacé pour libérer de la place. Effacer les données de ce site supprimerait tout de même vos fichiers.',
+  'ui.pwa.persist_denied': 'Le navigateur n’a pas promis de conserver Slop Drive. Il peut encore l’effacer quand l’espace manque. Pour plus de sûreté, exportez une copie avec Sauvegarde et restauration.',
+  'ui.pwa.persist_unsupported': 'Ce navigateur ne peut pas garantir la conservation du stockage. Exportez de temps en temps une copie avec Sauvegarde et restauration.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Complet',
   'ui.viewmode.focus': 'Concentration',

@@ -28,9 +28,12 @@ export const styleOf = (v) => (v === true ? 'float' : STYLES.includes(v) ? v : '
 export const PARK_MS = 90000, TYPE_MS = 2500, FOLLOW_MS = 700, MAX_OFF_MS = 1500;
 const MARGIN = 8, NEAR = 28;
 
-/** o: { style, calm, reduce(), phone(), hook(name, ...args), ui (ui.js's attach() result) }. Returns the controller. */
+/** o: { style, calm, reduce(), phone(), hook(name, ...args), ui (ui.js's attach() result), clock }. clock (for tests):
+ * { now(), frame(fn), cancel(id) } in place of performance.now and requestAnimationFrame, so a test steps the time.
+ * Returns the controller. */
 export function createRoam(dock, stage, o) {
-  const now = () => performance.now();
+  const clock = o.clock || { now: () => performance.now(), frame: (fn) => requestAnimationFrame(fn), cancel: (id) => cancelAnimationFrame(id) };
+  const now = () => clock.now();
   let off = { x: 0, y: 0 }, trip = null, lean = 0, raf = 0, last = 0, on = false, dodged = false, hover = false;
   let restUntil = 0, pauseUntil = 0, parkUntil = 0, checkAt = 0, drift_ = { x: 0, y: 0 }, bobY = 0;
   // Scroll following: the scroll seen last, when the last scroll came, left behind on the page (away; pin: its docked
@@ -121,7 +124,7 @@ export function createRoam(dock, stage, o) {
   }
 
   function frame() {
-    raf = on ? requestAnimationFrame(frame) : 0;
+    raf = on ? clock.frame(frame) : 0;
     const t = now(), dt = Math.min(0.05, (t - (last || t)) / 1000);
     last = t;
     if (!enabled() || dock.hidden) { if (off.x || off.y || trip || bobY || away) reset(); return; }
@@ -192,8 +195,8 @@ export function createRoam(dock, stage, o) {
   return {
     /** Shown (true): roaming starts after a first rest; hidden: it stops, back at its place. */
     run(v) {
-      if (v && !on) { on = true; last = 0; seen = { x: scrollX, y: scrollY }; restUntil = now() + 3500 + Math.random() * 2500; raf = requestAnimationFrame(frame); }
-      if (!v) { on = false; cancelAnimationFrame(raf); raf = 0; reset(); }
+      if (v && !on) { on = true; last = 0; seen = { x: scrollX, y: scrollY }; restUntil = now() + 3500 + Math.random() * 2500; raf = clock.frame(frame); }
+      if (!v) { on = false; clock.cancel(raf); raf = 0; reset(); }
     },
     /** Before a press or a move (ui.js): fold where it floats into its place, and stay parked there for a while. */
     settle() {

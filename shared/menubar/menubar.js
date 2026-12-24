@@ -75,7 +75,18 @@
         // the submenu side follows the page's direction (Arabic, Hebrew: it opens to the left, ArrowLeft opens it)
         const rtl = () => document.documentElement.getAttribute('dir') === 'rtl';
         b.addEventListener('keydown', (e) => { if (e.key === (rtl() ? 'ArrowLeft' : 'ArrowRight')) { e.preventDefault(); openSub(); } });
-        pop.addEventListener('keydown', (e) => { if (e.key === (rtl() ? 'ArrowRight' : 'ArrowLeft') || e.key === 'Escape') { e.preventDefault(); pop.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); } });
+        // the submenu's own keys: the arrows, Home and End move over its rows; Escape or the back arrow closes only it
+        pop.addEventListener('keydown', (e) => {
+          const live = inner.rows.filter((x) => !x.disabled), i = live.indexOf(document.activeElement);
+          const to = (n) => { e.preventDefault(); if (live.length) live[(n + live.length) % live.length].focus(); };
+          if (e.key === (rtl() ? 'ArrowRight' : 'ArrowLeft') || e.key === 'Escape') { e.preventDefault(); pop.hidden = true; b.setAttribute('aria-expanded', 'false'); b.focus(); }
+          else if (e.key === 'ArrowDown') to(i + 1);
+          else if (e.key === 'ArrowUp') to(i < 0 ? live.length - 1 : i - 1);
+          else if (e.key === 'Home') to(0);
+          else if (e.key === 'End') to(live.length - 1);
+          else return;
+          e.stopPropagation();   // not the parent menu's keys too
+        });
         b.disabled = !usable(it);
         rows.push(b); pairs.push([b, it, () => { inner.pairs.forEach(([x, y]) => { x.disabled = !usable(y); }); }]);
         list.append(wrap);

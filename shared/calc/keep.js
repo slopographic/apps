@@ -5,7 +5,10 @@
   const read = (key, fallback) => {
     try {
       const env = JSON.parse(g.localStorage.getItem(key) || 'null');
-      if (env && env.v === 1 && Array.isArray(env.data)) return env.data;
+      // The stored data must have the fallback's shape: a list for a list, an object (the Nodes graph,
+      // the Calculator's variables) for an object or null.
+      const list = Array.isArray(fallback), data = env && env.v === 1 ? env.data : null;
+      if (list ? Array.isArray(data) : !!data && typeof data === 'object' && !Array.isArray(data)) return data;
     } catch (e) { /* blocked or corrupt: start empty */ }
     return fallback;
   };

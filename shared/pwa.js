@@ -19,7 +19,9 @@
   const NAV = win.navigator;
   const KEY = 'slop-pwa.persist';
   const STYLE = '.pwa-install:not(.slop-hbtn){font-size:12px;padding:6px 10px;white-space:nowrap}.pwa-install[hidden]{display:none!important}';
-  const MESSAGES = {
+  /** A word from the shared tables (shared/i18n/ui/en.js), or the English given when SlopI18n or the key is absent. */
+  function tr(key, en) { const I = win.SlopI18n; return I && I.has && I.has(key) ? I.t(key) : en; }
+  const MESSAGES = {   // the English of ui.pwa.persist_<answer>
     granted: 'Kept by the browser. It has agreed to keep Slop Drive, so it will not be cleared to free up space. Clearing this site’s data would still delete your files.',
     denied: 'The browser has not promised to keep Slop Drive. It may still clear it when space runs low. Export a copy with Backup & restore to be safe.',
     unsupported: 'This browser cannot promise to keep storage. Export a copy with Backup & restore now and then.',
@@ -158,7 +160,7 @@
     refresh,
     requestPersist,
     persistAnswer: read,
-    persistMessage: (answer) => MESSAGES[answer] || '',
+    persistMessage: (answer) => (MESSAGES[answer] ? tr('ui.pwa.persist_' + answer, MESSAGES[answer]) : ''),
     isStandalone,
     canInstall: () => !!deferred,
     onPersist: (fn) => { listeners.push(fn); },

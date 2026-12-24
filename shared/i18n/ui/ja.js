@@ -219,6 +219,11 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ui.tabs.m_close_others': '他のタブを閉じる',
   'ui.tabs.m_close_right': '右側のタブを閉じる',
   'ui.tabs.blank': '{n} 個のタブはこのデバイスに保存された内容がなかったため、空の状態で開きました。',
+  'ui.tabs.what': '開いているタブ',
+  'ui.tabs.save_failed': '開いているタブをこのデバイスに保存できなかったため、再読み込みすると最新の変更が戻らない場合があります。',
+  'ui.pwa.persist_granted': 'ブラウザが保持しています。Slop Drive を保持することに同意しているため、空き容量確保のために削除されることはありません。このサイトのデータを消去すると、ファイルも削除されます。',
+  'ui.pwa.persist_denied': 'ブラウザは Slop Drive の保持を約束していません。空き容量が少なくなると削除される可能性があります。念のため「バックアップと復元」でコピーを書き出してください。',
+  'ui.pwa.persist_unsupported': 'このブラウザはストレージの保持を保証できません。「バックアップと復元」で時々コピーを書き出してください。',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'フル',
   'ui.viewmode.focus': 'フォーカス',

@@ -227,6 +227,11 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.tabs.m_close_right': 'Close tabs to the right',
   'ui.tabs.blank': '{n} tabs had no saved content on this device, so they opened blank.',
   'ui.tabs.blank#one': 'A tab had no saved content on this device, so it opened blank.',
+  'ui.tabs.what': 'your open tabs',
+  'ui.tabs.save_failed': 'Your open tabs could not be kept on this device, so a reload may not bring back the latest changes.',
+  'ui.pwa.persist_granted': 'Kept by the browser. It has agreed to keep Slop Drive, so it will not be cleared to free up space. Clearing this site’s data would still delete your files.',
+  'ui.pwa.persist_denied': 'The browser has not promised to keep Slop Drive. It may still clear it when space runs low. Export a copy with Backup & restore to be safe.',
+  'ui.pwa.persist_unsupported': 'This browser cannot promise to keep storage. Export a copy with Backup & restore now and then.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Full',
   'ui.viewmode.focus': 'Focus',

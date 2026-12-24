@@ -225,6 +225,11 @@ window.SlopI18n && window.SlopI18n.add('am', {
   'ui.tabs.m_close_right': 'ወደ ቀኝ ያሉ ትሮችን ዝጋ',
   'ui.tabs.blank': '{n} ትሮች በዚህ መሣሪያ ላይ የተቀመጠ ይዘት ስላልነበራቸው ባዶ ሆነው ተከፍተዋል።',
   'ui.tabs.blank#one': '{n} ትር በዚህ መሣሪያ ላይ የተቀመጠ ይዘት ስላልነበረው ባዶ ሆኖ ተከፍቷል።',
+  'ui.tabs.what': 'ክፍት ትሮችህ',
+  'ui.tabs.save_failed': 'ክፍት ትሮችህ በዚህ መሣሪያ ላይ ሊቀመጡ አልቻሉም፣ ስለዚህ ገጹን እንደገና ሲጭኑ የቅርብ ጊዜ ለውጦች ላይመለሱ ይችላሉ።',
+  'ui.pwa.persist_granted': 'በአሳሹ ተቀምጧል። Slop Drive እንዲቀመጥ ተስማምቷል፣ ስለዚህ ቦታ ለማስለቀቅ አይጸዳም። የዚህን ጣቢያ ውሂብ ማጥፋት ግን ፋይሎችህን ይሰርዛል።',
+  'ui.pwa.persist_denied': 'አሳሹ Slop Drive ለማቆየት ቃል አልገባም። ቦታ ሲያልቅ አሁንም ሊያጸዳው ይችላል። ለደህንነት ሲባል በምትኬ እና መልሶ ማግኛ ቅጂ ላክ።',
+  'ui.pwa.persist_unsupported': 'ይህ አሳሽ ማከማቻን ለማቆየት ቃል መግባት አይችልም። በምትኬ እና መልሶ ማግኛ ቅጂ አሁን እና ከጊዜ ወደ ጊዜ ላክ።',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'ሙሉ',
   'ui.viewmode.focus': 'ትኩረት',

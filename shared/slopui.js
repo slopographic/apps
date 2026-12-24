@@ -65,7 +65,7 @@
     }
     back.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(false); }
-      else if (e.key === 'Enter' && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON' && !e.target.closest('select')) {
+      else if (e.key === 'Enter' && !(e.isComposing || e.keyCode === 229) && e.target.tagName !== 'TEXTAREA' && e.target.tagName !== 'BUTTON' && !e.target.closest('select')) {
         const p = foot.querySelector('.sui-primary'); if (p) { e.preventDefault(); e.stopPropagation(); p.click(); }
       } else if (e.key === 'Tab') {
         // keep focus inside the dialog

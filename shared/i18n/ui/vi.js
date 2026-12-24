@@ -219,6 +219,11 @@ window.SlopI18n && window.SlopI18n.add('vi', {
   'ui.tabs.m_close_others': 'Đóng các tab khác',
   'ui.tabs.m_close_right': 'Đóng các tab bên phải',
   'ui.tabs.blank': '{n} thẻ không có nội dung đã lưu trên thiết bị này nên được mở trống.',
+  'ui.tabs.what': 'các thẻ đang mở của bạn',
+  'ui.tabs.save_failed': 'Không thể giữ các thẻ đang mở của bạn trên thiết bị này, nên tải lại có thể không khôi phục được những thay đổi mới nhất.',
+  'ui.pwa.persist_granted': 'Được trình duyệt giữ lại. Trình duyệt đã đồng ý giữ Slop Drive, nên dữ liệu sẽ không bị xóa để giải phóng dung lượng. Xóa dữ liệu của trang này vẫn sẽ xóa các tệp của bạn.',
+  'ui.pwa.persist_denied': 'Trình duyệt chưa hứa sẽ giữ Slop Drive. Khi hết dung lượng, trình duyệt vẫn có thể xóa nó. Để an toàn, hãy xuất một bản sao bằng Sao lưu và khôi phục.',
+  'ui.pwa.persist_unsupported': 'Trình duyệt này không thể đảm bảo giữ dữ liệu lưu trữ. Thỉnh thoảng hãy xuất một bản sao bằng Sao lưu và khôi phục.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Đầy đủ',
   'ui.viewmode.focus': 'Tập trung',

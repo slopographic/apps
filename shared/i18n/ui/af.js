@@ -226,6 +226,11 @@ window.SlopI18n && window.SlopI18n.add('af', {
   'ui.tabs.m_close_right': 'Maak oortjies regs toe',
   'ui.tabs.blank': '{n} oortjies het geen gestoorde inhoud op hierdie toestel gehad nie, so hulle het leeg oopgemaak.',
   'ui.tabs.blank#one': '{n} oortjie het geen gestoorde inhoud op hierdie toestel gehad nie, so dit het leeg oopgemaak.',
+  'ui.tabs.what': 'jou oop oortjies',
+  'ui.tabs.save_failed': 'Jou oop oortjies kon nie op hierdie toestel bewaar word nie, so ’n herlaai bring dalk nie die jongste veranderinge terug nie.',
+  'ui.pwa.persist_granted': 'Deur die blaaier bewaar. Hy het ingestem om Slop Drive te bewaar, so dit word nie skoongemaak om spasie vry te maak nie. Die data van hierdie webwerf skoon te maak sal jou lêers steeds uitvee.',
+  'ui.pwa.persist_denied': 'Die blaaier het nie belowe om Slop Drive te bewaar nie. Hy kan dit steeds skoonmaak wanneer die spasie vol raak. Voer ’n kopie uit met Rugsteun en herstel om seker te wees.',
+  'ui.pwa.persist_unsupported': 'Hierdie blaaier kan nie belowe om berging te bewaar nie. Voer van tyd tot tyd ’n kopie uit met Rugsteun en herstel.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Volledig',
   'ui.viewmode.focus': 'Fokus',

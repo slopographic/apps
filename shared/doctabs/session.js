@@ -5,7 +5,8 @@
  *   await s.clear()     // forgets the stored tabs (localStorage and IndexedDB)
  * localStorage 'slop.doctabs.<appId>.v1' = { v: 1, data: { tabs: [{ id, title }], active } } and nothing else.
  * IndexedDB 'slop-doctabs', store 'docs': key = tab id, value = adapter.serialize(doc); key '<tab id>:drive' = { id } for
- * a tab linked to a Slop Drive file. Every storage access is wrapped: a blocked or broken storage only turns saving off. */
+ * a tab linked to a Slop Drive file. Every storage access is wrapped: a blocked storage only turns saving off. A write that
+ * fails (a full disk: SlopStorage.handle; anything else: one notice) keeps its edits pending for the next flush. */
 (function () {
   'use strict';
   /** A word from the shared tables (shared/i18n/ui/en.js), or the English given when SlopI18n or the key is absent. */
@@ -41,16 +42,22 @@
     }
     return dbP;
   }
-  /** ops: [['put', key, value] | ['delete', key]], one transaction. Resolves true when it committed. */
+  /** ops: [['put', key, value] | ['delete', key]], one transaction. Resolves { ok, error }: ok when it committed, else the
+   * error (a full disk's QuotaExceededError, a DataCloneError from a value that cannot be stored); blocked when it never opened. */
   function idbBatch(ops) {
     return db().then((conn) => new Promise((res) => {
+      let tx = null;
       try {
-        const tx = conn.transaction(STORE, 'readwrite'), st = tx.objectStore(STORE);
+        tx = conn.transaction(STORE, 'readwrite');
+        const st = tx.objectStore(STORE);
+        tx.oncomplete = () => res({ ok: true });
+        tx.onerror = tx.onabort = () => res({ ok: false, error: tx.error });
         for (const [op, key, value] of ops) { if (op === 'put') st.put(value, key); else st.delete(key); }
-        tx.oncomplete = () => res(true);
-        tx.onerror = tx.onabort = () => res(false);
-      } catch (e) { res(false); }
-    })).catch(() => false);
+      } catch (e) {
+        try { if (tx) tx.abort(); } catch (e2) { /* already over */ }
+        res({ ok: false, error: e });
+      }
+    })).catch((error) => ({ ok: false, error, blocked: true })); // no database at all (a private window): saving is off
   }
   function idbGet(key) {
     return db().then((conn) => new Promise((res) => {
@@ -78,7 +85,7 @@
     const notice = opts.notice || ((msg) => api.toast(msg));
     const dirty = new Set(); // tab ids whose content must be written at the next flush
     const gone = new Set();  // tab ids closed since the last flush
-    let timer = 0, restoring = false;
+    let timer = 0, restoring = false, told = false;
 
     function writeIndex() {
       const tabs = api.tabs();
@@ -89,19 +96,28 @@
     async function flush() {
       clearTimeout(timer); timer = 0;
       if (restoring) return false;
-      writeIndex();
-      const ops = [];
-      for (const id of gone) { ops.push(['delete', id], ['delete', id + ':drive']); }
+      const ops = [], wrote = [], closed = [...gone];
+      for (const id of closed) { ops.push(['delete', id], ['delete', id + ':drive']); }
       gone.clear();
       for (const t of api.tabs()) {
         if (!dirty.has(t.id)) continue;
         dirty.delete(t.id);
         let value;
         try { value = api.adapter.serialize(t.doc); } catch (e) { console.warn('SlopDocTabs: serialize failed', e); continue; }
+        wrote.push(t.id);
         ops.push(['put', t.id, value]);
         ops.push(t.driveId ? ['put', t.id + ':drive', { id: t.driveId }] : ['delete', t.id + ':drive']);
       }
-      return ops.length ? idbBatch(ops) : true;
+      const out = ops.length ? await idbBatch(ops) : { ok: true };
+      if (out.ok) { writeIndex(); return true; } // the index names a tab only once its content is stored
+      // Not stored: the edits stay pending for the next flush, and the person is told (once), so nothing is lost silently.
+      for (const id of wrote) if (api.tabs().some((t) => t.id === id)) dirty.add(id);
+      for (const id of closed) gone.add(id);
+      if (out.blocked) return false;
+      const S = window.SlopStorage;
+      const quota = !!(S && S.handle && S.handle(out.error, { what: 'ui.tabs.what', once: 'doctabs:' + appId, retry: () => flush() }));
+      if (!quota && !told) { told = true; notice(tr('ui.tabs.save_failed', 'Your open tabs could not be kept on this device, so a reload may not bring back the latest changes.')); }
+      return false;
     }
     function schedule() { clearTimeout(timer); timer = setTimeout(flush, SAVE_DELAY); }
 

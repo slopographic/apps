@@ -146,18 +146,6 @@
         expect(host.querySelector('.sl-doctab-dot')).toBeTruthy();
       });
 
-      it('a full strip shows the overflow menu, which lists every tab', () => {
-        strip(260);
-        const names = ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'];
-        for (const n of names) api.openDoc(doc(n));
-        expect(api.overflowVisible()).toBe(true);
-        host.querySelector('.sl-doctabs-more').click();
-        const items = host.querySelectorAll('.sl-doctabs-item');
-        expect(items.length).toBe(8);
-        items[1].click();
-        expect(api.current().title).toBe('Two');
-      });
-
       it('destroy removes what the strip added to the host', () => {
         api.openDoc(doc('A'));
         api.destroy();

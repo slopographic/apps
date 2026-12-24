@@ -219,6 +219,11 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.tabs.m_close_others': '關閉其他分頁',
   'ui.tabs.m_close_right': '關閉右側分頁',
   'ui.tabs.blank': '有 {n} 個分頁在這部裝置上沒有已儲存的內容，因此以空白開啟。',
+  'ui.tabs.what': '你開啟的分頁',
+  'ui.tabs.save_failed': '你開啟的分頁無法保存在這部裝置上，因此重新載入後可能無法還原最新的變更。',
+  'ui.pwa.persist_granted': '已由瀏覽器保留。瀏覽器已同意保留 Slop Drive，因此不會為了釋放空間而被清除。清除此網站的資料仍會刪除你的檔案。',
+  'ui.pwa.persist_denied': '瀏覽器並未承諾保留 Slop Drive，空間不足時仍可能清除它。為保險起見，請使用「備份與還原」匯出一份副本。',
+  'ui.pwa.persist_unsupported': '此瀏覽器無法保證保留儲存空間。請不時使用「備份與還原」匯出一份副本。',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': '完整',
   'ui.viewmode.focus': '專注',

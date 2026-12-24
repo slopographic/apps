@@ -36,17 +36,18 @@
     const d = host.ownerDocument, win = d.defaultView;
     const confirmFn = opts.confirm || defaultConfirm, toastFn = opts.toast || defaultToast;
     const tabs = []; // { id, doc, driveId, name (a display name set by a rename, else null), orig (original file name, else null) }
+    const closing = new Map(); // tab -> the promise of its close, while it asks: a second Close of it waits for the same answer
     const listeners = new Set();
-    let cur = null, dragId = null, menuOpen = false, edit = null; // edit = { id, value, input } while a tab name is being typed
+    let cur = null, dragId = null, edit = null; // edit = { id, value, input } while a tab name is being typed
 
     // the tabs' tablist (a tab needs one as its parent), named by the host's label
     const hostKey = (/(?:^|;)\s*aria-label:([\w.-]+)/.exec(host.getAttribute('data-i18n-attr') || '') || [])[1];   // a marked host label: its key, kept
     const hostLabel = hostKey && win.SlopI18n ? win.SlopI18n.t(hostKey) : host.getAttribute('aria-label');
     const strip = make(d, 'div', { class: 'sl-doctabs-strip', role: 'tablist', 'aria-label': hostLabel || tr('ui.tabs.open_docs', 'Open documents'), 'data-i18n-attr': hostKey ? 'aria-label:' + hostKey : hostLabel ? null : 'aria-label:ui.tabs.open_docs' });
     const plus = make(d, 'button', { type: 'button', class: 'sl-doctabs-new', title: tr('ui.tabs.new_tip', 'New document (Ctrl+T)'), 'aria-label': tr('ui.new_document', 'New document'), 'data-i18n-attr': 'title:ui.tabs.new_tip;aria-label:ui.new_document' }, ['+']);
-    const more = make(d, 'button', { type: 'button', class: 'sl-doctabs-more', title: tr('ui.tabs.all', 'All open documents'), 'aria-label': tr('ui.tabs.all', 'All open documents'), 'data-i18n-attr': 'title:ui.tabs.all;aria-label:ui.tabs.all', 'aria-haspopup': 'menu', 'aria-expanded': 'false' }, ['⋯']);
-    const menu = make(d, 'div', { class: 'sl-doctabs-menu', role: 'menu' }); more.hidden = true; menu.hidden = true;
-    host.classList.add('sl-doctabs'); host.append(strip, plus, more, menu);
+    const more = make(d, 'button', { type: 'button', class: 'sl-doctabs-more', title: tr('ui.tabs.all', 'All open documents'), 'aria-label': tr('ui.tabs.all', 'All open documents'), 'data-i18n-attr': 'title:ui.tabs.all;aria-label:ui.tabs.all', 'aria-haspopup': 'menu' }, ['⋯']);
+    more.hidden = true;
+    host.classList.add('sl-doctabs'); host.append(strip, plus, more);
 
     const call = (name, ...a) => (typeof adapter[name] === 'function' ? adapter[name](...a) : undefined);
     const find = (doc) => tabs.find((t) => t.doc === doc) || null;
@@ -57,14 +58,12 @@
     const offLang = window.SlopI18n && SlopI18n.on ? SlopI18n.on(() => { if (!edit) render(); }) : null;   // the tabs' words after a language change
     function checkOverflow() {
       more.hidden = !(tabs.length > 1 && strip.scrollWidth > strip.clientWidth + 1);
-      if (more.hidden) setMenu(false);
     }
     function render() {
       strip.replaceChildren(...tabs.map(tabEl));
       const act = strip.querySelector('.sl-doctab[aria-selected="true"]');
       if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'nearest' });
       checkOverflow();
-      if (menuOpen) renderMenu();
     }
     function tabEl(t) {
       const on = t === cur, name = titleOf(t);
@@ -103,6 +102,7 @@
       inp.addEventListener('input', () => { edit.value = inp.value; });
       inp.addEventListener('keydown', (e) => {
         e.stopPropagation(); // the tab's arrow keys and the strip's shortcuts do not run while typing
+        if (e.isComposing || e.keyCode === 229) return; // the Enter that picks a word in an input method (Japanese, Chinese) is not the end
         if (e.key === 'Enter') { e.preventDefault(); endEdit(true); }
         else if (e.key === 'Escape') { e.preventDefault(); endEdit(false); }
       });
@@ -183,10 +183,15 @@
     function newTab() { return openDoc(adapter.newDoc()); }
 
     /** Close a tab (the active one by default). A dirty tab asks first. The last tab closed leaves a blank one. */
-    async function close(doc = cur && cur.doc) {
+    function close(doc = cur && cur.doc) {
       const t = doc && find(doc);
-      if (!t) return true;
+      if (!t) return Promise.resolve(true);
+      if (!closing.has(t)) closing.set(t, closeTab(t).finally(() => closing.delete(t)));
+      return closing.get(t);
+    }
+    async function closeTab(t) {
       if (dirtyOf(t) && !(await confirmFn(tr('ui.tabs.close_q', 'Close document?'), tr('ui.tabs.close_body', '“{name}” has changes you haven\'t saved. Close it anyway?', { name: titleOf(t) }), tr('menu.close', 'Close')))) return false;
+      if (!tabs.includes(t)) return true; // closed another way while the question was open
       const i = tabs.indexOf(t), wasCur = t === cur;
       tabs.splice(i, 1);
       if (wasCur) { cur = null; call('deactivate', t.doc); }
@@ -205,25 +210,19 @@
       emit('content', t);
     }
 
-    /* ----- overflow menu: every tab in a list, for when the strip is full ----- */
-    function renderMenu() {
-      menu.replaceChildren(...tabs.map((t) => make(d, 'button', { type: 'button', role: 'menuitemradio', 'aria-checked': t === cur ? 'true' : 'false', class: 'sl-doctabs-item' + (t === cur ? ' active' : '') }, [titleOf(t), dirtyOf(t) ? ' ●' : ''])));
-      menu.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => { setMenu(false); activate(tabs[i].doc); }));
-    }
-    function setMenu(open) {
-      menuOpen = open;
-      menu.hidden = !open;
-      more.setAttribute('aria-expanded', String(open));
-      if (open) renderMenu();
+    /* ----- overflow menu: every tab in a SlopUI menu (its arrow keys, Escape and focus back on ⋯), for when the strip is full ----- */
+    function openMenu() {
+      const UI = win.SlopUI;
+      if (!UI || !UI.menu) return null;
+      const r = more.getBoundingClientRect();
+      more.focus({ preventScroll: true }); // the menu gives focus back to it (a click does not focus a button in Safari)
+      return UI.menu(tabs.map((t) => ({ label: titleOf(t) + (dirtyOf(t) ? ' ●' : ''), check: t === cur, radio: true, act: () => activate(t.doc) })), r.left, r.bottom + 2);
     }
 
     /* ----- wiring ----- */
-    const onClick = (e) => {
-      if (menuOpen && !menu.contains(e.target) && e.target !== more) setMenu(false);
-    };
     const onKey = (e) => {
       if (edit) return; // typing a name: the field handles its own keys
-      if (e.key === 'Escape' && menuOpen) { setMenu(false); return; }
+      if (d.querySelector('.sui-back:not(.sui-out):not(.sui-modeless)')) return; // a question is open (Close document?): its keys only
       const a = d.activeElement;
       if (e.key === 'F2' && cur && (!a || a === d.body || strip.contains(a)) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); startEdit(cur); return; }
       if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
@@ -233,8 +232,7 @@
       else if (k === 't' && !e.shiftKey) { e.preventDefault(); newTab(); }
     };
     plus.addEventListener('click', () => newTab());
-    more.addEventListener('click', () => setMenu(!menuOpen));
-    d.addEventListener('pointerdown', onClick, true);
+    more.addEventListener('click', () => openMenu());
     if (opts.keys !== false) d.addEventListener('keydown', onKey, true);
     win.addEventListener('resize', checkOverflow);
 
@@ -268,14 +266,14 @@
       /** Subscribe to strip events: fn(why, tab, api, other). why: open, close, activate, reorder, content, drive. */
       on(fn) { listeners.add(fn); return () => listeners.delete(fn); },
       overflowVisible: () => !more.hidden,
+      openMenu,
       saveToDrive: (doc = api.current()) => (NS.drive ? NS.drive.saveToDrive(api, doc) : Promise.resolve(null)),
       toast: (msg) => toastFn(msg),
       destroy() {
-        d.removeEventListener('pointerdown', onClick, true);
         d.removeEventListener('keydown', onKey, true);
         win.removeEventListener('resize', checkOverflow); if (offLang) offLang(); if (offMenu) offMenu();
         listeners.clear(); tabs.length = 0; cur = null; edit = null; mounts.delete(api);
-        strip.remove(); plus.remove(); more.remove(); menu.remove();
+        strip.remove(); plus.remove(); more.remove();
         host.classList.remove('sl-doctabs');
       },
     };
