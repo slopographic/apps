@@ -190,6 +190,17 @@
       expect(put.o.from).toBe('scan');
       expect((await pdfPages(put.blob))[0].width).toBe(612);
     }, { timeout: 40000 });
+
+    it('the model download dialog (Get more, opened for Searchable text) is styled: fixed over the app, its button on top', async () => {
+      const btn = W.SlopUI.el('button', { type: 'button', class: 'ai-pri' }, 'Download');
+      const ov = W.SlopUI.el('div', { class: 'ai-ov' }, W.SlopUI.el('div', { class: 'ai-dlg', role: 'dialog' }, W.SlopUI.el('footer', null, btn)));
+      D.body.append(ov);
+      try {
+        expect(W.getComputedStyle(ov).position).toBe('fixed');
+        const r = btn.getBoundingClientRect();
+        expect(D.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)).toBe(btn);
+      } finally { ov.remove(); }
+    });
   });
   SlopTest.run({ name: 'Slop Scan' });
   </script>
