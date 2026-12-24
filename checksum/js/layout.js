@@ -6,11 +6,14 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const t = (k) => (g.SlopI18n ? g.SlopI18n.t(k) : k);
-  // the header (shared/appbar): the home link and the name (Checksum has no header actions)
+  // the header (shared/appbar): the home link and the name, then the panel's show/hide button (SlopFrame puts it in
+  // .ck-tools), so a hidden panel (Ctrl+Alt+B, remembered) can always be brought back with Copy hash
   const bar = g.SlopAppBar.mount($('ck-bar'), { home: '../', title: 'Checksum' });   // i18n-ignore: the app's name
+  const tools = Object.assign(document.createElement('div'), { className: 'ck-tools' });
+  bar.element.querySelector('.sab-actions').after(tools);
   const fr = g.SlopFrame.mount($('ck-frame'), {
     list: null, view: $('ck-view'), panel: $('ck-side'), phone: '(max-width: 760px)', panelLabel: 'checksum.app.settings',
-    storageKey: 'checksum', phoneButton: false, width: 300, min: 260,
+    storageKey: 'checksum', button: tools, phoneButton: false, width: 300, min: 260,
   });
   const panel = g.SlopFrame.panel($('ck-side'), { title: 'Checksum' });
   const groups = [...$('ck-side').querySelectorAll('.ck-group')];

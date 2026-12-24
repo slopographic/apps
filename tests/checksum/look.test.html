@@ -77,6 +77,38 @@
       await new Promise((r) => setTimeout(r, 300));
       expect(D.getElementById('ck-alg').getBoundingClientRect().height).toBeGreaterThan(0);
     }, { timeout: 40000 });
+    it('a hidden panel comes back from the header button, also after a reload (Copy hash is never out of reach)', async () => {
+      let D = await open(1280);
+      const W = D.defaultView;
+      W.SlopCmd.run('checksum.panel');
+      await waitFor(() => D.getElementById('ck-copy').getBoundingClientRect().width === 0, { timeout: 5000 });
+      document.querySelectorAll('iframe').forEach((f) => f.remove());
+      D = await open(1280);
+      const btn = D.querySelector('#ck-bar .ck-tools .sf-toggle');
+      expect(btn.getBoundingClientRect().width).toBeGreaterThan(0);
+      expect(btn.getAttribute('aria-pressed')).toBe('false');
+      btn.click();
+      await waitFor(() => D.getElementById('ck-copy').getBoundingClientRect().width > 0, { timeout: 5000 });
+      expect(laidOut(D, 1280)).toBe(true);
+    }, { timeout: 60000 });
+    it('the verdict reads on the dark theme (4.5:1) and carries a mark, not colour alone', async () => {
+      const D = await open(1280), W = D.defaultView;
+      W.SlopTheme.set('dark');
+      await W.SlopChecksum.use(new W.File(['abc'], 'abc.txt'), 'SHA-256', 'f'.repeat(64));
+      const v = D.getElementById('ck-verdict');
+      expect(v.classList.contains('bad')).toBe(true);
+      expect(W.getComputedStyle(v, '::before').content).toContain('\u2717');
+      /** sRGB channels of a computed colour (rgb() or color(srgb …)). */
+      const rgb = (c) => { const n = c.match(/[\d.]+/g).map(Number); return /color\(/.test(c) ? n.slice(0, 3).map((x) => x * 255) : n.slice(0, 3); };
+      const lum = (c) => { const [r, g, b] = rgb(c).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+      const bg = W.getComputedStyle(D.getElementById('ck-view').querySelector('.ck-card')).backgroundColor;
+      expect(ratio(W.getComputedStyle(v).color, bg)).toBeGreaterThan(4.5);
+      await W.SlopChecksum.expectHash('ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad');
+      expect(v.classList.contains('ok')).toBe(true);
+      expect(ratio(W.getComputedStyle(v).color, bg)).toBeGreaterThan(4.5);
+      W.SlopTheme.set('system');
+    }, { timeout: 40000 });
   });
   SlopTest.run({ name: 'Checksum: the look' });
   </script>
