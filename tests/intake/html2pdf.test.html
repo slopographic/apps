@@ -54,6 +54,16 @@
       expect(seen).toEqual([]);
       expect(D.getElementById('h2p-image-list').textContent).toContain('pic.png');
     });
+    it('a file dragged over the page outlines the preview; leaving the window or a refused drop clears it', async () => {
+      const stage = D.getElementById('h2p-stage'), drag = (type, files, init) => stage.dispatchEvent(new W.DragEvent(type, Object.assign({ bubbles: true, cancelable: true, dataTransfer: dtOf(files) }, init)));
+      drag('dragenter', [html('e.html')]);
+      expect(stage.classList.contains('h2p-over')).toBe(true);
+      drag('dragleave', [html('e.html')], { relatedTarget: null });
+      expect(stage.classList.contains('h2p-over')).toBe(false);
+      drag('dragenter', [html('e.html')]);
+      drag('drop', [new W.File(['x'], 'x.zip', { type: 'application/zip' })]);
+      expect(stage.classList.contains('h2p-over')).toBe(false);
+    });
   });
   run({ name: 'Shared intake: HTML to PDF' });
 </script>
