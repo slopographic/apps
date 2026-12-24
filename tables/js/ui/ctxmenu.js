@@ -29,6 +29,8 @@ function rowItems(r) {
     { label: t('tables.ctx.select_row'), act: () => A.selectLine('row', r) },
     { label: t('tables.cmd.edit_clear'), act: () => { A.selectLine('row', r); A.clearRange('contents'); } },
     '-',
+    ...pick(cmd.menus().Edit, ['rows.insertAbove', 'rows.insertBelow', 'rows.delete']),
+    '-',
     { label: t('tables.ctx.hide_row'), act: () => A.setHidden('row', r, r, true) },
     ...showAllItem(),
   ];
@@ -37,6 +39,8 @@ function colItems(c) {
   return [
     { label: t('tables.ctx.select_col'), act: () => A.selectLine('col', c) },
     { label: t('tables.cmd.edit_clear'), act: () => { A.selectLine('col', c); A.clearRange('contents'); } },
+    '-',
+    ...pick(cmd.menus().Edit, ['cols.insertLeft', 'cols.insertRight', 'cols.delete']),
     '-',
     { label: t('tables.ctx.hide_col'), act: () => A.setHidden('col', c, c, true) },
     ...showAllItem(),

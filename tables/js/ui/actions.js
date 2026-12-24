@@ -5,6 +5,7 @@ import { transact } from './history.js';
 import { effStyle } from './grid.js';
 import { parseCsv } from '../io/csv.js';
 import { pasteBuffer } from './buffer.js';
+import * as Lines from '../io/structure.js';
 import { format, parse, print } from '../engine/index.js';
 import { moveAst, qualifyAst } from '../engine/printer.js';
 import { MAX_ROWS, MAX_COLS, unkey } from '../engine/refs.js';
@@ -173,3 +174,24 @@ export function showAll() {
   transact(() => { const sh = sheet(); for (const o of [...sh.rows.values(), ...sh.cols.values()]) delete o.hidden; });
   redraw();
 }
+
+/* Inserting and deleting whole rows or columns (Edit menu, header menus, Ctrl+Alt+= and Ctrl+Alt+-): as many lines as the
+   selection spans, one undo step each; the selection stays where it was. axis 'r' or 'c'. */
+const span = (axis) => {
+  const { r1, c1, r2, c2 } = range(), rows = axis === 'r';
+  const lo = rows ? r1 : c1, hi = rows ? r2 : c2, whole = rows ? WHOLE_ROWS(r1, r2) : WHOLE_COLS(c1, c2);
+  return { lo, hi, count: whole ? 1 : hi - lo + 1 };
+};
+export function insertLines(axis, after = false) {
+  const { lo, hi, count } = span(axis), at = after ? hi + 1 : lo;
+  if (at >= (axis === 'r' ? MAX_ROWS : MAX_COLS)) return;
+  transact(() => { S.wb = Lines.insertLines(S.wb, S.si, axis, at, count); });
+  redraw();
+}
+export function deleteLines(axis) {
+  const { lo, count } = span(axis);
+  transact(() => { S.wb = Lines.removeLines(S.wb, S.si, axis, lo, count); });
+  redraw();
+}
+/** The key's lines: whole columns selected means columns, anything else rows (as Excel's Ctrl+plus and Ctrl+minus). */
+export const keyAxis = () => { const { r1, c1, r2, c2 } = range(); return WHOLE_ROWS(r1, r2) && !WHOLE_COLS(c1, c2) ? 'c' : 'r'; };
