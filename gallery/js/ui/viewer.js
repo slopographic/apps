@@ -126,6 +126,7 @@
     stopSlides();
     token++;
     dropPreview();
+    ids = []; i = 0; // current() is null again, so the gallery's own commands come back
     if (G.facesUi) G.facesUi.detach();
     root.hidden = true;
     if (opener && opener.isConnected) try { opener.focus({ preventScroll: true }); } catch (e) { /* gone */ }
