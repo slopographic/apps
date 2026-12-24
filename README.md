@@ -73,6 +73,7 @@ Congratulations: you now run a software suite, and your hosting bill is still ze
 | `/convert/` | **File convert**: image, PDF, mail, calendar and data converter |
 | `/eml/`, `/hex/`, `/checksum/`, `/clean/`, `/code/` | **Slop EML** (email files), **Hex**, **Checksum**, **SlopClean** (hidden photo data) and **Slop Code** |
 | `/diff/` | **Slop Compare**: two texts, code, JSON, CSV, PDFs or pictures compared, with a report and a .patch |
+| `/unzip/` | **Slop Unzip**: open ZIP, RAR, 7z, TAR and GZ archives, preview and extract them; make a ZIP from files |
 | `/admin/`, `/settings/`, `/how-it-works/` | Company profile and backup, profile and settings, and how the storage works |
 | `/#detector` | **The Authenticator**: an AI text detector that certifies any text as slop (`detector/`) |
 
