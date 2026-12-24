@@ -14,7 +14,7 @@
        Covers: slopcut/js/timeline/input.js, slopcut/js/timeline/view.js, slopcut/js/timeline/heads.js, slopcut/js/core/pick.js,
        slopcut/js/core/fit.js, slopcut/js/ui/insp-clip.js, slopcut/js/ui/insp-fields.js, slopcut/js/ui/commands.js,
        slopcut/js/ui/icons.js, slopcut/js/ai/cmd-clips.js, slopcut/js/render/preview-input.js, slopcut/js/ui/insp-anim.js,
-       slopcut/js/io/config-map.js -->
+       slopcut/js/io/config-map.js, slopcut/js/ui/inspector.js -->
   <iframe id="app"></iframe>
   <script src="../harness.js"></script>
   <script src="../shared/touch-kit.js"></script>
@@ -211,6 +211,23 @@
       expect(r.ok).toBe(true);
       expect(clip(id).scale).toBeCloseTo((320 / 90) / (180 / 160), 0.001);
       expect(ST.errors).toEqual([]);
+    });
+
+    it('with several clips selected an Inspector field and a colour look change every one of them, in one undo step', async () => {
+      let m = [];
+      const title = (p, track, start) => ST.E.addGenerated(p, 'title', ST.M.videoTracks(p)[track].id, start, 2, {});
+      SE.change('clips', (p) => { m = [title(p, 0, 30), title(p, 0, 33), title(p, 1, 30)]; });
+      A.select(m); await sleep(100);
+      const num = W.document.querySelector('#insp input[type="number"][aria-label="Opacity (%)"]');
+      num.value = '50'; num.dispatchEvent(new W.Event('change', { bubbles: true })); await sleep(80);
+      expect(m.map((x) => clip(x).opacity)).toEqual([0.5, 0.5, 0.5]);
+      SE.history.undo(); await sleep(80);
+      expect(m.map((x) => clip(x).opacity)).toEqual([1, 1, 1]);
+      A.select(m); await sleep(100);
+      [...W.document.querySelectorAll('#insp button')].find((b) => b.textContent === 'B&W').click(); await sleep(80);
+      expect(m.map((x) => clip(x).sat)).toEqual([-100, -100, -100]);
+      SE.history.undo(); await sleep(80);
+      expect(m.map((x) => clip(x).sat)).toEqual([0, 0, 0]);
     });
   });
   run({ name: 'SlopCut · selecting clips and placing them' });

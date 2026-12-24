@@ -9,8 +9,19 @@
   const I = SE.inspector = { fields: [] };
   let root, body, shownKey = '';
 
-  /** Setter that applies to the selected clip with this id (and keeps one undo step per drag). */
-  I.clipSet = (id, prop, label, fn) => F.setter(label, id + ':' + prop, (p, v) => { const c = M.clip(p, id); if (c) fn ? fn(c, v, p) : (c[prop] = v); });
+  /** The clips a field of the clip with this id changes: it, and the other selected clips of its sort (pictures with
+   *  pictures, sound with sound). o.same: only those of its own kind; o.one: it alone (text, masks). */
+  const sort = (k) => (k === 'audio' || k === 'effect' ? k : 'picture');
+  I.peers = (id, o = {}) => {
+    const c = M.clip(SE.doc, id);
+    if (!c || o.one) return [id];
+    const ok = (x) => x && x.id !== id && (o.same ? x.kind === c.kind : sort(x.kind) === sort(c.kind));
+    return [id].concat(SE.app.selectedIds().filter((s) => ok(M.clip(SE.doc, s))));
+  };
+  /** Setter that applies to the clip with this id and its selected peers (I.peers), one undo step per drag. */
+  I.clipSet = (id, prop, label, fn, o) => F.setter(label, id + ':' + prop, (p, v) => {
+    for (const cid of I.peers(id, o)) { const c = M.clip(p, cid); if (c) fn ? fn(c, v, p) : (c[prop] = v); }
+  });
   I.clipGet = (id, prop, d = 0) => () => { const c = M.clip(SE.doc, id); return c ? c[prop] : d; };
   const track = (f) => { I.fields.push(f); return f; };
   I.track = track;
@@ -56,7 +67,7 @@
     if (c.kind === 'effect') body.append(I.effectSection(c));
     if (c.kind === 'graphic') I.graphicSection(c);
     if (c.kind === 'title') I.textSection(c);
-    if (c.kind === 'color') body.append(F.section(U.t('slopedit.insp.matte'), 'color', track(F.color(U.t('slopedit.gfx.colour'), I.clipGet(id, 'color'), I.clipSet(id, 'color', U.t('slopedit.insp.matte_colour'))))));
+    if (c.kind === 'color') body.append(F.section(U.t('slopedit.insp.matte'), 'color', track(F.color(U.t('slopedit.gfx.colour'), I.clipGet(id, 'color'), I.clipSet(id, 'color', U.t('slopedit.insp.matte_colour'), null, { same: true })))));
     if (c.kind === 'audio') I.audioSection(c);
     body.append(h('div', { class: 'ins-actions' },
       h('button', { type: 'button', class: 'btn sm', onclick: () => SE.cmd.run('edit.split') }, SE.icon('split'), U.t('slopedit.insp.split')), // i18n-ignore: class names
