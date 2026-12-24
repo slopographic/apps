@@ -2,16 +2,17 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>Slop Docs: pasting from the shared buffer</title>
+  <title>Slop Docs: the shared buffer, and what a screen reader hears</title>
   <style>body { margin: 0; background: #111; } iframe { width: 1100px; height: 720px; border: 0; display: block; }</style>
 </head>
 <body>
   <iframe id="app" src="about:blank"></iframe>
   <script src="../harness.js"></script>
   <script>
-  /* Covers: docs/js/ui/buffer.js, docs/js/ui/input.js
+  /* Covers: docs/js/ui/buffer.js, docs/js/ui/input.js, docs/js/ui/announce.js
    * Ctrl+V takes the shared buffer (SlopBuffer, kept across reloads) only while the system clipboard holds no other text,
-   * and a formatted buffer paste is one edit: one Ctrl+Z takes all of it away. */
+   * and a formatted buffer paste is one edit: one Ctrl+Z takes all of it away. Caret moves, selections and format toggles
+   * are written to the #live region for screen readers. */
   const { describe, it, expect, waitFor, run } = SlopTest;
   const f = document.getElementById('app');
   let W;
@@ -60,7 +61,30 @@
       expect(text()).toBe(PLAIN);
     });
   });
-  run({ name: 'Slop Docs: pasting from the shared buffer' });
+  describe('Slop Docs: what a screen reader hears', () => {
+    const key = (k, o = {}) => W.document.getElementById('ime').dispatchEvent(new W.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...o }));
+    const typeText = (s) => { const ime = W.document.getElementById('ime'); for (const ch of s) { ime.value = ch; ime.dispatchEvent(new W.InputEvent('input', { inputType: 'insertText', data: ch, bubbles: true })); } };
+    const heard = (want) => waitFor(() => W.document.getElementById('live').textContent.trim() === want, { timeout: 2000 });
+    it('Left says the character, Shift+Left the selection, Home the line, Bold on or off', async () => {
+      blank();
+      typeText('Hello world');
+      key('ArrowLeft');
+      await heard('d');
+      key('ArrowLeft', { ctrlKey: true });
+      await heard('world');
+      key('ArrowLeft');
+      await heard('space');
+      key('ArrowLeft', { shiftKey: true }); key('ArrowLeft', { shiftKey: true });
+      await heard('2 characters selected');
+      key('Home');
+      await heard('Hello world');
+      W.SlopDocs.A.toggle('b');
+      await heard('Bold on');
+      W.SlopDocs.A.toggle('b');
+      await heard('Bold off');
+    });
+  });
+  run({ name: 'Slop Docs: the shared buffer, and what a screen reader hears' });
   </script>
 </body>
 </html>
