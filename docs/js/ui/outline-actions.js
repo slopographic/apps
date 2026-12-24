@@ -34,7 +34,7 @@ export function move(b, dir) {
 /** Add a Heading 1 at the caret (see model addSection), with its text selected so that typing replaces it. */
 export function add() {
   if (!S.doc) return;
-  const r = M.addSection(S.doc.blocks, S.sel.f.b);
+  const r = M.addSection(S.doc.blocks, S.sel.f.b, t('docs.ol.new_section'));
   const n = paraText(r.blocks[r.b]).length;
   commit(r.blocks, { a: at(r.b), f: at(r.b, n) });
   focus();

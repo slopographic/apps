@@ -105,6 +105,18 @@
       await rowsAre(1);
     });
 
+    it('Add section writes its heading in the UI language, not a fixed English word', async () => {
+      setDoc([H('Intro'), H('Second')]);
+      const orig = S.t;
+      S.t = (k, v) => (k === 'docs.ol.new_section' ? 'Nytt avsnitt' : orig(k, v));
+      try {
+        S.select({ b: 1, o: 0 }, { b: 1, o: 0 });
+        $('.ol-add').click();
+      } finally { S.t = orig; }
+      expect(texts()[2]).toBe('Nytt avsnitt');
+      expect(S.sel.f.o).toBe(12);
+    });
+
     it('Delete section asks before it deletes content, and Heading only keeps the body', async () => {
       setDoc([H('Gone', 'H1'), H('body text'), H('after')]);
       await waitFor(() => labelRow('Gone') && rows().length === 1, { timeout: 3000 });
