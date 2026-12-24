@@ -52,6 +52,7 @@
     nodes: ['node', 'graph', 'calculator', 'formula', 'spreadsheet', 'variables', 'wire', 'flow', 'live'],
     signature: ['email signature', 'signature generator', 'gmail signature', 'outlook signature', 'apple mail signature', 'html signature', 'business signature', 'email footer'],
     transcribe: ['transcribe', 'transcription', 'speech to text', 'voice to text', 'audio to text', 'mp3 to text', 'dictation', 'subtitles', 'srt', 'meeting notes'],
+    audio: ['audio editor', 'mp3 cutter', 'trim audio', 'cut mp3', 'join audio', 'merge mp3', 'ringtone maker', 'noise reduction', 'change pitch', 'fade out'],
     recorder: ['screen recorder', 'record screen', 'screen capture', 'webcam recorder', 'voice recorder', 'loom', 'screencast', 'record tab'],
     shrink: ['compress video', 'video compressor', 'shrink video', 'reduce video size', 'discord', '8mb', '10mb', '25mb', 'email video', 'target size'],
     sorter: ['photo sorter', 'image sorter', 'swipe photos', 'tinder for photos', 'cull photos', 'keep or delete', 'pick best photos', 'tag photos'],

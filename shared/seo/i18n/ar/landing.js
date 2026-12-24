@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.landing.recorder.description': 'يسجّل Slop Recorder شاشتك أو نافذة أو تبويباً وكاميرتك وميكروفونك في المتصفح، مع عدّ تنازلي وإيقاف مؤقت واقتطاع. دون تسجيل أو علامة مائية.',
   'seo.landing.shrink.title': 'ضاغط فيديو مجاني إلى حجم مستهدف، دون رفع | Slopographic',
   'seo.landing.shrink.description': 'يضغط Slop Shrink الفيديو ليتسع في 8 أو 10 أو 25 أو 50 MB أو في حجمك الخاص، داخل المتصفح، عبر مرورين لبلوغ الهدف. دون تسجيل أو علامة مائية.',
+  'seo.landing.audio.title': 'مقصّ MP3 ووصّل الصوت مجانًا عبر الإنترنت، بلا رفع | Slopographic',
+  'seo.landing.audio.description': 'يقصّ Slop Audio الصوت ويقطّعه ويوصّله في المتصفح: تلاشٍ تدريجي، ومستوى الصوت، والسرعة والطبقة، والمعادل، وتقليل الضجيج، ونغمات الرنين، ويُحفظ بصيغة MP3 أو WAV.',
   'seo.landing.serials.title': 'عدّاد أرقام تسلسلية مجاني من الصور | Slopographic',
   'seo.landing.serials.description': 'يقرأ عدّاد الأرقام التسلسلية الأرقام من دفعة صور على هذا الجهاز، ويسرد كل رقم فريد مرة واحدة، ويجمع الكميات. ولا يُرفع أي شيء.',
   'seo.landing.qr.title': 'مولّد رموز QR مجاني مع شعار وWi-Fi وvCard | QR SLOP',

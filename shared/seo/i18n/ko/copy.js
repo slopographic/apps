@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.app.recorder.description': '화면, 탭, 웹캠, 마이크 또는 구석에 웹캠을 띄운 화면을 녹화하세요. 자른 뒤 WebM, MP4, GIF로 저장할 수 있습니다. 업로드되지 않습니다.',
   'seo.app.shrink.title': 'Slop Shrink: 동영상을 10 MB로 압축, 무료 | Slopographic',
   'seo.app.shrink.description': '동영상을 크기 제한에 맞춰 압축하세요: Discord용 10 MB, 이메일용 25 MB 또는 임의의 크기. 무료, 업로드 없음, 기기에서 처리.',
+  'seo.app.audio.title': 'Slop Audio: 브라우저에서 쓰는 무료 오디오 편집기·MP3 자르기 | Slopographic',
+  'seo.app.audio.description': '브라우저에서 MP3와 WAV를 자르고, 다듬고, 이어 붙입니다. 페이드를 넣고, 속도와 음높이를 바꾸고, 잡음을 제거하고, 벨소리를 만들 수 있습니다. 아무것도 업로드되지 않습니다.',
   'seo.app.serials.title': '일련번호 계수기: 사진에서 고유한 일련번호 세기 | Slopographic',
   'seo.app.serials.description': '사진 묶음에서 일련번호를 읽고, 고유한 번호마다 한 번씩 세어 합계표를 만듭니다. 브라우저에서 실행되며 업로드되지 않습니다.',
   'seo.app.qr.title': 'QR SLOP: 링크, Wi-Fi, 연락처용 QR 코드 | Slopographic',

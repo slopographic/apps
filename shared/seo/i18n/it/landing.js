@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.landing.recorder.description': 'Slop Recorder registra schermo, finestra o scheda, webcam e microfono nel browser, con conto alla rovescia, pausa e ritaglio. Senza registrazione né filigrana.',
   'seo.landing.shrink.title': 'Compressore video gratis a una dimensione data, senza upload | Slopographic',
   'seo.landing.shrink.description': 'Slop Shrink comprime un video per farlo rientrare in 8, 10, 25 o 50 MB, o nella tua dimensione, nel browser, in due passaggi. Senza registrazione né filigrana.',
+  'seo.landing.audio.title': 'Tagliatore MP3 e unitore audio gratuito online | Slopographic',
+  'seo.landing.audio.description': 'Slop Audio taglia, ritaglia e unisce l’audio: dissolvenze, volume, velocità e tonalità, equalizzatore, riduzione del rumore e suonerie, salvati come MP3 o WAV.',
   'seo.landing.serials.title': 'Contatore gratuito di numeri di serie dalle foto | Slopographic',
   'seo.landing.serials.description': 'Il contatore legge i numeri di serie da un lotto di foto su questo dispositivo, conta ogni seriale unico una sola volta e ne dà il totale. Nulla viene caricato.',
   'seo.landing.qr.title': 'Generatore gratuito di codici QR con logo, Wi-Fi e vCard | QR SLOP',

@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ui.appdesc.transcribe': 'Zamień nagranie głosowe, MP3 albo dźwięk z wideo na tekst na tym urządzeniu, potem zapisz go jako tekst, Word lub napisy.',
   'ui.appdesc.recorder': 'Nagrywaj ekran, okno lub kartę, kamerę internetową lub mikrofon albo ekran z kamerą w rogu. Przytnij i zapisz jako WebM, MP4 lub GIF.',
   'ui.appdesc.shrink': 'Zmniejsz wideo tak, by zmieściło się w limicie rozmiaru: 10 MB dla Discorda, 25 MB dla poczty albo dowolny rozmiar. Przepływność jest wyliczana z długości, z dwoma przebiegami dopasowania, na tym urządzeniu.',
+  'ui.appdesc.audio': 'Tnij, przycinaj i łącz pliki audio na tym urządzeniu: wyciszenia, głośność, szybkość i wysokość, korektor i redukcja szumów, zapisywane jako MP3, WAV lub dzwonek.',
   'ui.appdesc.sorter': 'Przeglądaj stos zdjęć po jednym: polub, nie polub lub otaguj każde, potem zachowaj najlepsze jako ZIP albo w Slop Drive.',
   'ui.appdesc.serials': 'Policz unikalne numery seryjne z partii zdjęć: tabelę unikalnych numerów, tabelę sum i eksport CSV, wszystko na tym urządzeniu.',
   'ui.appdesc.qr': 'Twórz kody QR dla linków, Wi-Fi, kontaktów, wydarzeń i nie tylko, w kolorze, jako SVG lub PNG, albo w seriach.',

@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.appdesc.transcribe': 'Turn a voice recording, an MP3 or the sound of a video into text on this device, then save it as text, Word or subtitles.',
   'ui.appdesc.recorder': 'Record your screen, a window or tab, your webcam or microphone, or the screen with the webcam in a corner. Trim it and save as WebM, MP4 or GIF.',
   'ui.appdesc.shrink': 'Shrink a video to fit a size limit: 10 MB for Discord, 25 MB for email, or any size. The bitrate is worked out from the length, with two passes to fit, on this device.',
+  'ui.appdesc.audio': 'Cut, trim and join audio files on this device: fades, volume, speed and pitch, an equaliser and noise reduction, saved as MP3, WAV or a ringtone.',
   'ui.appdesc.sorter': 'Swipe through a pile of photos one at a time: like, dislike or tag each one, then keep the best as a ZIP or in Slop Drive.',
   'ui.appdesc.serials': 'Count unique serial numbers from a batch of photos: a table of unique serials, a table of totals and a CSV export, all on this device.',
   'ui.appdesc.qr': 'Make QR codes for links, Wi-Fi, contacts, events and more, in colour, as SVG or PNG, or in batches.',

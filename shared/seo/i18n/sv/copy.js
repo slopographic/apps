@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.app.recorder.description': 'Spela in skärmen, en flik, webbkameran eller mikrofonen, eller skärmen med webbkameran i ett hörn. Trimma och spara som WebM, MP4 eller GIF. Inget laddas upp.',
   'seo.app.shrink.title': 'Slop Shrink: komprimera video till 10 MB för Discord, gratis | Slopographic',
   'seo.app.shrink.description': 'Komprimera en video till en storleksgräns: 10 MB för Discord, 25 MB för e-post eller valfri storlek. Bithastigheten räknas fram ur längden. Inget laddas upp.',
+  'seo.app.audio.title': 'Slop Audio: gratis ljudredigerare och MP3-klippare | Slopographic',
+  'seo.app.audio.description': 'Klipp, trimma och sätt ihop MP3- och WAV-filer, tona dem, ändra hastighet och tonhöjd, ta bort brus och gör ringsignaler i webbläsaren. Inget laddas upp.',
   'seo.app.serials.title': 'Serial counter: räkna unika serienummer i foton | Slopographic',
   'seo.app.serials.description': 'Läs serienummer i en omgång foton och räkna varje unikt serienummer en gång, med en tabell över summor. Körs i webbläsaren och inget laddas upp.',
   'seo.app.qr.title': 'QR SLOP: QR-koder för länkar, wifi och kontakter | Slopographic',

@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.app.recorder.description': 'Bildschirm, einen Tab, Webcam oder Mikrofon aufnehmen, auch mit Webcam-Ecke. Zuschneiden, speichern als WebM, MP4 oder GIF. Nichts wird hochgeladen.',
   'seo.app.shrink.title': 'Slop Shrink: Video auf 10 MB komprimieren, kostenlos | Slopographic',
   'seo.app.shrink.description': 'Komprimieren Sie ein Video auf eine Größengrenze: 10 MB für Discord, 25 MB für E-Mail oder eine eigene. Kostenlos, ohne Upload, auf Ihrem Gerät.',
+  'seo.app.audio.title': 'Slop Audio: kostenloser Audioeditor und MP3-Schneider | Slopographic',
+  'seo.app.audio.description': 'MP3 und WAV schneiden und zusammenfügen, ein- und ausblenden, Tempo und Tonhöhe ändern, Rauschen entfernen und Klingeltöne erstellen. Nichts wird hochgeladen.',
   'seo.app.serials.title': 'Seriennummern-Zähler: eindeutige Nummern aus Fotos zählen | Slopographic',
   'seo.app.serials.description': 'Seriennummern aus einer Reihe von Fotos auslesen und jede eindeutige Nummer einmal zählen, mit einer Summentabelle. Läuft im Browser; nichts wird hochgeladen.',
   'seo.app.qr.title': 'QR SLOP: QR-Codes für Links, WLAN und Kontakte | Slopographic',

@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.appdesc.transcribe': '在此设备上将语音录音、MP3 或视频中的声音转为文字，然后保存为文本、Word 或字幕。',
   'ui.appdesc.recorder': '录制屏幕、窗口或标签页、摄像头或麦克风，或录制屏幕并在角落显示摄像头画面。可剪辑并保存为 WebM、MP4 或 GIF。',
   'ui.appdesc.shrink': '将视频压缩到符合大小限制：Discord 用 10 MB，邮件用 25 MB，或任意大小。码率根据时长计算，通过两遍处理以符合目标，全部在此设备上完成。',
+  'ui.appdesc.audio': '在此设备上剪切、修剪和拼接音频文件：淡入淡出、音量、速度与音调、均衡器和降噪，可保存为 MP3、WAV 或铃声。',
   'ui.appdesc.sorter': '逐张浏览一堆照片：对每张喜欢、不喜欢或添加标签，然后将最好的照片保存为 ZIP 或放入 Slop Drive。',
   'ui.appdesc.serials': '从一批照片中统计不重复的序列号：生成不重复序列号表、汇总表和 CSV 导出，全部在此设备上完成。',
   'ui.appdesc.qr': '为链接、Wi-Fi、联系人、日程等制作彩色二维码，可导出为 SVG 或 PNG，也可批量生成。',

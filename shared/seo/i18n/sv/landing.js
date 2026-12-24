@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.landing.recorder.description': 'Slop Recorder spelar in skärm, fönster eller flik, webbkamera och mikrofon i webbläsaren, med nedräkning, paus och trimning. Inget konto, ingen vattenstämpel.',
   'seo.landing.shrink.title': 'Gratis videokomprimering till exakt storlek | Slopographic',
   'seo.landing.shrink.description': 'Slop Shrink komprimerar en video till 8, 10, 25 eller 50 MB, eller din egen storlek, i webbläsaren, med två omgångar för att träffa rätt. Ingen registrering.',
+  'seo.landing.audio.title': 'Gratis MP3-klippare och ljudsammanfogare online | Slopographic',
+  'seo.landing.audio.description': 'Slop Audio klipper, trimmar och sätter ihop ljud i webbläsaren: toningar, volym, hastighet, tonhöjd, equalizer, brusreducering och ringsignaler i MP3 eller WAV.',
   'seo.landing.serials.title': 'Gratis räknare för serienummer från foton | Slopographic',
   'seo.landing.serials.description': 'Serial counter läser serienummer från en omgång foton på den här enheten, listar varje unikt serienummer en gång och summerar antalet. Inget laddas upp.',
   'seo.landing.qr.title': 'Gratis QR-kodgenerator med logotyp, Wi-Fi och vCard | QR SLOP',

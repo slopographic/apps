@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.app.recorder.description': 'Enregistrez votre écran, un onglet, votre webcam ou votre micro, ou l’écran avec la webcam dans un coin. Découpez, puis enregistrez en WebM, MP4 ou GIF.',
   'seo.app.shrink.title': 'Slop Shrink : compresser une vidéo à 10 Mo, gratuit | Slopographic',
   'seo.app.shrink.description': 'Compressez une vidéo sous une limite de taille : 10 Mo pour Discord, 25 Mo pour l’e-mail ou la vôtre. Gratuit, sans envoi, sur votre appareil.',
+  'seo.app.audio.title': 'Slop Audio : éditeur audio et coupeur MP3 gratuit | Slopographic',
+  'seo.app.audio.description': 'Coupez, rognez et assemblez des MP3 et WAV, ajoutez des fondus, changez la vitesse et la hauteur, supprimez le bruit et créez des sonneries. Rien n’est envoyé.',
   'seo.app.serials.title': 'Compteur de numéros de série : compter les séries sur photos | Slopographic',
   'seo.app.serials.description': 'Lisez les numéros de série d’un lot de photos et comptez chaque numéro unique une seule fois, avec un tableau des totaux. Rien n’est envoyé.',
   'seo.app.qr.title': 'QR SLOP : codes QR pour liens, Wi-Fi et contacts | Slopographic',

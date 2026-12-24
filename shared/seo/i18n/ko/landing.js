@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.recorder.description': 'Slop Recorder는 브라우저에서 화면, 창이나 탭, 웹캠, 마이크를 녹화합니다. 카운트다운, 일시 정지, 자르기를 지원합니다. 가입도 워터마크도 없습니다.',
   'seo.landing.shrink.title': '목표 크기로 압축하는 무료 동영상 압축기, 업로드 없음 | Slopographic',
   'seo.landing.shrink.description': 'Slop Shrink는 브라우저 안에서 동영상을 8, 10, 25, 50 MB 또는 임의의 크기에 맞게 압축하며, 두 번의 처리로 목표에 맞춥니다. 가입 없이, 워터마크 없이 사용할 수 있습니다.',
+  'seo.landing.audio.title': '무료 온라인 MP3 자르기·오디오 합치기, 업로드 없음 | Slopographic',
+  'seo.landing.audio.description': 'Slop Audio는 브라우저에서 오디오를 자르고, 다듬고, 이어 붙입니다. 페이드, 볼륨, 속도와 음높이, 이퀄라이저, 잡음 제거, 벨소리를 지원하며 MP3 또는 WAV로 저장합니다.',
   'seo.landing.serials.title': '사진에서 일련번호를 세는 무료 계수기 | Slopographic',
   'seo.landing.serials.description': '일련번호 계수기는 이 기기에서 사진 묶음의 일련번호를 읽고, 고유한 번호마다 한 번씩 목록을 만들며, 수량을 합산합니다. 아무것도 업로드되지 않습니다.',
   'seo.landing.qr.title': '로고, Wi-Fi, vCard를 갖춘 무료 QR 코드 생성기 | QR SLOP',

@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.appdesc.transcribe': 'Transformez un enregistrement vocal, un MP3 ou le son d’une vidéo en texte sur cet appareil, puis enregistrez-le en texte, Word ou sous-titres.',
   'ui.appdesc.recorder': 'Enregistrez votre écran, une fenêtre ou un onglet, votre webcam ou votre micro, ou l’écran avec la webcam dans un coin. Découpez-le et enregistrez en WebM, MP4 ou GIF.',
   'ui.appdesc.shrink': 'Réduisez une vidéo pour qu’elle tienne dans une limite de taille : 10 Mo pour Discord, 25 Mo pour l’e-mail, ou une taille libre. Le débit est calculé d’après la durée, avec deux passes pour tenir, sur cet appareil.',
+  'ui.appdesc.audio': 'Couper, rogner et assembler des fichiers audio sur cet appareil : fondus, volume, vitesse et hauteur, égaliseur et réduction de bruit, enregistrés en MP3, WAV ou sonnerie.',
   'ui.appdesc.sorter': 'Parcourez une pile de photos une à une : aimez, n’aimez pas ou étiquetez chacune, puis gardez les meilleures en ZIP ou dans Slop Drive.',
   'ui.appdesc.serials': 'Comptez les numéros de série uniques dans un lot de photos : un tableau des numéros uniques, un tableau des totaux et un export CSV, le tout sur cet appareil.',
   'ui.appdesc.qr': 'Créez des codes QR pour liens, Wi-Fi, contacts, événements et plus, en couleur, en SVG ou en PNG, ou par lots.',

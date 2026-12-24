@@ -71,6 +71,7 @@
     nodes: '<circle cx="12" cy="14" r="3"/><circle cx="36" cy="14" r="3"/><circle cx="24" cy="34" r="3"/><path d="M15 14h18M13 17l9 14M35 17l-9 14"/>',
     signature: '<rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 13l18 13 18-13"/><path d="M14 33c3-5 5-5 6-2s3 3 5-1 4-3 5 0 3 2 6-1"/>',
     transcribe: '<rect x="18" y="6" width="12" height="22" rx="6"/><path d="M12 22a12 12 0 0 0 24 0M24 34v6M17 40h14"/>',
+    audio: '<path d="M5 24h3M12 18v12M18 12v24M24 20v8M30 9v30M36 16v16M42 22v4"/><path d="M15 4h-4v40h4M33 4h4v40h-4"/>',
     recorder: '<rect x="5" y="9" width="38" height="26" rx="3"/><path d="M17 41h14M24 35v6"/><circle cx="24" cy="22" r="6"/>',
     shrink: '<rect x="16" y="18" width="16" height="12" rx="2"/><path d="M22 21v6l5-3z"/><path d="M6 6l8 8M14 7v7H7M42 6l-8 8M34 7v7h7M6 42l8-8M14 41v-7H7M42 42l-8-8M34 41v-7h7"/>',
     serials: '<path d="M8 10v28M13 10v28M17 10v28M23 10v28M27 10v28M33 10v28M38 10v28M42 10v28"/>',

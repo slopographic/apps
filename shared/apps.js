@@ -1,9 +1,7 @@
 /* The Slopographic app registry: the single source of truth for every app, game and experiment.
- * Used by the homepage, the cross-app "Send to…" menus (hub.js) and the status board.
- * Classic script: sets window.SLOP_APPS. Paths are relative to the site root.
- *   kind:    app | game | experiment
+ * Used by the homepage, the cross-app "Send to…" menus (hub.js) and the status board. Classic script: sets window.SLOP_APPS;
+ * paths are relative to the site root.  kind: app | game | experiment;  status: live | beta | building
  *   group:   business | creative (how the homepage groups apps; headings from GROUP_LABELS)
- *   status:  live | beta | building
  *   accepts: MIME patterns the app can open from Slop Drive (for "Send to…")
  *   weight:  1, or 2 for the apps most people come for: drawn larger on the homepage globe and listed first by the
  *            homepage finder when nothing is searched (home/globe/globe.js, home/browse.js) */
@@ -177,6 +175,8 @@
       features: ['Screen, window, tab, webcam, microphone, or screen with webcam in a corner', 'Countdown, pause and resume, and a live timer', 'Trim the start and end after recording', 'WebM, MP4 or GIF; save to Slop Drive or open in SlopCut'],
       icon: 'film', status: 'beta' }),
     A('shrink', 'app', 'Slop Shrink', 'shrink/', 'Shrink a video to fit Discord, email or any size limit. Nothing uploaded.', { title: 'Video compressor to a target size', group: 'creative', tool: true, accepts: ['video/*'], icon: 'film', status: 'beta', features: ['Goals for Discord (10 MB) and email (25 MB), or any size', 'The bitrate worked out from the length, two passes to fit', 'Picture size and frame rate picked for the goal, or your own', 'Fast on this browser\'s own encoder, the video engine for the rest', 'MP4 or WebM; save to Slop Drive or open in SlopCut'] }),
+    A('audio', 'app', 'Slop Audio', 'audio/', 'Cut, join and clean up audio, then save MP3 or WAV. Nothing uploaded.', { title: 'Audio editor and MP3 cutter', group: 'creative', tool: true, accepts: ['audio/*', 'video/mp4', 'video/webm', 'video/quicktime'],
+      features: ['A wave with zoom: select, cut, copy, paste, trim, delete or silence', 'Join files in order, with a gap or a crossfade, and move them', 'Fades, volume, normalise, speed and pitch, equaliser, reverse', 'Noise reduction that learns the hiss or hum', 'MP3, WAV, M4A and iPhone ringtones; Undo and Redo'], icon: 'spark', status: 'beta' }),
     A('signature', 'app', 'Slop Signature', 'signature/', 'An email signature for Gmail, Outlook or Apple Mail. Nothing uploaded.', { title: 'Email signature generator', group: 'business', tool: true,
       features: ['Name, title, company, phone, email, website, address and social links', 'Four templates, your colour and font, a logo or photo', 'Copy into Gmail, Outlook or Apple Mail, or download the HTML'],
       accepts: ['image/*'], icon: 'doc' }),
@@ -267,7 +267,7 @@
     expenses: ['Expenses'], invoices: ['Invoices'], notes: ['Notes'], paste: ['Paste'], effects: ['Motion Graphics'],
     img3d: ['Image to 3D'], sheetview: ['Spreadsheet Viewer'], hex: ['Hex Editor'], eml: ['Email Viewer'], checksum: ['Checksum'],
     diff: ['Compare'], nodes: ['Node Calculator'], serials: ['Serial Counter'], transcribe: ['Transcription'],
-    recorder: ['Screen Recorder'], shrink: ['Video Compressor'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'],
+    recorder: ['Screen Recorder'], shrink: ['Video Compressor'], audio: ['Audio Editor'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'],
     workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'],
     calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
     admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'],

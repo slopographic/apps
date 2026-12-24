@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.recorder.description': 'Slop Recorderは、画面、ウィンドウやタブ、ウェブカメラ、マイクをブラウザーで録画します。カウントダウン、一時停止、トリミングに対応しています。サインアップも透かしもありません。',
   'seo.landing.shrink.title': '目標サイズに圧縮できる無料の動画圧縮ツール、アップロードなし | Slopographic',
   'seo.landing.shrink.description': 'Slop Shrink は、ブラウザ内で動画を 8、10、25、50 MB、または任意のサイズに収まるよう圧縮します。2 回の処理で目標に合わせます。登録不要、透かしなし。',
+  'seo.landing.audio.title': '無料のMP3カッター・音声結合ツール、アップロード不要 | Slopographic',
+  'seo.landing.audio.description': 'Slop Audio はブラウザで音声を切り取り、トリムし、つなげます。フェード、音量、速度とピッチ、イコライザー、ノイズ除去、着信音に対応し、MP3 または WAV で保存できます。',
   'seo.landing.serials.title': '写真から数える無料のシリアル番号カウンター | Slopographic',
   'seo.landing.serials.description': 'シリアル番号カウンターは、この端末で一連の写真からシリアル番号を読み取り、一意のシリアルを1回ずつ数えて数量を合計します。アップロードはありません。',
   'seo.landing.qr.title': 'ロゴ、Wi-Fi、vCard付きの無料QRコード作成 | QR SLOP',

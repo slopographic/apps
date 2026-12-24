@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.appdesc.transcribe': 'Gör en röstinspelning, en MP3 eller ljudet i en video till text på den här enheten, och spara som text, Word eller undertexter.',
   'ui.appdesc.recorder': 'Spela in skärmen, ett fönster eller en flik, webbkameran eller mikrofonen, eller skärmen med webbkameran i ett hörn. Trimma och spara som WebM, MP4 eller GIF.',
   'ui.appdesc.shrink': 'Krymp en video så att den ryms inom en storleksgräns: 10 MB för Discord, 25 MB för e-post eller valfri storlek. Bithastigheten räknas fram ur längden, med två omgångar för att träffa rätt, på den här enheten.',
+  'ui.appdesc.audio': 'Klipp, trimma och sätt ihop ljudfiler på den här enheten: toningar, volym, hastighet och tonhöjd, equalizer och brusreducering, som MP3, WAV eller ringsignal.',
   'ui.appdesc.sorter': 'Svep genom en hög bilder en i taget: gilla, ogilla eller tagga varje bild och behåll de bästa som ZIP eller i Slop Drive.',
   'ui.appdesc.serials': 'Räkna unika serienummer i en mängd bilder: en tabell med unika serienummer, en tabell med summor och CSV-export, allt på den här enheten.',
   'ui.appdesc.qr': 'Skapa QR-koder för länkar, wifi, kontakter, händelser och mer, i färg, som SVG eller PNG, eller många på en gång.',

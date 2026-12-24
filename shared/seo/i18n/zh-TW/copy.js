@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.app.recorder.description': '錄製螢幕、分頁、網路攝影機或麥克風，也能在角落疊加網路攝影機的螢幕畫面。可剪輯，並儲存為 WebM、MP4 或 GIF。不會上傳。',
   'seo.app.shrink.title': 'Slop Shrink：將影片壓縮到 10 MB，免費 | Slopographic',
   'seo.app.shrink.description': '將影片壓縮到大小限制：Discord 用 10 MB，電子郵件用 25 MB，或自訂。免費，無需上傳，在您的裝置上完成。',
+  'seo.app.audio.title': 'Slop Audio：瀏覽器中的免費音訊編輯器與 MP3 剪輯工具 | Slopographic',
+  'seo.app.audio.description': '在瀏覽器中剪輯、修剪與合併 MP3 和 WAV 檔案，加入淡入淡出、變更速度與音高、去除雜訊並製作鈴聲。不會上傳任何內容。',
   'seo.app.serials.title': '序號計數器：從照片計算不重複的序號 | Slopographic',
   'seo.app.serials.description': '從一批照片讀取序號，並將每個不重複的序號只計算一次，附總數表格。在瀏覽器中執行，不會上傳任何檔案。',
   'seo.app.qr.title': 'QR SLOP：連結、Wi-Fi 與聯絡人的 QR Code | Slopographic',

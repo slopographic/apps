@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.appdesc.transcribe': '在此裝置上將語音錄音、MP3 或影片的聲音轉為文字，然後儲存為文字、Word 或字幕。',
   'ui.appdesc.recorder': '錄製您的螢幕、視窗或分頁、網路攝影機或麥克風，或是角落帶有網路攝影機畫面的螢幕。可修剪，並儲存為 WebM、MP4 或 GIF。',
   'ui.appdesc.shrink': '將影片壓縮到符合大小限制：Discord 用 10 MB，電子郵件用 25 MB，或任意大小。位元速率依長度計算，透過兩遍處理以符合目標，全部在此裝置上完成。',
+  'ui.appdesc.audio': '在此裝置上剪輯、修剪與合併音訊檔案：淡入淡出、音量、速度與音高、等化器與降噪，可儲存為 MP3、WAV 或鈴聲。',
   'ui.appdesc.sorter': '一次滑過一疊照片：為每一張標示喜歡、不喜歡或加上標籤，然後將最好的照片儲存為 ZIP 或放入 Slop Drive。',
   'ui.appdesc.serials': '從一批照片中計算不重複的序號：不重複序號表、總計表與 CSV 匯出，全部在此裝置上完成。',
   'ui.appdesc.qr': '為連結、Wi-Fi、聯絡人、活動等製作 QR 碼，可上色、以 SVG 或 PNG 輸出，或批次製作。',
