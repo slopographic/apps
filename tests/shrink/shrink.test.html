@@ -58,7 +58,7 @@ describe('Slop Shrink: the page', () => {
     const f = q('#sk-custom');
     f.value = '7.5'; f.dispatchEvent(new (W().Event)('input', { bubbles: true })); f.dispatchEvent(new (W().Event)('change', { bubbles: true }));
     expect(q('#sk-run').textContent).toBe('Shrink to 7.5 MB');
-    q('#sk-run').focus();
+    SKT.D().activeElement.blur();   // in the field, Ctrl+Z is the field's own undo
     key('z', { ctrlKey: true });
     expect(S().settings.get().target).toBe('custom');
     expect(S().settings.get().custom).toBe(15);

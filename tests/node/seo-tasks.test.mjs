@@ -6,7 +6,7 @@
 //   shared/seo/tasks/documents.mjs, shared/seo/tasks/documents-2.mjs, shared/seo/tasks/documents-3.mjs, shared/seo/tasks/documents-4.mjs, shared/seo/tasks/business.mjs, shared/seo/tasks/business-2.mjs,
 //   shared/seo/tasks/business-3.mjs, shared/seo/tasks/everyday.mjs, shared/seo/tasks/everyday-2.mjs, shared/seo/tasks/threed.mjs,
 //   shared/seo/tasks/finance.mjs, shared/seo/tasks/raw.mjs
-//   shared/seo/tasks/recorder.mjs
+//   shared/seo/tasks/recorder.mjs, shared/seo/tasks/shrink.mjs
 // Covers: shared/seo/tasks/colors.mjs
 // Covers: shared/seo/tasks/fontcreator.mjs
 // Covers: shared/seo/tasks/filemaker.mjs

@@ -52,7 +52,8 @@
     const st = A().state(), it = st.item, s = S.settings.get(), goal = W.goal(s);
     if (st.busy) return [{ id: 'sk-cancel', label: t('menu.cancel'), primary: true, title: t('shrink.run.cancel_tip'), run: () => A().cancel() }];
     const todo = st.items.filter((x) => !A().fresh(x)), p = it ? A().planFor(it) : null;
-    const go = { id: 'sk-run', label: todo.length > 1 ? t('shrink.run.go_all', { n: todo.length, size: goal }) : it && it.result ? t('shrink.run.again', { size: goal }) : t('shrink.run.go', { size: goal }),
+    const other = todo.length > 1 || (todo.length === 1 && todo[0] !== it);   // Shrink makes the others, not this one
+    const go = { id: 'sk-run', label: other ? t('shrink.run.go_all', { n: todo.length, size: goal }) : it && it.result ? t('shrink.run.again', { size: goal }) : t('shrink.run.go', { size: goal }),
       primary: true, title: t('shrink.run.tip'), disabled: !it || (todo.length <= 1 && p && !p.ok && !it.info.needsProbe), run: () => A().run() };
     if (it && A().fresh(it)) {
       const dl = { id: 'sk-download', label: t('shrink.act.download'), primary: true, run: () => A().download() };

@@ -4524,6 +4524,7 @@ Covers: shared/seo/i18n/en/task-finance.js
 Covers: shared/seo/i18n/en/task-fontcreator.js
 Covers: shared/seo/i18n/en/task-raw.js
 Covers: shared/seo/i18n/en/task-recorder.js
+Covers: shared/seo/i18n/en/task-shrink.js
 Covers: shared/seo/i18n/en/task-threed.js
 Covers: shared/seo/i18n/en/ui.js
 Covers: shared/seo/i18n/es/about-a.js
@@ -5265,6 +5266,7 @@ Covers: shared/seo/i18n/sv/task-finance.js
 Covers: shared/seo/i18n/sv/task-fontcreator.js
 Covers: shared/seo/i18n/sv/task-raw.js
 Covers: shared/seo/i18n/sv/task-recorder.js
+Covers: shared/seo/i18n/sv/task-shrink.js
 Covers: shared/seo/i18n/sv/task-threed.js
 Covers: shared/seo/i18n/sv/ui.js
 Covers: shared/seo/i18n/tr/about-a.js

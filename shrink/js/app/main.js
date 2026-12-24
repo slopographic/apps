@@ -28,7 +28,7 @@
   function paint() {
     if (S.layout) S.layout.paint();
     S.view.result(st.item, !!(st.item && st.item.result && !fresh(st.item)));
-    if (bar) bar.setActions(actions());
+    if (bar && bar.busy !== st.busy) { bar.busy = st.busy; bar.setActions(actions()); }   // the header's buttons, only when they change
   }
   function actions() {
     return [
@@ -79,7 +79,7 @@
     const code = e && e.code;
     if (code === 'too_small') { const p = e.plan; return t('shrink.plan.too_small', { goal: W.size(p.target), len: W.len(p.duration), min: W.size(p.minBytes) }); }
     if (code === 'unreadable') return t('shrink.err.unreadable', { name: it.name });
-    if (code && /^browser_/.test(code)) return t('shrink.err.browser_only');
+    if (code && /^(browser_|no_)/.test(code)) return t('shrink.err.browser_only');   // this browser's codecs, asked for by name, cannot
     if (e instanceof RangeError || /memory|allocation/i.test(String(e && e.message))) return t('shrink.err.memory');
     return t('shrink.err.failed', { name: it.name, why: (e && e.message) || String(e) });
   }
@@ -161,7 +161,7 @@
       sample: { label: 'shrink.drop.sample', files: async () => [await S.sample.make()] } });
     const preset = new URLSearchParams(g.location.search).get('goal');   // a task page's link (?goal=25)
     if (preset && S.plan.PRESETS.some(([k]) => k === preset)) S.settings.set({ target: preset });
-    W.on(() => { bar.setSubtitle(t('shrink.app.subtitle')); S.settings.redraw(); if (st.item) S.view.show(st.item); paint(); });
+    W.on(() => { bar.setSubtitle(t('shrink.app.subtitle')); bar.setActions(actions()); S.settings.redraw(); if (st.item) S.view.show(st.item); paint(); });
     paint();
     if (g.SlopHub) g.SlopHub.register('shrink');
     g.SlopIntake.launch({ to: 'shrink' });
