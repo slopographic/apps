@@ -21,4 +21,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.sheets.sort_col': 'Sortera kolumn {col}',
   'ui.sheets.filter_col': 'Filtrera kolumn {col}',
   'ui.sheets.col_filtered': 'Kolumn {col} är filtrerad',
+  'ui.sheets.sorted_asc': 'Sorterad efter kolumn {col} (A till Ö)',
+  'ui.sheets.sorted_desc': 'Sorterad efter kolumn {col} (Ö till A)',
+  'ui.sheets.no_match': 'Inga rader matchar filtren.',
 });

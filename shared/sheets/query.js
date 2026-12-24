@@ -102,8 +102,11 @@ export function distinctValues(sheet, col, head = 0) {
     .sort((a, b) => (a.text === '' ? 1 : b.text === '' ? -1 : a.text.localeCompare(b.text, undefined, { numeric: true, sensitivity: 'base' })));
 }
 
-/** "Sorted by column B, largest first" style text for the status line. */
+/** "Sorted by column B (A to Z)" for the status line, in the page's language (shared/i18n/ui/<code>/sheets.js); English
+ * where SlopI18n is not loaded (Node). */
 export function describeSort(sort, colName) {
   if (!sort) return '';
-  return `Sorted by column ${colName(sort.col)} (${sort.dir < 0 ? 'Z to A' : 'A to Z'})`;
+  const key = sort.dir < 0 ? 'ui.sheets.sorted_desc' : 'ui.sheets.sorted_asc', col = colName(sort.col), I = globalThis.SlopI18n;
+  if (I && (!I.has || I.has(key))) return I.t(key, { col });
+  return `Sorted by column ${col} (${sort.dir < 0 ? 'Z to A' : 'A to Z'})`;   // i18n-ignore: English fallback
 }
