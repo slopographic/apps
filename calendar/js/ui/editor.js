@@ -50,7 +50,7 @@
       select('evTz', zoneChoices(f.tz, zone).map((z) => ({ v: z, label: z })), f.tz, t('calendar.views.ed.zone')),
       note,
       el('div', { class: 'ev-row' }, select('evKind', [{ v: 'event', label: t('calendar.views.kind.event') }, { v: 'call', label: t('calendar.views.kind.call') }, { v: 'meeting', label: t('calendar.views.kind.meeting') }], f.kind, t('calendar.views.ed.kind')),
-        select('evColor', g.SlopEvents.COLORS.map((c) => ({ v: c, label: c })), f.color, t('calendar.views.ed.colour'))),
+        select('evColor', g.SlopEvents.COLORS.map((c) => ({ v: c, label: t('calendar.views.ed.colour_' + c) })), f.color, t('calendar.views.ed.colour'))),
       select('evCustomer', [{ v: '', label: t('calendar.views.ed.no_customer') }, ...customers.map((c) => ({ v: c.id, label: c.name }))], f.customerId, t('calendar.views.ed.customer')),
       el('div', { class: 'ev-row' }, select('evRepeat', [{ v: 'none', label: t('calendar.views.ed.r_none') }, { v: 'daily', label: t('calendar.views.ed.r_daily') }, { v: 'weekly', label: t('calendar.views.ed.r_weekly') }, { v: 'monthly', label: t('calendar.views.ed.r_monthly') }, { v: 'yearly', label: t('calendar.views.ed.r_yearly') }], f.freq, t('calendar.views.ed.repeat')),
         input('evUntil', 'date', f.until, t('calendar.views.ed.until'))),
@@ -71,7 +71,7 @@
     const titleInput = body.querySelector('#evTitle');
     body.querySelector('#evCustomer').addEventListener('change', () => {
       const c = customers.find((x) => x.id === body.querySelector('#evCustomer').value);
-      if (c && !titleInput.value.trim()) titleInput.value = `${f.kind === 'meeting' ? 'Meeting' : 'Call'} ${c.name}`;
+      if (c && !titleInput.value.trim()) titleInput.value = t(f.kind === 'meeting' ? 'calendar.views.ed.meeting_title' : 'calendar.views.ed.call_title', { name: c.name });
       refresh();
     });
     body.querySelector('#evNotes').value = f.notes || '';

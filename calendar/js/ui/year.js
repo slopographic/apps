@@ -5,6 +5,7 @@
   const T = g.SlopTime, UI = g.SlopUI, el = UI.el;
   const NS = (g.SlopCal = g.SlopCal || {});
   const pad = (n) => String(n).padStart(2, '0');
+  const tr = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
 
   /** The days of the year (YYYY-MM-DD, viewer zone) on which some item falls. */
   function busyDays(items, zone, first, last) {
@@ -36,7 +37,8 @@
     const days = Array.from({ length: count }, (_, i) => {
       const day = `${y}-${pad(m)}-${pad(i + 1)}`;
       const has = busy.has(day);
-      const label = T.dayText(day, locale, { weekday: 'long', day: 'numeric', month: 'long' }) + (has ? ', has events' : '');
+      const name = T.dayText(day, locale, { weekday: 'long', day: 'numeric', month: 'long' });
+      const label = has ? tr('calendar.views.has_events', { day: name }) : name;
       return el('button', { type: 'button', class: `yr-d${day === today ? ' is-today' : ''}${has ? ' has-dot' : ''}`, 'data-day': day,
         'aria-label': label, title: label, onclick: () => ctx.openMonth(day) }, String(i + 1));
     });
