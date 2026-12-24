@@ -33,9 +33,9 @@
     return lay;
   }
   SV.textLayout = textLayout;
-  SV.clearTextCache = function () { textCache.clear(); flatCache.clear(); };
+  SV.clearTextCache = function () { textCache.clear(); flatCache.clear(); SV.renderGen = (SV.renderGen || 0) + 1; };   // and the render keys (core/render.js): text is laid out again
   function localBox(o) {
-    if (o.type === 'text') return textLayout(o).box;
+    if (o.type === 'text') return o.onPath ? SV.textPath.box(o, textLayout(o).asc) : textLayout(o).box;   // on a path: its bounds (core/textpath.js)
     if (o.type === 'image' || o.type === 'rect') return { x: o.x, y: o.y, w: o.w, h: o.h };
     return G.subsBBox(localSubs(o));
   }
@@ -77,7 +77,7 @@
   SV.selBBox = selBBox;
   var flatCache = new Map();
   function flatPolys(o) {
-    var sig = JSON.stringify([o.type, o.subpaths, o.x, o.y, o.w, o.h, o.rx, o.rc, o.cx, o.cy, o.r, o.r1, o.r2, o.sides, o.points, o.m, o.text, o.font]);
+    var sig = JSON.stringify([o.type, o.subpaths, o.x, o.y, o.w, o.h, o.rx, o.rc, o.cx, o.cy, o.r, o.r1, o.r2, o.sides, o.points, o.m, o.text, o.font, o.onPath]);
     var c = flatCache.get(o.id);
     if (c && c.sig === sig) return c.polys;
     var polys = G.flatten(docSubs(o), 0.7);

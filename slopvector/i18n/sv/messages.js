@@ -74,4 +74,5 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'vector.io.noun': 'en SVG eller en bild',
   'vector.io.not_opened': 'kunde inte öppnas',
   'vector.io.not_placed': 'kunde inte placeras',
+  'vector.msg.select_text_and_path': 'Markera en text och en bana eller form att placera den längs',
 });

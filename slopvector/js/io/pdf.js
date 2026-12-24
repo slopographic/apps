@@ -140,6 +140,13 @@
         var mode = fc && stroke ? 2 : stroke ? 1 : 0;
         if (stroke) strokeSetup();
         if (!fc && !stroke) { content.push('Q'); return; }
+        if (o.onPath) { // PDF has no text on a path: each glyph placed and turned along it (core/textpath.js)
+          SV.textPath.glyphs(o, function (ch) { return pdfTextWidth(toWinAnsi(ch), f.size, fr.pf) + lay.tr; }).forEach(function (gl) {
+            var c = Math.cos(gl.a), sn = Math.sin(gl.a);
+            content.push('BT /' + fr.res + ' ' + fmt(f.size) + ' Tf ' + mode + ' Tr ' + [c, sn, sn, -c, gl.x, gl.y].map(fmt).join(' ') + ' Tm ' + pdfStr(toWinAnsi(gl.ch)) + ' Tj ET');
+          });
+          content.push('Q'); return;
+        }
         lay.lines.forEach(function (ln, i) {
           var enc = toWinAnsi(ln), w = pdfTextWidth(enc, f.size, fr.pf) + lay.tr * enc.length;
           var x = f.align === 'center' ? o.x - w / 2 : f.align === 'right' ? o.x - w : o.x, y = o.y + i * lay.L;

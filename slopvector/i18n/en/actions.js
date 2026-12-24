@@ -92,4 +92,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'vector.act.help_shortcuts': 'Keyboard Shortcuts',
   'vector.act.help_about': 'About SlopVector',
   'vector.act.help_commands': 'Search Commands…',
+  'vector.act.type_on_path': 'Put on Path',
+  'vector.act.type_release_path': 'Release from Path',
+  'vector.act.type_path_start': 'Start on the Path…',
 });

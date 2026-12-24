@@ -119,7 +119,7 @@
     'shared/ui/sheet.js', 'shared/ui/menubutton.js', 'shared/frame/panel.js', 'slopvector/js/geom/math.js', 'slopvector/js/geom/bezier.js', 'slopvector/js/geom/pathdata.js',
     'slopvector/js/geom/hit.js', 'slopvector/js/geom/fit.js', 'slopvector/js/geom/boolean.js',
     'slopvector/js/geom/slopify.js', 'slopvector/js/core/state.js', 'slopvector/js/core/tree.js',
-    'slopvector/js/core/clipmask.js', 'slopvector/js/core/objects.js', 'slopvector/js/core/corners.js',
+    'slopvector/js/core/clipmask.js', 'slopvector/js/core/objects.js', 'slopvector/js/core/textpath.js', 'slopvector/js/core/corners.js',
     'slopvector/js/core/svgout.js', 'slopvector/js/core/render.js', 'slopvector/js/core/zoom.js',
     'slopvector/js/core/overlay.js', 'slopvector/js/core/history.js', 'slopvector/js/core/hittest.js',
     'slopvector/js/tools/meta.js', 'slopvector/js/tools/pointer.js', 'slopvector/js/tools/select.js',

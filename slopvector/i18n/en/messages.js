@@ -74,4 +74,5 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'vector.io.noun': 'an SVG or a picture',
   'vector.io.not_opened': 'could not be opened',
   'vector.io.not_placed': 'could not be placed',
+  'vector.msg.select_text_and_path': 'Select one text and one path or shape to put it on',
 });
