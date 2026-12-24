@@ -75,4 +75,9 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'colors.io.capped': '{name} {n} renge sahip: palet ilk {max} rengi tutar',
   'colors.app.pal_cleared': 'Palet temizlendi',
   'colors.app.pal_replaced': 'Palet artık {name}',
+  'colors.io.no_colours': 'Dosyada hiç renk bulunamadı',
+  'colors.io.bad_json': 'Bu geçerli bir JSON değil',
+  'colors.io.not_gpl': 'Bu bir GIMP paleti değil (ilk satır "GIMP Palette" değil)',
+  'colors.io.not_ase': 'Bu bir Adobe Swatch Exchange dosyası değil ("ASEF" ile başlamıyor)',
+  'colors.io.cut_short': 'Dosya yarım kalmış',
 });

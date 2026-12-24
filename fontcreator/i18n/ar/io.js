@@ -138,4 +138,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'fontcreator.sheet.empty_n#few': '({n} خانات كانت فارغة)',
   'fontcreator.sheet.empty_n#many': '({n} خانةً كانت فارغة)',
   'fontcreator.sheet.all_empty': 'كانت كل الخانات فارغة: اكتب بقلم أغمق',
+  'fontcreator.io.unreadable': 'تعذّرت قراءة {name} كخط: ربما الملف تالف',
+  'fontcreator.store.not_kept': 'هذا المتصفح لم يحتفظ بالخط، لذلك قد يختفي بعد إعادة التحميل. نزّل المشروع للاحتفاظ به.',
 });

@@ -87,4 +87,6 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'fontcreator.sheet.empty_n': '({n} Felder waren leer)',
   'fontcreator.sheet.empty_n#one': '({n} Feld war leer)',
   'fontcreator.sheet.all_empty': 'Alle Felder waren leer: mit einem dunkleren Stift schreiben',
+  'fontcreator.io.unreadable': '{name} konnte nicht als Schriftart gelesen werden: Die Datei ist vielleicht beschädigt',
+  'fontcreator.store.not_kept': 'Dieser Browser hat die Schriftart nicht gespeichert, sie kann nach einem Neuladen weg sein. Lade das Projekt herunter, um es zu behalten.',
 });

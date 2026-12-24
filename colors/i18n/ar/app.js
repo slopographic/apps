@@ -74,4 +74,9 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'colors.io.capped': '{name} يحتوي على {n} لونًا: تحتفظ اللوحة بأول {max}',
   'colors.app.pal_cleared': 'تم مسح اللوحة',
   'colors.app.pal_replaced': 'اللوحة الآن هي {name}',
+  'colors.io.no_colours': 'لم يُعثر على أي ألوان في الملف',
+  'colors.io.bad_json': 'هذا ليس JSON صالحًا',
+  'colors.io.not_gpl': 'هذه ليست لوحة ألوان GIMP (السطر الأول ليس "GIMP Palette")',
+  'colors.io.not_ase': 'هذا ليس ملف Adobe Swatch Exchange (لا يبدأ بـ "ASEF")',
+  'colors.io.cut_short': 'الملف مقطوع',
 });

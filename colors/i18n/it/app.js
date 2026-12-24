@@ -75,4 +75,9 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'colors.io.capped': '{name} ha {n} colori: la tavolozza conserva i primi {max}',
   'colors.app.pal_cleared': 'Tavolozza svuotata',
   'colors.app.pal_replaced': 'La tavolozza è ora {name}',
+  'colors.io.no_colours': 'Nel file non sono stati trovati colori',
+  'colors.io.bad_json': 'Questo non è un JSON valido',
+  'colors.io.not_gpl': 'Questa non è una tavolozza GIMP (la prima riga non è "GIMP Palette")',
+  'colors.io.not_ase': 'Questo non è un file Adobe Swatch Exchange (non inizia con "ASEF")',
+  'colors.io.cut_short': 'Il file è troncato',
 });

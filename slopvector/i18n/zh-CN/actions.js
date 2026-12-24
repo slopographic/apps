@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'vector.act.help_shortcuts': '键盘快捷键',
   'vector.act.help_about': '关于 SlopVector',
   'vector.act.help_commands': '搜索命令…',
+  'vector.act.type_on_path': '放到路径上',
+  'vector.act.type_release_path': '从路径上释放',
+  'vector.act.type_path_start': '在路径上开始…',
+  'vector.act.object_trace': '图像描摹…',
 });

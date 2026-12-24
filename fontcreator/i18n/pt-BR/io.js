@@ -87,4 +87,6 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'fontcreator.sheet.empty_n': '({n} caixas estavam vazias)',
   'fontcreator.sheet.empty_n#one': '({n} caixa estava vazia)',
   'fontcreator.sheet.all_empty': 'Todas as caixas estavam vazias: escreva com uma caneta mais escura',
+  'fontcreator.io.unreadable': '{name} não pôde ser lido como fonte: o arquivo pode estar danificado',
+  'fontcreator.store.not_kept': 'Este navegador não guardou a fonte e ela pode sumir após recarregar. Baixe o projeto para mantê-la.',
 });

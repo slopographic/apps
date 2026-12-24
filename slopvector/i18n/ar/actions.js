@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'vector.act.help_shortcuts': "اختصارات لوحة المفاتيح",
   'vector.act.help_about': "حول SlopVector",
   'vector.act.help_commands': "بحث في الأوامر…",
+  'vector.act.type_on_path': "وضع على المسار",
+  'vector.act.type_release_path': "إزالة من المسار",
+  'vector.act.type_path_start': "البدء على المسار…",
+  'vector.act.object_trace': "تتبّع الصورة…",
 });

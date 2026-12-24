@@ -78,4 +78,5 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'vector.config.replace': '要用“{name}”替换当前打开的文档吗？',
   'vector.config.kept': '已保留当前打开的文档',
   'vector.dlg.replace_unsaved': '当前打开的文档有未保存的更改。仍要替换吗？',
+  'vector.dlg.path_start': '文字开始的位置，占路径长度的百分比（0 到 100）',
 });

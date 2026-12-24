@@ -75,4 +75,9 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'colors.io.capped': 'В {name} {n} цветов: в палитре останутся первые {max}',
   'colors.app.pal_cleared': 'Палитра очищена',
   'colors.app.pal_replaced': 'Теперь палитра — {name}',
+  'colors.io.no_colours': 'В файле не найдено ни одного цвета',
+  'colors.io.bad_json': 'Это не корректный JSON',
+  'colors.io.not_gpl': 'Это не палитра GIMP (первая строка не "GIMP Palette")',
+  'colors.io.not_ase': 'Это не файл Adobe Swatch Exchange (в начале нет "ASEF")',
+  'colors.io.cut_short': 'Файл обрезан',
 });

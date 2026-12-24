@@ -75,4 +75,9 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'colors.io.capped': '{name}에는 색이 {n}개 있습니다. 팔레트에는 처음 {max}개만 남깁니다',
   'colors.app.pal_cleared': '팔레트를 비웠습니다',
   'colors.app.pal_replaced': '팔레트가 이제 {name}입니다',
+  'colors.io.no_colours': '파일에서 색을 찾지 못했습니다',
+  'colors.io.bad_json': '올바른 JSON이 아닙니다',
+  'colors.io.not_gpl': 'GIMP 팔레트가 아닙니다(첫 줄이 "GIMP Palette"가 아닙니다)',
+  'colors.io.not_ase': 'Adobe Swatch Exchange 파일이 아닙니다(시작 부분에 "ASEF"가 없습니다)',
+  'colors.io.cut_short': '파일이 잘려 있습니다',
 });

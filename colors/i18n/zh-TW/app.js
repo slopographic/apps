@@ -74,4 +74,9 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'colors.io.capped': '{name} 有 {n} 個顏色：調色板保留前 {max} 個',
   'colors.app.pal_cleared': '已清除調色板',
   'colors.app.pal_replaced': '調色板現在是 {name}',
+  'colors.io.no_colours': '檔案中找不到任何色彩',
+  'colors.io.bad_json': '不是有效的 JSON',
+  'colors.io.not_gpl': '這不是 GIMP 色盤（第一行不是 "GIMP Palette"）',
+  'colors.io.not_ase': '這不是 Adobe Swatch Exchange 檔案（開頭沒有 "ASEF"）',
+  'colors.io.cut_short': '檔案被截斷了',
 });

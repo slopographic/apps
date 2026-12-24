@@ -78,4 +78,5 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'vector.config.replace': "هل تستبدل المستند المفتوح بـ «{name}»؟",
   'vector.config.kept': "تم الاحتفاظ بالمستند المفتوح",
   'vector.dlg.replace_unsaved': 'يحتوي المستند المفتوح على تغييرات غير محفوظة. هل تريد استبداله على أي حال؟',
+  'vector.dlg.path_start': 'أين يبدأ النص، كنسبة مئوية من طول المسار (من 0 إلى 100)',
 });

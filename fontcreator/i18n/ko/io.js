@@ -80,4 +80,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'fontcreator.sheet.read_n': '글리프 {n}개를 읽었습니다',
   'fontcreator.sheet.empty_n': '({n}개 칸이 비어 있었습니다)',
   'fontcreator.sheet.all_empty': '모든 칸이 비어 있습니다: 더 진한 펜으로 쓰세요',
+  'fontcreator.io.unreadable': '{name}을(를) 글꼴로 읽을 수 없습니다. 파일이 손상되었을 수 있습니다',
+  'fontcreator.store.not_kept': '이 브라우저는 글꼴을 보관하지 않아서 새로 고침하면 사라질 수 있습니다. 보관하려면 프로젝트를 다운로드하세요.',
 });

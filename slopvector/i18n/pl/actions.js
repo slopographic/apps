@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'vector.act.help_shortcuts': 'Skróty klawiszowe',
   'vector.act.help_about': 'Informacje o SlopVector',
   'vector.act.help_commands': 'Szukaj poleceń…',
+  'vector.act.type_on_path': 'Umieść na ścieżce',
+  'vector.act.type_release_path': 'Zdejmij ze ścieżki',
+  'vector.act.type_path_start': 'Zacznij na ścieżce…',
+  'vector.act.object_trace': 'Śledzenie obrazu…',
 });
