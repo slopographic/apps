@@ -23,6 +23,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'pdf.cmd.edit_objects': '페이지 개체 편집 (이미지, 그림)',
   'pdf.cmd.edit_find': '문서에서 찾기…',
   'pdf.cmd.edit_select_all': '모든 페이지 선택',
+  'pdf.cmd.edit_select_all_page': '페이지의 모든 항목 선택',
   'pdf.cmd.edit_copy': '주석 복사',
   'pdf.cmd.edit_paste': '주석 붙여넣기',
   'pdf.cmd.edit_escape': '뒤로 / 선택 해제',
