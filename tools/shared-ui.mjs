@@ -25,8 +25,11 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const BASELINE = 'tools/shared-ui-baseline.json';
 const SKIP = /^(shared|shell|vendor|tests|tools|brand|mobile|desktop|home|apps|all-tools|best|compare|how-it-works|privacy|slop-365|creative-slop-pro|photoslop\/classic)\/|(^|\/)(i18n|getting-started|about|node_modules)\/|\.min\.js$/;
+/** A page of a built site's language copy (sv/pdf/index.html beside pdf/index.html, made by the white-label build): its
+ * original is read, so the copy is not. */
+export const isLangCopy = (f, has = (x) => existsSync(path.join(ROOT, x))) => { const m = /^[a-z]{2}(?:-[A-Z]{2})?\/(.+\/.+)$/.exec(f); return !!m && has(m[1]); };
 /** Files rule 8 reads: the apps' own scripts and pages (a page at the root is a landing page). */
-export const inScope = (f) => /\.(m?js|html)$/.test(f) && f.includes('/') && !SKIP.test(f);
+export const inScope = (f, has) => /\.(m?js|html)$/.test(f) && f.includes('/') && !SKIP.test(f) && !isLangCopy(f, has);
 
 const DIALOG = /(?<![\w$.])(?:(?:window|globalThis|self)\.)?(alert|confirm|prompt)\s*\(/;
 // P4 passes in an app that mounts SlopTabs (or whose page loads it, or shared/biz/router.js, which mounts it), and in a
@@ -126,7 +129,7 @@ function main(argv) {
   }
   const baseline = loadBaseline(), appText = appTexts(files);
   let n = 0;
-  for (const f of files.filter(inScope)) {
+  for (const f of files.filter((x) => inScope(x))) {
     const text = readRepo(f);
     if (text == null) continue;
     for (const p of overBaseline(f, sharedUiProblems(f, text, { appText }), baseline)) { console.error(message(f, p)); n++; }

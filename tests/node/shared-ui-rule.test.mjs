@@ -18,6 +18,10 @@ const one = (text, f = 'app/js/x.js', o) => ids(f, text, o);
 
 test('scope: the apps\' own scripts and pages; not shared code, tests, tools, legacy, tables or landing pages', () => {
   for (const f of ['pdf/js/find/replace-ui.js', 'remix/index.html', 'x/y.mjs', 'photoslop/js/ui/chrome.js']) assert.ok(inScope(f), f);
+  // a built site's language copy is read through its original, and only when the original is there
+  const has = (x) => x === 'remix/index.html';
+  assert.equal(inScope('sv/remix/index.html', has), false); assert.equal(inScope('en/remix/index.html', has), false);
+  assert.equal(inScope('sv/other/index.html', has), true); assert.equal(inScope('qr/index.html', has), true);
   for (const f of ['shared/slopui.js', 'shell/shell.js', 'vendor/a/b.js', 'tests/pdf/a.js', 'tools/x.mjs', 'photoslop/classic/js/a.js',
     'pdf/i18n/en/app.js', 'pdf/getting-started/index.html', 'todo/about/index.html', 'best/free-pdf/index.html', 'index.html',
     'pdf/js/a.min.js', 'pdf/css/a.css']) assert.ok(!inScope(f), f);
