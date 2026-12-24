@@ -203,6 +203,30 @@ scale 1, so it moves, scales and rotates with the clip (keyframed masks are not 
   `tests/slopcut/slopedit.spec-mask.js` (a mask changes the frame pixels, feather and expansion pixels, one undo step per
   change, saved with the project, the inspector section, the draw tool and the corner-handle drag, all through pointer events).
 
+## Freeze frame, reverse, green screen and voiceover
+
+- **Freeze frame** (`js/ui/freeze.js`, `clip.freeze`, Clip menu and the clip menu): the selected video clip's own frame at the
+  playhead (frame-exact through `media/frames.js`, at the source's size) becomes a PNG in the bin; `SE.place.freeze`
+  (`js/core/place.js`, pure) splits the clip and its sound there, moves everything from the playhead on right by 2 s
+  (`SE.freeze.DUR`) and puts a still with the clip's look (transform, crop, colour, mask, key) in the gap. One undo step.
+- **Reverse clip** (`js/ui/reverse.js`, `clip.reverse`): the clip alone (and its linked sound), at its speed and without its
+  look, is rendered backwards by `SE.encode.run({ project, reverse: true })` into "<name> (reversed).mp4" in the bin (the
+  frames are read forward a second at a time and written last first; the sound's samples are flipped), with progress and
+  Cancel; the clip and its sound then play it from 0 at speed 1. Needs WebCodecs.
+- **Green screen** (`clip.key = { color, threshold, softness, spill }`, `js/core/chroma.js`, pure; Inspector ▸ Green screen
+  in `js/ui/insp-key.js`): the distance in Cb/Cr to the key colour becomes alpha with a smoothstep (softness), and the key's
+  main channel is pulled down to the larger of the others (spill). `render/grade.js` does it in the WebGL pass before the
+  grade; without WebGL a Canvas2D pixel pass at up to 640 px. Preview and export share the compositor. Pick from the monitor
+  shows the clip unkeyed (`SE.chroma.bypass`) and takes the colour of the next press on the monitor. Reset all clears it.
+- **Record voiceover** (`js/ui/voiceover.js`, `tl.voiceover`, Sequence menu): a SlopUI dialog with the microphone list, a
+  level meter and "Mute the timeline while recording" (`SE.player.mute`); Record counts 3-2-1, plays the timeline from the
+  playhead and records the microphone (MediaRecorder, echo cancellation on); Stop, then Keep (the bin, and the first free
+  audio track at the start time: `SE.place.freeTrack`, one undo step) or Retake. A refused microphone is a toast. It asks
+  for the microphone itself (getUserMedia) rather than loading Slop Recorder's capture.js, which brings the screen and
+  webcam parts with it.
+- Tests: `tests/node/slopcut-place.test.mjs`, `tests/node/slopcut-chroma.test.mjs`, `tests/slopcut/tools.test.html`
+  (`freeze.spec.js`, `chroma.spec.js`, `voiceover.spec.js`: a WebAudio tone in place of the microphone).
+
 ## Tests
 `node tests/run.mjs slopcut` runs the Slop Cut pages and the node files. `tests/node/slopcut-grid.test.mjs` (slot rectangles for
 each template, fill, swap, free, cell hit tests, the graphics data), `tests/node/slopcut-library.test.mjs` (transition terms,
@@ -291,5 +315,5 @@ positions and text with it. Macros: `shared/macros` is loaded, so Ctrl+K has Rec
 `shared/ops/video.js` (Edit list → video, Reframe video, Add captions to video, Remix to reel) and SlopCut macro steps in
 Slop Workflows run in. Fixed on the way: `SE.edit.setSpeed` gave the linked sound a one-frame length when the picture came
 first in the group. Tests: `tests/slopcut/ai-edit.test.html`, `ai-panel.test.html` (fake engine: a 15-second vertical reel
-with captions), `ai-ops.test.html`, `tests/node/video-edl.test.mjs`. Not done: playing a clip backwards (reverse), beat
+with captions), `ai-ops.test.html`, `tests/node/video-edl.test.mjs`. Not done: beat
 detection; captions from a single clip map the clip's own source time.

@@ -1,5 +1,5 @@
 /* SlopCut: the Inspector. With nothing selected it shows the sequence settings; with a clip it shows
-   timing, transform (position, scale, rotation, opacity, crop), colour, fades, transition, speed,
+   timing, transform (position, scale, rotation, opacity, crop), colour, green screen (insp-key.js), fades, transition, speed,
    text (titles) and audio (volume, fades, keyframes). Builders for clip sections: insp-clip.js; keyframes and the
    random effect layer: insp-anim.js. */
 (function () {
@@ -62,6 +62,7 @@
       c.media && c.kind !== 'image' ? track(F.number(U.t('slopedit.insp.source_in'), I.clipGet(id, 'in'), (v) => SE.change(U.t('slopedit.insp.source_in'), (d) => { const cc = M.clip(d, id); cc.in = U.clamp(v, 0, Math.max(0, M.srcLen(d, cc) - cc.dur * cc.speed)); }), { step: 1 / fps, unit: 's' })) : null,
       c.media && c.kind !== 'image' ? track(F.slider(U.t('slopedit.fx.speed'), I.clipGet(id, 'speed', 1), (v) => SE.change(U.t('slopedit.fx.speed'), (d) => SE.edit.setSpeed(d, id, v), { key: 'insp:speed' + id }), { min: 10, max: 400, step: 5, scale: 100, unit: '%', reset: 1 })) : null));
     if (c.kind !== 'audio' && c.kind !== 'effect') I.visualSections(c);
+    if ((c.kind === 'video' || c.kind === 'image') && I.keySection) I.keySection(c);
     if (c.kind !== 'audio' && c.kind !== 'effect') body.append(I.animSection(c));
     if (c.kind === 'video' || c.kind === 'image' || c.kind === 'title' || c.kind === 'color') I.maskSection(c);
     if (c.kind === 'effect') body.append(I.effectSection(c));
@@ -78,7 +79,7 @@
   I.render = function () {
     if (!root) return;
     const c = SE.app.primary();
-    const key = c ? c.id + ':' + c.kind + ':' + (c.trIn ? 1 : 0) + ':' + SE.app.selectedIds().length + ':' + (c.keys ? c.keys.length : 0) + ':' + (c.mask ? 1 : 0) : 'seq:' + SE.doc.clips.length;
+    const key = c ? c.id + ':' + c.kind + ':' + (c.trIn ? 1 : 0) + ':' + SE.app.selectedIds().length + ':' + (c.keys ? c.keys.length : 0) + ':' + (c.mask ? 1 : 0) + ':' + (c.key ? 1 : 0) : 'seq:' + SE.doc.clips.length;
     if (key === shownKey) { I.fields.forEach((f) => f.sync()); return; }
     shownKey = key;
     I.fields = [];

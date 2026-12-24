@@ -161,7 +161,7 @@
     if (!c) return;
     if (c.kind === 'effect') { c.fx = M.fxDefault(); return; }
     for (const k of ['x', 'y', 'scale', 'rot', 'opacity', 'cropL', 'cropT', 'cropR', 'cropB', 'bright', 'contrast', 'sat', 'temp', 'fadeIn', 'fadeOut', 'vol', 'afIn', 'afOut']) c[k] = M.CLIP[k];
-    c.trIn = null; c.keys = null; c.anim = null;
+    c.trIn = null; c.keys = null; c.anim = null; c.key = null;
   }
   /** Keyframes at the playhead: one key per property, holding its current value (so nothing jumps). */
   act.keyAtPlayhead = function () {
