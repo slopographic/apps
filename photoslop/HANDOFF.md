@@ -161,6 +161,7 @@ Desktop 1440×900 and phone 390×844 in Chromium, zero console errors: guide pan
 ## Slop Drive (shared storage)
 
 - **Save (Ctrl+S)** writes the layered PSD back to the Slop Drive file the tab was opened from (`CUR.driveId`, via `SlopHub.update`, falling back to `put` with the same id). The first save asks for a folder. `File ▸ Download as Photoshop (.psd)` keeps the old download; `Save PNG to Slop Drive` still adds a copy.
+- **A PSD from another program** keeps its pixels only. `readPSD` returns `lost`: the kinds it dropped (group blend, mask or opacity when a group is flattened, adjustment layers, layer effects, text and smart objects kept as pixels; `PSD_LOST_KEYS` in `io/psd-meta.js`). Opening it shows a toast naming them, and the tab (`CUR.psdLost`) asks on the first Save to Drive: Save a copy (the tab then saves to the copy) or Replace. Test: `tests/photoslop/psd-lossy.test.html`.
 - **File ▸ Open from Slop Drive…**, `?drive=<id>` launch (`hubBoot` → `openRecordTab`, which links the new tab), and `SlopHub.register('photoslop')` on boot.
 - Paint Classic (`classic/`): `hub.js` overrides `ACTIONS.save` (PNG written back to the linked Drive file) and adds `File ▸ Open from Slop Drive…`; it registers as `paint-classic` and opens `?drive=` launches. Offline and without `SlopHub`, Save downloads as before.
 

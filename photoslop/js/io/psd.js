@@ -193,7 +193,8 @@ async function readLayerInfo(R, end, depth, mode) {
       if (sig !== '8BIM' && sig !== '8B64') break;
       const key = R.ascii(4), len = R.u32(), dEnd = R.p + len;
       if (key === 'luni') { const n = R.u32(); let s = ''; for (let k = 0; k < n && R.p + 2 <= dEnd; k++) s += String.fromCharCode(R.u16()); r.name = s.replace(/\0+$/, ''); }
-      else if (key === 'lsct' || key === 'lsdk') r.section = R.u32();
+      else if (key === 'lsct' || key === 'lsdk') { r.section = R.u32(); if (len >= 12 && R.ascii(4) === '8BIM') r.secBlend = R.ascii(4); }
+      else if (PSD_LOST_KEYS[key]) (r.lost || (r.lost = [])).push(PSD_LOST_KEYS[key]);
       else if (key === 'SLmd') r.meta = psdReadMeta(R, dEnd);
       R.p = dEnd;
     }
@@ -246,7 +247,7 @@ async function readPSD(buf) {
     }
   }
   R.p = lmEnd;
-  const layers = [];
+  const layers = [], lost = new Set();
   if (info && info.recs.length) {
     // Records run bottom → top. Group headers come after their children; their end markers before.
     const stack = [];
@@ -254,12 +255,14 @@ async function readPSD(buf) {
       if (r.section === 3) { stack.push([]); continue; }
       if (r.section === 1 || r.section === 2) {
         const kids = stack.pop() || [];
+        if (psdGroupLost(r)) lost.add('groups');
         for (const L of kids) { if (r.flags & 2) L.visible = false; L.opacity *= r.opacity; }
         (stack.length ? stack[stack.length - 1] : layers).push(...kids);
         continue;
       }
       const L = { name: r.name || 'Layer', canvas: r.canvas || mkCanvas(1, 1), x: r.canvas ? r.left : 0, y: r.canvas ? r.top : 0, visible: !(r.flags & 2), opacity: r.opacity, blend: PSD_BLEND[r.blend] || 'normal', locked: false, mask: null, clip: !!r.clip }; // i18n-ignore: PSD block keys and layer names are file content
       if (r.meta) Object.assign(L, r.meta);
+      for (const k of r.lost || []) lost.add(k);
       if (!r.canvas) cx(L.canvas).clearRect(0, 0, 1, 1);
       if (r.mask && r.maskPlane && r.mask.right > r.mask.left) {
         L.mask = { canvas: grayToMask(r.mask.right - r.mask.left, r.mask.bottom - r.mask.top, r.maskPlane), x: r.mask.left, y: r.mask.top, def: r.mask.def === 0, enabled: !(r.mask.flags & 2) };
@@ -290,5 +293,5 @@ async function readPSD(buf) {
     if (!(info && info.mergedAlpha) && channels <= (mode === 1 ? 1 : mode === 4 ? 4 : 3)) delete planes[-1];
     layers.push({ name: tr('photoslop.layer.background'), canvas: planesToCanvas(w, hh, mode, planes), x: 0, y: 0, visible: true, opacity: 1, blend: 'normal', locked: false, mask: null }); // the composite of a PSD without layers
   }
-  return { w, h: hh, layers, guides, wm };
+  return { w, h: hh, layers, guides, wm, lost: [...lost] };
 }

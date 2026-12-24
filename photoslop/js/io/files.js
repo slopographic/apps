@@ -60,17 +60,22 @@ function openFilePicker(place) { return SlopIntake.pick({ to: 'photoslop', accep
 /** Open each file in its own tab, or (place) add them to the current document as layers. */
 async function handleFiles(files, place) {
   document.body.classList.add('busy');
-  let opened = 0;
+  let opened = 0, lostMsg = '';
   const failed = [];
   for (const f of files) {
     const name = (f.name || tr('ui.untitled')).replace(/\.[^.]+$/, '') || tr('ui.untitled');
     try {
       const doc = await readAnyFile(f);
       if (place) pasteCanvas(doc.layers.length === 1 && !doc.layers[0].x && !doc.layers[0].y ? doc.layers[0].canvas : flattenDocLayers(doc), null, null, name);
-      else { openDocTab(doc.w, doc.h, doc.layers, name); if (doc.guides) adoptGuides(doc.guides); if (doc.wm) adoptWatermark(doc.wm); opened++; }
+      else {
+        const rec = openDocTab(doc.w, doc.h, doc.layers, name); if (doc.guides) adoptGuides(doc.guides); if (doc.wm) adoptWatermark(doc.wm); opened++;
+        // A PSD from another program with parts PhotoSlop cannot keep: say so, and Save asks before replacing it (io/hub.js).
+        if (doc.lost && doc.lost.length) { rec.psdLost = doc.lost; lostMsg = tr('photoslop.io.psd_lost', { name: f.name, what: psdLostText(doc.lost) }); }
+      }
     } catch (e) { if (e && e.code === 'cancelled') continue; console.warn(e); const msg = tr('photoslop.io.open_failed', { name: f.name, error: e.message || String(e) }); failed.push(msg); toast(msg, 4200); }
   }
-  if (opened) toast(opened === 1 ? tr('photoslop.io.opened_one', { name: files[0].name }) : tr('photoslop.io.opened_n', { n: opened }));
+  if (lostMsg) toast(lostMsg, 8000);
+  else if (opened) toast(opened === 1 ? tr('photoslop.io.opened_one', { name: files[0].name }) : tr('photoslop.io.opened_n', { n: opened }));
   document.body.classList.remove('busy');
   return failed;
 }
