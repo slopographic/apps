@@ -32,6 +32,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'remix.send.no_drive': 'Slop Drive är inte tillgängligt här',
   'remix.send.sending': 'Skickar till SlopCut…',
   'remix.send.opened': 'Öppnade i SlopCut: {n} klipp, manifest {name}',
+  'remix.send.failed': 'Kunde inte skicka till SlopCut: {msg}',
   'remix.export.first': 'Tryck på Remixa först och exportera sedan',
   'remix.export.unsupported': 'Den här webbläsaren kan inte spela in video här. Använd Skicka till SlopCut för att exportera.',
   'remix.export.stop': 'Stoppa export',
