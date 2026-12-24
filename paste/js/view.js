@@ -1,7 +1,7 @@
 /* The Paste screen: the paste list, and the open paste (fields, highlighted text or image, and the share link). */
 import * as store from './store.js';
 import { S, current, visible, firstLine } from './state.js';
-import { highlight, LANGS } from './highlight.js';
+import { highlightShown, LANGS, SHOWN_MAX } from './highlight.js';
 import { expiryLabel, EXPIRY_OPTIONS } from './store.js';
 import { $, el, clear, dateText, t } from './dom.js';
 
@@ -70,7 +70,7 @@ export function renderHighlight() {
   if (!p || p.kind === 'image') return;
   const code = $('pb-code');
   code.className = 'language-' + p.language;
-  code.innerHTML = highlight(p.body, p.language);
+  code.innerHTML = highlightShown(p.body, p.language);
   code.parentElement.dataset.lang = p.language;
 }
 
@@ -89,6 +89,16 @@ export function showLink(url) {
   input.select();
 }
 
+/** While typing: the open paste's row shows its new first line at once; the highlight and the list (its order and the
+ *  search) are made again once the typing pauses, so a large paste does not lag behind each key. */
+let typed = 0;
+function typing(p) {
+  const row = document.querySelector(`#pb-items .pb-item[data-id="${CSS.escape(String(p.id))}"] .pb-item-snip`);
+  if (row) row.textContent = firstLine(p) || t('paste.list.empty_paste');
+  clearTimeout(typed);
+  typed = setTimeout(() => { if (current() === p) renderHighlight(); renderList(); }, p.body.length > SHOWN_MAX ? 400 : 150);
+}
+
 /** Connects the editor controls. Text and field edits save in the background through store.touch. */
 export function wireView(actions) {
   const cur = () => current();
@@ -96,8 +106,7 @@ export function wireView(actions) {
     const p = cur(); if (!p) return;
     p.body = e.target.value;
     store.touch(p);
-    renderHighlight();
-    renderList();
+    typing(p);
   });
   $('pb-title').addEventListener('input', (e) => {
     const p = cur(); if (!p) return;
