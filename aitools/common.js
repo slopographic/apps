@@ -117,12 +117,9 @@
       return rendered.getChannelData(0).slice();
     } finally { ctx.close && ctx.close(); }
   }
-  /** Starts a download of a Blob or text under a file name. */
+  /** Starts a download of a Blob or text under a file name (SlopUI.download, the site's one copy). */
   function download(name, data, type = 'text/plain') {
-    const blob = data instanceof Blob ? data : new Blob([data], { type });
-    const url = URL.createObjectURL(blob), a = doc.createElement('a');
-    a.href = url; a.download = name; doc.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    root.SlopUI.download(data instanceof Blob ? data : new Blob([data], { type }), name);
   }
   /** Puts a file in Slop Drive and returns its id, or null when Drive is not available. */
   async function toDrive(name, blob, from, meta) {
