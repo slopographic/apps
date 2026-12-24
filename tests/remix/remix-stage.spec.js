@@ -1,6 +1,8 @@
 /* Reel Remix stage tests (in the app's iframe): the stage is the widest column and its canvas fills the width under a
    70vh cap; files dropped on the stage join the bin; a bin clip dropped on a cut replaces its slot; scrubbing paints the
-   frame while paused and Play carries on from it; Export records a file. */
+   frame while paused and Play carries on from it; Export records a file; a clip's file name shows as text in the slot
+   row under the preview, never as markup.
+   Covers: remix/js/ui.js */
 (function () {
   'use strict';
   const { describe, it, expect, waitFor } = SlopTest;
@@ -138,6 +140,40 @@
       const after = RM().state.plan.cuts[0];
       expect(after.find((x) => x.slot === 0).media).toBe(b);
       expect(after.find((x) => x.slot === 1).media).toBe(a);
+    });
+    it('a clip named with markup shows its name as text in the slot row (no element is made from it)', async () => {
+      await ready();
+      const c = doc().createElement('canvas');
+      c.width = 64; c.height = 36;
+      const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+      const name = '<img id="rm-xss" src="x" onerror="window.__xss=1">.png';
+      const before = RM().state.items.length;
+      const dt = new (win().DataTransfer)();
+      dt.items.add(new (win().File)([blob], name, { type: 'image/png' }));
+      ev('dragover', dt, $('rm-canvas'));
+      ev('drop', dt, $('rm-canvas'));
+      await waitFor(() => RM().state.items.length > before, { timeout: 20000 });
+      const it = RM().state.items.find((x) => x.name === name);
+      const keep = RM().state.items;
+      RM().state.items = [it];                                    // the plan can only use this clip
+      RM().state.locks = [];
+      $('rm-base').value = 'none'; change($('rm-base'));
+      $('rm-random').checked = false;
+      $('rm-target').value = '4';
+      $('rm-remix').click();
+      const ci = RM().state.plan.cuts.findIndex((b) => b.some((x) => x.media === it.id));
+      if (ci < 0) throw new Error('the clip is in no cut');
+      const beat = RM().state.plan.cuts[ci];
+      const scrub = $('rm-scrub');
+      scrub.value = String(beat[0].start + beat[0].dur / 2);
+      scrub.dispatchEvent(new (win().Event)('input', { bubbles: true }));
+      const row = $('rm-slots');
+      expect(row.querySelector('img')).toBe(null);
+      expect(doc().getElementById('rm-xss')).toBe(null);
+      expect([...row.querySelectorAll('button')].some((b) => b.textContent.includes(name))).toBe(true);
+      expect(row.querySelectorAll('button svg.rm-lock').length > 0).toBe(true);
+      expect(win().__xss).toBe(undefined);
+      RM().state.items = keep;
     });
     it('Export records the plan at the preset size and returns a file', async () => {
       await ready();
