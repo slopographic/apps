@@ -40,7 +40,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 | 10 | Slop Effects | effects | 526 | 311 | 215 | 0 of 29 |
 | 11 | Slop 3D | 3d | 471 | 298 | 173 | 0 of 29 |
 | 12 | Slop Docs | docs | 461 | 248 | 213 | 0 of 29 |
-| 13 | Slop AI | ai | 397 | 321 | 76 | 0 of 29 |
+| 13 | Slop AI | ai | 400 | 324 | 76 | 0 of 29 |
 | 14 | Slop Contacts | contacts | 389 | 389 | 0 | 17 of 29 |
 | 15 | Slop Slides | slides | 381 | 372 | 9 | 0 of 29 |
 | 16 | Slop Font | fontcreator | 365 | 340 | 25 | 0 of 29 |
@@ -56,7 +56,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 | 26 | Slop Invoices | invoices | 259 | 259 | 0 | 17 of 29 |
 | 27 | Slop Paint Classic | paint-classic | 257 | 228 | 29 | 0 of 29 |
 | 28 | Slop Projects | projects | 253 | 252 | 1 | 0 of 29 |
-| 29 | Slop AI Tools | aitools | 240 | 156 | 84 | 0 of 29 |
+| 29 | Slop AI Tools | aitools | 244 | 160 | 84 | 0 of 29 |
 | 30 | QR SLOP | qr | 240 | 199 | 41 | 0 of 29 |
 | 31 | Slop Recorder | recorder | 240 | 143 | 97 | 0 of 29 |
 | 32 | Slop Workflows | workflows | 236 | 149 | 87 | 0 of 29 |
@@ -95,7 +95,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 | 65 | Checksum | checksum | 42 | 24 | 18 | 0 of 29 |
 | 66 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 22663 strings in 66 apps.
+Total: 22670 strings in 66 apps.
 
 ## Apps with tables, per language
 
@@ -113,7 +113,7 @@ Total: 22663 strings in 66 apps.
 | effects | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 0% | 59% | 59% | 59% | 59% | 59% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | 3d | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 0% | 63% | 63% | 63% | 63% | 63% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | docs | 53% | 53% | 53% | 53% | 53% | 53% | 53% | 53% | 53% | 53% | 53% | 53% | 0% | 53% | 53% | 53% | 53% | 53% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| ai | 80% | 80% | 80% | 80% | 80% | 80% | 80% | 80% | 80% | 80% | 80% | 80% | 0% | 80% | 80% | 80% | 80% | 80% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| ai | 81% | 81% | 81% | 81% | 81% | 81% | 81% | 81% | 81% | 81% | 81% | 81% | 0% | 81% | 81% | 81% | 81% | 81% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | contacts | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | slides | 97% | 97% | 97% | 97% | 97% | 97% | 97% | 97% | 97% | 97% | 97% | 97% | 0% | 97% | 97% | 97% | 97% | 97% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | fontcreator | 93% | 93% | 93% | 93% | 93% | 93% | 93% | 93% | 93% | 93% | 93% | 93% | 0% | 93% | 93% | 93% | 93% | 93% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
