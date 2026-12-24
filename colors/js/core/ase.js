@@ -53,13 +53,13 @@
   }
   function read(bytes) {
     const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
-    if (b.length < 12 || String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'ASEF') throw fail('colors.io.not_ase', 'This is not an Adobe Swatch Exchange file (no "ASEF" at its start)');
+    if (b.length < 12 || String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'ASEF') throw fail('colors.io.not_ase', 'This is not an Adobe Swatch Exchange file (no "ASEF" at its start)');   // i18n-ignore: the English fallback, io.js shows t(key)
     const count = dv.getUint32(8), colors = [];
     let at = 12, name = '';
     const readName = (o) => { const n = dv.getUint16(o), u = []; for (let i = 0; i < n; i++) u.push(dv.getUint16(o + 2 + i * 2)); return { text: String.fromCharCode(...u).replace(/\0+$/, ''), end: o + 2 + n * 2 }; };
     for (let i = 0; i < count && at + 6 <= b.length; i++) {
       const type = dv.getUint16(at), len = dv.getUint32(at + 2), body = at + 6;
-      if (body + len > b.length) throw fail('colors.io.cut_short', 'The file is cut short');
+      if (body + len > b.length) throw fail('colors.io.cut_short', 'The file is cut short');   // i18n-ignore: the English fallback, io.js shows t(key)
       if (type === 0xc001 && !name && len) name = readName(body).text;
       if (type === 0x0001) {
         const nm = readName(body), model = String.fromCharCode(...b.slice(nm.end, nm.end + 4)), f = (k) => dv.getFloat32(nm.end + 4 + k * 4);
@@ -72,7 +72,7 @@
       }
       at = body + len;
     }
-    if (!colors.length) throw fail('colors.io.no_colours', 'No colours were found in the file');
+    if (!colors.length) throw fail('colors.io.no_colours', 'No colours were found in the file');   // i18n-ignore: the English fallback, io.js shows t(key)
     return { name: name || 'Palette', colors };
   }
   return { write, read, labToRgb };

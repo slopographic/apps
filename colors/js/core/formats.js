@@ -54,12 +54,12 @@
   }
   const fail = (key, en) => Object.assign(new Error(en), { key });
   const done = (name, colors) => {
-    if (!colors.length) throw fail('colors.io.no_colours', 'No colours were found in the file');
+    if (!colors.length) throw fail('colors.io.no_colours', 'No colours were found in the file');   // i18n-ignore: the English fallback, io.js shows t(key)
     return { name: name || 'Palette', colors: colors.slice(0, 256) };
   };
   function fromGpl(text) {
     const lines = String(text).replace(/^﻿/, '').split(/\r?\n/);
-    if (!/^GIMP Palette/i.test(lines[0] || '')) throw fail('colors.io.not_gpl', 'This is not a GIMP palette (the first line is not "GIMP Palette")');
+    if (!/^GIMP Palette/i.test(lines[0] || '')) throw fail('colors.io.not_gpl', 'This is not a GIMP palette (the first line is not "GIMP Palette")');   // i18n-ignore: the English fallback, io.js shows t(key)
     let name = '';
     const colors = [];
     for (const l of lines.slice(1)) {
@@ -73,8 +73,8 @@
   const entry = (v, nm) => { const hex = C.parse(typeof v === 'string' ? v : v && (v.hex || v.color || v.value)); return hex ? (nm ? { hex, name: String(nm) } : { hex }) : null; };
   function fromJson(text) {
     let j;
-    try { j = JSON.parse(String(text).replace(/^﻿/, '')); } catch (e) { throw fail('colors.io.bad_json', 'This is not valid JSON'); }
-    if (!j || typeof j !== 'object') throw fail('colors.io.no_colours', 'No colours were found in the file');   // null, a number, a string
+    try { j = JSON.parse(String(text).replace(/^﻿/, '')); } catch (e) { throw fail('colors.io.bad_json', 'This is not valid JSON'); }   // i18n-ignore: the English fallback, io.js shows t(key)
+    if (!j || typeof j !== 'object') throw fail('colors.io.no_colours', 'No colours were found in the file');   // null, a number, a string; i18n-ignore: the English fallback
     const list = Array.isArray(j) ? j : Array.isArray(j.colors) ? j.colors : null;
     let colors = [];
     if (list) colors = list.map((v) => entry(v, v && typeof v === 'object' ? v.name : '')).filter(Boolean);
