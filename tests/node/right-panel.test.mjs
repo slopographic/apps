@@ -89,3 +89,43 @@ test('Slop Watermark, rebuilt on SlopFrame, is done: the list, view and panel, W
   assert.ok(/SlopFrame\.mount\(\$\('wm-main'\), \{ list: \$\('wm-files'\), view: \$\('wm-work'\), panel: \$\('wm-panel'\)/.test(js), 'mounts SlopFrame with its files, preview and panel');
   assert.ok(/side\.footer\(\[\s*\{ id: 'wm-apply'[^\n]*primary: true/.test(js), 'Watermark N files is the primary button at the panel\'s foot');
 });
+
+// A panel the person can hide must have a way back (shared/frame/HANDOFF.md, "Command"): a SlopFrame.mount with no
+// `button:` (no header toggle) and the View command on must be in an app whose View menu lists cmd:<storageKey>.panel.
+// Ctrl+Alt+B alone is not a way back: hidden is remembered across a reload. KNOWN are the mounts that had neither when
+// this guard came (2026-12); fix one (a `button:` in the header, or the View menu item) and drop it from the list.
+const KNOWN = ['aitools/frame.js', 'checksum/js/layout.js', 'colors/js/main.js', 'diff/js/ui/main.js', 'fontcreator/js/main.js',
+  'qr/js/layout.js', 'recorder/js/main.js', 'scan/js/main.js', 'sheetview/js/panel.js', 'watermark/js/main.js'];
+
+/** Every SlopFrame.mount in app code: [{ file, line, args }], args the call's text up to its closing parenthesis. */
+async function mounts() {
+  const { execFileSync } = await import('node:child_process');
+  const files = execFileSync('git', ['ls-files'], { cwd: ROOT, encoding: 'utf8' }).split('\n')
+    .filter((f) => /\.(m?js|html)$/.test(f) && !/^(shared|shell|tests|tools|vendor)\//.test(f) && !/\/i18n\//.test(f));
+  const text = Object.fromEntries(await Promise.all(files.map(async (f) => [f, await read(f)])));
+  const out = [];
+  for (const f of files) {
+    const s = text[f], re = /SlopFrame\.mount\(/g;
+    let m;
+    while ((m = re.exec(s))) {
+      let i = m.index + m[0].length, depth = 1;
+      while (i < s.length && depth) { if (s[i] === '(') depth++; else if (s[i] === ')') depth--; i++; }
+      const app = f.split('/')[0];
+      out.push({ file: f, line: s.slice(0, m.index).split('\n').length, args: s.slice(m.index, i),
+        appText: files.filter((x) => x.startsWith(app + '/')).map((x) => text[x]).join('\n') });
+    }
+  }
+  return out;
+}
+
+test('a SlopFrame panel with no header button is in its app\'s View menu (cmd:<storageKey>.panel)', async () => {
+  const all = await mounts();
+  assert.ok(all.length >= 10, 'the apps mount SlopFrame');
+  const bad = all.filter(({ args, appText }) => {
+    if (/\bbutton\s*:/.test(args) || /\bcommand\s*:\s*false\b/.test(args)) return false;
+    const k = /storageKey\s*:\s*['"]([^'"]+)['"](\s*\+)?/.exec(args);
+    return !k || !appText.includes('cmd:' + k[1] + (k[2] ? '' : '.panel'));   // a key built at run time: its fixed part
+  }).map((x) => x.file);
+  const fresh = bad.filter((f) => !KNOWN.includes(f));
+  assert.deepEqual(fresh, [], 'no header button and not in the View menu (pass button:, or add cmd:<storageKey>.panel to the View menu)');
+});
