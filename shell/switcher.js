@@ -42,8 +42,9 @@
     const all = S.apps();
     const query = q.trim().toLowerCase();
     if (query) {
-      const starts = (a) => Number(!(a.name.toLowerCase().startsWith(query) || own('slopAppName', a).toLowerCase().startsWith(query)));
-      const hits = all.filter((a) => matches(a, query)).sort((a, b) => starts(a) - starts(b));
+      // a name that starts with the query leads, then a name that has it, then a match on what the app does
+      const rank = (a) => { const n = [a.name, own('slopAppName', a)].map((x) => x.toLowerCase()); return n.some((x) => x.startsWith(query)) ? 0 : n.some((x) => x.includes(query)) ? 1 : 2; };
+      const hits = all.filter((a) => matches(a, query)).sort((a, b) => rank(a) - rank(b));
       return [{ title: hits.length ? tr('nav.apps', 'Apps') : '', items: hits.map((app) => ({ kind: 'app', app })) }];
     }
     const cur = S.currentApp && S.currentApp.id;
