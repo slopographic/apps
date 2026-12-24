@@ -223,4 +223,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'pdf.tool.outline.undo_rename': 'Byt namn på bokmärke',
   'pdf.tool.outline.undo_move': 'Flytta bokmärke',
   'pdf.tool.outline.undo_delete': 'Ta bort bokmärke',
+  // editor/form-layer.js, tools/doc-panels.js: fields filled on the page
+  'pdf.tool.forms.on_page': 'Fält på sidan',
+  'pdf.tool.forms.show_on_page': 'Visa på sidan',
+  'pdf.tool.forms.show_on_page_one': 'Visa {name} på sidan',
 });

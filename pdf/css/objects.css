@@ -28,3 +28,12 @@
 .ocg-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; color: var(--fg); }
 .ocg.is-off .ocg-name { color: var(--dim); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--fg) 40%, transparent); }
 .ocg-file { margin: 8px 0 2px; font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--dim); }
+
+/* form fields filled on the page (editor/form-layer.js): the raster draws the answer; a control shows its own only with focus */
+.pf-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.pf-field { position: absolute; box-sizing: border-box; margin: 0; padding: 0 2px; pointer-events: auto; border: 1px solid transparent; border-radius: 2px; background: transparent; color: transparent; font-family: Helvetica, Arial, sans-serif; cursor: text; resize: none; }
+.pf-field:hover:not(:disabled) { border-color: var(--accent-line, #0a84ff); background: rgba(10, 132, 255, .06); }
+.pf-field:focus { outline: 2px solid var(--accent-line, #0a84ff); outline-offset: 0; background: #fff; color: #111; }
+.pf-mark { cursor: pointer; }
+.pf-mark:focus { background: rgba(10, 132, 255, .12); color: transparent; }
+select.pf-field { cursor: pointer; }

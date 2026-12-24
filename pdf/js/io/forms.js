@@ -14,7 +14,8 @@
         if (!ws.length) return;
         var type = ws[0].type;
         if (type === 'button' || type === 'signature') return;
-        var fld = { name: name, type: type, widgets: ws.map(function (w) { return { id: w.id, exportValue: w.exportValues, value: w.value, page: w.page }; }), readOnly: ws[0].editable === false, page: ws[0].page };
+        var fld = { name: name, type: type, widgets: ws.map(function (w) { return { id: w.id, exportValue: w.exportValues, value: w.value, page: w.page, rect: w.rect || null }; }), readOnly: ws[0].editable === false, page: ws[0].page };
+        fld.label = String(ws[0].userName || '').trim() || name.split('.').pop(); // its tooltip (/TU), else the last part of its name
         if (type === 'radiobutton') {
           fld.options = ws.map(function (w) { return w.exportValues; });
           var on = ws.filter(function (w) { return w.value && w.value !== 'Off' && w.value === w.exportValues; })[0]; // i18n-ignore: PDF names / font names / producer, not UI
@@ -59,6 +60,11 @@
   /** The opened file a file id was derived from (an edit of a page's text, a picture or a layer makes a derived copy,
    * editor/text-strip.js): the answers of a form are kept under it, so the copy's fields show the same answers. */
   E.formRoot = function (fid) { var f = E.files.get(fid); while (f && f.derived && E.files.get(f.derived.from)) f = E.files.get(f.derived.from); return f ? f.id : fid; };
+  /** One answer of file f's form (fld: a field of E.loadFields), one undo step per field while typing (the Forms panel and
+   * the fields on the page, editor/form-layer.js). */
+  E.setFormValue = function (f, fld, val) {
+    E.commit(U.t('pdf.tool.forms.undo_fill', { name: fld.label || fld.name }), function (st) { st.forms[f.id] = Object.assign({}, st.forms[f.id] || {}); st.forms[f.id][fld.name] = val; }, 'form:' + f.id + ':' + fld.name);
+  };
   E.formKey = function (fid) { var v = E.state.forms[E.formRoot(fid)]; return v && Object.keys(v).length ? JSON.stringify(v) : ''; };
   E.syncStorage = function (f) {
     if (!f.fields || !f.fields.length) return;

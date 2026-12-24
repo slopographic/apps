@@ -223,4 +223,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'pdf.tool.outline.undo_rename': 'Rename bookmark',
   'pdf.tool.outline.undo_move': 'Move bookmark',
   'pdf.tool.outline.undo_delete': 'Delete bookmark',
+  // editor/form-layer.js, tools/doc-panels.js: fields filled on the page
+  'pdf.tool.forms.on_page': 'Fields on the page',
+  'pdf.tool.forms.show_on_page': 'Show on page',
+  'pdf.tool.forms.show_on_page_one': 'Show {name} on the page',
 });
