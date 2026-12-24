@@ -61,5 +61,18 @@
   /** Ids of entries that have a reversing entry. */
   const reversedIds = (entries) => new Set(entries.filter((e) => e.reverses).map((e) => e.reverses));
 
-  NS.journal = { buildEntry, post, reverse, list, reversedIds };
+  /** Pure: the entries that match a search and a date range (from and to included; either may be empty). The search is
+   *  every word of q, in any case, found in the memo, the source, the date or a line's account code or name (names:
+   *  Map of code to name). */
+  function filter(entries, { q = '', from = '', to = '' } = {}, names = new Map()) {
+    const words = String(q).toLowerCase().split(/\s+/).filter(Boolean);
+    return (entries || []).filter((e) => {
+      if ((from && e.date < from) || (to && e.date > to)) return false;
+      if (!words.length) return true;
+      const text = [e.memo, e.source, e.date, ...(e.lines || []).map((l) => `${l.account} ${names.get(l.account) || ''}`)].join(' ').toLowerCase();
+      return words.every((w) => text.includes(w));
+    });
+  }
+
+  NS.journal = { buildEntry, post, reverse, list, reversedIds, filter };
 })(typeof window !== 'undefined' ? window : globalThis);

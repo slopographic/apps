@@ -10,6 +10,9 @@ balance, reversals, and exchange rates. Browser only, local only. All rules live
   than two lines, or unbalanced totals is refused with a message, and nothing is posted (`Not posted. Debits (…) and credits (…) do not balance…`).
 - **Foreign currency**: enter the amounts in the entry's currency. The shared module converts at the stored rate on the
   entry date and keeps the original amounts. Posted entries show the original and the base amount side by side.
+- **Posted entries**: a search (every word, in the memo, the source, the date or an account code or name;
+  `core/journal.js` `filter`) and a period (all dates, or the Statements tab's periods). The first 100 matches are drawn,
+  and Show more draws the next 100. While Import SIE posts, a line under the toolbar says how far it is.
 - **Reverse**: each posted entry has a Reverse button (also in its right-click menu). The reversal is a new entry
   dated today, at the same rate for a foreign entry. An entry can be reversed once.
 - **General ledger**: every line of one account in date order, with the running balance on its normal side.

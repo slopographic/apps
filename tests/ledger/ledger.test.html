@@ -155,6 +155,36 @@
       expect(U.decimal(-5, 'EUR')).toBe('-0.05');
       expect(U.decimal(500, 'JPY')).toBe('500');
     });
+    it('the journal draws 100 entries at a time, with Show more, a search and a period', async () => {
+      // Covers: ledger/js/ui/journal.js, ledger/js/core/journal.js, ledger/index.html
+      const today = win().SlopLedger.util.today();
+      for (let i = 0; i < 130; i++) await S().ledger.postJournal({ date: today, memo: `Bulk ${i}`, source: `test:bulk:${i}`, lines: [{ account: '1000', debit: 100 + i }, { account: '4000', credit: 100 + i }] });
+      const total = (await entries()).length;
+      win().SlopLedger.app.show('journal');
+      await waitFor(() => !$('view-journal').hidden && $('jCount').textContent === `${total} entries`, { timeout: 10000 });
+      const cards = () => doc().querySelectorAll('#jRows .entry').length;
+      await waitFor(() => cards() === 100);
+      expect($('jMore').hidden).toBe(false);
+      expect($('jMore').textContent).toBe(`Show ${Math.min(100, total - 100)} more`);
+      $('jMore').click();
+      await waitFor(() => cards() === Math.min(200, total));
+      const type = (v) => { $('jSearch').value = v; $('jSearch').dispatchEvent(new (win().Event)('input')); };
+      type('bulk 129');
+      await waitFor(() => cards() === 1 && $('jCount').textContent === `1 of ${total} entries`);
+      expect(!!entryCard('Bulk 129')).toBe(true);
+      expect($('jMore').hidden).toBe(true);
+      type('bulk');
+      await waitFor(() => cards() === 100);   // a new search starts again from the first page
+      $('jPeriod').value = 'last-year';
+      $('jPeriod').dispatchEvent(new (win().Event)('change'));
+      await waitFor(() => cards() === 0 && !$('jNone').hidden);
+      expect($('jEmpty').hidden).toBe(true);
+      $('jPeriod').value = '';
+      $('jPeriod').dispatchEvent(new (win().Event)('change'));
+      type('');
+      await waitFor(() => $('jCount').textContent === `${total} entries`);
+      expect(doc().documentElement.scrollWidth).toBeLessThanOrEqual(390);
+    }, { timeout: 60000 });
     it('the tabs are SlopTabs on the business router: the arrow keys move to the next tab and its #hash', async () => {
       win().SlopLedger.app.show('journal');
       await waitFor(() => !$('view-journal').hidden);

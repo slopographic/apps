@@ -93,8 +93,15 @@
           <button type="button" class="btn" id="jImportSie" title="Bring accounts, opening balances and vouchers from another program’s SIE export" data-i18n-attr="title:ledger.page.sie_tip" data-i18n="ledger.page.sie">Import SIE…</button>
           <button type="button" class="btn" id="jExport" data-i18n="ledger.page.export_journal">Export journal (CSV)</button>
         </div>
+        <div class="toolbar">
+          <input id="jSearch" class="grow" type="search" placeholder="Search memo, source or account" aria-label="Search memo, source or account" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:ledger.page.j_search;aria-label:ledger.page.j_search">
+          <label><span data-i18n="ledger.page.period">Period</span> <select id="jPeriod"><option value="" selected data-i18n="ledger.page.all_dates">All dates</option><option value="month" data-i18n="ledger.page.month">This month</option><option value="quarter" data-i18n="ledger.page.quarter">This quarter</option><option value="year" data-i18n="ledger.page.year">This year</option><option value="last-year" data-i18n="ledger.page.last_year">Last year</option></select></label>
+        </div>
+        <p class="note" id="jProgress" role="status" aria-live="polite" hidden></p>
         <div id="jRows" class="entries"></div>
+        <button type="button" class="btn" id="jMore" hidden></button>
         <p class="empty" id="jEmpty" hidden data-i18n="ledger.page.j_empty">No entries yet. Post one in the New journal entry panel.</p>
+        <p class="empty" id="jNone" hidden data-i18n="ledger.page.j_none">No entry matches the search and the period.</p>
       </section>
 
       <section class="view" id="view-gl" role="tabpanel" aria-labelledby="tab-gl" hidden>
