@@ -65,6 +65,10 @@
       { id: 'fontcreator.css', title: t('fontcreator.cmd.css'), group: G.file, keywords: ['web font', 'css'], run: safe(() => FC.io.copyCss()) },
       { id: 'fontcreator.undo', title: t('ui.undo'), group: G.edit, keys: ['Mod+Z'], when: () => S.canUndo(), run: () => S.undo() },
       { id: 'fontcreator.redo', title: t('ui.redo'), group: G.edit, keys: ['Mod+Shift+Z', 'Mod+Y'], when: () => S.canRedo(), run: () => S.redo() },
+      // the page's own clipboard of outlines (js/editor/clip.js); text selected on the page keeps the browser's copy
+      { id: 'fontcreator.cut', title: t('ui.cut'), group: G.edit, keys: ['Mod+X'], when: () => FC.ops.selected().length > 0 && !FC.clip.textSelected(), run: () => FC.clip.cut() },
+      { id: 'fontcreator.copy', title: t('ui.copy'), group: G.edit, keys: ['Mod+C'], when: () => FC.ops.selected().length > 0 && !FC.clip.textSelected(), run: () => FC.clip.copy() },
+      { id: 'fontcreator.paste', title: t('ui.paste'), group: G.edit, keys: ['Mod+V'], when: () => FC.clip.has(), run: () => FC.clip.paste() },
       { id: 'fontcreator.union', title: t('fontcreator.cmd.union'), group: G.path, keywords: ['boolean', 'join', 'merge'], run: safe(() => FC.ops.boolean('union')) },
       { id: 'fontcreator.subtract', title: t('fontcreator.cmd.subtract'), group: G.path, keywords: ['boolean', 'cut', 'minus'], run: safe(() => FC.ops.boolean('minus')) },
       { id: 'fontcreator.intersect', title: t('fontcreator.cmd.intersect'), group: G.path, keywords: ['boolean'], run: safe(() => FC.ops.boolean('intersect')) },

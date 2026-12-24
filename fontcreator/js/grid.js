@@ -1,7 +1,10 @@
 /* Slop Font: the glyph grid, the list on the left (SlopFrame's list). One cell per character of the chosen set (or every
  * glyph in the font), each with its drawing in miniature; an empty one is dashed. A click (or Enter) opens it in the
- * editor; the arrow keys move between cells. The box above adds characters: type them and press Enter. Classic script.
- *   FC.grid.mount(listEl)   paint()   paintOne(id)   svgOf(glyph, metrics) → '<svg…>' (also the kerning list's chips) */
+ * editor; the arrow keys move between cells. Shift and Ctrl (⌘) clicks and Shift + arrows select several (js/grid-pick.js),
+ * and a right-click or the Menu key opens a cell's menu (js/menus.js). The box above adds characters: type them and press
+ * Enter. Classic script.
+ *   FC.grid.mount(listEl)   paint()   paintOne(id)   open(id, keyboard)   svgOf(glyph, metrics) → '<svg…>' (also the
+ *   kerning list's chips) */
 (function (g) {
   'use strict';
   const F = g.SlopFont, CS = F.charset, P = F.paths;
@@ -33,7 +36,7 @@
     const key = gl ? JSON.stringify([gl.contours, gl.advance, p.metrics]) : '';
     let pic = cache.get(id);
     if (!pic || pic.key !== key) { pic = { key, svg: gl ? svgOf(gl, p.metrics) : '' }; cache.set(id, pic); }
-    const b = el('button', { type: 'button', class: 'fc-cell' + (drawn ? '' : ' fc-empty') + (id === S().cur() ? ' fc-on' : ''), 'data-id': id,
+    const b = el('button', { type: 'button', class: 'fc-cell' + (drawn ? '' : ' fc-empty') + (id === S().cur() ? ' fc-on' : '') + (g.FC.pick && g.FC.pick.has(id) ? ' fc-picked' : ''), 'data-id': id,
       'aria-label': t(drawn ? 'fontcreator.grid.cell' : 'fontcreator.grid.cell_empty', { code: cp != null ? CS.hex(cp) + ' ' : '', char: lab }), 'aria-current': String(id === S().cur()) });
     const art = el('span', { class: 'fc-cell-art' });
     art.innerHTML = drawn ? pic.svg : `<span class="fc-cell-ghost" aria-hidden="true">${cp != null && cp > 0x20 && cp !== 0xa0 && cp !== 0xad ? lab.replace(/[&<]/g, (c) => (c === '&' ? '&amp;' : '&lt;')) : ''}</span>`;
@@ -68,11 +71,14 @@
     if (!c) return;
     const all = [...cells.querySelectorAll('.fc-cell')], i = all.indexOf(c);
     const cols = Math.max(1, Math.round(cells.clientWidth / (c.offsetWidth || 64)));
+    if (e.key === 'Escape' && g.FC.pick && g.FC.pick.size()) { e.preventDefault(); g.FC.pick.clear(); return; }
     const to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: all.length - 1 }[e.key];
     if (to == null) return;
     e.preventDefault();
     const cell = all[Math.max(0, Math.min(all.length - 1, to))];
-    if (cell) cell.focus();
+    if (!cell) return;
+    if (e.shiftKey && g.FC.pick) { if (!g.FC.pick.size()) g.FC.pick.click(c.dataset.id); g.FC.pick.extendTo(cell.dataset.id); }
+    cell.focus();
   }
   function addChars(text) {
     const cps = CS.parseChars(text);
@@ -90,10 +96,14 @@
     const add = g.FC.mark(el('input', { type: 'text', id: 'fc-add-chars', autocomplete: 'off', spellcheck: 'false' }), { placeholder: 'fontcreator.grid.add_ph', 'aria-label': 'fontcreator.grid.add_label' });
     add.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); const n = addChars(add.value); if (n) { add.value = ''; g.SlopUI.toast(t('fontcreator.grid.added', { n })); } } });
     count = el('p', { class: 'fc-count', id: 'fc-count', 'aria-live': 'polite' });
+    const picked = el('p', { class: 'fc-count', id: 'fc-picked', 'aria-live': 'polite', hidden: '' });
     cells = g.FC.mark(el('div', { class: 'fc-cells', id: 'fc-cells', role: 'group' }), { 'aria-label': 'fontcreator.app.glyphs' });
-    cells.addEventListener('click', (e) => { const c = e.target.closest('.fc-cell'); if (c) open(c.dataset.id, e.detail === 0); });
+    cells.addEventListener('click', (e) => {
+      const c = e.target.closest('.fc-cell');
+      if (c && !(g.FC.pick && g.FC.pick.click(c.dataset.id, e))) open(c.dataset.id, e.detail === 0);
+    });
     cells.addEventListener('keydown', keys);
-    root.append(el('div', { class: 'fc-list-head' }, setSel, add, count), cells);
+    root.append(el('div', { class: 'fc-list-head' }, setSel, add, count, picked), cells);
     S().on((e) => {
       if (e.what === 'glyph') paintOne(e.id);
       else if (e.what === 'select') { for (const c of cells.querySelectorAll('.fc-on')) { c.classList.remove('fc-on'); c.setAttribute('aria-current', 'false'); } const c = cells.querySelector(`[data-id="${CSS.escape(e.id)}"]`); if (c) { c.classList.add('fc-on'); c.setAttribute('aria-current', 'true'); } }
@@ -103,5 +113,5 @@
     g.FC.onLang(() => { cache.clear(); paint(); });   // the count and the cells' labels
     paint();
   }
-  g.FC.grid = { mount, paint, paintOne, svgOf, addChars };
+  g.FC.grid = { mount, paint, paintOne, svgOf, addChars, open };
 })(window);
