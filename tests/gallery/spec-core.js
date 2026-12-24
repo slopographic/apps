@@ -127,6 +127,20 @@
       expect(names({ tag: 'disliked' })).toEqual(['b.jpg']);
       expect(names({ tag: 'untagged' })).toEqual(['c.jpg']);
     });
+    it('a free-text tag is a facet, a Tag filter value (t:<tag>) and a match for the name search', async () => {
+      // Covers: gallery/js/core/query.js
+      await G.importer.run([item(await T.jpegFile('a.jpg', 80, 60, { colour: '#111111' })), item(await T.jpegFile('b.jpg', 80, 60, { colour: '#222222' })), item(await T.jpegFile('c.jpg', 80, 60, { colour: '#333333' }))]);
+      const [a, b] = G.library.list().sort((x, y) => (x.name < y.name ? -1 : 1));
+      await G.library.addTag([a.id, b.id], 'beach');
+      await G.library.addTag([b.id], 'Alps');
+      const all = G.library.list();
+      expect(G.query.facets(all).tags).toEqual(['alps', 'beach']);
+      const names = (st) => G.query.filter(all, Object.assign({ text: '', year: '', month: '', camera: '', fav: false, album: '', tag: '' }, st)).map((m) => m.name).sort();
+      expect(names({ tag: 't:beach' })).toEqual(['a.jpg', 'b.jpg']);
+      expect(names({ tag: 't:alps' })).toEqual(['b.jpg']);
+      expect(names({ text: 'bea' })).toEqual(['a.jpg', 'b.jpg']);
+      expect(names({ text: 'c.jpg' })).toEqual(['c.jpg']);
+    });
     it('a tag on a Slop Drive photo is also written to its Drive record', async () => {
       const rec = await SlopHub.put(await T.jpegFile('drive.jpg', 80, 60), { name: 'drive.jpg', from: 'test' });
       const file = await SlopHub.get(rec);
@@ -224,6 +238,10 @@
       expect(again.added).toBe(0);
       expect(again.merged).toBe(2);
       expect(G.library.list().length).toBe(2);
+      // the album is matched by name, not added again
+      expect(again.albums).toBe(0);
+      expect(G.library.albums().map((x) => x.name)).toEqual(['Keep']);
+      expect(G.library.albums()[0].photoIds.length).toBe(2);
     });
     it('a damaged backup is refused and the library stays as it was', async () => {
       await G.importer.run([item(await T.jpegFile('keep.jpg', 60, 60))]);
