@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.app.transcribe.description': 'Spela in din röst eller lägg till MP3-, WAV- eller videofiler och få texten på din enhet med Whisper. Rätta den och spara som text, Word eller undertexter.',
   'seo.app.recorder.title': 'Slop Recorder: gratis skärminspelning i webbläsaren | Slopographic',
   'seo.app.recorder.description': 'Spela in skärmen, en flik, webbkameran eller mikrofonen, eller skärmen med webbkameran i ett hörn. Trimma och spara som WebM, MP4 eller GIF. Inget laddas upp.',
+  'seo.app.stems.title': 'Slop Stems: ta bort sång och dela upp låtar gratis | Slopographic',
+  'seo.app.stems.description': 'Ta bort sången ur en låt för karaoke, dela upp den i sång, trummor, bas och övrigt med AI, och hitta BPM och tonart. I webbläsaren, inget laddas upp.',
   'seo.app.serials.title': 'Serial counter: räkna unika serienummer i foton | Slopographic',
   'seo.app.serials.description': 'Läs serienummer i en omgång foton och räkna varje unikt serienummer en gång, med en tabell över summor. Körs i webbläsaren och inget laddas upp.',
   'seo.app.qr.title': 'QR SLOP: QR-koder för länkar, wifi och kontakter | Slopographic',

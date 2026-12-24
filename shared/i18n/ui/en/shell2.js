@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.appdesc.nodes': 'A node calculator: each node is a name and a formula, a name used in another formula is a wire, and a change updates every node downstream. Units, currency and dates as in Slopculator.',
   'ui.appdesc.signature': 'Make an email signature with your name, title, company, contact details, logo and social links, then copy it into Gmail, Outlook or Apple Mail.',
   'ui.appdesc.transcribe': 'Turn a voice recording, an MP3 or the sound of a video into text on this device, then save it as text, Word or subtitles.',
+  'ui.appdesc.stems': 'Take the vocals out of a song for karaoke at once, or split it into vocals, drums, bass and other with AI on your device. Finds the BPM and key too.',
   'ui.appdesc.recorder': 'Record your screen, a window or tab, your webcam or microphone, or the screen with the webcam in a corner. Trim it and save as WebM, MP4 or GIF.',
   'ui.appdesc.sorter': 'Swipe through a pile of photos one at a time: like, dislike or tag each one, then keep the best as a ZIP or in Slop Drive.',
   'ui.appdesc.serials': 'Count unique serial numbers from a batch of photos: a table of unique serials, a table of totals and a CSV export, all on this device.',

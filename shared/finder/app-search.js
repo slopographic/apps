@@ -52,6 +52,7 @@
     nodes: ['node', 'graph', 'calculator', 'formula', 'spreadsheet', 'variables', 'wire', 'flow', 'live'],
     signature: ['email signature', 'signature generator', 'gmail signature', 'outlook signature', 'apple mail signature', 'html signature', 'business signature', 'email footer'],
     transcribe: ['transcribe', 'transcription', 'speech to text', 'voice to text', 'audio to text', 'mp3 to text', 'dictation', 'subtitles', 'srt', 'meeting notes'],
+    stems: ['vocal remover', 'remove vocals', 'karaoke', 'instrumental', 'acapella', 'stem splitter', 'bpm finder', 'key finder', 'camelot', 'spleeter'],
     recorder: ['screen recorder', 'record screen', 'screen capture', 'webcam recorder', 'voice recorder', 'loom', 'screencast', 'record tab'],
     sorter: ['photo sorter', 'image sorter', 'swipe photos', 'tinder for photos', 'cull photos', 'keep or delete', 'pick best photos', 'tag photos'],
     serials: ['serial', 'serial number', 'cisco', 'inventory', 'count', 'photos', 'ocr', 'asset', 'label', 'quantity'],

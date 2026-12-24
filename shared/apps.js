@@ -177,6 +177,8 @@
       accepts: ['video/webm', 'video/mp4', 'audio/webm'],
       features: ['Screen, window, tab, webcam, microphone, or screen with webcam in a corner', 'Countdown, pause and resume, and a live timer', 'Trim the start and end after recording', 'WebM, MP4 or GIF; save to Slop Drive or open in SlopCut'],
       icon: 'film', status: 'beta' }),
+    A('stems', 'app', 'Slop Stems', 'stems/', 'Remove vocals, split a song into stems, find its BPM and key. Nothing uploaded.', { title: 'Vocal remover and stem splitter', group: 'creative', tool: true, accepts: ['audio/*', 'video/mp4', 'video/webm', 'video/quicktime'], icon: 'spark', status: 'beta',
+      features: ['Instant karaoke: the voice taken out of the middle of the mix, the bass and kick kept', 'Vocals, drums, bass and other with an AI model on this device (Spleeter)', 'BPM and musical key with its Camelot code, a beat click and tap tempo', 'Solo, mute and volume for each stem; the mix or each stem as WAV or MP3'] }),
     A('signature', 'app', 'Slop Signature', 'signature/', 'An email signature for Gmail, Outlook or Apple Mail. Nothing uploaded.', { title: 'Email signature generator', group: 'business', tool: true,
       features: ['Name, title, company, phone, email, website, address and social links', 'Four templates, your colour and font, a logo or photo', 'Copy into Gmail, Outlook or Apple Mail, or download the HTML'],
       accepts: ['image/*'], icon: 'doc' }),
@@ -267,11 +269,9 @@
     expenses: ['Expenses'], invoices: ['Invoices'], notes: ['Notes'], paste: ['Paste'], effects: ['Motion Graphics'],
     img3d: ['Image to 3D'], sheetview: ['Spreadsheet Viewer'], hex: ['Hex Editor'], eml: ['Email Viewer'], checksum: ['Checksum'],
     diff: ['Compare'], nodes: ['Node Calculator'], serials: ['Serial Counter'], transcribe: ['Transcription'],
-    recorder: ['Screen Recorder'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'],
-    workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'],
-    calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
-    admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'],
-    sorter: ['Photo Sorter'], gallery: ['Gallery'], '3d': ['3D Modeller'], music: ['Music Player'],
+    recorder: ['Screen Recorder'], stems: ['Vocal Remover'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'],
+    workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'], calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
+    admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'], sorter: ['Photo Sorter'], gallery: ['Gallery'], '3d': ['3D Modeller'], music: ['Music Player'],
     authenticator: ['AI Text Detector', 'Check whether a text reads as machine-written.'], 'paint-classic': ['Paint Classic', 'A simple paint program in the classic style.'],
   };
   window.SLOP_ALL_APPS = window.SLOP_APPS;   // with the apps a profile hides (registry checks read this one)

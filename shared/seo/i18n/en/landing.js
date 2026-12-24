@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.landing.transcribe.description': 'Record your voice or add audio and video files, and Whisper turns the speech into text in your browser. Edit it, then save TXT, Word, SRT or VTT.',
   'seo.landing.recorder.title': 'Free online screen recorder with webcam, no install | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder records your screen, a window or tab, your webcam and microphone in the browser, with a countdown, pause and trim. No sign-up, no watermark.',
+  'seo.landing.stems.title': 'Free vocal remover and stem splitter with BPM and key finder | Slop Stems',
+  'seo.landing.stems.description': 'Slop Stems takes the voice out of a song at once, splits it into four stems with AI on your device, and finds its tempo and key. No sign-up, no upload.',
   'seo.landing.serials.title': 'Free serial number counter from photos | Slopographic',
   'seo.landing.serials.description': 'Serial counter reads serial numbers from a batch of photos on this device, lists each unique serial once and totals the quantity. Nothing is uploaded.',
   'seo.landing.qr.title': 'Free QR code generator with logo, Wi-Fi and vCard | QR SLOP',

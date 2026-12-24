@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.appdesc.nodes': 'En nodkalkylator: varje nod är ett namn och en formel, ett namn som används i en annan formel är en koppling, och en ändring uppdaterar alla noder efter. Enheter, valuta och datum som i Slopculator.',
   'ui.appdesc.signature': 'Skapa en e-postsignatur med namn, titel, företag, kontaktuppgifter, logotyp och sociala länkar, och kopiera in den i Gmail, Outlook eller Apple Mail.',
   'ui.appdesc.transcribe': 'Gör en röstinspelning, en MP3 eller ljudet i en video till text på den här enheten, och spara som text, Word eller undertexter.',
+  'ui.appdesc.stems': 'Ta bort sången ur en låt för karaoke på en gång, eller dela upp den i sång, trummor, bas och övrigt med AI på din enhet. Hittar även BPM och tonart.',
   'ui.appdesc.recorder': 'Spela in skärmen, ett fönster eller en flik, webbkameran eller mikrofonen, eller skärmen med webbkameran i ett hörn. Trimma och spara som WebM, MP4 eller GIF.',
   'ui.appdesc.sorter': 'Svep genom en hög bilder en i taget: gilla, ogilla eller tagga varje bild och behåll de bästa som ZIP eller i Slop Drive.',
   'ui.appdesc.serials': 'Räkna unika serienummer i en mängd bilder: en tabell med unika serienummer, en tabell med summor och CSV-export, allt på den här enheten.',

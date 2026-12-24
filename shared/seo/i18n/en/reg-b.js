@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -63,6 +60,12 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.recorder.features.1': 'Countdown, pause and resume, and a live timer',
   'seo.reg.recorder.features.2': 'Trim the start and end after recording',
   'seo.reg.recorder.features.3': 'WebM, MP4 or GIF; save to Slop Drive or open in SlopCut',
+  'seo.reg.stems.title': 'Vocal remover and stem splitter',
+  'seo.reg.stems.tagline': 'Remove vocals, split a song into stems, find its BPM and key. Nothing uploaded.',
+  'seo.reg.stems.features.0': 'Instant karaoke: the voice taken out of the middle of the mix, the bass and kick kept',
+  'seo.reg.stems.features.1': 'Vocals, drums, bass and other with an AI model on this device (Spleeter)',
+  'seo.reg.stems.features.2': 'BPM and musical key with its Camelot code, a beat click and tap tempo',
+  'seo.reg.stems.features.3': 'Solo, mute and volume for each stem; the mix or each stem as WAV or MP3',
   'seo.reg.signature.title': 'Email signature generator',
   'seo.reg.signature.tagline': 'An email signature for Gmail, Outlook or Apple Mail. Nothing uploaded.',
   'seo.reg.signature.features.0': 'Name, title, company, phone, email, website, address and social links',
