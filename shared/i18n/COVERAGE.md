@@ -62,7 +62,7 @@ Shared code (shell/, shared/) still has 3085 hard-coded strings; most belong to 
 | 32 | Slop Workflows | workflows | 236 | 149 | 87 | 0 of 29 |
 | 33 | Slop EML | eml | 234 | 162 | 72 | 0 of 29 |
 | 34 | Slop Music | music | 225 | 122 | 103 | 0 of 29 |
-| 35 | Slop Compress | compress | 212 | 175 | 37 | 0 of 29 |
+| 35 | Slop Compress | compress | 213 | 176 | 37 | 0 of 29 |
 | 36 | Slop Compare | diff | 209 | 139 | 70 | 0 of 29 |
 | 37 | Slop Colors | colors | 199 | 137 | 62 | 0 of 29 |
 | 38 | Slop Notes | notes | 179 | 144 | 35 | 0 of 29 |
@@ -96,7 +96,7 @@ Shared code (shell/, shared/) still has 3085 hard-coded strings; most belong to 
 | 66 | Checksum | checksum | 42 | 24 | 18 | 0 of 29 |
 | 67 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 22875 strings in 67 apps.
+Total: 22876 strings in 67 apps.
 
 ## Apps with tables, per language
 
