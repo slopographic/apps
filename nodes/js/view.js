@@ -4,17 +4,19 @@
  *   sync(graph)                     make the boxes match graph.nodes; wires match graph.links
  *   paint(results, cycles)          result lines and states
  *   zoom(z) / zoomNow()             the zoom (0.5 to 1.6)
- *   select(kind, id) / selection()  kind 'node' | 'link' | null
- * Handlers: move(id, x, y, done), formula(id, text), rename(id, text), connect(from, to), detach(linkId, to|null),
+ *   select(kind, id) / selection()  kind 'node' | 'link' | null; selection() also has ids, every selected node
+ *   selectNodes(ids) / toggle(id)   several nodes: Shift, Ctrl or Cmd + click toggles one, Shift + drag on the canvas
+ *                                   draws a box round some (a plain drag still pans), and a drag moves them all
+ * Handlers: move([{ id, x, y }], done), formula(id, text), rename(id, text), connect(from, to), detach(linkId, to|null),
  *   context(clientX, clientY, kind, id) (the ⋯ button), menuFor(clientX, clientY, kind, id) → items (the context menu),
- *   select(kind, id), changed(). */
+ *   select(kind, id, ids), changed(). */
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
   const W = 230, HEAD = 34, MIN_Z = 0.5, MAX_Z = 1.6;
   const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
   const KIND = (type) => t(`nodes.kind.${type in { value: 1, output: 1, note: 1 } ? type : 'formula'}`);
-  let stage = null, world = null, wires = null, temp = null, H = {}, boxes = new Map(), z = 1, sel = { kind: null, id: null };
+  let stage = null, world = null, wires = null, temp = null, H = {}, boxes = new Map(), z = 1, sel = { kind: null, id: null, ids: [] };
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
   const svg = (tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); return n; };
   const at = (clientX, clientY) => { const r = world.getBoundingClientRect(); return { x: (clientX - r.left) / z, y: (clientY - r.top) / z }; };
@@ -34,7 +36,7 @@
     if (window.SlopCtx) window.SlopCtx.bind(world, (target, e) => {
       const node = target.closest('.sn-node'), hit = target.closest('.sn-hit');
       const kind = node ? 'node' : hit ? 'link' : 'canvas', id = node ? node.dataset.id : hit ? hit.dataset.id : null;
-      if (kind !== 'canvas') select(kind, id);
+      if (kind !== 'canvas' && !(kind === 'node' && sel.ids.includes(id))) select(kind, id);   // a menu on a selected node acts on them all
       const r = e ? null : target.getBoundingClientRect();
       return H.menuFor ? H.menuFor(e ? e.clientX : r.left + 24, e ? e.clientY : r.bottom, kind, id) : null;
     });
@@ -42,9 +44,12 @@
     world.addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX, e.clientY); } }, { passive: false });
   }
 
-  /** Empty canvas: a click clears the selection; a drag pans the stage. */
+  const adds = (e) => e.shiftKey || e.ctrlKey || e.metaKey;   // a click that adds to the selection, or takes one off
+
+  /** Empty canvas: a click clears the selection; a drag pans the stage; Shift (Ctrl, Cmd) + drag draws a selection box. */
   function background(e) {
     if (e.button !== 0 || e.target.closest('.sn-node, .sn-hit')) return;
+    if (adds(e)) { marquee(e); return; }
     select(null, null);
     let x = e.clientX, y = e.clientY;
     const move = (ev) => { stage.scrollLeft -= (ev.clientX - x); stage.scrollTop -= (ev.clientY - y); x = ev.clientX; y = ev.clientY; };
@@ -54,13 +59,42 @@
     window.addEventListener('pointercancel', up);
   }
 
-  function select(kind, id) {
-    sel = { kind, id };
-    for (const [nid, box] of boxes) box.classList.toggle('is-sel', kind === 'node' && nid === id);
-    wires.querySelectorAll('.sn-wire[data-id]').forEach((p) => p.classList.toggle('is-sel', kind === 'link' && p.dataset.id === id));
-    if (H.select) H.select(kind, id);
+  /** The selection box: the nodes it touches join the ones selected before it. */
+  function marquee(e) {
+    e.preventDefault();
+    const before = sel.ids.slice(), a = at(e.clientX, e.clientY), band = el('div', 'sn-marquee');
+    world.append(band);
+    const draw = (ev) => {
+      const b = at(ev.clientX, ev.clientY);
+      const r = { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(b.x - a.x), h: Math.abs(b.y - a.y) };
+      Object.assign(band.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+      const hit = [...boxes].filter(([, box]) => {
+        const x = parseFloat(box.style.left) || 0, y = parseFloat(box.style.top) || 0;
+        return x < r.x + r.w && x + box.offsetWidth > r.x && y < r.y + r.h && y + box.offsetHeight > r.y;
+      }).map(([id]) => id);
+      selectNodes(before.concat(hit));
+    };
+    const up = (ev) => {
+      window.removeEventListener('pointermove', draw); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up);
+      if (ev.type === 'pointerup') draw(ev);
+      band.remove();
+    };
+    window.addEventListener('pointermove', draw);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
   }
-  const selection = () => ({ ...sel });
+
+  function select(kind, id) { mark(kind, id, kind === 'node' && id ? [id] : []); }
+  /** Selects these nodes (the last one is the one a single-node action uses). */
+  function selectNodes(ids) { const list = [...new Set(ids)].filter((id) => boxes.has(id)); mark(list.length ? 'node' : null, list[list.length - 1] || null, list); }
+  function toggle(id) { selectNodes(sel.ids.includes(id) ? sel.ids.filter((x) => x !== id) : sel.ids.concat(id)); }
+  function mark(kind, id, ids) {
+    sel = { kind, id, ids };
+    for (const [nid, box] of boxes) box.classList.toggle('is-sel', ids.includes(nid));
+    wires.querySelectorAll('.sn-wire[data-id]').forEach((p) => p.classList.toggle('is-sel', kind === 'link' && p.dataset.id === id));
+    if (H.select) H.select(kind, id, ids.slice());
+  }
+  const selection = () => ({ ...sel, ids: sel.ids.slice() });
 
   /** One box per node: a head (type, name, menu), the formula or note text, the result, and two ports. */
   function build(n) {
@@ -71,7 +105,7 @@
     const name = el('input', 'sn-name'); name.spellcheck = false; name.autocomplete = 'off';
         name.addEventListener('input', () => H.rename && H.rename(n.id, name.value));
     const more = el('button', 'sn-more', '⋯'); more.type = 'button'; more.dataset.i18nAttr = 'aria-label:nodes.view.menu'; more.setAttribute('aria-label', t('nodes.view.menu'));
-    more.addEventListener('click', (e) => { const r = more.getBoundingClientRect(); select('node', n.id); H.context && H.context(r.left, r.bottom, 'node', n.id); e.stopPropagation(); });
+    more.addEventListener('click', (e) => { const r = more.getBoundingClientRect(); if (!sel.ids.includes(n.id)) select('node', n.id); H.context && H.context(r.left, r.bottom, 'node', n.id); e.stopPropagation(); });
     head.append(name, more);
     let body;
     if (n.type === 'note') {
@@ -90,8 +124,13 @@
       pin.addEventListener('pointerdown', (e) => portDown(e, n.id, 'in'));
       pout.addEventListener('pointerdown', (e) => portDown(e, n.id, 'out'));
     }
-    head.addEventListener('pointerdown', (e) => { if (!e.target.closest('input, button')) dragNode(e, box, n.id); else select('node', n.id); });
-    box.addEventListener('pointerdown', (e) => { if (e.target === box || e.target.closest('.sn-res')) select('node', n.id); });
+    // Shift, Ctrl or Cmd + click adds the node to the selection or takes it off; a press on a selected node keeps the others
+    box.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || e.target.closest('.sn-port')) return;
+      if (adds(e)) { e.preventDefault(); toggle(n.id); return; }
+      if (e.target.closest('.sn-head') && !e.target.closest('input, button')) dragNode(e, box, n.id);
+      else if (!sel.ids.includes(n.id) && (e.target === box || e.target.closest('.sn-res, .sn-head'))) select('node', n.id);
+    });
     box._parts = { name, body, res, type: n.type };
     return box;
   }
@@ -99,6 +138,7 @@
   function place(box, n) {
     box.style.left = n.x + 'px'; box.style.top = n.y + 'px';
     box.dataset.type = n.type;
+    box.classList.toggle('is-sel', sel.ids.includes(n.id));
     box.querySelector('.sn-kind').textContent = KIND(n.type);
     const p = box._parts;
     if (document.activeElement !== p.name) p.name.value = n.name;
@@ -110,6 +150,7 @@
   function sync(graph) {
     const keep = new Set(graph.nodes.map((n) => n.id));
     for (const [id, box] of boxes) if (!keep.has(id)) { box.remove(); boxes.delete(id); }
+    if (sel.ids.some((id) => !keep.has(id))) sel = { ...sel, ids: sel.ids.filter((id) => keep.has(id)) };
     for (const n of graph.nodes) {
       let box = boxes.get(n.id);
       if (!box || box._parts.type !== n.type) { if (box) box.remove(); box = build(n); boxes.set(n.id, box); world.append(box); }
@@ -147,24 +188,34 @@
     }
   }
 
-  /** Dragging a node by its head. The move is reported live and once more at the end (done = true). */
+  /** Dragging a node by its head, with the other selected nodes when it is one of them. The moves are reported live and
+   *  once more at the end (done = true). The group keeps its shape at the canvas edge. A press that does not move picks
+   *  that node alone. */
   function dragNode(e, box, id) {
     if (e.button !== 0) return;
-    select('node', id);
-    const start = at(e.clientX, e.clientY), x0 = parseFloat(box.style.left) || 0, y0 = parseFloat(box.style.top) || 0;
+    const group = sel.ids.length > 1 && sel.ids.includes(id);
+    if (!group) select('node', id);
+    const parts = (group ? sel.ids : [id]).map((nid) => boxes.get(nid)).filter(Boolean)
+      .map((b) => ({ id: b.dataset.id, b, x0: parseFloat(b.style.left) || 0, y0: parseFloat(b.style.top) || 0 }));
+    const start = at(e.clientX, e.clientY), left = Math.min(...parts.map((q) => q.x0)), top = Math.min(...parts.map((q) => q.y0));
+    let moved = false;
     try { box.setPointerCapture(e.pointerId); } catch (err) { /* a finished or synthetic pointer */ }
-    box.classList.add('is-drag');
+    parts.forEach((q) => q.b.classList.add('is-drag'));
+    const to = (ev) => {
+      const p = at(ev.clientX, ev.clientY), dx = Math.round(Math.max(-left, p.x - start.x)), dy = Math.round(Math.max(-top, p.y - start.y));
+      return parts.map((q) => ({ id: q.id, x: Math.round(q.x0 + dx), y: Math.round(q.y0 + dy) }));
+    };
     const move = (ev) => {
-      const p = at(ev.clientX, ev.clientY);
-      const nx = Math.max(0, Math.round(x0 + p.x - start.x)), ny = Math.max(0, Math.round(y0 + p.y - start.y));
-      box.style.left = nx + 'px'; box.style.top = ny + 'px';
-      if (H.move) H.move(id, nx, ny, false);
+      const list = to(ev);
+      moved = true;
+      list.forEach((m, i) => { parts[i].b.style.left = m.x + 'px'; parts[i].b.style.top = m.y + 'px'; });
+      if (H.move) H.move(list, false);
     };
     const up = (ev) => {
       box.removeEventListener('pointermove', move); box.removeEventListener('pointerup', up); box.removeEventListener('pointercancel', up);
-      box.classList.remove('is-drag');
-      const p = at(ev.clientX, ev.clientY);
-      if (H.move) H.move(id, Math.max(0, Math.round(x0 + p.x - start.x)), Math.max(0, Math.round(y0 + p.y - start.y)), true);
+      parts.forEach((q) => q.b.classList.remove('is-drag'));
+      if (H.move) H.move(to(ev), true);
+      if (group && !moved && ev.type === 'pointerup') select('node', id);
     };
     box.addEventListener('pointermove', move);
     box.addEventListener('pointerup', up);
@@ -216,5 +267,5 @@
   }
   function zoomBy(f, clientX, clientY) { zoom(z * f); }
 
-  window.SlopNodesView = { mount, sync, paint, zoom, zoomNow, select, selection, drawWires, W, HEAD };
+  window.SlopNodesView = { mount, sync, paint, zoom, zoomNow, select, selectNodes, toggle, selection, drawWires, W, HEAD };
 })();

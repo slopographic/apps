@@ -76,3 +76,24 @@ test('save and load keep nodes and links', () => {
   assert.equal(back.links.length, 1);
   assert.equal(back.nodes.find((n) => n.id === b).type, 'output');
 });
+
+test('a copied group comes back with free names, its formulas naming the copies, and the wires into it', () => {
+  const g = M.newGraph();
+  const price = M.addNode(g, 'value', { x: 10, y: 20 }), qty = M.addNode(g, 'value', { x: 10, y: 120 });
+  const sub = M.addNode(g, 'formula', { x: 200, y: 60 });
+  M.rename(g, price, 'price'); M.rename(g, qty, 'qty'); M.rename(g, sub, 'subtotal');
+  M.setExpr(g, price, '4'); M.setExpr(g, qty, '3'); M.setExpr(g, sub, 'price * qty');
+  M.connect(g, price, sub); M.connect(g, qty, sub);
+  const ids = M.paste(g, M.copy(g, [price, sub]), 36, 36);
+  assert.equal(ids.length, 2);
+  const [p2, s2] = ids.map((id) => g.nodes.find((n) => n.id === id));
+  assert.equal(p2.name, 'price2');
+  assert.equal(s2.name, 'subtotal2');
+  assert.equal(s2.expr, 'price2 * qty');   // the copied input is renamed, the one left behind is not
+  assert.deepEqual([p2.x, p2.y, s2.x, s2.y], [46, 56, 236, 96]);
+  const into = g.links.filter((l) => l.to === s2.id).map((l) => l.from).sort();
+  assert.deepEqual(into, [p2.id, qty].sort());   // the wire between the copies, and the one from qty outside the group
+  assert.equal(g.links.length, 4);
+  const r = globalThis.SlopCalc.graph.evaluate(g.nodes, { links: g.links });
+  assert.equal(r.results.get(s2.id).value.v, 12);
+});

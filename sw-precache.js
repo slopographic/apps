@@ -202,6 +202,6 @@ PRECACHE.push(
   '/music/js/core/library.js', '/music/js/core/media.js', '/music/js/core/playlists.js', '/music/js/core/plfile.js', '/music/js/core/queue.js',
   '/music/js/core/store.js', '/music/js/core/vorbis.js', '/music/js/ui/format.js', '/music/js/ui/library.js', '/music/js/ui/mini.js', '/music/js/ui/now.js',
   '/music/js/ui/playlists.js', '/music/js/ui/waveform.js', '/nodes/css/nodes.css', '/nodes/i18n/en/app.js', '/nodes/i18n/index.js', '/nodes/index.html',
-  '/nodes/js/app.js', '/nodes/js/commands.js', '/nodes/js/model.js', '/nodes/js/projects.js', '/nodes/js/view.js', '/notes/css/notes.css',
+  '/nodes/js/app.js', '/nodes/js/commands.js', '/nodes/js/group.js', '/nodes/js/model.js', '/nodes/js/projects.js', '/nodes/js/view.js',
 );
 // END PRECACHE

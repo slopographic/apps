@@ -195,11 +195,11 @@ PRECACHE.push(
   '/timesheets/i18n/en/views.js', '/timesheets/i18n/index.js', '/timesheets/index.html', '/timesheets/js/core/entries.js', '/timesheets/js/core/time.js',
   '/timesheets/js/ui/app.js', '/timesheets/js/ui/bill.js', '/timesheets/js/ui/commands.js', '/timesheets/js/ui/editor.js', '/timesheets/js/ui/list.js',
   '/timesheets/js/ui/timer.js', '/todo/css/todo.css', '/todo/i18n/en/app.js', '/todo/i18n/en/editor.js', '/todo/i18n/en/tour.js', '/todo/i18n/index.js',
-  '/todo/index.html', '/todo/js/config.js', '/todo/js/ui/app.js', '/todo/js/ui/commands.js', '/todo/js/ui/editor.js', '/todo/js/ui/list.js',
-  '/transcribe/css/transcribe.css', '/transcribe/i18n/en/app.js', '/transcribe/i18n/en/models.js', '/transcribe/i18n/index.js', '/transcribe/index.html',
-  '/transcribe/js/ai-commands.js', '/transcribe/js/app.js', '/transcribe/js/choose.js', '/transcribe/js/exports.js', '/transcribe/js/frame.js',
-  '/transcribe/js/languages.js', '/transcribe/js/models.js', '/transcribe/js/queue.js', '/transcribe/js/record.js', '/transcribe/js/view.js',
-  '/transcribe/js/words.js', '/upscale/css/upscale.css', '/upscale/i18n/en/app.js', '/upscale/i18n/en/panel.js', '/upscale/i18n/en/tour.js',
-  '/upscale/i18n/index.js', '/upscale/index.html', '/upscale/js/app/commands.js', '/upscale/js/app/drive.js', '/upscale/js/app/io.js',
+  '/todo/index.html', '/todo/js/config.js', '/todo/js/ui/actions.js', '/todo/js/ui/app.js', '/todo/js/ui/commands.js', '/todo/js/ui/editor.js',
+  '/todo/js/ui/list.js', '/todo/js/ui/select.js', '/transcribe/css/transcribe.css', '/transcribe/i18n/en/app.js', '/transcribe/i18n/en/models.js',
+  '/transcribe/i18n/index.js', '/transcribe/index.html', '/transcribe/js/ai-commands.js', '/transcribe/js/app.js', '/transcribe/js/choose.js',
+  '/transcribe/js/exports.js', '/transcribe/js/frame.js', '/transcribe/js/languages.js', '/transcribe/js/models.js', '/transcribe/js/queue.js',
+  '/transcribe/js/record.js', '/transcribe/js/view.js', '/transcribe/js/words.js', '/upscale/css/upscale.css', '/upscale/i18n/en/app.js',
+  '/upscale/i18n/en/panel.js', '/upscale/i18n/en/tour.js', '/upscale/i18n/index.js', '/upscale/index.html', '/upscale/js/app/commands.js',
 );
 // END PRECACHE
