@@ -104,4 +104,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'watermark.cmd.apply': '全部应用',
   'watermark.cmd.zip': '全部下载（ZIP）',
   'watermark.cmd.clear': '清空列表',
+  'watermark.undo.change': '更改水印',
+  'watermark.undo.group': '更改一个分组',
+  'watermark.undo.undone': '已撤销：{what}。',
+  'watermark.undo.reset_done': '水印已恢复为默认设置',
 });

@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'upscale.run.empty': 'Nic jeszcze nie powiększono. Wynik i postęp pojawią się tutaj.',
   'upscale.run.ready': 'Wybierz 2× lub 4×, a następnie kliknij Powiększ.',
   'upscale.run.not_media': 'To nie jest obraz ani film',
+  'upscale.run.open_failed': 'nie można otworzyć',
   'upscale.run.wait': 'Poczekaj na zakończenie albo anuluj je',
   'upscale.run.starting': 'Uruchamianie {model}…',
   'upscale.run.starting_video': 'Uruchamianie {model} dla filmu…',

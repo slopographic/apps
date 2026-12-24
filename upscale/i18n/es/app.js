@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'upscale.run.empty': 'Todavía no se ha ampliado nada. El resultado y el progreso aparecen aquí.',
   'upscale.run.ready': 'Elige 2× o 4× y luego Ampliar.',
   'upscale.run.not_media': 'Eso no es una imagen ni un vídeo',
+  'upscale.run.open_failed': 'no se pudo abrir',
   'upscale.run.wait': 'Espera a que termine la ejecución, o cancélala',
   'upscale.run.starting': 'Iniciando {model}…',
   'upscale.run.starting_video': 'Iniciando {model} para el vídeo…',

@@ -30,4 +30,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'effects.undo.delete_keys': 'Удалить ключевые кадры',
   'effects.undo.paste_keys': 'Вставить ключевые кадры',
   'effects.undo.move_keys': 'Переместить ключевые кадры',
+  'effects.ctx.copy_keys': 'Копировать ключевые кадры',
+  'effects.ctx.delete_keys': 'Удалить ключевые кадры',
+  'effects.ctx.add_layer': 'Добавить слой',
 });

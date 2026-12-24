@@ -134,4 +134,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'watermark.cmd.apply': 'Наложить на все',
   'watermark.cmd.zip': 'Скачать всё (ZIP)',
   'watermark.cmd.clear': 'Очистить список',
+  'watermark.undo.change': 'Изменить водяной знак',
+  'watermark.undo.group': 'Изменить группу',
+  'watermark.undo.undone': 'Отменено: {what}.',
+  'watermark.undo.reset_done': 'Водяной знак вернулся к значениям по умолчанию',
 });

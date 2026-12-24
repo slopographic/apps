@@ -114,4 +114,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'watermark.cmd.apply': 'Aplicar a todos',
   'watermark.cmd.zip': 'Baixar tudo (ZIP)',
   'watermark.cmd.clear': 'Limpar a lista',
+  'watermark.undo.change': 'Alterar a marca d’água',
+  'watermark.undo.group': 'Alterar um grupo',
+  'watermark.undo.undone': 'Desfeito: {what}.',
+  'watermark.undo.reset_done': 'A marca d’água voltou aos padrões',
 });

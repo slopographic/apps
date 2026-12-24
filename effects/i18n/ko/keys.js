@@ -24,4 +24,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'effects.undo.delete_keys': '키프레임 삭제',
   'effects.undo.paste_keys': '키프레임 붙여넣기',
   'effects.undo.move_keys': '키프레임 이동',
+  'effects.ctx.copy_keys': '키프레임 복사',
+  'effects.ctx.delete_keys': '키프레임 삭제',
+  'effects.ctx.add_layer': '레이어 추가',
 });

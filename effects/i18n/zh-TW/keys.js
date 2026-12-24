@@ -25,4 +25,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'effects.undo.delete_keys': '刪除關鍵影格',
   'effects.undo.paste_keys': '貼上關鍵影格',
   'effects.undo.move_keys': '移動關鍵影格',
+  'effects.ctx.copy_keys': '複製關鍵影格',
+  'effects.ctx.delete_keys': '刪除關鍵影格',
+  'effects.ctx.add_layer': '新增圖層',
 });

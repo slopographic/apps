@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'effects.undo.delete_keys': 'Supprimer les images clés',
   'effects.undo.paste_keys': 'Coller les images clés',
   'effects.undo.move_keys': 'Déplacer les images clés',
+  'effects.ctx.copy_keys': 'Copier les images clés',
+  'effects.ctx.delete_keys': 'Supprimer les images clés',
+  'effects.ctx.add_layer': 'Ajouter un calque',
 });

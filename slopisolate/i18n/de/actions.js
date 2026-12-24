@@ -13,6 +13,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'cutout.act.saving_drive': 'Wird in Slop Drive gespeichert',
   'cutout.act.no_workflows': 'Workflows sind hier nicht verfügbar',
   'cutout.act.remove_ask': '{what} aus der Warteschlange entfernen?',
+  'cutout.act.remove_body': 'Deren Ausschnitte und Pinselbearbeitungen werden mit entfernt. Das kann nicht rückgängig gemacht werden.',
   'cutout.act.removing': 'Wird entfernt',
   'cutout.act.copy': 'Einstellungen kopieren',
   'cutout.act.paste': 'Einstellungen einfügen',

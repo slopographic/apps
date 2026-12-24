@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'upscale.run.empty': 'まだアップスケールしていません。結果と進行状況はここに表示されます。',
   'upscale.run.ready': '2 倍または 4 倍を選び、「アップスケール」を押してください。',
   'upscale.run.not_media': '画像または動画ではありません',
+  'upscale.run.open_failed': '開けませんでした',
   'upscale.run.wait': '処理が完了するまで待つか、キャンセルしてください',
   'upscale.run.starting': '{model} を開始しています…',
   'upscale.run.starting_video': '動画用に {model} を開始しています…',

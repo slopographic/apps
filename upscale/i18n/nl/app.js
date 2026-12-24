@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'upscale.run.empty': 'Nog niets vergroot. Resultaat en voortgang verschijnen hier.',
   'upscale.run.ready': 'Kies 2× of 4× en daarna Vergroten.',
   'upscale.run.not_media': 'Dat is geen foto of video',
+  'upscale.run.open_failed': 'kon niet worden geopend',
   'upscale.run.wait': 'Wacht tot de bewerking klaar is, of annuleer haar',
   'upscale.run.starting': '{model} starten…',
   'upscale.run.starting_video': '{model} starten voor video…',

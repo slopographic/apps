@@ -104,4 +104,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'watermark.cmd.apply': '全部套用',
   'watermark.cmd.zip': '全部下載（ZIP）',
   'watermark.cmd.clear': '清除清單',
+  'watermark.undo.change': '變更浮水印',
+  'watermark.undo.group': '變更一個群組',
+  'watermark.undo.undone': '已復原：{what}。',
+  'watermark.undo.reset_done': '浮水印已恢復為預設值',
 });

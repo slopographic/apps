@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'upscale.run.empty': "Henüz bir şey büyütülmedi. Sonuç ve ilerleme burada görünür.",
   'upscale.run.ready': "2× ya da 4× seçin, sonra Büyüt.",
   'upscale.run.not_media': "Bu bir resim ya da video değil",
+  'upscale.run.open_failed': 'açılamadı',
   'upscale.run.wait': "Çalışmanın bitmesini bekleyin ya da iptal edin",
   'upscale.run.starting': "{model} başlatılıyor…",
   'upscale.run.starting_video': "Video için {model} başlatılıyor…",

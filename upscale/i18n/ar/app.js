@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'upscale.run.empty': "لم يُرفع شيء بعد. النتيجة والتقدّم يظهران هنا.",
   'upscale.run.ready': "اختر 2× أو 4×، ثم «رفع الدقة».",
   'upscale.run.not_media': "هذا ليس صورة ولا فيديو",
+  'upscale.run.open_failed': 'تعذّر فتحه',
   'upscale.run.wait': "انتظر انتهاء التشغيل، أو ألغِه",
   'upscale.run.starting': "جارٍ بدء {model}…",
   'upscale.run.starting_video': "جارٍ بدء {model} للفيديو…",

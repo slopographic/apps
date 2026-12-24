@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'cutout.act.saving_drive': 'Salvataggio in Slop Drive',
   'cutout.act.no_workflows': 'I flussi di lavoro non sono disponibili qui',
   'cutout.act.remove_ask': 'Rimuovere {what} dalla coda?',
+  'cutout.act.remove_body': 'I loro ritagli e le modifiche a pennello vanno con loro. Non si può annullare.',
   'cutout.act.removing': 'Rimozione',
   'cutout.act.copy': 'Copia impostazioni',
   'cutout.act.paste': 'Incolla impostazioni',
