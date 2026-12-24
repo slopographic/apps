@@ -8,8 +8,10 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   async function open(fr, { keep = false } = {}) {
     if (!keep) { fr.src = 'about:blank'; await wait(30); for (const k of ['slop-diagram', 'slop-diagram-ui', 'slop-frame:diagram']) localStorage.removeItem(k); }
+    // a reload (keep) sets the same address: the page that is there is ready too, so wait for the new document
+    const old = fr.contentDocument;
     fr.src = '../../diagram/index.html';
-    await waitFor(() => { try { const w = fr.contentWindow; return w.DG && w.DG.main && w.document.body.classList.contains('ready') && w.document.getElementById('dg-download'); } catch (e) { return false; } }, { timeout: 30000 });
+    await waitFor(() => { try { const w = fr.contentWindow; return w.document !== old && w.DG && w.DG.main && w.document.body.classList.contains('ready') && w.document.getElementById('dg-download'); } catch (e) { return false; } }, { timeout: 30000 });
     const W = fr.contentWindow;
     await wait(60);
     return { W, D: W.document, S: W.DG.state };
