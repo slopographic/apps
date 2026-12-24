@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'scan.list.down': 'Move down',
   'scan.list.retake': 'Take again',
   'scan.list.remove': 'Remove',
+  'scan.list.removed': 'Removed page {n}',
   'scan.list.count': '{n} pages',
   'scan.list.count#one': '{n} page',
   'scan.style.original': 'Original',

@@ -57,7 +57,12 @@
     const look = () => { clearTimeout(slide); slide = setTimeout(() => { if (cur()) L.set(cur().id, { brightness: X.bright.value, contrast: X.contrast.value }); }, 120); };
     X.bright.addEventListener('input', look); X.contrast.addEventListener('input', look);
     X.reset.addEventListener('click', () => { if (cur()) L.set(cur().id, { brightness: 0, contrast: 0 }); });
-    X.all.addEventListener('click', () => { if (!cur()) return; const n = L.applyAll(cur().id); g.SlopUI.toast(t('scan.panel.applied', { n })); });
+    X.all.addEventListener('click', () => {
+      if (!cur()) return;
+      const before = L.looks(), n = L.applyAll(cur().id);
+      if (n && g.SlopUndo) g.SlopUndo.toast(t('scan.panel.applied', { n }), () => L.setLooks(before));
+      else g.SlopUI.toast(t('scan.panel.applied', { n }));
+    });
     X.name.addEventListener('input', () => L.setDoc({ name: X.name.value }));
     X.size.addEventListener('change', () => L.setDoc({ size: X.size.value }));
     X.margin.addEventListener('change', () => L.setDoc({ margin: X.margin.value }));
