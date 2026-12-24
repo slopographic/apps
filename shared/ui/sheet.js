@@ -66,8 +66,8 @@
 /* the grip: the browser leaves a finger's drag down here to the sheet (elsewhere a drag pans, and the browser cancels it) */
 .ssh-grip { display: none; }
 .ssh-phone .ssh-panel:not(.ssh-start):not(.ssh-end) > .ssh-grip { display: block; position: sticky; inset-block-start: 0; z-index: 2; inline-size: 120px; block-size: 22px;
-  margin-inline: auto; margin-block-end: -22px; touch-action: none; cursor: grab; }
-.ssh-grip::before { content: ''; display: block; inline-size: 36px; block-size: 4px; margin: 8px auto 0; border-radius: 2px; background: currentColor; opacity: .3; }
+  box-sizing: border-box; padding-block-start: 8px; margin-inline: auto; margin-block-end: -22px; touch-action: none; cursor: grab; }
+.ssh-grip::before { content: ''; display: block; inline-size: 36px; block-size: 4px; margin-inline: auto; border-radius: 2px; background: currentColor; opacity: .3; }
 .ssh-phone .ssh-panel:not(.ssh-start):not(.ssh-end) > .ssh-x { touch-action: none; }
 .ssh-phone .ssh-panel.ssh-on { transform: none; visibility: visible; transition: transform .22s ease; }
 @media (prefers-reduced-motion: reduce) { .ssh-phone .ssh-panel, .ssh-phone .ssh-panel.ssh-on { transition: none; } }`;

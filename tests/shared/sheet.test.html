@@ -98,9 +98,9 @@ describe('SlopSheet on a phone', () => {
     expect([w.getComputedStyle(grip).touchAction, w.getComputedStyle(panel.querySelector('.ssh-x')).touchAction, w.getComputedStyle(panel.querySelector('p')).touchAction])
       .toEqual(['none', 'none', 'auto']);
     const g = grip.getBoundingClientRect();
-    expect(g.height >= 20 && g.width >= 100 && Math.abs(g.top - panel.getBoundingClientRect().top) < 2).toBe(true);
+    expect([Math.round(g.height), Math.round(g.width), Math.round(g.top - panel.getBoundingClientRect().top)]).toEqual([22, 120, 1]);
     panel.style.maxHeight = '80px'; panel.append(Object.assign(D.createElement('div'), { style: 'height: 600px' })); panel.scrollTop = 200;
-    expect(Math.abs(grip.getBoundingClientRect().top - panel.getBoundingClientRect().top) < 2).toBe(true);   // sticky: there when scrolled
+    expect([panel.scrollTop, Math.round(grip.getBoundingClientRect().top - panel.getBoundingClientRect().top)]).toEqual([200, 1]);   // sticky: there when scrolled
     const ev = (type, y) => new w.PointerEvent(type, { bubbles: true, pointerId: 9, pointerType: 'touch', clientX: g.left + 50, clientY: y });
     grip.dispatchEvent(ev('pointerdown', g.top + 10));   // from the grip even though the panel is scrolled
     w.dispatchEvent(ev('pointermove', g.top + 60));
