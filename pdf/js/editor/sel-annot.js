@@ -30,7 +30,7 @@
   N.opacity = function (a) { return a.opacity == null ? 1 : a.opacity; };
 
   N.edit = function () { return Ed.editSelectedText(); };
-  N.setColour = function (col) { var a = N.target(), k = N.colourKey(a); if (k) Ed.setProp(k, col); };
+  N.setColour = function (col) { var a = N.target(), k = N.colourKey(a); if (k) Ed.setProp(k, col, N.colourKey); }; // a group: each its own colour key
   N.setOpacity = function (v) { if (N.canOpacity(N.target())) Ed.setProp('opacity', v); };
   N.duplicate = function () { if (N.target()) Ed.duplicateSelected(); };
   N.remove = function () { if (N.target()) Ed.deleteSelected(); };

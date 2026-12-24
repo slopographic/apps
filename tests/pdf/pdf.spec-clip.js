@@ -1,8 +1,9 @@
 /* Slop PDF copy / paste and moves between pages: paste in place on the next page lands at the very same coordinates (the
    saved file read back), a paste on its own page moves off a little each time, Paste on all pages puts one copy on each
    (one undo step), a copied block of page text pastes as an editable frame in its font, dragging an annotation onto the
-   other page moves it there (Alt copies; a finger works too), and the assistant's commands do the same.
-   Covers: pdf/js/editor/clip.js, pdf/js/editor/cross-page.js, pdf/js/editor/multi-sel.js, pdf/js/editor/select-edit.js,
+   other page moves it there (Alt copies; a finger works too), and so does a group (each keeps its place), whose Colour and
+   Opacity reach every member (each its own colour property), and the assistant's commands do the same.
+   Covers: pdf/js/editor/annots.js, pdf/js/editor/sel-annot.js, pdf/js/tools/edit-panel.js, pdf/js/editor/clip.js, pdf/js/editor/cross-page.js, pdf/js/editor/multi-sel.js, pdf/js/editor/select-edit.js,
      pdf/js/editor/para-xform.js, pdf/js/editor/pointer.js, pdf/js/ui/commands.js, pdf/js/ui/menus.js, pdf/js/ui/ai-edit.js */
 (function () {
   'use strict';
@@ -102,6 +103,44 @@
       expect(pages()[1].annots.length).toBe(1);
       expect(PT.E.undoLabel()).toBe('Move to page');
       SE.Ed().setLayout('continuous');
+    }, { timeout: 60000 });
+
+    it('a group dragged onto the other page goes there whole, each member where it was round the pointer', async () => {
+      await setup('cross3.pdf');
+      SE.Ed().addAnnot(SE.box('D2', 140, 100), 'Add');
+      SE.S().groupSet(['D1', 'D2'], 'D1');
+      await waitFor(() => SE.elOf('D2'));
+      await toPage2();
+      expect(pages()[0].annots.length).toBe(0);
+      const a = pages()[1].annots.find((x) => x.id === 'D1'), b = pages()[1].annots.find((x) => x.id === 'D2');
+      expect(!!a && !!b).toBe(true, JSON.stringify(pages()[1].annots));
+      expect(Math.abs(a.cx - 150) < 1 && Math.abs(a.cy - 100) < 1).toBe(true, a.cx + ',' + a.cy);
+      expect(Math.abs(b.cx - 210) < 1 && Math.abs(b.cy - 120) < 1).toBe(true, b.cx + ',' + b.cy);
+      expect(PT.E.undoLabel()).toBe('Move 2 items to page');
+      expect(SE.Ed().groupSize()).toBe(2);
+      PT.A.undo();
+      expect(pages()[0].annots.length).toBe(2); expect(pages()[1].annots.length).toBe(0);
+    }, { timeout: 60000 });
+  });
+
+  describe('A group\'s properties', () => {
+    it('Colour and Opacity from the selection bar change every member, each its own colour property, in one step', async () => {
+      await SE.open(await two(), 'gprop.pdf');
+      SE.Ed().addAnnot(SE.box('G1', 60, 60), 'Add');
+      SE.Ed().addAnnot({ id: 'G2', type: 'rect', rot: 0, cx: 160, cy: 60, w: 60, h: 30, color: '#00aa00', width: 2, fill: 'none', opacity: 1 }, 'Add');
+      SE.Ed().addAnnot(SE.box('G3', 60, 140), 'Add');
+      SE.S().groupSet(['G1', 'G2', 'G3'], 'G3');
+      SE.S().annotAct.setColour('#0000ff');
+      expect(SE.annot('G1').fill).toBe('#0000ff');
+      expect(SE.annot('G3').fill).toBe('#0000ff');
+      expect(SE.annot('G2').color).toBe('#0000ff');
+      expect(SE.annot('G2').fill).toBe('none', 'a rectangle keeps its empty inside');
+      expect(PT.E.undoLabel()).toBe('Change colour');
+      SE.S().annotAct.setOpacity(0.5);
+      expect(['G1', 'G2', 'G3'].map((id) => SE.annot(id).opacity)).toEqual([0.5, 0.5, 0.5]);
+      PT.A.undo(); PT.A.undo();
+      expect(SE.annot('G1').fill).toBe('#ff0000');
+      expect(SE.annot('G2').color).toBe('#00aa00');
     }, { timeout: 60000 });
   });
 
