@@ -12,6 +12,7 @@ import { readZip, readText } from '../../../shared/office/zip.js';
 import { htmlToText } from './html-text.js';
 import { nodeToMarkdown } from './html-md.js';
 import { bytesToBase64 } from './text.js';
+import '../../../shared/sanitize/sanitize.js';
 import { tr } from './i18n.js';
 
 export function resolveHref(from, href) {
@@ -27,16 +28,22 @@ export function resolveHref(from, href) {
   return parts.join('/');
 }
 
+// XML from the book goes through SlopSanitize.xmlText first (shared/sanitize): a DOCTYPE whose entities could expand
+// without limit is refused before the parser sees it
+const safeXml = (text) => globalThis.SlopSanitize.xmlText(text);
 const xml = (text, what) => {
-  const doc = new DOMParser().parseFromString(text || '', 'application/xml');
-  if (!text || doc.getElementsByTagName('parsererror').length) throw new Error(tr('convert.epub.broken', { what: what() }));
+  let doc = null;
+  try { doc = text && new DOMParser().parseFromString(safeXml(text), 'application/xml'); } catch (e) { doc = null; }
+  if (!doc || doc.getElementsByTagName('parsererror').length) throw new Error(tr('convert.epub.broken', { what: what() }));
   return doc;
 };
 const byName = (doc, name) => [...doc.getElementsByTagNameNS('*', name)];
 const first = (doc, name) => (byName(doc, name)[0] || { textContent: '' }).textContent.trim();
 
+/** A chapter as XHTML, or as HTML when it is not well formed (or declares entities xmlText refuses: HTML expands none). */
 function chapterDoc(text) {
-  const d = new DOMParser().parseFromString(text, 'application/xhtml+xml');
+  let d;
+  try { d = new DOMParser().parseFromString(safeXml(text), 'application/xhtml+xml'); } catch (e) { return new DOMParser().parseFromString(text, 'text/html'); }
   return d.getElementsByTagName('parsererror').length || !byName(d, 'body').length ? new DOMParser().parseFromString(text, 'text/html') : d;
 }
 

@@ -1,7 +1,7 @@
 // File convert: cutting audio (times, the piece, fades), GeoJSON to GPX and to a table, the multi-size ICO and the favicon
 // set's text files (no browser).
 // Run: node --test tests/node/convert-media-geo.test.mjs
-// Covers: convert/js/core/cut.js, convert/js/core/geo-write.js, convert/js/core/ico.js, convert/js/core/favicon.js, convert/js/core/media-geo.js
+// Covers: convert/js/core/cut.js, convert/js/core/geo-read.js, convert/js/core/epub.js, convert/js/core/geo-write.js, convert/js/core/ico.js, convert/js/core/favicon.js, convert/js/core/media-geo.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parseClock, cutRange, cutChannels } from '../../convert/js/core/cut.js';
@@ -77,4 +77,21 @@ test('the favicon set: the manifest, the head tags, the files', () => {
   assert.match(headTags({ color: '#112233' }), /<link rel="apple-touch-icon" sizes="180x180" href="\/apple-touch-icon.png">\n<link rel="manifest" href="\/site.webmanifest">\n<meta name="theme-color" content="#112233">\n$/);
   assert.deepEqual(FAVICON_PNGS.map(([, s]) => s), [16, 32, 48, 180, 192, 512]);
   assert.deepEqual(MEDIA_GEO.map((c) => c.id), ['favicon-pack', 'audio-trim', 'video-trim', 'gpx-to-geojson', 'kml-to-geojson', 'geojson-to-gpx', 'geojson-to-csv']);
+});
+
+test('GPX, KML and EPUB XML go through SlopSanitize.xmlText: a billion-laughs DOCTYPE is refused before any parser sees it', async () => {
+  const { gpxToGeojson, kmlToGeojson } = await import('../../convert/js/core/geo-read.js');
+  const { readEpub } = await import('../../convert/js/core/epub.js');
+  const { writeZip } = await import('../../shared/office/zip.js');
+  const bomb = '<?xml version="1.0"?><!DOCTYPE lolz [<!ENTITY lol "lol"><!ENTITY lol2 "&lol;&lol;&lol;&lol;&lol;&lol;&lol;&lol;">]>';
+  const parsed = [];
+  globalThis.DOMParser = class { parseFromString(text) { parsed.push(text); throw new Error('the parser was reached'); } };
+  try {
+    assert.throws(() => gpxToGeojson(bomb + '<gpx>&lol2;</gpx>'), /This GPX file could not be read/);
+    assert.throws(() => kmlToGeojson(bomb + '<kml>&lol2;</kml>'), /This KML file could not be read/);
+    const book = await writeZip([{ path: 'mimetype', data: 'application/epub+zip' },
+      { path: 'META-INF/container.xml', data: bomb + '<container>&lol2;</container>' }]);
+    await assert.rejects(readEpub(new Blob([book])), /This EPUB could not be read: its list of contents/);
+    assert.deepEqual(parsed, []);
+  } finally { delete globalThis.DOMParser; }
 });

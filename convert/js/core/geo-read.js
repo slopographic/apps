@@ -5,14 +5,19 @@
  *   kmlToGeojson(text) -> FeatureCollection   every Placemark, in folders too: Point, LineString, LinearRing, Polygon
  *        (with holes), MultiGeometry and gx:Track; name, description and ExtendedData become properties
  *   kmlCoords(text) -> [[lon, lat, ele?]]     "lon,lat[,alt]" tuples separated by spaces or line breaks */
+import '../../../shared/sanitize/sanitize.js';
 import { tr } from './i18n.js';
 const kids = (el, name) => [...el.children].filter((c) => c.localName === name);
 const kid = (el, name) => kids(el, name)[0] || null;
 const all = (el, name) => [...el.getElementsByTagNameNS('*', name)];
 const txt = (el) => (el ? el.textContent.trim() : '');
 
+/** The file as an XML document. It goes through SlopSanitize.xmlText first (shared/sanitize): a DOCTYPE whose entities
+ *  could expand without limit is refused, with the same words as XML that is not well formed. */
 function parse(text, what) {
-  const doc = new DOMParser().parseFromString(String(text).replace(/^\uFEFF/, ''), 'application/xml');
+  let safe;
+  try { safe = globalThis.SlopSanitize.xmlText(String(text).replace(/^\uFEFF/, '')); } catch (e) { throw new Error(tr('convert.geo.bad_xml', { what })); }
+  const doc = new DOMParser().parseFromString(safe, 'application/xml');
   if (doc.getElementsByTagName('parsererror').length) throw new Error(tr('convert.geo.bad_xml', { what }));
   return doc;
 }
