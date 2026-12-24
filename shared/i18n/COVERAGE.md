@@ -40,7 +40,7 @@ Shared code (shell/, shared/) still has 3088 hard-coded strings; most belong to 
 | 10 | Slop Effects | effects | 526 | 311 | 215 | 0 of 29 |
 | 11 | Slop 3D | 3d | 471 | 298 | 173 | 0 of 29 |
 | 12 | Slop Docs | docs | 466 | 253 | 213 | 0 of 29 |
-| 13 | Slop AI | ai | 400 | 324 | 76 | 0 of 29 |
+| 13 | Slop AI | ai | 402 | 326 | 76 | 0 of 29 |
 | 14 | Slop Contacts | contacts | 389 | 389 | 0 | 17 of 29 |
 | 15 | Slop Slides | slides | 381 | 372 | 9 | 0 of 29 |
 | 16 | Slop Gallery | gallery | 368 | 326 | 42 | 0 of 29 |
@@ -56,7 +56,7 @@ Shared code (shell/, shared/) still has 3088 hard-coded strings; most belong to 
 | 26 | Slop Invoices | invoices | 259 | 259 | 0 | 17 of 29 |
 | 27 | Slop Paint Classic | paint-classic | 257 | 228 | 29 | 0 of 29 |
 | 28 | Slop Projects | projects | 254 | 253 | 1 | 0 of 29 |
-| 29 | Slop AI Tools | aitools | 244 | 160 | 84 | 0 of 29 |
+| 29 | Slop AI Tools | aitools | 247 | 162 | 85 | 0 of 29 |
 | 30 | Slop Recorder | recorder | 242 | 145 | 97 | 0 of 29 |
 | 31 | QR SLOP | qr | 240 | 199 | 41 | 0 of 29 |
 | 32 | Slop Workflows | workflows | 237 | 150 | 87 | 0 of 29 |
@@ -79,11 +79,11 @@ Shared code (shell/, shared/) still has 3088 hard-coded strings; most belong to 
 | 49 | Slop Sheets | sheetview | 122 | 78 | 44 | 0 of 29 |
 | 50 | Slop Reports | reports | 120 | 116 | 4 | 0 of 29 |
 | 51 | Slop Orders | orders | 118 | 117 | 1 | 0 of 29 |
-| 52 | Slop Purchases | purchases | 115 | 115 | 0 | 17 of 29 |
-| 53 | Slop Timesheets | timesheets | 113 | 113 | 0 | 17 of 29 |
-| 54 | Slop OCR | ocr | 111 | 77 | 34 | 0 of 29 |
-| 55 | Slop Admin | admin | 110 | 110 | 0 | 17 of 29 |
-| 56 | Slop Image to 3D | img3d | 109 | 74 | 35 | 0 of 29 |
+| 52 | Slop Image to 3D | img3d | 116 | 80 | 36 | 0 of 29 |
+| 53 | Slop Purchases | purchases | 115 | 115 | 0 | 17 of 29 |
+| 54 | Slop Timesheets | timesheets | 113 | 113 | 0 | 17 of 29 |
+| 55 | Slop OCR | ocr | 111 | 77 | 34 | 0 of 29 |
+| 56 | Slop Admin | admin | 110 | 110 | 0 | 17 of 29 |
 | 57 | Paste | paste | 107 | 84 | 23 | 0 of 29 |
 | 58 | Slop To-do | todo | 107 | 107 | 0 | 17 of 29 |
 | 59 | Slop Quotes | quotes | 104 | 104 | 0 | 17 of 29 |
@@ -95,7 +95,7 @@ Shared code (shell/, shared/) still has 3088 hard-coded strings; most belong to 
 | 65 | Checksum | checksum | 42 | 25 | 17 | 0 of 29 |
 | 66 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 22804 strings in 66 apps.
+Total: 22816 strings in 66 apps.
 
 ## Apps with tables, per language
 
@@ -152,11 +152,11 @@ Total: 22804 strings in 66 apps.
 | sheetview | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 63% | 0% | 63% | 63% | 63% | 63% | 63% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | reports | 96% | 96% | 96% | 96% | 96% | 96% | 96% | 96% | 96% | 96% | 96% | 96% | 0% | 96% | 96% | 96% | 96% | 96% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | orders | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 0% | 99% | 99% | 99% | 99% | 99% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| img3d | 68% | 68% | 68% | 68% | 68% | 68% | 68% | 68% | 68% | 68% | 68% | 68% | 0% | 68% | 68% | 68% | 68% | 68% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | purchases | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | timesheets | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | ocr | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 69% | 0% | 69% | 69% | 69% | 69% | 69% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | admin | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| img3d | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 0% | 67% | 67% | 67% | 67% | 67% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | paste | 78% | 78% | 78% | 78% | 78% | 78% | 78% | 78% | 78% | 78% | 78% | 78% | 0% | 78% | 78% | 78% | 78% | 78% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | todo | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | quotes | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
