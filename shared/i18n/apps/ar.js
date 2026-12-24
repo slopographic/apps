@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.nodes.title': 'Slopnodes: آلة حاسبة بالعقد', 'seo.reg.nodes.tagline': 'آلة حاسبة بالعقد: معادلات مسمّاة مربوطة ببعضها وتتحدث فوراً. لا يُرفع أي شيء.', 'seo.mq.nodes': 'آلة حاسبة بالعقد',
   'seo.reg.serials.title': 'عدّاد الأرقام التسلسلية: عدّ الأرقام الفريدة من الصور', 'seo.reg.serials.tagline': 'عدّ الأرقام التسلسلية الفريدة في دفعة من الصور. لا يُرفع أي شيء.', 'seo.mq.serials': 'عدّاد الأرقام التسلسلية',
   'seo.reg.transcribe.title': 'من الصوت إلى نص', 'seo.reg.transcribe.tagline': 'من الصوت أو MP3 أو الفيديو إلى نص، على جهازك. لا يُرفع أي شيء.', 'seo.mq.transcribe': 'من الصوت إلى نص',
+  'seo.reg.speak.title': 'تحويل النص إلى كلام: القراءة بصوت عالٍ', 'seo.reg.speak.tagline': 'تحويل النص إلى كلام: استمع إلى أي نص مقروء بصوت عالٍ أو احفظه كملف صوتي. لا يُرفع شيء.', 'seo.mq.speak': 'تحويل النص إلى كلام',
   'seo.reg.recorder.title': 'مسجّل الشاشة', 'seo.reg.recorder.tagline': 'سجّل شاشتك أو كاميرتك أو ميكروفونك. لا يُرفع أي شيء.', 'seo.mq.recorder': 'مسجّل الشاشة',
   'seo.reg.shrink.title': 'ضاغط فيديو إلى حجم مستهدف', 'seo.reg.shrink.tagline': 'صغّر فيديو ليتسع في Discord أو البريد الإلكتروني أو أي حد للحجم. لا يُرفع أي شيء.', 'seo.mq.shrink': 'ضاغط فيديو إلى حجم مستهدف',
   'seo.reg.signature.title': 'منشئ توقيع البريد الإلكتروني', 'seo.reg.signature.tagline': 'توقيع بريد لـ Gmail أو Outlook أو Apple Mail. لا يُرفع أي شيء.', 'seo.mq.signature': 'منشئ توقيع البريد الإلكتروني',

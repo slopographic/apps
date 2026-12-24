@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.app.signature.description': 'Gör en e-postsignatur med dina uppgifter, logotyp och sociala länkar i fyra mallar, och kopiera den sedan till Gmail, Outlook eller Apple Mail. Gratis.',
   'seo.app.transcribe.title': 'Slop Transcribe: röst, MP3 och video till text | Slopographic',
   'seo.app.transcribe.description': 'Spela in din röst eller lägg till MP3-, WAV- eller videofiler och få texten på din enhet med Whisper. Rätta den och spara som text, Word eller undertexter.',
+  'seo.app.speak.title': 'Slop Speak: gratis text till tal i webbläsaren | Slopographic',
+  'seo.app.speak.description': 'Klistra in text eller öppna en PDF-, Word- eller undertextfil och hör den läsas upp, mening för mening. Spara som WAV eller MP3 på din enhet. Inget laddas upp.',
   'seo.app.recorder.title': 'Slop Recorder: gratis skärminspelning i webbläsaren | Slopographic',
   'seo.app.recorder.description': 'Spela in skärmen, en flik, webbkameran eller mikrofonen, eller skärmen med webbkameran i ett hörn. Trimma och spara som WebM, MP4 eller GIF. Inget laddas upp.',
   'seo.app.shrink.title': 'Slop Shrink: komprimera video till 10 MB för Discord, gratis | Slopographic',

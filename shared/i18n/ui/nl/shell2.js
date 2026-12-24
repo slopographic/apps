@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.appdesc.nodes': 'Een knopenrekenmachine: elke knoop is een naam en een formule, een naam die in een andere formule wordt gebruikt is een draad, en een wijziging werkt elke knoop daarna bij. Eenheden, valuta en datums zoals in Slopculator.',
   'ui.appdesc.signature': 'Maak een e-mailhandtekening met je naam, functie, bedrijf, contactgegevens, logo en social-links, en kopieer die daarna in Gmail, Outlook of Apple Mail.',
   'ui.appdesc.transcribe': 'Zet een spraakopname, een mp3 of het geluid van een video op dit apparaat om in tekst, en sla die op als tekst, Word of ondertitels.',
+  'ui.appdesc.speak': 'Laat elke tekst voorlezen met de stemmen van je browser, elke zin gemarkeerd terwijl hij wordt gelezen, of sla hem op als WAV- of MP3-bestand dat op dit apparaat wordt gemaakt.',
   'ui.appdesc.recorder': 'Neem je scherm, een venster of tabblad, je webcam of microfoon op, of het scherm met de webcam in een hoek. Knip het bij en sla op als WebM, MP4 of GIF.',
   'ui.appdesc.shrink': 'Verklein een video zodat hij past binnen een groottelimiet: 10 MB voor Discord, 25 MB voor e-mail, of elke grootte. De bitrate wordt uit de lengte berekend, met twee ronden om te passen, op dit apparaat.',
   'ui.appdesc.audio': 'Knip, snijd bij en voeg audiobestanden samen op dit apparaat: fades, volume, snelheid en toonhoogte, equalizer en ruisonderdrukking, opgeslagen als MP3, WAV of beltoon.',

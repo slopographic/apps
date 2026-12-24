@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.signature.description': 'Maak een e-mailhandtekening met je gegevens, logo en social-links in vier sjablonen en kopieer die daarna naar Gmail, Outlook of Apple Mail. Gratis.',
   'seo.app.transcribe.title': 'Slop Transcribe: spraak en video naar tekst | Slopographic',
   'seo.app.transcribe.description': 'Neem je stem op of voeg MP3-, WAV- of videobestanden toe en krijg de tekst op je apparaat met Whisper. Corrigeer hem en sla op als tekst, Word of ondertitels.',
+  'seo.app.speak.title': 'Slop Speak: gratis tekst-naar-spraak in je browser | Slopographic',
+  'seo.app.speak.description': 'Plak tekst of open een pdf-, Word- of ondertitelbestand en hoor het voorlezen, elke zin gemarkeerd. Sla het op als WAV of MP3. Er wordt niets geüpload.',
   'seo.app.recorder.title': 'Slop Recorder: gratis schermopname in je browser | Slopographic',
   'seo.app.recorder.description': 'Neem je scherm, een tabblad, je webcam of microfoon op, of je scherm met webcam in een hoek. Bijsnijden en opslaan als WebM, MP4 of GIF. Niets geüpload.',
   'seo.app.shrink.title': 'Slop Shrink: een video comprimeren naar 10 MB, gratis | Slopographic',

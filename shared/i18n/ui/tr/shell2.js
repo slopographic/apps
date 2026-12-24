@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.appdesc.nodes': 'Bir düğüm hesap makinesi: her düğüm bir ad ve bir formüldür; başka bir formülde kullanılan ad bir bağlantıdır ve bir değişiklik altındaki tüm düğümleri günceller. Birimler, para birimi ve tarihler Slopculator’daki gibi.',
   'ui.appdesc.signature': 'Adınız, unvanınız, şirketiniz, iletişim bilgileriniz, logonuz ve sosyal bağlantılarınızla bir e-posta imzası oluşturun, ardından Gmail, Outlook ya da Apple Mail’e kopyalayın.',
   'ui.appdesc.transcribe': 'Bir ses kaydını, bir MP3’ü ya da bir videonun sesini bu cihazda metne çevirin; ardından metin, Word ya da altyazı olarak kaydedin.',
+  'ui.appdesc.speak': 'Tarayıcınızın seslerini kullanarak her metni sesli dinleyin, okunurken her cümle vurgulansın, ya da bu cihazda oluşturulan bir WAV ya da MP3 dosyası olarak kaydedin.',
   'ui.appdesc.recorder': 'Ekranınızı, bir pencereyi ya da sekmeyi, web kameranızı ya da mikrofonunuzu, ya da köşesinde web kamerası olan ekranı kaydedin. Kırpın ve WebM, MP4 ya da GIF olarak kaydedin.',
   'ui.appdesc.shrink': 'Bir videoyu bir boyut sınırına sığacak şekilde küçültün: Discord için 10 MB, e-posta için 25 MB ya da herhangi bir boyut. Bit hızı süreden hesaplanır, sığması için iki geçiş yapılır, bu cihazda.',
   'ui.appdesc.audio': 'Bu cihazda ses dosyalarını kesin, kırpın ve birleştirin: geçiş efektleri, ses seviyesi, hız ve perde, ekolayzır ve gürültü azaltma; MP3, WAV ya da zil sesi olarak kaydedin.',

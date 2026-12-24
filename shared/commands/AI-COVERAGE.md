@@ -55,6 +55,7 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 | Slopnodes (`nodes`) | ✓ 2 | ✓ 1 | ✓ 4 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Serial counter (`serials`) | ✓ 1 | ✓ 3 | ✓ 4 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Transcribe (`transcribe`) | ✓ 1 | ✓ 1 | ✓ 6 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Speak (`speak`) | ✓ 1 | ✓ 2 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Recorder (`recorder`) | ✓ 1 | ✓ 1 | ✓ 6 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Shrink (`shrink`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Signature (`signature`) | ✓ 1 | ✓ 2 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
@@ -387,6 +388,13 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 - edit: `clear_files`, `correct_text`, `remove_file`, `select_file`, `stop`, `transcribe`
 - export: `save_transcript`
 - operations: `transcribe.text`
+
+### Slop Speak
+
+- create: `new_text`
+- add: `add_file`, `add_text`
+- edit: `pause_reading`, `read_aloud`, `set_audio`, `set_voice`, `stop_reading`
+- export: `export_audio`
 
 ### Slop Recorder
 

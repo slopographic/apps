@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.app.signature.description': 'Створіть підпис для е-пошти з вашими даними, логотипом і посиланнями на соцмережі у чотирьох шаблонах, потім скопіюйте його в Gmail, Outlook або Apple Mail.',
   'seo.app.transcribe.title': 'Slop Transcribe: голос, MP3 і відео в текст | Slopographic',
   'seo.app.transcribe.description': 'Запишіть голос або додайте файли MP3, WAV чи відео й отримайте текст на своєму пристрої за допомогою Whisper. Збережіть як текст, Word або субтитри.',
+  'seo.app.speak.title': 'Slop Speak: синтез мовлення безкоштовно в браузері | Slopographic',
+  'seo.app.speak.description': 'Вставте текст або відкрийте файл PDF, Word чи субтитрів і послухайте, як він читається вголос. Збережіть як WAV або MP3. Нічого не завантажується.',
   'seo.app.recorder.title': 'Slop Recorder: безкоштовний запис екрана в браузері | Slopographic',
   'seo.app.recorder.description': 'Записуйте екран, вкладку, веб-камеру чи мікрофон або екран із веб-камерою в кутку. Обріжте запис і збережіть як WebM, MP4 або GIF. Нічого не вивантажується.',
   'seo.app.shrink.title': 'Slop Shrink: стиснути відео до 10 МБ, безкоштовно | Slopographic',

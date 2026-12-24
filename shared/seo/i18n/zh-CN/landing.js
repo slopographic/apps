@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.landing.signature.description': 'Slop Signature 制作专业的电子邮件签名，包含你的徽标、联系方式和社交链接。可复制到 Gmail、Outlook 或 Apple Mail 中。免费。',
   'seo.landing.transcribe.title': '语音转文字：在你的设备上录制和转录 | Slopographic',
   'seo.landing.transcribe.description': '录制你的声音，或添加音频和视频文件，Whisper 会在浏览器中把语音转为文字。编辑之后，可保存为 TXT、Word、SRT 或 VTT。',
+  'seo.landing.speak.title': '免费且私密的文字转语音：朗读或保存 MP3 | Slop Speak',
+  'seo.landing.speak.description': '浏览器中的免费文字转语音：朗读任何文本、PDF 或 Word 文件，句子高亮显示，然后保存为 MP3 或 WAV。无需上传。',
   'seo.landing.recorder.title': '免费在线屏幕录制工具，支持摄像头，无需安装 | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder 在浏览器中录制屏幕、窗口或标签页、摄像头和麦克风，支持倒计时、暂停和剪辑。无需注册，没有水印。',
   'seo.landing.shrink.title': '免费视频压缩工具，可压缩到目标大小，无需上传 | Slopographic',

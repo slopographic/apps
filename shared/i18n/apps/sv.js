@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.nodes.title': 'Slopnodes: nodkalkylator', 'seo.reg.nodes.tagline': 'En nodkalkylator: namngivna formler, sammankopplade, som uppdateras direkt. Inget laddas upp.', 'seo.mq.nodes': 'nodkalkylator',
   'seo.reg.serials.title': 'Serial counter: räkna unika serienummer i foton', 'seo.reg.serials.tagline': 'Räkna unika serienummer i en mängd foton. Inget laddas upp.', 'seo.mq.serials': 'räkna unika serienummer i foton',
   'seo.reg.transcribe.title': 'Tal och ljud till text', 'seo.reg.transcribe.tagline': 'Tal, MP3 eller video till text på din enhet. Inget laddas upp.', 'seo.mq.transcribe': 'Tal och ljud till text',
+  'seo.reg.speak.title': 'Text till tal: uppläsning', 'seo.reg.speak.tagline': 'Text till tal: hör valfri text läsas upp eller spara den som ljud. Inget laddas upp.', 'seo.mq.speak': 'Text till tal',
   'seo.reg.recorder.title': 'Skärminspelning', 'seo.reg.recorder.tagline': 'Spela in skärmen, webbkameran eller mikrofonen. Inget laddas upp.', 'seo.mq.recorder': 'Skärminspelning',
   'seo.reg.shrink.title': 'Videokomprimering till en målstorlek', 'seo.reg.shrink.tagline': 'Krymp en video så att den ryms i Discord, e-post eller valfri storleksgräns. Inget laddas upp.', 'seo.mq.shrink': 'Videokomprimering till en målstorlek',
   'seo.reg.signature.title': 'Skapa e-postsignatur', 'seo.reg.signature.tagline': 'En e-postsignatur för Gmail, Outlook eller Apple Mail. Inget laddas upp.', 'seo.mq.signature': 'Skapa e-postsignatur',

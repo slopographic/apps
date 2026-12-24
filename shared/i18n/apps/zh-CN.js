@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.reg.nodes.title': 'Slopnodes：节点计算器', 'seo.reg.nodes.tagline': '节点计算器：用名称相互连接的命名公式，实时更新。不上传任何内容。', 'seo.mq.nodes': 'Slopnodes：节点计算器',
   'seo.reg.serials.title': '序列号计数器：从照片中统计唯一序列号', 'seo.reg.serials.tagline': '统计一批照片中唯一的序列号。不上传任何内容。', 'seo.mq.serials': '序列号计数器：从照片中统计唯一序列号',
   'seo.reg.transcribe.title': '语音和音频转文字', 'seo.reg.transcribe.tagline': '在你的设备上把语音、MP3 或视频转为文字。不上传任何内容。', 'seo.mq.transcribe': '语音和音频转文字',
+  'seo.reg.speak.title': '文字转语音：朗读', 'seo.reg.speak.tagline': '文字转语音：朗读任何文本，或保存为音频。不会上传任何内容。', 'seo.mq.speak': '文字转语音：朗读',
   'seo.reg.recorder.title': '屏幕录制工具', 'seo.reg.recorder.tagline': '录制你的屏幕、摄像头或麦克风。不上传任何内容。', 'seo.mq.recorder': '屏幕录制工具',
   'seo.reg.shrink.title': '目标大小视频压缩工具', 'seo.reg.shrink.tagline': '把视频压缩到符合 Discord、邮件或任何大小限制。无需上传任何内容。', 'seo.mq.shrink': '目标大小视频压缩工具',
   'seo.reg.signature.title': '电子邮件签名生成器', 'seo.reg.signature.tagline': '适用于 Gmail、Outlook 或 Apple Mail 的电子邮件签名。不上传任何内容。', 'seo.mq.signature': '电子邮件签名生成器',

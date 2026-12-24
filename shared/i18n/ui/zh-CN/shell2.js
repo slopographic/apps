@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.appdesc.nodes': '节点计算器：每个节点是一个名称和一个公式，另一个公式中使用的名称即为连线，修改后会更新所有下游节点。单位、货币和日期与 Slopculator 相同。',
   'ui.appdesc.signature': '制作包含姓名、职位、公司、联系方式、标志和社交链接的电子邮件签名，然后复制到 Gmail、Outlook 或 Apple Mail。',
   'ui.appdesc.transcribe': '在此设备上将语音录音、MP3 或视频中的声音转为文字，然后保存为文本、Word 或字幕。',
+  'ui.appdesc.speak': '用浏览器的语音朗读任何文本，朗读时每个句子高亮显示；也可以保存为在本设备上生成的 WAV 或 MP3 文件。',
   'ui.appdesc.recorder': '录制屏幕、窗口或标签页、摄像头或麦克风，或录制屏幕并在角落显示摄像头画面。可剪辑并保存为 WebM、MP4 或 GIF。',
   'ui.appdesc.shrink': '将视频压缩到符合大小限制：Discord 用 10 MB，邮件用 25 MB，或任意大小。码率根据时长计算，通过两遍处理以符合目标，全部在此设备上完成。',
   'ui.appdesc.audio': '在此设备上剪切、修剪和拼接音频文件：淡入淡出、音量、速度与音调、均衡器和降噪，可保存为 MP3、WAV 或铃声。',

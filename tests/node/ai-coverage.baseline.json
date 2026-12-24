@@ -377,6 +377,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "speak": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "recorder": {
   "create": true,
   "add": true,

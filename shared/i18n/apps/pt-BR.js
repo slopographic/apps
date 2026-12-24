@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.nodes.title': 'Slopnodes: calculadora de nós', 'seo.reg.nodes.tagline': 'Uma calculadora de nós: fórmulas com nome, ligadas entre si, que se atualizam ao vivo. Nada é enviado.', 'seo.mq.nodes': 'calculadora de nós',
   'seo.reg.serials.title': 'Contador de séries: conte séries únicas em fotos', 'seo.reg.serials.tagline': 'Conte números de série únicos em um lote de fotos. Nada é enviado.', 'seo.mq.serials': 'Contador de séries',
   'seo.reg.transcribe.title': 'Voz e áudio em texto', 'seo.reg.transcribe.tagline': 'Voz, MP3 ou vídeo em texto, no seu dispositivo. Nada é enviado.', 'seo.mq.transcribe': 'Voz e áudio em texto',
+  'seo.reg.speak.title': 'Texto para voz: ler em voz alta', 'seo.reg.speak.tagline': 'Texto para voz: ouça qualquer texto lido em voz alta ou salve como áudio. Nada é enviado.', 'seo.mq.speak': 'Texto para voz',
   'seo.reg.recorder.title': 'Gravador de tela', 'seo.reg.recorder.tagline': 'Grave a sua tela, webcam ou microfone. Nada é enviado.', 'seo.mq.recorder': 'Gravador de tela',
   'seo.reg.shrink.title': 'Compressor de vídeo para um tamanho desejado', 'seo.reg.shrink.tagline': 'Reduza um vídeo para caber no Discord, em e-mail ou em qualquer limite de tamanho. Nada é enviado.', 'seo.mq.shrink': 'Compressor de vídeo para um tamanho desejado',
   'seo.reg.signature.title': 'Gerador de assinatura de e-mail', 'seo.reg.signature.tagline': 'Uma assinatura de e-mail para Gmail, Outlook ou Apple Mail. Nada é enviado.', 'seo.mq.signature': 'Gerador de assinatura de e-mail',

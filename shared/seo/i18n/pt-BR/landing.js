@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.landing.signature.description': 'O Slop Signature cria uma assinatura de e-mail profissional com o seu logotipo, contatos e redes sociais. Copie para Gmail, Outlook ou Apple Mail. Grátis.',
   'seo.landing.transcribe.title': 'Voz em texto: grave e transcreva no seu dispositivo | Slopographic',
   'seo.landing.transcribe.description': 'Grave a sua voz ou adicione arquivos de áudio e vídeo, e o Whisper transforma a fala em texto no navegador. Edite e salve em TXT, Word, SRT ou VTT.',
+  'seo.landing.speak.title': 'Texto para voz grátis: leia em voz alta ou salve em MP3 | Slop Speak',
+  'seo.landing.speak.description': 'Texto para voz grátis no navegador: ouça qualquer texto, PDF ou Word lido em voz alta com a frase destacada e depois salve em MP3 ou WAV. Sem envio.',
   'seo.landing.recorder.title': 'Gravador de tela online grátis com webcam, sem instalar | Slopographic',
   'seo.landing.recorder.description': 'O Slop Recorder grava a tela, uma janela ou aba, a webcam e o microfone no navegador, com contagem regressiva, pausa e corte. Sem cadastro e sem marca d’água.',
   'seo.landing.shrink.title': 'Compressor de vídeo grátis para um tamanho-alvo, sem envio | Slopographic',

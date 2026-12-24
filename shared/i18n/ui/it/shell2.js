@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ui.appdesc.nodes': 'Un calcolatore a nodi: ogni nodo è un nome e una formula, un nome usato in un’altra formula è un filo, e una modifica aggiorna ogni nodo a valle. Unità, valute e date come in Slopculator.',
   'ui.appdesc.signature': 'Crea una firma e-mail con nome, qualifica, azienda, recapiti, logo e link social, poi copiala in Gmail, Outlook o Apple Mail.',
   'ui.appdesc.transcribe': 'Trasforma una registrazione vocale, un MP3 o l’audio di un video in testo sul tuo dispositivo, poi salvalo come testo, Word o sottotitoli.',
+  'ui.appdesc.speak': 'Ascolta qualsiasi testo letto ad alta voce con le voci del browser, con ogni frase evidenziata mentre viene letta, oppure salvalo in un file WAV o MP3 creato su questo dispositivo.',
   'ui.appdesc.recorder': 'Registra lo schermo, una finestra o una scheda, la webcam o il microfono, oppure lo schermo con la webcam in un angolo. Taglia e salva come WebM, MP4 o GIF.',
   'ui.appdesc.shrink': 'Riduci un video per farlo rientrare in un limite di dimensione: 10 MB per Discord, 25 MB per l’e-mail o qualsiasi dimensione. Il bitrate si calcola dalla durata, con due passaggi per farlo rientrare, su questo dispositivo.',
   'ui.appdesc.audio': 'Taglia, ritaglia e unisci file audio su questo dispositivo: dissolvenze, volume, velocità e tonalità, equalizzatore e riduzione del rumore, salvati come MP3, WAV o suoneria.',

@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.app.signature.description': 'Make an email signature with your details, logo and social links in four templates, then copy it into Gmail, Outlook or Apple Mail. Free.',
   'seo.app.transcribe.title': 'Slop Transcribe: voice, MP3 and video to text | Slopographic',
   'seo.app.transcribe.description': 'Record your voice or add MP3, WAV or video files and get the text on your device with Whisper. Correct it, then save as text, Word or subtitles.',
+  'seo.app.speak.title': 'Slop Speak: free text to speech in your browser | Slopographic',
+  'seo.app.speak.description': 'Paste text or open a PDF, Word or subtitle file and hear it read aloud, each sentence highlighted. Save it as WAV or MP3 on your device. Nothing uploaded.',
   'seo.app.recorder.title': 'Slop Recorder: free screen recorder in your browser | Slopographic',
   'seo.app.recorder.description': 'Record your screen, a tab, your webcam or microphone, or the screen with your webcam in a corner. Trim it, save as WebM, MP4 or GIF. Nothing uploaded.',
   'seo.app.shrink.title': 'Slop Shrink: compress a video to 10 MB for Discord, free | Slopographic',

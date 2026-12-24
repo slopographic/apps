@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.appdesc.nodes': 'Ein Knoten-Rechner: Jeder Knoten ist ein Name mit einer Formel; ein Name, der in einer anderen Formel vorkommt, ist ein Draht, und eine Änderung aktualisiert jeden nachgelagerten Knoten. Einheiten, Währung und Datum wie in Slopculator.',
   'ui.appdesc.signature': 'Eine E-Mail-Signatur mit Name, Titel, Firma, Kontaktdaten, Logo und Social-Links erstellen und dann in Gmail, Outlook oder Apple Mail einfügen.',
   'ui.appdesc.transcribe': 'Eine Sprachaufnahme, eine MP3 oder den Ton eines Videos auf diesem Gerät in Text verwandeln und dann als Text, Word oder Untertitel speichern.',
+  'ui.appdesc.speak': 'Beliebigen Text mit den Stimmen des Browsers vorlesen lassen, jeder Satz wird beim Lesen hervorgehoben, oder als WAV- oder MP3-Datei speichern, die auf diesem Gerät erstellt wird.',
   'ui.appdesc.recorder': 'Den Bildschirm, ein Fenster oder einen Tab, die Webcam oder das Mikrofon aufnehmen oder den Bildschirm mit der Webcam in einer Ecke. Zuschneiden und als WebM, MP4 oder GIF speichern.',
   'ui.appdesc.shrink': 'Ein Video so verkleinern, dass es in eine Größengrenze passt: 10 MB für Discord, 25 MB für E-Mail oder eine beliebige Größe. Die Bitrate wird aus der Länge berechnet, mit zwei Durchläufen zum Passen, auf diesem Gerät.',
   'ui.appdesc.audio': 'Audio auf diesem Gerät schneiden, zuschneiden und zusammenfügen: Ein- und Ausblenden, Lautstärke, Tempo und Tonhöhe, Equalizer und Rauschunterdrückung, gespeichert als MP3, WAV oder Klingelton.',

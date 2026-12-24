@@ -47,6 +47,7 @@
     "nodes": {"create":["build_graph","new_graph"],"add":["add_node"],"ops":[]},
     "serials": {"create":["new_count"],"add":["add_photos","add_serial","add_text"],"ops":[]},
     "transcribe": {"create":["new_batch"],"add":["add_from_drive"],"ops":["transcribe.text"]},
+    "speak": {"create":["new_text"],"add":["add_file","add_text"],"ops":[]},
     "recorder": {"create":["new_recording"],"add":["add_recording"],"ops":[]},
     "shrink": {"create":["new_shrink"],"add":["add_video"],"ops":[]},
     "signature": {"create":["new_signature"],"add":["add_links","add_picture"],"ops":[]},

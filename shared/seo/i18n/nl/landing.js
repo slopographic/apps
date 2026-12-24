@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.landing.signature.description': 'Slop Signature maakt een professionele e-mailhandtekening met je logo, contactgegevens en sociale links. Kopieer hem naar Gmail, Outlook of Apple Mail. Gratis.',
   'seo.landing.transcribe.title': 'Spraak naar tekst: opnemen en transcriberen op je apparaat | Slopographic',
   'seo.landing.transcribe.description': 'Neem je stem op of voeg audio- en videobestanden toe, en Whisper zet de spraak in je browser om in tekst. Bewerk de tekst en sla op als TXT, Word, SRT of VTT.',
+  'seo.landing.speak.title': 'Tekst-naar-spraak, gratis en privé: voorlezen of MP3 opslaan | Slop Speak',
+  'seo.landing.speak.description': 'Gratis tekst-naar-spraak in je browser: hoor elke tekst, pdf of Word-bestand voorlezen met de zin gemarkeerd, en sla het op als MP3 of WAV. Geen upload.',
   'seo.landing.recorder.title': 'Gratis online schermopname met webcam, zonder installatie | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder neemt je scherm, een venster of tabblad, je webcam en microfoon op in de browser, met aftelling, pauze en bijsnijden. Geen watermerk.',
   'seo.landing.shrink.title': 'Gratis videocompressor naar een doelgrootte, zonder upload | Slopographic',

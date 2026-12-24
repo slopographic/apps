@@ -95,6 +95,7 @@
       "nodes",
       "serials",
       "transcribe",
+      "speak",
       "recorder",
       "audio",
       "shrink",

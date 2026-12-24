@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.reg.nodes.title': 'Slopnodes: калькулятор узлов', 'seo.reg.nodes.tagline': 'Калькулятор узлов: именованные связанные формулы, которые обновляются на лету. Ничего не отправляется.', 'seo.mq.nodes': 'калькулятор узлов',
   'seo.reg.serials.title': 'Счётчик серийных номеров по фото', 'seo.reg.serials.tagline': 'Подсчитывайте уникальные серийные номера в пачке фото. Ничего не отправляется.', 'seo.mq.serials': 'Счётчик серийных номеров по фото',
   'seo.reg.transcribe.title': 'Голос и аудио в текст', 'seo.reg.transcribe.tagline': 'Голос, MP3 или видео в текст на вашем устройстве. Ничего не отправляется.', 'seo.mq.transcribe': 'Голос и аудио в текст',
+  'seo.reg.speak.title': 'Синтез речи: чтение вслух', 'seo.reg.speak.tagline': 'Синтез речи: слушайте любой текст вслух или сохраните его как аудио. Ничего не загружается.', 'seo.mq.speak': 'Синтез речи',
   'seo.reg.recorder.title': 'Запись экрана', 'seo.reg.recorder.tagline': 'Запишите экран, веб-камеру или микрофон. Ничего не отправляется.', 'seo.mq.recorder': 'Запись экрана',
   'seo.reg.shrink.title': 'Сжатие видео до заданного размера', 'seo.reg.shrink.tagline': 'Сожмите видео, чтобы оно уложилось в Discord, почту или любой лимит размера. Ничего не загружается.', 'seo.mq.shrink': 'Сжатие видео до заданного размера',
   'seo.reg.signature.title': 'Генератор подписи письма', 'seo.reg.signature.tagline': 'Подпись письма для Gmail, Outlook или Apple Mail. Ничего не отправляется.', 'seo.mq.signature': 'Генератор подписи письма',

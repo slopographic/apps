@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.nodes.title': 'Slopnodes: knooppuntrekenmachine', 'seo.reg.nodes.tagline': 'Een knooppuntrekenmachine: benoemde formules, met elkaar verbonden, die live bijwerken. Niets geüpload.', 'seo.mq.nodes': 'knooppuntrekenmachine',
   'seo.reg.serials.title': 'Serienummerteller: unieke serienummers tellen uit foto’s', 'seo.reg.serials.tagline': 'Tel unieke serienummers in een reeks foto’s. Niets geüpload.', 'seo.mq.serials': 'Serienummerteller',
   'seo.reg.transcribe.title': 'Stem en audio naar tekst', 'seo.reg.transcribe.tagline': 'Stem, mp3 of video naar tekst, op je apparaat. Niets geüpload.', 'seo.mq.transcribe': 'Stem en audio naar tekst',
+  'seo.reg.speak.title': 'Tekst-naar-spraak: voorlezen', 'seo.reg.speak.tagline': 'Tekst-naar-spraak: hoor elke tekst voorlezen, of sla hem op als audio. Er wordt niets geüpload.', 'seo.mq.speak': 'Tekst-naar-spraak',
   'seo.reg.recorder.title': 'Schermopnemer', 'seo.reg.recorder.tagline': 'Neem je scherm, webcam of microfoon op. Niets geüpload.', 'seo.mq.recorder': 'Schermopnemer',
   'seo.reg.shrink.title': 'Videocompressor naar een doelgrootte', 'seo.reg.shrink.tagline': 'Verklein een video zodat hij past in Discord, e-mail of elke groottelimiet. Er wordt niets geüpload.', 'seo.mq.shrink': 'Videocompressor naar een doelgrootte',
   'seo.reg.signature.title': 'Generator voor e-mailhandtekeningen', 'seo.reg.signature.tagline': 'Een e-mailhandtekening voor Gmail, Outlook of Apple Mail. Niets geüpload.', 'seo.mq.signature': 'Generator voor e-mailhandtekeningen',

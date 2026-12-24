@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.nodes.title': 'Slopnodes：ノード計算機', 'seo.reg.nodes.tagline': '名前を付けた数式をつないで、リアルタイムに更新するノード計算機です。アップロードはありません。', 'seo.mq.nodes': 'Slopnodes：ノード計算機',
   'seo.reg.serials.title': 'シリアル番号カウンター：写真から一意のシリアルを数える', 'seo.reg.serials.tagline': '一連の写真の中から一意のシリアル番号を数えます。アップロードはありません。', 'seo.mq.serials': 'シリアル番号カウンター：写真から一意のシリアルを数える',
   'seo.reg.transcribe.title': '音声と音声ファイルのテキスト変換', 'seo.reg.transcribe.tagline': '声、MP3、動画を端末上でテキストに変換します。アップロードはありません。', 'seo.mq.transcribe': '音声と音声ファイルのテキスト変換',
+  'seo.reg.speak.title': 'テキスト読み上げ: 読み上げ', 'seo.reg.speak.tagline': 'テキスト読み上げ: どんなテキストも読み上げて聞けます。音声として保存もできます。アップロードはされません。', 'seo.mq.speak': 'テキスト読み上げ',
   'seo.reg.recorder.title': '画面録画', 'seo.reg.recorder.tagline': '画面、ウェブカメラ、マイクを録画します。アップロードはありません。', 'seo.mq.recorder': '画面録画',
   'seo.reg.shrink.title': '目標サイズに圧縮する動画圧縮ツール', 'seo.reg.shrink.tagline': 'Discord、メール、任意のサイズ上限に収まるように動画を圧縮します。アップロードはありません。', 'seo.mq.shrink': '目標サイズに圧縮する動画圧縮ツール',
   'seo.reg.signature.title': 'メール署名の作成ツール', 'seo.reg.signature.tagline': 'Gmail、Outlook、Apple Mail向けのメール署名。アップロードはありません。', 'seo.mq.signature': 'メール署名の作成ツール',

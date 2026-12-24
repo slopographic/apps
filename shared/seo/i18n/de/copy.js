@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.app.signature.description': 'E-Mail-Signatur mit Ihren Angaben, Logo und Social-Media-Links in vier Vorlagen erstellen und dann in Gmail, Outlook oder Apple Mail einfügen. Kostenlos.',
   'seo.app.transcribe.title': 'Slop Transcribe: Sprache und Video in Text | Slopographic',
   'seo.app.transcribe.description': 'Sprache aufnehmen oder MP3-, WAV- und Videodateien laden. Whisper erstellt den Text auf dem Gerät. Korrigieren, dann als Text, Word oder Untertitel speichern.',
+  'seo.app.speak.title': 'Slop Speak: kostenlose Text-zu-Sprache im Browser | Slopographic',
+  'seo.app.speak.description': 'Text einfügen oder eine PDF-, Word- oder Untertiteldatei öffnen und sie vorlesen lassen. Auf diesem Gerät als WAV oder MP3 speichern. Nichts wird hochgeladen.',
   'seo.app.recorder.title': 'Slop Recorder: kostenloser Bildschirmrecorder im Browser | Slopographic',
   'seo.app.recorder.description': 'Bildschirm, einen Tab, Webcam oder Mikrofon aufnehmen, auch mit Webcam-Ecke. Zuschneiden, speichern als WebM, MP4 oder GIF. Nichts wird hochgeladen.',
   'seo.app.shrink.title': 'Slop Shrink: Video auf 10 MB komprimieren, kostenlos | Slopographic',

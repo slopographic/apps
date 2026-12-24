@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.nodes.title': 'Slopnodes: 노드 계산기', 'seo.reg.nodes.tagline': '이름 붙인 수식을 연결해 실시간으로 갱신되는 노드 계산기입니다. 업로드되지 않습니다.', 'seo.mq.nodes': '노드 계산기',
   'seo.reg.serials.title': '일련번호 계수기: 사진에서 고유한 일련번호 세기', 'seo.reg.serials.tagline': '사진 묶음에서 고유한 일련번호를 셉니다. 업로드되지 않습니다.', 'seo.mq.serials': '일련번호 계수기',
   'seo.reg.transcribe.title': '음성과 오디오를 텍스트로', 'seo.reg.transcribe.tagline': '음성, MP3, 영상을 기기에서 텍스트로. 업로드되지 않습니다.', 'seo.mq.transcribe': '음성과 오디오를 텍스트로',
+  'seo.reg.speak.title': '텍스트 음성 변환: 소리 내어 읽기', 'seo.reg.speak.tagline': '텍스트 음성 변환: 어떤 텍스트든 소리 내어 듣거나 소리로 저장하세요. 업로드되지 않습니다.', 'seo.mq.speak': '텍스트 음성 변환',
   'seo.reg.recorder.title': '화면 녹화기', 'seo.reg.recorder.tagline': '화면, 웹캠, 마이크를 녹화하세요. 업로드되지 않습니다.', 'seo.mq.recorder': '화면 녹화기',
   'seo.reg.shrink.title': '목표 크기로 압축하는 동영상 압축기', 'seo.reg.shrink.tagline': 'Discord, 이메일 또는 임의의 크기 제한에 맞도록 동영상을 줄입니다. 업로드는 없습니다.', 'seo.mq.shrink': '목표 크기로 압축하는 동영상 압축기',
   'seo.reg.signature.title': '이메일 서명 생성기', 'seo.reg.signature.tagline': 'Gmail, Outlook, Apple Mail용 이메일 서명입니다. 업로드되지 않습니다.', 'seo.mq.signature': '이메일 서명 생성기',

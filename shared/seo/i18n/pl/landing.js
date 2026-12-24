@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.signature.description': 'Slop Signature tworzy podpis e-mail z logo, danymi i linkami społecznościowymi. Skopiuj go do Gmaila, Outlooka lub Apple Mail. Za darmo.',
   'seo.landing.transcribe.title': 'Głos na tekst: nagraj i przepisz na swoim urządzeniu | Slopographic',
   'seo.landing.transcribe.description': 'Nagraj głos albo dodaj pliki audio i wideo, a Whisper zamieni mowę na tekst w przeglądarce. Popraw go i zapisz jako TXT, Word, SRT lub VTT.',
+  'seo.landing.speak.title': 'Zamiana tekstu na mowę za darmo: czytaj na głos lub zapisz MP3 | Slop Speak',
+  'seo.landing.speak.description': 'Darmowa zamiana tekstu na mowę w przeglądarce: słuchaj dowolnego tekstu, PDF lub Worda czytanego na głos, a potem zapisz jako MP3 lub WAV. Bez wysyłania.',
   'seo.landing.recorder.title': 'Darmowy rejestrator ekranu online z kamerą, bez instalacji | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder nagrywa ekran, okno lub kartę, kamerę i mikrofon w przeglądarce, z odliczaniem, pauzą i przycinaniem. Bez rejestracji i znaku wodnego.',
   'seo.landing.shrink.title': 'Darmowy kompresor wideo do zadanego rozmiaru, bez wysyłania | Slopographic',
