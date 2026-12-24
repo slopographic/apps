@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.app.upscale.description': 'Bilder und kurze Videos mit KI auf dem Gerät 2- oder 4-fach vergrößern. Modus Schnell oder Qualität, gekachelt, mit Vorher-nachher-Regler.',
   'seo.app.watermark.title': 'Slop Watermark: Wasserzeichen für Fotos, Videos und PDFs | Slopographic',
   'seo.app.watermark.description': 'Fotos, Videos und PDFs auf einmal mit Logo oder Text versehen: neun Positionen, Kachelung, Drehung. Einzeln laden oder als ZIP. Nichts wird hochgeladen.',
+  'seo.app.compress.title': 'Slop Compress: Bilder komprimieren, JPEG, PNG, WebP, AVIF | Slopographic',
+  'seo.app.compress.description': 'Viele Bilder auf einmal in Ihrem Browser komprimieren: JPEG, WebP, AVIF und PNG, nach Qualität oder Dateigröße. Nichts wird hochgeladen.',
   'seo.app.contacts.title': 'Kostenloser Kontaktverwalter: vCard, CSV, Dubletten | Slopographic',
   'seo.app.contacts.description': 'Ein Adressbuch für den Browser. vCard 2.1, 3.0 und 4.0 oder CSV importieren, Dubletten zusammenführen und für iOS, Android, Google und Outlook exportieren.',
   'seo.app.inventory.title': 'Kostenlose Lagerverwaltung mit Barcodes: Slop Inventory | Slopographic',

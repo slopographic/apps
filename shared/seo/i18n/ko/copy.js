@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.app.upscale.description': '기기에서 실행되는 AI로 사진과 짧은 영상을 2배 또는 4배로 키우세요. 빠름 또는 품질 모드, 타일 처리, 전후 비교 슬라이더를 지원합니다.',
   'seo.app.watermark.title': 'Slop Watermark: 사진, 영상, PDF에 워터마크 | Slopographic',
   'seo.app.watermark.description': '로고나 텍스트로 사진, 영상, PDF에 한꺼번에 워터마크를 넣으세요. 레이어, 9개 위치, 타일 배치와 회전을 지원합니다. 파일별 또는 ZIP으로 받을 수 있습니다. 업로드되지 않습니다.',
+  'seo.app.compress.title': 'Slop Compress: JPEG, PNG, WebP, AVIF 이미지 압축 | Slopographic',
+  'seo.app.compress.description': '브라우저에서 많은 이미지를 한꺼번에 압축: JPEG, WebP, AVIF, 색상을 줄인 PNG를 품질이나 파일 크기로. 업로드는 없습니다.',
   'seo.app.contacts.title': '무료 연락처 관리: vCard, CSV, 중복 찾기 | Slopographic',
   'seo.app.contacts.description': '브라우저에서 쓰는 주소록입니다. vCard 2.1, 3.0, 4.0 또는 CSV를 가져오고, 중복을 합치고, iOS, Android, Google, Outlook용으로 내보냅니다.',
   'seo.app.inventory.title': '무료 재고 및 바코드 관리: Slop Inventory | Slopographic',

@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.all-tools.description': 'Chaque outil gratuit de Slopographic dans une seule liste : PDF, images, vidéo, audio, documents et gestion, dans votre navigateur, sans envoi ni compte.',
   'seo.landing.watermark.title': 'Filigraner photos, vidéos et PDF d’un coup, gratuit | Slop Watermark',
   'seo.landing.watermark.description': 'Filigranez des centaines de photos, vidéos et PDF d’un coup avec votre logo ou un texte : neuf positions, aperçu en direct et ZIP. Gratuit, rien n’est envoyé.',
+  'seo.landing.compress.title': 'Compresseur d’images : alléger JPEG, PNG et WebP | Slop Compress',
+  'seo.landing.compress.description': 'Compresseur d’images gratuit dans le navigateur : alléger en lot des JPEG, PNG, WebP et AVIF, selon une qualité ou une taille de fichier. Sans envoi.',
   'seo.landing.photoslop.title': 'Éditeur de photos en ligne gratuit, calques, masques et PSD | PhotoSlop',
   'seo.landing.photoslop.description': 'Éditeur de photos gratuit dans le navigateur : calques, masques, 17 modes de fusion, PSD, filtres et retouche. Sans installation ni compte, rien n’est envoyé.',
   'seo.landing.vector.title': 'Éditeur vectoriel en ligne gratuit : SVG, plume et calques | SlopVector',

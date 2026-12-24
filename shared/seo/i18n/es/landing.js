@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.landing.all-tools.description': 'Todas las herramientas gratis de Slopographic en una lista: PDF, imagen, vídeo, audio, documentos y negocio, en tu navegador, sin subidas ni cuenta.',
   'seo.landing.watermark.title': 'Pon marcas de agua a fotos, vídeos y PDF a la vez, gratis | Slop Watermark',
   'seo.landing.watermark.description': 'Pon marcas de agua a cientos de fotos, vídeos y PDF a la vez con tu logotipo o texto: nueve posiciones, mosaico, vista previa y ZIP. Gratis, sin subidas.',
+  'seo.landing.compress.title': 'Compresor de imágenes: reduce JPEG, PNG y WebP gratis | Slop Compress',
+  'seo.landing.compress.description': 'Compresor de imágenes gratis en tu navegador: reduce en lote JPEG, PNG, WebP y AVIF, a una calidad o un tamaño de archivo. Sin subida ni registro.',
   'seo.landing.photoslop.title': 'Editor de fotos online gratis con capas, máscaras y PSD | PhotoSlop',
   'seo.landing.photoslop.description': 'Editor de fotos online gratis: capas, máscaras, 17 modos de fusión, PSD que abre y guarda, filtros y retoque. Sin instalar, sin cuenta ni subidas.',
   'seo.landing.vector.title': 'Editor vectorial online gratis: SVG, pluma y capas | SlopVector',

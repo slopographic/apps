@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.all-tools.description': 'Slopographic’teki her ücretsiz araç tek bir listede: tarayıcınızda çalışan PDF, resim, video, ses, belge ve iş görevleri; yükleme ve hesap yok.',
   'seo.landing.watermark.title': 'Fotoğraf, video ve PDF\'lere toplu filigran, ücretsiz | Slop Watermark',
   'seo.landing.watermark.description': 'Yüzlerce fotoğraf, video ve PDF\'ye logonuzla ya da metninizle aynı anda filigran: dokuz konum, döşeme, canlı önizleme ve ZIP. Ücretsiz, hiçbir şey yüklenmez.',
+  'seo.landing.compress.title': 'Resim sıkıştırıcı: JPEG, PNG ve WebP’yi ücretsiz küçültün | Slop Compress',
+  'seo.landing.compress.description': 'Tarayıcıda ücretsiz resim sıkıştırıcı: JPEG, PNG, WebP ve AVIF’yi toplu olarak kaliteye veya dosya boyutuna göre küçültün. Yükleme ve kayıt yok.',
   'seo.landing.photoslop.title': 'Katmanlı ve maskeli ücretsiz çevrimiçi fotoğraf düzenleyici | PhotoSlop',
   'seo.landing.photoslop.description': 'Tarayıcınızda ücretsiz çevrimiçi fotoğraf düzenleyici: katmanlar, maskeler, 17 karıştırma kipi, PSD açma ve kaydetme, filtreler. Kurulum ve hesap yok.',
   'seo.landing.vector.title': 'Ücretsiz çevrimiçi vektör düzenleyici: SVG, kalem aracı | SlopVector',

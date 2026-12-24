@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.app.upscale.description': 'Ingrandisci foto e brevi video 2x o 4x con un’AI che gira sul tuo dispositivo. Modalità Veloce o Qualità, a riquadri, con cursore prima/dopo.',
   'seo.app.watermark.title': 'Slop Watermark: filigrana per foto, video e PDF | Slopographic',
   'seo.app.watermark.description': 'Applica filigrane a foto, video e PDF in blocco, con logo o testo: livelli, nove posizioni, ripetizione e rotazione. Nulla viene caricato.',
+  'seo.app.compress.title': 'Slop Compress: comprimi immagini JPEG, PNG, WebP e AVIF | Slopographic',
+  'seo.app.compress.description': 'Comprimi molte immagini insieme nel browser: JPEG, WebP, AVIF e PNG con meno colori, per qualità o dimensione del file. Nessun caricamento.',
   'seo.app.contacts.title': 'Gestore contatti gratuito: vCard, CSV e duplicati | Slopographic',
   'seo.app.contacts.description': 'Una rubrica per il browser. Importa vCard 2.1, 3.0 e 4.0 o CSV, unisci i duplicati ed esporta per iOS, Android, Google e Outlook.',
   'seo.app.inventory.title': 'Magazzino gratuito con codici a barre: Slop Inventory | Slopographic',

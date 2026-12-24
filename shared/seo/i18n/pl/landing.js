@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.all-tools.description': 'Każde darmowe narzędzie Slopographic na jednej liście: PDF, obrazy, wideo, audio, dokumenty i biuro. Działa w przeglądarce, bez wysyłania i bez konta.',
   'seo.landing.watermark.title': 'Znaki wodne na zdjęciach, wideo i PDF-ach naraz, za darmo | Slop Watermark',
   'seo.landing.watermark.description': 'Znaki wodne do setek zdjęć, wideo i PDF-ów naraz: logo lub tekst, dziewięć pozycji, podgląd i ZIP. Za darmo, nic nie jest przesyłane.',
+  'seo.landing.compress.title': 'Kompresor obrazów: zmniejsz JPEG, PNG i WebP za darmo | Slop Compress',
+  'seo.landing.compress.description': 'Darmowy kompresor obrazów w przeglądarce: hurtowo zmniejszaj JPEG, PNG, WebP i AVIF według jakości lub rozmiaru pliku. Bez wysyłania i rejestracji.',
   'seo.landing.photoslop.title': 'Darmowy edytor zdjęć online z warstwami, maskami i PSD | PhotoSlop',
   'seo.landing.photoslop.description': 'Darmowy edytor zdjęć online w przeglądarce: warstwy, maski, 17 trybów mieszania, otwieranie i zapis PSD, filtry i narzędzia do retuszu. Bez instalacji i konta.',
   'seo.landing.vector.title': 'Darmowy edytor wektorowy online: SVG, pióro i warstwy | SlopVector',

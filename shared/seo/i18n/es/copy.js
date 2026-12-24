@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.app.upscale.description': 'Haz imágenes y vídeos cortos 2x o 4x más grandes con IA que funciona en tu dispositivo. Modo Rápido o Calidad, por mosaicos, con deslizador de antes y después.',
   'seo.app.watermark.title': 'Slop Watermark: pon marcas de agua a fotos, vídeos y PDF | Slopographic',
   'seo.app.watermark.description': 'Pon marcas de agua a fotos, vídeos y PDF a la vez con tu logotipo o texto: capas, nueve posiciones, mosaico y rotación. Cada archivo o un ZIP.',
+  'seo.app.compress.title': 'Slop Compress: comprime imágenes JPEG, PNG, WebP y AVIF | Slopographic',
+  'seo.app.compress.description': 'Comprime muchas imágenes a la vez en tu navegador: JPEG, WebP, AVIF y PNG con menos colores, por calidad o tamaño de archivo. Nada se sube.',
   'seo.app.contacts.title': 'Gestor de contactos gratis: vCard, CSV y duplicados | Slopographic',
   'seo.app.contacts.description': 'Una libreta de direcciones para tu navegador. Importa vCard 2.1, 3.0 y 4.0 o CSV, combina duplicados y exporta para iOS, Android, Google y Outlook.',
   'seo.app.inventory.title': 'Slop Inventory: control de stock y códigos de barras gratis | Slopographic',

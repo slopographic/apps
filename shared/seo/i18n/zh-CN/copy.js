@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.app.upscale.description': '借助在你设备上运行的 AI，把图片和短视频放大 2 倍或 4 倍。提供快速和质量两种模式，支持分块处理，并带前后对比滑块。',
   'seo.app.watermark.title': 'Slop Watermark：为照片、视频和 PDF 添加水印 | Slopographic',
   'seo.app.watermark.description': '用你的徽标或文字一次为照片、视频和 PDF 加水印：图层、九个位置、平铺和旋转。可逐个下载或下载 ZIP。图片不会上传。',
+  'seo.app.compress.title': 'Slop Compress：压缩 JPEG、PNG、WebP 和 AVIF 图片 | Slopographic',
+  'seo.app.compress.description': '在浏览器中一次压缩多张图片：JPEG、WebP、AVIF，以及减少颜色的 PNG，可按质量或文件大小压缩。不上传任何内容。',
   'seo.app.contacts.title': '免费通讯录管理：vCard、CSV 和重复项 | Slopographic',
   'seo.app.contacts.description': '浏览器中的通讯录。可导入 vCard 2.1、3.0、4.0 或 CSV，合并重复联系人，并导出到 iOS、安卓、Google 和 Outlook。',
   'seo.app.inventory.title': '免费库存和条码库存跟踪：Slop Inventory | Slopographic',

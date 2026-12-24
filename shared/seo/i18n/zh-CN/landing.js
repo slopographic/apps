@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.landing.all-tools.description': 'Slopographic 上的全部免费工具，汇总在一个列表中：PDF、图片、视频、音频、文档和商务任务，均在浏览器中运行，无需上传，也无需账户。',
   'seo.landing.watermark.title': '一次为照片、视频和 PDF 加水印，免费 | Slop Watermark',
   'seo.landing.watermark.description': '用你的徽标或文字一次为数百张照片、视频和 PDF 加水印：九个位置、平铺、实时预览和 ZIP 下载。免费，不上传任何内容。',
+  'seo.landing.compress.title': '图片压缩器：免费缩小 JPEG、PNG 和 WebP | Slop Compress',
+  'seo.landing.compress.description': '免费的浏览器图片压缩器：批量缩小 JPEG、PNG、WebP 和 AVIF，可按质量或文件大小压缩。无需上传或注册。',
   'seo.landing.photoslop.title': '免费在线照片编辑器，支持图层、蒙版和 PSD | PhotoSlop',
   'seo.landing.photoslop.description': '浏览器中的免费在线照片编辑器：图层、蒙版、17 种混合模式、PSD 打开与保存、滤镜和修复工具。无需安装，无需账户，不上传任何内容。',
   'seo.landing.vector.title': '免费在线矢量编辑器：SVG、钢笔工具和图层 | SlopVector',
