@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'checksum.app.length_differs': '길이가 다릅니다. {alg} 해시는 {n}자입니다. 알고리즘을 확인하세요.',
   'checksum.app.match': '일치합니다. 파일이 게시된 파일과 같습니다.',
   'checksum.app.no_match': '일치하지 않습니다. 파일이 게시된 해시와 다릅니다.',
+  'checksum.app.switched': '{name}의 {alg}: 붙여넣은 해시의 길이에 맞춰 선택됨',
+  'checksum.app.md5': '이것은 MD5 해시(32자)입니다. 여기서는 MD5를 제공하지 않습니다. 배포자에게 SHA-256 해시를 요청하세요.',
+  'checksum.app.reading_pct': '{name} 읽는 중 ({mb} MB): {pct}%…',
 });

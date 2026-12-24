@@ -25,4 +25,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'checksum.app.length_differs': 'La longitud no coincide: el hash {alg} tiene {n} caracteres. Revisa el algoritmo.',
   'checksum.app.match': 'Coincide: el archivo es el que se publicó.',
   'checksum.app.no_match': 'No coincide: el archivo es distinto del hash publicado.',
+  'checksum.app.switched': '{alg} de {name}: elegido para coincidir con la longitud del hash pegado',
+  'checksum.app.md5': 'Es un hash MD5 (32 caracteres). MD5 no se ofrece aquí: pida al editor un hash SHA-256.',
+  'checksum.app.reading_pct': 'Leyendo {name} ({mb} MB): {pct} %…',
 });

@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'checksum.app.length_differs': 'De lengte verschilt: de {alg}-hash is {n} tekens. Controleer het algoritme.',
   'checksum.app.match': 'Komt overeen: het bestand is het bestand dat is gepubliceerd.',
   'checksum.app.no_match': 'Komt niet overeen: het bestand verschilt van de gepubliceerde hash.',
+  'checksum.app.switched': '{alg} van {name}: gekozen om de lengte van de geplakte hash te volgen',
+  'checksum.app.md5': 'Dit is een MD5-hash (32 tekens). MD5 wordt hier niet aangeboden: vraag de uitgever om een SHA-256-hash.',
+  'checksum.app.reading_pct': '{name} wordt gelezen ({mb} MB): {pct}%…',
 });

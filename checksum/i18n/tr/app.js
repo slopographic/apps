@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'checksum.app.length_differs': 'Uzunluk farklı: {alg} karma değeri {n} karakter. Algoritmayı denetleyin.',
   'checksum.app.match': 'Eşleşiyor: dosya yayımlanan dosyayla aynı.',
   'checksum.app.no_match': 'Eşleşmiyor: dosya yayımlanmış karma değerden farklı.',
+  'checksum.app.switched': '{name} için {alg}: yapıştırılan özetin uzunluğuna uyacak şekilde seçildi',
+  'checksum.app.md5': 'Bu bir MD5 özetidir (32 karakter). MD5 burada desteklenmiyor: yayımcıdan bir SHA-256 özeti isteyin.',
+  'checksum.app.reading_pct': '{name} okunuyor ({mb} MB): %{pct}…',
 });

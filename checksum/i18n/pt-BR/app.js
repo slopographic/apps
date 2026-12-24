@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'checksum.app.length_differs': 'O tamanho difere: o hash {alg} tem {n} caracteres. Verifique o algoritmo.',
   'checksum.app.match': 'Confere: o arquivo é o que foi publicado.',
   'checksum.app.no_match': 'Não confere: o arquivo é diferente do hash publicado.',
+  'checksum.app.switched': '{alg} de {name}: escolhido para combinar com o tamanho do hash colado',
+  'checksum.app.md5': 'Isto é um hash MD5 (32 caracteres). O MD5 não é oferecido aqui: peça ao editor um hash SHA-256.',
+  'checksum.app.reading_pct': 'Lendo {name} ({mb} MB): {pct}%…',
 });

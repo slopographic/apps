@@ -49,4 +49,6 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'html2pdf.status.builtin': 'integrada',
   'html2pdf.status.not_opened': 'A caixa de impressão não abriu.',
   'html2pdf.cmd.open': 'Abrir um arquivo HTML…',
+  'html2pdf.source.attach_files': 'Anexar imagens e folhas de estilo locais…',
+  'html2pdf.source.clear_files': 'Limpar os arquivos anexados',
 });

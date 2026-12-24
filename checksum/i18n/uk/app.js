@@ -25,4 +25,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'checksum.app.length_differs': 'Довжина не збігається: хеш {alg} має {n} символів. Перевірте алгоритм.',
   'checksum.app.match': 'Збіг: файл той самий, що було опубліковано.',
   'checksum.app.no_match': 'Не збігається: файл відрізняється від опублікованого хешу.',
+  'checksum.app.switched': '{alg} для {name}: обрано відповідно до довжини вставленого хешу',
+  'checksum.app.md5': 'Це хеш MD5 (32 символи). MD5 тут не пропонується: попросіть видавця надати хеш SHA-256.',
+  'checksum.app.reading_pct': 'Читання {name} ({mb} МБ): {pct}%…',
 });

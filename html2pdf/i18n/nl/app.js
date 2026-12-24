@@ -49,4 +49,6 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'html2pdf.status.builtin': 'ingebouwd',
   'html2pdf.status.not_opened': 'Het afdrukvenster is niet geopend.',
   'html2pdf.cmd.open': 'Een HTML-bestand openen…',
+  'html2pdf.source.attach_files': 'Lokale afbeeldingen en stijlbladen bijvoegen…',
+  'html2pdf.source.clear_files': 'Bijgevoegde bestanden wissen',
 });

@@ -50,4 +50,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'html2pdf.status.builtin': '기본 제공',
   'html2pdf.status.not_opened': '인쇄 대화 상자가 열리지 않았습니다.',
   'html2pdf.cmd.open': 'HTML 파일 열기…',
+  'html2pdf.source.attach_files': '로컬 이미지와 스타일시트 첨부…',
+  'html2pdf.source.clear_files': '첨부 파일 지우기',
 });
