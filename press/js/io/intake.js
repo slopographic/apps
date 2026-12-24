@@ -30,7 +30,10 @@
   /** The one reader: open (mode 'new', or a project file) or place. A Slop Drive project stays linked: Save writes back to it. */
   function read(f, ctx) {
     if (ctx.mode === 'new' || isProject(f)) {
-      return PR.io.openAny(f).then(function () { if (ctx.drive && isProject(f)) S.driveId = ctx.drive.id; return f.name; });
+      return PR.io.confirmReplace().then(function (ok) {
+        if (!ok) return null;   // the open document stays
+        return PR.io.openAny(f).then(function () { if (ctx.drive && isProject(f)) S.driveId = ctx.drive.id; return f.name; });
+      });
     }
     var frame = (ctx.data && ctx.data.frame) || frameAt(f, ctx.at);
     return PR.place.files([f], { frame: frame }).then(function () { return f.name; });

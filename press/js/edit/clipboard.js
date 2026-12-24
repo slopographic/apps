@@ -4,7 +4,8 @@
   'use strict';
   var PR = window.PR, S = PR.state, M = PR.model, I = PR.items, U = PR.util, H = PR.history;
   var CB = PR.clipboard = { data: null };
-  var MARK = 'SLOPPRESS1:';
+  var MARK = 'SLOPPRESS1:';                    // the old text/plain form, still read when pasted
+  var TYPE = 'application/x-slop-press';       // the frames as JSON, for Press itself (other apps never see it)
 
   function pack(ids) {
     var items = [], stories = {}, assets = {};
@@ -15,6 +16,20 @@
       if (c.asset && S.doc.assets[c.asset]) assets[c.asset] = S.doc.assets[c.asset];
     });
     return { items: items, stories: stories, assets: assets };
+  }
+  /** What other apps get as text/plain: the copied frames' story text (each story once; no page-number marker). */
+  CB.plainOf = function (d) {
+    var seen = {}, out = [];
+    (d && d.items || []).forEach(function (it) {
+      var st = it.type === 'text' && d.stories[it.story]; if (!st || seen[it.story]) return;
+      seen[it.story] = true; out.push(String(st.text || '').split(M.PAGE_NUM).join(''));
+    });
+    return out.join('\n\n');
+  };
+  function put(e, d) {
+    e.clipboardData.setData(TYPE, JSON.stringify(d));
+    e.clipboardData.setData('text/plain', CB.plainOf(d));
+    e.preventDefault();
   }
   CB.has = function () { return !!CB.data; };
   CB.copyItems = function (cut) {
@@ -54,22 +69,22 @@
   function editable(t) { return t && (t.tagName === 'INPUT' || (t.tagName === 'TEXTAREA' && t.id !== 'textInput') || t.tagName === 'SELECT' || t.isContentEditable); }
   document.addEventListener('copy', function (e) {
     if (S.text || editable(e.target) || !S.sel.length) return;
-    var d = CB.copyItems(false); if (!d) return;
-    e.clipboardData.setData('text/plain', MARK + JSON.stringify(d)); e.preventDefault();
+    var d = CB.copyItems(false); if (d) put(e, d);
   });
   document.addEventListener('cut', function (e) {
     if (S.text || editable(e.target) || !S.sel.length) return;
-    var d = CB.copyItems(true); if (!d) return;
-    e.clipboardData.setData('text/plain', MARK + JSON.stringify(d)); e.preventDefault();
+    var d = CB.copyItems(true); if (d) put(e, d);
   });
   // A pasted file (a picture) is the intake's (io/intake.js), which takes it first; this is Press's own clipboard and text.
   document.addEventListener('paste', function (e) { // intake-ok: the items copied in Press, and pasted text
     if (e.defaultPrevented || S.text || editable(e.target) || !S.doc) return;
     var dt = e.clipboardData; if (!dt) return;
-    var txt = dt.getData('text/plain');
+    var own = dt.getData(TYPE), txt = dt.getData('text/plain');
     e.preventDefault();
-    if (txt && txt.indexOf(MARK) === 0) { try { CB.data = JSON.parse(txt.slice(MARK.length)); } catch (er) { /* fall back to the in-memory copy */ } CB.pasteItems(false); return; }
-    if (txt) { PR.place.text(txt); return; }
+    if (!own && txt && txt.indexOf(MARK) === 0) own = txt.slice(MARK.length);
+    if (own) { try { CB.data = JSON.parse(own); } catch (er) { /* fall back to the in-memory copy */ } CB.pasteItems(false); return; }
+    // the text of our own last copy (a browser that dropped the Press type): the frames, not a new text frame
+    if (txt && !(CB.data && txt === CB.plainOf(CB.data))) { PR.place.text(txt); return; }
     CB.pasteItems(false);
   });
 })();

@@ -24,4 +24,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'press.io.building_offline': 'Skapar offlinekopia…',
   'press.io.offline_done': 'Laddade ned {name} – öppna den från disken, den fungerar offline',
   'press.io.offline_failed': 'Det gick inte att skapa offlinekopian: {error}',
+  'press.io.replace_title': 'Ignorera osparade ändringar?',
+  'press.io.replace_body': '{name} har ändringar som inte är sparade i en fil eller i Slop Drive. Om du öppnar ett annat dokument ersätts det, och Ångra kan inte ta tillbaka det.',
+  'press.io.replace_discard': 'Ignorera och öppna',
 });
