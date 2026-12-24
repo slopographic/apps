@@ -12,9 +12,11 @@
 
   // A render reads the stored profile, then fills the form. A save (or a newer render) while it reads makes what it read
   // old: it then leaves the form alone, so it cannot put the values from before the save back (the form went stale).
-  let gen = 0;
+  // While the form has typed, unsaved changes (dirty), or focus is in it, a redraw leaves it alone: a store change here or
+  // in another tab must not throw away what is being typed.
+  let gen = 0, dirty = false;
   async function render() {
-    if (document.activeElement && document.activeElement.closest && document.activeElement.closest('#cForm')) return;
+    if (dirty || (document.activeElement && document.activeElement.closest && document.activeElement.closest('#cForm'))) return;
     const mine = ++gen;
     const s = await NS.util.settings();
     if (mine !== gen) return;
@@ -36,12 +38,16 @@
     const r = await NS.profile.save({ companyName: $('cName').value, address: $('cAddress').value, taxNumber: $('cTax').value,
       defaultCurrency: $('cCur').value, locale: $('cLocale').value, defaultTaxRate: $('cRate').value, docLang: $('cDocLang').value });
     if (!r.ok) { $('cMsg').textContent = t('admin.co.not_saved', { why: NS.util.refusal(r) }); return; }
+    dirty = false;
     UI.toast(t('admin.co.saved'));
   }
 
   function mount() {
     $('cCurList').replaceChildren(...g.SlopData.locale.currencies().map((c) => el('option', { value: c })));
     $('cSave').addEventListener('click', save);
+    const typed = () => { dirty = true; };
+    $('cForm').addEventListener('input', typed);
+    $('cForm').addEventListener('change', typed);
   }
 
   NS.views = NS.views || {};

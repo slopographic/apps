@@ -5,6 +5,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('fr', {
+    'notfound.title': '404 · juste du slop ici',
+    'notfound.text': 'Cette page n’existe pas (ou plus).',
+    'notfound.home': 'Aller à l’accueil',
+    'offline.title': 'Vous êtes hors ligne',
+    'offline.text': 'Cette page n’a pas été enregistrée sur cet appareil. Les pages que vous avez ouvertes auparavant fonctionnent toujours hors ligne.',
+    'offline.drive': 'Ouvrir Slop Drive',
     'nav.home': 'Accueil',
     'nav.apps': 'Applications',
     'nav.status': 'État',

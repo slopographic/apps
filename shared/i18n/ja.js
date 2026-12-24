@@ -6,6 +6,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('ja', {
+    'notfound.title': '404 · ここには何もありません',
+    'notfound.text': 'このページは存在しません（もう存在しません）。',
+    'notfound.home': 'ホームページへ',
+    'offline.title': 'オフラインです',
+    'offline.text': 'このページはこのデバイスに保存されていません。以前開いたページはオフラインでも引き続き使えます。',
+    'offline.drive': 'Slop Drive を開く',
     'nav.home': 'ホーム',
     'nav.apps': 'アプリ',
     'nav.status': 'ステータス',

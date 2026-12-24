@@ -6,6 +6,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('zu', {
+    'notfound.title': '404 · i-slop kuphela lapha',
+    'notfound.text': 'Leli khasi alikho (manje).',
+    'notfound.home': 'Iya ekhasini lokuqala',
+    'offline.title': 'Awuxhumeki ku-inthanethi',
+    'offline.text': 'Leli khasi alilondolozwanga kule divayisi. Amakhasi owavule ngaphambili asasebenza ngaphandle kwe-inthanethi.',
+    'offline.drive': 'Vula i-Slop Drive',
     'nav.home': 'Ikhaya',
     'nav.apps': 'Ama-app',
     'nav.status': 'Isimo',

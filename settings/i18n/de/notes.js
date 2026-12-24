@@ -29,6 +29,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'settings.updates.release': 'Dieser Browser hat die Version {version}.',
   'settings.updates.no_copy': 'Noch keine Offline-Kopie: Seiten werden aus dem Netz geladen.',
   'settings.updates.loading': 'Neueste Version wird geladen…',
+  'settings.updates.offline': 'Sie sind offline: Nichts wurde geändert. Versuchen Sie es erneut, wenn Sie verbunden sind.',
   'settings.folder.needs_chromium': 'Ordner brauchen Chrome oder Edge. Slopographic bewahrt die Dateien in diesem Browser auf; auf dem Computer wird nichts geschrieben.',
   'settings.folder.none': 'Kein Ordner ist verbunden.',
   'settings.folder.connect': 'Ordner verbinden…',

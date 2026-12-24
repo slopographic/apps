@@ -6,6 +6,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('id', {
+    'notfound.title': '404 · cuma slop di sini',
+    'notfound.text': 'Halaman ini tidak ada (lagi).',
+    'notfound.home': 'Ke beranda',
+    'offline.title': 'Anda sedang offline',
+    'offline.text': 'Halaman ini tidak disimpan di perangkat ini. Halaman yang pernah Anda buka sebelumnya tetap berfungsi offline.',
+    'offline.drive': 'Buka Slop Drive',
     'nav.home': 'Beranda',
     'nav.apps': 'Aplikasi',
     'nav.status': 'Status',

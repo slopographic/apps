@@ -6,6 +6,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('ig', {
+    'notfound.title': '404 · naanị slop dị ebe a',
+    'notfound.text': 'Ihe ngosi a adịghị (ọzọ).',
+    'notfound.home': 'Gaa n’ụlọ',
+    'offline.title': 'Ịnweghị ịntanetị',
+    'offline.text': 'Ekwighị echekwa ihe ngosi a na ngwaọrụ a. Ihe ngosi ị mepere tupu ya ka na-arụ ọrụ na-enweghị ịntanetị.',
+    'offline.drive': 'Mepee Slop Drive',
     'nav.home': 'Ụlọ',
     'nav.apps': 'Ngwa',
     'nav.status': 'Ọnọdụ',

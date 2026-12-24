@@ -34,6 +34,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'settings.updates.release': '이 브라우저는 릴리스 {version}을(를) 사용 중입니다.',
   'settings.updates.no_copy': '아직 오프라인 사본이 없습니다. 페이지는 네트워크에서 불러옵니다.',
   'settings.updates.loading': '최신 버전을 불러오는 중…',
+  'settings.updates.offline': '오프라인 상태입니다. 아무것도 바뀌지 않았습니다. 연결된 후 다시 시도하세요.',
 
   'settings.folder.needs_chromium': '폴더는 Chrome 또는 Edge에서만 사용할 수 있습니다. Slopographic은 파일을 이 브라우저에 보관하며, 컴퓨터에는 아무것도 기록하지 않습니다.',
   'settings.folder.none': '연결된 폴더가 없습니다.',

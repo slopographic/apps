@@ -33,6 +33,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'settings.updates.release': 'Den här webbläsaren har version {version}.',
   'settings.updates.no_copy': 'Ingen offlinekopia än: sidorna läses in från nätverket.',
   'settings.updates.loading': 'Läser in senaste versionen…',
+  'settings.updates.offline': 'Du är offline: inget ändrades. Försök igen när du är ansluten.',
 
   'settings.folder.needs_chromium': 'Mappar kräver Chrome eller Edge. Slopographic sparar dina filer i den här webbläsaren och inget skrivs till datorn.',
   'settings.folder.none': 'Ingen mapp är ansluten.',

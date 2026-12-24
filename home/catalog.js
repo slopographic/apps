@@ -6,7 +6,8 @@
   // Status words, links and the tone's choices: home/sections.js (loaded first), so cards, list and table say the same.
   const H = window.SlopHomeSections || {};
   const tr = H.tr || ((k, en) => en);
-  const STATUS = { live: tr('status.live', 'Live'), beta: tr('status.beta', 'Beta'), building: tr('status.building', 'In development') };
+  const STATUS_EN = { live: 'Live', beta: 'Beta', building: 'In development' };
+  const status = (s) => tr('status.' + s, STATUS_EN[s] || s);   // read when drawn: the board is drawn again in a new language
   const ICONS = {
     page: '<path d="M12 6h17l9 9v27H12z"/><path d="M29 6v9h9M17 22h14M17 27h14M17 32h10"/>',
     grid: '<rect x="6" y="8" width="36" height="32" rx="2"/><path d="M6 17h36M6 26h36M6 33h36M17 8v32M29 8v32"/>',
@@ -51,7 +52,7 @@
     return s;
   };
   /** The status badge. Live tiles stay unbadged; app cards always show their status. */
-  const badge = (a, always) => { const t = H.badgeLabel ? H.badgeLabel(a.status, always) : (a.status === 'live' && !always ? '' : STATUS[a.status]); return t ? el('span', { class: 'badge ' + a.status, 'data-stage': a.status }, t) : null; };
+  const badge = (a, always) => { const t = H.badgeLabel ? H.badgeLabel(a.status, always) : (a.status === 'live' && !always ? '' : status(a.status)); return t ? el('span', { class: 'badge ' + a.status, 'data-stage': a.status }, t) : null; };
 
   /** A screenshot, or (until one exists) a generated tile in the app's colours. */
   function shot(a) {
@@ -156,7 +157,8 @@
   }
   /* ---------- status board ---------- */
   const board = document.getElementById('status-board');
-  if (board && !H.STORE) {   // the iPhone/iPad app has no Status board (home/sections.js STORE)
+  function paintBoard() {
+    board.replaceChildren();
     const counts = { live: 0, beta: 0, building: 0 };
     APPS.forEach((a) => counts[a.status]++);
     document.getElementById('status-sum').textContent = tr('home.status_sum', '{n} projects: {live} live, {beta} in beta, {building} in development. Statuses come straight from the app registry, so this board is always current.',
@@ -165,12 +167,16 @@
     const order = { building: 0, beta: 1, live: 2 };
     [...APPS].sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name)).forEach((a) => {
       board.append(el('a', { class: 'status-row', href: a.path, role: 'row', ...(a.path.startsWith('#') ? { 'data-view': a.path.slice(1) } : {}) },
-        el('span', { class: 'dot ' + a.status, role: 'cell', 'aria-label': STATUS[a.status] }),
+        el('span', { class: 'dot ' + a.status, role: 'cell', 'aria-label': status(a.status) }),
         el('b', { role: 'cell', class: 'app-title', 'data-id': a.id }, label(a)),
         el('span', { class: 'kind', role: 'cell' }, kinds[a.kind]),
-        el('span', { class: 'state', role: 'cell' }, STATUS[a.status]),
+        el('span', { class: 'state', role: 'cell' }, status(a.status)),
         el('span', { class: 'tagline', role: 'cell', 'data-tag': a.id }, tag(a))));
     });
+  }
+  if (board && !H.STORE) {   // the iPhone/iPad app has no Status board (home/sections.js STORE)
+    paintBoard();
+    window.addEventListener('slopi18n', paintBoard);   // the summary, kinds and states in the new language
   }
 
   /* ---------- the Slop-in-names switch ---------- */

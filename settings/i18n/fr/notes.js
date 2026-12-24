@@ -33,6 +33,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'settings.updates.release': 'Ce navigateur a la version {version}.',
   'settings.updates.no_copy': 'Aucune copie hors ligne pour l’instant : les pages se chargent depuis le réseau.',
   'settings.updates.loading': 'Chargement de la dernière version…',
+  'settings.updates.offline': 'Vous êtes hors ligne : rien n’a été modifié. Réessayez lorsque vous êtes connecté.',
 
   'settings.folder.needs_chromium': 'Les dossiers nécessitent Chrome ou Edge. Slopographic garde vos fichiers dans ce navigateur, et rien n’est écrit sur votre ordinateur.',
   'settings.folder.none': 'Aucun dossier n’est connecté.',

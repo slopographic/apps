@@ -5,6 +5,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('ru', {
+    'notfound.title': '404 · здесь ничего нет',
+    'notfound.text': 'Этой страницы не существует (больше).',
+    'notfound.home': 'На главную',
+    'offline.title': 'Вы офлайн',
+    'offline.text': 'Эта страница не сохранена на этом устройстве. Страницы, которые вы открывали раньше, по-прежнему работают офлайн.',
+    'offline.drive': 'Открыть Slop Drive',
     'nav.home': 'Главная',
     'nav.apps': 'Приложения',
     'nav.status': 'Статус',

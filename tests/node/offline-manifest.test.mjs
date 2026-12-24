@@ -61,3 +61,24 @@ test('every offline entry with the shared English tables carries strings.js and 
     }
   }
 });
+
+// The landing pages link /downloads/<id>.html, which is never committed (.gitignore): each deploy must build it, or the link
+// is a 404 on the live site. Every linked id is a shared build, and every workflow that publishes the site runs the builder
+// after the SEO pages are written. A white-label build has neither the landing pages (apps/) nor these workflows: it skips.
+const SITE = existsSync(path.join(ROOT, 'apps')) && existsSync(path.join(ROOT, '.github/workflows/pages.yml'));
+test('every offline download a landing page links is built by each deploy', { skip: !SITE && 'no landing pages or site workflows in this build' }, async () => {
+  const { readdirSync } = await import('node:fs');
+  const linked = new Set();
+  for (const d of readdirSync(path.join(ROOT, 'apps'), { withFileTypes: true })) {
+    const f = path.join(ROOT, 'apps', d.name, 'index.html');
+    if (!d.isDirectory() || !existsSync(f)) continue;
+    for (const m of readFileSync(f, 'utf8').matchAll(/href="\/downloads\/([a-z0-9-]+)\.html"/g)) linked.add(m[1]);
+  }
+  assert.ok(linked.has('pdf'), 'the PDF landing page offers the download');
+  for (const id of linked) assert.ok(APPS[id] && APPS[id].offline !== false && APPS[id].entry, `${id}: linked but not a shared offline build`);
+  for (const wf of ['pages.yml', 'preview.yml']) {
+    const src = readFileSync(path.join(ROOT, '.github/workflows', wf), 'utf8');
+    const seo = src.indexOf('node tools/seo/write.mjs --langs'), build = src.indexOf('node tools/offline/build-all.mjs');
+    assert.ok(build > seo && seo > 0, `${wf} builds downloads/ after the SEO pages`);
+  }
+});

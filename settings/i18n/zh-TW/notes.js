@@ -30,6 +30,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'settings.updates.release': '此瀏覽器目前的版本為 {version}。',
   'settings.updates.no_copy': '尚無離線副本：頁面會從網路載入。',
   'settings.updates.loading': '正在載入最新版本…',
+  'settings.updates.offline': '您目前處於離線狀態：未做任何變更。連線後請再試一次。',
   'settings.folder.needs_chromium': '資料夾功能需要 Chrome 或 Edge。Slopographic 會將您的檔案儲存在此瀏覽器中，不會寫入您的電腦。',
   'settings.folder.none': '尚未連接任何資料夾。',
   'settings.folder.connect': '連結資料夾…',

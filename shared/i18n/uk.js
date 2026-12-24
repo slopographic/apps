@@ -5,6 +5,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('uk', {
+    'notfound.title': '404 · тут нічого немає',
+    'notfound.text': 'Цієї сторінки не існує (більше).',
+    'notfound.home': 'Перейти на головну',
+    'offline.title': 'Ви офлайн',
+    'offline.text': 'Цю сторінку не збережено на цьому пристрої. Сторінки, які ви відкривали раніше, і далі працюють офлайн.',
+    'offline.drive': 'Відкрити Slop Drive',
     'nav.home': 'Головна',
     'nav.apps': 'Застосунки',
     'nav.status': 'Стан',
