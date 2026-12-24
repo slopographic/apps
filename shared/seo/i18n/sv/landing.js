@@ -84,7 +84,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.landing.nodes.description': 'Slopnodes är en nodkalkylator: namngivna formler kopplade via namn, med enheter, valuta och datum. En ändring uppdaterar alla noder direkt. Inget laddas upp.',
   'seo.landing.sorter.title': 'Gallra foton: svep för att behålla de bästa, gratis | Slop Photo Sorter',
   'seo.landing.sorter.description': 'Gallra en hög foton med piltangenterna: gilla, ogilla eller tagga vart och ett och ladda ned de bästa som ZIP eller listan som CSV. Gratis, inget laddas upp.',
-  'seo.landing.collage.title': 'Collagemakare för foton: rutnät, mosaik och fri layout, gratis | Slop Collage',
+  'seo.landing.collage.title': 'Fotocollage: rutnät, mosaik och fri layout, gratis | Slop Collage',
   'seo.landing.collage.description': 'Sätt 2 till 9 foton i ett rutnät, en mosaik eller fritt, flytta och zooma vart och ett, lägg till kanter och bildtexter och spara PNG, JPEG eller PDF. Lokalt.',
   'seo.landing.signature.title': 'Gratis generator för e-postsignaturer för Gmail och Outlook | Slopographic',
   'seo.landing.signature.description': 'Slop Signature skapar en proffsig e-postsignatur med din logotyp, kontaktuppgifter och sociala länkar. Kopiera in den i Gmail, Outlook eller Apple Mail. Gratis.',

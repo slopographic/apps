@@ -45,6 +45,7 @@ Congratulations: you now run a software suite, and your hosting bill is still ze
 | `/label/` | **SlopLabel**: barcode labels, GS1 and ZPL |
 | `/qr/` | **QR SLOP**: QR codes for links, Wi-Fi and contacts |
 | `/remix/` | **Reel Remix**: a random video edit from your clips |
+| `/collage/` | **Slop Collage**: photo collages in grids, mosaics or freeform, for print and social, as PNG, JPEG or PDF |
 | `/music/`, `/gallery/` | **Slop Music** and **Slop Gallery**: your audio and photo libraries |
 
 ### Business

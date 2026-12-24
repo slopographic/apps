@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.mq.drive': 'File storage',
   'seo.mq.code': 'Code editor',
   'seo.mq.sorter': 'Photo sorter',
+  'seo.mq.collage': 'Photo collage maker',
   'seo.mq.gallery': 'Photo gallery',
   'seo.mq.3d': '3D modeller',
   'seo.mq.music': 'Music player',

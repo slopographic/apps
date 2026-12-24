@@ -8,7 +8,7 @@
   const $ = (id) => document.getElementById(id);
   const t = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
   const S = () => CL.state, A = () => CL.act, V = () => CL.stage, P = () => CL.photos;
-  let box = null, strip = null, drag = null;
+  let box = null, strip = null, drag = null, drawn = '';
 
   function mount() {
     box = $('cl-tray'); strip = $('cl-strip');
@@ -52,6 +52,10 @@
     box.hidden = total === 0;
     $('cl-tray-count').textContent = total ? t('collage.tray.count', { n: total }) : '';
     $('cl-tray-note').textContent = out.length ? t('collage.tray.extra', { n: out.length }) : t('collage.tray.hint');
+    // drawn again only when the photos, their cells or the language changed (not on every zoom or slider step)
+    const sig = JSON.stringify([used, out, g.SlopI18n ? g.SlopI18n.get() : '']);
+    if (sig === drawn) return;
+    drawn = sig;
     strip.replaceChildren(...used.map(([id, i]) => item(P().get(id), i + 1, false)), ...out.map((id) => item(P().get(id), 0, true)));
   }
   /* a drag from the strip onto a cell: it starts when the pointer leaves the strip's row (a sideways move scrolls it) */

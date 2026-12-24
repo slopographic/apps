@@ -38,7 +38,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.task.collage.instagram-collage.faq.2.1': 'Either works. A JPEG is smaller to send; Instagram turns every upload into its own JPEG anyway.',
   'seo.task.collage.print-photo-collage.crumb': 'Photo collage to print',
   'seo.task.collage.print-photo-collage.title': 'Print a photo collage: A4, Letter or 10 × 15 cm at 300 dpi',
-  'seo.task.collage.print-photo-collage.description': 'Make a photo collage to print on A4, US Letter, 10 × 15 cm or 13 × 18 cm paper at 300 dpi, upright or sideways, and save it as a PDF or a picture. Nothing uploaded.',
+  'seo.task.collage.print-photo-collage.description': 'Make a photo collage to print on A4, US Letter, 10 × 15 cm or 13 × 18 cm paper at 300 dpi, upright or sideways, as a PDF or a picture. Nothing uploaded.',
   'seo.task.collage.print-photo-collage.h1': 'Make a photo collage to print',
   'seo.task.collage.print-photo-collage.lead': 'A collage for the fridge, a card or a photo print needs the paper\'s shape and enough pixels. Slop Collage makes it at 300 dots per inch, as a PDF of the page or as a picture.',
   'seo.task.collage.print-photo-collage.cta': 'Make a collage to print',

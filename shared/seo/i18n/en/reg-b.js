@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -171,6 +168,13 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.sorter.features.0': 'Drop photos or a whole folder, then swipe one at a time',
   'seo.reg.sorter.features.1': 'Like, dislike, skip and tag with the arrow keys or the buttons',
   'seo.reg.sorter.features.2': 'Download the liked photos as a ZIP, save them to Slop Drive, or the list as CSV',
+  'seo.reg.collage.title': 'Photo collage maker',
+  'seo.reg.collage.tagline': 'Photo collages in a grid, a mosaic or freeform, for print and social. Nothing uploaded.',
+  'seo.reg.collage.features.0': '2 to 9 photos: grids, mosaics and freeform',
+  'seo.reg.collage.features.1': 'Drag a photo to move it, zoom it, or drop it on another cell to swap',
+  'seo.reg.collage.features.2': 'Spacing, borders, rounded corners, background and captions',
+  'seo.reg.collage.features.3': 'Square, story and banner sizes; A4, Letter and 10 × 15 cm at 300 dpi',
+  'seo.reg.collage.features.4': 'PNG, JPEG or PDF, with undo',
   'seo.reg.gallery.title': 'Photo gallery',
   'seo.reg.gallery.tagline': 'Your photo library, on this device.',
   'seo.reg.gallery.features.0': 'Timeline, albums & favourites',
