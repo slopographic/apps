@@ -61,5 +61,6 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'expenses.cmd.new': '费用：新建费用',
   'expenses.cmd.csv': '费用：下载 CSV',
   'expenses.cmd.void': '费用：作废…',
+  'expenses.cmd.pay': '费用：标记为已付款…',
   'expenses.cmd.copy': '费用：登记副本',
 });

@@ -14,7 +14,7 @@
   const select = (id, opts, value) => el('select', { id }, opts.map(([v, l]) => el('option', { value: v, selected: String(v) === String(value ?? '') }, l)));
 
   /** The record from the form, or { error }. */
-  function read(body, f, parts, task) {
+  function read(body, f, parts, task, project = NS.state.project) {
     const v = (id) => body.querySelector(`#${id}`).value.trim();
     const title = v('peTitle');
     if (!title) return { error: t('projects.ed.no_title') };
@@ -27,7 +27,7 @@
     return {
       value: {
         ...(task ? { id: task.id } : { order: NS.board.inColumn(s.tasks, v('peColumn')).length }),
-        projectId: s.project.id, title, description: v('peDesc') || undefined, column: v('peColumn'), assignee: v('peWho') || undefined,
+        projectId: project.id, title, description: v('peDesc') || undefined, column: v('peColumn'), assignee: v('peWho') || undefined,
         priority: v('pePriority'), start: start || undefined, end: end || undefined, due: v('peDue') || undefined,
         tags: [...new Set(v('peTags').split(',').map((x) => x.trim().slice(0, 40)).filter(Boolean))].slice(0, 20),
         checklist: parts.check.value(), deps: parts.deps.value(), customerId: (cust && cust.value) || undefined,
@@ -61,7 +61,7 @@
       el('div', { class: 'wide' }, parts.deps.el),
       el('p', { class: 'note wide' }, t('projects.ed.note')));   // i18n-ignore: class names
     const save = async () => {
-      const r = read(body, f, parts, task);
+      const r = read(body, f, parts, task, p);   // the project it was opened in, whichever is open now
       if (r.error) { UI.toast(r.error); return false; }
       const ok = await NS.actions.saveTask(r.value);
       return ok ? undefined : false;

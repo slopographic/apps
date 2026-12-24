@@ -36,6 +36,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'projects.ed.waits': 'Beklediği (bu başlamadan önce bitmeli)',
   'projects.ed.waiting': 'Bunu bekleyenler: {names}.',
   'projects.ed.task': 'Görev',
+  'projects.ed.unsaved': 'Bu görevde kaydedilmemiş değişiklikler var. Yine de çıkılsın mı?',
   'projects.pr.blue': 'Mavi',
   'projects.pr.green': 'Yeşil',
   'projects.pr.amber': 'Kehribar',

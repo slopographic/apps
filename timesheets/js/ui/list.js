@@ -20,7 +20,8 @@
   }
 
   async function draw() {
-    if ($('view-list').hidden) return;
+    // hidden on another view; beside an open entry (shared/biz/panel.js records) the list is shown though its view is not
+    if ($('view-list').hidden && !$('view-list').closest('.biz-lr-rec')) return;
     settings = await B.settings();
     const r = await NS.entries.rows();
     if (!r.ok) { $('tSummary').textContent = B.refusal(r); return; }
@@ -70,6 +71,6 @@
   }
 
   NS.views = NS.views || {};
-  NS.views.list = { mount, show: async () => { await fillCustomers(); await draw(); if (NS.timer) NS.timer.paint(); }, refresh: draw };
+  NS.views.list = { mount, show: async () => { await fillCustomers(); await draw(); if (NS.timer) NS.timer.paint(); }, refresh: async () => { await fillCustomers(); await draw(); } };
   NS.listView = { draw, menuFor, downloadCsv };
 })(typeof window !== 'undefined' ? window : globalThis);

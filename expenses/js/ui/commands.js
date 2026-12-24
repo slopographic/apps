@@ -10,7 +10,8 @@
     { id: 'view.summary', title: t('expenses.cmd.summary'), group: GO, keywords: ['totals', 'report', 'month'], run: () => NS.app.go('summary') },
     { id: 'expenses.new', title: t('expenses.cmd.new'), group: XS, keywords: ['add', 'record', 'receipt', 'bill'], run: () => NS.app.go('new') },
     { id: 'expenses.csv', title: t('expenses.cmd.csv'), group: XS, keywords: ['export', 'spreadsheet', 'accountant'], run: () => NS.summaryView.exportCsv() },
-    { id: 'expense.void', title: t('expenses.cmd.void'), group: X, when: () => open() && NS.editor.current().status === 'posted', run: () => NS.listView.voidOne(NS.editor.current()) },
+    { id: 'expense.void', title: t('expenses.cmd.void'), group: X, when: () => open() && ['posted', 'owed'].includes(NS.editor.current().status), run: () => NS.listView.voidOne(NS.editor.current()) },
+    { id: 'expense.pay', title: t('expenses.cmd.pay'), group: X, keywords: ['paid', 'settle', 'bill'], when: () => open() && NS.editor.current().status === 'owed', run: () => NS.payDialog.open(NS.editor.current()) },
     { id: 'expense.copy', title: t('expenses.cmd.copy'), group: X, when: open, run: () => NS.app.go(`new/${NS.editor.current().id}`) },
   ];
   NS.commands = { init: () => { NS.commands.run = g.SlopBiz.commands('expenses', COMMANDS); }, list: COMMANDS };

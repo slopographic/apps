@@ -9,8 +9,8 @@
   <iframe id="app"></iframe>
   <script src="../harness.js"></script>
   <script>
-  // Covers: expenses/js/ui/pay.js, expenses/js/ui/editor.js, expenses/js/ui/list.js, expenses/js/core/expenses.js, expenses/index.html, shared/data/expenses.js
-  const { describe, it, expect, waitFor, run } = SlopTest;
+  // Covers: expenses/js/ui/commands.js, expenses/js/ui/pay.js, expenses/js/ui/editor.js, expenses/js/ui/list.js, expenses/js/core/expenses.js, expenses/index.html, shared/data/expenses.js
+  const { describe, it, expect, waitFor, sleep, run } = SlopTest;
   let W, D;
   const $ = (id) => D.getElementById(id);
   const set = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new W.Event('input', { bubbles: true })); e.dispatchEvent(new W.Event('change', { bubbles: true })); };
@@ -60,6 +60,30 @@
       const tb = (await W.SlopData.ledger.trialBalance()).value.rows;
       expect(tb.find((r) => r.code === '2000').balance).toBe(0);
       expect(tb.find((r) => r.code === '1010').balance).toBe(-12000);
+    });
+    it('the open bill follows Mark as paid from the list beside it; the palette offers Void and Mark as paid for a bill owed', async () => {
+      const r = await W.SlopData.expenses.record({ date: W.SlopData.ledger.today(), supplier: 'Ink Ltd', account: '5000', amount: 5000, tax: 0, currency: 'USD', method: 'bank', payLater: true });
+      W.SlopExpenses.app.go(`e/${r.value.id}`);
+      await waitFor(() => !$('ePay').hidden && $('eView').textContent.includes('Ink Ltd'));
+      const cmds = W.SlopExpenses.commands.list, cmd = (id) => cmds.find((c) => c.id === id);
+      expect(cmd('expense.void').when()).toBe(true);
+      expect(cmd('expense.pay').when()).toBe(true);
+      await waitFor(() => !D.querySelector('.sui-dlg'));   // the last test's dialog is removed a moment after it closes
+      W.SlopExpenses.listView.menu(r.value).find((i) => i.label === 'Mark as paid…').act();
+      await waitFor(() => D.querySelector('.sui-dlg'));
+      [...[...D.querySelectorAll('.sui-dlg')].pop().querySelectorAll('button')].find((b) => b.textContent === 'Mark as paid').click();
+      await waitFor(() => $('ePay').hidden && $('eView').textContent.includes('Recorded in the books'));
+      expect(cmd('expense.pay').when()).toBe(false);
+    });
+    it('a slow read of the expense opened before does not draw over the one opened after it (a store change redrawing the old one)', async () => {
+      const [a, b] = (await W.SlopData.store.list('expenses')).value, real = W.SlopData.store.get;
+      W.SlopData.store.get = async (c, id) => { if (id === a.id) await sleep(200); return real.call(W.SlopData.store, c, id); };
+      W.SlopExpenses.views.edit.show(a.id);
+      await W.SlopExpenses.views.edit.show(b.id);
+      await sleep(400);
+      W.SlopData.store.get = real;
+      expect($('eTitle').textContent).toBe(`${b.supplier} · ${b.date}`);
+      expect(W.SlopExpenses.editor.current().id).toBe(b.id);
     });
   });
   run();

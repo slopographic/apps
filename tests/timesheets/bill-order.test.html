@@ -74,6 +74,24 @@
         expect($('bDone').hidden).toBe(false);
       } finally { E().rows = real; }
     });
+    it('time in two currencies: only the company currency is ticked; both ticked has no total and no Make', async () => {
+      for (const [description, rate, currency] of [['Euro work', 7000, 'EUR'], ['Dollar work', 8000, 'USD']]) {
+        expect((await S().store.put('timeEntries', { date: S().ledger.today(), customerId: ada.id, description, minutes: 60, rate, currency, billable: true })).ok).toBe(true);
+      }
+      W.SlopTimesheets.app.go('');
+      await waitFor(() => !$('view-list').hidden);
+      W.SlopTimesheets.app.go(`bill/${ada.id}`);
+      const checked = () => [...D.querySelectorAll('#bRows input:checked')];
+      await waitFor(() => !$('view-bill').hidden && boxes() === 2 && checked().length === 1);
+      expect(checked()[0].closest('.bill-row').textContent).toContain('Dollar work');
+      expect($('bTotal').textContent).toContain('$80.00');
+      expect($('bMake').disabled).toBe(false);
+      $('bAll').click();
+      expect(checked().length).toBe(2);
+      expect($('bMake').disabled).toBe(true);
+      expect($('bTotal').textContent).toContain('EUR');
+      expect($('bTotal').textContent).toContain('USD');
+    });
   });
   run();
   </script>

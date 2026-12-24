@@ -11,7 +11,10 @@
   const FIELDS = { get date() { return t('timesheets.f.date'); }, get customerId() { return t('timesheets.f.customer'); }, get description() { return t('timesheets.f.description'); },
     get minutes() { return t('timesheets.f.time'); }, get rate() { return t('timesheets.f.rate'); }, get currency() { return t('timesheets.f.currency'); } };
   const LOCKED = ['eDate', 'eCustomer', 'eDuration', 'eRate', 'eCurrency', 'eBillable'];
-  let cur = null;
+  let cur = null, dirty = false, here = 'new';   // here: the route of the open form, put back when leaving is cancelled
+
+  /** Marks the form changed or not (SlopGuard then asks before the tab is closed or reloaded). */
+  function setDirty(v) { dirty = !!v; if (g.SlopGuard) g.SlopGuard.setUnsaved('timesheets-entry', dirty); }
 
   const say = (text, bad) => { $('eMsg').textContent = text || ''; $('eMsg').className = 'msg' + (bad ? ' bad' : text ? ' ok' : ''); };
 
@@ -44,6 +47,8 @@
   async function show(id, o = {}) {
     say('');
     cur = null;
+    here = location.hash.slice(1) || 'new';
+    setDirty(false);
     let src = null;
     if (id || o.copyOf) {
       const r = await NS.entries.rows();
@@ -67,6 +72,7 @@
     const billed = !!cur && cur.state === 'billed';
     lock(billed);
     if (billed) { const [a, b] = t('timesheets.ed.billed').split('{number}'); $('eBilled').replaceChildren(a, B.h('a', { href: `../invoices/#i/${cur.invoiceId}`, text: cur.invoiceNumber }), b || ''); }
+    setDirty(!!pre);   // the time the timer measured is only in this form until it is saved
     $('eDescription').focus();
   }
 
@@ -88,6 +94,7 @@
     const r = await NS.entries.save(c.form);
     if (!r.ok) { say(B.refusal(r, { fields: FIELDS }), true); return false; }
     UI.toast(cur ? t('timesheets.ed.saved') : t('timesheets.ed.logged', { time: NS.core.hm(r.value.minutes) }));
+    setDirty(false);
     NS.app.go('list');
     return true;
   }
@@ -97,6 +104,7 @@
     const r = await NS.entries.remove(cur.id);
     if (!r.ok) { say(B.refusal(r), true); return; }
     UI.toast(t('timesheets.ed.deleted'));
+    setDirty(false);
     NS.app.go('list');
   }
 
@@ -107,6 +115,7 @@
     example();
     if (g.SlopI18n && g.SlopI18n.on) g.SlopI18n.on(example);
     $('eForm').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+    for (const ev of ['input', 'change']) $('eForm').addEventListener(ev, () => setDirty(true));
     $('eSave').addEventListener('click', save);
     $('eBack').addEventListener('click', () => NS.app.go('list'));
     $('eDelete').addEventListener('click', remove);
@@ -117,5 +126,5 @@
 
   NS.views = NS.views || {};
   NS.views.edit = { mount, show };
-  NS.editor = { save, remove, collect, current: () => cur };
+  NS.editor = { save, remove, collect, current: () => cur, isDirty: () => dirty, clean: () => setDirty(false), route: () => here };
 })(typeof window !== 'undefined' ? window : globalThis);

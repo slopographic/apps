@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'expenses.ed.copy_of': '{name} 的副本',
   'expenses.ed.new': '新增費用',
   'expenses.ed.gone': '該筆費用已不存在。',
+  'expenses.ed.unsaved': '此費用尚未記錄。仍要離開嗎？',
   'expenses.ed.description': '說明',
   'expenses.ed.without_tax': '未含稅',
   'expenses.ed.paid_by': '付款方式',

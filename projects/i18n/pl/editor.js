@@ -36,6 +36,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'projects.ed.waits': 'Czeka na (zakończenie przed rozpoczęciem tego)',
   'projects.ed.waiting': 'Czeka na to: {names}.',
   'projects.ed.task': 'Zadanie',
+  'projects.ed.unsaved': 'To zadanie ma niezapisane zmiany. Mimo to wyjść?',
   'projects.pr.blue': 'Niebieski',
   'projects.pr.green': 'Zielony',
   'projects.pr.amber': 'Bursztynowy',

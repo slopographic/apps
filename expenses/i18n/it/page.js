@@ -61,5 +61,6 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'expenses.cmd.new': 'Spese: nuova spesa',
   'expenses.cmd.csv': 'Spese: scarica CSV',
   'expenses.cmd.void': 'Spesa: annulla…',
+  'expenses.cmd.pay': 'Spesa: segna come pagata…',
   'expenses.cmd.copy': 'Spesa: registra una copia',
 });

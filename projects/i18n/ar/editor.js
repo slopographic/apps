@@ -35,6 +35,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'projects.ed.waits': 'تنتظر (تنتهي قبل بدء هذه)',
   'projects.ed.waiting': 'تنتظرها هذه: {names}.',
   'projects.ed.task': 'مهمة',
+  'projects.ed.unsaved': 'هذه المهمة فيها تغييرات غير محفوظة. هل تريد المغادرة على أي حال؟',
   'projects.pr.blue': 'أزرق',
   'projects.pr.green': 'أخضر',
   'projects.pr.amber': 'كهرماني',

@@ -5,6 +5,7 @@
   const ns = (g.SlopTime = g.SlopTime || {});
   const Z = ns.zones, S = ns.state, W = ns.work, UI = ns.ui, $ = UI.$;
   const t = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
+  let signature = '';
 
   function readPrefs() {
     const days = [...document.querySelectorAll('input[name="st-day"]:checked')].map((i) => Number(i.value));
@@ -25,14 +26,19 @@
     render();
   }
 
-  function render() {
+  /** Draws "My time in…". The tick calls it 4 times a second: the "it is now" line is written each time, but the window
+   * lists are rebuilt only when the city, day or my pattern changed (so their text can be selected); force redraws all. */
+  function render(force) {
     const p = S.prefs();
     const zone = $('st-my-zone').value.trim();
     const out = $('st-my-out');
-    out.replaceChildren();
+    const day = $('st-my-date').value || UI.todayIn(p.zone);
+    const key = JSON.stringify([zone, day, p]);
+    const same = !force && key === signature;
+    signature = key;
+    if (!same) out.replaceChildren();
     if (!Z.isZone(zone)) { $('st-my-msg').textContent = t(zone ? 'time.my.bad_zone' : 'time.my.pick_city'); return; }
     const now = S.nowMs();
-    const day = $('st-my-date').value || UI.todayIn(p.zone);
     const target = W.normalize({ zone, days: p.days, start: p.start, end: p.end }, zone);
     const mine = W.dayWindows([p], p.zone, day);
     const both = W.dayWindows([p, target], p.zone, day);
@@ -41,6 +47,7 @@
       t(W.isWorkingAt(target, now) ? 'time.my.inside' : 'time.my.outside'),
     ];
     $('st-my-msg').textContent = lines.join(' ');
+    if (same) return;
     addSection(out, t('time.my.yours'), mine, p.zone, zone, t('time.my.none', { day }));
     addSection(out, t('time.my.both'), both, p.zone, zone, t('time.my.no_overlap', { day }));
   }

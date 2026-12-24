@@ -35,6 +35,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'projects.ed.waits': '기다리는 작업(끝나야 이 작업이 시작됨)',
   'projects.ed.waiting': '이 작업을 기다리는 작업: {names}.',
   'projects.ed.task': '작업',
+  'projects.ed.unsaved': '이 작업에는 저장되지 않은 변경 사항이 있습니다. 그래도 나가시겠습니까?',
   'projects.pr.blue': '파랑',
   'projects.pr.green': '초록',
   'projects.pr.amber': '주황',

@@ -35,6 +35,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'projects.ed.waits': 'Attend (à terminer avant le début de celle-ci)',
   'projects.ed.waiting': 'En attente de celle-ci : {names}.',
   'projects.ed.task': 'Tâche',
+  'projects.ed.unsaved': 'Cette tâche a des modifications non enregistrées. Quitter quand même ?',
   'projects.pr.blue': 'Bleu',
   'projects.pr.green': 'Vert',
   'projects.pr.amber': 'Ambre',

@@ -38,7 +38,7 @@
     R.app.fillPicker();
     return show(def.id);
   }
-  const editable = (q) => { const h = find(q); return h.saved ? JSON.parse(JSON.stringify(h.def)) : Object.assign(JSON.parse(JSON.stringify(h.def)), { id: `${h.def.id}-copy`, title: `${h.def.title} (copy)` }); };
+  const editable = (q) => { const h = find(q); return h.saved ? JSON.parse(JSON.stringify(h.def)) : Object.assign(JSON.parse(JSON.stringify(h.def)), { id: R.saved.freeId(h.def.id), title: `${h.def.title} (copy)` }); };
   const one = (src) => new Promise((res, rej) => { const s = Object.assign(g.document.createElement('script'), { src: new URL(src, g.location.href).href, async: false }); s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); g.document.head.append(s); });
   async function toDrive(blob, name) {
     if (!g.SLOP_APPS) await one('../shared/apps.js');

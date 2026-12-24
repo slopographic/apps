@@ -61,5 +61,6 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'expenses.cmd.new': 'Dépenses : nouvelle dépense',
   'expenses.cmd.csv': 'Dépenses : télécharger le CSV',
   'expenses.cmd.void': 'Dépense : annuler…',
+  'expenses.cmd.pay': 'Dépense : marquer comme payée…',
   'expenses.cmd.copy': 'Dépense : enregistrer une copie',
 });

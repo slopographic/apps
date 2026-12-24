@@ -36,6 +36,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'projects.ed.waits': '依赖于（完成后此任务才能开始）',
   'projects.ed.waiting': '正在等待此任务：{names}。',
   'projects.ed.task': '任务',
+  'projects.ed.unsaved': '此任务有未保存的更改。仍要离开吗？',
   'projects.pr.blue': '蓝色',
   'projects.pr.green': '绿色',
   'projects.pr.amber': '琥珀色',

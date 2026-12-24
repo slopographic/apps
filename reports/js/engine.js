@@ -143,7 +143,12 @@
     return (v / 10 ** d).toFixed(d);
   }
 
-  const csvCell = (s) => (/[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+  /** One CSV cell, quoted when needed; text a spreadsheet would run as a formula (= + - @, a tab or CR first: a customer's
+   *  name, a memo) starts with ', while a number such as -12.50 stays a number. */
+  const csvCell = (v) => {
+    const s = /^[=+\-@\t\r]/.test(v) && !/^-?\d+(\.\d+)?$/.test(v) ? "'" + v : v;
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
 
   /** CSV text: a header row of labels, then one line per row. */
   function toCsv(columns, rows, ctx = {}) {

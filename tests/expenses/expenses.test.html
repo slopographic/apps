@@ -55,6 +55,21 @@
       expect($('eMsg').classList.contains('bad')).toBe(true);
       expect((await W.SlopData.store.list('expenses')).value.length).toBe(1);
     });
+    it('leaving a typed expense asks first: Cancel keeps the form as typed, Leave goes', async () => {
+      const real = W.SlopUI.confirm;
+      let asked = 0, answer = false;
+      W.SlopUI.confirm = async () => { asked++; return answer; };
+      W.SlopExpenses.app.go('list');
+      await waitFor(() => asked === 1);
+      await sleep(100);
+      expect(W.location.hash).toBe('#new');
+      expect($('eSupplier').value).toBe('Bad');
+      expect(W.SlopGuard.hasUnsaved()).toBe(true);   // closing the tab asks too
+      answer = true;
+      W.SlopExpenses.app.go('list');
+      await waitFor(() => asked === 2 && !$('view-list').hidden && W.location.hash === '#list');
+      W.SlopUI.confirm = real;
+    });
     it('the list shows the expense with its amount, category and the total; the menu voids it', async () => {
       W.SlopExpenses.app.go('list');
       await waitFor(() => rows().length === 1);

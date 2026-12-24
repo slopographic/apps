@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'expenses.ed.copy_of': 'Kopie van {name}',
   'expenses.ed.new': 'Nieuwe uitgave',
   'expenses.ed.gone': 'Die uitgave bestaat niet meer.',
+  'expenses.ed.unsaved': 'Deze uitgave is nog niet vastgelegd. Toch verlaten?',
   'expenses.ed.description': 'Omschrijving',
   'expenses.ed.without_tax': 'Zonder btw',
   'expenses.ed.paid_by': 'Betaald met',

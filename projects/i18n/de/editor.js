@@ -36,6 +36,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'projects.ed.waits': 'Wartet auf (muss vorher abgeschlossen sein)',
   'projects.ed.waiting': 'Wartet darauf: {names}.',
   'projects.ed.task': 'Aufgabe',
+  'projects.ed.unsaved': 'Diese Aufgabe hat ungespeicherte Änderungen. Trotzdem verlassen?',
   'projects.pr.blue': 'Blau',
   'projects.pr.green': 'Grün',
   'projects.pr.amber': 'Bernstein',

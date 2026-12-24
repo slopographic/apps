@@ -90,7 +90,7 @@
   /** Saves a task from the editor (new or changed), moving later tasks on when its dates changed. */
   function saveTask(rec) {
     const old = rec.id && st().tasks.find((x) => x.id === rec.id);
-    const label = old ? t('projects.act.saved', { title: rec.title }) : t('projects.act.added', { title: rec.title });
+    const label = rec.id ? t('projects.act.saved', { title: rec.title }) : t('projects.act.added', { title: rec.title });
     if (!old) return commit(ST().saveTask(rec), label);
     const dated = rec.start && (rec.start !== old.start || rec.end !== old.end);
     const extra = dated ? withShift([{ id: rec.id, start: rec.start, end: rec.end }]).list.filter((c) => c.id !== rec.id) : [];
