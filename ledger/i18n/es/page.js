@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ledger.cmd.bank': 'Ir a Banco',
   'ledger.cmd.fin': 'Ir a Estados (cuenta de resultados, balance)',
   'ledger.cmd.bank_import': 'Banco: importar un extracto…',
+  'ledger.page.j_search': 'Buscar concepto, fuente o cuenta',
+  'ledger.page.all_dates': 'Todas las fechas',
+  'ledger.page.j_none': 'Ningún asiento coincide con la búsqueda y el período.',
 });

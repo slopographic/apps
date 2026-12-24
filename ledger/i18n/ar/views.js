@@ -221,4 +221,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ledger.sie.y_two': 'فيه أقل من سطرين بمبلغ',
   'ledger.sie.y_no_code': 'أحد حساباته ليس له رمز حر هنا',
   'ledger.sie.y_v_off': 'غير متوازن (الفرق {n})',
+  'ledger.j.count_of': '{n} من {total} قيدًا',
+  'ledger.j.more': 'عرض {n} إضافية',
+  'ledger.sie.posting': 'جارٍ ترحيل القيود: {i} من {n}…',
 });

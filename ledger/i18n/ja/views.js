@@ -181,4 +181,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ledger.sie.y_two': '金額のある行が 2 行未満です',
   'ledger.sie.y_no_code': '勘定科目のひとつに、ここで使える空きコードがありません',
   'ledger.sie.y_v_off': '一致しません（{n} のずれ）',
+  'ledger.j.count_of': '{total} 件中 {n} 件',
+  'ledger.j.more': 'さらに {n} 件を表示',
+  'ledger.sie.posting': '仕訳を記帳中: {i} / {n}…',
 });

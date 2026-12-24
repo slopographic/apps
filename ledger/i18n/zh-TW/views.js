@@ -182,4 +182,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ledger.sie.y_two': '有金額的項目少於兩行',
   'ledger.sie.y_no_code': '其中一個科目在此處沒有可用的代碼',
   'ledger.sie.y_v_off': '借貸不平衡（相差 {n}）',
+  'ledger.j.count_of': '第 {n} 筆，共 {total} 筆分錄',
+  'ledger.j.more': '再顯示 {n} 筆',
+  'ledger.sie.posting': '正在過帳分錄：第 {i} 筆，共 {n} 筆…',
 });

@@ -189,4 +189,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ledger.sie.y_two': 'es hat weniger als zwei Zeilen mit einem Betrag',
   'ledger.sie.y_no_code': 'eines seiner Konten hat hier keine freie Kontonummer',
   'ledger.sie.y_v_off': 'er ist nicht ausgeglichen (Abweichung {n})',
+  'ledger.j.count_of': '{n} von {total} Buchungen',
+  'ledger.j.more': '{n} weitere anzeigen',
+  'ledger.sie.posting': 'Buchungen werden erfasst: {i} von {n}…',
 });

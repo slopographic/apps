@@ -92,4 +92,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ledger.cmd.bank': '前往銀行',
   'ledger.cmd.fin': '前往財務報表（損益表、資產負債表）',
   'ledger.cmd.bank_import': '銀行：匯入對帳單…',
+  'ledger.page.j_search': '搜尋摘要、來源或科目',
+  'ledger.page.all_dates': '所有日期',
+  'ledger.page.j_none': '沒有符合搜尋與期間的分錄。',
 });

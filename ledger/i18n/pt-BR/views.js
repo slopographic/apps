@@ -189,4 +189,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'ledger.sie.y_two': 'tem menos de duas linhas com valor',
   'ledger.sie.y_no_code': 'uma das contas não tem código livre aqui',
   'ledger.sie.y_v_off': 'não bate (diferença de {n})',
+  'ledger.j.count_of': '{n} de {total} lançamentos',
+  'ledger.j.more': 'Mostrar mais {n}',
+  'ledger.sie.posting': 'Lançando os lançamentos: {i} de {n}…',
 });

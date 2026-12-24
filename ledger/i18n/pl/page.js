@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ledger.cmd.bank': 'Przejdź do banku',
   'ledger.cmd.fin': 'Przejdź do sprawozdań (rachunek zysków i strat, bilans)',
   'ledger.cmd.bank_import': 'Bank: importuj wyciąg…',
+  'ledger.page.j_search': 'Szukaj opisu, źródła lub konta',
+  'ledger.page.all_dates': 'Wszystkie daty',
+  'ledger.page.j_none': 'Żaden zapis nie pasuje do wyszukiwania i okresu.',
 });

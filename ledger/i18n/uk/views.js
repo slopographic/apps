@@ -206,4 +206,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'ledger.sie.y_two': 'менше ніж два рядки із сумою',
   'ledger.sie.y_no_code': 'один із його рахунків не має вільного коду тут',
   'ledger.sie.y_v_off': 'він не збігається (різниця {n})',
+  'ledger.j.count_of': '{n} з {total} проводок',
+  'ledger.j.more': 'Показати ще {n}',
+  'ledger.sie.posting': 'Проведення проводок: {i} з {n}…',
 });

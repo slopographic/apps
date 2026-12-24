@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ledger.cmd.bank': '转到银行',
   'ledger.cmd.fin': '转到报表（损益表、资产负债表）',
   'ledger.cmd.bank_import': '银行：导入对账单…',
+  'ledger.page.j_search': '搜索摘要、来源或科目',
+  'ledger.page.all_dates': '所有日期',
+  'ledger.page.j_none': '没有符合搜索和期间的分录。',
 });
