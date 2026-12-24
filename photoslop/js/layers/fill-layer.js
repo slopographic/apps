@@ -39,6 +39,7 @@ async function recolorFillLayer(L) {
 function editLayerThumb(L) {
   if (L.text) editTypeLayer(L);
   else if (L.fill) recolorFillLayer(L);
+  else if (L.adj) editAdjLayer(L);   // layers/adjust-layer.js
   else if (L.shape) { activateLayer(L); selectTool('shape'); const sw = $('#options .opt-swatch'); if (sw) sw.click(); }
   else openLayerStyle(L.id);
 }

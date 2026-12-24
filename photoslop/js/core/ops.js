@@ -58,6 +58,7 @@ function mergeLayers(list, name, label) {
   // Respect the bottom layer's own opacity/blend by compositing everything with their settings.
   for (const L of list) {
     if (!L.visible) continue;
+    if (L.adj) { applyAdjTo(g, L); continue; }   // an adjustment layer is applied to the layers merged under it
     const b = bakedLayer(L), s = L.fx && L.fx.length ? renderFx(b, L.fx) : b;
     g.globalAlpha = L.opacity; g.globalCompositeOperation = BLEND_OP[L.blend] || 'source-over';
     g.drawImage(s.canvas, s.x, s.y);
@@ -74,7 +75,8 @@ function mergeDown() {
   if (i <= 0) { toast(tr('photoslop.core.no_layer_below')); return; }
   const below = D.layers[i - 1], top = D.layers[i];
   if (!top.visible) { toast(tr('photoslop.core.show_before_merge')); return; }
-  if (!below.visible) { toast(tr('photoslop.core.show_below_before_merge')); return; }   // merging skips hidden pixels, so they would be lost
+  if (!below.visible) { toast(tr('photoslop.core.show_below_before_merge')); return; }
+  if (below.adj) { toast(tr('photoslop.adj.no_merge_into')); return; }   // it has no pixels to take the layer above   // merging skips hidden pixels, so they would be lost
   mergeLayers([below, top], below.name, tr('photoslop.core.step_merge_down'));
 }
 function mergeVisible() { const v = D.layers.filter((l) => l.visible); if (v.length) mergeLayers(v, v[0].name, tr('photoslop.core.step_merge_visible')); }

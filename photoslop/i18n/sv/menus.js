@@ -179,4 +179,5 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.menu.outline_dots': 'Kontur…',
   'photoslop.menu.skew': 'Skeva',
   'photoslop.menu.perspective': 'Perspektiv',
+  'photoslop.menu.new_adjustment_layer': 'Nytt justeringslager',
 });

@@ -127,6 +127,7 @@ const MENUS = [
       { k: 'solid_color_foreground', t: 'solid_color_dots', act: () => newSolidLayer() },   // an editable solid colour layer (layers/fill-layer.js)
       { k: 'gradient_foreground_background', act: () => { const keep = T.gradient.type; T.gradient.type = 'linear'; const c = gradientCanvas({ x: 0, y: 0 }, { x: 0, y: D.h }); T.gradient.type = keep; addLayer({ name: nextName('photoslop.layer.gradient_fill'), canvas: c }, tr('photoslop.menu.undo_fill_layer')); } },
     ] },
+    { k: 'new_adjustment_layer', sub: FILTERS.filter((f) => f.menu === 'adjust').map((f) => ({ k: FILTER_K[f.id] || f.id, get label() { return f.name; }, act: () => newAdjLayer(f.id) })) },   // layers/adjust-layer.js
     { k: 'layer_style', sub: [{ k: 'layer_style', t: 'layer_style_dots', need: 'layer', act: () => { const L = activeLayer(); if (L) openLayerStyle(L.id); } }, { k: 'outline', t: 'outline_dots', need: 'layer', act: () => outlineLayer() }, '-'].concat(filterMenu('style')) },
     '-',
     { k: 'mask', sub: [

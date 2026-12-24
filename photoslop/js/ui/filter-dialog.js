@@ -9,6 +9,7 @@ async function runFilter(id, presetParams) {
   if (!L) return;
   if (L.locked) { toast(tr('photoslop.layer.locked')); return; }
   if (!L.visible) { toast(tr('photoslop.filter.show_layer_first')); return; }
+  if (L.adj) { toast(tr('photoslop.adj.no_pixels')); return; }
   if (TE.el) await endTypeEdit();
   if (TRANSFORM.active) commitTransform();
   L = activeLayer();

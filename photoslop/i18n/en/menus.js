@@ -179,4 +179,5 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.menu.outline_dots': 'Outline…',
   'photoslop.menu.skew': 'Skew',
   'photoslop.menu.perspective': 'Perspective',
+  'photoslop.menu.new_adjustment_layer': 'New Adjustment Layer',
 });

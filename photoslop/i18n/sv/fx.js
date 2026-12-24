@@ -1,4 +1,4 @@
-/* PhotoSlop, Swedish: layer effects, effect presets, the Layer Style dialog, blend modes and masks. Rules: shared/i18n/APPS-HOWTO.md. */
+/* PhotoSlop, Swedish: layer effects, effect presets, the Layer Style dialog, blend modes, masks and adjustment layers. Rules: shared/i18n/APPS-HOWTO.md. */
 window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.fx.presets': 'Förinställningar',
   'photoslop.fx.export': 'Exportera…',
@@ -57,4 +57,9 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.layer.step_invert_mask': 'Invertera mask',
   'photoslop.layer.step_create_clip': 'Skapa urklippsmask',
   'photoslop.layer.step_release_clip': 'Släpp urklippsmask',
+  'photoslop.adj.step_new': 'Nytt lager: {name}',
+  'photoslop.adj.step_edit': 'Ändra {name}',
+  'photoslop.adj.no_pixels': 'Ett justeringslager har inga pixlar: måla på dess mask för att välja var det verkar',
+  'photoslop.adj.no_merge_into': 'Ett justeringslager har inga pixlar att slå ihop med',
+  'photoslop.adj.no_settings': '{name} har inga inställningar att ändra',
 });

@@ -65,6 +65,7 @@ function buildPanels() {
 }
 function layerThumb(L) {
   const k = Math.min(40 / D.w, 30 / D.h), w = Math.max(1, Math.round(D.w * k)), hh = Math.max(1, Math.round(D.h * k));
+  if (L.adj) return adjThumb(w, hh);   // an adjustment layer has no pixels (layers/adjust-layer.js)
   const t = mkCanvas(w, hh), g = cx(t);
   g.imageSmoothingQuality = 'high';
   g.drawImage(L.canvas, L.x * k, L.y * k, L.canvas.width * k, L.canvas.height * k);
@@ -157,7 +158,7 @@ function buildLayersPanel() {
       if (L.locked) row.append(h('span', { class: 'lp-lock', title: tr(P('locked')), html: '<svg viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z"/></svg>' }));
       if (L.blend !== 'normal' || L.opacity < 1) row.append(h('span', { class: 'lp-meta' }, (L.blend !== 'normal' ? BLENDS.find((b) => b[0] === L.blend)[1] : '') + (L.opacity < 1 ? ` ${Math.round(L.opacity * 100)}%` : '')));
       // Double-click on the row (not the name, which renames, or the thumbnail) opens the Layer Style dialog, or edits a type layer.
-      row.addEventListener('dblclick', (e) => { if (L.text) editTypeLayer(L); else openLayerStyle(L.id); });
+      row.addEventListener('dblclick', (e) => { if (L.text) editTypeLayer(L); else if (L.adj) editAdjLayer(L); else openLayerStyle(L.id); });
       // Alt+click clips; Shift+click selects a range, Ctrl/Cmd+click toggles one layer, a plain click selects only this one
       row.addEventListener('click', (e) => { if (e.altKey) { toggleClippingAt(L.id); return; } focusId = L.id; layerRowPick(L.id, e); });
       ctxTarget(row, L.text ? 'text' : 'layer', () => (L.text ? textItems(L) : layerItems(L)));
