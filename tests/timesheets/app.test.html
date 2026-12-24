@@ -25,7 +25,7 @@
   }
   async function logTime(o) {
     W.SlopTimesheets.app.go('new');
-    await waitFor(() => !$('view-edit').hidden && $('eCustomer').options.length > 1 && $('eTitle').textContent === 'Log time');
+    await waitFor(() => !$('view-edit').hidden && !$('eForm').hasAttribute('aria-busy') && $('eCustomer').options.length > 1 && $('eTitle').textContent === 'Log time');
     if (o.customer !== undefined) set('eCustomer', o.customer);
     await waitFor(() => $('eCurrency').value !== '' && $('eBillable').checked === !!o.customer);
     set('eDescription', o.description); set('eDuration', o.duration);
@@ -57,7 +57,7 @@
     });
     it('a new entry for the same customer takes the last rate and project; a bad time is refused in plain words', async () => {
       W.SlopTimesheets.app.go('new');
-      await waitFor(() => !$('view-edit').hidden && $('eCustomer').options.length > 1);
+      await waitFor(() => !$('view-edit').hidden && !$('eForm').hasAttribute('aria-busy') && $('eCustomer').options.length > 1);
       set('eCustomer', ada.id);
       await waitFor(() => $('eRate').value === '80.00' && $('eProject').value === 'Website');
       set('eDescription', 'x'); set('eDuration', 'lots');

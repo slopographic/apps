@@ -27,9 +27,11 @@
   }
 
   /** Puts the rate, currency and project last used for the chosen customer into a new entry. */
+  let asked = 0;   // the latest useLast(): an older answer (the form's first customer) never overwrites a newer choice
   async function useLast() {
     if (cur) return;
-    const s = await B.settings(), last = await NS.entries.lastUsed($('eCustomer').value);
+    const n = ++asked, s = await B.settings(), last = await NS.entries.lastUsed($('eCustomer').value);
+    if (n !== asked || cur) return;
     $('eCurrency').value = (last && last.currency) || s.currency;
     $('eRate').value = S.money.typedMinor(last ? last.rate : 0, $('eCurrency').value);
     $('eProject').value = last ? last.project : '';
@@ -43,8 +45,16 @@
     $('eBilled').hidden = !billed;
   }
 
-  /** A new entry (a copy of copyOf when given, dated today), or the stored one for id. */
+  /** A new entry (a copy of copyOf when given, dated today), or the stored one for id. The form is aria-busy until it is
+   *  filled: a customer picked in the old form before then would be put back by the new one. */
+  let loading = 0;
   async function show(id, o = {}) {
+    loading++;
+    $('eForm').setAttribute('aria-busy', 'true');
+    try { await fill(id, o); } finally { if (--loading === 0) $('eForm').removeAttribute('aria-busy'); }
+  }
+
+  async function fill(id, o) {
     say('');
     cur = null;
     here = location.hash.slice(1) || 'new';
@@ -58,6 +68,7 @@
     }
     const pre = !src && NS.state.prefill ? NS.state.prefill : null;
     NS.state.prefill = null;
+    setDirty(!!pre);   // the time the timer measured is only in this form until it is saved (marked before the awaits below)
     await fillCustomers(src ? src.customerId : pre ? pre.customerId : $('tCustomer').value);
     $('eTitle').textContent = cur ? t('timesheets.ed.title', { date: cur.date, time: NS.core.hm(cur.minutes) }) : t('timesheets.ed.log');
     $('eDate').value = cur ? cur.date : S.ledger.today();
@@ -72,7 +83,6 @@
     const billed = !!cur && cur.state === 'billed';
     lock(billed);
     if (billed) { const [a, b] = t('timesheets.ed.billed').split('{number}'); $('eBilled').replaceChildren(a, B.h('a', { href: `../invoices/#i/${cur.invoiceId}`, text: cur.invoiceNumber }), b || ''); }
-    setDirty(!!pre);   // the time the timer measured is only in this form until it is saved
     $('eDescription').focus();
   }
 
