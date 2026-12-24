@@ -77,4 +77,5 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'vector.config.open_title': 'Document openen',
   'vector.config.replace': 'Het geopende document vervangen door ‘{name}’?',
   'vector.config.kept': 'het geopende document is bewaard',
+  'vector.dlg.replace_unsaved': 'Het geopende document heeft niet-opgeslagen wijzigingen. Toch vervangen?',
 });

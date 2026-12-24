@@ -77,4 +77,5 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'vector.config.open_title': 'Ouvrir le document',
   'vector.config.replace': 'Remplacer le document ouvert par « {name} » ?',
   'vector.config.kept': 'le document ouvert a été conservé',
+  'vector.dlg.replace_unsaved': 'Le document ouvert contient des modifications non enregistrées. Le remplacer quand même ?',
 });

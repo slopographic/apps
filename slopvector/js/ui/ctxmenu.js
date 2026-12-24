@@ -112,17 +112,25 @@
 
   /* ================= theme & prefs ================= */
   UI.st.currentTheme = 'pro';
+  /* The app's names for the shared theme ids (shared/theme/theme.js): the menu saves the site's one choice through
+   * SlopTheme.set, so the shared chrome (data-slop-theme, the --sl-* colours) follows it; paintTheme only paints. */
+  var SHARED_THEME = { pro: 'dark', light: 'light', classic: 'classic' };
   function setTheme(t) {
+    var T = window.SlopTheme, r = T ? T.set(SHARED_THEME[t]) : null;
+    if (T && !r.ok) T.apply(SHARED_THEME[t]);   // no profile storage: this page still shows it
+    SV.lsSet('slopvector.theme', t);
+    paintTheme(t);
+  }
+  function paintTheme(t) {
     UI.st.currentTheme = t;
     document.documentElement.setAttribute('data-theme', t);
-    SV.lsSet('slopvector.theme', t);
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', t === 'light' ? '#e8e8e8' : t === 'classic' ? '#008080' : '#1e1e1e');
     var cs = document.querySelector('meta[name="color-scheme"]'); if (cs) cs.setAttribute('content', t === 'pro' ? 'dark' : 'light');
     UI.st.rulerColors = null;
     SV.requestRender(true);
   }
-  UI.setTheme = setTheme;
+  UI.setTheme = setTheme; UI.paintTheme = paintTheme;
   function savePrefs() { SV.lsSet('slopvector.prefs', JSON.stringify({ prefs: S.prefs, tabs: UI.st.activeTabs, collapsed: UI.st.collapsed })); }
   function loadPrefs() {
     try { var o = JSON.parse(SV.lsGet('slopvector.prefs') || 'null'); if (o) { Object.assign(S.prefs, o.prefs || {}); Object.assign(UI.st.activeTabs, o.tabs || {}); UI.st.collapsed = o.collapsed || {}; } } catch (e) { /* ignore */ }

@@ -70,4 +70,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'colors.io.saved': '已將 {name} 儲存到 Slop Drive',
   'colors.io.ase_binary': '.ase 檔案為二進位格式：請下載或儲存到 Slop Drive',
   'colors.io.copied': '已將色盤複製為 {name}',
+  'colors.io.opened': '已開啟調色板 {name}',
+  'colors.io.capped': '{name} 有 {n} 個顏色：調色板保留前 {max} 個',
+  'colors.app.pal_cleared': '已清除調色板',
+  'colors.app.pal_replaced': '調色板現在是 {name}',
 });

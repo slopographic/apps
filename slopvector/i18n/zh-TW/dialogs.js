@@ -77,4 +77,5 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'vector.config.open_title': '開啟文件',
   'vector.config.replace': '要以「{name}」取代目前開啟的文件嗎？',
   'vector.config.kept': '已保留目前開啟的文件',
+  'vector.dlg.replace_unsaved': '目前開啟的文件有未儲存的變更。仍要取代嗎？',
 });

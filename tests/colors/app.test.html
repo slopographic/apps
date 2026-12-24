@@ -129,6 +129,19 @@ describe('Slop Colors: the palette out and back in', () => {
     }
     expect(W.CO.io.build('css').text).toContain('--brand-navy: #0b3d91;');
   });
+  it('Clear and an opened palette file can be undone from the toast; a file with more than 64 colours says so', async () => {
+    const brand = JSON.stringify(S().palette), undo = () => D.querySelector('.sui-toast .sui-toast-act');
+    D.getElementById('co-pal-clear').click();
+    expect(S().palette.colors.length).toBe(0);
+    undo().click();
+    expect(JSON.stringify(S().palette)).toBe(brand);
+    const rows = Array.from({ length: 100 }, (_, i) => `${i} ${255 - i} ${i * 2}\tc${i}`).join('\n');
+    await W.SlopIntake.take([new W.File([`GIMP Palette\nName: Big\n#\n${rows}\n`], 'big.gpl', { type: 'text/plain' })], { to: 'colors' });
+    expect(S().palette.colors.length).toBe(64);
+    expect(D.querySelector('.sui-toast').textContent).toContain('100');
+    undo().click();
+    expect(JSON.stringify(S().palette)).toBe(brand);
+  });
   it('Save to Slop Drive keeps the file; Open in… lists apps and Save to Slop Drive', async () => {
     const r = await W.CO.io.saveToDrive('gpl');
     const rec = await W.SlopHub.get(r.id);

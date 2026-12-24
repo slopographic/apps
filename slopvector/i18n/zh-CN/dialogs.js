@@ -77,4 +77,5 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'vector.config.open_title': '打开文档',
   'vector.config.replace': '要用“{name}”替换当前打开的文档吗？',
   'vector.config.kept': '已保留当前打开的文档',
+  'vector.dlg.replace_unsaved': '当前打开的文档有未保存的更改。仍要替换吗？',
 });

@@ -86,13 +86,13 @@
   function usePalette(which) {
     const s = S().get(), H = X().harmony, name = which === 'ramp' ? `${s.current} ramp` : `${s.current} ${which === 'harmony' ? s.harmony : s.scale}`;
     const cols = which === 'ramp' ? made.ramp : made[which].map((hex) => ({ hex }));
-    S().set({ palette: { name, colors: cols } });
+    S().replace({ palette: { name, colors: cols } }, t('colors.app.pal_replaced', { name }));
     return H && cols.length;
   }
 
   function wire() {
     $('co-pal-add').addEventListener('click', () => { try { S().addColor(S().get().current); } catch (e) { g.SlopUI.toast(e.message); } });
-    $('co-pal-clear').addEventListener('click', () => S().set({ palette: { name: S().get().palette.name, colors: [] } }));
+    $('co-pal-clear').addEventListener('click', () => S().replace({ palette: { name: S().get().palette.name, colors: [] } }, t('colors.app.pal_cleared')));
     for (const w of ['harmony', 'scale', 'ramp']) $(`co-${w === 'harmony' ? 'harm' : w}-use`).addEventListener('click', () => usePalette(w));
   }
   g.CO.swatches = { ink, swatch, copy, palette, generated, usePalette, made, move, remove, wire };

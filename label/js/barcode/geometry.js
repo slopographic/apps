@@ -6,6 +6,8 @@
  * barcodeGeometry(obj, data) → { ok, error, w, h, rects:[{x,y,w,h}], texts:[{text,x,y,size,align,font}], sym:{x,y,w,h}, modules }
  * All in mm in the object's local (unrotated) frame; (0,0) is the top-left of the quiet zone. */
 const bcCache = new Map();
+// an error is cached in the language it was made in: a language change drops the errors (the codes stay)
+onLabelLang(() => { for (const [k, g] of bcCache) if (!g.ok) bcCache.delete(k); });
 function effectiveModule(o, dpi) {
   const m = Math.max(0.05, +o.module || 0.33);
   if (!o.snapDots || !dpi) return m;
@@ -13,7 +15,7 @@ function effectiveModule(o, dpi) {
   return (dots * 25.4) / dpi;
 }
 function bwipRaw(opts) {
-  if (!window.bwipjs) throw new Error('Barcode engine not loaded');
+  if (!window.bwipjs) throw new Error(LT('label.bc.no_engine'));
   try { return window.bwipjs.raw(opts)[0]; } catch (e) {
     const msg = String((e && e.message) || e).replace(/^bwipp\.\w+#\d+:\s*/, '');
     throw new Error(msg);
@@ -46,7 +48,7 @@ function mergeRows(pixs, cols, rows, m, ox, oy, rowH) {
 }
 function computeGeometry(o, value, dpi) {
   const S = SYM[o.symbology];
-  if (!S) throw new Error('Unknown symbology ' + o.symbology);
+  if (!S) throw new Error(LT('label.bc.unknown_symbology', { name: o.symbology }));
   const norm = normalizeBarcode(o.symbology, value, o);
   const m = effectiveModule(o, dpi);
   const ptmm = 25.4 / 72;

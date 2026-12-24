@@ -41,7 +41,7 @@ function labelCommands() {
   add(LT('label.cmd.edit'), 'copy', LT('label.cmd.copy'), copySel, { keys: ['Mod+C'], when: hasSel });
   add(LT('label.cmd.edit'), 'paste', LT('label.cmd.paste'), () => pasteClip() || SlopUI.toast(LT('label.cmd.nothing_to_paste')), { keywords: ['clipboard'] });
   add(LT('label.cmd.edit'), 'duplicate', LT('label.cmd.duplicate'), () => duplicateSel(), { keys: ['Mod+D'], when: hasSel });
-  add(LT('label.cmd.edit'), 'delete', 'Delete', deleteSel, { keys: ['Delete', 'Backspace'], when: hasSel, keywords: ['remove'] });
+  add(LT('label.cmd.edit'), 'delete', LT('ui.delete'), deleteSel, { keys: ['Delete', 'Backspace'], when: hasSel, keywords: ['remove'] });
   add(LT('label.cmd.edit'), 'selectAll', LT('label.cmd.select_all'), selectAll, { keys: ['Mod+A'], when: () => !isTyping(document.activeElement) }); // in a field Ctrl+A selects its text
   add(LT('label.cmd.edit'), 'deselect', LT('label.cmd.deselect'), () => { if (Drag) return; deselect(); setTool('select'); }, { keys: ['Escape'], keywords: ['select none'] });
   add(LT('label.cmd.edit'), 'editContent', LT('label.cmd.edit_content'), focusContent, { keys: ['Enter'], when: () => App.sel.length === 1, keywords: ['text', 'value'] });

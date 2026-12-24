@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><title>SlopVector: the look (menu bar at 1440, 1024 and 390 wide, the first theme)</title>
 <style>body { margin: 0; } iframe { border: 0; display: block; height: 800px; }</style></head>
 <body>
-  <!-- Covers: slopvector/css/chrome.css, slopvector/css/responsive.css, slopvector/js/ui/init.js, slopvector/js/ui/dock.js -->
+  <!-- Covers: slopvector/css/chrome.css, slopvector/css/responsive.css, slopvector/js/ui/init.js, slopvector/js/ui/ctxmenu.js, slopvector/js/ui/dock.js -->
   <script src="../harness.js"></script>
   <script>
   const { describe, it, expect, waitFor, sleep } = SlopTest;
@@ -35,6 +35,23 @@
       const a = lum(W.getComputedStyle(D.querySelector('.menu-btn')).color), b = lum(W.getComputedStyle(D.querySelector('.menubar')).backgroundColor);
       expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThan(4.5);
       f.remove();
+    }, { timeout: 60000 });
+
+    it('View ▸ Theme saves the site\'s one choice (SlopTheme), so the menu bar reads in every theme', async () => {
+      const f = await open(1440), D = f.contentDocument, W = f.contentWindow;
+      const ratio = () => { const a = lum(W.getComputedStyle(D.querySelector('.menu-btn')).color), b = lum(W.getComputedStyle(D.querySelector('.menubar')).backgroundColor); return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); };
+      try {
+        for (const [t, shared] of [['light', 'light'], ['pro', 'dark']]) {
+          W.SV.runAction('theme.' + t);
+          expect(D.documentElement.getAttribute('data-theme')).toBe(t);
+          expect(D.documentElement.getAttribute('data-slop-theme')).toBe(shared);
+          expect(ratio()).toBeGreaterThan(4.5);
+        }
+      } finally {
+        W.SlopTheme.set('system');
+        try { localStorage.removeItem('slopvector.theme'); } catch (e) { /* storage blocked */ }
+        f.remove();
+      }
     }, { timeout: 60000 });
 
     for (const w of [1440, 1024]) {

@@ -27,7 +27,7 @@ const SYM = Object.fromEntries(SYMBOLOGIES.map((s) => [s.id, s]));
 const isDigits = (s) => /^\d+$/.test(s);
 /** GS1 mod-10 check digit for any GTIN/SSCC/GLN body (weights 3,1 from the right). */
 function gs1Check(body) {
-  if (!isDigits(body)) throw new Error('Digits only');
+  if (!isDigits(body)) throw new Error(LT('label.bc.digits'));
   let sum = 0;
   for (let i = body.length - 1, w = 3; i >= 0; i--, w = 4 - w) sum += (+body[i]) * w;
   return String((10 - (sum % 10)) % 10);
@@ -49,7 +49,7 @@ function upceToUpca(d7) {
 }
 function upceCheck(d7) { return gs1Check(upceToUpca(d7)); }
 const C39 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
-function code39Mod43(s) { let t = 0; for (const c of s) { const i = C39.indexOf(c); if (i < 0) throw new Error(`"${c}" is not allowed in Code 39`); t += i; } return C39[t % 43]; }
+function code39Mod43(s) { let t = 0; for (const c of s) { const i = C39.indexOf(c); if (i < 0) throw new Error(LT('label.bc.not_allowed', { ch: c, what: 'Code 39' })); t += i; } return C39[t % 43]; }
 
 /* ---------------- GS1 application identifiers ---------------- */
 // [ai, format, title]; n = numeric, an = alphanumeric; fixed lengths "n6", variable "an..20"; check = true for mod-10.
@@ -70,33 +70,33 @@ function gs1AiInfo(ai) { return GS1_AI[ai] || null; }
 /** Parse "(01)09501101530003(10)ABC" into [{ai, value}] with validation; autoCheck appends missing mod-10 digits. */
 function parseGS1(str, autoCheck = true) {
   const s = String(str).trim();
-  if (!s) throw new Error('GS1 data is empty');
-  if (s[0] !== '(') throw new Error('GS1 data must use (AI) brackets, e.g. (01)09501101530003');
+  if (!s) throw new Error(LT('label.bc.empty_of', { what: 'GS1' }));
+  if (s[0] !== '(') throw new Error(LT('label.bc.gs1_brackets'));
   const out = [], re = /\((\d{2,4})\)([^(]*)/g;
   let m, pos = 0;
   while ((m = re.exec(s))) {
-    if (m.index !== pos) throw new Error('Unexpected text before (' + m[1] + ')');
+    if (m.index !== pos) throw new Error(LT('label.bc.gs1_before', { ai: m[1] }));
     pos = re.lastIndex;
     const ai = m[1]; let v = m[2];
     const info = gs1AiInfo(ai);
-    if (!info) throw new Error(`Unknown GS1 AI (${ai})`);
+    if (!info) throw new Error(LT('label.bc.gs1_unknown', { ai }));
     const [fmt, , chk] = info, numeric = fmt[0] === 'n' && fmt[1] !== '.' ? true : fmt.startsWith('n');
     const fixed = /^n(\d+)$/.exec(fmt), varlen = /\.\.(\d+)$/.exec(fmt);
-    if (numeric && !isDigits(v)) throw new Error(`AI (${ai}) ${info[1]} must be digits only`);
+    if (numeric && !isDigits(v)) throw new Error(LT('label.bc.ai_digits', { ai, name: info[1] }));
     if (fixed) {
       const n = +fixed[1];
       if (chk && autoCheck && v.length === n - 1) v += gs1Check(v);
-      if (v.length !== n) throw new Error(`AI (${ai}) ${info[1]} needs ${n} digits, got ${v.length}`);
-      if (chk) { const c = gs1Check(v.slice(0, -1)); if (c !== v.slice(-1)) throw new Error(`AI (${ai}) check digit should be ${c}, not ${v.slice(-1)}`); }
-      if (/^1[1-7]$/.test(ai)) { const mm = +v.slice(2, 4), dd = +v.slice(4, 6); if (mm < 1 || mm > 12 || dd > 31) throw new Error(`AI (${ai}) date must be YYMMDD`); }
+      if (v.length !== n) throw new Error(LT('label.bc.ai_needs', { ai, name: info[1], n, got: v.length }));
+      if (chk) { const c = gs1Check(v.slice(0, -1)); if (c !== v.slice(-1)) throw new Error(LT('label.bc.ai_check', { ai, c, got: v.slice(-1) })); }
+      if (/^1[1-7]$/.test(ai)) { const mm = +v.slice(2, 4), dd = +v.slice(4, 6); if (mm < 1 || mm > 12 || dd > 31) throw new Error(LT('label.bc.ai_date', { ai })); }
     } else if (varlen) {
-      if (!v.length) throw new Error(`AI (${ai}) is empty`);
-      if (v.length > +varlen[1]) throw new Error(`AI (${ai}) is limited to ${varlen[1]} characters`);
-      if (!/^[\x21-\x22\x25-\x3f\x41-\x5a\x5f\x61-\x7a]+$/.test(v)) throw new Error(`AI (${ai}) contains characters outside the GS1 set`);
+      if (!v.length) throw new Error(LT('label.bc.ai_empty', { ai }));
+      if (v.length > +varlen[1]) throw new Error(LT('label.bc.ai_limit', { ai, n: varlen[1] }));
+      if (!/^[\x21-\x22\x25-\x3f\x41-\x5a\x5f\x61-\x7a]+$/.test(v)) throw new Error(LT('label.bc.ai_charset', { ai }));
     }
     out.push({ ai, value: v });
   }
-  if (pos !== s.length) throw new Error('Could not parse GS1 data near "' + s.slice(pos, pos + 10) + '"');
+  if (pos !== s.length) throw new Error(LT('label.bc.gs1_near', { text: s.slice(pos, pos + 10) }));
   return out;
 }
 const gs1Text = (els) => els.map((e) => `(${e.ai})${e.value}`).join('');
@@ -110,7 +110,7 @@ function gs1FromRaw(raw) {
     if (s[i] === '\x1d') { i++; continue; }
     let ai = null;
     for (const n of [2, 3, 4]) if (GS1_AI[s.substr(i, n)]) { ai = s.substr(i, n); break; }
-    if (!ai) throw new Error('Unknown GS1 AI at "' + s.slice(i, i + 4) + '"');
+    if (!ai) throw new Error(LT('label.bc.gs1_unknown_at', { text: s.slice(i, i + 4) }));
     i += ai.length;
     const fx = /^n(\d+)$/.exec(GS1_AI[ai][0]);
     let v;

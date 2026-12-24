@@ -9,7 +9,8 @@
  *                      from the rule's colours (harmony.customFrom), so the wheel's handles stay where they were
  * The colour, the harmony and the wheel are also in the page's address (?color=3366cc&harmony=triadic&wheel=ryb, and
  * custom=hex,hex… for custom; shared/urlstate), so a link opens the same wheel; the address wins over this browser's copy.
- * CO.state.get(), set(patch), on(fn) → off, snapshot() / restore(s) (the assistant's checkpoint), DEFAULTS, MAX. */
+ * CO.state.get(), set(patch), on(fn) → off, snapshot() / restore(s) (the assistant's checkpoint), replace(patch, msg)
+ * (a change that replaces the palette: its toast has Undo), DEFAULTS, MAX. */
 (function (g) {
   'use strict';
   const KEY = 'slop-colors', MAX = 64;
@@ -87,6 +88,15 @@
     set({ palette: { name: s.palette.name, colors: cols } });
     return cols.length;
   }
+  /** set(patch) for Clear, Use as the palette and an opened palette file: the toast (msg) offers Undo, which puts back
+   *  what the patch changed, while the old palette had colours. */
+  function replace(patch, msg) {
+    const before = {}, had = s.palette.colors.length;
+    for (const k of Object.keys(patch)) before[k] = clone(s[k]);
+    set(patch);
+    if (g.SlopUI) g.SlopUI.toast(msg, 8000, had ? { label: t('ui.undo'), run: () => set(before) } : null);
+    return s;
+  }
   g.CO = g.CO || {};
-  g.CO.state = { get, set, on, snapshot, restore, addColor, DEFAULTS, MAX };
+  g.CO.state = { get, set, on, snapshot, restore, replace, addColor, DEFAULTS, MAX };
 })(window);

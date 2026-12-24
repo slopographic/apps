@@ -41,8 +41,10 @@
     return true;
   };
   function restore(snap) {
-    var o = JSON.parse(snap), assets = S.doc.assets || {};
+    var o = JSON.parse(snap), assets = S.doc.assets || {}, pool = S.assetPool || {};
     S.doc = o.doc; S.doc.assets = assets;
+    // snapshots leave pictures out: one from a document that New or Open replaced comes back from the session pool
+    (function back(list) { list.forEach(function (c) { if (c.children) back(c.children); else if (c.type === 'image' && !assets[c.asset] && pool[c.asset]) assets[c.asset] = pool[c.asset]; }); })(S.doc.layers);
     S.sel = (o.sel || []).filter(function (id) { return !!getObj(id); });
     S.psel = {};
     S.activeLayer = o.layer;
@@ -65,6 +67,11 @@
   SV.resetHistory = function () { S.history = [snapshot()]; S.hIdx = 0; S.savedIdx = 0; };
   SV.isDirty = function () { return S.hIdx !== S.savedIdx; };
   SV.markSaved = function () { S.savedIdx = S.hIdx; SV.requestRender(true); };
+  /** Resolves true when the open document may be replaced (New, Open, Sample): at once when it is saved, else after asking. */
+  SV.confirmReplace = function () {
+    if (!SV.isDirty()) return Promise.resolve(true);
+    return window.SlopUI.confirm(SV.t('vector.status.unsaved'), SV.t('vector.dlg.replace_unsaved'), SV.t('ui.replace'), { danger: true });
+  };
 
   /* ================= autosave ================= */
   var AUTOSAVE_KEY = 'slopvector.autosave.v1', autosaveTimer = null, quotaWarned = false;
@@ -97,6 +104,8 @@
     if (!doc.guides) doc.guides = { h: [], v: [] };
     if (!doc.assets) doc.assets = {};
     if (!doc.layers || !doc.layers.length) doc.layers = [mk.layer('Layer 1')];
+    // pictures are immutable and keyed by id: keep the outgoing ones so Undo past this load can bring them back
+    if (S.doc && S.doc.assets) S.assetPool = Object.assign(S.assetPool || {}, S.doc.assets);
     S.doc = doc; S.sel = []; S.psel = {}; S.pen = null; S.op = null; S.editing = null;
     S.activeLayer = doc.layers[doc.layers.length - 1].id;
     SV.clearTextCache(); SV.resetRenderCache();
