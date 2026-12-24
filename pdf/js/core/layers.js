@@ -13,7 +13,7 @@
   var NAMES = {
     text: 'text', callout: 'callout', note: 'comment', rect: 'rect', ellipse: 'ellipse', line: 'line', arrow: 'arrow',
     pen: 'drawing', marker: 'highlighter', hlbox: 'highlight', texthl: 'texthl', whiteout: 'whiteout', image: 'image',
-    redact: 'redaction', step: 'step', para: 'paragraph',
+    redact: 'redaction', step: 'step', para: 'paragraph', link: 'link',
   };
 
   L.isHidden = function (a) { return !!(a && a.hidden); };

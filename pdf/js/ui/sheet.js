@@ -33,6 +33,13 @@
     return g;
   };
 
+  /** A link (editor/links.js): a dashed box over the words, which the saved PDF keeps as a link without a border. */
+  V.linkNode = function (a) {
+    var g = U.s('g', { 'data-aid': a.id, class: 'an an-link' });
+    g.appendChild(U.s('rect', { x: fmt(a.cx - a.w / 2), y: fmt(a.cy - a.h / 2), width: fmt(a.w), height: fmt(a.h), fill: '#0a84ff', 'fill-opacity': 0.08, stroke: '#0a84ff', 'stroke-width': 1, 'stroke-dasharray': '3 2' }));
+    return g;
+  };
+
   /** One annotation → SVG element in unrotated page space (points). */
   V.annotNode = function (a) {
     var g, op = 'opacity' in a ? a.opacity : 1;
@@ -41,6 +48,7 @@
     if (a.type === 'callout') return V.calloutNode(a);
     if (a.type === 'step') return V.stepNode(a);
     if (a.type === 'para') return V.paraNode ? V.paraNode(a) : null; // a paragraph frame (editor/para-view.js)
+    if (a.type === 'link') return V.linkNode(a);
     if (!E.isBox(a)) {
       if (!a.pts || !a.pts.length) return null;
       g = U.s('g', { 'data-aid': a.id, class: 'an an-' + a.type });

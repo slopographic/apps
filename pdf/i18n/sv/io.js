@@ -125,4 +125,6 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'pdf.core.range_out': '”{range}” ligger utanför 1–{max}',
   // io/export.js
   'pdf.io.check_pages': 'Kontrollen misslyckades: {want} sidor väntades, {got} blev det.',
+  // core/layers.js
+  'pdf.core.layer_link': 'Länk',
 });

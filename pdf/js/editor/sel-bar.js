@@ -25,6 +25,7 @@
     ['colour', 'pdf.ed.sb_colour', null, 1],
     ['copy', 'ui.copy', function () { return A.copy(); }, 2],
     ['comment', 'pdf.ed.sb_comment', function () { return A.comment(); }, 2],
+    ['link', 'pdf.ed.sb_link', function () { return A.link(); }, 2],
     ['edit', 'pdf.ed.edit_text', function () { return A.editText(); }, 2],
     ['remove', 'ui.remove', function () { return A.remove(); }, 3],
     ['redact', 'pdf.ed.sb_redact', function () { return A.redact(); }, 3],

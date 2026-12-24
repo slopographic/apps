@@ -11,6 +11,7 @@
   var SP = window.SP, U = SP.util, E = SP.engine, Ed = SP.editor, S = Ed._, T = S.sel, R = SP.redact, G = window.SlopPdfSel;
   var A = S.selAct = {};
   A.coverOf = function (b, fill) { return coverOf(b, fill); }; // sel-lift.js covers the lines it lifts the same way
+  A.geometry = function (snap) { return geometry(snap); }; // links.js puts a link over the selected lines
   /** The paper colour round a page-space box on a page as rendered, as '#rrggbb' (edit-colours.js; white when not rendered). */
   A.paperOf = function (pid, b) { return S.paperColour ? S.hex(S.paperColour(S.slots.get(pid), b)) : '#ffffff'; };
   // undo labels and toasts per markup style (keys: pdf/i18n/en/editor*.js)

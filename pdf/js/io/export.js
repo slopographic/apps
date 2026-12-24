@@ -219,7 +219,7 @@
       srcDocs.set(fid, src);
       if (opts.onProgress) opts.onProgress(++step / steps);
     }
-    var counters = new Map(), firstOut = new Map(), ctx = { fonts: {}, images: new Map() }, placed = [];
+    var counters = new Map(), firstOut = new Map(), ctx = { fonts: {}, images: new Map() }, placed = [], refOf = new Map(), links = [];
     var stamps = opts.stamps === false ? null : st.stamps;
     for (var k = 0; k < pages.length; k++) {
       var p = pages[k], page;
@@ -232,12 +232,14 @@
         placed.push([page, p.f]);
       }
       var g = E.geom(p);
+      refOf.set(p.id, page.ref);
       page.setRotation(L.degrees(E.rotation(p)));
       if (p.crop) page.setCropBox(g.x0, g.y0, g.W, g.H); // the crop (core/crop-math.js): the /MediaBox and the content stay
       var list = (p.annots || []).filter(function (a) { return !a.hidden; }).concat(stamps ? E.stampAnnots(p, k, pages.length, stamps) : []);
       for (var j = 0; j < list.length; j++) {
         var an = list[j];
-        if (an.type === 'note') E.noteAnnot(out, page, an, g); // comments stay PDF annotations
+        if (an.type === 'link') links.push([page, an, g]); // once every page is placed (io/export-links.js)
+        else if (an.type === 'note') E.noteAnnot(out, page, an, g); // comments stay PDF annotations
         else if (an.type === 'callout') await E.drawCallout(out, page, an, g, ctx);
         else if (an.type === 'step') await E.drawStep(out, page, an, g, ctx);
         else if (an.type === 'para') await E.drawPara(out, page, an, g, ctx); // a paragraph frame (editor/para-fonts.js)
@@ -246,6 +248,9 @@
       if (opts.onProgress && k % 8 === 0) { opts.onProgress(++step / steps); await U.sleep(0); }
     }
     placed.forEach(function (x) { fixLinks(out, x[0], x[1], firstOut); });
+    var pageRef = function (pid) { return refOf.get(pid) || null; };
+    links.forEach(function (x) { E.linkAnnot(out, x[0], x[1], x[2], pageRef); });
+    if (window.SlopPdfOutline && st.outline) SlopPdfOutline.write(L, out, st.outline, pageRef); // bookmarks follow their pages (core/outline.js)
     var redacted = pages.some(function (p) { return p.redacted || p.imaged; }); // imaged: made a picture over its covers (ui/cover-save.js)
     out.getPages().forEach(function (pg) { E.stripPageExtras(pg); if (redacted) E.pruneXObjects(out, pg); });
     if (!st.flattenForms) rebuildAcroForm(out, srcDocs);

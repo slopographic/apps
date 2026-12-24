@@ -128,9 +128,13 @@
       await flushImages();
     } finally { S.busy(null); }
     if (newPages.length) {
-      var at = opts.at == null ? E.state.pages.length : opts.at, wasEmpty = !E.state.pages.length;
+      var at = opts.at == null ? E.state.pages.length : opts.at, wasEmpty = !E.state.pages.length, marks = [];
       if (wasEmpty && firstFile) { var md = await E.readMeta(firstFile); if (md) E.state.meta = md; }
-      E.commit(wasEmpty ? (files.length > 1 ? t('pdf.act.undo_open_files', { n: files.length }) : t('pdf.act.undo_open_file', { name: files[0].name })) : t('pdf.act.undo_add_pages'), function (st) { E.ops.insert(st, at, newPages); });
+      if (A.readOutline) for (var bi = 0; bi < opened.length; bi++) marks.push({ f: opened[bi], items: await A.readOutline(opened[bi]) }); // its bookmarks (tools/outline-panel.js)
+      E.commit(wasEmpty ? (files.length > 1 ? t('pdf.act.undo_open_files', { n: files.length }) : t('pdf.act.undo_open_file', { name: files[0].name })) : t('pdf.act.undo_add_pages'), function (st) {
+        E.ops.insert(st, at, newPages);
+        if (marks.length) st.outline = A.mergeOutline(st.outline, marks, wasEmpty);
+      });
       if (!S.fileNameTouched) S.els.fileName.value = E.files.size > 1 ? 'merged.pdf' : U.safeName(U.baseName(firstFile.name) + '-edited', 'pdf');
       if (!wasEmpty) { O.setSelection(newPages.map(function (p) { return p.id; }), newPages[0].id); O.reveal(newPages[0].id); }
       A.announce(t('pdf.act.added_pages', { n: newPages.length }));

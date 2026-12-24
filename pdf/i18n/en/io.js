@@ -125,4 +125,6 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'pdf.core.range_out': '“{range}” is outside 1–{max}',
   // io/export.js
   'pdf.io.check_pages': 'Validation failed: expected {want} pages, got {got}.',
+  // core/layers.js
+  'pdf.core.layer_link': 'Link',
 });

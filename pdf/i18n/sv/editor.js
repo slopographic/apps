@@ -263,4 +263,16 @@ window.SlopI18n && window.SlopI18n.add('sv', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'Den gamla texten går inte att ta ut ur den här sidan; den döljs under en överstrykning.',
+  // editor/links.js: länkar till en webb- eller e-postadress eller en sida
+  'pdf.ed.link_add': 'Lägg till länk',
+  'pdf.ed.link_edit': 'Redigera länk',
+  'pdf.ed.link_edit_dots': 'Redigera länk…',
+  'pdf.ed.link_target': 'Webbadress, e-post eller sidnummer',
+  'pdf.ed.link_ph': 'https://example.com eller 3',
+  'pdf.ed.link_no_page': 'Det finns ingen sida {n}: dokumentet har {total}.',
+  'pdf.ed.link_refused': 'Bara webbadresser (http, https) och e-postadresser kan bli länkar.',
+  'pdf.ed.undo_add_link': 'Lägg till länk',
+  'pdf.ed.undo_edit_link': 'Redigera länk',
+  'pdf.ed.sb_link': 'Länk…',
+  'pdf.ed.an_link': 'länk',
 });
