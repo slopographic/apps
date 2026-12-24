@@ -4,7 +4,7 @@
  * it replaces comes back with Undo. Out: Download list (.txt, the text as typed, weights included), Save to Slop Drive,
  * the history as CSV (js/history.js), Copy result, and Copy link: the address with the list and the title in it
  * (shared/urlstate, ?list=…&title=…), so whoever opens the link gets the same wheel. The list goes into the address only
- * when the person shares it (a link is public: the panel says so), and leaves it again at the next change.
+ * when the person shares it (a link is public: the toast says so), and leaves it again at the next change.
  *   WH.io.register(), take(file), readList(file), downloadList(), saveToDrive(), copyLink(), copyResult(tool),
  *   fromLink() → true when the address carried a list (read once at boot), link() → the share address, MAX_LINK */
 (function (g) {
