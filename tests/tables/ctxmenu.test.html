@@ -86,7 +86,9 @@
     it('the row header menu inserts a row above: the cells move down, formulas follow, and undo takes it back', () => {
       for (let r = 1; r <= 9; r++) T.setCell('D' + r, String(r));
       T.setCell('D10', '=SUM(D1:D9)');
-      rightClick(doc.querySelector('.rh[data-r="2"]'));
+      rightClick(doc.querySelector('.rh[data-r="2"]')); // column B is still selected: the right-click selects row 3
+      expect(T.S.sel.r).toBe(2);
+      expect(T.S.sel.er).toBe(2);
       expect(labels()).toContain('Insert row below');
       expect(labels()).toContain('Delete row');
       pick('Insert row above');
