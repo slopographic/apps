@@ -25,12 +25,19 @@ export function videoInfo(raw) {
   return null;
 }
 
-/** The card for a video link, as Markdown, or null when the link is not a video. The title is optional. */
-export function videoCard(raw, title = '') {
+/** The words a card writes into the note, in English; blocks.js passes the user's language. */
+const WORDS = { open: (provider) => 'Open on ' + provider, openFile: 'Open the video', thumb: 'Thumbnail', file: 'Video file' };
+
+/** The card for a video link, as Markdown, or null when the link is not a video. The title is optional: without one the
+ * card is named after the provider (YouTube, Vimeo, or words.file for a video file). words overrides WORDS. */
+export function videoCard(raw, title = '', words = {}) {
   const v = videoInfo(raw);
   if (!v) return null;
-  const name = clean(title).replace(/[[\]]/g, '') || v.provider + ' video';
-  const links = [v.provider === 'Video file' ? '[Open the video](' + href(v.watch) + ')' : '[Open on ' + v.provider + '](' + href(v.watch) + ')'];
-  if (v.thumb) links.push('[Thumbnail](' + v.thumb + ')');
+  const w = { ...WORDS, ...words };
+  const file = v.provider === 'Video file';
+  const name = clean(title).replace(/[[\]]/g, '') || (file ? w.file : v.provider);
+  const open = (file ? w.openFile : w.open(v.provider)).replace(/[[\]]/g, '');
+  const links = ['[' + open + '](' + href(v.watch) + ')'];
+  if (v.thumb) links.push('[' + w.thumb.replace(/[[\]]/g, '') + '](' + v.thumb + ')');
   return '> [!VIDEO] ' + name + '\n> ' + links.join(' · ');
 }

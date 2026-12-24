@@ -66,7 +66,10 @@ export async function addVideo() {
     url: { label: t('notes.block.video_url'), type: 'text', placeholder: 'https://' },
     title: { label: t('notes.block.video_name'), type: 'text' },
   }, (x) => {
-    const card = videoCard(x.url, x.title);
+    const card = videoCard(x.url, x.title, {
+      open: (provider) => t('notes.block.video_open', { provider }), openFile: t('notes.block.video_open_file'),
+      thumb: t('notes.block.video_thumb'), file: t('notes.block.video_file'),
+    });
     if (!card) { SlopUI.toast(t('notes.block.video_bad')); return false; }
     return card;
   });
@@ -81,7 +84,7 @@ function registerIntake() {
     id: 'notes', limit: 1, accept: { types: ['image/png', 'image/jpeg', 'image/gif', 'image/webp'], noun: 'notes.block.picture_noun', maxBytes: MAX_IMAGE },
     process: async (file) => {
       const url = await readAsDataURL(file);
-      const alt = file.name.replace(/\.[^.]+$/, '').replace(/[[\]()<>"\n]/g, ' ').trim() || 'Image';
+      const alt = file.name.replace(/\.[^.]+$/, '').replace(/[[\]()<>"\n]/g, ' ').trim() || t('notes.block.image_alt');
       if (insertAtCaret('![' + alt + '](' + url + ')') === false) throw new Error(t('notes.block.no_note', { name: file.name }));   // shown to the person (the intake's row)
       return file.name;
     },
@@ -113,15 +116,19 @@ export async function addQuote() {
   if (lines.length) insertAtCaret(lines.map((s) => '> ' + s).join('\n'));
 }
 
-/** The callout kinds: the dialog title's key and the menu item's key. */
-const CALLOUT = { NOTE: ['notes.block.callout_note', 'notes.block.m_note'], TIP: ['notes.block.callout_tip', 'notes.block.m_tip'], WARNING: ['notes.block.callout_warning', 'notes.block.m_warning'] };
+/** The callout kinds: the dialog title's key, the menu item's key and the key of the title written after the marker. */
+const CALLOUT = {
+  NOTE: ['notes.block.callout_note', 'notes.block.m_note', 'notes.block.title_note'],
+  TIP: ['notes.block.callout_tip', 'notes.block.m_tip', 'notes.block.title_tip'],
+  WARNING: ['notes.block.callout_warning', 'notes.block.m_warning', 'notes.block.title_warning'],
+};
 
-/** A callout: a quote that starts with its [!KIND] marker (NOTE, TIP or WARNING). */
+/** A callout: a quote that starts with its [!KIND] marker (NOTE, TIP or WARNING) and its title in the user's language. */
 export async function addCallout(kind) {
   const txt = await SlopUI.prompt(t(CALLOUT[kind][0]), t('notes.block.text'), '', { ok: t('notes.block.insert'), multiline: true });
   if (txt == null) return;
   const lines = String(txt).split('\n').map((s) => s.trim()).filter(Boolean);
-  if (lines.length) insertAtCaret(['> [!' + kind + ']', ...lines.map((s) => '> ' + s)].join('\n'));
+  if (lines.length) insertAtCaret(['> [!' + kind + '] ' + t(CALLOUT[kind][2]), ...lines.map((s) => '> ' + s)].join('\n'));
 }
 
 export async function addLink() {
