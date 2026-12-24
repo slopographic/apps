@@ -28,7 +28,7 @@
     { app: 'music', spec: 'music.playlist', go: byId('pl-open') },
     { app: 'code', spec: 'code', go: (W) => W.SlopCode.actions.open() },
     { app: 'docs', spec: 'docs', go: (W) => W.SlopDocs.openFromDrive() },
-    { app: 'slopvector', spec: 'vector', go: (W) => W.SV.runAction('file.openDrive') },
+    { app: 'slopvector', spec: 'vector', go: (W) => { W.SV.markSaved(); W.SV.runAction('file.openDrive'); } },
     { app: 'nodes', ready: (W) => W.SlopIntake && W.document.querySelector('.smb-menu-b'), go: menu('File', 'Open project…') },
   ];
   const fr = document.getElementById('app');

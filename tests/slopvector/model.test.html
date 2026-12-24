@@ -124,6 +124,16 @@
       expect(lay.lines.length).toBe(2); expect(lay.box.x).toBeCloseTo(100 - lay.W / 2, 1e-9);
       expect(lay.box.h).toBeGreaterThan(80);
     });
+    it('brings placed pictures back when Undo goes past New or Open', () => {
+      blank();
+      SV.state.doc.assets.a1 = 'data:image/png;base64,iVBORw0KGgo=';
+      SV.activeLayer().children.push(SV.mk.group([SV.mk.image('a1', 0, 0, 10, 10)])); SV.commit('place');
+      SV.loadDoc(SV.newDoc(300, 200, 'Other'), { fit: false }); SV.commit('new document');
+      expect(SV.state.doc.assets.a1).toBe(undefined);
+      SV.undo();
+      expect(kids()[0].children[0].asset).toBe('a1');
+      expect(SV.state.doc.assets.a1).toBe('data:image/png;base64,iVBORw0KGgo=');
+    });
   });
 
   SlopTest.run({ name: 'SlopVector · model' });

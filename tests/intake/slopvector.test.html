@@ -70,6 +70,7 @@
     });
     it('File ▸ Open… opens an SVG as the document', async () => {
       W.SlopUI.pickFiles = async () => [svg('Opened.svg')];
+      W.SV.markSaved(); // saved: Open asks nothing first
       await through('picker', 'new', () => W.SV.runAction('file.open'), 1);
       await waitFor(() => W.SV.state.doc.name === 'Opened');
     });
@@ -81,6 +82,7 @@
     it('Open from Slop Drive links the document', async () => {
       const blob = svg('Linked.svg');
       W.SlopHub.pickFromDrive = async () => ({ id: 'x2', name: 'Linked.svg', type: 'image/svg+xml', blob });
+      W.SV.markSaved();
       await through('drive', 'new', () => W.SV.runAction('file.openDrive'), 1);
       await waitFor(() => W.SV.state.doc.name === 'Linked');
       expect(W.SV.hub.linked).toBe('x2');
