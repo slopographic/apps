@@ -17,7 +17,7 @@ h2, h3, p { margin: 0; }
 .wh-bar .brand { display: grid; place-items: center; width: 36px; height: 36px; flex: none; color: var(--wh-accent); text-decoration: none; }
 .wh-main { flex: 1 1 auto; min-height: 0; }
 .wh-view { display: flex; flex-direction: column; gap: 16px; padding: 16px; overflow-y: auto; }
-.wh-view > * { width: 100%; max-width: 900px; margin-inline: auto; }
+.wh-view > * { width: 100%; max-width: 900px; margin-inline: auto; flex: none; }   /* none: a column never squeezes the tabs */
 
 /* the tools' tabs (shared/ui/tabs.js): one row, the chosen one filled */
 .wh-tabs { display: flex; gap: 4px; padding: 4px; background: var(--wh-panel); border: 1px solid var(--wh-line); border-radius: 999px; overflow-x: auto; scrollbar-width: none; }

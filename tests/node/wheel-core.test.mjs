@@ -21,6 +21,7 @@ test('entries: one per line, blank lines skipped, weights by *N or a second colu
   assert.equal(E.parse('Big *5000').entries[0].weight, E.MAX_WEIGHT);
   assert.equal(E.parse('Big *5000').problems[0].why, 'too_heavy');
   assert.equal(E.parse('x'.repeat(300)).entries[0].label.length, E.MAX_LABEL);
+  assert.equal(E.parse('Anna\tanna@example.com\tSales').entries[0].label, 'Anna anna@example.com Sales');
 });
 test('entries: at most MAX_ENTRIES on the wheel, the rest cut and said', () => {
   const p = E.parse(Array.from({ length: E.MAX_ENTRIES + 5 }, (_, i) => 'n' + i).join('\n'));

@@ -33,7 +33,7 @@
   const q = (s) => (/[",\n\r;]/.test(s) ? '"' + String(s).replace(/"/g, '""') + '"' : String(s));
   /** The results as a CSV file: time (ISO), tool, title, result. */
   const csv = () => ['time,tool,title,result', ...items.map((x) => [new Date(x.at).toISOString(), x.tool, x.title || '', x.text].map(q).join(','))].join('\r\n') + '\r\n';
-  const lines = () => items.map((x) => `${when(x.at)}  ${toolName(x.tool)}: ${x.text}`).join('\n');
+  const lines = () => items.map((x) => `${when(x.at)}  ${toolName(x.tool)}${x.title ? ' (' + x.title + ')' : ''}: ${x.text}`).join('\n');
 
   function paint() {
     const ol = $('wh-hist');
@@ -42,7 +42,10 @@
       const li = el('li', 'wh-hist-row');
       const time = el('time', 'wh-hist-at', when(x.at));
       time.dateTime = new Date(x.at).toISOString();
-      li.append(time, el('span', 'wh-hist-tool', toolName(x.tool)), el('span', 'wh-hist-text', x.title ? `${x.title}: ${x.text}` : x.text));
+      const text = el('span', 'wh-hist-text');
+      if (x.title) text.append(el('span', 'wh-hist-title', x.title), ' ');
+      text.append(x.text);
+      li.append(time, el('span', 'wh-hist-tool', toolName(x.tool)), text);
       return li;
     }));
     $('wh-hist-empty').hidden = items.length > 0;

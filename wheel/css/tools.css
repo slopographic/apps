@@ -43,6 +43,8 @@
 .wh-hist-at { font-size: 12px; color: var(--wh-dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .wh-hist-tool { font-size: 12px; font-weight: 700; }
 .wh-hist-text { overflow-wrap: anywhere; }
+.wh-hist-title { color: var(--wh-dim); }
+.wh-hist-title::after { content: ' ·'; }
 @media (max-width: 520px) { .wh-hist-row { grid-template-columns: auto minmax(0, 1fr); } .wh-hist-text { grid-column: 1 / -1; } }
 @media (pointer: coarse) { .wh-hist-head .sui-btn { min-height: 44px; } }
 

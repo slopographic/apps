@@ -34,7 +34,7 @@
     const s = String(raw).trim();
     if (!s) return null;
     const m = STAR.exec(s) || COLUMN.exec(s);
-    if (!m) return { label: clip(s), weight: 1 };
+    if (!m) return { label: clip(s.replace(/\s*\t\s*/g, ' ')), weight: 1 };   // more columns pasted from a sheet: one line of text
     const label = clip(m[1].trim()), w = num(m[2]);
     if (!label) return { why: 'no_name' };
     if (w > MAX_WEIGHT) return { label, weight: MAX_WEIGHT, why: 'too_heavy' };

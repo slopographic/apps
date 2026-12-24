@@ -50,7 +50,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'wheel.panel.num_n': 'How many numbers',
   'wheel.panel.unique': 'No repeats',
   'wheel.panel.sort_nums': 'Sort the numbers',
-  'wheel.panel.remove_last': 'Remove the winner',
+  'wheel.panel.remove_last': 'Remove winner',
   'wheel.panel.copy_result': 'Copy result',
   'wheel.panel.more_list': 'Edit list',
   'wheel.panel.note_wheel': '{keys}, or Space on the wheel, spins it',
