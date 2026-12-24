@@ -88,8 +88,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.landing.signature.description': 'ينشئ Slop Signature توقيعاً احترافياً للبريد بشعارك وبيانات الاتصال وروابط التواصل. انسخه إلى Gmail أو Outlook أو Apple Mail. مجاني.',
   'seo.landing.transcribe.title': 'من الصوت إلى نص: سجّل وفرّغ الكلام على جهازك | Slopographic',
   'seo.landing.transcribe.description': 'سجّل صوتك أو أضف ملفات صوت وفيديو، ويحوّل Whisper الكلام إلى نص في متصفحك. صحّحه، ثم احفظه بصيغة TXT أو Word أو SRT أو VTT.',
-  'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
-  'seo.landing.speak.description': 'Free text to speech in your browser: hear any text, PDF or Word file read aloud with the sentence highlighted, then save it as MP3 or WAV. No upload.',   // English until translated (Slop Speak)
+  'seo.landing.speak.title': 'تحويل النص إلى كلام، مجانًا وخاصًا: اقرأ بصوت عالٍ أو احفظ MP3 | Slop Speak',
+  'seo.landing.speak.description': 'تحويل مجاني للنص إلى كلام في المتصفح: استمع إلى أي نص أو ملف PDF أو Word مقروء بصوت عالٍ مع تمييز الجملة، ثم احفظه كملف MP3 أو WAV. دون رفع.',
   'seo.landing.recorder.title': 'مسجّل شاشة مجاني على الإنترنت مع الكاميرا دون تثبيت | Slopographic',
   'seo.landing.recorder.description': 'يسجّل Slop Recorder شاشتك أو نافذة أو تبويباً وكاميرتك وميكروفونك في المتصفح، مع عدّ تنازلي وإيقاف مؤقت واقتطاع. دون تسجيل أو علامة مائية.',
   'seo.landing.serials.title': 'عدّاد أرقام تسلسلية مجاني من الصور | Slopographic',

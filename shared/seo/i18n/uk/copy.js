@@ -84,8 +84,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.app.signature.description': 'Створіть підпис для е-пошти з вашими даними, логотипом і посиланнями на соцмережі у чотирьох шаблонах, потім скопіюйте його в Gmail, Outlook або Apple Mail.',
   'seo.app.transcribe.title': 'Slop Transcribe: голос, MP3 і відео в текст | Slopographic',
   'seo.app.transcribe.description': 'Запишіть голос або додайте файли MP3, WAV чи відео й отримайте текст на своєму пристрої за допомогою Whisper. Збережіть як текст, Word або субтитри.',
-  'seo.app.speak.title': 'Slop Speak: free text to speech in your browser | Slopographic',   // English until translated (Slop Speak)
-  'seo.app.speak.description': 'Paste text or open a PDF, Word or subtitle file and hear it read aloud, each sentence highlighted. Save it as WAV or MP3 on your device. Nothing uploaded.',   // English until translated (Slop Speak)
+  'seo.app.speak.title': 'Slop Speak: синтез мовлення безкоштовно в браузері | Slopographic',
+  'seo.app.speak.description': 'Вставте текст або відкрийте файл PDF, Word чи субтитрів і послухайте, як він читається вголос, з підсвіткою кожного речення. Збережіть як WAV або MP3 на своєму пристрої. Нічого не завантажується.',
   'seo.app.recorder.title': 'Slop Recorder: безкоштовний запис екрана в браузері | Slopographic',
   'seo.app.recorder.description': 'Записуйте екран, вкладку, веб-камеру чи мікрофон або екран із веб-камерою в кутку. Обріжте запис і збережіть як WebM, MP4 або GIF. Нічого не вивантажується.',
   'seo.app.serials.title': 'Serial counter: підрахунок унікальних серійних номерів | Slopographic',

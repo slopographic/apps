@@ -71,21 +71,21 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'prompts.recorder.transcribe': '録画の文字起こし',
   'prompts.recorder.transcribe.text': '{app} の最新の録画の音声を、テキストにしてください。',
   'prompts.recorder.var.what': '録画する内容',
-  'prompts.speak.script': 'Write something to read aloud',   // English until translated (Slop Speak)
-  'prompts.speak.script.text': 'Write a {length} text to be read aloud about {topic}, in short spoken sentences with no lists or tables.',   // English until translated (Slop Speak)
-  'prompts.speak.script.topic': 'e.g. a welcome message for new customers',   // English until translated (Slop Speak)
-  'prompts.speak.listen': 'Make it easy to listen to',   // English until translated (Slop Speak)
-  'prompts.speak.listen.text': 'Rewrite the text in {app} so it is easy to follow by ear: short sentences, no tables or lists, abbreviations and symbols written out. Keep the meaning.',   // English until translated (Slop Speak)
-  'prompts.speak.summary': 'Read me a summary',   // English until translated (Slop Speak)
-  'prompts.speak.summary.text': 'Summarise the text in {app} in about five sentences, put the summary in its place and read it aloud.',   // English until translated (Slop Speak)
-  'prompts.speak.voice': 'Choose a voice and speed',   // English until translated (Slop Speak)
-  'prompts.speak.voice.text': 'Choose a voice, speed and pitch in {app} that suit {what}, and set them.',   // English until translated (Slop Speak)
-  'prompts.speak.voice.what': 'e.g. a calm bedtime story',   // English until translated (Slop Speak)
-  'prompts.speak.var.what': 'What it is for',   // English until translated (Slop Speak)
-  'prompts.speak.words': 'Words a voice may get wrong',   // English until translated (Slop Speak)
-  'prompts.speak.words.text': 'List the words in the text in {app} that a voice may say wrongly (names, abbreviations, numbers, foreign words) and suggest how to write each one so it is said right.',   // English until translated (Slop Speak)
-  'prompts.speak.audio': 'Save it as an audio file',   // English until translated (Slop Speak)
-  'prompts.speak.audio.text': 'Make an audio file of the text in {app} with a natural voice and save it to Slop Drive.',   // English until translated (Slop Speak)
+  'prompts.speak.script': '読み上げ用の文章を書く',
+  'prompts.speak.script.text': '{topic} についての、読み上げ用の {length} の文章を書いてください。短く話し言葉の文で、リストや表は使わないでください。',
+  'prompts.speak.script.topic': '例: 新しいお客様への歓迎メッセージ',
+  'prompts.speak.listen': '聞きやすくする',
+  'prompts.speak.listen.text': '{app} のテキストを、耳で追いやすいように書き直してください。短い文にし、表やリストは使わず、略語や記号は言葉で書いてください。意味は保ってください。',
+  'prompts.speak.summary': '要約を読み上げる',
+  'prompts.speak.summary.text': '{app} のテキストを約 5 文に要約し、要約でテキストを置き換えて、読み上げてください。',
+  'prompts.speak.voice': '音声と速度を選ぶ',
+  'prompts.speak.voice.text': '{what} に合う音声、速度、ピッチを {app} で選び、設定してください。',
+  'prompts.speak.voice.what': '例: 落ち着いた寝る前のお話',
+  'prompts.speak.var.what': '用途',
+  'prompts.speak.words': '音声が読み違えやすい単語',
+  'prompts.speak.words.text': '{app} のテキストの中で、音声が読み間違えそうな単語（名前、略語、数字、外国語など）を挙げ、正しく読まれるように、それぞれの書き方を提案してください。',
+  'prompts.speak.audio': '音声ファイルとして保存',
+  'prompts.speak.audio.text': '{app} のテキストを自然な音声で音声ファイルにして、Slop Drive に保存してください。',
   'prompts.music.playlist': 'プレイリストを作る',
   'prompts.music.playlist.text': 'Drive にある曲から、次の雰囲気に合う {app} のプレイリストを作ってください: {mood}',
   'prompts.music.playlist.mood': '例: 落ち着いた日曜の朝',

@@ -84,8 +84,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.app.signature.description': '내 정보, 로고, 소셜 링크를 넣어 이메일 서명을 4가지 서식으로 만드세요. 그다음 Gmail, Outlook, Apple Mail에 복사해 넣으면 됩니다. 무료입니다.',
   'seo.app.transcribe.title': 'Slop Transcribe: 음성, MP3, 영상을 텍스트로 | Slopographic',
   'seo.app.transcribe.description': '목소리를 녹음하거나 MP3, WAV, 영상 파일을 넣고 Whisper로 기기에서 텍스트를 얻으세요. 고친 뒤 텍스트, Word, 자막으로 저장할 수 있습니다.',
-  'seo.app.speak.title': 'Slop Speak: free text to speech in your browser | Slopographic',   // English until translated (Slop Speak)
-  'seo.app.speak.description': 'Hear any text, PDF or Word file read aloud with each sentence marked, or save it as WAV or MP3. No upload.',   // English until translated (Slop Speak)
+  'seo.app.speak.title': 'Slop Speak: 브라우저에서 무료 텍스트 음성 변환 | Slopographic',
+  'seo.app.speak.description': '텍스트를 붙여 넣거나 PDF, Word, 자막 파일을 열어 각 문장이 강조되며 읽히는 것을 들어 보세요. 기기에 WAV나 MP3로 저장할 수 있습니다. 아무것도 업로드되지 않습니다.',
   'seo.app.recorder.title': 'Slop Recorder: 브라우저용 무료 화면 녹화 | Slopographic',
   'seo.app.recorder.description': '화면, 탭, 웹캠, 마이크 또는 구석에 웹캠을 띄운 화면을 녹화하세요. 자른 뒤 WebM, MP4, GIF로 저장할 수 있습니다. 업로드되지 않습니다.',
   'seo.app.serials.title': '일련번호 계수기: 사진에서 고유한 일련번호 세기 | Slopographic',

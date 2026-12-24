@@ -71,21 +71,21 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'prompts.recorder.transcribe': '녹화의 텍스트 받기',
   'prompts.recorder.transcribe.text': '{app}에서 가장 최근 녹화의 말소리를 텍스트로 바꿔 주세요.',
   'prompts.recorder.var.what': '녹화할 내용',
-  'prompts.speak.script': 'Write something to read aloud',   // English until translated (Slop Speak)
-  'prompts.speak.script.text': 'Write a {length} text to be read aloud about {topic}, in short spoken sentences with no lists or tables.',   // English until translated (Slop Speak)
-  'prompts.speak.script.topic': 'e.g. a welcome message for new customers',   // English until translated (Slop Speak)
-  'prompts.speak.listen': 'Make it easy to listen to',   // English until translated (Slop Speak)
-  'prompts.speak.listen.text': 'Rewrite the text in {app} so it is easy to follow by ear: short sentences, no tables or lists, abbreviations and symbols written out. Keep the meaning.',   // English until translated (Slop Speak)
-  'prompts.speak.summary': 'Read me a summary',   // English until translated (Slop Speak)
-  'prompts.speak.summary.text': 'Summarise the text in {app} in about five sentences, put the summary in its place and read it aloud.',   // English until translated (Slop Speak)
-  'prompts.speak.voice': 'Choose a voice and speed',   // English until translated (Slop Speak)
-  'prompts.speak.voice.text': 'Choose a voice, speed and pitch in {app} that suit {what}, and set them.',   // English until translated (Slop Speak)
-  'prompts.speak.voice.what': 'e.g. a calm bedtime story',   // English until translated (Slop Speak)
-  'prompts.speak.var.what': 'What it is for',   // English until translated (Slop Speak)
-  'prompts.speak.words': 'Words a voice may get wrong',   // English until translated (Slop Speak)
-  'prompts.speak.words.text': 'List the words in the text in {app} that a voice may say wrongly (names, abbreviations, numbers, foreign words) and suggest how to write each one so it is said right.',   // English until translated (Slop Speak)
-  'prompts.speak.audio': 'Save it as an audio file',   // English until translated (Slop Speak)
-  'prompts.speak.audio.text': 'Make an audio file of the text in {app} with a natural voice and save it to Slop Drive.',   // English until translated (Slop Speak)
+  'prompts.speak.script': '소리 내어 읽을 글 쓰기',
+  'prompts.speak.script.text': '{topic}에 관해 소리 내어 읽을 {length} 분량의 글을 쓰세요. 목록이나 표 없이 짧고 말하기 좋은 문장으로 쓰세요.',
+  'prompts.speak.script.topic': '예: 새 고객을 위한 환영 메시지',
+  'prompts.speak.listen': '듣기 쉽게 만들기',
+  'prompts.speak.listen.text': '{app}의 텍스트를 귀로 따라가기 쉽게 고쳐 쓰세요. 문장은 짧게, 표나 목록은 빼고, 약어와 기호는 풀어 쓰세요. 뜻은 그대로 두세요.',
+  'prompts.speak.summary': '요약을 읽어 주기',
+  'prompts.speak.summary.text': '{app}의 텍스트를 약 다섯 문장으로 요약하고, 요약본으로 텍스트를 바꾼 뒤 소리 내어 읽으세요.',
+  'prompts.speak.voice': '음성과 속도 고르기',
+  'prompts.speak.voice.text': '{what}에 어울리는 음성, 속도, 음높이를 {app}에서 고르고 설정하세요.',
+  'prompts.speak.voice.what': '예: 차분한 잠자리 동화',
+  'prompts.speak.var.what': '용도',
+  'prompts.speak.words': '음성이 잘못 읽을 수 있는 단어',
+  'prompts.speak.words.text': '{app}의 텍스트에서 음성이 잘못 읽을 수 있는 단어(이름, 약어, 숫자, 외래어)를 나열하고, 각각 바르게 읽히도록 어떻게 적으면 좋을지 제안하세요.',
+  'prompts.speak.audio': '소리 파일로 저장',
+  'prompts.speak.audio.text': '{app}의 텍스트를 자연스러운 음성으로 소리 파일로 만들어 Slop Drive에 저장하세요.',
   'prompts.music.playlist': '재생 목록 만들기',
   'prompts.music.playlist.text': '{app}에서 제 드라이브의 곡으로 다음에 맞는 재생 목록을 만들어 주세요: {mood}',
   'prompts.music.playlist.mood': '예: 차분한 일요일 아침',

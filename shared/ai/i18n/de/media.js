@@ -71,21 +71,21 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'prompts.recorder.transcribe': 'Text einer Aufnahme erhalten',
   'prompts.recorder.transcribe.text': 'Wandeln Sie die Sprache in der neuesten Aufnahme in {app} in Text um.',
   'prompts.recorder.var.what': 'Was Sie aufnehmen',
-  'prompts.speak.script': 'Write something to read aloud',   // English until translated (Slop Speak)
-  'prompts.speak.script.text': 'Write a {length} text to be read aloud about {topic}, in short spoken sentences with no lists or tables.',   // English until translated (Slop Speak)
-  'prompts.speak.script.topic': 'e.g. a welcome message for new customers',   // English until translated (Slop Speak)
-  'prompts.speak.listen': 'Make it easy to listen to',   // English until translated (Slop Speak)
-  'prompts.speak.listen.text': 'Rewrite the text in {app} so it is easy to follow by ear: short sentences, no tables or lists, abbreviations and symbols written out. Keep the meaning.',   // English until translated (Slop Speak)
-  'prompts.speak.summary': 'Read me a summary',   // English until translated (Slop Speak)
-  'prompts.speak.summary.text': 'Summarise the text in {app} in about five sentences, put the summary in its place and read it aloud.',   // English until translated (Slop Speak)
-  'prompts.speak.voice': 'Choose a voice and speed',   // English until translated (Slop Speak)
-  'prompts.speak.voice.text': 'Choose a voice, speed and pitch in {app} that suit {what}, and set them.',   // English until translated (Slop Speak)
-  'prompts.speak.voice.what': 'e.g. a calm bedtime story',   // English until translated (Slop Speak)
-  'prompts.speak.var.what': 'What it is for',   // English until translated (Slop Speak)
-  'prompts.speak.words': 'Words a voice may get wrong',   // English until translated (Slop Speak)
-  'prompts.speak.words.text': 'List the words in the text in {app} that a voice may say wrongly (names, abbreviations, numbers, foreign words) and suggest how to write each one so it is said right.',   // English until translated (Slop Speak)
-  'prompts.speak.audio': 'Save it as an audio file',   // English until translated (Slop Speak)
-  'prompts.speak.audio.text': 'Make an audio file of the text in {app} with a natural voice and save it to Slop Drive.',   // English until translated (Slop Speak)
+  'prompts.speak.script': 'Etwas zum Vorlesen schreiben',
+  'prompts.speak.script.text': 'Schreiben Sie einen Text von {length} zum Vorlesen über {topic}, in kurzen gesprochenen Sätzen ohne Listen oder Tabellen.',
+  'prompts.speak.script.topic': 'z. B. eine Willkommensnachricht für neue Kunden',
+  'prompts.speak.listen': 'Zum Hören angenehm machen',
+  'prompts.speak.listen.text': 'Schreiben Sie den Text in {app} so um, dass er sich gut zum Zuhören eignet: kurze Sätze, keine Tabellen oder Listen, Abkürzungen und Symbole ausgeschrieben. Die Bedeutung bleibt erhalten.',
+  'prompts.speak.summary': 'Eine Zusammenfassung vorlesen',
+  'prompts.speak.summary.text': 'Fassen Sie den Text in {app} in etwa fünf Sätzen zusammen, ersetzen Sie den Text durch die Zusammenfassung und lesen Sie sie vor.',
+  'prompts.speak.voice': 'Stimme und Tempo wählen',
+  'prompts.speak.voice.text': 'Wählen Sie in {app} eine Stimme, ein Tempo und eine Tonhöhe, die zu {what} passen, und stellen Sie sie ein.',
+  'prompts.speak.voice.what': 'z. B. eine ruhige Gute-Nacht-Geschichte',
+  'prompts.speak.var.what': 'Wofür es gedacht ist',
+  'prompts.speak.words': 'Wörter, die eine Stimme falsch aussprechen könnte',
+  'prompts.speak.words.text': 'Listen Sie die Wörter im Text in {app} auf, die eine Stimme falsch sprechen könnte (Namen, Abkürzungen, Zahlen, Fremdwörter), und schlagen Sie vor, wie jedes geschrieben werden kann, damit es richtig gesprochen wird.',
+  'prompts.speak.audio': 'Als Audiodatei speichern',
+  'prompts.speak.audio.text': 'Erstellen Sie eine Audiodatei des Textes in {app} mit einer natürlichen Stimme und speichern Sie sie in Slop Drive.',
   'prompts.music.playlist': 'Playlist erstellen',
   'prompts.music.playlist.text': 'Erstellen Sie in {app} aus den Songs in meinem Drive eine Playlist für Folgendes: {mood}',
   'prompts.music.playlist.mood': 'z. B. ein ruhiger Sonntagmorgen',

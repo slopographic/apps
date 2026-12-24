@@ -88,8 +88,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.signature.description': 'Slop Signature crée une signature d’e-mail professionnelle avec votre logo, vos coordonnées et vos réseaux. Copiez-la dans Gmail, Outlook ou Apple Mail.',
   'seo.landing.transcribe.title': 'Voix en texte : transcrire sur votre appareil | Slopographic',
   'seo.landing.transcribe.description': 'Enregistrez votre voix ou ajoutez audio et vidéo : Whisper transforme la parole en texte dans votre navigateur. Enregistrez en TXT, Word, SRT ou VTT.',
-  'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
-  'seo.landing.speak.description': 'Free text to speech in your browser: hear any text, PDF or Word file read aloud with the sentence highlighted, then save it as MP3 or WAV. No upload.',   // English until translated (Slop Speak)
+  'seo.landing.speak.title': 'Synthèse vocale, gratuite et privée : lecture à voix haute ou MP3 | Slop Speak',
+  'seo.landing.speak.description': 'Synthèse vocale gratuite dans le navigateur : écoutez n\'importe quel texte, PDF ou Word lu à voix haute avec la phrase en surbrillance, puis enregistrez-le en MP3 ou WAV. Sans envoi.',
   'seo.landing.recorder.title': 'Enregistreur d’écran gratuit avec webcam, sans installation | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder enregistre écran, fenêtre ou onglet, webcam et micro dans le navigateur, avec compte à rebours, pause et découpe. Sans inscription ni filigrane.',
   'seo.landing.serials.title': 'Compteur de numéros de série gratuit | Slopographic',

@@ -71,21 +71,21 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'prompts.recorder.transcribe': '获取录制内容的文字',
   'prompts.recorder.transcribe.text': '请把 {app} 中最近一段录制内容里的语音转换为文字。',
   'prompts.recorder.var.what': '要录制的内容',
-  'prompts.speak.script': 'Write something to read aloud',   // English until translated (Slop Speak)
-  'prompts.speak.script.text': 'Write a {length} text to be read aloud about {topic}, in short spoken sentences with no lists or tables.',   // English until translated (Slop Speak)
-  'prompts.speak.script.topic': 'e.g. a welcome message for new customers',   // English until translated (Slop Speak)
-  'prompts.speak.listen': 'Make it easy to listen to',   // English until translated (Slop Speak)
-  'prompts.speak.listen.text': 'Rewrite the text in {app} so it is easy to follow by ear: short sentences, no tables or lists, abbreviations and symbols written out. Keep the meaning.',   // English until translated (Slop Speak)
-  'prompts.speak.summary': 'Read me a summary',   // English until translated (Slop Speak)
-  'prompts.speak.summary.text': 'Summarise the text in {app} in about five sentences, put the summary in its place and read it aloud.',   // English until translated (Slop Speak)
-  'prompts.speak.voice': 'Choose a voice and speed',   // English until translated (Slop Speak)
-  'prompts.speak.voice.text': 'Choose a voice, speed and pitch in {app} that suit {what}, and set them.',   // English until translated (Slop Speak)
-  'prompts.speak.voice.what': 'e.g. a calm bedtime story',   // English until translated (Slop Speak)
-  'prompts.speak.var.what': 'What it is for',   // English until translated (Slop Speak)
-  'prompts.speak.words': 'Words a voice may get wrong',   // English until translated (Slop Speak)
-  'prompts.speak.words.text': 'List the words in the text in {app} that a voice may say wrongly (names, abbreviations, numbers, foreign words) and suggest how to write each one so it is said right.',   // English until translated (Slop Speak)
-  'prompts.speak.audio': 'Save it as an audio file',   // English until translated (Slop Speak)
-  'prompts.speak.audio.text': 'Make an audio file of the text in {app} with a natural voice and save it to Slop Drive.',   // English until translated (Slop Speak)
+  'prompts.speak.script': '写一段用于朗读的文字',
+  'prompts.speak.script.text': '请写一段关于{topic}、用于朗读的{length}文字，句子要短、适合口语，不要使用列表或表格。',
+  'prompts.speak.script.topic': '例如给新客户的欢迎词',
+  'prompts.speak.listen': '让它更易于聆听',
+  'prompts.speak.listen.text': '请改写 {app} 中的文本，使其便于耳听跟读：句子要短，不用表格或列表，缩写和符号要写成文字。保留原意。',
+  'prompts.speak.summary': '朗读摘要',
+  'prompts.speak.summary.text': '请把 {app} 中的文本概括为约五句话，用摘要替换原文，然后朗读。',
+  'prompts.speak.voice': '选择语音和语速',
+  'prompts.speak.voice.text': '请在 {app} 中选择一种适合{what}的语音、语速和音调，并进行设置。',
+  'prompts.speak.voice.what': '例如平静的睡前故事',
+  'prompts.speak.var.what': '用途',
+  'prompts.speak.words': '语音可能读错的词',
+  'prompts.speak.words.text': '请列出 {app} 文本中语音可能读错的词（人名、缩写、数字、外来词），并建议每个词该如何书写才能读对。',
+  'prompts.speak.audio': '保存为音频文件',
+  'prompts.speak.audio.text': '请用自然的语音把 {app} 中的文本生成音频文件，并保存到 Slop Drive。',
   'prompts.music.playlist': '制作播放列表',
   'prompts.music.playlist.text': '请用我云端硬盘中的歌曲，在 {app} 中制作一个播放列表，主题是：{mood}',
   'prompts.music.playlist.mood': '例如：宁静的周日早晨',

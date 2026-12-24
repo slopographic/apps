@@ -74,21 +74,21 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'prompts.recorder.transcribe': 'Obter o texto de uma gravação',
   'prompts.recorder.transcribe.text': 'Transforme a fala da gravação mais recente no {app} em texto.',
   'prompts.recorder.var.what': 'O que você vai gravar',
-  'prompts.speak.script': 'Write something to read aloud',   // English until translated (Slop Speak)
-  'prompts.speak.script.text': 'Write a {length} text to be read aloud about {topic}, in short spoken sentences with no lists or tables.',   // English until translated (Slop Speak)
-  'prompts.speak.script.topic': 'e.g. a welcome message for new customers',   // English until translated (Slop Speak)
-  'prompts.speak.listen': 'Make it easy to listen to',   // English until translated (Slop Speak)
-  'prompts.speak.listen.text': 'Rewrite the text in {app} so it is easy to follow by ear: short sentences, no tables or lists, abbreviations and symbols written out. Keep the meaning.',   // English until translated (Slop Speak)
-  'prompts.speak.summary': 'Read me a summary',   // English until translated (Slop Speak)
-  'prompts.speak.summary.text': 'Summarise the text in {app} in about five sentences, put the summary in its place and read it aloud.',   // English until translated (Slop Speak)
-  'prompts.speak.voice': 'Choose a voice and speed',   // English until translated (Slop Speak)
-  'prompts.speak.voice.text': 'Choose a voice, speed and pitch in {app} that suit {what}, and set them.',   // English until translated (Slop Speak)
-  'prompts.speak.voice.what': 'e.g. a calm bedtime story',   // English until translated (Slop Speak)
-  'prompts.speak.var.what': 'What it is for',   // English until translated (Slop Speak)
-  'prompts.speak.words': 'Words a voice may get wrong',   // English until translated (Slop Speak)
-  'prompts.speak.words.text': 'List the words in the text in {app} that a voice may say wrongly (names, abbreviations, numbers, foreign words) and suggest how to write each one so it is said right.',   // English until translated (Slop Speak)
-  'prompts.speak.audio': 'Save it as an audio file',   // English until translated (Slop Speak)
-  'prompts.speak.audio.text': 'Make an audio file of the text in {app} with a natural voice and save it to Slop Drive.',   // English until translated (Slop Speak)
+  'prompts.speak.script': 'Escrever algo para ler em voz alta',
+  'prompts.speak.script.text': 'Escreva um texto de {length} para ser lido em voz alta sobre {topic}, em frases curtas e faladas, sem listas nem tabelas.',
+  'prompts.speak.script.topic': 'ex.: uma mensagem de boas-vindas para novos clientes',
+  'prompts.speak.listen': 'Facilitar a escuta',
+  'prompts.speak.listen.text': 'Reescreva o texto em {app} para que seja fácil de acompanhar de ouvido: frases curtas, sem tabelas nem listas, abreviações e símbolos escritos por extenso. Mantenha o sentido.',
+  'prompts.speak.summary': 'Ler um resumo',
+  'prompts.speak.summary.text': 'Resuma o texto em {app} em cerca de cinco frases, coloque o resumo no lugar do texto e leia em voz alta.',
+  'prompts.speak.voice': 'Escolher voz e velocidade',
+  'prompts.speak.voice.text': 'Escolha em {app} uma voz, uma velocidade e um tom que combinem com {what}, e ajuste-os.',
+  'prompts.speak.voice.what': 'ex.: uma história calma para dormir',
+  'prompts.speak.var.what': 'Para que serve',
+  'prompts.speak.words': 'Palavras que uma voz pode falar errado',
+  'prompts.speak.words.text': 'Liste as palavras do texto em {app} que uma voz pode falar errado (nomes, abreviações, números, palavras estrangeiras) e sugira como escrever cada uma para que seja dita corretamente.',
+  'prompts.speak.audio': 'Salvar como arquivo de áudio',
+  'prompts.speak.audio.text': 'Crie um arquivo de áudio do texto em {app} com uma voz natural e salve-o no Slop Drive.',
 
   'prompts.music.playlist': 'Criar uma playlist',
   'prompts.music.playlist.text': 'Crie uma playlist no {app} com as músicas do meu Drive para isto: {mood}',

@@ -54,12 +54,12 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.reg.transcribe.features.0': 'Sesinizi kaydedin ya da MP3, WAV, M4A, OGG, FLAC ya da video dosyaları ekleyin; birkaçını birden',
   'seo.reg.transcribe.features.1': 'Bu cihazda Whisper ile konuşmadan metne; 99 dilde ya da algılanarak',
   'seo.reg.transcribe.features.2': 'Metni düzeltin, sonra Metin, Word, SRT ya da WebVTT olarak kaydedin ya da Slop Docs’ta açın',
-  'seo.reg.speak.title': 'Text to speech: read aloud',   // English until translated (Slop Speak)
-  'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.0': 'Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.1': 'Your browser\'s voices in many languages, with speed and pitch',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.2': 'Each sentence and word lights up as it is read; pause, skip, read from any sentence',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.3': 'Save as WAV or MP3 with a natural English voice model on your device',   // English until translated (Slop Speak)
+  'seo.reg.speak.title': 'Metinden ses: sesli oku',
+  'seo.reg.speak.tagline': 'Metinden ses: her metni sesli dinleyin ya da ses olarak kaydedin. Hiçbir şey yüklenmez.',
+  'seo.reg.speak.features.0': 'Metin yapıştırın ya da TXT, Markdown, SRT, VTT, Word veya PDF dosyaları açın',
+  'seo.reg.speak.features.1': 'Tarayıcınızın birçok dildeki sesleri, hız ve perde ayarıyla',
+  'seo.reg.speak.features.2': 'Her cümle ve kelime okunurken yanar; duraklatın, atlayın, herhangi bir cümleden okutun',
+  'seo.reg.speak.features.3': 'Cihazınızdaki doğal bir İngilizce ses modeliyle WAV ya da MP3 olarak kaydedin',
   'seo.reg.recorder.title': 'Ekran kaydedici',
   'seo.reg.recorder.tagline': 'Ekranınızı, web kameranızı ya da mikrofonunuzu kaydedin. Hiçbir şey yüklenmez.',
   'seo.reg.recorder.features.0': 'Ekran, pencere, sekme, web kamerası, mikrofon ya da köşede web kamerasıyla ekran',

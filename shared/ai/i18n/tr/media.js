@@ -71,21 +71,21 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'prompts.recorder.transcribe': 'Bir kaydın metnini al',
   'prompts.recorder.transcribe.text': '{app} içindeki en son kayıttaki konuşmayı metne dönüştür.',
   'prompts.recorder.var.what': 'Ne kaydedeceksiniz',
-  'prompts.speak.script': 'Write something to read aloud',   // English until translated (Slop Speak)
-  'prompts.speak.script.text': 'Write a {length} text to be read aloud about {topic}, in short spoken sentences with no lists or tables.',   // English until translated (Slop Speak)
-  'prompts.speak.script.topic': 'e.g. a welcome message for new customers',   // English until translated (Slop Speak)
-  'prompts.speak.listen': 'Make it easy to listen to',   // English until translated (Slop Speak)
-  'prompts.speak.listen.text': 'Rewrite the text in {app} so it is easy to follow by ear: short sentences, no tables or lists, abbreviations and symbols written out. Keep the meaning.',   // English until translated (Slop Speak)
-  'prompts.speak.summary': 'Read me a summary',   // English until translated (Slop Speak)
-  'prompts.speak.summary.text': 'Summarise the text in {app} in about five sentences, put the summary in its place and read it aloud.',   // English until translated (Slop Speak)
-  'prompts.speak.voice': 'Choose a voice and speed',   // English until translated (Slop Speak)
-  'prompts.speak.voice.text': 'Choose a voice, speed and pitch in {app} that suit {what}, and set them.',   // English until translated (Slop Speak)
-  'prompts.speak.voice.what': 'e.g. a calm bedtime story',   // English until translated (Slop Speak)
-  'prompts.speak.var.what': 'What it is for',   // English until translated (Slop Speak)
-  'prompts.speak.words': 'Words a voice may get wrong',   // English until translated (Slop Speak)
-  'prompts.speak.words.text': 'List the words in the text in {app} that a voice may say wrongly (names, abbreviations, numbers, foreign words) and suggest how to write each one so it is said right.',   // English until translated (Slop Speak)
-  'prompts.speak.audio': 'Save it as an audio file',   // English until translated (Slop Speak)
-  'prompts.speak.audio.text': 'Make an audio file of the text in {app} with a natural voice and save it to Slop Drive.',   // English until translated (Slop Speak)
+  'prompts.speak.script': 'Sesli okumak için bir şey yazın',
+  'prompts.speak.script.text': '{topic} hakkında sesli okunmak üzere {length} uzunluğunda bir metin yazın; listesiz ve tablosuz, kısa ve konuşma tadında cümlelerle.',
+  'prompts.speak.script.topic': 'ör. yeni müşteriler için bir karşılama mesajı',
+  'prompts.speak.listen': 'Dinlemesi kolay olsun',
+  'prompts.speak.listen.text': '{app} içindeki metni kulakla kolay takip edilecek biçimde yeniden yazın: kısa cümleler, tablo ya da liste yok, kısaltmalar ve semboller yazıyla açıklanmış. Anlamı koruyun.',
+  'prompts.speak.summary': 'Bir özet sesli okunsun',
+  'prompts.speak.summary.text': '{app} içindeki metni yaklaşık beş cümleyle özetleyin, özeti metnin yerine koyun ve sesli okuyun.',
+  'prompts.speak.voice': 'Ses ve hız seçin',
+  'prompts.speak.voice.text': '{app} içinde {what} ile uyumlu bir ses, hız ve perde seçin ve ayarlayın.',
+  'prompts.speak.voice.what': 'ör. sakin bir uyku öncesi masalı',
+  'prompts.speak.var.what': 'Ne için kullanılacağı',
+  'prompts.speak.words': 'Bir sesin yanlış okuyabileceği kelimeler',
+  'prompts.speak.words.text': '{app} içindeki metinde bir sesin yanlış söyleyebileceği kelimeleri (adlar, kısaltmalar, sayılar, yabancı kelimeler) listeleyin ve her birinin doğru söylenmesi için nasıl yazılabileceğini önerin.',
+  'prompts.speak.audio': 'Ses dosyası olarak kaydet',
+  'prompts.speak.audio.text': '{app} içindeki metnin doğal bir sesle ses dosyasını oluşturun ve Slop Drive\'a kaydedin.',
   'prompts.music.playlist': 'Çalma listesi yap',
   'prompts.music.playlist.text': '{app} içinde Drive\'ımdaki şarkılardan şunun için bir çalma listesi yap: {mood}',
   'prompts.music.playlist.mood': 'ör. sakin bir pazar sabahı',

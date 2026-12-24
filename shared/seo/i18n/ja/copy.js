@@ -84,8 +84,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.app.signature.description': '名前、ロゴ、SNSのリンクを入れて、4種類のテンプレートでメール署名を作成できます。Gmail、Outlook、Apple Mailにコピーして使えます。無料です。',
   'seo.app.transcribe.title': 'Slop Transcribe：音声、MP3、動画をテキストに | Slopographic',
   'seo.app.transcribe.description': '声を録音するか、MP3、WAV、動画ファイルを追加すると、Whisperで端末上でテキストに変換されます。修正してから、テキスト、Word、字幕として保存できます。',
-  'seo.app.speak.title': 'Slop Speak: free text to speech in your browser | Slopographic',   // English until translated (Slop Speak)
-  'seo.app.speak.description': 'Hear any text, PDF or Word file read aloud with each sentence marked, or save it as WAV or MP3. No upload.',   // English until translated (Slop Speak)
+  'seo.app.speak.title': 'Slop Speak: ブラウザで無料のテキスト読み上げ | Slopographic',
+  'seo.app.speak.description': 'テキストを貼り付けるか、PDF、Word、字幕のファイルを開いて、各文を強調表示しながら読み上げを聞けます。お使いの端末に WAV や MP3 として保存できます。アップロードはされません。',
   'seo.app.recorder.title': 'Slop Recorder：ブラウザーで使える無料の画面録画 | Slopographic',
   'seo.app.recorder.description': '画面、タブ、ウェブカメラ、マイク、または画面の隅にウェブカメラを表示した状態を録画できます。トリミングして、WebM、MP4、GIFで保存できます。アップロードはありません。',
   'seo.app.serials.title': 'シリアル番号カウンター：写真から一意のシリアルを数える | Slopographic',

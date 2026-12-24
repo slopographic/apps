@@ -53,12 +53,12 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.reg.transcribe.features.0': 'Graba tu voz, o añade archivos MP3, WAV, M4A, OGG, FLAC o de vídeo, varios a la vez',
   'seo.reg.transcribe.features.1': 'Voz a texto con Whisper en este dispositivo, en 99 idiomas o detectado',
   'seo.reg.transcribe.features.2': 'Corrige el texto y guárdalo como Texto, Word, SRT o WebVTT, o ábrelo en Slop Docs',
-  'seo.reg.speak.title': 'Text to speech: read aloud',   // English until translated (Slop Speak)
-  'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.0': 'Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.1': 'Your browser\'s voices in many languages, with speed and pitch',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.2': 'Each sentence and word lights up as it is read; pause, skip, read from any sentence',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.3': 'Save as WAV or MP3 with a natural English voice model on your device',   // English until translated (Slop Speak)
+  'seo.reg.speak.title': 'Texto a voz: leer en voz alta',
+  'seo.reg.speak.tagline': 'Texto a voz: escucha cualquier texto en voz alta o guárdalo como audio. Sin subir nada.',
+  'seo.reg.speak.features.0': 'Pega texto o abre archivos TXT, Markdown, SRT, VTT, Word o PDF',
+  'seo.reg.speak.features.1': 'Las voces de tu navegador en muchos idiomas, con velocidad y tono',
+  'seo.reg.speak.features.2': 'Cada frase y cada palabra se ilumina al leerse; pausa, salta, lee desde cualquier frase',
+  'seo.reg.speak.features.3': 'Guárdalo como WAV o MP3 con un modelo de voz natural en inglés en tu dispositivo',
   'seo.reg.recorder.title': 'Grabador de pantalla',
   'seo.reg.recorder.tagline': 'Graba tu pantalla, cámara web o micrófono. No se sube nada.',
   'seo.reg.recorder.features.0': 'Pantalla, ventana, pestaña, cámara web, micrófono, o pantalla con cámara en una esquina',

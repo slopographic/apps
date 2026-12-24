@@ -71,21 +71,21 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'prompts.recorder.transcribe': 'Obtener el texto de una grabación',
   'prompts.recorder.transcribe.text': 'Convierte en texto lo que se dice en la última grabación de {app}.',
   'prompts.recorder.var.what': 'Lo que vas a grabar',
-  'prompts.speak.script': 'Write something to read aloud',   // English until translated (Slop Speak)
-  'prompts.speak.script.text': 'Write a {length} text to be read aloud about {topic}, in short spoken sentences with no lists or tables.',   // English until translated (Slop Speak)
-  'prompts.speak.script.topic': 'e.g. a welcome message for new customers',   // English until translated (Slop Speak)
-  'prompts.speak.listen': 'Make it easy to listen to',   // English until translated (Slop Speak)
-  'prompts.speak.listen.text': 'Rewrite the text in {app} so it is easy to follow by ear: short sentences, no tables or lists, abbreviations and symbols written out. Keep the meaning.',   // English until translated (Slop Speak)
-  'prompts.speak.summary': 'Read me a summary',   // English until translated (Slop Speak)
-  'prompts.speak.summary.text': 'Summarise the text in {app} in about five sentences, put the summary in its place and read it aloud.',   // English until translated (Slop Speak)
-  'prompts.speak.voice': 'Choose a voice and speed',   // English until translated (Slop Speak)
-  'prompts.speak.voice.text': 'Choose a voice, speed and pitch in {app} that suit {what}, and set them.',   // English until translated (Slop Speak)
-  'prompts.speak.voice.what': 'e.g. a calm bedtime story',   // English until translated (Slop Speak)
-  'prompts.speak.var.what': 'What it is for',   // English until translated (Slop Speak)
-  'prompts.speak.words': 'Words a voice may get wrong',   // English until translated (Slop Speak)
-  'prompts.speak.words.text': 'List the words in the text in {app} that a voice may say wrongly (names, abbreviations, numbers, foreign words) and suggest how to write each one so it is said right.',   // English until translated (Slop Speak)
-  'prompts.speak.audio': 'Save it as an audio file',   // English until translated (Slop Speak)
-  'prompts.speak.audio.text': 'Make an audio file of the text in {app} with a natural voice and save it to Slop Drive.',   // English until translated (Slop Speak)
+  'prompts.speak.script': 'Escribe algo para leer en voz alta',
+  'prompts.speak.script.text': 'Escribe un texto de {length} para leer en voz alta sobre {topic}, con frases cortas y habladas, sin listas ni tablas.',
+  'prompts.speak.script.topic': 'p. ej. un mensaje de bienvenida para nuevos clientes',
+  'prompts.speak.listen': 'Hazlo fácil de escuchar',
+  'prompts.speak.listen.text': 'Reescribe el texto en {app} para que se siga bien de oído: frases cortas, sin tablas ni listas, con las abreviaturas y los símbolos escritos con palabras. Conserva el significado.',
+  'prompts.speak.summary': 'Léeme un resumen',
+  'prompts.speak.summary.text': 'Resume el texto en {app} en unas cinco frases, sustituye el texto por el resumen y léelo en voz alta.',
+  'prompts.speak.voice': 'Elige voz y velocidad',
+  'prompts.speak.voice.text': 'Elige en {app} una voz, una velocidad y un tono que encajen con {what}, y ajústalos.',
+  'prompts.speak.voice.what': 'p. ej. un cuento tranquilo para dormir',
+  'prompts.speak.var.what': 'Para qué es',
+  'prompts.speak.words': 'Palabras que una voz puede decir mal',
+  'prompts.speak.words.text': 'Enumera las palabras del texto en {app} que una voz puede pronunciar mal (nombres, abreviaturas, números, palabras extranjeras) y sugiere cómo escribir cada una para que se diga bien.',
+  'prompts.speak.audio': 'Guardar como archivo de audio',
+  'prompts.speak.audio.text': 'Haz un archivo de audio del texto en {app} con una voz natural y guárdalo en Slop Drive.',
   'prompts.music.playlist': 'Crear una lista de reproducción',
   'prompts.music.playlist.text': 'Crea en {app} una lista de reproducción con las canciones de mi Drive para esto: {mood}',
   'prompts.music.playlist.mood': 'p. ej. una mañana de domingo tranquila',

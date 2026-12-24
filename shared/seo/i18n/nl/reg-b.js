@@ -53,12 +53,12 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.transcribe.features.0': 'Neem je stem op, of voeg MP3-, WAV-, M4A-, OGG-, FLAC- of videobestanden toe, meerdere tegelijk',
   'seo.reg.transcribe.features.1': 'Whisper-spraak naar tekst op dit apparaat, in 99 talen of gedetecteerd',
   'seo.reg.transcribe.features.2': 'Verbeter de tekst en sla op als Tekst, Word, SRT of WebVTT, of open hem in Slop Docs',
-  'seo.reg.speak.title': 'Text to speech: read aloud',   // English until translated (Slop Speak)
-  'seo.reg.speak.tagline': 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.0': 'Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.1': 'Your browser\'s voices in many languages, with speed and pitch',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.2': 'Each sentence and word lights up as it is read; pause, skip, read from any sentence',   // English until translated (Slop Speak)
-  'seo.reg.speak.features.3': 'Save as WAV or MP3 with a natural English voice model on your device',   // English until translated (Slop Speak)
+  'seo.reg.speak.title': 'Tekst-naar-spraak: voorlezen',
+  'seo.reg.speak.tagline': 'Tekst-naar-spraak: hoor elke tekst voorlezen, of sla hem op als audio. Er wordt niets geüpload.',
+  'seo.reg.speak.features.0': 'Plak tekst, of open TXT-, Markdown-, SRT-, VTT-, Word- of PDF-bestanden',
+  'seo.reg.speak.features.1': 'De stemmen van je browser in veel talen, met snelheid en toonhoogte',
+  'seo.reg.speak.features.2': 'Elke zin en elk woord licht op terwijl het wordt voorgelezen; pauzeren, overslaan, vanaf elke zin lezen',
+  'seo.reg.speak.features.3': 'Opslaan als WAV of MP3 met een natuurlijk Engels stemmodel op je apparaat',
   'seo.reg.recorder.title': 'Schermopnemer',
   'seo.reg.recorder.tagline': 'Neem je scherm, webcam of microfoon op. Niets geüpload.',
   'seo.reg.recorder.features.0': 'Scherm, venster, tabblad, webcam, microfoon, of scherm met webcam in een hoek',

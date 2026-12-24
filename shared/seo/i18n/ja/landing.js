@@ -88,8 +88,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.signature.description': 'Slop Signatureは、ロゴ、連絡先、SNSのリンクを入れて、ビジネス向けのメール署名を作成します。Gmail、Outlook、Apple Mailにコピーできます。無料です。',
   'seo.landing.transcribe.title': '音声をテキストに：端末上で録音して文字起こし | Slopographic',
   'seo.landing.transcribe.description': '声を録音するか、音声や動画のファイルを追加すると、Whisperがブラウザーの中で音声をテキストに変換します。修正してから、TXT、Word、SRT、VTTで保存できます。',
-  'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
-  'seo.landing.speak.description': 'Free text to speech in your browser: read aloud with the sentence marked, or save MP3 or WAV. No upload.',   // English until translated (Slop Speak)
+  'seo.landing.speak.title': '無料で安心のテキスト読み上げ: 読み上げ、MP3 保存 | Slop Speak',
+  'seo.landing.speak.description': 'ブラウザで無料のテキスト読み上げ。テキスト、PDF、Word を文を強調表示しながら読み上げて聞き、MP3 や WAV として保存できます。アップロードなし。',
   'seo.landing.recorder.title': 'ウェブカメラ付きの無料オンライン画面録画、インストール不要 | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorderは、画面、ウィンドウやタブ、ウェブカメラ、マイクをブラウザーで録画します。カウントダウン、一時停止、トリミングに対応しています。サインアップも透かしもありません。',
   'seo.landing.serials.title': '写真から数える無料のシリアル番号カウンター | Slopographic',

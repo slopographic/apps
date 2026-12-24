@@ -42,7 +42,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ui.appdesc.nodes': 'ノード式の電卓です。各ノードは名前と数式で、別の数式で使われた名前は配線になり、変更は後続のすべてのノードに反映されます。単位、通貨、日付は Slopculator と同じです。',
   'ui.appdesc.signature': '名前、肩書き、会社、連絡先、ロゴ、SNS のリンクを含むメール署名を作成し、Gmail、Outlook、Apple Mail にコピーできます。',
   'ui.appdesc.transcribe': '音声録音、MP3、または動画の音声を、デバイス上でテキストに変換し、テキスト、Word、字幕として保存できます。',
-  'ui.appdesc.speak': 'Hear any text read aloud with your browser\'s voices, each sentence highlighted as it is read, or save it as a WAV or MP3 file made on this device.',   // English until translated (Slop Speak)
+  'ui.appdesc.speak': 'ブラウザの音声で、どんなテキストも読み上げて聞けます。読み上げ中は各文が強調表示されます。この端末で作成した WAV または MP3 ファイルとして保存することもできます。',
   'ui.appdesc.recorder': '画面、ウィンドウまたはタブ、Web カメラ、マイクを録画できます。画面の隅に Web カメラを表示して録画することもできます。トリムして WebM、MP4、GIF で保存できます。',
   'ui.appdesc.sorter': '写真の山を 1 枚ずつスワイプして見られます。各写真に好き、好きではない、またはタグを付け、最良のものを ZIP または Slop Drive に保存します。',
   'ui.appdesc.serials': '写真の一群からシリアル番号を数えます。一意のシリアル番号の表、合計の表、CSV の書き出しを、すべてこのデバイス上で行います。',

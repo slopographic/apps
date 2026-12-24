@@ -88,8 +88,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.signature.description': 'Slop Signature logonuz, iletişim bilgileriniz ve sosyal bağlantılarınızla profesyonel bir e-posta imzası yapar. Gmail, Outlook ya da Apple Mail’e kopyalayın.',
   'seo.landing.transcribe.title': 'Sesten metne: cihazınızda kaydedin ve metne çevirin | Slopographic',
   'seo.landing.transcribe.description': 'Sesinizi kaydedin ya da ses ve video dosyaları ekleyin; Whisper konuşmayı tarayıcınızda metne çevirir. Düzeltin, sonra TXT, Word, SRT ya da VTT olarak kaydedin.',
-  'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
-  'seo.landing.speak.description': 'Free text to speech in your browser: hear any text, PDF or Word file read aloud with the sentence highlighted, then save it as MP3 or WAV. No upload.',   // English until translated (Slop Speak)
+  'seo.landing.speak.title': 'Metinden sese, ücretsiz ve özel: sesli oku ya da MP3 kaydet | Slop Speak',
+  'seo.landing.speak.description': 'Tarayıcıda ücretsiz metinden ses: her metni, PDF ya da Word dosyasını cümle vurgulanarak sesli okuyun, sonra MP3 ya da WAV olarak kaydedin. Yükleme yok.',
   'seo.landing.recorder.title': 'Web kameralı ücretsiz çevrimiçi ekran kaydedici, kurulumsuz | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder ekranınızı, bir pencereyi ya da sekmeyi, web kameranızı ve mikrofonunuzu tarayıcıda kaydeder; geri sayım, duraklatma ve kırpma. Kayıt yok.',
   'seo.landing.serials.title': 'Fotoğraflardan ücretsiz seri numarası sayacı | Slopographic',

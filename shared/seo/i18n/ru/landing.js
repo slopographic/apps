@@ -88,8 +88,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.landing.signature.description': 'Slop Signature создаёт деловую подпись письма с логотипом, контактами и ссылками на соцсети. Вставьте её в Gmail, Outlook или Apple Mail. Бесплатно.',
   'seo.landing.transcribe.title': 'Голос в текст: запись и расшифровка на вашем устройстве | Slopographic',
   'seo.landing.transcribe.description': 'Запишите голос или добавьте аудио и видео, и Whisper превратит речь в текст в браузере. Исправьте его и сохраните TXT, Word, SRT или VTT.',
-  'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
-  'seo.landing.speak.description': 'Free text to speech in your browser: hear any text, PDF or Word file read aloud with the sentence highlighted, then save it as MP3 or WAV. No upload.',   // English until translated (Slop Speak)
+  'seo.landing.speak.title': 'Синтез речи бесплатно и приватно: чтение вслух или MP3 | Slop Speak',
+  'seo.landing.speak.description': 'Бесплатный синтез речи в браузере: слушайте любой текст, PDF или Word вслух с подсветкой предложения, затем сохраняйте в MP3 или WAV. Без загрузки.',
   'seo.landing.recorder.title': 'Бесплатная онлайн-запись экрана с веб-камерой, без установки | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder записывает экран, окно или вкладку, веб-камеру и микрофон в браузере, с отсчётом, паузой и обрезкой. Без регистрации и водяных знаков.',
   'seo.landing.serials.title': 'Бесплатный счётчик серийных номеров по фото | Slopographic',

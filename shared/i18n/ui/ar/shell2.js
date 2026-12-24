@@ -42,7 +42,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ui.appdesc.nodes': 'آلة حاسبة بالعقد: كل عقدة اسم ومعادلة، واستخدام الاسم في معادلة أخرى يُنشئ وصلة، وأي تغيير يحدّث كل عقدة تابعة. الوحدات والعملات والتواريخ كما في Slopculator.',
   'ui.appdesc.signature': 'أنشئ توقيعًا للبريد يتضمن اسمك ومسماك الوظيفي وشركتك وبيانات الاتصال والشعار وروابط التواصل، ثم انسخه إلى Gmail أو Outlook أو Apple Mail.',
   'ui.appdesc.transcribe': 'حوّل التسجيل الصوتي أو ملف MP3 أو صوت الفيديو إلى نص على هذا الجهاز، ثم احفظه نصًا أو بصيغة Word أو ترجمات.',
-  'ui.appdesc.speak': 'Hear any text read aloud with your browser\'s voices, each sentence highlighted as it is read, or save it as a WAV or MP3 file made on this device.',   // English until translated (Slop Speak)
+  'ui.appdesc.speak': 'استمع إلى أي نص مقروء بصوت عالٍ بأصوات متصفحك، مع تمييز كل جملة أثناء قراءتها، أو احفظه في ملف WAV أو MP3 يُنشأ على هذا الجهاز.',
   'ui.appdesc.recorder': 'سجّل شاشتك أو نافذة أو لسان متصفح، أو كاميرا الويب أو الميكروفون، أو الشاشة مع كاميرا الويب في الزاوية. اقطع التسجيل واحفظه بصيغة WebM أو MP4 أو GIF.',
   'ui.appdesc.sorter': 'تصفّح كومة من الصور واحدة تلو الأخرى: أعجبتني أو لم تعجبني أو صنّف كل صورة، ثم احتفظ بالأفضل كملف ZIP أو في Slop Drive.',
   'ui.appdesc.serials': 'أحصِ الأرقام التسلسلية الفريدة من دفعة صور: جدول بالأرقام الفريدة، وجدول بالمجاميع، وتصدير CSV، كل ذلك على هذا الجهاز.',
