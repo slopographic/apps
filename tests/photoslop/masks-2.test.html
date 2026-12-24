@@ -177,6 +177,28 @@
       win.SlopUI.closeMenu();
       win.document.querySelectorAll('.menu').forEach((m) => m.remove());
     });
+    // Covers: photoslop/js/ui/chrome.js
+    it('right to left, ArrowLeft opens a submenu and ArrowRight closes it; check rows say their state', async () => {
+      await makeDoc();
+      const html = win.document.documentElement, dir = html.getAttribute('dir');
+      html.setAttribute('dir', 'rtl');
+      try {
+        const bar = [...win.document.querySelectorAll('.mb-item')].find((b) => b.textContent === 'Layer');
+        bar.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+        const row = [...win.document.querySelectorAll('.menu .menu-row')].find((r) => r.querySelector('.menu-label').textContent === 'Mask');
+        expect(row.querySelector('.menu-key').textContent).toBe('◂');
+        row.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true, cancelable: true }));
+        expect(win.document.querySelectorAll('.menu').length).toBe(2);
+        win.document.querySelectorAll('.menu')[1].querySelector('.menu-row').dispatchEvent(new win.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+        expect(win.document.querySelectorAll('.menu').length).toBe(1);
+      } finally { if (dir == null) html.removeAttribute('dir'); else html.setAttribute('dir', dir); W.closeMenus(); }
+      const view = [...win.document.querySelectorAll('.mb-item')].find((b) => b.textContent === 'View');
+      view.dispatchEvent(new win.PointerEvent('pointerdown', { bubbles: true, cancelable: true, button: 0 }));
+      const checks = [...win.document.querySelectorAll('.menu [role="menuitemcheckbox"]')];
+      expect(checks.length).toBeGreaterThan(0);
+      expect(checks.every((r) => r.getAttribute('aria-checked') === 'true' || r.getAttribute('aria-checked') === 'false')).toBe(true);
+      W.closeMenus();
+    });
   });
   SlopTest.run({ name: 'PhotoSlop masks: subject and menus' });
   </script>
