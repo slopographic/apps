@@ -1,13 +1,21 @@
 /* Slop OCR: opens files as pages and renders a page to a canvas at 200 dpi.
  * An image is one page. A PDF gives one page per PDF page, drawn with the vendored pdf.js (vendor/pdfjs), the same
  * build Slop PDF uses. A page longer than 8000 px is drawn at a smaller scale so the canvas stays within memory.
- * Nothing is uploaded: the file is read here. Exposes isSupported, openFile(file) → pages, renderPage(page) → canvas. */
+ * Nothing is uploaded: the file is read here. Exposes isSupported, openFile(file) → pages, renderPage(page) → canvas.
+ * A page's label ("file.pdf, page 2 of 5") and the reasons a file cannot be opened are in the page's language
+ * (ocr/i18n; English where SlopI18n is absent); the label is read each time, so a language change redraws it. */
 
 export const DPI = 200;
 const SCALE = DPI / 72;
 const MAX_SIDE = 8000;
 const PDFJS = new URL('../../vendor/pdfjs/', import.meta.url).href;
 const IMAGE_EXT = /\.(png|jpe?g|webp|gif|bmp|tiff?|avif)$/i;
+
+/** The words for a key, or the English given when SlopI18n or the key is absent (the tests that import this module). */
+const tr = (k, en, v) => {
+  const I = window.SlopI18n;
+  return I && I.has && I.has(k) ? I.t(k, v) : String(en).replace(/\{(\w+)\}/g, (m, x) => (x in v ? String(v[x]) : m));
+};
 
 let pdfjsP = null;
 const docs = new Map();
@@ -44,10 +52,12 @@ function scaleFor(vp1) {
 const dimsOf = (vp) => ({ w: Math.max(1, Math.round(vp.width)), h: Math.max(1, Math.round(vp.height)) });
 
 function friendly(e, name) {
-  if (e && e.name === 'PasswordException') return `${name} is locked with a password, so it cannot be read.`;
-  if (e && e.name === 'InvalidPDFException') return `${name} is not a valid PDF.`;
-  return `${name} could not be opened${e && e.message ? ': ' + e.message : '.'}`;
+  if (e && e.name === 'PasswordException') return tr('ocr.src.locked', '{name} is locked with a password, so it cannot be read.', { name });
+  if (e && e.name === 'InvalidPDFException') return tr('ocr.src.invalid', '{name} is not a valid PDF.', { name });
+  return e && e.message ? tr('ocr.src.failed', '{name} could not be opened: {error}', { name, error: e.message }) : tr('ocr.src.failed_plain', '{name} could not be opened.', { name });
 }
+/** A PDF page's label in the page's language. */
+const pageLabel = (name, n, total) => tr('ocr.src.page_label', '{name}, page {n} of {total}', { name, n, total });
 
 /** The pages of one file: [{ label, kind, file, n, w, h }]. Throws with a plain reason. */
 export async function openFile(file) {
@@ -58,8 +68,8 @@ export async function openFile(file) {
       for (let n = 1; n <= doc.numPages; n++) {
         const vp1 = (await doc.getPage(n)).getViewport({ scale: 1 }), s = scaleFor(vp1);
         const { w, h } = dimsOf({ width: vp1.width * s, height: vp1.height * s });
-        const label = doc.numPages > 1 ? `${file.name}, page ${n} of ${doc.numPages}` : file.name;
-        pages.push({ label, kind: 'pdf', file, n, w, h });
+        const total = doc.numPages;
+        pages.push({ get label() { return total > 1 ? pageLabel(file.name, n, total) : file.name; }, kind: 'pdf', file, n, total, w, h });
       }
       return pages;
     }
