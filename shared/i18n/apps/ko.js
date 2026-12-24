@@ -38,6 +38,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.hex.title': '헥스 편집기', 'seo.reg.hex.tagline': '모든 파일을 바이트로 보고 편집하세요. Slop Drive에 저장됩니다.', 'seo.mq.hex': '헥스 편집기',
   'seo.reg.eml.title': 'EML 미리 보기와 변환기', 'seo.reg.eml.tagline': '이메일 파일(.eml)을 미리 보고, 인쇄하고, 변환하세요. 업로드되지 않습니다.', 'seo.mq.eml': 'EML 미리 보기와 변환기',
   'seo.reg.checksum.title': 'Checksum: 파일 해시 검사기', 'seo.reg.checksum.tagline': '어떤 파일이든 SHA-256 등 해시를 계산하세요. 업로드되지 않습니다.', 'seo.mq.checksum': '파일 해시 검사기',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR', 'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.', 'seo.mq.unzip': 'Archive extractor',
   'seo.reg.diff.title': 'Slop Compare: 두 텍스트, 파일, PDF, 사진 비교', 'seo.reg.diff.tagline': '두 텍스트, 파일, PDF, 사진을 비교하고 모든 변경 사항을 보세요. 업로드되지 않습니다.', 'seo.mq.diff': '두 텍스트',
   'seo.reg.nodes.title': 'Slopnodes: 노드 계산기', 'seo.reg.nodes.tagline': '이름 붙인 수식을 연결해 실시간으로 갱신되는 노드 계산기입니다. 업로드되지 않습니다.', 'seo.mq.nodes': '노드 계산기',
   'seo.reg.serials.title': '일련번호 계수기: 사진에서 고유한 일련번호 세기', 'seo.reg.serials.tagline': '사진 묶음에서 고유한 일련번호를 셉니다. 업로드되지 않습니다.', 'seo.mq.serials': '일련번호 계수기',

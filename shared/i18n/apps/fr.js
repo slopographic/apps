@@ -38,6 +38,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.reg.hex.title': 'Éditeur hexadécimal', 'seo.reg.hex.tagline': 'Affichez et modifiez tout fichier en octets. Enregistré dans Slop Drive.', 'seo.mq.hex': 'Éditeur hexadécimal',
   'seo.reg.eml.title': 'Aperçu et conversion EML', 'seo.reg.eml.tagline': 'Affichez, imprimez et convertissez les courriels (.eml). Rien n’est envoyé.', 'seo.mq.eml': 'Aperçu et conversion EML',
   'seo.reg.checksum.title': 'Checksum : vérificateur d’empreinte de fichier', 'seo.reg.checksum.tagline': 'Empreintes SHA-256 et autres pour tout fichier. Rien n’est envoyé.', 'seo.mq.checksum': 'Checksum',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR', 'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.', 'seo.mq.unzip': 'Archive extractor',
   'seo.reg.diff.title': 'Slop Compare : comparer deux textes, fichiers, PDF ou images', 'seo.reg.diff.tagline': 'Comparez deux textes, fichiers, PDF ou images et voyez chaque modification. Rien n’est envoyé.', 'seo.mq.diff': 'Slop Compare',
   'seo.reg.nodes.title': 'Slopnodes : calculatrice à nœuds', 'seo.reg.nodes.tagline': 'Une calculatrice à nœuds : des formules nommées, reliées, qui se mettent à jour en direct. Rien n’est envoyé.', 'seo.mq.nodes': 'Slopnodes',
   'seo.reg.serials.title': 'Compteur de séries : compter les numéros uniques sur photos', 'seo.reg.serials.tagline': 'Comptez les numéros de série uniques d’un lot de photos. Rien n’est envoyé.', 'seo.mq.serials': 'Compteur de séries',

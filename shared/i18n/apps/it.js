@@ -38,6 +38,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.reg.hex.title': 'Editor esadecimale', 'seo.reg.hex.tagline': 'Visualizza e modifica qualsiasi file byte per byte. Salvato in Slop Drive.', 'seo.mq.hex': 'Editor esadecimale',
   'seo.reg.eml.title': 'Anteprima e convertitore EML', 'seo.reg.eml.tagline': 'Anteprima, stampa e conversione dei file email (.eml). Nulla viene caricato.', 'seo.mq.eml': 'Anteprima e convertitore EML',
   'seo.reg.checksum.title': 'Checksum: verifica dell’hash dei file', 'seo.reg.checksum.tagline': 'SHA-256 e altri hash per qualsiasi file. Nulla viene caricato.', 'seo.mq.checksum': 'verifica dell’hash dei file',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR', 'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.', 'seo.mq.unzip': 'Archive extractor',
   'seo.reg.diff.title': 'Slop Compare: confronta due testi, file, PDF o immagini', 'seo.reg.diff.tagline': 'Confronta due testi, file, PDF o immagini e vedi ogni modifica. Nulla viene caricato.', 'seo.mq.diff': 'confronta due testi',
   'seo.reg.nodes.title': 'Slopnodes: calcolatrice a nodi', 'seo.reg.nodes.tagline': 'Una calcolatrice a nodi: formule con nome, collegate tra loro, che si aggiornano dal vivo. Nulla viene caricato.', 'seo.mq.nodes': 'calcolatrice a nodi',
   'seo.reg.serials.title': 'Contatore di seriali: conta i numeri unici dalle foto', 'seo.reg.serials.tagline': 'Conta i numeri di serie unici in un lotto di foto. Nulla viene caricato.', 'seo.mq.serials': 'Contatore di seriali',

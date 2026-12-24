@@ -38,6 +38,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.hex.title': 'Edytor heksadecymalny', 'seo.reg.hex.tagline': 'Podglądaj i edytuj dowolny plik jako bajty. Zapisywane w Slop Drive.', 'seo.mq.hex': 'Edytor heksadecymalny',
   'seo.reg.eml.title': 'Podgląd i konwerter EML', 'seo.reg.eml.tagline': 'Podglądaj, drukuj i konwertuj pliki e-mail (.eml). Nic nie jest przesyłane.', 'seo.mq.eml': 'Podgląd i konwerter EML',
   'seo.reg.checksum.title': 'Checksum: sprawdzacz skrótów plików', 'seo.reg.checksum.tagline': 'SHA-256 i inne skróty dowolnego pliku. Nic nie jest przesyłane.', 'seo.mq.checksum': 'sprawdzacz skrótów plików',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR', 'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.', 'seo.mq.unzip': 'Archive extractor',
   'seo.reg.diff.title': 'Slop Compare: porównaj teksty, pliki, PDF-y lub obrazy', 'seo.reg.diff.tagline': 'Porównuj dwa teksty, pliki, PDF-y lub obrazy i zobacz każdą zmianę. Nic nie jest przesyłane.', 'seo.mq.diff': 'porównaj teksty',
   'seo.reg.nodes.title': 'Slopnodes: kalkulator węzłów', 'seo.reg.nodes.tagline': 'Kalkulator węzłów: nazwane formuły połączone ze sobą, aktualizowane na żywo. Nic nie jest przesyłane.', 'seo.mq.nodes': 'kalkulator węzłów',
   'seo.reg.serials.title': 'Licznik numerów seryjnych: zlicz unikalne numery ze zdjęć', 'seo.reg.serials.tagline': 'Zlicz unikalne numery seryjne w partii zdjęć. Nic nie jest przesyłane.', 'seo.mq.serials': 'Licznik numerów seryjnych',

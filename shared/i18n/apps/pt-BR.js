@@ -38,6 +38,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.hex.title': 'Editor hexadecimal', 'seo.reg.hex.tagline': 'Veja e edite qualquer arquivo como bytes. Salvo no Slop Drive.', 'seo.mq.hex': 'Editor hexadecimal',
   'seo.reg.eml.title': 'Visualizador e conversor de EML', 'seo.reg.eml.tagline': 'Visualize, imprima e converta arquivos de e-mail (.eml). Nada é enviado.', 'seo.mq.eml': 'Visualizador e conversor de EML',
   'seo.reg.checksum.title': 'Checksum: verificador de hash de arquivos', 'seo.reg.checksum.tagline': 'SHA-256 e outros hashes de qualquer arquivo. Nada é enviado.', 'seo.mq.checksum': 'verificador de hash de arquivos',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR', 'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.', 'seo.mq.unzip': 'Archive extractor',
   'seo.reg.diff.title': 'Slop Compare: compare dois textos, arquivos, PDFs ou imagens', 'seo.reg.diff.tagline': 'Compare dois textos, arquivos, PDFs ou imagens e veja cada mudança. Nada é enviado.', 'seo.mq.diff': 'compare dois textos',
   'seo.reg.nodes.title': 'Slopnodes: calculadora de nós', 'seo.reg.nodes.tagline': 'Uma calculadora de nós: fórmulas com nome, ligadas entre si, que se atualizam ao vivo. Nada é enviado.', 'seo.mq.nodes': 'calculadora de nós',
   'seo.reg.serials.title': 'Contador de séries: conte séries únicas em fotos', 'seo.reg.serials.tagline': 'Conte números de série únicos em um lote de fotos. Nada é enviado.', 'seo.mq.serials': 'Contador de séries',

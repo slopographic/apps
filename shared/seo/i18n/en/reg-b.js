@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -35,6 +32,12 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.checksum.features.0': 'SHA-256, SHA-384, SHA-512 and SHA-1',
   'seo.reg.checksum.features.1': 'Check a file against a published hash',
   'seo.reg.checksum.features.2': 'Reads the file on this device',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',
+  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64, classic passwords), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',
+  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',
+  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',
+  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',
   'seo.reg.diff.title': 'Slop Compare: diff two texts, files, PDFs or pictures',
   'seo.reg.diff.tagline': 'Compare two texts, files, PDFs or pictures and see every change. Nothing uploaded.',
   'seo.reg.diff.features.0': 'Texts and code side by side or unified, word by word',
