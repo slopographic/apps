@@ -30,7 +30,7 @@ Shared code (shell/, shared/) still has 3088 hard-coded strings; most belong to 
 |---:|---|---|---:|---:|---:|---:|
 | 1 | File convert | convert | 1962 | 999 | 963 | 0 of 29 |
 | 2 | Slop PDF | pdf | 1894 | 1688 | 206 | 0 of 29 |
-| 3 | PhotoSlop | photoslop | 1384 | 1379 | 5 | 0 of 29 |
+| 3 | PhotoSlop | photoslop | 1429 | 1424 | 5 | 0 of 29 |
 | 4 | SlopLabel | label | 1189 | 731 | 458 | 0 of 29 |
 | 5 | SlopCut | slopedit | 1103 | 747 | 356 | 0 of 29 |
 | 6 | Slop Press | press | 1023 | 776 | 247 | 0 of 29 |
@@ -95,7 +95,7 @@ Shared code (shell/, shared/) still has 3088 hard-coded strings; most belong to 
 | 65 | Checksum | checksum | 42 | 25 | 17 | 0 of 29 |
 | 66 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 22804 strings in 66 apps.
+Total: 22849 strings in 66 apps.
 
 ## Apps with tables, per language
 
