@@ -4,13 +4,13 @@
      pdf/js/core/model.js, pdf/js/core/layers.js, pdf/js/editor/sel-annot.js */
 (function () {
   'use strict';
-  const { describe, it, expect, waitFor } = SlopTest;
+  const { describe, it, expect, waitFor, topDialog } = SlopTest;
   const doc = () => PT.win.document;
   /** Answers the open prompt with text. */
   async function answer(text) {
-    const input = await waitFor(() => doc().querySelector('.sui-dlg .sui-input'));
-    input.value = text;
-    doc().querySelector('.sui-dlg .sui-primary').click();
+    const dlg = await waitFor(() => { const d = topDialog(doc()); return d && d.querySelector('.sui-input') ? d : null; });
+    dlg.querySelector('.sui-input').value = text;
+    dlg.querySelector('.sui-primary').click();
   }
   async function links(bytes, i) {
     const r = await PT.read(bytes), pg = await r.doc.getPage(i + 1);

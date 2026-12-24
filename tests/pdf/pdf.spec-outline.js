@@ -5,7 +5,7 @@
      pdf/js/io/doc-state.js */
 (function () {
   'use strict';
-  const { describe, it, expect, waitFor } = SlopTest;
+  const { describe, it, expect, waitFor, topDialog } = SlopTest;
   const doc = () => PT.win.document;
   const B = () => PT.win.SlopPdfOutline;
   const titles = (items) => items.map((it) => [it.title, (it.kids || []).length ? titles(it.kids) : null].filter((x) => x !== null));
@@ -35,6 +35,8 @@
     return out;
   }
   const section = () => doc().querySelector('.bm-list');
+  /** The id of the bookmark with this title (reading a file gives its bookmarks new ids). */
+  const idOf = (title) => B().flat(PT.E.state.outline).find((x) => x.it.title === title).it.id;
 
   describe('bookmarks', () => {
     it('opening keeps the outline; the section lists it; a deleted page takes its bookmark, its entries move up', async () => {
@@ -53,31 +55,32 @@
 
     it('the row buttons nest, move and delete, one undo step each; a click goes to the page', async () => {
       PT.SP.dock.refresh();
-      const btn = (key) => section().querySelector('[data-key="' + key + '"]');
-      btn('in:d').click(); // Chapter 2 under Chapter 1
+      const btn = (act, title) => section().querySelector('[data-key="' + act + ':' + idOf(title) + '"]');
+      btn('in', 'Chapter 2').click(); // Chapter 2 under Chapter 1
       expect(titles(PT.E.state.outline)).toEqual([['Chapter 1', [['Part 1.1', [['Detail']]], ['Chapter 2']]]]);
       expect(PT.E.undoLabel()).toBe('Move bookmark');
       PT.SP.dock.refresh();
-      btn('out:d').click();
-      btn('up:d').click();
+      btn('out', 'Chapter 2').click();
+      btn('up', 'Chapter 2').click();
       expect(titles(PT.E.state.outline)).toEqual([['Chapter 2'], ['Chapter 1', [['Part 1.1', [['Detail']]]]]]);
       PT.SP.dock.refresh();
-      btn('del:b').click();
+      btn('del', 'Part 1.1').click();
       expect(PT.E.undoLabel()).toBe('Delete bookmark');
       expect(titles(PT.E.state.outline)).toEqual([['Chapter 2'], ['Chapter 1']]);
       PT.A.undo();
       expect(titles(PT.E.state.outline)[1]).toEqual(['Chapter 1', [['Part 1.1', [['Detail']]]]]);
       PT.SP.dock.refresh();
-      btn('go:c').click();
+      btn('go', 'Detail').click();
       await waitFor(() => PT.A.mode === 'page' && PT.SP.editor.pid === PT.E.state.pages[2].id);
     }, { timeout: 60000 });
 
     it('Add bookmark adds one for the page in view; merging a second file puts its bookmarks under its name', async () => {
       const add = PT.A.addBookmark();
-      const input = await waitFor(() => doc().querySelector('.sui-dlg .sui-input'));
+      const dlg = await waitFor(() => { const d = topDialog(doc()); return d && d.querySelector('.sui-input') ? d : null; });
+      const input = dlg.querySelector('.sui-input');
       expect(input.value).toBe('Page 3');
       input.value = 'Summary';
-      doc().querySelector('.sui-dlg .sui-primary').click();
+      dlg.querySelector('.sui-primary').click();
       await add;
       expect(PT.E.undoLabel()).toBe('Add bookmark');
       const made = B().flat(PT.E.state.outline).find((x) => x.it.title === 'Summary');

@@ -126,9 +126,9 @@
       await fixture([{ text: 'Hello world', w: 300, h: 200 }]);
       await select('Hello world');
       act('link').click();
-      const input = await waitFor(() => doc().querySelector('.sui-dlg .sui-input'), { timeout: 3000 });
-      input.value = 'www.example.org';
-      doc().querySelector('.sui-dlg .sui-primary').click();
+      const dlg = await waitFor(() => { const d = SlopTest.topDialog(doc()); return d && d.querySelector('.sui-input') ? d : null; }, { timeout: 3000 });
+      dlg.querySelector('.sui-input').value = 'www.example.org';
+      dlg.querySelector('.sui-primary').click();
       const link = () => PT.E.state.pages[0].annots.find((a) => a.type === 'link');
       await waitFor(() => link(), { timeout: 5000 });
       expect(link().url).toBe('https://www.example.org');
