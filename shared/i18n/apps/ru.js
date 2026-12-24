@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.reg.serials.title': 'Счётчик серийных номеров по фото', 'seo.reg.serials.tagline': 'Подсчитывайте уникальные серийные номера в пачке фото. Ничего не отправляется.', 'seo.mq.serials': 'Счётчик серийных номеров по фото',
   'seo.reg.transcribe.title': 'Голос и аудио в текст', 'seo.reg.transcribe.tagline': 'Голос, MP3 или видео в текст на вашем устройстве. Ничего не отправляется.', 'seo.mq.transcribe': 'Голос и аудио в текст',
   'seo.reg.recorder.title': 'Запись экрана', 'seo.reg.recorder.tagline': 'Запишите экран, веб-камеру или микрофон. Ничего не отправляется.', 'seo.mq.recorder': 'Запись экрана',
+  'seo.reg.audio.title': 'Аудиоредактор и резак MP3', 'seo.reg.audio.tagline': 'Режьте, соединяйте и очищайте звук, затем сохраняйте как MP3 или WAV. Ничего не загружается.', 'seo.mq.audio': 'Аудиоредактор и резак MP3',
   'seo.reg.signature.title': 'Генератор подписи письма', 'seo.reg.signature.tagline': 'Подпись письма для Gmail, Outlook или Apple Mail. Ничего не отправляется.', 'seo.mq.signature': 'Генератор подписи письма',
   'seo.reg.qr.title': 'Генератор QR-кодов', 'seo.reg.qr.tagline': 'QR-коды для ссылок, Wi-Fi, контактов и других данных. Ничего не отправляется.', 'seo.mq.qr': 'Генератор QR-кодов',
   'seo.reg.colors.title': 'Пипетка, генератор палитр и проверка контраста', 'seo.reg.colors.tagline': 'Берите цвета с изображений, создавайте палитры и проверяйте контраст. Ничего не отправляется.', 'seo.mq.colors': 'Пипетка',

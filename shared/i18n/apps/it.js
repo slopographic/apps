@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.reg.serials.title': 'Contatore di seriali: conta i numeri unici dalle foto', 'seo.reg.serials.tagline': 'Conta i numeri di serie unici in un lotto di foto. Nulla viene caricato.', 'seo.mq.serials': 'Contatore di seriali',
   'seo.reg.transcribe.title': 'Da voce e audio a testo', 'seo.reg.transcribe.tagline': 'Voce, MP3 o video in testo, sul tuo dispositivo. Nulla viene caricato.', 'seo.mq.transcribe': 'Da voce e audio a testo',
   'seo.reg.recorder.title': 'Registratore dello schermo', 'seo.reg.recorder.tagline': 'Registra lo schermo, la webcam o il microfono. Nulla viene caricato.', 'seo.mq.recorder': 'Registratore dello schermo',
+  'seo.reg.audio.title': 'Editor audio e tagliatore MP3', 'seo.reg.audio.tagline': 'Taglia, unisci e pulisci l’audio, poi salvalo come MP3 o WAV. Non viene caricato nulla.', 'seo.mq.audio': 'Editor audio e tagliatore MP3',
   'seo.reg.signature.title': 'Generatore di firme email', 'seo.reg.signature.tagline': 'Una firma email per Gmail, Outlook o Apple Mail. Nulla viene caricato.', 'seo.mq.signature': 'Generatore di firme email',
   'seo.reg.qr.title': 'Generatore di codici QR', 'seo.reg.qr.tagline': 'Codici QR per link, Wi-Fi, contatti e altro. Nulla viene caricato.', 'seo.mq.qr': 'Generatore di codici QR',
   'seo.reg.colors.title': 'Selettore di colori, generatore di palette e controllo del contrasto', 'seo.reg.colors.tagline': 'Scegli colori dalle immagini, crea palette e controlla il contrasto. Nulla viene caricato.', 'seo.mq.colors': 'Selettore di colori',

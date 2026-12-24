@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.serials.title': 'シリアル番号カウンター：写真から一意のシリアルを数える', 'seo.reg.serials.tagline': '一連の写真の中から一意のシリアル番号を数えます。アップロードはありません。', 'seo.mq.serials': 'シリアル番号カウンター：写真から一意のシリアルを数える',
   'seo.reg.transcribe.title': '音声と音声ファイルのテキスト変換', 'seo.reg.transcribe.tagline': '声、MP3、動画を端末上でテキストに変換します。アップロードはありません。', 'seo.mq.transcribe': '音声と音声ファイルのテキスト変換',
   'seo.reg.recorder.title': '画面録画', 'seo.reg.recorder.tagline': '画面、ウェブカメラ、マイクを録画します。アップロードはありません。', 'seo.mq.recorder': '画面録画',
+  'seo.reg.audio.title': '音声エディターとMP3カッター', 'seo.reg.audio.tagline': '音声を切り取り、つなげ、整えて、MP3 または WAV で保存します。アップロードはされません。', 'seo.mq.audio': '音声エディターとMP3カッター',
   'seo.reg.signature.title': 'メール署名の作成ツール', 'seo.reg.signature.tagline': 'Gmail、Outlook、Apple Mail向けのメール署名。アップロードはありません。', 'seo.mq.signature': 'メール署名の作成ツール',
   'seo.reg.qr.title': 'QRコード作成ツール', 'seo.reg.qr.tagline': 'リンク、Wi-Fi、連絡先などのQRコード。アップロードはありません。', 'seo.mq.qr': 'QRコード作成ツール',
   'seo.reg.colors.title': 'カラーピッカー、パレット作成、コントラスト確認', 'seo.reg.colors.tagline': '写真から色を選び、パレットを作り、コントラストを確認します。アップロードはありません。', 'seo.mq.colors': 'カラーピッカー、パレット作成、コントラスト確認',

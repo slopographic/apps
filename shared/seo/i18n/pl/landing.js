@@ -91,7 +91,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.recorder.title': 'Darmowy rejestrator ekranu online z kamerą, bez instalacji | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder nagrywa ekran, okno lub kartę, kamerę i mikrofon w przeglądarce, z odliczaniem, pauzą i przycinaniem. Bez rejestracji i znaku wodnego.',
   'seo.landing.audio.title': 'Darmowe cięcie MP3 i łączenie dźwięku online, bez wysyłania | Slopographic',
-  'seo.landing.audio.description': 'Slop Audio tnie, przycina i łączy dźwięk w przeglądarce: wyciszenia, głośność, szybkość i wysokość, korektor, redukcja szumów i dzwonki, zapisywane jako MP3 lub WAV.',
+  'seo.landing.audio.description': 'Slop Audio tnie i łączy dźwięk w przeglądarce: wyciszenia, głośność, szybkość i wysokość, korektor, redukcja szumów i dzwonki, zapisywane jako MP3 lub WAV.',
   'seo.landing.serials.title': 'Darmowy licznik numerów seryjnych ze zdjęć | Slopographic',
   'seo.landing.serials.description': 'Licznik numerów seryjnych odczytuje numery z partii zdjęć na tym urządzeniu, wypisuje każdy unikalny numer raz i sumuje ilość. Nic nie jest przesyłane.',
   'seo.landing.qr.title': 'Darmowy generator kodów QR z logo, Wi-Fi i vCard | QR SLOP',

@@ -14,7 +14,7 @@ let W, D, A;
 const fr = document.getElementById('app');
 async function open(width = 1280) {
   try { if (W && W.SlopAudio) W.SlopAudio.app.close(); } catch (e) { /* not loaded */ }   // no "leave with edits not saved?"
-  localStorage.clear();
+  localStorage.clear(); SlopTest.english();   // the checks read the English copy (a build may start in another language)
   const before = fr.contentDocument;   // the page there now: wait for the new one, not this
   fr.style.width = width + 'px';
   fr.src = '../../audio/index.html?t=' + Date.now();

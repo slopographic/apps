@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.serials.title': 'Licznik numerów seryjnych: zlicz unikalne numery ze zdjęć', 'seo.reg.serials.tagline': 'Zlicz unikalne numery seryjne w partii zdjęć. Nic nie jest przesyłane.', 'seo.mq.serials': 'Licznik numerów seryjnych',
   'seo.reg.transcribe.title': 'Głos i audio na tekst', 'seo.reg.transcribe.tagline': 'Głos, MP3 lub wideo na tekst, na Twoim urządzeniu. Nic nie jest przesyłane.', 'seo.mq.transcribe': 'Głos i audio na tekst',
   'seo.reg.recorder.title': 'Rejestrator ekranu', 'seo.reg.recorder.tagline': 'Nagrywaj ekran, kamerę lub mikrofon. Nic nie jest przesyłane.', 'seo.mq.recorder': 'Rejestrator ekranu',
+  'seo.reg.audio.title': 'Edytor dźwięku i cięcie MP3', 'seo.reg.audio.tagline': 'Tnij, łącz i czyść dźwięk, a potem zapisz jako MP3 lub WAV. Nic nie jest wysyłane.', 'seo.mq.audio': 'Edytor dźwięku i cięcie MP3',
   'seo.reg.signature.title': 'Generator podpisu e-mail', 'seo.reg.signature.tagline': 'Podpis e-mail do Gmaila, Outlooka lub Apple Mail. Nic nie jest przesyłane.', 'seo.mq.signature': 'Generator podpisu e-mail',
   'seo.reg.qr.title': 'Generator kodów QR', 'seo.reg.qr.tagline': 'Kody QR do linków, Wi-Fi, kontaktów i nie tylko. Nic nie jest przesyłane.', 'seo.mq.qr': 'Generator kodów QR',
   'seo.reg.colors.title': 'Pipeta kolorów, generator palet i sprawdzacz kontrastu', 'seo.reg.colors.tagline': 'Pobieraj kolory ze zdjęć, twórz palety i sprawdzaj kontrast. Nic nie jest przesyłane.', 'seo.mq.colors': 'Pipeta kolorów',

@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.reg.serials.title': 'Seriennummern-Zähler: eindeutige Nummern aus Fotos zählen', 'seo.reg.serials.tagline': 'Eindeutige Seriennummern in einer Reihe Fotos zählen. Nichts wird hochgeladen.', 'seo.mq.serials': 'Seriennummern-Zähler',
   'seo.reg.transcribe.title': 'Sprache und Ton zu Text', 'seo.reg.transcribe.tagline': 'Sprache, MP3 oder Video in Text, auf Ihrem Gerät. Nichts wird hochgeladen.', 'seo.mq.transcribe': 'Sprache und Ton zu Text',
   'seo.reg.recorder.title': 'Bildschirmrecorder', 'seo.reg.recorder.tagline': 'Bildschirm, Webcam oder Mikrofon aufnehmen. Nichts wird hochgeladen.', 'seo.mq.recorder': 'Bildschirmrecorder',
+  'seo.reg.audio.title': 'Audioeditor und MP3-Schneider', 'seo.reg.audio.tagline': 'Audio schneiden, zusammenfügen und aufbereiten, dann als MP3 oder WAV speichern. Nichts wird hochgeladen.', 'seo.mq.audio': 'Audioeditor und MP3-Schneider',
   'seo.reg.signature.title': 'E-Mail-Signatur-Generator', 'seo.reg.signature.tagline': 'Eine E-Mail-Signatur für Gmail, Outlook oder Apple Mail. Nichts wird hochgeladen.', 'seo.mq.signature': 'E-Mail-Signatur-Generator',
   'seo.reg.qr.title': 'QR-Code-Generator', 'seo.reg.qr.tagline': 'QR-Codes für Links, WLAN, Kontakte und mehr. Nichts wird hochgeladen.', 'seo.mq.qr': 'QR-Code-Generator',
   'seo.reg.colors.title': 'Farbwähler, Palettengenerator und Kontrastprüfung', 'seo.reg.colors.tagline': 'Farben aus Bildern aufnehmen, Paletten erstellen und den Kontrast prüfen. Nichts wird hochgeladen.', 'seo.mq.colors': 'Farbwähler',

@@ -87,7 +87,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.app.recorder.title': 'Slop Recorder: مسجّل شاشة مجاني في متصفحك | Slopographic',
   'seo.app.recorder.description': 'سجّل شاشتك أو تبويباً أو كاميرتك أو ميكروفونك، أو الشاشة مع كاميرتك في إحدى الزوايا. اقصّه واحفظه بصيغة WebM أو MP4 أو GIF. ولا يُرفع شيء.',
   'seo.app.audio.title': 'Slop Audio: محرر صوت ومقصّ MP3 مجاني في متصفحك | Slopographic',
-  'seo.app.audio.description': 'قُصّ ملفات MP3 وWAV ووصّلها، وأضف تلاشيًا، وغيّر السرعة والطبقة، وأزل الضجيج، وأنشئ نغمات رنين في متصفحك. لا يُرفع شيء.',
+  'seo.app.audio.description': 'قُصّ ملفات MP3 وWAV ووصّلها، وأضف تلاشيًا، وغيّر السرعة والطبقة، وأزل الضجيج، وأنشئ نغمات رنين في متصفحك. لا يُرفع أي شيء.',
   'seo.app.serials.title': 'عدّاد الأرقام التسلسلية: عدّ الأرقام الفريدة من الصور | Slopographic',
   'seo.app.serials.description': 'اقرأ الأرقام التسلسلية من دفعة صور، وعدّ كل رقم فريد مرة واحدة، مع جدول بالإجماليات وقائمة بالصور التي تحتاج مراجعة يدوية. يعمل في متصفحك، ولا يُرفع أي شيء.',
   'seo.app.qr.title': 'QR SLOP: رموز QR للروابط وWi-Fi وجهات الاتصال | Slopographic',

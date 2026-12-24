@@ -91,7 +91,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.recorder.title': 'Enregistreur d’écran gratuit avec webcam, sans installation | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder enregistre écran, fenêtre ou onglet, webcam et micro dans le navigateur, avec compte à rebours, pause et découpe. Sans inscription ni filigrane.',
   'seo.landing.audio.title': 'Coupeur MP3 et assembleur audio gratuit en ligne, sans envoi | Slopographic',
-  'seo.landing.audio.description': 'Slop Audio coupe, rogne et assemble l’audio dans le navigateur : fondus, volume, vitesse et hauteur, égaliseur, réduction de bruit et sonneries, enregistrés en MP3 ou WAV.',
+  'seo.landing.audio.description': 'Slop Audio coupe, rogne et assemble l’audio dans le navigateur : fondus, volume, vitesse et hauteur, égaliseur, réduction de bruit et sonneries, en MP3 ou WAV.',
   'seo.landing.serials.title': 'Compteur de numéros de série gratuit | Slopographic',
   'seo.landing.serials.description': 'Le compteur lit les numéros de série d’un lot de photos sur cet appareil, liste chaque numéro unique une fois et totalise les quantités. Rien n’est envoyé.',
   'seo.landing.qr.title': 'Générateur gratuit de QR code avec logo et Wi-Fi | QR SLOP',
