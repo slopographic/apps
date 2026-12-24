@@ -85,6 +85,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'crm.bk.del_body': 'Passano nell’elenco degli eliminati. I loro ordini e le fatture vengono conservati.',
   'crm.bk.del_keep': 'Preventivi, ordini e fatture vengono conservati e continuano a mostrare i loro nomi. Non si può annullare.',
   'crm.bk.deleted': 'Eliminati',
+  'crm.bk.del_undo': 'Preventivi, ordini e fatture restano e mostrano ancora i loro nomi. Annulla nel messaggio che segue li riporta indietro.',
+  'crm.bk.restored': 'Ripristinati {what}',
   'crm.bk.stage_aria': 'Cambia fase dei clienti selezionati',
   'crm.bk.stage': 'Cambia fase…',
   'crm.bk.date_aria': 'Data di ricontatto per i clienti selezionati',

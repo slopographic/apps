@@ -62,4 +62,5 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'orders.core.status': 'Status',
   'orders.core.gone': 'deze order bestaat niet meer',
   'orders.core.only_confirmed': 'alleen een bevestigde order kan worden afgehandeld',
+  'orders.core.short': '{name} heeft {have} op voorraad, de order heeft {need} nodig',
 });

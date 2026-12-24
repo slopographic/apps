@@ -85,6 +85,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'crm.bk.del_body': 'Pasan a la lista de eliminados. Sus pedidos y facturas se conservan.',
   'crm.bk.del_keep': 'Sus presupuestos, pedidos y facturas se conservan y siguen mostrando sus nombres. Esto no se puede deshacer.',
   'crm.bk.deleted': 'Eliminados',
+  'crm.bk.del_undo': 'Sus presupuestos, pedidos y facturas se conservan y siguen mostrando sus nombres. Deshacer en el mensaje que aparece a continuación los devuelve.',
+  'crm.bk.restored': 'Restaurado {what}',
   'crm.bk.stage_aria': 'Cambiar la etapa de los clientes seleccionados',
   'crm.bk.stage': 'Cambiar etapa…',
   'crm.bk.date_aria': 'Fecha de seguimiento de los clientes seleccionados',

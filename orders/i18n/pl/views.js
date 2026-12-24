@@ -65,4 +65,5 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'orders.core.status': 'Status',
   'orders.core.gone': 'to zamówienie już nie istnieje',
   'orders.core.only_confirmed': 'zrealizuj można tylko potwierdzone zamówienie',
+  'orders.core.short': '{name} ma {have} na stanie, a zamówienie wymaga {need}',
 });

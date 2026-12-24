@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'crm.bk.del_body': '削除済みの一覧に移動します。注文書と請求書は保持されます。',
   'crm.bk.del_keep': '見積書・注文書・請求書は保持され、引き続き名前が表示されます。この操作は取り消せません。',
   'crm.bk.deleted': '削除しました',
+  'crm.bk.del_undo': '見積書、注文書、請求書は残り、引き続き名前が表示されます。次に表示されるメッセージで「元に戻す」を押すと戻ります。',
+  'crm.bk.restored': '{what} を復元しました',
   'crm.bk.stage_aria': '選択した顧客の段階を変更',
   'crm.bk.stage': '段階を変更…',
   'crm.bk.date_aria': '選択した顧客のフォローアップ日',

@@ -87,6 +87,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'crm.bk.del_body': 'Trafią na listę usuniętych. Ich zamówienia i faktury zostaną zachowane.',
   'crm.bk.del_keep': 'Ich oferty, zamówienia i faktury zostaną zachowane i nadal będą pokazywać ich nazwy. Tej operacji nie można cofnąć.',
   'crm.bk.deleted': 'Usunięto',
+  'crm.bk.del_undo': 'Oferty, zamówienia i faktury zostają zachowane i nadal pokazują nazwy. Przycisk Cofnij w wiadomości, która się pojawi, przywraca ich.',
+  'crm.bk.restored': 'Przywrócono: {what}',
   'crm.bk.stage_aria': 'Zmień etap zaznaczonych klientów',
   'crm.bk.stage': 'Zmień etap…',
   'crm.bk.date_aria': 'Data kontaktu zwrotnego dla zaznaczonych klientów',
