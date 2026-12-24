@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.landing.nodes.description': 'Slopnodes آلة حاسبة بالعقد: معادلات مسمّاة مربوطة بأسمائها، مع الوحدات والعملات والتواريخ. تحدّث التغييرات كل العقد دفعة واحدة. ولا يُرفع أي شيء.',
   'seo.landing.sorter.title': 'أداة فرز الصور: مرّر لتحتفظ بالأفضل مجاناً | Slop Photo Sorter',
   'seo.landing.sorter.description': 'افرز كومة من الصور بمفاتيح الأسهم: أعجِب بكل صورة أو لا تعجب بها، أو ضع لها وسماً، ثم نزّل المختارة في ملف ZIP أو القائمة في CSV. مجاني، دون رفع.',
+  'seo.landing.collage.title': 'صانع الكولاج: شبكة وفسيفساء وحر، مجانًا | Slop Collage',
+  'seo.landing.collage.description': 'ضع من 2 إلى 9 صور في شبكة أو فسيفساء أو تخطيط حر، وحرّك كل صورة وكبّرها، وأضف حدودًا وتسميات. احفظ بصيغة PNG أو JPEG أو PDF. محليًا.',
   'seo.landing.signature.title': 'منشئ توقيع بريد إلكتروني مجاني لـ Gmail وOutlook | Slopographic',
   'seo.landing.signature.description': 'ينشئ Slop Signature توقيعاً احترافياً للبريد بشعارك وبيانات الاتصال وروابط التواصل. انسخه إلى Gmail أو Outlook أو Apple Mail. مجاني.',
   'seo.landing.transcribe.title': 'من الصوت إلى نص: سجّل وفرّغ الكلام على جهازك | Slopographic',

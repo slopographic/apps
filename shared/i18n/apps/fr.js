@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.reg.drive.title': 'Stockage de fichiers (Drive)', 'seo.reg.drive.tagline': 'Tous les fichiers de toutes les applications, dans un seul Drive local.', 'seo.mq.drive': 'Stockage de fichiers',
   'seo.reg.code.title': 'Éditeur de code', 'seo.reg.code.tagline': 'Un éditeur de code pour vos fichiers Slop Drive. Rien n’est envoyé.', 'seo.mq.code': 'Éditeur de code',
   'seo.reg.sorter.title': 'Tri de photos : glissez pour garder les meilleures', 'seo.reg.sorter.tagline': 'Défilez les photos : aimez, rejetez, étiquetez, gardez les meilleures. Rien n’est envoyé.', 'seo.mq.sorter': 'Tri de photos',
+  'seo.reg.collage.title': 'Créateur de collage photo', 'seo.reg.collage.tagline': 'Collages photo en grille, en mosaïque ou en forme libre, pour l\'impression et les réseaux sociaux. Rien n\'est envoyé.', 'seo.mq.collage': 'Créateur de collage photo',
   'seo.reg.gallery.title': 'Galerie de photos', 'seo.reg.gallery.tagline': 'Votre photothèque, sur cet appareil.', 'seo.mq.gallery': 'Galerie de photos',
   'seo.reg.3d.title': 'Modeleur 3D', 'seo.reg.3d.tagline': 'Un éditeur 3D pour modèles et scènes simples. Rien n’est envoyé.', 'seo.mq.3d': 'Modeleur 3D',
   'seo.reg.music.title': 'Lecteur de musique', 'seo.reg.music.tagline': 'Lisez l’audio de votre Slop Drive. Rien n’est envoyé.', 'seo.mq.music': 'Lecteur de musique',

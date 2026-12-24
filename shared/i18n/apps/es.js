@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.reg.drive.title': 'Almacenamiento de archivos (Drive)', 'seo.reg.drive.tagline': 'Todos los archivos de todas las apps, en un disco local.', 'seo.mq.drive': 'Almacenamiento de archivos',
   'seo.reg.code.title': 'Editor de código', 'seo.reg.code.tagline': 'Un editor de código para tus archivos de Slop Drive. No se sube nada.', 'seo.mq.code': 'Editor de código',
   'seo.reg.sorter.title': 'Selector de fotos: desliza para quedarte con lo mejor', 'seo.reg.sorter.tagline': 'Desliza por las fotos: me gusta, no me gusta, etiqueta y quédate con lo mejor. No se sube nada.', 'seo.mq.sorter': 'Selector de fotos',
+  'seo.reg.collage.title': 'Creador de collages de fotos', 'seo.reg.collage.tagline': 'Collages de fotos en cuadrícula, mosaico o en forma libre, para imprimir y redes sociales. Sin subir nada.', 'seo.mq.collage': 'Creador de collages de fotos',
   'seo.reg.gallery.title': 'Galería de fotos', 'seo.reg.gallery.tagline': 'Tu biblioteca de fotos, en este dispositivo.', 'seo.mq.gallery': 'Galería de fotos',
   'seo.reg.3d.title': 'Modelador 3D', 'seo.reg.3d.tagline': 'Un editor 3D para modelos y escenas sencillos. No se sube nada.', 'seo.mq.3d': 'Modelador 3D',
   'seo.reg.music.title': 'Reproductor de música', 'seo.reg.music.tagline': 'Reproduce el audio de tu Slop Drive. No se sube nada.', 'seo.mq.music': 'Reproductor de música',

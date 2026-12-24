@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.reg.drive.title': 'Dosya depolama (Drive)', 'seo.reg.drive.tagline': 'Her uygulamadaki her dosya, tek bir yerel sürücüde.', 'seo.mq.drive': 'Dosya depolama',
   'seo.reg.code.title': 'Kod düzenleyici', 'seo.reg.code.tagline': 'Slop Drive dosyalarınız için bir kod düzenleyici. Hiçbir şey yüklenmez.', 'seo.mq.code': 'Kod düzenleyici',
   'seo.reg.sorter.title': 'Fotoğraf eleyici: en iyileri tutmak için kaydırın', 'seo.reg.sorter.tagline': 'Fotoğraflarda kaydırın: beğenin, beğenmeyin, etiketleyin, en iyileri tutun. Hiçbir şey yüklenmez.', 'seo.mq.sorter': 'Fotoğraf eleyici',
+  'seo.reg.collage.title': 'Fotoğraf kolajı oluşturucu', 'seo.reg.collage.tagline': 'Izgarada, mozaikte ya da serbest biçimde baskı ve sosyal medya için fotoğraf kolajları. Hiçbir şey yüklenmez.', 'seo.mq.collage': 'Fotoğraf kolajı oluşturucu',
   'seo.reg.gallery.title': 'Fotoğraf galerisi', 'seo.reg.gallery.tagline': 'Bu cihazdaki fotoğraf kitaplığınız.', 'seo.mq.gallery': 'Fotoğraf galerisi',
   'seo.reg.3d.title': '3B modelleyici', 'seo.reg.3d.tagline': 'Basit modeller ve sahneler için bir 3B düzenleyici. Hiçbir şey yüklenmez.', 'seo.mq.3d': '3B modelleyici',
   'seo.reg.music.title': 'Müzik çalar', 'seo.reg.music.tagline': 'Slop Drive’ınızdaki sesleri çalın. Hiçbir şey yüklenmez.', 'seo.mq.music': 'Müzik çalar',

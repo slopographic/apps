@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.drive.title': 'تخزين الملفات (Drive)', 'seo.reg.drive.tagline': 'كل ملف من كل تطبيق، في مخزن محلي واحد.', 'seo.mq.drive': 'تخزين الملفات',
   'seo.reg.code.title': 'محرر الشيفرات', 'seo.reg.code.tagline': 'محرر شيفرات لملفات Slop Drive. لا يُرفع أي شيء.', 'seo.mq.code': 'محرر الشيفرات',
   'seo.reg.sorter.title': 'فارز الصور: مرّر لتحتفظ بالأفضل', 'seo.reg.sorter.tagline': 'مرّر بين الصور: أعجِب، أو لا تُعجِب، أو ضع وسماً، واحتفظ بالأفضل. لا يُرفع أي شيء.', 'seo.mq.sorter': 'فارز الصور',
+  'seo.reg.collage.title': 'صانع كولاج الصور', 'seo.reg.collage.tagline': 'كولاجات صور في شبكة أو فسيفساء أو بشكل حر، للطباعة ووسائل التواصل. لا يُرفع شيء.', 'seo.mq.collage': 'صانع كولاج الصور',
   'seo.reg.gallery.title': 'معرض الصور', 'seo.reg.gallery.tagline': 'مكتبة صورك، على هذا الجهاز.', 'seo.mq.gallery': 'معرض الصور',
   'seo.reg.3d.title': 'نموذج ثلاثي الأبعاد', 'seo.reg.3d.tagline': 'محرر ثلاثي الأبعاد للنماذج والمشاهد البسيطة. لا يُرفع أي شيء.', 'seo.mq.3d': 'نموذج ثلاثي الأبعاد',
   'seo.reg.music.title': 'مشغّل الموسيقى', 'seo.reg.music.tagline': 'شغّل الصوت في Slop Drive. لا يُرفع أي شيء.', 'seo.mq.music': 'مشغّل الموسيقى',

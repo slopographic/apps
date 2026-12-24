@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.landing.nodes.description': 'Slopnodes — калькулятор узлов: именованные формулы связаны по именам, с единицами, валютой и датами. Изменения обновляют все узлы сразу. Ничего не отправляется.',
   'seo.landing.sorter.title': 'Отбор фото: свайпами оставляем лучшее, бесплатно | Slop Photo Sorter',
   'seo.landing.sorter.description': 'Отбирайте пачку фото стрелками: отметьте каждое как понравившееся, непонравившееся или с тегом, затем скачайте лучшие ZIP или список CSV. Бесплатно.',
+  'seo.landing.collage.title': 'Создание коллажей: сетка, мозаика и свободная композиция, бесплатно | Slop Collage',
+  'seo.landing.collage.description': 'Расставьте от 2 до 9 фото в сетке, мозаике или свободном макете, двигайте и масштабируйте каждое, добавьте рамки и подписи. Сохраните в PNG, JPEG или PDF. Локально.',
   'seo.landing.signature.title': 'Бесплатный генератор подписи письма для Gmail и Outlook | Slopographic',
   'seo.landing.signature.description': 'Slop Signature создаёт деловую подпись письма с логотипом, контактами и ссылками на соцсети. Вставьте её в Gmail, Outlook или Apple Mail. Бесплатно.',
   'seo.landing.transcribe.title': 'Голос в текст: запись и расшифровка на вашем устройстве | Slopographic',

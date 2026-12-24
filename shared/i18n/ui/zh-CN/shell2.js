@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.appdesc.transcribe': '在此设备上将语音录音、MP3 或视频中的声音转为文字，然后保存为文本、Word 或字幕。',
   'ui.appdesc.recorder': '录制屏幕、窗口或标签页、摄像头或麦克风，或录制屏幕并在角落显示摄像头画面。可剪辑并保存为 WebM、MP4 或 GIF。',
   'ui.appdesc.sorter': '逐张浏览一堆照片：对每张喜欢、不喜欢或添加标签，然后将最好的照片保存为 ZIP 或放入 Slop Drive。',
+  'ui.appdesc.collage': '制作照片拼贴：2 到 9 张照片排成网格、马赛克或自由布局，每张照片都可在其格子中移动和缩放，并可添加间距、边框、圆角和标题，导出为 PNG、JPEG 或 PDF，用于打印或社交媒体。',
   'ui.appdesc.serials': '从一批照片中统计不重复的序列号：生成不重复序列号表、汇总表和 CSV 导出，全部在此设备上完成。',
   'ui.appdesc.qr': '为链接、Wi-Fi、联系人、日程等制作彩色二维码，可导出为 SVG 或 PNG，也可批量生成。',
   'ui.appdesc.colors': '从图片中取色，找出主要颜色，制作调色板和配色方案，检查 WCAG 对比度，并在 HEX、RGB、HSL、OKLCH 和 CMYK 之间转换。',

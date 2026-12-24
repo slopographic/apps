@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.reg.drive.title': 'Сховище файлів (Drive)', 'seo.reg.drive.tagline': 'Кожен файл із кожного застосунку, в одному локальному диску.', 'seo.mq.drive': 'Сховище файлів',
   'seo.reg.code.title': 'Редактор коду', 'seo.reg.code.tagline': 'Редактор коду для файлів Slop Drive. Нічого не вивантажується.', 'seo.mq.code': 'Редактор коду',
   'seo.reg.sorter.title': 'Відбір фото: свайпайте, щоб лишити найкращі', 'seo.reg.sorter.tagline': 'Гортайте фото: вподобайте, відхиляйте, позначайте й лишайте найкращі. Нічого не вивантажується.', 'seo.mq.sorter': 'Відбір фото',
+  'seo.reg.collage.title': 'Створювач фотоколажів', 'seo.reg.collage.tagline': 'Фотоколажі в сітці, мозаїці або вільній композиції, для друку та соцмереж. Нічого не завантажується.', 'seo.mq.collage': 'Створювач фотоколажів',
   'seo.reg.gallery.title': 'Фотогалерея', 'seo.reg.gallery.tagline': 'Ваша фототека на цьому пристрої.', 'seo.mq.gallery': 'Фотогалерея',
   'seo.reg.3d.title': '3D-редактор', 'seo.reg.3d.tagline': '3D-редактор для простих моделей і сцен. Нічого не вивантажується.', 'seo.mq.3d': '3D-редактор',
   'seo.reg.music.title': 'Музичний плеєр', 'seo.reg.music.tagline': 'Відтворюйте аудіо з вашого Slop Drive. Нічого не вивантажується.', 'seo.mq.music': 'Музичний плеєр',

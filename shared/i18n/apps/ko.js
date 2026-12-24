@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.drive.title': '파일 저장소(Drive)', 'seo.reg.drive.tagline': '모든 앱의 모든 파일을 하나의 로컬 드라이브에.', 'seo.mq.drive': '파일 저장소',
   'seo.reg.code.title': '코드 편집기', 'seo.reg.code.tagline': 'Slop Drive 파일용 코드 편집기입니다. 업로드되지 않습니다.', 'seo.mq.code': '코드 편집기',
   'seo.reg.sorter.title': '사진 정리기: 밀어서 가장 좋은 사진 남기기', 'seo.reg.sorter.tagline': '사진을 밀어서 넘기며 좋아요, 싫어요, 태그를 붙이고 가장 좋은 사진을 남기세요. 업로드되지 않습니다.', 'seo.mq.sorter': '사진 정리기',
+  'seo.reg.collage.title': '사진 콜라주 만들기', 'seo.reg.collage.tagline': '격자, 모자이크 또는 자유 배치의 사진 콜라주. 인쇄와 소셜 미디어용. 아무것도 업로드되지 않습니다.', 'seo.mq.collage': '사진 콜라주 만들기',
   'seo.reg.gallery.title': '사진 보관함', 'seo.reg.gallery.tagline': '이 기기에 있는 내 사진 보관함.', 'seo.mq.gallery': '사진 보관함',
   'seo.reg.3d.title': '3D 모델러', 'seo.reg.3d.tagline': '간단한 모델과 장면을 위한 3D 편집기입니다. 업로드되지 않습니다.', 'seo.mq.3d': '3D 모델러',
   'seo.reg.music.title': '음악 플레이어', 'seo.reg.music.tagline': 'Slop Drive의 오디오를 재생하세요. 업로드되지 않습니다.', 'seo.mq.music': '음악 플레이어',

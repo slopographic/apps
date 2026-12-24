@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.appdesc.transcribe': 'Transformez un enregistrement vocal, un MP3 ou le son d’une vidéo en texte sur cet appareil, puis enregistrez-le en texte, Word ou sous-titres.',
   'ui.appdesc.recorder': 'Enregistrez votre écran, une fenêtre ou un onglet, votre webcam ou votre micro, ou l’écran avec la webcam dans un coin. Découpez-le et enregistrez en WebM, MP4 ou GIF.',
   'ui.appdesc.sorter': 'Parcourez une pile de photos une à une : aimez, n’aimez pas ou étiquetez chacune, puis gardez les meilleures en ZIP ou dans Slop Drive.',
+  'ui.appdesc.collage': 'Créez un collage photo : de 2 à 9 photos en grille, en mosaïque ou en forme libre, chacune déplacée et zoomée dans sa cellule, avec espacement, bordures, coins arrondis et légendes, en PNG, JPEG ou PDF pour l\'impression ou les réseaux sociaux.',
   'ui.appdesc.serials': 'Comptez les numéros de série uniques dans un lot de photos : un tableau des numéros uniques, un tableau des totaux et un export CSV, le tout sur cet appareil.',
   'ui.appdesc.qr': 'Créez des codes QR pour liens, Wi-Fi, contacts, événements et plus, en couleur, en SVG ou en PNG, ou par lots.',
   'ui.appdesc.colors': 'Prélevez des couleurs sur une image, trouvez ses couleurs principales, créez des palettes et harmonies, vérifiez le contraste WCAG et convertissez en HEX, RGB, HSL, OKLCH et CMJN.',

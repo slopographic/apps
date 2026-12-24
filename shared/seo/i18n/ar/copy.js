@@ -80,6 +80,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.app.nodes.description': 'آلة حاسبة بالعقد: معادلات مسمّاة مربوطة ببعضها بأسمائها. غيّر قيمة فتتحدث كل العقد التي تعتمد عليها فوراً، وتعمل في متصفحك دون اتصال بالإنترنت.',
   'seo.app.sorter.title': 'Slop Photo Sorter: مرّر لتحتفظ بأفضل الصور | Slopographic',
   'seo.app.sorter.description': 'أفلت صوراً أو مجلداً ومرّر بينها واحدة تلو الأخرى: أعجِب بكل صورة أو لا تعجب بها، أو ضع لها وسماً. نزّل المختارة في ملف ZIP. ولا يُرفع أي شيء.',
+  'seo.app.collage.title': 'Slop Collage: صانع كولاج صور مجاني دون علامة مائية | Slopographic',
+  'seo.app.collage.description': 'اصنع كولاج صور في متصفحك: من 2 إلى 9 صور في شبكة أو فسيفساء أو بشكل حر، مع مسافات وحدود وتسميات. احفظه بصيغة PNG أو JPEG أو PDF.',
   'seo.app.signature.title': 'Slop Signature: منشئ توقيع البريد الإلكتروني | Slopographic',
   'seo.app.signature.description': 'أنشئ توقيعاً للبريد ببياناتك وشعارك وروابط التواصل في أربعة قوالب، ثم انسخه إلى Gmail أو Outlook أو Apple Mail، وكل ذلك مجاناً وفي متصفحك دون أي حساب.',
   'seo.app.transcribe.title': 'Slop Transcribe: الصوت وMP3 والفيديو إلى نص | Slopographic',

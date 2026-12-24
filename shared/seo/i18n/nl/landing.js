@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.landing.nodes.description': 'Slopnodes is een knooppuntrekenmachine: benoemde formules die via hun namen zijn verbonden, met eenheden en data. Wijzigingen werken alles bij. Niets geüpload.',
   'seo.landing.sorter.title': 'Fotoselectie: vegen om de beste te houden, gratis | Slop Photo Sorter',
   'seo.landing.sorter.description': 'Selecteer foto’s met de pijltjestoetsen: geef elke foto leuk, niet leuk of een tag, en download de bewaarde als ZIP. Gratis, niets geüpload.',
+  'seo.landing.collage.title': 'Fotocollagemaker: raster, mozaïek en vrij, gratis | Slop Collage',
+  'seo.landing.collage.description': 'Zet 2 tot 9 foto\'s in een raster, mozaïek of vrije indeling, verplaats en zoom elke foto, met randen en bijschriften. Opslaan als PNG, JPEG of PDF. Lokaal.',
   'seo.landing.signature.title': 'Gratis generator voor e-mailhandtekeningen: Gmail en Outlook | Slopographic',
   'seo.landing.signature.description': 'Slop Signature maakt een professionele e-mailhandtekening met je logo, contactgegevens en sociale links. Kopieer hem naar Gmail, Outlook of Apple Mail. Gratis.',
   'seo.landing.transcribe.title': 'Spraak naar tekst: opnemen en transcriberen op je apparaat | Slopographic',

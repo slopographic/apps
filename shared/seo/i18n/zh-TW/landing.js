@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.landing.nodes.description': 'Slopnodes 是節點計算機：以名稱連結的命名公式，並支援單位、貨幣與日期。變更一個數值，所有節點會同時更新。不會上傳任何內容。',
   'seo.landing.sorter.title': '照片篩選工具：滑動挑出最佳照片，免費 | Slop Photo Sorter',
   'seo.landing.sorter.description': '以方向鍵篩選一疊照片：逐張標記喜歡、不喜歡或加上標籤，然後將保留的照片下載為 ZIP，或將清單下載為 CSV。免費，不會上傳。',
+  'seo.landing.collage.title': '照片拼貼製作：方格、馬賽克與自由版面，免費 | Slop Collage',
+  'seo.landing.collage.description': '將 2 到 9 張照片排成方格、馬賽克或自由版面，逐張移動與縮放，並加上邊框與說明文字。可儲存為 PNG、JPEG 或 PDF。在本機完成。',
   'seo.landing.signature.title': 'Gmail 與 Outlook 適用的免費電子郵件簽名檔產生器 | Slopographic',
   'seo.landing.signature.description': 'Slop Signature 可製作專業的電子郵件簽名檔，包含您的標誌、聯絡資料與社群連結，並可複製到 Gmail、Outlook 或 Apple Mail。免費。',
   'seo.landing.transcribe.title': '語音轉文字：在您的裝置上錄音並轉錄 | Slopographic',

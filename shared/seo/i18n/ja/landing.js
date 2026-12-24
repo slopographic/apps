@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.nodes.description': 'Slopnodesは、名前を付けた数式を名前でつなぐノード計算機です。単位、通貨、日付に対応し、値を変えるとすべてのノードが同時に更新されます。アップロードはありません。',
   'seo.landing.sorter.title': '写真の選別ツール：スワイプで良い写真を残す、無料 | Slop Photo Sorter',
   'seo.landing.sorter.description': '矢印キーで写真の束を選別します。1枚ずつ、いいね、よくない、タグ付けができます。残した写真はZIPで、一覧はCSVでダウンロードできます。無料で、アップロードはありません。',
+  'seo.landing.collage.title': '写真コラージュ作成: 格子、モザイク、自由配置、無料 | Slop Collage',
+  'seo.landing.collage.description': '2〜9枚の写真を格子、モザイク、自由配置に並べ、それぞれ移動して拡大し、枠線とキャプションを加えます。PNG、JPEG、PDF で保存。ローカルで動作します。',
   'seo.landing.signature.title': 'GmailとOutlook向けの無料メール署名作成ツール | Slopographic',
   'seo.landing.signature.description': 'Slop Signatureは、ロゴ、連絡先、SNSのリンクを入れて、ビジネス向けのメール署名を作成します。Gmail、Outlook、Apple Mailにコピーできます。無料です。',
   'seo.landing.transcribe.title': '音声をテキストに：端末上で録音して文字起こし | Slopographic',

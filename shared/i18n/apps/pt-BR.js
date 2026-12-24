@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.drive.title': 'Armazenamento de arquivos (Drive)', 'seo.reg.drive.tagline': 'Todos os arquivos de todos os apps, em um só drive local.', 'seo.mq.drive': 'Armazenamento de arquivos',
   'seo.reg.code.title': 'Editor de código', 'seo.reg.code.tagline': 'Um editor de código para os seus arquivos do Slop Drive. Nada é enviado.', 'seo.mq.code': 'Editor de código',
   'seo.reg.sorter.title': 'Seletor de fotos: deslize para guardar as melhores', 'seo.reg.sorter.tagline': 'Deslize pelas fotos: curta, descarte, etiquete e guarde as melhores. Nada é enviado.', 'seo.mq.sorter': 'Seletor de fotos',
+  'seo.reg.collage.title': 'Criador de colagens de fotos', 'seo.reg.collage.tagline': 'Colagens de fotos em grade, mosaico ou forma livre, para impressão e redes sociais. Nada é enviado.', 'seo.mq.collage': 'Criador de colagens de fotos',
   'seo.reg.gallery.title': 'Galeria de fotos', 'seo.reg.gallery.tagline': 'A sua biblioteca de fotos, neste dispositivo.', 'seo.mq.gallery': 'Galeria de fotos',
   'seo.reg.3d.title': 'Modelador 3D', 'seo.reg.3d.tagline': 'Um editor 3D para modelos e cenas simples. Nada é enviado.', 'seo.mq.3d': 'Modelador 3D',
   'seo.reg.music.title': 'Player de música', 'seo.reg.music.tagline': 'Toque o áudio do seu Slop Drive. Nada é enviado.', 'seo.mq.music': 'Player de música',

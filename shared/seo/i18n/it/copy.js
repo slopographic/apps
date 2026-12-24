@@ -80,6 +80,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.app.nodes.description': 'Una calcolatrice a nodi: formule con nome, collegate tra loro per nome. Cambia un valore e ogni nodo a valle si aggiorna. Gira nel browser.',
   'seo.app.sorter.title': 'Slop Photo Sorter: scorri per tenere le foto migliori | Slopographic',
   'seo.app.sorter.description': 'Trascina foto o una cartella e scorrile una alla volta: mi piace, non mi piace o etichetta ciascuna. Scarica quelle da tenere in un ZIP. Nulla viene caricato.',
+  'seo.app.collage.title': 'Slop Collage: creatore di collage gratuito, senza filigrana | Slopographic',
+  'seo.app.collage.description': 'Crea un collage di foto nel browser: da 2 a 9 foto in una griglia, un mosaico o a forma libera, con spaziatura, bordi e didascalie. Salvalo come PNG, JPEG o PDF.',
   'seo.app.signature.title': 'Slop Signature: generatore di firme email | Slopographic',
   'seo.app.signature.description': 'Crea una firma email con i tuoi dati, il logo e i link ai social in quattro modelli, poi copiala in Gmail, Outlook o Apple Mail. Gratis.',
   'seo.app.transcribe.title': 'Slop Transcribe: voce, MP3 e video in testo | Slopographic',

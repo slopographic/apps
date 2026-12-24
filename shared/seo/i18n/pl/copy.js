@@ -80,6 +80,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.app.nodes.description': 'Kalkulator węzłów: nazwane formuły połączone nazwami. Zmień wartość, a każdy węzeł poniżej się zaktualizuje. Działa w przeglądarce.',
   'seo.app.sorter.title': 'Slop Photo Sorter: przesuwaj, by zostawić najlepsze zdjęcia | Slopographic',
   'seo.app.sorter.description': 'Wrzuć zdjęcia lub folder i przeglądaj je po jednym: polub, odrzuć lub otaguj każde. Pobierz wybrane jako ZIP. Nic nie jest przesyłane.',
+  'seo.app.collage.title': 'Slop Collage: darmowy kreator kolaży, bez znaku wodnego | Slopographic',
+  'seo.app.collage.description': 'Twórz kolaż zdjęć w przeglądarce: od 2 do 9 zdjęć w siatce, mozaice lub swobodnym układzie, z odstępami, obramowaniami i podpisami. Zapisz jako PNG, JPEG lub PDF.',
   'seo.app.signature.title': 'Slop Signature: generator podpisu e-mail | Slopographic',
   'seo.app.signature.description': 'Zrób podpis e-mail z danymi, logo i linkami do mediów społecznościowych w czterech szablonach, potem wklej go do Gmaila, Outlooka lub Apple Mail. Za darmo.',
   'seo.app.transcribe.title': 'Slop Transcribe: głos, MP3 i wideo na tekst | Slopographic',

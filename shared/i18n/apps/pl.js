@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.drive.title': 'Pamięć plików (Drive)', 'seo.reg.drive.tagline': 'Każdy plik z każdej aplikacji, w jednym lokalnym dysku.', 'seo.mq.drive': 'Pamięć plików',
   'seo.reg.code.title': 'Edytor kodu', 'seo.reg.code.tagline': 'Edytor kodu dla plików z Slop Drive. Nic nie jest przesyłane.', 'seo.mq.code': 'Edytor kodu',
   'seo.reg.sorter.title': 'Sortowanie zdjęć: przesuń, by zostawić najlepsze', 'seo.reg.sorter.tagline': 'Przesuwaj zdjęcia: polub, odrzuć, otaguj, zostaw najlepsze. Nic nie jest przesyłane.', 'seo.mq.sorter': 'Sortowanie zdjęć',
+  'seo.reg.collage.title': 'Kreator kolaży zdjęć', 'seo.reg.collage.tagline': 'Kolaże zdjęć w siatce, mozaice lub swobodnym układzie, do druku i mediów społecznościowych. Nic nie jest wysyłane.', 'seo.mq.collage': 'Kreator kolaży zdjęć',
   'seo.reg.gallery.title': 'Galeria zdjęć', 'seo.reg.gallery.tagline': 'Twoja biblioteka zdjęć, na tym urządzeniu.', 'seo.mq.gallery': 'Galeria zdjęć',
   'seo.reg.3d.title': 'Modelarz 3D', 'seo.reg.3d.tagline': 'Edytor 3D do prostych modeli i scen. Nic nie jest przesyłane.', 'seo.mq.3d': 'Modelarz 3D',
   'seo.reg.music.title': 'Odtwarzacz muzyki', 'seo.reg.music.tagline': 'Odtwarzaj audio z Twojego Slop Drive. Nic nie jest przesyłane.', 'seo.mq.music': 'Odtwarzacz muzyki',

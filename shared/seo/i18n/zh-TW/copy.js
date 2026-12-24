@@ -80,6 +80,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.app.nodes.description': '節點計算機：以名稱串連的命名公式，變更任一數值，下游所有節點都會即時更新。在瀏覽器中執行，適合工程與財務試算。',
   'seo.app.sorter.title': 'Slop Photo Sorter：滑動挑出最佳照片 | Slopographic',
   'seo.app.sorter.description': '放入照片或資料夾，逐張滑動瀏覽：可為每張照片標記喜歡、不喜歡或加上標籤。將保留的照片下載為 ZIP。檔案不會上傳。',
+  'seo.app.collage.title': 'Slop Collage：免費照片拼貼製作，無浮水印 | Slopographic',
+  'seo.app.collage.description': '在瀏覽器中製作照片拼貼：2 到 9 張照片可排成方格、馬賽克或自由版面，並可設定間距、邊框與說明文字。可儲存為 PNG、JPEG 或 PDF。',
   'seo.app.signature.title': 'Slop Signature：電子郵件簽名檔產生器 | Slopographic',
   'seo.app.signature.description': '以四種範本製作電子郵件簽名檔，加入您的資料、標誌與社群連結，再複製到 Gmail、Outlook 或 Apple Mail。免費。',
   'seo.app.transcribe.title': 'Slop Transcribe：語音、MP3 與影片轉文字 | Slopographic',

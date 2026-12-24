@@ -80,6 +80,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.app.nodes.description': 'Knotenrechner mit benannten Formeln, die über ihre Namen verbunden sind. Ändert sich ein Wert, aktualisieren sich alle nachgelagerten Knoten. Läuft im Browser.',
   'seo.app.sorter.title': 'Slop Photo Sorter: mit Wischen die besten Fotos behalten | Slopographic',
   'seo.app.sorter.description': 'Fotos hineinziehen und einzeln durchwischen, jedes als Gefällt mir, Gefällt nicht oder mit Schlagwort markieren. Die behaltenen als ZIP laden. Ohne Upload.',
+  'seo.app.collage.title': 'Slop Collage: Fotocollagen gratis, ohne Wasserzeichen | Slopographic',
+  'seo.app.collage.description': 'Mach eine Fotocollage im Browser: 2 bis 9 Fotos in einem Raster, einem Mosaik oder frei, mit Abstand, Rahmen und Bildtexten. Als PNG, JPEG oder PDF speichern.',
   'seo.app.signature.title': 'Slop Signature: E-Mail-Signatur erstellen | Slopographic',
   'seo.app.signature.description': 'E-Mail-Signatur mit Ihren Angaben, Logo und Social-Media-Links in vier Vorlagen erstellen und dann in Gmail, Outlook oder Apple Mail einfügen. Kostenlos.',
   'seo.app.transcribe.title': 'Slop Transcribe: Sprache und Video in Text | Slopographic',

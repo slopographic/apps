@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ui.appdesc.transcribe': 'Zamień nagranie głosowe, MP3 albo dźwięk z wideo na tekst na tym urządzeniu, potem zapisz go jako tekst, Word lub napisy.',
   'ui.appdesc.recorder': 'Nagrywaj ekran, okno lub kartę, kamerę internetową lub mikrofon albo ekran z kamerą w rogu. Przytnij i zapisz jako WebM, MP4 lub GIF.',
   'ui.appdesc.sorter': 'Przeglądaj stos zdjęć po jednym: polub, nie polub lub otaguj każde, potem zachowaj najlepsze jako ZIP albo w Slop Drive.',
+  'ui.appdesc.collage': 'Twórz kolaż zdjęć: od 2 do 9 zdjęć w siatce, mozaice lub swobodnym układzie, każde przesunięte i powiększone w swojej komórce, z odstępami, obramowaniami, zaokrąglonymi rogami i podpisami, jako PNG, JPEG lub PDF do druku albo mediów społecznościowych.',
   'ui.appdesc.serials': 'Policz unikalne numery seryjne z partii zdjęć: tabelę unikalnych numerów, tabelę sum i eksport CSV, wszystko na tym urządzeniu.',
   'ui.appdesc.qr': 'Twórz kody QR dla linków, Wi-Fi, kontaktów, wydarzeń i nie tylko, w kolorze, jako SVG lub PNG, albo w seriach.',
   'ui.appdesc.colors': 'Pobieraj kolory ze zdjęcia, znajdź jego główne barwy, twórz palety i harmonie, sprawdzaj kontrast WCAG i przeliczaj HEX, RGB, HSL, OKLCH i CMYK.',
