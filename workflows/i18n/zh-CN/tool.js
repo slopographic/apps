@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'workflows.lib.delete_q': '删除“{name}”？',
   'workflows.lib.gone': '该工作流已不在此处。',
   'workflows.lib.import_file': '导入 .slopflow 文件…',
+  'workflows.lib.link_picture': '链接中的图片已略过：工作流中的图片来自本设备。',
   'workflows.lib.no_step': '此页面没有步骤 {id}。',
   'workflows.lib.none': '尚未保存任何内容。“保存”会将工作流保留在此浏览器中。',
   'workflows.lib.not_imported': '未导入',

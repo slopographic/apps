@@ -47,6 +47,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'nodes.menu.add_note': 'メモを追加',
   'nodes.menu.delete_wire': '接続線を削除',
   'nodes.menu.change_type': '種類を変更',
+  'nodes.menu.connect_to': '出力を次に接続',
+  'nodes.menu.disconnect_in': '入力の接続を解除',
   'nodes.menu.disconnect': 'すべての接続線を切り離す',
   'nodes.dlg.delete': '{name} を削除',
   'nodes.dlg.delete_this': 'このノードを削除',

@@ -106,3 +106,15 @@ test('a cancelled run stops before the next file and says Cancelled', async () =
   assert.deepEqual(res.errors.map((e) => e.message), ['Cancelled', 'Cancelled']);
   assert.deepEqual(units, ['run', 'done', 'error', 'error']);
 });
+
+test('a picture option keeps only a data: picture, so a shared link cannot make the page load from another site', async () => {
+  const { localPictures } = await import('../../workflows/js/core/compat.js');
+  const op = R.byId('watermark.apply');
+  const fromLink = { mark: 'logo', logo: 'https://tracker.example/p.gif?who=victim', opacity: 60 };
+  assert.equal(localPictures(op, fromLink), 1);
+  assert.deepEqual(fromLink, { mark: 'logo', opacity: 60 });
+  const own = { mark: 'logo', logo: 'data:image/png;base64,iVBORw0KGgo=' };
+  assert.equal(localPictures(op, own), 0);
+  assert.equal(own.logo, 'data:image/png;base64,iVBORw0KGgo=');
+  for (const bad of ['//tracker.example/p.gif', 'blob:https://x/1', 'data:text/html;base64,PGI+', 'javascript:alert(1)']) assert.equal(localPictures(op, { logo: bad }), 1, bad);
+});

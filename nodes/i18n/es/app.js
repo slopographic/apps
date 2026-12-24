@@ -48,6 +48,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'nodes.menu.add_note': 'Añadir una nota',
   'nodes.menu.delete_wire': 'Eliminar cable',
   'nodes.menu.change_type': 'Cambiar tipo',
+  'nodes.menu.connect_to': 'Conectar la salida a',
+  'nodes.menu.disconnect_in': 'Desconectar la entrada',
   'nodes.menu.disconnect': 'Desconectar todos los cables',
   'nodes.dlg.delete': 'Eliminar {name}',
   'nodes.dlg.delete_this': 'Eliminar este nodo',

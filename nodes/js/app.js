@@ -3,7 +3,7 @@
  * Classic script, last on the page. The working graph is kept on this device; a project is saved to Slop Drive. */
 (function () {
   'use strict';
-  const C = window.SlopCalc, G = C.graph, M = window.SlopNodesModel, V = window.SlopNodesView, CM = window.SlopNodesMenu;
+  const C = window.SlopCalc, G = C.graph, M = window.SlopNodesModel, V = window.SlopNodesView;
   const P = window.SlopNodesProjects, K = window.SlopCalcKeep, R = window.SlopCalcRates;
   const $ = (id) => document.getElementById(id);
   const KEY = 'slopnodes.graph', TYPES = ['value', 'formula', 'output', 'note'];
@@ -79,7 +79,8 @@
     nodeOf: (id) => node(id),
     select(kind, id) { S.sel = { kind, id }; },
     changed() { persist(); },
-    context(x, y, kind, id) { openMenu(x, y, kind, id); },
+    context(x, y, kind, id) { SlopUI.menu(menuFor(x, y, kind, id), x, y); },
+    menuFor: (x, y, kind, id) => menuFor(x, y, kind, id),
   };
 
   /** World point under the pointer (the zoom and the scroll of the stage are taken into account). */
@@ -143,29 +144,30 @@
     status(t('nodes.st.select_first'));
   }
 
-  function openMenu(x, y, kind, id) {
+  /** The context menu's items (SlopUI.menu) for the canvas at a point, a wire or a node. */
+  function menuFor(x, y, kind, id) {
     S.last = worldAt(x, y);
     if (kind === 'canvas') {
-      const items = [
-        ...TYPES.map((type) => ({ label: t(`nodes.menu.add_${type}`), act: () => addAt(type, S.last) })),
-      ];
+      const items = TYPES.map((type) => ({ label: t(`nodes.menu.add_${type}`), act: () => addAt(type, S.last) }));
       if (S.clip) items.push('-', { label: t('nodes.menu.paste'), act: () => pasteAt(S.last) });
-      return CM.open(x, y, items);
+      return items;
     }
-    if (kind === 'link') {
-      return CM.open(x, y, [{ label: t('nodes.menu.delete_wire'), act: () => { S.sel = { kind: 'link', id }; deleteSel(); } }]);
-    }
+    if (kind === 'link') return [{ label: t('nodes.menu.delete_wire'), act: () => { S.sel = { kind: 'link', id }; deleteSel(); } }];
     const n = node(id);
-    if (!n) return;
+    if (!n) return null;
     const items = [
       { label: t('ui.rename_dots'), act: () => { const b = document.querySelector('.sn-node[data-id="' + id + '"] .sn-name'); if (b) b.focus(); } },
       { label: t('nodes.menu.change_type'), sub: TYPES.map((k) => ({ label: kindName(k), disabled: k === n.type, act: () => { pushUndo(snapshot()); M.setType(S.g, id, k); changed(true); status(t(`nodes.st.now_${k}`)); } })) },
-      { label: t('ui.duplicate'), keys: 'Ctrl+D', act: () => duplicate(id) },
-      { label: t('ui.copy'), keys: 'Ctrl+C', act: () => { S.sel = { kind: 'node', id }; copySel(); } },
+      { label: t('ui.duplicate'), key: 'Ctrl+D', act: () => duplicate(id) },
+      { label: t('ui.copy'), key: 'Ctrl+C', act: () => { S.sel = { kind: 'node', id }; copySel(); } },
     ];
+    // wires without a pointer: this node's output into another node, or one of its inputs taken off
+    const others = n.type === 'note' ? [] : S.g.nodes.filter((o) => o.id !== id && o.type !== 'note'), into = S.g.links.filter((l) => l.to === id);
+    if (others.length) items.push('-', { label: t('nodes.menu.connect_to'), sub: others.map((o) => ({ label: o.name, act: () => H.connect(id, o.id) })) });
+    if (into.length) items.push({ label: t('nodes.menu.disconnect_in'), sub: into.map((l) => ({ label: (node(l.from) || { name: '?' }).name, act: () => H.detach(l.id, null) })) });
     if (S.g.links.some((l) => l.from === id || l.to === id)) items.push({ label: t('nodes.menu.disconnect'), act: () => { pushUndo(snapshot()); S.g.links = S.g.links.filter((l) => l.from !== id && l.to !== id); changed(true); status(t('nodes.st.wires_removed')); } });
-    items.push('-', { label: t('ui.delete'), keys: 'Del', act: () => deleteNode(id) });
-    CM.open(x, y, items);
+    items.push('-', { label: t('ui.delete'), key: 'Del', act: () => deleteNode(id) });
+    return items;
   }
 
   // ---- projects in Slop Drive ----

@@ -1,7 +1,8 @@
 // iCalendar (.ics) subset, RFC 5545: VEVENT with UID, DTSTAMP, DTSTART, DTEND, SUMMARY, LOCATION, DESCRIPTION, RRULE
 // (FREQ daily, weekly, monthly, yearly with UNTIL), and VALARM (a DISPLAY alarm, as minutes before). Timed events use
 // TZID (the zone name Intl understands) and no VTIMEZONE block; all-day events use VALUE=DATE. X-SLOP-COLOR and
-// X-SLOP-KIND keep the colour and kind. Import never writes anything: it returns the records and warnings for a preview.
+// X-SLOP-KIND keep the colour and kind. STATUS:CANCELLED events are left out; EXDATE and RECURRENCE-ID (a day taken
+// out of a series, or moved) are not kept, and the import says so. Import never writes anything: it returns the records and warnings for a preview.
 // Exposes window.SlopIcs. Needs tz.js and rrule.js first.
 (function (g) {
   'use strict';
@@ -11,6 +12,14 @@
   const enc = new TextEncoder();
   /** A word from the shared tables (shared/i18n/ui/<code>/calendar.js), the key without SlopI18n. */
   const tr = (key, vars) => (g.SlopI18n ? g.SlopI18n.t(key, vars) : key);
+  // Outlook's Windows zone names (CLDR windowsZones) for the zones met most; any other name Intl does not know is read in
+  // the fallback zone, with a warning
+  const WINDOWS = { 'Pacific Standard Time': 'America/Los_Angeles', 'Mountain Standard Time': 'America/Denver', 'Central Standard Time': 'America/Chicago',
+    'Eastern Standard Time': 'America/New_York', 'GMT Standard Time': 'Europe/London', 'W. Europe Standard Time': 'Europe/Berlin',
+    'Romance Standard Time': 'Europe/Paris', 'Central Europe Standard Time': 'Europe/Budapest', 'E. Europe Standard Time': 'Europe/Chisinau',
+    'FLE Standard Time': 'Europe/Kiev', 'Tokyo Standard Time': 'Asia/Tokyo', 'China Standard Time': 'Asia/Shanghai', 'India Standard Time': 'Asia/Kolkata',
+    'AUS Eastern Standard Time': 'Australia/Sydney', 'UTC': 'UTC' };
+  const zoneOf = (id) => (!id ? null : T.isZone(id) ? id : WINDOWS[id.replace(/^"|"$/g, '')] || null);
 
   const esc = (s) => String(s || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
   const unesc = (s) => s.replace(/\\n/gi, '\n').replace(/\\([,;\\])/g, '$1');
@@ -100,7 +109,7 @@
     if (!m) return null;
     const [, y, mo, d, h, mi, s, z] = m;
     if (z) return { allDay: false, ms: Date.UTC(+y, +mo - 1, +d, +h, +mi, +s), tz: fallbackZone };
-    const tz = p.params.TZID && T.isZone(p.params.TZID) ? p.params.TZID : fallbackZone;
+    const tz = zoneOf(p.params.TZID) || fallbackZone;
     return { allDay: false, ms: T.wallToUtc(+y, +mo, +d, +h, +mi, tz, +s), tz };
   }
 
@@ -157,8 +166,13 @@
     const uid = P.UID ? unesc(P.UID.value) : '';
     const title = P.SUMMARY ? unesc(P.SUMMARY.value) : tr('ui.untitled');   // in the language of the import
     const warn = (message) => warnings.push({ uid, title, message });
+    if (P.STATUS && P.STATUS.value.trim().toUpperCase() === 'CANCELLED') { warn(tr('ui.ics.cancelled')); return null; }
     const s = P.DTSTART && when(P.DTSTART, zone);
     if (!s) { warn(tr('ui.ics.no_start')); return null; }
+    if (P.DTSTART.params.TZID && !zoneOf(P.DTSTART.params.TZID)) warn(tr('ui.ics.zone_unknown', { zone: P.DTSTART.params.TZID, used: zone }));
+    // one changed or removed day of a series: not kept, so the preview says so (the series shows its usual time that day)
+    if (P['RECURRENCE-ID']) warn(tr('ui.ics.moved_one'));
+    if (P.EXDATE && P.RRULE) warn(tr('ui.ics.exdate'));
     const rec = { title, uid, color: 'blue', kind: 'event', freq: 'none', tz: zone };
     if (P['X-SLOP-COLOR'] && /^[a-z]+$/.test(P['X-SLOP-COLOR'].value)) rec.color = P['X-SLOP-COLOR'].value;
     if (P['X-SLOP-KIND'] && ['event', 'call', 'meeting'].includes(P['X-SLOP-KIND'].value)) rec.kind = P['X-SLOP-KIND'].value;

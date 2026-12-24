@@ -124,8 +124,27 @@
       expect(text.split(/\r?\n/).filter(Boolean).length).toBe(4);
       expect(text).toContain('beach');
     });
-    it('Clear empties it again', async () => {
+    it('× takes one photo out of the pile, and the focus goes to the photo in its place', async () => {
+      const first = A.set.items[0];
+      $('soGrid').children[0].querySelector('.so-x').click();
+      expect(A.set.items.length).toBe(2);
+      expect(A.set.get(first.id)).toBe(null);
+      expect(D.activeElement).toBe($('soGrid').children[0].querySelector('.so-thumb'));
+      D.activeElement.dispatchEvent(new W.KeyboardEvent('keydown', { key: 'Delete', bubbles: true, cancelable: true }));
+      expect(A.set.items.length).toBe(1);
+    });
+    it('Clear asks first when decisions would be lost; Cancel keeps them, Clear empties it again', async () => {
+      const ask = () => [...D.querySelectorAll('.sui-dlg')].find((d) => d.textContent.includes('Clear every photo?'));
+      const btn = (label) => [...ask().querySelectorAll('.sui-btn')].find((b) => b.textContent.trim() === label);
       $('soClear').click();
+      await waitFor(ask);
+      btn('Cancel').click();
+      await waitFor(() => !ask());
+      expect(A.set.items.length).toBe(1);
+      $('soClear').click();
+      await waitFor(ask);
+      btn('Clear').click();
+      await waitFor(() => A.set.items.length === 0);
       expect($('soWork').hidden).toBe(true);
       expect(W.getComputedStyle(D.querySelector('#soDrop .sd-preview')).display).toBe('flex');   // the preview is back
       expect(A.set.items.length).toBe(0);
@@ -148,7 +167,8 @@
       expect(A.set.items.map((x) => x.path).sort()).toEqual(['Trip/Day 1/a.png', 'Trip/Day 1/b.png', 'Trip/c.png', 'loose.png']);
       $('soCsv').click();
       expect(await got[got.length - 1].blob.text()).toContain('Trip/Day 1');
-      $('soClear').click();
+      $('soClear').click();   // no decisions yet: cleared at once
+      expect(A.set.items.length).toBe(0);
     });
     it('the empty page shows what it makes and how, and Try it with sample photos fills it', async () => {
       await boot();

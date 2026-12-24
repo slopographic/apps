@@ -28,6 +28,7 @@
     const customers = new Map((cu.ok ? cu.value : []).map((c) => [c.id, c.name]));
     const lists = TK.listsOf(all);
     const count = (v) => TK.forView(all, v, today).length;
+    const kept = focusKey();
     const side = [['today', tr('todo.view.today'), count('today')], ['upcoming', tr('todo.view.upcoming'), count('upcoming')], ['all', tr('todo.view.all'), count('all')]];
     $('tSide').replaceChildren(
       el('ul', { class: 'side-list', role: 'list' }, side.map(([v, label, n]) => viewButton(v, label, n))),
@@ -41,6 +42,29 @@
     $('tDone').checked = state.showDone;
     $('tSearch').value = state.text;
     $('tNote').textContent = tr('todo.app.note', { n: visible.length });
+    if (kept) refocus(kept);
+  }
+
+  /** What has the keyboard focus in the sidebar or the list, so a redraw can give it back: { view } or { id, part, index }. */
+  function focusKey() {
+    const a = document.activeElement;
+    if (!a || !a.closest) return null;
+    if (a.closest('#tSide')) return a.dataset.view ? { view: a.dataset.view } : null;
+    const rowEl = a.closest('#tList .t-row');
+    if (!rowEl) return null;
+    return { id: rowEl.dataset.id, part: a.classList.contains('t-check') ? '.t-check' : '.t-main', index: [...$('tList').querySelectorAll('.t-row')].indexOf(rowEl) };
+  }
+
+  /** Focuses the same control after a redraw; a task that left the view hands the focus to the row now in its place. */
+  function refocus(k) {
+    let to = null;
+    if (k.view) to = [...$('tSide').querySelectorAll('[data-view]')].find((b) => b.dataset.view === k.view);
+    else {
+      const rowsNow = [...$('tList').querySelectorAll('.t-row')];
+      const rowEl = rowsNow.find((r) => r.dataset.id === k.id) || rowsNow[Math.min(k.index, rowsNow.length - 1)];
+      to = rowEl ? rowEl.querySelector(k.part) : $('tAdd');
+    }
+    if (to) try { to.focus({ preventScroll: true }); } catch (e) { to.focus(); }
   }
 
   function viewButton(v, label, n) {
@@ -62,13 +86,17 @@
 
   function edit(t) { NS.editor.open({ task: t, onDone: () => render() }); }
 
-  /** Creates a task from the quick-add field, in the list being viewed (Inbox otherwise), due today in the Today view. */
+  /**
+   * Creates a task from the quick-add field, in the list being viewed (Inbox otherwise), due today in the Today view and
+   * tomorrow in the Upcoming view (a task with no date would not show there).
+   */
   async function quickAdd() {
     const input = $('tAdd');
     const title = input.value.trim();
     if (!title) return;
     const list = state.view.startsWith('list:') ? state.view.slice(5) : 'Inbox';   // i18n-ignore: the stored name of the default list
-    const due = state.view === 'today' ? T.todayIn(state.zone) : undefined;
+    const today = T.todayIn(state.zone);
+    const due = state.view === 'today' ? today : state.view === 'upcoming' ? T.addDays(today, 1) : undefined;
     const r = await TS.save({ title, list, due, done: false, priority: 'none', tags: [] });
     if (!r.ok) { UI.toast(r.message || tr('todo.toast.add_failed')); return; }
     input.value = '';

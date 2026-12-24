@@ -21,6 +21,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'workflows.lib.delete_q': 'Видалити «{name}»?',
   'workflows.lib.gone': 'Цього сценарію тут більше немає.',
   'workflows.lib.import_file': 'Імпортувати файл .slopflow…',
+  'workflows.lib.link_picture': 'Зображення з посилання пропущено: зображення в робочому процесі беруться з цього пристрою.',
   'workflows.lib.no_step': 'На цій сторінці немає кроку {id}.',
   'workflows.lib.none': 'Ще нічого не збережено. «Зберегти» зберігає сценарій у цьому браузері.',
   'workflows.lib.not_imported': 'не імпортовано',

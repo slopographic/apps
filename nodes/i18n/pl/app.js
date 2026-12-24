@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'nodes.menu.add_note': 'Dodaj notatkę',
   'nodes.menu.delete_wire': 'Usuń przewód',
   'nodes.menu.change_type': 'Zmień typ',
+  'nodes.menu.connect_to': 'Połącz wyjście z',
+  'nodes.menu.disconnect_in': 'Odłącz wejście',
   'nodes.menu.disconnect': 'Odłącz wszystkie przewody',
   'nodes.dlg.delete': 'Usuń {name}',
   'nodes.dlg.delete_this': 'Usuń ten węzeł',

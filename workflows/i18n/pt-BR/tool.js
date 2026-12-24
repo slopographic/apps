@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'workflows.lib.delete_q': 'Excluir “{name}”?',
   'workflows.lib.gone': 'Esse fluxo de trabalho não está mais aqui.',
   'workflows.lib.import_file': 'Importar um arquivo .slopflow…',
+  'workflows.lib.link_picture': 'Uma imagem de um link foi deixada de fora: as imagens de um fluxo vêm deste dispositivo.',
   'workflows.lib.no_step': 'Esta página não tem a etapa {id}.',
   'workflows.lib.none': 'Nada salvo ainda. Salvar mantém o fluxo de trabalho neste navegador.',
   'workflows.lib.not_imported': 'não foi importado',
