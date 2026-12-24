@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'cutout.act.saving_drive': 'Saving to Slop Drive',
   'cutout.act.no_workflows': 'Workflows are not available here',
   'cutout.act.remove_ask': 'Remove {what} from the queue?',
+  'cutout.act.remove_body': 'Their cut-outs and brush edits go with them. This cannot be undone.',
   'cutout.act.removing': 'Removing',
   'cutout.act.copy': 'Copy settings',
   'cutout.act.paste': 'Paste settings',
