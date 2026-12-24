@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.serials.title': 'عدّاد الأرقام التسلسلية: عدّ الأرقام الفريدة من الصور', 'seo.reg.serials.tagline': 'عدّ الأرقام التسلسلية الفريدة في دفعة من الصور. لا يُرفع أي شيء.', 'seo.mq.serials': 'عدّاد الأرقام التسلسلية',
   'seo.reg.transcribe.title': 'من الصوت إلى نص', 'seo.reg.transcribe.tagline': 'من الصوت أو MP3 أو الفيديو إلى نص، على جهازك. لا يُرفع أي شيء.', 'seo.mq.transcribe': 'من الصوت إلى نص',
   'seo.reg.recorder.title': 'مسجّل الشاشة', 'seo.reg.recorder.tagline': 'سجّل شاشتك أو كاميرتك أو ميكروفونك. لا يُرفع أي شيء.', 'seo.mq.recorder': 'مسجّل الشاشة',
+  'seo.reg.shrink.title': 'ضاغط فيديو إلى حجم مستهدف', 'seo.reg.shrink.tagline': 'صغّر فيديو ليتسع في Discord أو البريد الإلكتروني أو أي حد للحجم. لا يُرفع أي شيء.', 'seo.mq.shrink': 'ضاغط فيديو إلى حجم مستهدف',
   'seo.reg.signature.title': 'منشئ توقيع البريد الإلكتروني', 'seo.reg.signature.tagline': 'توقيع بريد لـ Gmail أو Outlook أو Apple Mail. لا يُرفع أي شيء.', 'seo.mq.signature': 'منشئ توقيع البريد الإلكتروني',
   'seo.reg.qr.title': 'مولّد رموز QR', 'seo.reg.qr.tagline': 'رموز QR للروابط وWi-Fi وجهات الاتصال وغيرها. لا يُرفع أي شيء.', 'seo.mq.qr': 'مولّد رموز QR',
   'seo.reg.colors.title': 'منتقي ألوان ومولّد لوحات وفاحص تباين', 'seo.reg.colors.tagline': 'التقط ألواناً من الصور، وأنشئ لوحات، وافحص التباين. لا يُرفع أي شيء.', 'seo.mq.colors': 'منتقي ألوان ومولّد لوحات وفاحص تباين',

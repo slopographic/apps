@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.app.transcribe.description': 'Запишіть голос або додайте файли MP3, WAV чи відео й отримайте текст на своєму пристрої за допомогою Whisper. Збережіть як текст, Word або субтитри.',
   'seo.app.recorder.title': 'Slop Recorder: безкоштовний запис екрана в браузері | Slopographic',
   'seo.app.recorder.description': 'Записуйте екран, вкладку, веб-камеру чи мікрофон або екран із веб-камерою в кутку. Обріжте запис і збережіть як WebM, MP4 або GIF. Нічого не вивантажується.',
+  'seo.app.shrink.title': 'Slop Shrink: стиснути відео до 10 МБ, безкоштовно | Slopographic',
+  'seo.app.shrink.description': 'Стисніть відео до ліміту розміру: 10 МБ для Discord, 25 МБ для пошти або свій. Безкоштовно, без завантаження, на вашому пристрої.',
   'seo.app.serials.title': 'Serial counter: підрахунок унікальних серійних номерів | Slopographic',
   'seo.app.serials.description': 'Розпізнайте серійні номери з пакета фото й порахуйте кожен унікальний номер один раз, з таблицею підсумків. Працює у браузері, нічого не вивантажується.',
   'seo.app.qr.title': 'QR SLOP: QR-коди для посилань, Wi-Fi і контактів | Slopographic',
