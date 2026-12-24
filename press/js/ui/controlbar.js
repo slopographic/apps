@@ -51,9 +51,20 @@
       reg(K.num({ unit: 'pt', cls: 'w48', title: t('press.ctl.stroke_weight_tip'), get: function () { return it.sw; }, set: function (v) { its.forEach(function (x) { x.sw = Math.max(0, v); }); H.commit(t('press.props.undo.stroke_weight')); }, min: 0, step: 0.5 })));
     if (it.type === 'rect' || it.type === 'image' || it.type === 'text') bar.append(K.field(t('press.ctl.corner'), reg(K.num({ unit: 'doc', cls: 'w48', title: t('press.ctl.corner_radius'), get: function () { return it.radius || 0; }, set: function (v) { its.forEach(function (x) { x.radius = Math.max(0, v); }); H.commit(t('press.props.undo.corner_radius')); }, min: 0 }))));
     bar.append(K.field(t('press.ctl.opacity'), reg(K.num({ unit: '%', cls: 'w48', title: t('press.ctl.opacity_tip'), get: function () { return Math.round((it.opacity == null ? 1 : it.opacity) * 100); }, set: function (v) { its.forEach(function (x) { x.opacity = U.clamp(v, 0, 100) / 100; }); H.commit(t('press.props.undo.opacity')); } }))));
+    if (its.length > 1) bar.append(sep(), arrangeButtons(its));
     if (it.type === 'text') bar.append(sep(), K.field(t('press.ctl.columns'), reg(K.num({ unit: 'raw', cls: 'w48', title: t('press.ctl.columns_tip'), get: function () { return it.cols || 1; }, set: function (v) { it.cols = U.clamp(Math.round(v), 1, 12); H.commit(t('press.props.undo.columns')); }, min: 1 }))));
     if (it.type === 'image') bar.append(sep(), K.seg(['fill', 'fit', 'center', 'stretch'].map(function (k) { return [k, t('press.ctl.fit.' + k), t('press.ctl.fit.' + k + '_tip')]; }), it.fit, function (v) { its.forEach(function (x) { x.fit = v; }); H.commit(t('press.props.undo.fitting')); UI.refreshControlBar(true); }));
     bar.append(sep(), h('span', { class: 'fl' }, t('press.ctl.wrap')), K.seg(['none', 'box', 'contour', 'jump'].map(function (k) { return [k, t('press.props.wrap.' + k), t('press.ctl.wrap.' + k + '_tip')]; }), (it.wrap || {}).type || 'none', function (v) { its.forEach(function (x) { x.wrap = U.assign({ off: 6 }, x.wrap, { type: v }); }); H.commit(t('press.props.undo.text_wrap')); UI.refreshControlBar(true); }));
+  }
+  /** Align (and Distribute and Group) for several frames: the Object menu's commands (ui/arrange.js). */
+  function arrangeButtons(its) {
+    var ICON = { left: '⇤', hcenter: '↔', right: '⇥', top: '⤒', vcenter: '↕', bottom: '⤓', h: '⋯', v: '⋮' };
+    var b = function (id, icon, key) { var el = h('button', { type: 'button', class: 'btn small', title: t(key), 'aria-label': t(key), 'data-cmd': id }, icon); el.addEventListener('click', function () { PR.actions.run(id); }); return el; };
+    var out = h('span', { class: 'cb-arrange' });
+    PR.arrange.ALIGN.forEach(function (k) { out.append(b('align.' + k, ICON[k], 'press.cmd.align_' + k)); });
+    if (its.length > 2) ['h', 'v'].forEach(function (k) { out.append(b('distribute.' + k, ICON[k], 'press.cmd.distribute_' + k)); });
+    out.append(b('object.group', t('press.ctl.group'), 'press.cmd.object_group'));
+    return out;
   }
   function idleControls(bar) {
     var d = S.doc, pre = U.presetFor(d.size.w, d.size.h);

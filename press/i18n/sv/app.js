@@ -1,6 +1,7 @@
 /* Slop Press, Swedish: the top bar, the canvas and rulers (index.html), and the app's toasts.
  * Rules: shared/i18n/APPS-HOWTO.md, shared/i18n/glossary-sv.md. */
 window.SlopI18n && window.SlopI18n.add('sv', {
+  'press.app.distribute_three': 'Markera tre ramar eller fler för att fördela',
   'press.app.main_menu': 'Huvudmeny',
   'press.app.toggle_panels': 'Visa eller dölj paneler',
   'press.app.control_bar': 'Kontrollfält',

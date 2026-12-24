@@ -75,7 +75,7 @@
       }
       f.items.push(c); out.push(c);
     });
-    return out;
+    return PR.arrange ? PR.arrange.regroup(out) : out;   // a copy of a group is a group of its own
   };
   I.arrange = function (doc, ids, how) {
     ids.forEach(function (id) {

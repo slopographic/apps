@@ -16,6 +16,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'press.menu.composer': 'Composer',
   'press.menu.arrange': 'Arrange',
   'press.menu.fitting': 'Fitting',
+  'press.menu.align': 'Align',
+  'press.menu.distribute': 'Distribute',
   'press.menu.text_wrap': 'Text Wrap',
   'press.menu.theme': 'Theme',
   'press.menu.hub_unavailable': 'Slop Hub unavailable',

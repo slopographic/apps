@@ -1,6 +1,7 @@
 /* Slop Press, English (the source of truth for the app's keys): the top bar, the canvas and rulers (index.html), and the app's toasts. Every other language copies these
  * keys into press/i18n/<code>/app.js. Rules: shared/i18n/APPS-HOWTO.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
+  'press.app.distribute_three': 'Select three frames or more to distribute',
   'press.app.main_menu': 'Main menu',
   'press.app.toggle_panels': 'Show or hide panels',
   'press.app.control_bar': 'Control bar',
