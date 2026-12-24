@@ -1,13 +1,10 @@
 {
   "ai/index.html": {"P4":1},
-  "ai/js/ui/shell.js": {"P5":1},
   "ai/js/ui/workspace.js": {"P4":1},
   "aitools/get-more.js": {"P3":1},
   "aitools/hub.js": {"P1":1},
   "code/index.html": {"P4":1},
-  "drive/js/ui/shell.js": {"P5":1},
   "drive/js/ui/viewer.js": {"P4":2},
-  "nodes/js/menu.js": {"P2":1},
   "pdf/js/editor/obj-bar.js": {"P2":1},
   "pdf/js/find/replace-ui.js": {"P3":1},
   "pdf/js/tools/layers-panel.js": {"P4":1},
