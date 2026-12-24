@@ -51,6 +51,7 @@
       const U = win().SlopUI, real = U.download, got = [];
       U.download = (blob, name) => got.push([blob, name]);
       try {
+        await waitFor(() => !doc().getElementById('dl').disabled, { timeout: 60000 });   // the photo from the first test is done
         doc().getElementById('dl').click();
         await waitFor(() => got.length === 1, { timeout: 10000 });
         win().SlopAITools.download('notes.txt', 'hello');
@@ -60,7 +61,7 @@
       expect(got[0][0].type).toBe('image/png');
       expect(got[1][1]).toBe('notes.txt');
       expect(await got[1][0].text()).toBe('hello');
-    }, { timeout: 30000 });
+    }, { timeout: 90000 });
     it('Stop ends the run and leaves the photo as it was', async () => {
       await load(2048, 1536);
       const b = doc().getElementById('run');
