@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.appdesc.transcribe': 'Gör en röstinspelning, en MP3 eller ljudet i en video till text på den här enheten, och spara som text, Word eller undertexter.',
   'ui.appdesc.recorder': 'Spela in skärmen, ett fönster eller en flik, webbkameran eller mikrofonen, eller skärmen med webbkameran i ett hörn. Trimma och spara som WebM, MP4 eller GIF.',
   'ui.appdesc.sorter': 'Svep genom en hög bilder en i taget: gilla, ogilla eller tagga varje bild och behåll de bästa som ZIP eller i Slop Drive.',
+  'ui.appdesc.collage': 'Gör ett fotocollage: 2 till 9 foton i ett rutnät, en mosaik eller fritt, vart och ett flyttat och zoomat i sin ruta, med avstånd, kanter, rundade hörn och bildtexter, som PNG, JPEG eller PDF för utskrift eller sociala medier.',
   'ui.appdesc.serials': 'Räkna unika serienummer i en mängd bilder: en tabell med unika serienummer, en tabell med summor och CSV-export, allt på den här enheten.',
   'ui.appdesc.qr': 'Skapa QR-koder för länkar, wifi, kontakter, händelser och mer, i färg, som SVG eller PNG, eller många på en gång.',
   'ui.appdesc.colors': 'Plocka färger ur en bild, hitta dess huvudfärger, skapa paletter och harmonier, kontrollera WCAG-kontrast och konvertera HEX, RGB, HSL, OKLCH och CMYK.',

@@ -451,6 +451,11 @@ Covers: code/i18n/zh-CN/tour.js
 Covers: code/i18n/zh-TW/app.js
 Covers: code/i18n/zh-TW/search.js
 Covers: code/i18n/zh-TW/tour.js
+Covers: collage/i18n/en/app.js
+Covers: collage/i18n/en/panel.js
+Covers: collage/i18n/index.js
+Covers: collage/i18n/sv/app.js
+Covers: collage/i18n/sv/panel.js
 Covers: colors/i18n/ar/app.js
 Covers: colors/i18n/ar/panel.js
 Covers: colors/i18n/ar/wheel.js
@@ -4504,6 +4509,7 @@ Covers: shared/seo/i18n/en/reg-b.js
 Covers: shared/seo/i18n/en/task-business-2.js
 Covers: shared/seo/i18n/en/task-business-3.js
 Covers: shared/seo/i18n/en/task-business.js
+Covers: shared/seo/i18n/en/task-collage.js
 Covers: shared/seo/i18n/en/task-colors.js
 Covers: shared/seo/i18n/en/task-compare.js
 Covers: shared/seo/i18n/en/task-creative-2.js
@@ -5245,6 +5251,7 @@ Covers: shared/seo/i18n/sv/reg-b.js
 Covers: shared/seo/i18n/sv/task-business-2.js
 Covers: shared/seo/i18n/sv/task-business-3.js
 Covers: shared/seo/i18n/sv/task-business.js
+Covers: shared/seo/i18n/sv/task-collage.js
 Covers: shared/seo/i18n/sv/task-colors.js
 Covers: shared/seo/i18n/sv/task-compare.js
 Covers: shared/seo/i18n/sv/task-creative-2.js

@@ -53,6 +53,7 @@
     signature: ['email signature', 'signature generator', 'gmail signature', 'outlook signature', 'apple mail signature', 'html signature', 'business signature', 'email footer'],
     transcribe: ['transcribe', 'transcription', 'speech to text', 'voice to text', 'audio to text', 'mp3 to text', 'dictation', 'subtitles', 'srt', 'meeting notes'],
     recorder: ['screen recorder', 'record screen', 'screen capture', 'webcam recorder', 'voice recorder', 'loom', 'screencast', 'record tab'],
+    collage: ['collage', 'photo collage', 'collage maker', 'photo grid', 'picture collage', 'instagram collage', 'photo montage', 'mosaic', 'print collage', 'canva'],
     sorter: ['photo sorter', 'image sorter', 'swipe photos', 'tinder for photos', 'cull photos', 'keep or delete', 'pick best photos', 'tag photos'],
     serials: ['serial', 'serial number', 'cisco', 'inventory', 'count', 'photos', 'ocr', 'asset', 'label', 'quantity'],
     qr: ['qr', 'qr code', 'barcode', 'wifi', 'wi-fi', 'vcard', 'link code', 'generate'],

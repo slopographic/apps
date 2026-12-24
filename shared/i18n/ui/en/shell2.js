@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.appdesc.transcribe': 'Turn a voice recording, an MP3 or the sound of a video into text on this device, then save it as text, Word or subtitles.',
   'ui.appdesc.recorder': 'Record your screen, a window or tab, your webcam or microphone, or the screen with the webcam in a corner. Trim it and save as WebM, MP4 or GIF.',
   'ui.appdesc.sorter': 'Swipe through a pile of photos one at a time: like, dislike or tag each one, then keep the best as a ZIP or in Slop Drive.',
+  'ui.appdesc.collage': 'Make a photo collage: 2 to 9 photos in a grid, a mosaic or freeform, each moved and zoomed in its cell, with spacing, borders, rounded corners and captions, as a PNG, JPEG or PDF for print or social.',
   'ui.appdesc.serials': 'Count unique serial numbers from a batch of photos: a table of unique serials, a table of totals and a CSV export, all on this device.',
   'ui.appdesc.qr': 'Make QR codes for links, Wi-Fi, contacts, events and more, in colour, as SVG or PNG, or in batches.',
   'ui.appdesc.colors': 'Pick colours from a picture, find its main colours, make palettes and harmonies, check WCAG contrast and convert HEX, RGB, HSL, OKLCH and CMYK.',
