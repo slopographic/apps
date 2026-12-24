@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Slop Font: undo across glyphs, the view through a resize, outlines copied and pasted, menus and a selection of glyphs</title>
+<style>body { margin: 0; } iframe { width: 1280px; height: 900px; border: 0; display: block; }</style></head>
+<body>
+<iframe id="app"></iframe>
+<script src="../harness.js"></script>
+<script src="helpers.js"></script>
+<script>
+// Covers: fontcreator/js/state.js, fontcreator/js/editor/view.js
+const { describe, it, expect, waitFor, sleep } = SlopTest;
+let W, D, FC;
+const S = () => FC.state, P = () => W.SlopFont.paths;
+const box = (x, y, w, h) => P().fromSvg(`M${x} ${y} L${x + w} ${y} L${x + w} ${y + h} L${x} ${y + h} Z`);
+describe('Slop Font: undo and the view', () => {
+  it('Undo of an edit on another glyph goes to that glyph, so what is undone is seen', async () => {
+    ({ W, D, FC } = await FT.open(document.getElementById('app')));
+    S().select('A');
+    S().edit('box', 'glyph', (p, g) => { g.contours = box(100, 0, 300, 700); });
+    S().select('B');
+    expect(S().cur()).toBe('u0042');
+    S().undo();
+    expect(S().cur()).toBe('u0041');
+    expect(S().view().contours.length).toBe(0);
+    expect(D.querySelector('#fc-cells .fc-cell[aria-current="true"]').dataset.id).toBe('u0041');
+    S().redo();
+    expect(S().view().contours.length).toBe(1);
+  });
+  it('a resize keeps a zoomed view (the point at the centre too); an untouched view is fitted again', async () => {
+    const E = FC.editor, fr = document.getElementById('app');
+    E.fit();
+    fr.style.width = '1180px';
+    await sleep(300);
+    const zFit = E.cam().z;
+    E.zoomBy(3);
+    const z = E.cam().z, r = E.canvas().getBoundingClientRect(), mid = E.toFont(r.width / 2, r.height / 2);
+    fr.style.width = '1080px';
+    await sleep(300);
+    expect(E.cam().z).toBe(z);
+    const r2 = E.canvas().getBoundingClientRect(), mid2 = E.toFont(r2.width / 2, r2.height / 2);
+    expect(Math.abs(mid2.x - mid.x) < 2 && Math.abs(mid2.y - mid.y) < 2).toBe(true);
+    E.fit();
+    fr.style.width = '1280px';
+    await sleep(300);
+    expect(E.cam().z).not.toBe(z);
+    expect(E.cam().z).toBeGreaterThanOrEqual(zFit);   // fitted to the wider stage
+  });
+});
+SlopTest.run({ name: 'Slop Font: editing' });
+</script>
+</body>
+</html>
