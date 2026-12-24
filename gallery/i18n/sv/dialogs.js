@@ -32,6 +32,9 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'gallery.act.restore_failed_body': '{error} Inget ändrades.',
   'gallery.act.nothing_sort': 'Inget att sortera här.',
   'gallery.act.backup_saved': 'Säkerhetskopian sparades ({kb} kB)',
+  'gallery.act.backup_making': 'Gör säkerhetskopian…',
+  'gallery.act.backup_failed': 'Säkerhetskopieringen misslyckades',
+  'gallery.act.backup_missing': 'Originalet till {name} saknas i biblioteket, så det kan inte säkerhetskopieras.',
 
   'gallery.album.new_title': 'Nytt album',
   'gallery.album.name': 'Albumnamn',

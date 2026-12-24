@@ -32,6 +32,9 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'gallery.act.restore_failed_body': '{error} Nothing was changed.',
   'gallery.act.nothing_sort': 'Nothing to sort here.',
   'gallery.act.backup_saved': 'Backup saved ({kb} KB)',
+  'gallery.act.backup_making': 'Making the backup…',
+  'gallery.act.backup_failed': 'Backup failed',
+  'gallery.act.backup_missing': 'The original of {name} is missing from this library, so it cannot be backed up.',
 
   'gallery.album.new_title': 'New album',
   'gallery.album.name': 'Album name',

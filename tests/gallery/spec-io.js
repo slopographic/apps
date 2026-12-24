@@ -95,5 +95,15 @@
       expect(G.zip.crc32(s)).toBe(T.crc32Ref(s));
       expect(G.zip.crc32(new TextEncoder().encode('123456789'))).toBe(0xcbf43926);
     });
+    it('a Blob larger than one read slice goes in whole, with the CRC of all its bytes', async () => {
+      const u8 = new Uint8Array((4 << 20) + 1000);
+      for (let i = 0; i < u8.length; i++) u8[i] = (i * 31) & 255;
+      const blob = await G.zip.write([{ name: 'big.bin', data: new Blob([u8]) }]);
+      const dv = new DataView(await blob.slice(0, 30).arrayBuffer());
+      expect(dv.getUint32(14, true)).toBe(G.zip.crc32(u8));
+      expect(dv.getUint32(18, true)).toBe(u8.length);
+      const back = G.zip.read(await blob.arrayBuffer()); // the reader checks the CRC too
+      expect(back[0].bytes.length).toBe(u8.length);
+    });
   });
 })();

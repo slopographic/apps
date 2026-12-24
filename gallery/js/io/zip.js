@@ -14,10 +14,14 @@
     for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
     return t;
   })();
+  const step = (c, bytes) => { for (let i = 0; i < bytes.length; i++) c = TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8); return c; };
   /** CRC-32 (the zip/PNG polynomial) of a Uint8Array. */
-  function crc32(bytes) {
+  function crc32(bytes) { return (step(0xffffffff, bytes) ^ 0xffffffff) >>> 0; }
+  const CHUNK = 4 << 20;
+  /** CRC-32 of a Blob, read a slice at a time: a large photo is never held in memory whole, and the page stays live. */
+  async function crcBlob(blob) {
     let c = 0xffffffff;
-    for (let i = 0; i < bytes.length; i++) c = TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+    for (let at = 0; at < blob.size; at += CHUNK) c = step(c, new Uint8Array(await blob.slice(at, at + CHUNK).arrayBuffer()));
     return (c ^ 0xffffffff) >>> 0;
   }
   /** DOS date and time for a Date (zip stores local time in two 16-bit words). */
@@ -33,7 +37,8 @@
     throw new Error('zip: unsupported data');
   }
 
-  /** Builds a zip Blob from entries. Names are UTF-8 (flag bit 11). */
+  /** Builds a zip Blob from entries. Names are UTF-8 (flag bit 11). A Blob entry goes into the zip as the Blob itself,
+   *  so the backup of a large library is not copied into memory first. */
   async function write(entries) {
     if (entries.length > MAX_ENTRIES) throw new Error('zip: too many entries');
     const enc = new TextEncoder();
@@ -41,22 +46,23 @@
     const parts = [], central = [];
     let offset = 0;
     for (const e of entries) {
-      const name = enc.encode(e.name), bytes = await toBytes(e.data);
-      if (bytes.length > MAX_SIZE || offset > MAX_SIZE) throw new Error('zip: archive too large (ZIP64 is not supported)');
-      const crc = crc32(bytes);
+      const name = enc.encode(e.name), bytes = e.data instanceof Blob ? e.data : await toBytes(e.data);
+      const size = bytes instanceof Blob ? bytes.size : bytes.length;
+      if (size > MAX_SIZE || offset > MAX_SIZE) throw new Error('zip: archive too large (ZIP64 is not supported)');
+      const crc = bytes instanceof Blob ? await crcBlob(bytes) : crc32(bytes);
       const head = new DataView(new ArrayBuffer(30));
       head.setUint32(0, SIG_LOCAL, true); head.setUint16(4, 20, true); head.setUint16(6, 0x0800, true);
       head.setUint16(8, 0, true); head.setUint16(10, time, true); head.setUint16(12, date, true);
-      head.setUint32(14, crc, true); head.setUint32(18, bytes.length, true); head.setUint32(22, bytes.length, true);
+      head.setUint32(14, crc, true); head.setUint32(18, size, true); head.setUint32(22, size, true);
       head.setUint16(26, name.length, true); head.setUint16(28, 0, true);
       const cen = new DataView(new ArrayBuffer(46));
       cen.setUint32(0, SIG_CENTRAL, true); cen.setUint16(4, 20, true); cen.setUint16(6, 20, true); cen.setUint16(8, 0x0800, true);
       cen.setUint16(10, 0, true); cen.setUint16(12, time, true); cen.setUint16(14, date, true);
-      cen.setUint32(16, crc, true); cen.setUint32(20, bytes.length, true); cen.setUint32(24, bytes.length, true);
+      cen.setUint32(16, crc, true); cen.setUint32(20, size, true); cen.setUint32(24, size, true);
       cen.setUint16(28, name.length, true); cen.setUint32(42, offset, true);
       central.push(new Uint8Array(cen.buffer), name);
       parts.push(new Uint8Array(head.buffer), name, bytes);
-      offset += 30 + name.length + bytes.length;
+      offset += 30 + name.length + size;
     }
     const cenStart = offset;
     let cenSize = 0;
