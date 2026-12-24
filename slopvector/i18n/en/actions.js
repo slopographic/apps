@@ -95,4 +95,5 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'vector.act.type_on_path': 'Put on Path',
   'vector.act.type_release_path': 'Release from Path',
   'vector.act.type_path_start': 'Start on the Path…',
+  'vector.act.object_trace': 'Image Trace…',
 });

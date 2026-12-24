@@ -94,4 +94,5 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'vector.act.type_on_path': 'Placera längs bana',
   'vector.act.type_release_path': 'Lösgör från bana',
   'vector.act.type_path_start': 'Start på banan…',
+  'vector.act.object_trace': 'Bildspårning…',
 });

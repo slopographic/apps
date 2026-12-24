@@ -124,3 +124,26 @@ foreignObject, on* handlers, javascript: or links other than #ids and data: pict
 Slop Drive through `shared/commands/sources.js` and/or a download), `undo`. Results give the bounding box and warn when it runs
 past the artboard; `fit: true` shrinks and moves it inside. No headless operation: the writers read the app's own state
 (`SV.state.doc`), so they need the app's page. Test: `tests/slopvector/ai-commands.test.html`.
+
+## Text on a path (`js/core/textpath.js`)
+- **Model:** a text object with `o.onPath = { subs, offset }`: its own copy of the path, in the text's local coordinates
+  relative to `o.x, o.y` (moving the text moves the path; `o.m` turns and scales both), and where it starts (0–100 % of
+  the path's length). Its lines are drawn as one line; the alignment is the anchor at the start point.
+- **Type ▸ Put on Path** (a text and one shape or path selected: the shape becomes the text's path), **Start on the
+  Path…** (the offset), **Release from Path** (the text back on a line and the path kept as an unpainted curve).
+- **SVG** (`core/svgout.js`): `<path id>` in defs and a `<textPath href startOffset>`. **PDF** (`io/pdf.js`): no text
+  on a path there, so each glyph is placed and turned along the flattened path (`SV.textPath.glyphs`).
+- **Limits:** no drag handle for the start yet (the dialog sets it); in-place editing edits the string on a straight
+  line; bounds are the path's box widened by the ascent.
+
+## Rendering (`js/core/render.js`)
+- A frame writes only the objects whose data changed: each top-level object keeps its element under a key (its JSON
+  plus the outline view, the text being edited and `SV.renderGen`, which `clearTextCache` and `resetRenderCache` bump).
+
+## Image Trace (`js/io/trace.js`, `js/ui/trace-dialog.js`, uses `shared/trace/`)
+- **Object ▸ Image Trace…** (and the picture's right-click menu, Ctrl+K) on one placed picture: presets Logo, Line art,
+  Icon, Photo (SlopTrace.PRESETS, as Slop Trace has them), colours, detail, smoothing, specks, Replace the picture, a
+  live preview. Trace adds one group of even-odd paths above the picture (or in its place), one undo step.
+- The tracer's eight files sit in `<template id="svTraceParts">` and load on first use (inline in the offline copy);
+  the picture is read at its size (at most 3200 px long) and traced in SlopTrace's worker.
+- Tests: `tests/slopvector/trace.test.html` (a disc's area within 2 %, the dialog's group, undo).

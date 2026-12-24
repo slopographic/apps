@@ -98,6 +98,7 @@
   act('object.hide', ['mod+3'], function () { C.hideSel(); }, { enabled: hasSel });
   act('object.showAll', ['mod+alt+3'], function () { C.showAll(); });
   act('object.expand', [], function () { C.expand(); }, { enabled: hasSel });
+  act('object.trace', [], function () { UI.traceDialog(); }, { enabled: function () { return !!SV.trace.target(); } });   // ui/trace-dialog.js, io/trace.js
   act('compound.make', ['mod+8'], function () { C.makeCompound(); }, { enabled: hasSel });
   act('compound.release', ['mod+alt+shift+8'], function () { C.releaseCompound(); }, { enabled: hasSel });
   act('clip.make', ['mod+7'], function () { C.makeClip(); }, { enabled: function () { return C.canMakeClip(); } });

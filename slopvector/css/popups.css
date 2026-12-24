@@ -23,3 +23,8 @@ kbd { font-family: var(--mono); font-size: 10.5px; background: var(--bg-input); 
 .pk-foot { display: flex; gap: 6px; align-items: center; }
 
 .noscript { position: fixed; inset: 0; display: grid; place-items: center; background: var(--ink); color: var(--bone); margin: 0; }
+/* Object ▸ Image Trace…: the preview of the trace (js/ui/trace-dialog.js) on a light check so a white shape shows */
+.sv-trace-preview { display: grid; place-items: center; min-height: 140px; max-height: 260px; margin-top: 10px; border-radius: 8px; overflow: hidden;
+  background: repeating-conic-gradient(#e8e8e8 0% 25%, #ffffff 0% 50%) 0 0 / 16px 16px; }
+.sv-trace-preview img { display: block; max-width: 100%; max-height: 260px; }
+.sv-trace-note { min-height: 1.4em; }
