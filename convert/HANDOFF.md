@@ -68,7 +68,10 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
 - The flow picture's target tile opens the bulk bar's menu when rows are selected, else the first file's menu.
 - Convert runs one group per conversion in use (`groupsFor`, `run.js runGroups`, each file with its own option values).
 - `available()` on a catalog entry hides a conversion this browser cannot do (To AVIF where the canvas cannot write AVIF).
-- Files: `mount-tool.js`, `tool.js`, `tool-chain.js`, `outputs.js`, `markup.js`, `targets.js`, `file-row.js`, `file-opts.js`, `bulk.js`, `list-view.js`, `focus.js`, `chain-row.js`, `chain-opts.js` (routes: see below).
+- **Right-click and keys** (`list-keys.js`): a card's menu (SlopCtx: Convert to…, Convert, Options, Remove, Select all; on a
+  selected card it acts on the selection) and SlopCmd commands Delete (remove the selected), Ctrl+A in the list (select all) and
+  Ctrl+Enter (Convert). Only the page's own tool takes the keys. Test: `tests/convert/list-keys.test.html`.
+- Files: `mount-tool.js`, `tool.js`, `tool-chain.js`, `list-keys.js`, `outputs.js`, `markup.js`, `targets.js`, `file-row.js`, `file-opts.js`, `bulk.js`, `list-view.js`, `focus.js`, `chain-row.js`, `chain-opts.js` (routes: see below).
   Tests: `tests/convert/cards.test.html` (strip, card options, 390 px light), `per-file.test.html`, `mount.test.html` (two tools,
   one dialog-sized), `tests/shared/menubutton.test.html`.
 
@@ -76,7 +79,7 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
 
 | Converter | Input | Output | Limits |
 |---|---|---|---|
-| To PNG | JPG, WebP, BMP, GIF (first frame), SVG | PNG, optional size | GIF: first frame only. SVG is drawn at the chosen size. |
+| To PNG | JPG, WebP, BMP, GIF (first frame), SVG | PNG, optional size | GIF: first frame only; the still image formats say so in the status line when a GIF has more frames (`anim.js stillInfo`). SVG is drawn at the chosen size. |
 | To JPG | PNG, WebP, BMP, GIF, SVG | JPG, quality, size, background | Transparent areas take the background colour. |
 | To WebP | PNG, JPG, BMP, GIF, SVG | WebP, quality, size | Needs a browser that can write WebP (Safari may not). |
 | To BMP | PNG, JPG, WebP, GIF, SVG | 24-bit BMP, size, background | No transparency; files are large. |
@@ -112,6 +115,8 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
 | To AVIF (`core/media-more.js`) | PNG, JPG, WebP, BMP, GIF, SVG, ICO | AVIF, size, quality | Offered only where the canvas writes AVIF (`available`); Chromium and Firefox do not today, so it is usually hidden. |
 | To OGG / Opus / FLAC / M4A (`media-more.js`) | MP4, WebM, MOV, M4A, MP3, WAV, OGG, FLAC | Vorbis, Opus (48 kHz), FLAC, AAC; bitrate | ffmpeg.wasm (`engine: 'ffmpeg'`, its notice). Tags copied. Opus uses ffmpeg's own encoder: libopus in this core crashes the page. |
 | GIF to MP4 (`media-more.js`) | GIF | H.264 MP4, quality | ffmpeg.wasm. An odd size is made even; no transparency. |
+| Animated GIF to animated WebP (`anim.js`) | GIF | animated WebP, quality | ffmpeg.wasm; every frame and its timing, looping. Animated WebP as input (to GIF or MP4) is not offered yet: ffmpeg's WebP decoder reads no animation, and ImageDecoder is missing in Safari 16.4. |
+| Compress video (`media-compress.js`) | MP4, WebM, MOV | H.264/AAC MP4: a target size in MB, a share of the original or a CRF; largest height; sound bitrate or none | ffmpeg.wasm. The bitrate comes from the length (a `<video>` element, else ffmpeg's Duration line, `probeLog`); a result over the target is made once more lower, and the status line says the size reached. To MP4 and To MOV copy the streams at the default quality 23 and encode again when it is moved. |
 | Spreadsheet to CSV / JSON, ODS to XLSX, JSON to XLSX (`core/data-more.js`, `sheet-json.js`) | XLSX, ODS / JSON | CSV (first or every sheet, separator, UTF-8 mark), JSON (objects or arrays, a key per sheet), XLSX | Read by `shared/sheets/read.js`, written by `shared/sheets/write.js` (the Slop Tables reader and writer). Old .xls is refused with what to do (kind `xls`, no conversion). Formulas: the saved values. |
 | JSON to YAML / TOML / XML, YAML / TOML to JSON, Format JSON (`core/structured.js`) | JSON, YAML, TOML | text | js-yaml 4.1.1 (`vendor/js-yaml`, MIT) and smol-toml 1.9.0 (`vendor/smol-toml`, BSD-3-Clause), loaded on first use. JSON mistakes are reported with line and column. TOML has no null: nulls are left out and counted. |
 | SRT to VTT, VTT to SRT, Shift subtitle timing (`core/subtitles.js`) | SRT, VTT (also detected inside .txt) | text, shift in seconds | NOTE, STYLE and REGION blocks are dropped; VTT cue settings are kept in VTT, dropped in SRT. |

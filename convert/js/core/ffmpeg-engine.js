@@ -6,6 +6,7 @@
  * Used by File convert's video and audio conversions and by the watermark's video renderer (shared/watermark/apply-video.js).
  *   convertVideo(file, { name, args, output, fallback, inputs, progress, signal })   inputs: more files for ffmpeg
  *       ([{ name, data }], such as an overlay picture); progress(0..1); signal: an AbortSignal that stops the engine
+ *   probeLog(file, { signal })   ffmpeg's reading of the file (its log: the Duration line and the streams), nothing made
  *   firstUseGate()   the engine's first-download notice (once per browser; cancelling asks again next time) */
 
 import '../../../shared/cdn/assets.js';   // window.SlopCdn: where the cdn files are served from, and the checked download
@@ -70,7 +71,7 @@ async function attempt(inputName, data, args, outputName, o = {}) {
   ff.on('progress', onProgress);
   try {
     const code = await ff.exec(args);
-    if (code !== 0) return { ok: false, log: logTail.slice(-12).join('\n') };
+    if (code !== 0) return { ok: false, log: logTail.slice(-12).join('\n'), all: logTail.join('\n') };
     const out = await ff.readFile(outputName);
     return { ok: true, bytes: out instanceof Uint8Array ? out : new TextEncoder().encode(String(out)) };
   } finally {
@@ -120,6 +121,14 @@ export async function convertVideo(file, { name, args, output, fallback, inputs,
   if (!r.ok && fallback) r = await job(inName, data, fallback(inName, outName), outName, o);
   if (!r.ok) throw new Error(tr('convert.ff.failed', { why: lastLine(r.log) }));
   return { name: name + '.' + output, blob: new Blob([r.bytes], { type: MIME[output] || 'application/octet-stream' }) };
+}
+
+/** ffmpeg's reading of a file: a run with an input and no output, which ends with an error after the header is read. */
+export async function probeLog(file, { signal } = {}) {
+  if (file.size > MAX_INPUT_BYTES) throw new Error(tr('convert.ff.too_big'));
+  const inName = 'input' + extOf(file.name);
+  const r = await job(inName, new Uint8Array(await file.arrayBuffer()), ['-hide_banner', '-i', inName], 'probe.none', { signal });
+  return r.all || r.log || '';
 }
 
 const MIME = { mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', gif: 'image/gif', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', ogg: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', m4a: 'audio/mp4' };

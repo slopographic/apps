@@ -24,7 +24,7 @@ import { THREED } from './threed.js';
 import { RAW } from './raw.js';
 import { HEIC } from './heic.js';
 import { DATA_MORE } from './data-more.js';
-import { MEDIA_MORE } from './media-more.js';
+import { MEDIA_MORE } from './media-more.js'; import { MEDIA_COMPRESS } from './media-compress.js'; import { ANIM, stillInfo } from './anim.js';
 import { DOC_OUT } from './doc-out.js';
 import { OFFICE } from './office.js';
 import { PDF_EXTRA } from './pdf-extra.js';
@@ -51,7 +51,8 @@ function imageTo(to) {
   return async (files, o) => {
     const f = files[0];
     const r = await convertImage(f.file, { kind: f.kind, to, width: o.width, height: o.height, quality: (o.quality ?? 90) / 100, background: o.background, icoSize: o.icoSize });
-    return [{ name: `${base(f.name)}.${r.ext}`, blob: r.blob }];
+    const info = f.kind === 'gif' ? await stillInfo(f.file, f.name) : '';   // an animated GIF keeps its first frame: said
+    return Object.assign([{ name: `${base(f.name)}.${r.ext}`, blob: r.blob }], info ? { info } : {});
   };
 }
 const AUDIO_IN = ['mp4', 'webm', 'mov', 'm4a', 'mp3', 'wav', 'ogg', 'flac'];
@@ -68,27 +69,22 @@ function audioTo(to) {
   };
 }
 const VIDEO_IN = ['mp4', 'webm', 'mov'];
-const CRF = { key: 'crf', type: 'range', get label() { return tr('convert.opt.quality_lower_is_better'); }, min: 18, max: 40, value: 23 };
+const CRF = { key: 'crf', type: 'range', get label() { return tr('convert.opt.quality_lower_is_better'); }, min: 18, max: 40, value: 23, get hint() { return tr('convert.opt.crf_copy_hint'); } };
 const TIME = { key: 'time', type: 'number', get label() { return tr('convert.opt.time_seconds'); }, min: 0, max: 36000, value: 1, get hint() { return tr('convert.opt.time_seconds_hint'); } };
 const GIF_WIDTH = { key: 'width', type: 'number', get label() { return tr('convert.opt.width_px'); }, min: 16, max: 1920, value: 480, get hint() { return tr('convert.opt.width_px_hint2'); } };
 const GIF_FPS = { key: 'fps', type: 'number', get label() { return tr('convert.opt.frames_per_second'); }, min: 1, max: 30, value: 10 };
-/** Video conversions with ffmpeg.wasm. Where the codecs already fit the new container, the streams are copied (no quality loss).
+/** Video conversions with ffmpeg.wasm. Where the codecs already fit the new container, the streams are copied (no quality loss),
+ *  unless the quality (CRF) is moved off its default 23: then MP4 and MOV are encoded again at that quality.
  *  Their catalog entries say engine: 'ffmpeg', so the page asks before the engine's first download, and only then. */
 function videoTo(to) {
   return async (files, o, ctx = {}) => {   // ctx: { signal, progress } from the run (Cancel, the bar)
     const f = files[0];
     const base_ = base(f.name);
     const q = Number(o.crf ?? 23), live = { progress: ctx.progress, signal: ctx.signal };
-    if (to === 'mp4') return [await convertVideo(f.file, {
-      ...live, name: base_, output: 'mp4',
-      args: (i, out) => ['-i', i, '-c', 'copy', '-movflags', '+faststart', out],
-      fallback: (i, out) => ['-i', i, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(q), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out],
-    })];
-    if (to === 'mov') return [await convertVideo(f.file, {
-      ...live, name: base_, output: 'mov',
-      args: (i, out) => ['-i', i, '-c', 'copy', '-f', 'mov', out],
-      fallback: (i, out) => ['-i', i, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(q), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-f', 'mov', out],
-    })];
+    const enc = (tail) => (i, out) => ['-i', i, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(q), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', ...tail, out];
+    const copyOr = (copy, tail) => (q === 23 ? { args: copy, fallback: enc(tail) } : { args: enc(tail) });   // a quality chosen: encode
+    if (to === 'mp4') return [await convertVideo(f.file, { ...live, name: base_, output: 'mp4', ...copyOr((i, out) => ['-i', i, '-c', 'copy', '-movflags', '+faststart', out], ['-movflags', '+faststart']) })];
+    if (to === 'mov') return [await convertVideo(f.file, { ...live, name: base_, output: 'mov', ...copyOr((i, out) => ['-i', i, '-c', 'copy', '-f', 'mov', out], ['-f', 'mov']) })];
     if (to === 'webm') return [await convertVideo(f.file, {
       ...live, name: base_, output: 'webm',
       args: (i, out) => ['-i', i, '-c:v', 'libvpx', '-b:v', '1M', '-c:a', 'libvorbis', '-b:a', '96k', out],
@@ -255,6 +251,8 @@ export const CONVERSIONS = [
   ...RAW,   // camera RAW photos (core/raw.js)
   ...HEIC,   // HEIC and HEIF photos (core/heic.js)
   ...MEDIA_MORE,   // OGG, Opus, FLAC, M4A, GIF to MP4, AVIF (core/media-more.js)
+  ...ANIM,   // an animated GIF as an animated WebP (core/anim.js)
+  ...MEDIA_COMPRESS,   // Compress a video: a target size in MB, a share of the original or a quality (core/media-compress.js)
   ...THREED,   // 3D models (core/threed.js)
   ...PDF_EXTRA,   // PDF to text, HTML to a picture PDF (core/pdf-extra.js)
   ...PDF_LOCK,   // Protect PDF with a password, Remove PDF password (core/pdf-lock.js, shared/pdf-crypto)
