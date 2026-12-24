@@ -45,6 +45,18 @@
       } finally { await SlopHub.remove(id); }
     }, { timeout: 60000 });
 
+    it('an edit marks the scene unsaved for SlopGuard, and Download clears it', async () => {
+      await openApp();
+      await waitFor(() => app().SlopGuard);
+      expect(app().SlopGuard.hasUnsaved()).toBe(false);
+      app().Slop3D.actions.add('cube');
+      expect(app().SlopGuard.hasUnsaved()).toBe(true);
+      app().Slop3D.files.downloadScene();
+      expect(app().SlopGuard.hasUnsaved()).toBe(false);
+      app().Slop3D.actions.undo();
+      expect(app().SlopGuard.hasUnsaved()).toBe(true);
+    }, { timeout: 60000 });
+
     it('refuses a broken .s3d record without crashing', async () => {
       const id = await SlopHub.put(new Blob(['{"format":"slop-3d","version":1,"nodes":"oops"}'], { type: 'application/x-slop-3d' }), { name: 'broken.s3d', from: 'test' });
       try {

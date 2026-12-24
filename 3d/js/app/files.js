@@ -15,6 +15,7 @@
   const t = S.t;
   const hub = () => window.SlopHub || null;
   const guard = () => { if (window.SlopGuard) SlopGuard.setUnsaved('3d', s.file.dirty); };
+  st.on('doc', guard);   // every edit, undo and redo marks the scene unsaved (the page then asks before closing)
   const baseName = (n) => (String(n || 'Untitled').replace(/\.[^.]+$/, '') || 'Untitled');
   const extOf = (n) => (String(n || '').split('.').pop() || '').toLowerCase();
 
