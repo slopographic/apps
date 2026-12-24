@@ -1,5 +1,6 @@
 /* SlopLabel output tests: stocks, history, scene, ZPL snapshot and round trip, EPL/TSPL, PDF structure,
- * @page CSS, project files, form-link hashing and the offline builder's escaping. */
+ * @page CSS, project files, form-link hashing and the offline builder's escaping.
+ * Covers: label/js/barcode/code128.js, label/js/barcode/symbols.js, label/js/barcode/geometry.js, label/js/ui/interact.js, label/js/ui/keys.js */
 (function () {
   const { describe, it, expect } = SlopTest;
   const latin1 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return s; };
@@ -84,6 +85,21 @@
       const d = W.newDoc(); d.objects.push(W.makeObject('barcode', { symbology: 'ean13', content: '123' }));
       const sc = W.buildScene(d, W.previewResolver(d));
       expect(W.sceneErrors(sc)[0]).toMatch(/EAN-13 needs 12 digits/);
+    });
+    it('barcode errors, the QR tool and the align rows follow the language', async () => {
+      const I = W.SlopI18n, to = (code) => { const p = new Promise((res) => WIN.addEventListener('slopi18n', res, { once: true })); I.set(code); return p; };
+      await to('sv');
+      try {
+        const d = W.newDoc(); d.objects.push(W.makeObject('barcode', { symbology: 'ean13', content: '123' }));
+        expect(W.sceneErrors(W.buildScene(d, W.previewResolver(d)))[0]).toContain(I.t('label.bc.needs_digits', { what: 'EAN-13', n: 12, got: 3 }));
+        expect(I.t('label.bc.needs_digits', { what: 'EAN-13', n: 12, got: 3 })).not.toMatch(/needs/);
+        let msg = ''; try { W.parseGS1('01123'); } catch (e) { msg = e.message; }
+        expect(msg).toBe(I.t('label.bc.gs1_brackets'));
+        expect(W.toolById('qr').name).toBe(I.t('label.interact.qr'));
+        W.App.sel = ['one'];   // one object: it aligns to the label
+        expect(W.alignItems()[0].label).toBe(I.t('label.keys.to_label', { what: I.t('label.keys.left') }));
+        expect(W.alignItems()[0].label).not.toContain('(to label)');
+      } finally { W.App.sel = []; await to('en'); }
     });
   });
 

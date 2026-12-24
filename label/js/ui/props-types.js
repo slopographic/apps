@@ -64,9 +64,9 @@ function barcodeSections(o, it) {
   out.push(sym, barcodeGenSection());
   const dims = [fRow(LT('label.ptypes.module_mm'), fNum(o.module, (v) => setProp('module', v, LT('label.ptypes.module_width')), { min: 0.05, max: 5, step: 0.01, title: LT('label.ptypes.width_of_the_narrowest_bar') }))];
   const g = it && it.geom;
-  if (g && g.ok) dims.push(mk('p', { class: 'hint' }, `${num(g.module, 3)} mm = ${Math.max(1, mmToDots(g.module, App.doc.dpi))} dots at ${App.doc.dpi} dpi${lin ? ` · ${g.modules} modules` : ` · ${g.modules} × ${g.rows} cells`}`));
+  if (g && g.ok) dims.push(mk('p', { class: 'hint' }, LT(lin ? 'label.ptypes.dots_modules' : 'label.ptypes.dots_cells', { mm: num(g.module, 3), dots: Math.max(1, mmToDots(g.module, App.doc.dpi)), dpi: App.doc.dpi, n: g.modules, rows: g.rows })));
   if (lin) dims.push(fRow(LT('label.ptypes.height_u', { unit: unitLabel() }), fNum(toU(o.barHeight), (v) => setProp('barHeight', fromU(v), LT('label.ptypes.bar_height')), { min: 0 })));
-  if (['code39', 'i2of5', 'itf14', 'codabar'].includes(o.symbology)) dims.push(fRow('Wide : narrow', fNum(o.ratio, (v) => setProp('ratio', v, LT('label.ptypes.ratio')), { min: 2, max: 3, step: 0.1 })));
+  if (['code39', 'i2of5', 'itf14', 'codabar'].includes(o.symbology)) dims.push(fRow(LT('label.ptypes.wide_narrow'), fNum(o.ratio, (v) => setProp('ratio', v, LT('label.ptypes.ratio')), { min: 2, max: 3, step: 0.1 })));
   dims.push(mk('div', { class: 'btnrow' }, fChk(LT('label.ptypes.quiet_zone'), o.quiet, (v) => setProp('quiet', v, LT('label.ptypes.quiet_zone'))), fChk(LT('label.ptypes.snap_to_printer_dots'), o.snapDots, (v) => setProp('snapDots', v, LT('label.ptypes.snap_to_dots')), LT('label.ptypes.round_bar_widths_to_whole'))));
   out.push(fSec(LT('label.ptypes.size'), ...dims));
   const opts = [];

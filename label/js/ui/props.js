@@ -113,7 +113,7 @@ function arrangeSection(single) {
       ib(LT('label.cmd.align_top'), '⤒', () => alignSel('top')), ib(LT('label.keys.centre_vertically'), '↕', () => alignSel('vcenter')), ib(LT('label.cmd.align_bottom'), '⤓', () => alignSel('bottom')),
       single ? null : ib(LT('label.cmd.distribute_horizontally'), '⋯', () => distributeSel('h')), single ? null : ib(LT('label.cmd.distribute_vertically'), '⋮', () => distributeSel('v'))),
     mk('div', { class: 'btnrow' }, fBtn(LT('label.props.front'), () => orderSel('front')), fBtn(LT('label.props.forward'), () => orderSel('forward')), fBtn(LT('label.props.backward'), () => orderSel('backward')), fBtn(LT('label.props.back'), () => orderSel('back'))),
-    mk('div', { class: 'btnrow' }, fBtn(LT('label.cmd.duplicate'), () => duplicateSel()), fBtn('Delete', deleteSel, { cls: 'danger' })),
+    mk('div', { class: 'btnrow' }, fBtn(LT('label.cmd.duplicate'), () => duplicateSel()), fBtn(LT('ui.delete'), deleteSel, { cls: 'danger' })),
     single ? mk('p', { class: 'hint' }, LT('label.props.one_object_aligns_to_the')) : null);
 }
 function renderMultiProps(body, objs) {

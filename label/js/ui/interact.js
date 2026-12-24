@@ -9,7 +9,7 @@ const TOOLS = [
   { id: 'text', get name() { return LT('label.menu.text'); }, key: 'T', create: 'text', svg: '<path d="M5 5h14M12 5v14M9 19h6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>' },
   { id: 'para', get name() { return LT('label.interact.paragraph_wrapping_text_box'); }, key: 'P', create: 'para', svg: '<path d="M4 6h16M4 10h16M4 14h16M4 18h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/>' },
   { id: 'barcode', get name() { return LT('label.interact.barcode'); }, key: 'B', create: 'barcode', svg: '<path d="M4 5v14M6.5 5v14M8 5v14M11 5v14M13.5 5v14M15 5v14M17.5 5v14M20 5v14" stroke="currentColor" stroke-width="1.4" fill="none"/>' },
-  { id: 'qr', name: 'QR / 2D code', key: 'Q', create: 'barcode', svg: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 6h2v2H6zM16 6h2v2h-2zM6 16h2v2H6zM14 14h2v2h-2zM18 14h2v2h-2zM16 16h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/>' },
+  { id: 'qr', get name() { return LT('label.interact.qr'); }, key: 'Q', create: 'barcode', svg: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 6h2v2H6zM16 6h2v2h-2zM6 16h2v2H6zM14 14h2v2h-2zM18 14h2v2h-2zM16 16h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/>' },
   { id: 'image', get name() { return LT('label.ptypes.image'); }, key: 'I', create: 'image', svg: '<rect x="3.5" y="5" width="17" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.7" fill="currentColor"/><path d="M4 17l5-5 3.5 3.5L15 13l5 4.5" fill="none" stroke="currentColor" stroke-width="1.6"/>' },
   '-',
   { id: 'rect', get name() { return LT('label.menu.box'); }, key: 'R', create: 'rect', svg: '<rect x="4" y="6" width="16" height="12" fill="none" stroke="currentColor" stroke-width="1.8"/>' },
@@ -25,7 +25,7 @@ function setTool(id) {
   const st = $('stage');
   st.classList.toggle('tool-hand', id === 'hand');
   st.classList.toggle('tool-create', !!toolById(id).create);
-  status(toolById(id).name + (toolById(id).create ? ': click to place, or drag to draw a box' : ''));
+  status(toolById(id).create ? LT('label.interact.create_hint', { tool: toolById(id).name }) : toolById(id).name);
 }
 
 /* ---------------- hit testing ---------------- */

@@ -95,7 +95,7 @@ function contextItems() {
   const grouped = selObjs().some((o) => o.group);
   return [
     { label: LT('label.cmd.cut'), key: K('cut'), act: cutSel }, { label: LT('label.cmd.copy'), key: K('copy'), act: copySel }, { label: LT('label.cmd.paste'), key: 'Ctrl+V', act: pasteClip },
-    { label: LT('label.cmd.duplicate'), key: K('duplicate'), act: () => duplicateSel() }, { label: 'Delete', key: K('delete'), act: deleteSel }, '-',
+    { label: LT('label.cmd.duplicate'), key: K('duplicate'), act: () => duplicateSel() }, { label: LT('ui.delete'), key: K('delete'), act: deleteSel }, '-',
     one ? { label: LT('label.keys.edit_content'), key: K('editContent'), act: focusContent } : null,
     { label: LT('label.cmd.rotate_90_clockwise'), act: () => rotateSel(90) }, { label: LT('label.cmd.rotate_90_counter_clockwise'), act: () => rotateSel(270) },
     { label: LT('label.menu.align'), sub: alignItems() },
@@ -107,10 +107,10 @@ function contextItems() {
   ];
 }
 function alignItems() {
-  const one = App.sel.length === 1, to = one ? ' (to label)' : '';
+  const one = App.sel.length === 1, to = (k) => (one ? LT('label.keys.to_label', { what: LT(k) }) : LT(k));   // one object aligns to the label
   return [
-    { label: LT('label.keys.left') + to, act: () => alignSel('left') }, { label: LT('label.keys.centre_horizontally') + to, act: () => alignSel('hcenter') }, { label: LT('label.keys.right') + to, act: () => alignSel('right') }, '-',
-    { label: LT('label.keys.top') + to, act: () => alignSel('top') }, { label: LT('label.keys.centre_vertically') + to, act: () => alignSel('vcenter') }, { label: LT('label.keys.bottom') + to, act: () => alignSel('bottom') }, '-',
+    { label: to('label.keys.left'), act: () => alignSel('left') }, { label: to('label.keys.centre_horizontally'), act: () => alignSel('hcenter') }, { label: to('label.keys.right'), act: () => alignSel('right') }, '-',
+    { label: to('label.keys.top'), act: () => alignSel('top') }, { label: to('label.keys.centre_vertically'), act: () => alignSel('vcenter') }, { label: to('label.keys.bottom'), act: () => alignSel('bottom') }, '-',
     { label: LT('label.cmd.distribute_horizontally'), disabled: App.sel.length < 3, act: () => distributeSel('h') }, { label: LT('label.cmd.distribute_vertically'), disabled: App.sel.length < 3, act: () => distributeSel('v') },
   ];
 }
