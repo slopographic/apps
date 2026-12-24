@@ -78,6 +78,8 @@
       expect(fonts.includes(I.get())).toBe(true);
       I.set('sv');
       await waitFor(() => I.t('ui.fonts.title') === 'Teckensnitt', { timeout: 10000 });   // the parts asked for so far, in Swedish
+      // the switch's other tables in too: its own 'slopi18n' comes before the count starts, so the one below is the new part's
+      await I.ready();
       heard = 0;
       expect(I.t('ui.calc.expected', { what: 'x' })).toBe('ui.calc.expected');
       await waitFor(() => heard > 0, { timeout: 10000 });
