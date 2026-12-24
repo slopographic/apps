@@ -125,7 +125,7 @@
   function mount(panelEl) {
     controls();
     side = g.SlopFrame.panel(panelEl, { title: appName() });
-    D.on((what) => { if (what === 'ticks') foot(); });
+    D.on((what) => { if (what !== 'ticks') return; const d = D.active(); if (d && d.kind === 'pack') render(); else foot(); });   // a new ZIP's Remove N ticked
     g.document.addEventListener('uz:busy', foot);
     render();
   }
