@@ -1,11 +1,13 @@
-/* Slop 3D undo history (pure). It stores whole scene snapshots (JSON copies), so undo and redo restore
+/* Slop 3D undo history (pure). It stores whole scene snapshots (deep copies), so undo and redo restore
  * exact states. record(snapshot, key) ignores a snapshot equal to the current one, and merges consecutive
  * records with the same key (typing in a field, nudging with arrows) into one step.
  * Sets window.Slop3D.history. */
 (function () {
   'use strict';
   const S = (window.Slop3D = window.Slop3D || {});
-  const copy = (v) => JSON.parse(JSON.stringify(v));
+  // The model's copy and compare share big strings (a picture's data URL), so 300 steps keep one copy of a picture.
+  const copy = (v) => S.model.clone(v);
+  const same = (a, b) => S.model.same(a, b);
 
   function createHistory({ limit = 200 } = {}) {
     let states = [], index = -1, lastKey = null;
@@ -15,7 +17,7 @@
       /** Records a new state. Returns true when the history changed. */
       record(snapshot, key = null) {
         if (index < 0) { this.reset(snapshot); return true; }
-        if (JSON.stringify(states[index]) === JSON.stringify(snapshot)) return false;
+        if (same(states[index], snapshot)) return false;
         if (key && key === lastKey) { states[index] = copy(snapshot); return true; }
         states = states.slice(0, index + 1);
         states.push(copy(snapshot));
