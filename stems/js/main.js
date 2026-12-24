@@ -45,7 +45,11 @@
     $('st-empty').hidden = !!st.song;
     $('st-work').hidden = !st.song;
     if (zone && zone.empty) zone.empty(!st.song);
-    if (what === 'song') { songHead(); S.wave.show(st.song.buffer, null); if (frame && frame.isPhone && frame.isPhone()) frame.showView(); }
+    if (what === 'song') {   // a new song: the last one stops, its click and mixer go
+      P().reset(); shownSplit = null; $('st-click').checked = false;
+      songHead(); S.wave.show(st.song.buffer, null);
+      if (frame && frame.isPhone && frame.isPhone()) frame.showView();
+    }
     if (what === 'facts') { songHead(); S.wave.show(st.song.buffer, st.facts.tempo); P().click($('st-click').checked, st.facts.tempo); }
     if (st.split && st.split !== shownSplit) {
       shownSplit = st.split;

@@ -33,14 +33,14 @@
     changed('split');
   }
   async function open(file) {
+    const song = await S.audio.decode(file), my = ++seq;   // a file that cannot be read leaves the song (and its job) as they were
     S.split.cancel();
-    const song = await S.audio.decode(file), my = ++seq;
     st.song = { name: file.name || t('stems.app.untitled'), buffer: song.buffer, mono: song.mono, seconds: song.seconds, sample: file.name === S.audio.sampleName() };
-    st.facts = null; st.cache = {}; hist.clear(); note('');
+    st.facts = null; st.cache = {}; st.split = null; hist.clear(); note('');
+    changed('song');
     use({ mode: 'original', stems: [{ id: 'original', buffer: song.buffer }] });
     const [l, r] = S.audio.channels(song.buffer);
     S.engine.setSong(l, r, S.audio.RATE);
-    changed('song');
     auto();   // the karaoke first (it is what most people came for), the tempo and key right after it
     try {
       const f = await S.split.analyse();
