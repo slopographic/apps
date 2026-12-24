@@ -89,7 +89,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.transcribe.title': '音声をテキストに：端末上で録音して文字起こし | Slopographic',
   'seo.landing.transcribe.description': '声を録音するか、音声や動画のファイルを追加すると、Whisperがブラウザーの中で音声をテキストに変換します。修正してから、TXT、Word、SRT、VTTで保存できます。',
   'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
-  'seo.landing.speak.description': 'Free text to speech in your browser: hear any text, PDF or Word file read aloud with the sentence highlighted, then save it as MP3 or WAV. No upload.',   // English until translated (Slop Speak)
+  'seo.landing.speak.description': 'Free text to speech in your browser: read aloud with the sentence marked, or save MP3 or WAV. No upload.',   // English until translated (Slop Speak)
   'seo.landing.recorder.title': 'ウェブカメラ付きの無料オンライン画面録画、インストール不要 | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorderは、画面、ウィンドウやタブ、ウェブカメラ、マイクをブラウザーで録画します。カウントダウン、一時停止、トリミングに対応しています。サインアップも透かしもありません。',
   'seo.landing.serials.title': '写真から数える無料のシリアル番号カウンター | Slopographic',

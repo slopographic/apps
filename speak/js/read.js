@@ -68,7 +68,7 @@
       stop() { quiet(); i = 0; from = 0; word = 0; set('idle'); },
       seek(k) { if (!pieces.length) return; const was = state; quiet(); i = clampI(k); from = 0; word = 0; h.onPiece(i); if (was === 'playing') later(); },
       next() { api.seek(i + 1); },
-      prev() { api.seek(from > 0 || word > 0 ? i : i - 1); },
+      prev() { api.seek(i - 1); },
       set(o) {
         const again = state === 'playing' && ['voice', 'rate', 'pitch'].some((k) => k in o && o[k] !== opts[k]);
         Object.assign(opts, o);

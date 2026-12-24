@@ -9,12 +9,12 @@
   <script>
   const { describe, it, expect, waitFor, topDialog } = SlopTest;
   async function open(engine) {
+    localStorage.removeItem('slop.speak.settings');   // the same origin as the app: each test starts from the defaults
     const f = document.createElement('iframe');
     f.src = '../../speak/index.html';
     document.body.replaceChildren(f);
     await waitFor(() => { const W = f.contentWindow; return W && W.document.body && W.document.body.classList.contains('ready') && W.SlopSpeak && W.SlopSpeak.app; }, { timeout: 30000 });
     const W = f.contentWindow, S = W.SlopSpeak;
-    try { W.localStorage.removeItem('slop.speak.settings'); } catch (e) { /* none */ }
     S.settings.set({ rate: 1, format: 'wav', mvoice: 'af_heart' });
     SpeakFake.voices(W);
     const fake = engine === false ? null : SpeakFake.engine(W, engine || {});
@@ -67,7 +67,7 @@
       expect(D.getElementById('sp-result').hidden).toBe(false);
       expect(D.getElementById('sp-audio').src).toMatch(/^blob:/);
       expect(D.getElementById('sp-result-meta').textContent).toMatch(/^Hello there This is a test\.wav · 1 s · \d+ KB$/);
-      expect(D.getElementById('sp-model').textContent).toMatch(/is on this device/);
+      await waitFor(() => /is on this device/.test(D.getElementById('sp-model').textContent));
       button(D, 'Download WAV').click();
       await waitFor(() => downloads.length === 1);
       expect(downloads[0].name).toBe('Hello there This is a test.wav');
@@ -81,8 +81,8 @@
       button(D, 'Save to Slop Drive').click();
       await waitFor(() => puts.length === 1);
       expect(puts[0].meta).toEqual({ name: 'Hello there This is a test.mp3', from: 'speak' });
-      const open = S.save.openInItems().filter((i) => i.label).map((i) => i.label).join(' | ');
-      expect(open).toMatch(/Slop Music|SlopCut/);
+      const apps = S.save.openInItems().filter((i) => i.label).map((i) => i.label).join(' | ');
+      expect(apps).toMatch(/Slop Music|SlopCut/);
       button(D, 'Discard').click();
       expect(D.getElementById('sp-result').hidden).toBe(true);
     }, { timeout: 60000 });
@@ -144,7 +144,7 @@
       expect(st.audio.voice).toBe('bm_george');
       expect((await C.exec('speak.ai.read-aloud', { from: 2 })).ok).toBe(true);
       expect(S.app.reader().index).toBe(1);
-      C.exec('speak.ai.stop-reading');
+      await C.exec('speak.ai.stop-reading');
     }, { timeout: 60000 });
 
   });

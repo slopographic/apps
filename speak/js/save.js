@@ -82,8 +82,9 @@
       const s = R.settings.get(), pieces = R.sentences.split(text, { max: 300 });
       began = Date.now();
       const out = await E().synth(pieces, { voice: s.mvoice, speed: s.rate, signal: ctrl.signal, onProgress: (done, total) => progressed(done, total) });
-      made = { samples: out.samples, rate: out.rate, secs: out.samples.length / out.rate, name: baseName(), format: '', blob: null };
-      await encode(s.format);
+      const file = { samples: out.samples, rate: out.rate, secs: out.samples.length / out.rate, name: baseName(), format: '', blob: null };
+      await encode(s.format, file);
+      made = file; show();
       return made;
     } catch (e) {
       if (e && e.name === 'AbortError') toast(t('speak.save.cancelled'));
@@ -99,13 +100,14 @@
     notify();
   }
   /** The file in the chosen format, made again only when the format changed. */
-  async function encode(format) {
-    if (!made || made.format === format) return made;
+  async function encode(format, into) {
+    const f = into || made;
+    if (!f || f.format === format) return f;
     const A = await import(new URL('convert/js/core/audio.js', ROOT).href);
-    const blob = format === 'mp3' ? A.encodeMp3(await A.loadLame(), [made.samples], made.rate, 96) : new Blob([A.encodeWav([made.samples], made.rate)], { type: 'audio/wav' });
-    made.blob = blob; made.format = format;
-    show();
-    return made;
+    f.blob = format === 'mp3' ? A.encodeMp3(await A.loadLame(), [f.samples], f.rate, 96) : new Blob([A.encodeWav([f.samples], f.rate)], { type: 'audio/wav' });
+    f.format = format;
+    if (f === made) show();
+    return f;
   }
   function baseName() {
     const f = R.app && R.app.fileName && R.app.fileName();

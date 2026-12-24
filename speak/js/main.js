@@ -80,7 +80,7 @@
   }
 
   function boot() {
-    bar = g.SlopAppBar.mount($('sp-bar'), { home: '../', title: 'Slop Speak', subtitle: t('speak.app.subtitle'), actions: [], menu: [] });
+    bar = g.SlopAppBar.mount($('sp-bar'), { home: '../', title: 'Slop Speak', subtitle: t('speak.app.subtitle'), actions: [], menu: [] });   // i18n-ignore: the app's own name
     frame = g.SlopFrame.mount($('sp-main'), { list: null, view: $('sp-view'), panel: $('sp-panel'), panelLabel: 'speak.app.settings',
       storageKey: 'speak', phone: '(max-width: 860px)', phoneButton: false, width: 320, min: 280, max: 480 });
     side = g.SlopFrame.panel($('sp-panel'), { title: t('speak.app.panel') });
@@ -121,7 +121,7 @@
     if (!v || !R.reader.available()) return;
     const first = R.sentences.split(R.view.text() || t('speak.app.sample_text'))[0];
     if (state() !== 'idle') reader.stop();
-    const u = new g.SpeechSynthesisUtterance(first ? first.text : 'Slop Speak');
+    const u = new g.SpeechSynthesisUtterance(first ? first.text : 'Slop Speak');   // i18n-ignore: the app's own name
     u.voice = v; u.lang = v.lang; u.rate = s.rate; u.pitch = s.pitch;
     g.speechSynthesis.cancel(); g.speechSynthesis.speak(u);
   }

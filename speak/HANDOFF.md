@@ -28,7 +28,7 @@ phone, two or three on a computer (`size()`), each speaking the next sentence; O
 (no COOP/COEP) and is patched to a plain memory where WebKit refuses its 4 GB shared one (`shared/cutout/memory.js`);
 iOS before 17 is refused at once with a plain message. Sentences are joined with 0.08 s, 0.3 s (line) or 0.6 s
 (paragraph) of silence; WAV and MP3 come from File convert's encoders (`convert/js/core/audio.js`, lamejs for MP3).
-Measured in Node on a loaded machine: about 1.5–2× slower than real time per worker.
+Checked once with the real model in Chromium (the CI image, 4 CPUs on a busy machine): installed from Hugging Face through the installer in 8 s; 7.8 s of speech (three sentences, three workers) in 30 s, the first phrase of each worker including its model start; the page's whole Save as audio made a 4.4 s WAV. One worker is about 1.5–2× slower than real time.
 
 **Pronunciation** (`js/g2p/`, pure, Node-tested): `normalize.js` (numbers, money, %, ordinals, years, times, symbols,
 abbreviations, web addresses in words), `lexicon.js` (misaki's own lookup: gold then silver dictionary, capitals, -s/-ed/

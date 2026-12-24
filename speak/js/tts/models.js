@@ -20,12 +20,12 @@
   const ID = 'kokoro-82m';
   /** The voices offered (Kokoro's best graded ones in each accent): accent 'us' or 'gb', gender 'f' or 'm'. */
   const VOICES = [
-    { id: 'af_heart', name: 'Heart', accent: 'us', gender: 'f', sha256: 'd583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b' },
-    { id: 'af_bella', name: 'Bella', accent: 'us', gender: 'f', sha256: 'f69d836209b78eb8c66e75e3cda491e26ea838a3674257e9d4e5703cbaf55c8b' },
-    { id: 'am_michael', name: 'Michael', accent: 'us', gender: 'm', sha256: '1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1' },
-    { id: 'am_fenrir', name: 'Fenrir', accent: 'us', gender: 'm', sha256: 'c27989f741f7ee34d273a39d8a595cc0837d35f5ced9a29b7cc162614616df43' },
-    { id: 'bf_emma', name: 'Emma', accent: 'gb', gender: 'f', sha256: '669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73' },
-    { id: 'bm_george', name: 'George', accent: 'gb', gender: 'm', sha256: 'c4b235a4c1f2cd3b939fed08b899ce9385638b763f7b73a59616c4fc9bd6c9bc' },
+    { id: 'af_heart', name: 'Heart', accent: 'us', gender: 'f', sha256: 'd583ccff3cdca2f7fae535cb998ac07e9fcb90f09737b9a41fa2734ec44a8f0b' },   // i18n-ignore: the voice's own name
+    { id: 'af_bella', name: 'Bella', accent: 'us', gender: 'f', sha256: 'f69d836209b78eb8c66e75e3cda491e26ea838a3674257e9d4e5703cbaf55c8b' },   // i18n-ignore: the voice's own name
+    { id: 'am_michael', name: 'Michael', accent: 'us', gender: 'm', sha256: '1d1f21dd8da39c30705cd4c75d039d265e9bc4a2a93ed09bc9e1b1225eb95ba1' },   // i18n-ignore: the voice's own name
+    { id: 'am_fenrir', name: 'Fenrir', accent: 'us', gender: 'm', sha256: 'c27989f741f7ee34d273a39d8a595cc0837d35f5ced9a29b7cc162614616df43' },   // i18n-ignore: the voice's own name
+    { id: 'bf_emma', name: 'Emma', accent: 'gb', gender: 'f', sha256: '669fe0647f9dd04fcab92f1439a40eeb4c8b4ab1f82e4996fe3d918ce4a63b73' },   // i18n-ignore: the voice's own name
+    { id: 'bm_george', name: 'George', accent: 'gb', gender: 'm', sha256: 'c4b235a4c1f2cd3b939fed08b899ce9385638b763f7b73a59616c4fc9bd6c9bc' },   // i18n-ignore: the voice's own name
   ];
   const DICTS = [
     { name: 'us_gold.json', size: 3001196, sha256: '8507f89840f0813b10cf584740942f58e9cc9ad3660e24088b442ab0a6b126be' },

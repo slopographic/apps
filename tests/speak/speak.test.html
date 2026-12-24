@@ -9,13 +9,13 @@
   <script>
   const { describe, it, expect, waitFor, sleep } = SlopTest;
   async function open(width = 1280, fake) {
+    localStorage.removeItem('slop.speak.settings');   // the same origin as the app: each test starts from the defaults
     const f = document.createElement('iframe');
     f.style.width = width + 'px';
     f.src = '../../speak/index.html';
     document.body.replaceChildren(f);
     await waitFor(() => { const W = f.contentWindow; return W && W.document.body && W.document.body.classList.contains('ready') && W.SlopSpeak && W.SlopSpeak.app && W.document.querySelector('#sp-bar .sab-btn'); }, { timeout: 30000 });
     const W = f.contentWindow;
-    try { W.localStorage.removeItem('slop.speak.settings'); } catch (e) { /* none */ }
     const S = W.SlopSpeak;
     S.settings.set({ rate: 1, pitch: 1, size: 'm', words: true });
     return { W, D: W.document, S, f, tts: SpeakFake.voices(W, fake) };
@@ -56,7 +56,7 @@
     }, { timeout: 40000 });
 
     it('reads sentence by sentence: the sentence and the word being said are marked, and it ends back in the text box', async () => {
-      const { D, S, tts } = await open(1280);
+      const { D, S, tts } = await open(1280, { ms: 40 });
       D.getElementById('sp-sample').click();
       S.app.setText(TEXT);
       expect(D.getElementById('sp-stats').textContent).toMatch(/^20 words · about 7 s$/);
@@ -85,7 +85,7 @@
       const n = tts.spoken.length;
       button(D, 'Resume').click();
       await waitFor(() => tts.spoken.length > n);
-      expect(tts.spoken[n].text).toMatch(/^(has|a) few more words in it\.$/);
+      expect(tts.spoken[n].text).toMatch(/^(has a|a) few more words in it\.$/);
       D.getElementById('sp-rate').value = '1.5'; D.getElementById('sp-rate').dispatchEvent(new W.Event('input'));
       await waitFor(() => tts.spoken[tts.spoken.length - 1].rate === 1.5);
       expect(D.getElementById('sp-rate-out').textContent).toBe('1.5×');
@@ -128,7 +128,7 @@
       await take('letter.docx', docx, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'new');
       expect(S.view.text()).toBe('From a Word file.');
       const PL = W.PDFLib || (await new Promise((res) => { const s = W.document.createElement('script'); s.src = '../vendor/pdf-lib/pdf-lib.min.js'; s.onload = () => res(W.PDFLib); W.document.head.append(s); }));
-      const pdf = await PL.PDFDocument.create(), page = pdf.addPage([400, 200]), font = await pdf.embedFont(PL.StandardFonts.Helvetica);
+      const pdf = await PL.PDFDocument.create(), page = pdf.addPage(W.Array.of(400, 200)), font = await pdf.embedFont(PL.StandardFonts.Helvetica);   // the frame's own Array: pdf-lib checks instanceof
       page.drawText('Hello from a PDF page.', { x: 20, y: 150, size: 14, font });
       await take('page.pdf', await pdf.save(), 'application/pdf', 'new');
       await waitFor(() => S.view.text() === 'Hello from a PDF page.', { timeout: 20000 });
@@ -154,7 +154,7 @@
       D.getElementById('sp-text').focus();
       D.getElementById('sp-text').dispatchEvent(new W.KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', ctrlKey: !C.mac, metaKey: C.mac, bubbles: true }));
       await waitFor(() => S.app.state() === 'playing');
-      C.exec('speak.stop');
+      await C.exec('speak.stop');
       expect(S.app.state()).toBe('idle');
     }, { timeout: 40000 });
 

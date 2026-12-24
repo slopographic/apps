@@ -66,14 +66,14 @@
     await Promise.all(pool.slice(0, n).map((w) => w.ready));
     return pool.slice(0, n);
   }
-  function reset() { for (const w of pool) { w.worker.terminate(); for (const p of w.wait.values()) p.reject(Object.assign(new Error('cancelled'), { name: 'AbortError' })); } pool = []; }
+  function reset() { for (const w of pool) { w.worker.terminate(); for (const p of w.wait.values()) p.reject(Object.assign(new Error('cancelled'), { name: 'AbortError' })); } pool = []; }   // i18n-ignore: the error name
 
   async function synth(pieces, o) {
     o = o || {};
     const list = (pieces || []).filter((p) => p && /[\p{L}\p{N}]/u.test(p.text || ''));
     if (!list.length) throw new Error('nothing');
     const abort = () => reset();
-    if (o.signal) { if (o.signal.aborted) throw Object.assign(new Error('cancelled'), { name: 'AbortError' }); o.signal.addEventListener('abort', abort, { once: true }); }
+    if (o.signal) { if (o.signal.aborted) throw Object.assign(new Error('cancelled'), { name: 'AbortError' }); o.signal.addEventListener('abort', abort, { once: true }); }   // i18n-ignore: the error name
     try {
       const workers = await start(Math.min(size(), list.length)), out = new Array(list.length);
       let next = 0, done = 0;

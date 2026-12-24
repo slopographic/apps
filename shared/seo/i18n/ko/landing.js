@@ -89,7 +89,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.transcribe.title': '음성을 텍스트로: 기기에서 녹음하고 받아쓰기 | Slopographic',
   'seo.landing.transcribe.description': '목소리를 녹음하거나 오디오와 영상 파일을 넣으면 Whisper가 브라우저에서 말을 텍스트로 바꿉니다. 고친 뒤 TXT, Word, SRT, VTT로 저장하세요.',
   'seo.landing.speak.title': 'Text to speech, free and private: read aloud or save MP3 | Slop Speak',   // English until translated (Slop Speak)
-  'seo.landing.speak.description': 'Free text to speech in your browser: hear any text, PDF or Word file read aloud with the sentence highlighted, then save it as MP3 or WAV. No upload.',   // English until translated (Slop Speak)
+  'seo.landing.speak.description': 'Free text to speech in your browser: read aloud with the sentence marked, or save MP3 or WAV. No upload.',   // English until translated (Slop Speak)
   'seo.landing.recorder.title': '웹캠을 갖춘 무료 온라인 화면 녹화기, 설치 없음 | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder는 브라우저에서 화면, 창이나 탭, 웹캠, 마이크를 녹화합니다. 카운트다운, 일시 정지, 자르기를 지원합니다. 가입도 워터마크도 없습니다.',
   'seo.landing.serials.title': '사진에서 일련번호를 세는 무료 계수기 | Slopographic',

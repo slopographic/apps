@@ -102,7 +102,7 @@ const handlers = {
 self.onmessage = async (e) => {
   const { id, type, data } = e.data || {};
   const h = handlers[type];
-  if (!h) { self.postMessage({ id, type: 'error', message: 'Unknown message ' + type }); return; }
+  if (!h) { self.postMessage({ id, type: 'error', message: 'Unknown message ' + type }); return; }   // i18n-ignore: a developer error
   try {
     const out = await h(data || {});
     const transfer = (out && out.transfer) || [];
