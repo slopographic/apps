@@ -51,7 +51,7 @@ async function fileToCanvas(file) {
     const img = await loadImage(url);
     let w = img.naturalWidth || img.width || 1000, hh = img.naturalHeight || img.height || 1000;
     const fit = fitCanvasArea(w, hh);
-    if (fit.w !== w) { // too large for one canvas here (iPhone, iPad): open it smaller, or not at all
+    if (fit.w !== w || fit.h !== hh) { // too large for one canvas here (iPhone, iPad): open it smaller, or not at all
       const ok = await SlopUI.confirm(tr('photoslop.core.too_large_title'), tr('photoslop.core.too_large_open', { name: file.name || tr('ui.untitled'), w, h: hh, sw: fit.w, sh: fit.h }), tr('photoslop.core.open_smaller'));
       if (!ok) { const e = new Error(tr('photoslop.core.too_large', { w, h: hh })); e.code = 'cancelled'; throw e; }
       ({ w, h: hh } = fit);

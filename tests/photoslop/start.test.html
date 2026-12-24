@@ -74,16 +74,16 @@
 
     it('opening a picture over the limit offers to open it smaller; Cancel opens nothing and says no error', async () => {
       const { win, W } = await freshApp();
-      W.newDocTab(20, 20, 'transparent', 'Small'); W.CANVAS_LIMIT.area = 1200; // a small document first: the blank one is over this limit
-      let open = W.handleFiles([await png(win, 80, 60, 'big.png')]);
+      W.newDocTab(20, 20, 'transparent', 'Small'); W.CANVAS_LIMIT.area = 1250; // a small document first: the blank one is over this limit
+      let open = W.handleFiles([await png(win, 100, 50, 'big.png')]);
       await waitFor(() => dlg(win) && dlgBtn(win, 'Open smaller'), { timeout: 5000 });
-      expect(dlg(win).textContent).toContain('80 × 60');
+      expect(dlg(win).textContent).toContain('100 × 50');
       dlgBtn(win, 'Open smaller').click();
       expect(await open).toEqual([]);
-      expect([W.D.w, W.D.h, W.D.name]).toEqual([40, 30, 'big']);
+      expect([W.D.w, W.D.h, W.D.name]).toEqual([50, 25, 'big']);
       await waitFor(() => !win.document.querySelector('.sui-back'), { timeout: 5000 });
       const tabs = W.DOCS.length;
-      open = W.handleFiles([await png(win, 80, 60, 'big2.png')]);
+      open = W.handleFiles([await png(win, 100, 50, 'big2.png')]);
       await waitFor(() => dlg(win) && dlgBtn(win, 'Cancel'), { timeout: 5000 });
       dlgBtn(win, 'Cancel').click();
       expect(await open).toEqual([]);
