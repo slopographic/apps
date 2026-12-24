@@ -115,7 +115,7 @@ export async function remove(item, { ask = true } = {}) {
   if (gone.has(S.notebookId)) { S.notebookId = null; S.folderId = null; }
   if (gone.has(S.folderId)) S.folderId = null;
   redraw();
-  step(t('notes.undo.trashed', { n: 1, title: item.title || t('ui.untitled') }), () => restore(ids, back));
+  step(t('notes.undo.trashed', { n: 1 }), () => restore(ids, back));
   return true;
 }
 /** Takes items out of the Drive Trash and back into the lists (the undo of a move to the Trash). */

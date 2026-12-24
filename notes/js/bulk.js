@@ -9,8 +9,8 @@ import { step } from './undo.js';
 import { t } from './dom.js';
 
 const toast = (m) => { if (window.SlopUI) SlopUI.toast(m); };
-/** "Moved 3 notes", or "Moved “Plan”" for one (the key's #one form). */
-const what = (key, notes) => t(key, { n: notes.length, title: notes[0].title || t('ui.untitled') });
+/** "Moved 3 notes", or "Moved 1 note" (the key's #one form). */
+const what = (key, notes) => t(key, { n: notes.length });
 
 /** Moves notes to `to`: { notebook, folder } (folder null is the top of the notebook). Undo puts each one back. */
 export function moveNotes(notes, to) {
