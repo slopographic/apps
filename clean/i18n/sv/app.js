@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'clean.err.unsupported': '{format}-filer stöds inte. Exportera bilden som JPEG, PNG, WebP eller TIFF först.',
   'clean.err.not_picture': 'Det här är inte en JPEG-, PNG-, WebP- eller TIFF-bild.',
   'clean.err.unreadable': 'Filen kunde inte läsas.',
+  'clean.err.damaged': 'Bilden är skadad och kunde inte läsas ({reason}).',
   'clean.err.clean_failed': 'Kunde inte rensa bilden: {reason}. Originalet är orört.',
   'clean.err.cannot_write': 'Kunde inte rensa bilden: {format}-filer stöds inte. Exportera dem som JPEG, PNG, WebP eller TIFF först. Originalet är orört.',
 });
