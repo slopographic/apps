@@ -24,6 +24,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'pdf.cmd.edit_objects': 'Objecten op de pagina bewerken (afbeeldingen, tekeningen)',
   'pdf.cmd.edit_find': 'Zoeken in document…',
   'pdf.cmd.edit_select_all': 'Alle pagina’s selecteren',
+  'pdf.cmd.edit_select_all_page': 'Alles op de pagina selecteren',
   'pdf.cmd.edit_copy': 'Aantekening kopiëren',
   'pdf.cmd.edit_paste': 'Aantekening plakken',
   'pdf.cmd.edit_escape': 'Terug / deselecteren',

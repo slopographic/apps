@@ -24,6 +24,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'pdf.cmd.edit_objects': 'Sayfa nesnelerini düzenle (resimler, çizimler)',
   'pdf.cmd.edit_find': 'Belgede bul…',
   'pdf.cmd.edit_select_all': 'Tüm sayfaları seç',
+  'pdf.cmd.edit_select_all_page': 'Sayfadaki her şeyi seç',
   'pdf.cmd.edit_copy': 'Notu kopyala',
   'pdf.cmd.edit_paste': 'Notu yapıştır',
   'pdf.cmd.edit_escape': 'Geri / seçimi kaldır',

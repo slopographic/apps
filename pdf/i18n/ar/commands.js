@@ -24,6 +24,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'pdf.cmd.edit_objects': 'تحرير كائنات الصفحة (الصور والرسومات)',
   'pdf.cmd.edit_find': 'بحث في المستند…',
   'pdf.cmd.edit_select_all': 'تحديد كل الصفحات',
+  'pdf.cmd.edit_select_all_page': 'تحديد كل شيء في الصفحة',
   'pdf.cmd.edit_copy': 'نسخ التعليق التوضيحي',
   'pdf.cmd.edit_paste': 'لصق التعليق التوضيحي',
   'pdf.cmd.edit_escape': 'رجوع / إلغاء التحديد',

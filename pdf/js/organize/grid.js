@@ -108,7 +108,7 @@
       var bx = el.firstChild; if (el._sheet.parentNode !== bx) bx.appendChild(el._sheet);
       el.querySelector('.pnum').textContent = String(i + 1);
       var n = String(i + 1), src = String(p.i + 1);
-      el.querySelector('.psrc').textContent = p.blank ? U.t('pdf.org.src_blank') : (E.files.size > 1 ? U.t('pdf.org.src_file_page', { file: shortName(f.name), page: src }) : U.t('pdf.org.src_page', { page: src }));
+      el.querySelector('.psrc').textContent = p.blank ? U.t('pdf.org.src_blank') : (opened() > 1 ? U.t('pdf.org.src_file_page', { file: shortName(f.name), page: src }) : U.t('pdf.org.src_page', { page: src }));
       var lab = p.blank ? U.t('pdf.org.thumb_blank', { n: n }) : U.t('pdf.org.thumb_from', { n: n, file: f ? f.name : '', page: src });
       el.setAttribute('aria-label', p.rot ? U.t('pdf.org.thumb_rotated', { label: lab, deg: String(p.rot) }) : lab);
       el.title = p.blank ? U.t('pdf.org.blank_page') : U.t('pdf.org.thumb_title', { file: f.name, page: src });
@@ -126,6 +126,8 @@
     O.sel.forEach(function (id) { if (!seen.has(id)) O.sel.delete(id); });
     syncSel();
   };
+  /** How many files were opened (a derived copy made by a page edit, editor/text-strip.js, is not one of them). */
+  function opened() { var n = 0; E.files.forEach(function (f) { if (!f.derived) n++; }); return n; }
   function shortName(n) { n = U.baseName(n); return n.length > 14 ? n.slice(0, 12) + '…' : n; }
   function syncSel() {
     els.forEach(function (el, id) { var on = O.sel.has(id); el.classList.toggle('selected', on); el.setAttribute('aria-selected', on ? 'true' : 'false'); });

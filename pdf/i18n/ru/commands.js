@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'pdf.cmd.edit_objects': 'Редактировать объекты страницы (изображения, графику)',
   'pdf.cmd.edit_find': 'Поиск в документе…',
   'pdf.cmd.edit_select_all': 'Выбрать все страницы',
+  'pdf.cmd.edit_select_all_page': 'Выбрать всё на странице',
   'pdf.cmd.edit_copy': 'Копировать примечание',
   'pdf.cmd.edit_paste': 'Вставить примечание',
   'pdf.cmd.edit_escape': 'Назад / снять выделение',

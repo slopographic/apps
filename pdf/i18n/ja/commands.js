@@ -24,6 +24,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'pdf.cmd.edit_objects': 'ページ オブジェクトの編集（画像、アートワーク）',
   'pdf.cmd.edit_find': 'ドキュメント内を検索…',
   'pdf.cmd.edit_select_all': 'すべてのページを選択',
+  'pdf.cmd.edit_select_all_page': 'ページ上のすべてを選択',
   'pdf.cmd.edit_copy': '注釈をコピー',
   'pdf.cmd.edit_paste': '注釈を貼り付け',
   'pdf.cmd.edit_escape': '戻る / 選択解除',

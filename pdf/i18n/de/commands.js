@@ -24,6 +24,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'pdf.cmd.edit_objects': 'Seitenobjekte bearbeiten (Bilder, Grafiken)',
   'pdf.cmd.edit_find': 'Im Dokument suchen…',
   'pdf.cmd.edit_select_all': 'Alle Seiten auswählen',
+  'pdf.cmd.edit_select_all_page': 'Alles auf der Seite auswählen',
   'pdf.cmd.edit_copy': 'Anmerkung kopieren',
   'pdf.cmd.edit_paste': 'Anmerkung einfügen',
   'pdf.cmd.edit_escape': 'Zurück / Auswahl aufheben',

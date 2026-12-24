@@ -42,7 +42,7 @@
     var live = doc.live, files = live ? E.files : doc.files, assets = live ? E.assets : doc.assets, state = live ? E.state : doc.state;
     return {
       v: 1,
-      files: Array.from(files.values()).filter(function (f) { return !f.locked; }).map(function (f) { return { id: f.id, name: f.name, bytes: f.bytes, color: f.color, fp: f.fp || null, security: f.security || null }; }),
+      files: E.keptFiles(files, state).map(function (f) { return { id: f.id, name: f.name, bytes: f.bytes, color: f.color, fp: f.fp || null, security: f.security || null, derived: f.derived || null }; }),
       assets: Array.from(assets.values()),
       state: JSON.parse(JSON.stringify(state)),
       fileName: live ? SP.app._.els.fileName.value : doc.fileName,
@@ -73,14 +73,21 @@
         ids[fd.id] = rf.id;
       } catch (e) { console.warn('Slop PDF: could not restore', fd.name, e); }
     }
-    // a page of a file whose id had to change (another tab holds it) follows the new id
+    // a derived copy (a page edit, editor/text-strip.js) still counts as the file it was made from: its form answers and
+    // layer settings are kept under that file (io/forms.js E.formRoot)
+    st.files.forEach(function (fd) {
+      var rf = files.get(ids[fd.id]);
+      if (rf && fd.derived) rf.derived = Object.assign({}, fd.derived, { from: ids[fd.derived.from] || fd.derived.from });
+    });
+    // a page of a file whose id had to change (another tab holds it) follows the new id, and so do the answers and layers kept by file id
     var pages = (st.state.pages || []).filter(function (p) { return p.blank || ids[p.f]; });
     pages.forEach(function (p) {
       if (p.blank || ids[p.f] === p.f) return;
       var old = p.f, nf = ids[old];
       p.id = nf + p.id.slice(old.length); p.f = nf;
     });
-    doc.state = Object.assign(E.blankState(), st.state, { pages: pages });
+    var byId = function (m) { var o = {}; Object.keys(m || {}).forEach(function (k) { o[ids[k] || k] = m[k]; }); return o; };
+    doc.state = Object.assign(E.blankState(), st.state, { pages: pages, forms: byId(st.state.forms) }, st.state.ocHidden ? { ocHidden: byId(st.state.ocHidden) } : null);
     doc.files = files; doc.assets = assets; doc.colorIdx = files.size; doc.pending = null;
     return doc;
   };

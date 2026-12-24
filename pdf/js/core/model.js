@@ -23,6 +23,14 @@
     return out;
   };
   E.fileOfPage = function (p) { return p && p.f ? E.files.get(p.f) : null; };
+  /** The files a saved document keeps (of a file map and its state): every opened file, and the derived copies a page
+   * shows (a page edit, editor/text-strip.js) with the copies they were made from. A copy that only an undo step points at
+   * is left out: the history is not saved with the document. */
+  E.keptFiles = function (files, state) {
+    var need = new Set();
+    (state.pages || []).forEach(function (p) { var f = p.f && files.get(p.f); while (f && f.derived && !need.has(f.id)) { need.add(f.id); f = files.get(f.derived.from); } });
+    return Array.from(files.values()).filter(function (f) { return !f.locked && (!f.derived || need.has(f.id)); });
+  };
 
   /* ------------------------------------------------------------ geometry */
   /** The page's whole visible box (pdf.js page.view), before any crop: W×H points, its PDF origin and /Rotate. */

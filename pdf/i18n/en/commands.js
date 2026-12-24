@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'pdf.cmd.edit_objects': 'Edit page objects (images, artwork)',
   'pdf.cmd.edit_find': 'Find in document…',
   'pdf.cmd.edit_select_all': 'Select all pages',
+  'pdf.cmd.edit_select_all_page': 'Select everything on the page',
   'pdf.cmd.edit_copy': 'Copy annotation',
   'pdf.cmd.edit_paste': 'Paste annotation',
   'pdf.cmd.edit_escape': 'Back / deselect',

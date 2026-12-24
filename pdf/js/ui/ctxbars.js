@@ -59,7 +59,8 @@
     var PICK = { all: 'pdf.act.pick_all', page: 'pdf.act.pick_page', added: 'pdf.act.pick_added' }, mode = function () { return PICK[Ed.pickMode ? Ed.pickMode() : 'all']; };
     var pick = S.ibl('selectall', 'pdf.act.pick_tip', function (e) {
       var r = pick.getBoundingClientRect();
-      SlopUI.menu(Object.keys(PICK).map(function (m) { return { label: U.t(PICK[m]), check: Ed.pickMode() === m, radio: true, act: function () { Ed.setPickMode(m); } }; }), r.left, r.bottom + 4);
+      SlopUI.menu(Object.keys(PICK).map(function (m) { return { label: U.t(PICK[m]), check: Ed.pickMode() === m, radio: true, act: function () { Ed.setPickMode(m); } }; })
+        .concat(['-', { label: U.t('pdf.cmd.edit_select_all_page'), act: function () { Ed.selectAllOnPage(); } }]), r.left, r.bottom + 4); // a group on a touch screen too
       e.stopPropagation();
     }, function () { return U.t(mode()); });
     pick.id = 'btnPick'; pick.setAttribute('aria-haspopup', 'menu');

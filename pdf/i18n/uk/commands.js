@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'pdf.cmd.edit_objects': 'Редагувати об’єкти сторінки (зображення, малюнки)',
   'pdf.cmd.edit_find': 'Пошук у документі…',
   'pdf.cmd.edit_select_all': 'Вибрати всі сторінки',
+  'pdf.cmd.edit_select_all_page': 'Вибрати все на сторінці',
   'pdf.cmd.edit_copy': 'Копіювати анотацію',
   'pdf.cmd.edit_paste': 'Вставити анотацію',
   'pdf.cmd.edit_escape': 'Назад / зняти вибір',

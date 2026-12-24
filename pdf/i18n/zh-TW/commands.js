@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'pdf.cmd.edit_objects': '編輯頁面物件（圖片、圖案）',
   'pdf.cmd.edit_find': '在文件中尋找…',
   'pdf.cmd.edit_select_all': '選取所有頁面',
+  'pdf.cmd.edit_select_all_page': '選取頁面上的所有內容',
   'pdf.cmd.edit_copy': '複製標註',
   'pdf.cmd.edit_paste': '貼上標註',
   'pdf.cmd.edit_escape': '返回 / 取消選取',
