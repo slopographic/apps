@@ -39,6 +39,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.core.step_move_layer': 'Flytta lager',
   'photoslop.core.no_layer_below': 'Det finns inget lager under att sammanfoga med',
   'photoslop.core.show_before_merge': 'Visa lagret innan du sammanfogar det',
+  'photoslop.core.show_below_before_merge': 'Visa lagret under innan du sammanfogar med det',
+  'photoslop.core.show_hidden_before_merge': 'Visa de dolda lagren innan du sammanfogar dem',
   'photoslop.core.step_merge_down': 'Sammanfoga nedåt',
   'photoslop.core.step_merge_visible': 'Sammanfoga synliga',
   'photoslop.core.step_flatten': 'Gör till ett lager',

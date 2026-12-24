@@ -34,6 +34,12 @@
     draw();
   }
 
+  /** Asks first, as the editor does: a declined quote is read only until it is reopened. */
+  async function decline(x) {
+    const yes = await UI.confirm(t('quotes.ed.decline_q'), t('quotes.ed.decline_body', { number: x.number }), t('quotes.ed.decline_ok'), { danger: true });
+    if (yes) run(NS.quotes.setStatus(x.id, 'declined'), t('quotes.li.declined', { number: x.number }));
+  }
+
   function menuFor(x) {
     const items = [{ label: t('quotes.li.open'), act: () => NS.app.go(`q/${x.id}`) }];
     const open = x.status === 'draft' || x.status === 'sent';
@@ -42,7 +48,7 @@
       items.push({ label: t('quotes.ed.make_order'), act: () => run(NS.quotes.toOrder(x.id), t('quotes.li.ordered_t', { number: x.number })) });
       items.push({ label: t('quotes.ed.make_invoice'), act: () => run(NS.quotes.toInvoice(x.id), t('quotes.li.invoiced_t', { number: x.number })) });
     }
-    if (open) items.push({ label: t('quotes.li.decline'), act: () => run(NS.quotes.setStatus(x.id, 'declined'), t('quotes.li.declined', { number: x.number })) });
+    if (open) items.push({ label: t('quotes.li.decline'), act: () => decline(x) });
     if (x.status === 'declined') items.push({ label: t('quotes.ed.reopen'), act: () => run(NS.quotes.setStatus(x.id, 'draft'), t('quotes.li.reopened', { number: x.number })) });
     if (x.orderId) items.push({ label: t('quotes.li.open_order'), act: () => { location.href = `../orders/#o/${x.orderId}`; } });
     if (x.invoiceId) items.push({ label: t('quotes.li.open_invoice'), act: () => { location.href = `../invoices/#i/${x.invoiceId}`; } });

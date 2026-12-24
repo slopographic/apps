@@ -47,6 +47,12 @@
     if (ask || !S.fileName) return window.SlopUI.prompt(U.t('press.io.save_as_title'), U.t('press.io.file_name'), IO.baseName()).then(function (n) { if (n) return go(n.replace(/\.slpress$/i, '')); });
     return go(IO.baseName());
   };
+  /** Resolves true when the open document may be replaced (New, Open, a template, a dropped project): it has no unsaved
+      changes, or the user chose to discard them. Replacing clears undo, and the next autosave overwrites the old one. */
+  IO.confirmReplace = function () {
+    if (!S.doc || !S.dirty || !window.SlopUI) return Promise.resolve(true);
+    return window.SlopUI.confirm(U.t('press.io.replace_title'), U.t('press.io.replace_body', { name: IO.baseName() }), U.t('press.io.replace_discard'), { danger: true });
+  };
   /** Opens a document object (after fonts and images are ready the view re-lays out by itself). */
   IO.openDoc = function (doc, name) {
     PR.setDoc(doc, { fileName: name || null });

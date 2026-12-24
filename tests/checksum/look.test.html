@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><title>Checksum: the look (header, 1440 and 390 wide)</title>
 <style>body { margin: 0; } iframe { border: 0; display: block; height: 800px; }</style></head>
 <body>
-  <!-- Covers: checksum/js/layout.js, checksum/index.html, checksum/css/checksum.css -->
+  <!-- Covers: checksum/js/layout.js, checksum/index.html, checksum/css/checksum.css, shared/appbar/appbar.js -->
   <script src="../harness.js"></script>
   <script>
   const { describe, it, expect, waitFor } = SlopTest;
@@ -25,19 +25,20 @@
   }
 
   describe('Checksum: the look', () => {
-    it('the header leads with the home link (the app icon), then the name', async () => {
+    it('the header is the shared app bar: the home link (the app icon), then the name', async () => {
       const D = await open(1440);
-      const brand = D.querySelector('header.ck-top a.brand');
+      const brand = D.querySelector('#ck-bar header.sab .sab-brand > a.brand');
       expect(brand.getAttribute('href')).toBe('../');
       expect(brand.getAttribute('aria-label')).toBe('Slopographic home');
-      expect(brand.nextElementSibling.textContent).toBe('Checksum');
+      expect(D.querySelector('#ck-bar .sab-name').textContent).toBe('Checksum');
+      expect(D.querySelectorAll('header').length).toBe(1);
       expect(D.querySelector('.sps-dock')).toBe(null); // the corner Home and All apps pills are not needed
     }, { timeout: 40000 });
 
     it('at 1440px the header is one row, with the shell buttons (Theme, Apps, bell) at its end', async () => {
       const D = await open(1440);
       expect(laidOut(D, 1440)).toBe(true);
-      const top = D.querySelector('header.ck-top');
+      const top = D.querySelector('.ck-top');
       expect(top.getBoundingClientRect().height).toBeLessThan(60);
       expect(D.querySelector('main .ck-lede')).toBeTruthy(); // the intro moved under the header
     }, { timeout: 40000 });

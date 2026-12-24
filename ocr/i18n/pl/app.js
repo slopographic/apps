@@ -52,6 +52,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ocr.app.again_q': 'Odczytać tekst ponownie?',
   'ocr.app.again_body': 'Nowy tekst zastąpi tekst na każdej stronie, a poprawki, które zrobiłeś, przepadną.',
   'ocr.app.again': 'Odczytaj ponownie',
+  'ocr.app.clear_q': 'Wyczyścić wszystkie strony i ich tekst?',
+  'ocr.app.clear_body': 'Strony oraz odczytany z nich tekst wraz z wprowadzonymi poprawkami zostaną usunięte.',
   'ocr.app.making_pdf': 'Tworzenie PDF-a z możliwością wyszukiwania…',
   'ocr.app.pdf_saved': 'Zapisano PDF z możliwością wyszukiwania. Jego warstwa tekstu jest niewidoczna; służy do wyszukiwania i kopiowania.',
   'ocr.app.pdf_failed': 'Nie udało się utworzyć PDF-a z możliwością wyszukiwania: {error}',

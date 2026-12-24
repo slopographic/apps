@@ -1,7 +1,8 @@
 /* Slop Photo Sorter: swipe through a pile of photos and keep the best. Photos come from a drop, Choose files or a whole
  * folder; they stay in this browser's memory (nothing is uploaded or stored). Start sorting opens the swipe deck shared
  * with Slop Gallery (shared/deck/deck.js): like, dislike, skip, back, tag. The grid shows each photo with its decision and
- * tags, filtered by All, Not sorted yet, Liked, Disliked or a tag; a click opens the deck there. The liked photos download
+ * tags, filtered by All, Not sorted yet, Liked, Disliked or a tag; a click opens the deck there, × (or Delete on a
+ * focused photo) takes one out of the pile, and Clear asks first when decisions would be lost. The liked photos download
  * as a ZIP or go to Slop Drive; the decisions download as CSV. The model is js/model.js. */
 import { writeZip } from '../../shared/office/zip.js';
 
@@ -54,8 +55,13 @@ function card(it, i, list) {
   const badge = document.createElement('span');
   badge.className = 'so-badge'; badge.textContent = it.liked === 'liked' ? '♥' : it.liked === 'disliked' ? '✕' : '';
   const name = document.createElement('span');
-  name.className = 'so-name'; name.textContent = it.tags.length ? `${it.name} · ${it.tags.map((t) => '#' + t).join(' ')}` : it.name;
-  li.append(b, badge, name);
+  name.className = 'so-name'; name.textContent = it.tags.length ? `${it.name} · ${it.tags.map((tag) => '#' + tag).join(' ')}` : it.name;
+  b.addEventListener('keydown', (e) => { if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); removePhoto(it.id, i); } });
+  const x = document.createElement('button');
+  x.type = 'button'; x.className = 'so-x'; x.textContent = '×';
+  x.setAttribute('aria-label', t('sorter.app.remove', { name: it.name })); x.title = x.getAttribute('aria-label');
+  x.addEventListener('click', () => removePhoto(it.id, i));
+  li.append(b, badge, x, name);
   return li;
 }
 
@@ -104,6 +110,20 @@ async function driveLiked() {
   for (let i = 0; i < list.length; i++) await H.put(list[i].file, { name: n[i], from: 'sorter', folderId, meta: { tags: list[i].tags } });
   say(t('sorter.app.saved_drive', { n: list.length, folder: `Photo Sorter › Liked ${stamp}` }));   // the folder's name is the user's data: English
 }
+/** Takes one photo out of the pile (the file on the device stays); the focus goes to the photo now in its place. */
+function removePhoto(id, i) {
+  if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); }
+  set.remove(id);
+  const next = $('soGrid').children[Math.min(i, $('soGrid').children.length - 1)];
+  if (next) next.querySelector('.so-thumb').focus(); else $('soStart').focus();
+}
+/** The Clear button: asks first when a photo has a decision or a tag, which would be lost. */
+async function askClear() {
+  const n = set.items.filter((x) => x.liked || x.tags.length).length;
+  if (n && !(await UI.confirm(t('sorter.app.clear_q'), t('sorter.app.clear_body', { n }), t('sorter.app.clear'), { danger: true }))) return false;
+  clear();
+  return true;
+}
 function clear() {
   for (const u of urls.values()) URL.revokeObjectURL(u);
   urls.clear(); set.clear(); which = 'all'; say(''); draw();
@@ -130,7 +150,7 @@ function wire() {
   $('soZip').addEventListener('click', zipLiked);
   $('soDrive').addEventListener('click', driveLiked);
   $('soCsv').addEventListener('click', () => UI.download(new Blob([M.csv(set.items)], { type: 'text/csv' }), 'photo-decisions.csv'));
-  $('soClear').addEventListener('click', clear);
+  $('soClear').addEventListener('click', askClear);
   set.on(() => draw());
   addEventListener('beforeunload', (e) => { if (set.items.some((x) => x.liked || x.tags.length)) { e.preventDefault(); e.returnValue = ''; } });
   // a language change: the filters, the cards, the start button (and the status line, kept as it was said)
@@ -139,6 +159,6 @@ function wire() {
 }
 
 wire();
-window.SlopSorter.app = { set, deck, add, clear, start, draw, zipLiked, driveLiked, get which() { return which; } };
+window.SlopSorter.app = { set, deck, add, clear, askClear, removePhoto, start, draw, zipLiked, driveLiked, get which() { return which; } };
 // SlopCmd: the assistant's commands with arguments (ai-commands.js), loaded when the AI panel first asks
 if (window.SlopCmd) { window.SlopCmd.init({ app: 'sorter' }); if (window.SlopCmd.provide) window.SlopCmd.provide({ prepare: () => import('./ai-commands.js') }); }

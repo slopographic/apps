@@ -43,7 +43,7 @@
   AI.checkpoint = function () {
     const snap = M.clone(s.doc), file = Object.assign({}, s.file);
     return () => {
-      if (JSON.stringify(s.doc) === JSON.stringify(snap)) return true;
+      if (M.same(s.doc, snap)) return true;
       if (snap.roots.join() !== s.doc.roots.join() && file.name !== s.file.name) F.replaceScene(snap, file);
       else A.commit(snap);
       return true;

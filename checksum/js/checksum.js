@@ -6,15 +6,15 @@
   const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
   const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
   let file = null;
-  let last = { alg: null, hash: null };
+  let last = { file: null, alg: null, hash: null }; // the hash on the page, and the file and algorithm it is of
+  let seq = 0; // each show() takes a number; a run that is no longer the newest writes nothing
 
-  /** The hash of the chosen file, computed once per algorithm. */
-  async function hashOf(alg) {
-    if (last.alg === alg && last.hash) return last.hash;
-    const data = await file.arrayBuffer();
-    const hash = hex(await crypto.subtle.digest(alg, data));
-    last = { alg, hash };
-    return hash;
+  const isLast = (f, alg) => !!(f && last.file === f && last.alg === alg && last.hash);
+
+  /** The hash of a file, reused when it is the one already on the page. */
+  async function hashOf(alg, f) {
+    if (isLast(f, alg)) return last.hash;
+    return hex(await crypto.subtle.digest(alg, await f.arrayBuffer()));
   }
 
   /** Normalises a pasted hash: no spaces, lower case, and any "sha256:" style prefix removed. */
@@ -23,14 +23,21 @@
   }
 
   async function show() {
-    const alg = $('ck-alg').value;
+    const run = ++seq, f = file, alg = $('ck-alg').value;
     $('ck-copy').disabled = true;
-    if (!file) { $('ck-hash').textContent = ''; $('ck-verdict').textContent = ''; $('ck-status').textContent = ''; return; }
-    $('ck-status').textContent = t('checksum.app.reading', { name: file.name, mb: (file.size / 1048576).toFixed(1) });
-    const hash = await hashOf(alg);
+    if (!isLast(f, alg)) { last = { file: null, alg: null, hash: null }; $('ck-hash').textContent = ''; $('ck-verdict').textContent = ''; }
+    if (!f) { $('ck-status').textContent = ''; return; }
+    $('ck-status').textContent = t('checksum.app.reading', { name: f.name, mb: (f.size / 1048576).toFixed(1) });
+    let hash;
+    try { hash = await hashOf(alg, f); } catch (e) {
+      if (run === seq) $('ck-status').textContent = t('checksum.app.read_failed', { name: f.name });
+      return;
+    }
+    if (run !== seq) return; // another file or algorithm was chosen meanwhile
+    last = { file: f, alg, hash };
     $('ck-hash').textContent = hash;
     $('ck-copy').disabled = false;
-    $('ck-status').textContent = t('checksum.app.hash_of', { alg, name: file.name });
+    $('ck-status').textContent = t('checksum.app.hash_of', { alg, name: f.name });
     check();
   }
 
@@ -54,8 +61,7 @@
 
   function choose(f) {
     file = f || null;
-    last = { alg: null, hash: null };
-    show();
+    return show();
   }
 
   /** The algorithm a task page's link asks for (?alg=sha256|sha384|sha512|sha1), or null. This visit only: the choice
@@ -87,9 +93,9 @@
   if (window.SlopI18n && window.SlopI18n.on) window.SlopI18n.on(() => { if (file) show(); });
 
   // Exposed for the browser test and the assistant's commands (ai-commands.js).
-  window.SlopChecksum = { presetOf, hashOf: (alg, f) => { file = f; last = { alg: null, hash: null }; return hashOf(alg); }, clean,
+  window.SlopChecksum = { presetOf, hashOf, clean,
     /** Shows a file's hash on the page, checked against expected: { hash, verdict }. */
-    async use(f, alg, expected) { if (alg) $('ck-alg').value = alg; if (expected != null) $('ck-expect').value = expected; file = f; last = { alg: null, hash: null }; await show(); return { hash: last.hash, verdict: $('ck-verdict').textContent }; },
+    async use(f, alg, expected) { if (alg) $('ck-alg').value = alg; if (expected != null) $('ck-expect').value = expected; file = f; await show(); return { hash: last.hash, verdict: $('ck-verdict').textContent }; },
     /** Sets the published hash to check against (the paste box): the verdict, or '' when there is nothing to check. */
     expectHash(text) { $('ck-expect').value = text || ''; check(); return $('ck-verdict').textContent; },
     current: () => ({ file: file ? file.name : null, size: file ? file.size : null, algorithm: $('ck-alg').value, hash: last.hash, expected: $('ck-expect').value, verdict: $('ck-verdict').textContent }) };

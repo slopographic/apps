@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'biz.err.immutable': 'Cet enregistrement ne peut pas être modifié',
   'biz.err.posting_required': 'Cela ne passe que par ses propres règles',
   'biz.err.deleted': 'Cet enregistrement a été supprimé',
+  'biz.li.deleted_party': '{name} (supprimé)',
+  'biz.li.no_supplier': '(aucun fournisseur)',
   'biz.err.in_use': 'Encore utilisé',
   'biz.err.insufficient_stock': 'Stock insuffisant',
   'biz.err.overpayment': 'Plus que le montant dû',

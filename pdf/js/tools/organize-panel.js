@@ -17,17 +17,20 @@
             btn(t('pdf.tool.organize.pw_keep'), 'lock', function () { A.protect(A.protectPreset(had.security)); }, 'pw-keep', t('pdf.tool.organize.pw_keep_tip'))));
         files.innerHTML = '';
         var counts = {};
-        E.state.pages.forEach(function (p) { if (p.f) counts[p.f] = (counts[p.f] || 0) + 1; });
+        // a derived copy (a page whose text or pictures were edited) counts as the opened file it was made from
+        var mine = function (f) { return function (p) { return p.f && E.formRoot(p.f) === f.id; }; };
+        E.state.pages.forEach(function (p) { if (p.f) { var r = E.formRoot(p.f); counts[r] = (counts[r] || 0) + 1; } });
         if (!E.files.size) files.appendChild(note(t('pdf.tool.organize.no_files')));
         E.files.forEach(function (f) {
+          if (f.derived) return;
           var n = counts[f.id] || 0;
           files.appendChild(h('div', { class: 'file-item' + (n ? '' : ' unused') },
             h('span', { class: 'fdot', style: { '--fc': f.color } }),
             h('span', { class: 'fi-name', title: f.name }, f.name),
             h('span', { class: 'fi-meta' }, t('pdf.tool.organize.file_pages', { n: n, total: f.numPages }) + (f.decrypted ? ' · ' + t('pdf.tool.organize.file_had_pw') : '') + (f.locked ? ' · ' + t('pdf.tool.organize.file_locked') : '')),
-            h('button', { type: 'button', class: 'ib', title: t('pdf.tool.organize.select_file_tip'), 'aria-label': t('pdf.tool.organize.select_file_aria', { name: f.name }), html: U.icon('selectall'), onclick: function () { SP.organizer.setSelection(E.state.pages.filter(function (p) { return p.f === f.id; }).map(function (p) { return p.id; })); } }),
+            h('button', { type: 'button', class: 'ib', title: t('pdf.tool.organize.select_file_tip'), 'aria-label': t('pdf.tool.organize.select_file_aria', { name: f.name }), html: U.icon('selectall'), onclick: function () { SP.organizer.setSelection(E.state.pages.filter(mine(f)).map(function (p) { return p.id; })); } }),
             h('button', { type: 'button', class: 'ib', title: t(n ? 'pdf.tool.organize.remove_file_tip' : 'pdf.tool.organize.readd_file_tip'), 'aria-label': t(n ? 'pdf.tool.organize.remove_file_aria' : 'pdf.tool.organize.readd_file_aria', { name: f.name }), html: U.icon(n ? 'trash' : 'plus'), onclick: function () {
-              if (n) SP.app.remove(E.state.pages.filter(function (p) { return p.f === f.id; }).map(function (p) { return p.id; }));
+              if (n) SP.app.remove(E.state.pages.filter(mine(f)).map(function (p) { return p.id; }));
               else E.commit(t('pdf.tool.organize.undo_add_file', { name: f.name }), function (st) { st.pages = st.pages.concat(E.pagesForFile(f)); });
             } })));
         });

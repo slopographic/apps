@@ -27,6 +27,9 @@ function menuEnabled(it) {
   return true;
 }
 let subT = 0; // the pending hover-open of a submenu (one at a time)
+/** The keys that open and close a submenu: mirrored on a right-to-left page (<html dir="rtl">), as in SlopUI.menu. */
+const menuRtl = () => document.documentElement.getAttribute('dir') === 'rtl';
+const subKeys = () => (menuRtl() ? { open: 'ArrowLeft', close: 'ArrowRight' } : { open: 'ArrowRight', close: 'ArrowLeft' });
 /** Removes the open menus deeper than a level, except one (keep). */
 function closeDeeper(level, keep) { $$('.menu').forEach((mm) => { if (+mm.dataset.level > level && mm !== keep) mm.remove(); }); }
 function collapseInline(row) {
@@ -68,7 +71,7 @@ function subRow(row, it, level) {
   });
   row.addEventListener('click', () => { clearTimeout(subT); if (SlopUI.narrow()) toggleInline(); else openFly(false); });
   row.addEventListener('keydown', (e) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'Enter') return;
+    if (e.key !== subKeys().open && e.key !== 'Enter') return;
     e.preventDefault(); e.stopPropagation(); clearTimeout(subT);
     if (SlopUI.narrow()) { if (!row.classList.contains('sub-open')) toggleInline(); if (row.inlineEl) { const f = row.inlineEl.querySelector('.menu-row:not([disabled])'); if (f) f.focus({ preventScroll: true }); } }
     else openFly(true);
@@ -79,14 +82,15 @@ function renderMenu(items, x, y, level, inline = false) {
   for (const it of items) {
     if (it === '-') { m.append(h('div', { class: 'menu-sep', role: 'separator' })); continue; }
     const en = menuEnabled(it);
-    const row = h('button', { class: 'menu-row' + (it.sub ? ' has-sub' : ''), type: 'button', role: 'menuitem', disabled: !en, 'aria-haspopup': it.sub ? 'menu' : null },
-      h('span', { class: 'menu-check' }, it.check ? (it.check() ? '✓' : '') : ''),
+    const on = it.check ? !!it.check() : null;   // a check row says its state to a screen reader
+    const row = h('button', { class: 'menu-row' + (it.sub ? ' has-sub' : ''), type: 'button', role: it.check ? 'menuitemcheckbox' : 'menuitem', 'aria-checked': it.check ? String(on) : null, disabled: !en, 'aria-haspopup': it.sub ? 'menu' : null },
+      h('span', { class: 'menu-check' }, on ? '✓' : ''),
       h('span', { class: 'menu-label' }, it.dyn ? it.dyn() : it.label),
-      h('span', { class: 'menu-key' }, it.sub ? '▸' : menuKey(it)));
+      h('span', { class: 'menu-key' }, it.sub ? (menuRtl() ? '◂' : '▸') : menuKey(it)));
     if (it.sub) subRow(row, it, level);
     else {
       row.addEventListener('pointerenter', () => { clearTimeout(subT); closeDeeper(level); });
-      row.addEventListener('click', () => { closeMenus(); if (en) it.act(); });
+      row.addEventListener('click', () => { const b = openMenu && openMenu.kb && openMenu.btn; closeMenus(); if (b && b.isConnected) b.focus({ preventScroll: true }); if (en) it.act(); });   // from the keyboard, focus goes back to the bar (a dialog returns it there)
     }
     m.append(row);
   }
@@ -96,7 +100,7 @@ function renderMenu(items, x, y, level, inline = false) {
     const rows = $$('.menu-row:not([disabled])', m), i = rows.indexOf(document.activeElement);
     if (e.key === 'ArrowDown') { e.preventDefault(); (rows[i + 1] || rows[0]).focus(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); (rows[i - 1] || rows[rows.length - 1]).focus(); }
-    else if (e.key === 'Escape' || e.key === 'ArrowLeft') { e.preventDefault(); e.stopPropagation(); leaveSub(m); }
+    else if (e.key === 'Escape' || e.key === subKeys().close) { e.preventDefault(); e.stopPropagation(); leaveSub(m); }
   });
   m.style.left = x + 'px'; m.style.top = y + 'px';
   document.body.append(m);
@@ -110,7 +114,7 @@ function showMenu(btn, items, focus) {
   btn.classList.add('open');
   const r = btn.getBoundingClientRect();
   const m = renderMenu(items, r.left, r.bottom, 0);
-  openMenu = { btn, m };
+  openMenu = { btn, m, kb: !!focus };
   if (focus) { const f = m.querySelector('.menu-row:not([disabled])'); if (f) f.focus(); }
 }
 

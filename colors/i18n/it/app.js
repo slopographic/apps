@@ -71,4 +71,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'colors.io.saved': 'Salvato {name} in Slop Drive',
   'colors.io.ase_binary': 'Un file .ase è binario: scaricalo o salvalo in Slop Drive',
   'colors.io.copied': 'Tavolozza copiata come {name}',
+  'colors.io.opened': 'Aperta la tavolozza {name}',
+  'colors.io.capped': '{name} ha {n} colori: la tavolozza conserva i primi {max}',
+  'colors.app.pal_cleared': 'Tavolozza svuotata',
+  'colors.app.pal_replaced': 'La tavolozza è ora {name}',
 });

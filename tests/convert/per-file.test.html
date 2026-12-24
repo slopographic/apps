@@ -212,6 +212,19 @@
       expect($('.cv-bulk-none').textContent).toBe('No format fits the selected file. Select files of one kind, or set each row.');
       expect(T.targets()).toEqual([]);
     }, { timeout: 40000 });
+    it('a big batch: a redraw resolves each file\'s target a few times, not once per card for every file', async () => {
+      await open('../../convert/index.html');
+      const n = 60;
+      await T.addFiles(Array.from({ length: n }, (_, k) => new W.File(['a,b\n'], `f${k}.csv`, { type: 'text/csv' })));
+      expect(T.items.length).toBe(n);
+      let calls = 0;
+      const own = T.targetOf;
+      T.targetOf = function (it) { calls++; return own.call(this, it); };
+      row('f3.csv').querySelector('.cv-file-check').click();   // a checkbox tick redraws every card
+      delete T.targetOf;
+      expect($$('li.cv-file').length).toBe(n);
+      expect(calls < n * 8).toBe(true);
+    }, { timeout: 40000 });
   });
 
   describe('a phone: 390 px', () => {

@@ -220,6 +220,11 @@ window.SlopI18n && window.SlopI18n.add('ig', {
   'ui.tabs.m_close_others': 'Mechie taabụ ndị ọzọ',
   'ui.tabs.m_close_right': 'Mechie taabụ n\'aka nri',
   'ui.tabs.blank': 'Taabụ {n} enweghị ọdịnaya echekwara na ngwaọrụ a, ya mere ha mepere n’efu.',
+  'ui.tabs.what': 'taabụ gị meghere',
+  'ui.tabs.save_failed': 'Enweghị ike ichekwa taabụ gị meghere n’ngwaọrụ a, ya mere ibuli ihuenyo ga-ekwe ka mgbanwe ndị kacha ọhụrụ alaghachi.',
+  'ui.pwa.persist_granted': 'Browser ahụ na-echekwa ya. Ekwela ikwe ka Slop Drive na-echekwa, ya mere a gaghị ehichapụ ya iji wepụ ohere. Ihichapụ data saịtị a ga-ehichapụkwa faịlụ gị.',
+  'ui.pwa.persist_denied': 'Browser ahụ akwaghị nkwa ichekwa Slop Drive. Ọ nwere ike ichapụ ya mgbe ohere agwụla. Iji dị nchebe, bupu ụdịdị nke ọma site na Nchekwa & weghachi.',
+  'ui.pwa.persist_unsupported': 'Browser a enweghị ike ikwe nkwa ichekwa nchekwa. Bupu ụdịdị nke ọma site na Nchekwa & weghachi mgbe ụfọdụ.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Zuru ezu',
   'ui.viewmode.focus': 'Ntụgharị uche',

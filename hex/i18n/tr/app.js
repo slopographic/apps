@@ -58,6 +58,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'hex.app.empty_file': '{name} boş',
   'hex.app.drive_title': 'Slop Hex’te aç',
   'hex.app.saved': '{name} Slop Drive’a kaydedildi',
+  'hex.app.save_failed': 'Slop Drive’a kaydedilemedi: {error}',
   'hex.app.downloaded': '{name} indirildi',
   'hex.app.select_first': 'Önce bazı baytları seçin',
   'hex.app.copy_max': 'Kopyalamak için en fazla 1 MB seçin',

@@ -9,9 +9,9 @@
   <iframe id="app"></iframe>
   <script src="../harness.js"></script>
   <script>
-  // Covers: timesheets/index.html, timesheets/js/ui/app.js, timesheets/js/ui/list.js, timesheets/js/ui/timer.js, timesheets/js/ui/editor.js
+  // Covers: shared/biz/panel.js, timesheets/index.html, timesheets/js/ui/app.js, timesheets/js/ui/list.js, timesheets/js/ui/timer.js, timesheets/js/ui/editor.js
   // Covers: timesheets/js/ui/bill.js, timesheets/js/ui/commands.js, timesheets/js/core/entries.js, timesheets/js/core/time.js, timesheets/css/timesheets.css
-  const { describe, it, expect, waitFor, run } = SlopTest;
+  const { describe, it, expect, waitFor, sleep, run } = SlopTest;
   let W, D, ada;
   const $ = (id) => D.getElementById(id);
   const set = (id, v) => { const e = $(id); if (e.type === 'checkbox') e.checked = v; else e.value = v; e.dispatchEvent(new W.Event('input', { bubbles: true })); e.dispatchEvent(new W.Event('change', { bubbles: true })); };
@@ -25,7 +25,7 @@
   }
   async function logTime(o) {
     W.SlopTimesheets.app.go('new');
-    await waitFor(() => !$('view-edit').hidden && $('eCustomer').options.length > 1 && $('eTitle').textContent === 'Log time');
+    await waitFor(() => !$('view-edit').hidden && !$('eForm').hasAttribute('aria-busy') && $('eCustomer').options.length > 1 && $('eTitle').textContent === 'Log time');
     if (o.customer !== undefined) set('eCustomer', o.customer);
     await waitFor(() => $('eCurrency').value !== '' && $('eBillable').checked === !!o.customer);
     set('eDescription', o.description); set('eDuration', o.duration);
@@ -57,7 +57,7 @@
     });
     it('a new entry for the same customer takes the last rate and project; a bad time is refused in plain words', async () => {
       W.SlopTimesheets.app.go('new');
-      await waitFor(() => !$('view-edit').hidden && $('eCustomer').options.length > 1);
+      await waitFor(() => !$('view-edit').hidden && !$('eForm').hasAttribute('aria-busy') && $('eCustomer').options.length > 1);
       set('eCustomer', ada.id);
       await waitFor(() => $('eRate').value === '80.00' && $('eProject').value === 'Website');
       set('eDescription', 'x'); set('eDuration', 'lots');
@@ -79,7 +79,26 @@
       await waitFor(() => $('tmGo').textContent === 'Stop' && $('tmDesc').value === 'Call with Ada');
       $('tmGo').click();
       await waitFor(() => !$('view-edit').hidden && $('eDescription').value === 'Call with Ada' && $('eDuration').value === '0:01');
+      // the measured time is only in the form: leaving asks, and Cancel keeps it
+      const real = W.SlopUI.confirm;
+      let asked = 0, answer = false;
+      W.SlopUI.confirm = async () => { asked++; return answer; };
       W.SlopTimesheets.app.go('list');
+      await waitFor(() => asked === 1);
+      await sleep(100);
+      expect(W.location.hash).toBe('#new');
+      expect($('eDuration').value).toBe('0:01');
+      expect(W.SlopGuard.hasUnsaved()).toBe(true);
+      // the timer again while the Log time form is open: Stop fills that form in
+      set('eDescription', ''); set('eDuration', '');
+      $('tmDesc').value = 'Second call';
+      $('tmGo').click();
+      $('tmGo').click();
+      await waitFor(() => $('eDescription').value === 'Second call' && $('eDuration').value === '0:01');
+      answer = true;
+      W.SlopTimesheets.app.go('list');
+      await waitFor(() => asked === 2 && !$('view-list').hidden);
+      W.SlopUI.confirm = real;
     });
     it('Bill: the open hours of Ada become one draft invoice; the time is billed and locked', async () => {
       await logTime({ customer: ada.id, description: 'Copywriting', duration: '2:00', rate: '60' });
@@ -102,6 +121,20 @@
       expect($('eDelete').hidden).toBe(true);
       expect($('eBilled').textContent).toContain('Void that invoice');
     });
+    it('the list beside an open entry follows a delete, and an entry opened from a link has its list and filter', async () => {
+      await logTime({ customer: '', description: 'Scratch', duration: '10m' });
+      await waitFor(() => !$('view-list').hidden && rows().length === 4);
+      const all = (await W.SlopTimesheets.entries.rows()).value, keep = all.find((e) => e.description === 'Bookkeeping'), gone = all.find((e) => e.description === 'Scratch');
+      W.SlopTimesheets.app.go(`t/${keep.id}`);
+      await waitFor(() => !$('view-edit').hidden && $('eDescription').value === 'Bookkeeping');
+      const real = W.SlopUI.confirm;
+      W.SlopUI.confirm = async () => true;
+      W.SlopTimesheets.listView.menuFor(gone).find((i) => i.label === 'Delete…').act();
+      await waitFor(() => rows().length === 3 && $('tSummary').textContent === '3 entries');
+      W.SlopUI.confirm = real;
+      await boot(`#t/${keep.id}`);
+      await waitFor(() => $('eDescription').value === 'Bookkeeping' && rows().length === 3 && $('tCustomer').options.length > 1);
+    });
     it('the CSV holds what is shown, and the page has no sideways scroll at 390 px', async () => {
       W.SlopTimesheets.app.go('list');
       await waitFor(() => rows().length === 3);
@@ -118,6 +151,22 @@
       W.SlopTimesheets.app.go('bill');
       await waitFor(() => !$('view-bill').hidden);
       expect(D.documentElement.scrollWidth <= 391).toBe(true);
+    });
+    it('on a phone an entry opens in the sheet on every tap of its row, also after the sheet was closed', async () => {
+      W.SlopTimesheets.app.go('list');
+      await waitFor(() => !$('view-list').hidden && rows().length === 3);
+      const sheetOn = () => $('view-edit').classList.contains('ssh-on');
+      const escape = () => D.body.dispatchEvent(new W.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      rows()[0].click();
+      await waitFor(() => W.location.hash.startsWith('#t/') && sheetOn());
+      escape();
+      await waitFor(() => !sheetOn());
+      rows()[1].click();                 // another entry
+      await waitFor(() => sheetOn());
+      escape();
+      await waitFor(() => !sheetOn());
+      rows()[1].click();                 // the same entry again: no new address
+      await waitFor(() => sheetOn());
     });
   });
   run();

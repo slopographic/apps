@@ -23,12 +23,12 @@
     return true;
   }
 
-  /** job: { title, html (fragment), paper, orientation, fullDocument: () => string }.
+  /** job: { title, html (fragment), paper, orientation, margin, scale, fullDocument: () => string }.
    *  Returns the path used: 'SlopPrint' or 'built-in', or '' when no dialog opened. */
   function print(job) {
     const SP = window.SlopPrint;
     if (SP && typeof SP.open === 'function') {
-      const dlg = SP.open({ title: job.title, html: job.html, paper: job.paper, orientation: job.orientation });
+      const dlg = SP.open({ title: job.title, html: job.html, paper: job.paper, orientation: job.orientation, margin: job.margin, scale: job.scale });
       return dlg ? 'SlopPrint' : '';
     }
     return builtIn(job.fullDocument) ? 'built-in' : '';

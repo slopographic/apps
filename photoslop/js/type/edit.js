@@ -56,6 +56,7 @@ function teRead() {
   return clean;
 }
 function startTypeEdit(p, L, selectAll) {
+  if (L && L.locked) { toast(tr('photoslop.core.layer_locked')); return; }
   endTypeEdit();
   const t = L ? normText(L.text) : normText(Object.assign({}, T.type, { str: '', x: Math.round(p.x), y: Math.round(p.y), color: C.fg }));
   const el = h('div', { class: 'type-edit', contenteditable: 'plaintext-only', spellcheck: 'false', role: 'textbox', 'aria-multiline': 'true', 'aria-label': tr('photoslop.type.layer_text') });
@@ -113,6 +114,7 @@ async function endTypeEdit(cancel) {
 /** Edit a type layer with all its text selected (double-click on its thumbnail, Layer ▸ Type ▸ Edit Text). */
 function editTypeLayer(L = activeLayer()) {
   if (!L || !L.text) return;
+  if (L.locked) { toast(tr('photoslop.core.layer_locked')); return; }
   if (UI.tool !== 'type') selectTool('type');
   D.activeId = L.id; UI.editMask = false; emit('doc');
   startTypeEdit(null, L, true);

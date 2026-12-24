@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Roaming mascot fixture</title>
   <!-- A page for tests/buddy/roam.test.html: a header, content in a column with gutters, a toolbar of controls and an
-       area marked off for the mascot ([data-mascot-avoid]). Query: ?size=<desktop>,<phone>&roam=float|hop&reduce=1 -->
+       area marked off for the mascot ([data-mascot-avoid]). Query: ?size=<desktop>,<phone>&roam=float|hop&reduce=1&clock=manual
+       (clock=manual: the roaming runs on a clock the test moves on, window.advance(ms), so a busy machine cannot change it) -->
   <style>
     body { margin: 0; background: #f3f4f6; color: #111827; font: 15px/1.5 system-ui; min-height: 500vh;   /* room for long scrolls */ }
     body > header { position: sticky; top: 0; height: 56px; background: #1f2937; color: #fff; display: flex; align-items: center; padding: 0 16px; z-index: 5; }
@@ -36,6 +37,20 @@
     if (size) { const [desktop, phone] = size.split(',').map(Number); cfg.size = { desktop, phone }; }
     cfg.roam = q.get('roam') || '';
     if (q.get('reduce')) cfg.reduce = true;
+    if (q.get('clock') === 'manual') {
+      let now = performance.now(), id = 0;
+      const due = new Map();
+      cfg.clock = { now: () => now, frame: (fn) => { due.set(++id, fn); return id; }, cancel: (n) => { due.delete(n); } };
+      window.clockNow = () => now;
+      /** Moves the mascot's clock on by ms, a frame every 16 ms. */
+      window.advance = (ms) => {
+        for (let left = ms; left > 0; left -= 16) {
+          now += Math.min(16, left);
+          const fns = [...due.values()]; due.clear();
+          for (const fn of fns) fn(now);
+        }
+      };
+    }
     await S.start(cfg);
     S.show(true);
     window.slotReady = true;

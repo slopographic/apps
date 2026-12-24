@@ -1,6 +1,8 @@
 /* SlopCut tests: media import (thumbnails, duration, waveform), frame-accurate decoding, export to
-   MP4/WebM checked by demuxing, GIF, project save/open, autosave. A synthetic test video is encoded
-   in the page with VideoEncoder; those tests skip (pass with a note) when WebCodecs is missing. */
+   MP4/WebM checked by demuxing, GIF, project save/open, autosave, and a second SlopCut tab that never replaces the first
+   tab's project or its stored media. A synthetic test video is encoded
+   in the page with VideoEncoder; those tests skip (pass with a note) when WebCodecs is missing.
+   Covers: slopcut/js/io/session.js, slopcut/js/media/library.js */
 (function () {
   'use strict';
   const { describe, it, expect, waitFor } = SlopTest;
@@ -134,6 +136,26 @@
       await waitFor(() => ST.SE.doc.clips.some((c) => c.kind === 'title' && c.text.str === 'Persist me'));
       const img = ST.SE.doc.clips.find((c) => c.kind === 'image');
       await waitFor(() => ST.SE.media.ready(img.media));
+    }, { timeout: 40000 });
+    it('a second SlopCut tab neither restores nor autosaves, and its New project keeps the first tab\'s stored media', async () => {
+      const SE = ST.SE, idb = SE.util.idb;
+      const png = await SE.synth.png(16, 16, (g) => { g.fillStyle = '#654321'; g.fillRect(0, 0, 16, 16); });
+      const [m] = await SE.media.importFiles([new ST.win.File([png], 'first-tab.png', { type: 'image/png' })]);
+      SE.change('add', (p) => ST.E.addMedia(p, m, ST.M.videoTracks(p)[0].id, 0));
+      await SE.session.save();
+      expect(SE.session.role).toBe('writer');
+      const other = await ST.boot('phone');                          // the second tab
+      const O = other.SE;
+      expect(O.session.role).toBe('other');
+      expect(O.doc.clips.length).toBe(0);                            // the first tab's project is not opened twice
+      O.change('m', (p) => ST.E.addGenerated(p, 'color', O.model.videoTracks(p)[0].id, 0, 2, { color: '#ff00ff' }));
+      await O.session.newProject(false);
+      await O.session.save();
+      expect((await idb.mediaKeys()).includes(m.id)).toBe(true);    // its media are still stored
+      const rec = await idb.get('project');
+      expect(rec.doc.clips.some((c) => c.media === m.id)).toBe(true);   // and the autosave is still the first tab's
+      expect(other.document.querySelector('.sui-toast').textContent).toContain('open in another tab');
+      document.getElementById('phone').src = 'about:blank';
     }, { timeout: 40000 });
   });
 })();

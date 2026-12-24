@@ -31,6 +31,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'remix.send.no_drive': '此處無法使用 Slop Drive',
   'remix.send.sending': '正在傳送到 SlopCut…',
   'remix.send.opened': '已在 SlopCut 中開啟：{n} 個片段，清單 {name}',
+  'remix.send.failed': '無法傳送到 SlopCut：{msg}',
   'remix.export.first': '請先按「重新混剪」，再匯出',
   'remix.export.unsupported': '此瀏覽器無法在此錄製影片。請使用「傳送到 SlopCut」來匯出。',
   'remix.export.stop': '停止匯出',

@@ -32,6 +32,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'remix.send.no_drive': 'Slop Drive ist hier nicht verfügbar',
   'remix.send.sending': 'Wird an SlopCut gesendet…',
   'remix.send.opened': 'In SlopCut geöffnet: {n} Clips, Manifest {name}',
+  'remix.send.failed': 'Konnte nicht an SlopCut gesendet werden: {msg}',
   'remix.export.first': 'Zuerst „Remix“ drücken, dann exportieren',
   'remix.export.unsupported': 'Dieser Browser kann hier kein Video aufnehmen. Zum Exportieren „An SlopCut senden“ verwenden.',
   'remix.export.stop': 'Export anhalten',

@@ -6,7 +6,7 @@
  * press it work as before.
  *   const fr = frameTool(tool)   after buildTool; fr.paint() after every render and every result
  *   runLabel(tool)               Convert's words: "Convert 3 files", or "Convert all (10)" while rows are selected (it
- *                                ignores the selection; Convert selected is in the bulk bar) */
+ *                                ignores the selection; Convert selected is in the bulk bar), and Cancel while it runs */
 import { h } from './dom.js';
 import { tr } from '../core/i18n.js';
 import '../../../shared/ui/sheet.js';          // window.SlopSheet: the phone sheet
@@ -45,7 +45,7 @@ export function frameTool(tool) {
       ]);
     }
     panel.footer([
-      { el: ui.run, primary: true, label: runLabel(tool), title: tr('convert.frame.convert_tip') },
+      { el: ui.run, primary: true, label: runLabel(tool), title: tool.busy ? tr('convert.frame.cancel_tip') : tr('convert.frame.convert_tip') },
       { el: ui.clear, disabled: !n },
     ], { more: out ? tr('convert.frame.results') : tr('convert.frame.details') });
   }
@@ -53,6 +53,7 @@ export function frameTool(tool) {
 }
 
 export function runLabel(tool) {
+  if (tool.busy) return tr('convert.frame.cancel');
   const files = tool.groups().reduce((s, g) => s + g.items.length, 0);
   if (files && tool.selected().length) return tr('convert.frame.convert_all_n', { n: files });
   return files > 1 && tool.side ? tr('convert.frame.convert_n', { n: files }) : tr('convert.tool.convert');

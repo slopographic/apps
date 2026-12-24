@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Slopnodes · connect, edit and undo</title>
+  <!-- Covers: nodes/js/app.js, nodes/js/view.js, nodes/index.html, shared/ctxmenu.js -->
   <style>body { margin: 0; background: #111; color: #eee; font: 13px system-ui; } iframe { width: 1280px; height: 800px; border: 0; }</style>
 </head>
 <body>
@@ -62,9 +63,41 @@
       const target = box('price');
       const r = target.getBoundingClientRect();
       target.dispatchEvent(new (win().MouseEvent)('contextmenu', { bubbles: true, cancelable: true, clientX: r.left + 20, clientY: r.top + 20 }));
-      const dup = await until(() => [...doc().querySelectorAll('.snm-item')].find((b) => b.textContent.startsWith('Duplicate')), 'the node menu');
+      const dup = await until(() => [...doc().querySelectorAll('.sui-menu .sui-row')].find((b) => b.textContent.startsWith('Duplicate')), 'the node menu');
       dup.click();
       await until(() => boxes().length === n + 1, 'the copy');
+    });
+    it('Shift+F10 on a node opens its menu; ArrowDown reaches Delete past Change type; Escape gives the focus back', async () => {
+      const name = box('price').querySelector('.sn-name');
+      name.focus();
+      name.dispatchEvent(new (win().KeyboardEvent)('keydown', { key: 'F10', shiftKey: true, bubbles: true, cancelable: true }));
+      const menu = await until(() => doc().querySelector('.sui-menu'), 'the keyboard menu');
+      const label = () => (doc().activeElement.querySelector('.sui-lbl') || {}).textContent;
+      const seen = [label()];
+      for (let i = 0; i < 12 && seen[seen.length - 1] !== 'Delete'; i++) {
+        doc().activeElement.dispatchEvent(new (win().KeyboardEvent)('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true }));
+        seen.push(label());
+      }
+      expect(seen).toContain('Duplicate');
+      expect(seen[seen.length - 1]).toBe('Delete');
+      doc().activeElement.dispatchEvent(new (win().KeyboardEvent)('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      await until(() => !menu.isConnected, 'the menu to close');
+      expect(doc().activeElement).toBe(name);
+    });
+    it('Connect output to ▸ wires two nodes without a pointer, and Disconnect input ▸ takes the wire off', async () => {
+      const before = wires();
+      const pick = async (row, sub) => {
+        const r = await until(() => [...doc().querySelectorAll('.sui-menu .sui-row')].find((b) => b.textContent.startsWith(row)), row);
+        r.click();
+        const s = await until(() => [...doc().querySelectorAll('.sui-menu[data-level="1"] .sui-row')].find((b) => b.textContent.trim() === sub), sub);
+        s.click();
+      };
+      box('price').querySelector('.sn-more').click();
+      await pick('Connect output to', 'qty');
+      await until(() => wires() === before + 1, 'the new wire');
+      box('qty').querySelector('.sn-more').click();
+      await pick('Disconnect input', 'price');
+      await until(() => wires() === before, 'the wire taken off');
     });
     it('undo brings back what was there before the last change', async () => {
       const n = boxes().length;

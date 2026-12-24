@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'expenses.ed.copy_of': '{name} kopyası',
   'expenses.ed.new': 'Yeni gider',
   'expenses.ed.gone': 'Bu gider artık yok.',
+  'expenses.ed.unsaved': 'Bu gider henüz kaydedilmedi. Yine de çıkılsın mı?',
   'expenses.ed.description': 'Açıklama',
   'expenses.ed.without_tax': 'Vergisiz',
   'expenses.ed.paid_by': 'Ödeyen',

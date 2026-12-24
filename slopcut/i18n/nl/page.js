@@ -60,6 +60,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'slopedit.io.saved': '{name} opgeslagen',
   'slopedit.io.saved_drive': '{name} opgeslagen in Slop Drive',
   'slopedit.io.save_failed': 'Kon niet opslaan: {error}',
+  'slopedit.io.autosave_failed': 'Dit project wordt niet bewaard in deze browser (de opslag is vol of geblokkeerd). Sla het op als projectbestand om het te bewaren.',
+  'slopedit.io.other_tab': 'SlopCut staat open in een ander tabblad, dat zijn project in deze browser bewaart. Wat je hier maakt wordt niet bewaard: sla het op als projectbestand.',
   'slopedit.io.recording': 'Opnemen in real time · {at} / {of}',
   'slopedit.io.reel_failed': 'Kon de reel niet openen: {error}',
   'slopedit.io.reel_two': 'De reel heeft minstens twee foto’s nodig; {n} konden worden gelezen',

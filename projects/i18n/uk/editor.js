@@ -35,6 +35,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'projects.ed.waits': 'Чекає на (має завершитися до початку цього)',
   'projects.ed.waiting': 'Чекає на це: {names}.',
   'projects.ed.task': 'Завдання',
+  'projects.ed.unsaved': 'У цьому завданні є незбережені зміни. Все одно вийти?',
   'projects.pr.blue': 'Синій',
   'projects.pr.green': 'Зелений',
   'projects.pr.amber': 'Бурштиновий',

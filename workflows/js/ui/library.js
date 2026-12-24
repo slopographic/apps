@@ -11,6 +11,7 @@ import { tr } from '../core/text.js';
 import { saveBlob } from '../../../convert/js/io/files.js';
 import { h } from '../../../convert/js/ui/dom.js';
 import { addStep } from './addmenu.js';
+import { localPictures } from '../core/compat.js';
 
 const g = globalThis;
 const toast = (m) => { if (g.SlopUI) g.SlopUI.toast(m); };
@@ -44,7 +45,13 @@ export function createLibrary(ctx, els = {}) {
       { heading: tr('workflows.tool.templates', 'Templates') }, ...TEMPLATES.map((t) => ({ label: tplName(t), keywords: [t.blurb, tplBlurb(t)], act: () => openTemplate(t.id) }))];
   }
 
+  /** Leaves out a picture given as a link (it would load from another site), and says so. */
+  function keepLocal(op, options) {
+    if (localPictures(op, options)) toast(tr('workflows.lib.link_picture', 'A picture from a link was left out: pictures in a workflow come from this device.'));
+    return options;
+  }
   function open(doc, { id = null, label }) {
+    for (const s of doc.steps) keepLocal(R.byId(s.id), s.options);
     setDoc(doc, { id, label });
     emit('opened', doc);
     renderList();
@@ -143,7 +150,7 @@ export function createLibrary(ctx, els = {}) {
     if (got && got.doc) for (const s of got.doc.steps) {
       const op = R.byId(s.id);
       if (!op) { toast(tr('workflows.lib.no_step', 'This page has no step {id}.', { id: s.id })); continue; }
-      addStep(ctx, s.id, got.settings && op.fromApp ? op.fromApp(got.settings) : s.options);
+      addStep(ctx, s.id, keepLocal(op, { ...(got.settings && op.fromApp ? op.fromApp(got.settings) : s.options) }));
       toast(tr('workflows.lib.added_with', 'Added {step} with {app}’s settings', { step: op.label, app: R.appLabel(op.app) }));
     } else if (got) toast(got.errors[0]);
   }

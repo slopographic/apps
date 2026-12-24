@@ -27,5 +27,6 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'press.app.thread_hint': 'Auf einen Textrahmen klicken (oder einen neuen aufziehen), um den Text fortzusetzen',
   'press.app.paste_hint': 'Ctrl/Cmd+V zum Einfügen verwenden',
   'press.app.master_left': '{name} (links)',
-  'press.app.master_right': '{name} (rechts)'
+  'press.app.master_right': '{name} (rechts)',
+  'press.app.autosave_failed': 'Dieser Browser kann keine automatische Kopie deiner Arbeit speichern. Speichere sie in einer Datei oder auf Slop Drive, bevor du den Tab schließt.',
 });

@@ -1,5 +1,6 @@
 /* SlopClean: reading pictures, previews, decode checks and copy names. Classic script; sets window.CL.io.
- * An item is one picture: { id, name, size, blob, bytes, driveId, format, label, findings, out, error, thumb }. */
+ * An item is one picture: { id, name, size, blob, bytes, driveId, format, label, findings, out, error, thumb }.
+ * loadError / loadErrorMsg: why load() could not read it (kept, so each clean pass shows it again). */
 (function () {
   'use strict';
   const CL = (window.CL = window.CL || {});
@@ -25,15 +26,18 @@
       }
       else if (ins.format !== 'tiff') item.thumb = URL.createObjectURL(blob);
     } catch (err) {
+      const reason = String(err.message || '').replace(/\.+$/, '');
       item.error = err.message || 'This file could not be read.';   // i18n-ignore (shown as clean.err.unreadable)
-      item.errorMsg = err.message ? null : { k: 'clean.err.unreadable' };
+      item.errorMsg = reason ? { k: 'clean.err.damaged', v: { reason } } : { k: 'clean.err.unreadable' };
     }
+    // kept apart from the clean result: clean() starts from it, so a file that was never read stays an error
+    item.loadError = item.error; item.loadErrorMsg = item.errorMsg || null;
     return item;
   }
 
   /** Clean one item with the chosen categories. The result is checked by decoding it (TIFF: the structure only). */
   async function clean(item, remove) {
-    item.out = null; item.error = ''; item.errorMsg = null;
+    item.out = null; item.error = item.loadError || ''; item.errorMsg = item.loadErrorMsg || null;
     if (!item.bytes || !item.format || item.error) return item;
     try {
       const out = C().strip(item.bytes, { remove });

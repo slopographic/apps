@@ -5,6 +5,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('hi', {
+    'notfound.title': '404 · यहाँ बस slop है',
+    'notfound.text': 'यह पेज मौजूद नहीं है (अब नहीं है)।',
+    'notfound.home': 'होमपेज पर जाएँ',
+    'offline.title': 'आप ऑफ़लाइन हैं',
+    'offline.text': 'यह पेज इस डिवाइस पर सेव नहीं हुआ था। पहले खोले गए पेज अब भी ऑफ़लाइन काम करते हैं।',
+    'offline.drive': 'Slop Drive खोलें',
     'nav.home': 'होम',
     'nav.apps': 'ऐप्स',
     'nav.status': 'स्थिति',

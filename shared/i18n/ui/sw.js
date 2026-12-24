@@ -225,6 +225,11 @@ window.SlopI18n && window.SlopI18n.add('sw', {
   'ui.tabs.m_close_right': 'Funga vichupo vilivyo upande wa kulia',
   'ui.tabs.blank': 'Vichupo {n} havikuwa na maudhui yaliyohifadhiwa kwenye kifaa hiki, kwa hivyo vimefunguka vitupu.',
   'ui.tabs.blank#one': 'Kichupo {n} hakikuwa na maudhui yaliyohifadhiwa kwenye kifaa hiki, kwa hivyo kimefunguka kitupu.',
+  'ui.tabs.what': 'vichupo vyako vilivyofunguliwa',
+  'ui.tabs.save_failed': 'Vichupo vyako vilivyofunguliwa havikuweza kuhifadhiwa kwenye kifaa hiki, kwa hivyo kupakia upya huenda kusirudishe mabadiliko ya hivi karibuni.',
+  'ui.pwa.persist_granted': 'Imehifadhiwa na kivinjari. Kimekubali kuhifadhi Slop Drive, kwa hivyo hakitafutwa ili kupata nafasi. Kufuta data ya tovuti hii bado kutafuta faili zako.',
+  'ui.pwa.persist_denied': 'Kivinjari hakijaahidi kuhifadhi Slop Drive. Bado kinaweza kukifuta nafasi inapoisha. Kwa usalama, hamisha nakala kwa kutumia Hifadhi nakala na urejeshaji.',
+  'ui.pwa.persist_unsupported': 'Kivinjari hiki hakiwezi kuahidi kuhifadhi hifadhi. Hamisha nakala kwa kutumia Hifadhi nakala na urejeshaji mara kwa mara.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Kamili',
   'ui.viewmode.focus': 'Umakini',

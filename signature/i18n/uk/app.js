@@ -52,5 +52,6 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'signature.msg.no_copy_html': 'Браузер не дозволив копіювання: скористайтеся командою «Завантажити HTML».',
   'signature.msg.no_copy': 'Браузер не дозволив копіювання: виділіть підпис вище й натисніть Ctrl+C (⌘C на Mac).',
   'signature.msg.cleared': 'Очищено. Введіть свої дані.',
+  'signature.msg.replaced': 'Ваш підпис замінено',
   'signature.msg.seed': 'Початкове число {seed}. Введіть його знову, щоб отримати той самий підпис.',
 });

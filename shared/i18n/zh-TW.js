@@ -6,6 +6,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('zh-TW', {
+    'notfound.title': '404 · 這裡只有 slop',
+    'notfound.text': '此頁面不存在（或已不存在）。',
+    'notfound.home': '前往首頁',
+    'offline.title': '您目前處於離線狀態',
+    'offline.text': '此頁面未儲存在此裝置上。先前開啟過的頁面仍可離線使用。',
+    'offline.drive': '開啟 Slop Drive',
     'nav.home': '首頁',
     'nav.apps': '應用程式',
     'nav.status': '狀態',

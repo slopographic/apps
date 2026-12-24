@@ -73,6 +73,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'eml.cmd.images': 'Mostra immagini incorporate',
   'eml.err.already_open': 'è già aperto',
   'eml.err.no_messages': 'non contiene messaggi',
+  'eml.app.reading': 'Lettura del messaggio {n} di {total}…',
   'eml.err.unreadable': 'non può essere letto',
   'eml.err.unknown': 'errore sconosciuto',
   'eml.err.start': 'Impossibile avviare Slop EML: {error}',

@@ -24,10 +24,11 @@
   const shelves = new Map();
   for (const d of ALL) {
     const grid = el('div', { class: d.tiles ? 'tile-grid' : 'app-grid', 'data-section': d.id });
+    const h2 = el('h2', { id: d.id + '-title', 'data-perch': '' }, d.title), p = el('p', null, d.desc);
     const sec = el('section', { id: d.id, class: 'shelf', 'aria-labelledby': d.id + '-title', 'data-section-id': d.id },
-      el('header', { class: 'shelf-head' }, el('h2', { id: d.id + '-title', 'data-perch': '' }, d.title), el('p', null, d.desc)), grid);
+      el('header', { class: 'shelf-head' }, h2, p), grid);
     if (host) host.append(sec);
-    shelves.set(d.id, { sec, grid, def: d });
+    shelves.set(d.id, { sec, grid, def: d, h2, p });
   }
 
   /** The jump links under the hero: one per shelf that is showing. */
@@ -66,7 +67,7 @@
   const search = (a) => SEARCH[a.id] || { desc: '', keywords: [] };
   const tag = (a) => (window.slopAppTagline ? window.slopAppTagline(a) : a.tagline);   // in the chosen language
   const title = (a) => (window.slopAppTitle ? window.slopAppTitle(a) : a.title || a.name);
-  const OPEN = tr('home.open', 'Open') + ' →';
+  const open = () => tr('home.open', 'Open') + ' →';
   const finderHost = document.getElementById('app-finder');
   /** The finder's result for the hero's globe (home/globe/globe.js): the matching ids in the finder's order, and whether
    * anything is filtered. Kept for a late reader (SlopHomeBrowse.result()) and sent as 'slop-home-filter'. */
@@ -100,20 +101,20 @@
       ],
       searchKeys: ['name', 'tagline', 'desc', 'keywords', 'features', 'folder'],
       facets: [
-        { key: 'section', label: tr('finder.section', 'Section'), values: (a) => H.placements(a).map((p) => H.titleOf(p.section)) },
-        { key: 'type', label: tr('finder.types', 'File types'), values: (a) => H.typeKinds(a.accepts) },
-        ...(H.STORE ? [] : [{ key: 'status', label: tr('finder.status', 'Status'), values: (a) => [ready(a)] }]),   // no stages in the store app
-        { key: 'tour', label: tr('finder.tour', 'Guided tour'), values: (a) => [H.TOUR_DIRS.has(folder(a)) ? tr('finder.has_tour', 'Has a tour') : tr('finder.no_tour', 'No tour')] },
+        { key: 'section', get label() { return tr('finder.section', 'Section'); }, values: (a) => H.placements(a).map((p) => H.titleOf(p.section)) },
+        { key: 'type', get label() { return tr('finder.types', 'File types'); }, values: (a) => H.typeKinds(a.accepts) },
+        ...(H.STORE ? [] : [{ key: 'status', get label() { return tr('finder.status', 'Status'); }, values: (a) => [ready(a)] }]),   // no stages in the store app
+        { key: 'tour', get label() { return tr('finder.tour', 'Guided tour'); }, values: (a) => [H.TOUR_DIRS.has(folder(a)) ? tr('finder.has_tour', 'Has a tour') : tr('finder.no_tour', 'No tour')] },
       ],
       columns: [
-        { key: 'name', label: tr('finder.app', 'App'), get: (a) => shown(a) },
-        { key: 'section', label: tr('finder.section', 'Section'), get: sectionsText },
-        { key: 'types', label: tr('finder.types', 'File types'), get: (a) => H.typeKinds(a.accepts).join(', ') },
-        { key: 'open', label: tr('home.open', 'Open'), sortable: false, get: () => '', render: (a) => el('a', { href: a.path }, OPEN) },
+        { key: 'name', get label() { return tr('finder.app', 'App'); }, get: (a) => shown(a) },
+        { key: 'section', get label() { return tr('finder.section', 'Section'); }, get: sectionsText },
+        { key: 'types', get label() { return tr('finder.types', 'File types'); }, get: (a) => H.typeKinds(a.accepts).join(', ') },
+        { key: 'open', get label() { return tr('home.open', 'Open'); }, sortable: false, get: () => '', render: (a) => el('a', { href: a.path }, open()) },
       ],
       row: (a) => rowLink(a, el('div', { class: 'fd-row has-icon', 'data-id': a.id }, C.icon(a, 'fd-row-icon'), el('b', { class: 'app-title', 'data-id': a.id }, shown(a)), el('span', { class: 'fd-row-sec' }, sectionsText(a)),
         el('span', { class: 'fd-row-tag' }, tag(a)), el('span', { class: 'fd-row-types' }, H.typeKinds(a.accepts).join(', ')),
-        el('a', { class: 'fd-row-open', href: a.path }, OPEN))),
+        el('a', { class: 'fd-row-open', href: a.path }, open()))),
       card: (a) => C.appCard(a),
       urlPrefix: 'hp',
       placeholder: tr('finder.placeholder', 'Search apps by name, job, file type or feature'),
@@ -141,6 +142,12 @@
     const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     finderHost.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
     if (desktop() || e.detail === 0) input.focus({ preventScroll: true });
+  });
+  /* A language switch on the page (the new tables are in): the shelf headings, then the shelves and jump links. With the
+   * finder, its own redraw on the switch (shared/finder) draws the shelves through onChange. */
+  window.addEventListener('slopi18n', () => {
+    for (const s of shelves.values()) { s.h2.textContent = s.def.title; s.p.textContent = s.def.desc; }
+    if (!(SF && M && finderHost)) render(APPS, false);
   });
   window.SlopHomeBrowse = { render, result: () => lastResult };
 })();

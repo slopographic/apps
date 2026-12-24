@@ -74,6 +74,7 @@ function mergeDown() {
   if (i <= 0) { toast(tr('photoslop.core.no_layer_below')); return; }
   const below = D.layers[i - 1], top = D.layers[i];
   if (!top.visible) { toast(tr('photoslop.core.show_before_merge')); return; }
+  if (!below.visible) { toast(tr('photoslop.core.show_below_before_merge')); return; }   // merging skips hidden pixels, so they would be lost
   mergeLayers([below, top], below.name, tr('photoslop.core.step_merge_down'));
 }
 function mergeVisible() { const v = D.layers.filter((l) => l.visible); if (v.length) mergeLayers(v, v[0].name, tr('photoslop.core.step_merge_visible')); }
@@ -136,7 +137,7 @@ function cropTo(r, deletePixels = true) {
     D.layers = D.layers.map((L) => {
       const c = mkCanvas(r.w, r.h); cx(c).drawImage(L.canvas, L.x - r.x, L.y - r.y);
       let mask = L.mask;
-      if (mask) { const m = mkCanvas(r.w, r.h), g = cx(m); if (mask.def) { g.fillStyle = '#000'; g.fillRect(0, 0, r.w, r.h); g.clearRect(mask.x - r.x, mask.y - r.y, mask.canvas.width, mask.canvas.height); } g.drawImage(mask.canvas, mask.x - r.x, mask.y - r.y); mask = Object.assign({}, mask, { canvas: m, x: 0, y: 0 }); }
+      if (mask) mask = Object.assign({}, mask, { canvas: SlopMask.align(mask, r.w, r.h, r.x, r.y), x: 0, y: 0 });   // the outside keeps its default
       return Object.assign({}, L, { canvas: c, x: 0, y: 0, mask, text: L.text && Object.assign({}, L.text, { x: L.text.x - r.x, y: L.text.y - r.y }), shape: null });
     });
     D.w = r.w; D.h = r.h; D.sel = null; remapGuides((g) => ({ o: g.o, pos: g.pos - (g.o === 'v' ? r.x : r.y) }));

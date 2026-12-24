@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'hex.app.empty_file': '{name} is leeg',
   'hex.app.drive_title': 'Openen in Slop Hex',
   'hex.app.saved': '{name} opgeslagen in Slop Drive',
+  'hex.app.save_failed': 'Opslaan in Slop Drive is mislukt: {error}',
   'hex.app.downloaded': '{name} gedownload',
   'hex.app.select_first': 'Selecteer eerst wat bytes',
   'hex.app.copy_max': 'Selecteer maximaal 1 MB om te kopiëren',

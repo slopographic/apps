@@ -13,8 +13,8 @@ const C128_FNC1 = 102, C128_START = { A: 103, B: 104, C: 105 }, C128_TO = { A: 1
  *  `\x1d` in gs1 mode (and a leading FNC1 flag) emits FNC1. */
 function code128Encode(text, { gs1 = false } = {}) {
   const s = String(text);
-  for (const ch of s) { const c = ch.charCodeAt(0); if (c > 127) throw new Error(`Character "${ch}" cannot be encoded in Code 128 (ASCII only)`); }
-  if (!s.length && !gs1) throw new Error('Code 128 data is empty');
+  for (const ch of s) { const c = ch.charCodeAt(0); if (c > 127) throw new Error(LT('label.bc.ascii', { ch })); }
+  if (!s.length && !gs1) throw new Error(LT('label.bc.empty_of', { what: 'Code 128' }));
   const isFn = (i) => gs1 && s[i] === '\x1d';
   const digitRun = (i) => { let n = 0; while (i + n < s.length && s.charCodeAt(i + n) >= 48 && s.charCodeAt(i + n) <= 57) n++; return n; };
   const inA = (c) => c < 96, inB = (c) => c >= 32 && c < 128;
@@ -72,15 +72,15 @@ function normalizeBarcode(sym, raw, o = {}) {
   const auto = o.check !== 'none';
   const digits = (n, what) => {
     d = d.replace(/[\s-]/g, '');
-    if (!isDigits(d)) throw new Error(`${what} takes digits only`);
-    if (d.length === n - 1) { if (!auto) throw new Error(`${what} needs ${n} digits (check digit is off)`); d += gs1Check(d); }
-    else if (d.length !== n) throw new Error(`${what} needs ${n - 1} digits (+ check digit), got ${d.length}`);
+    if (!isDigits(d)) throw new Error(LT('label.bc.digits_only', { what }));
+    if (d.length === n - 1) { if (!auto) throw new Error(LT('label.bc.needs_check_off', { what, n })); d += gs1Check(d); }
+    else if (d.length !== n) throw new Error(LT('label.bc.needs_digits', { what, n: n - 1, got: d.length }));
     const c = gs1Check(d.slice(0, -1));
-    if (c !== d.slice(-1)) throw new Error(`${what} check digit should be ${c}, not ${d.slice(-1)}`);
+    if (c !== d.slice(-1)) throw new Error(LT('label.bc.check_should', { what, c, got: d.slice(-1) }));
     return d;
   };
   switch (sym) {
-    case 'code128': if (!d.length) throw new Error('Code 128 data is empty'); code128Encode(d); return { data: d, text: d };
+    case 'code128': if (!d.length) throw new Error(LT('label.bc.empty_of', { what: 'Code 128' })); code128Encode(d); return { data: d, text: d };
     case 'gs1-128': case 'gs1qrcode': case 'gs1datamatrix': { const els = parseGS1(d, auto); return { data: gs1Text(els), text: gs1Text(els), gs1: els }; }
     case 'ean13': d = digits(13, 'EAN-13'); return { data: d, text: d };
     case 'ean8': d = digits(8, 'EAN-8'); return { data: d, text: d };
@@ -88,37 +88,37 @@ function normalizeBarcode(sym, raw, o = {}) {
     case 'itf14': d = digits(14, 'ITF-14'); return { data: d, text: d.replace(/^(\d)(\d{2})(\d{5})(\d{5})(\d)$/, '$1 $2 $3 $4 $5') };
     case 'upce': {
       d = d.replace(/\s/g, '');
-      if (!isDigits(d)) throw new Error('UPC-E takes digits only');
+      if (!isDigits(d)) throw new Error(LT('label.bc.digits_only', { what: 'UPC-E' }));
       if (d.length === 6) d = '0' + d;
-      if (d[0] !== '0' && d[0] !== '1') throw new Error('UPC-E number system must be 0 or 1');
-      if (d.length === 7) { if (!auto) throw new Error('UPC-E needs 8 digits (check digit is off)'); d += upceCheck(d); }
-      if (d.length !== 8) throw new Error(`UPC-E needs 7 digits (+ check digit), got ${d.length}`);
+      if (d[0] !== '0' && d[0] !== '1') throw new Error(LT('label.bc.upce_system'));
+      if (d.length === 7) { if (!auto) throw new Error(LT('label.bc.needs_check_off', { what: 'UPC-E', n: 8 })); d += upceCheck(d); }
+      if (d.length !== 8) throw new Error(LT('label.bc.needs_digits', { what: 'UPC-E', n: 7, got: d.length }));
       const c = upceCheck(d.slice(0, 7));
-      if (c !== d[7]) throw new Error(`UPC-E check digit should be ${c}, not ${d[7]}`);
+      if (c !== d[7]) throw new Error(LT('label.bc.check_should', { what: 'UPC-E', c, got: d[7] }));
       return { data: d, text: d };
     }
     case 'code39': case 'code93': {
       d = d.toUpperCase();
-      if (!d.length) throw new Error('Data is empty');
-      for (const c of d) if (C39.indexOf(c) < 0 || c === '*') throw new Error(`"${c}" is not allowed in ${sym === 'code39' ? 'Code 39' : 'Code 93'}`);
+      if (!d.length) throw new Error(LT('label.bc.empty'));
+      for (const c of d) if (C39.indexOf(c) < 0 || c === '*') throw new Error(LT('label.bc.not_allowed', { ch: c, what: sym === 'code39' ? 'Code 39' : 'Code 93' }));
       return { data: d, text: d, check39: sym === 'code39' && o.check === 'mod43' };
     }
     case 'i2of5': {
       d = d.replace(/\s/g, '');
-      if (!isDigits(d)) throw new Error('Interleaved 2 of 5 takes digits only');
+      if (!isDigits(d)) throw new Error(LT('label.bc.digits_only', { what: 'Interleaved 2 of 5' }));
       if (o.check === 'mod10') d += gs1Check(d);
-      if (d.length % 2) throw new Error('Interleaved 2 of 5 needs an even number of digits');
+      if (d.length % 2) throw new Error(LT('label.bc.i2of5_even'));
       return { data: d, text: d };
     }
     case 'codabar': {
       d = d.toUpperCase();
       if (!/^[ABCD]/.test(d)) d = 'A' + d;
       if (!/[ABCD]$/.test(d.slice(1)) ) d = d + 'A';
-      if (!/^[ABCD][0-9\-$:/.+]+[ABCD]$/.test(d)) throw new Error('Codabar takes digits and - $ : / . + between A–D start/stop characters');
+      if (!/^[ABCD][0-9\-$:/.+]+[ABCD]$/.test(d)) throw new Error(LT('label.bc.codabar'));
       return { data: d, text: o.hrStartStop ? d : d.slice(1, -1) };
     }
     default:
-      if (!d.length) throw new Error('Data is empty');
+      if (!d.length) throw new Error(LT('label.bc.empty'));
       return { data: d, text: d };
   }
 }

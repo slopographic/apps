@@ -75,36 +75,7 @@
 .sl-doctab-x:hover, .sl-doctab-x:focus-visible { opacity: 1; background: var(--sl-tab-line); }
 .sl-doctabs-new, .sl-doctabs-more { width: 30px; align-self: center; height: 26px; font-size: 16px; }
 .sl-doctabs-new:hover, .sl-doctabs-more:hover, .sl-doctabs-new:focus-visible, .sl-doctabs-more:focus-visible { background: var(--sl-tab-line); }
-.sl-doctabs-menu {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  min-width: 220px;
-  max-height: 60vh;
-  overflow: auto;
-  padding: 4px;
-  background: var(--sl-tab-active);
-  border: 1px solid var(--sl-tab-line);
-  border-radius: 6px;
-  box-shadow: var(--sl-shadow, 0 8px 24px rgb(0 0 0 / 0.35));
-}
-.sl-doctabs-menu[hidden] { display: none; }
-.sl-doctabs-item {
-  padding: 6px 10px;
-  border: 0;
-  background: transparent;
-  color: var(--sl-tab-text);
-  font: inherit;
-  text-align: left;
-  border-radius: 4px;
-  cursor: pointer;
-}
-.sl-doctabs-item:hover, .sl-doctabs-item:focus-visible { background: var(--sl-tab-line); }
-.sl-doctabs-item.active { color: var(--sl-tab-accent); }
-.sl-doctabs-more[hidden], .sl-doctabs-menu[hidden] { display: none; }
+.sl-doctabs-more[hidden] { display: none; }
 @media (max-width: 600px) {
   .sl-doctab { flex-basis: 120px; min-width: 72px; }
 }

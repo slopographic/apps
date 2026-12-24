@@ -61,5 +61,6 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'expenses.cmd.new': 'Расходы: новый расход',
   'expenses.cmd.csv': 'Расходы: скачать CSV',
   'expenses.cmd.void': 'Расход: аннулировать…',
+  'expenses.cmd.pay': 'Расход: отметить как оплаченный…',
   'expenses.cmd.copy': 'Расход: записать копию',
 });

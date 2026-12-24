@@ -33,18 +33,23 @@
   act.paste = function () {
     if (!clipboard) { A.status(U.t('slopedit.tl.nothing_to_paste')); return; }
     const t = now(), links = new Map();
+    let locked = 0;
     SE.change(U.t('slopedit.tl.paste'), (p) => {
       const ids = [];
       for (const c0 of clipboard) {
-        if (!M.track(p, c0.track)) continue;
+        const tk = M.track(p, c0.track);
+        if (!tk) continue;
+        if (tk.lock) { locked++; continue; }   // a locked track keeps its clips
         const c = Object.assign(JSON.parse(JSON.stringify(c0)), { id: U.uid('c'), start: U.round(t + c0.start, 6) });
         if (c.link) { if (!links.has(c.link)) links.set(c.link, U.uid('l')); c.link = links.get(c.link); }
         p.clips.push(c); ids.push(c.id);
       }
       const g = new Set(ids);
       for (const id of ids) { const c = M.clip(p, id); E.clearRange(p, c.track, c.start, M.end(c), g); }
+      if (!ids.length) return false;
       A.select(ids);
     });
+    if (locked) SlopUI.toast(U.t('slopedit.tl.that_track_is_locked'));
   };
   act.duplicate = function () {
     const g = E.group(SE.doc, A.selectedIds()), clips = SE.doc.clips.filter((c) => g.has(c.id));
@@ -96,10 +101,11 @@
   act.markOut = () => SE.change(U.t('slopedit.cmd.mark_out'), (p) => { p.io = Object.assign({}, p.io, { out: U.snapFrame(now(), p.fps) }); if (p.io.in != null && p.io.in >= p.io.out) p.io.in = null; });
   act.clearInOut = () => SE.change(U.t('slopedit.tl.clear_in_out'), (p) => { p.io = null; });
 
-  /** Track for a new title/matte: the lowest video track that is free at the playhead (adds one if needed). */
-  function freeVideoTrack(p, t, dur) {
-    const vt = M.videoTracks(p).filter((x) => !x.lock);
-    return (vt.slice(1).find((tk) => !p.clips.some((c) => c.track === tk.id && c.start < t + dur && M.end(c) > t)) || M.addTrack(p, 'video')).id;
+  /** An unlocked video track with nothing in [t, t + dur), from V2 up (titles and graphics go over the footage), or from
+   *  V1 (from 0: a colour matte goes under it); a new track when there is none. Nothing is overwritten. */
+  function freeVideoTrack(p, t, dur, from = 1) {
+    const vt = M.videoTracks(p).slice(from).filter((x) => !x.lock);
+    return (vt.find((tk) => !p.clips.some((c) => c.track === tk.id && c.start < t + dur && M.end(c) > t)) || M.addTrack(p, 'video')).id;
   }
   act.addTitle = function (preset) {
     const t = U.snapFrame(now(), fps());
@@ -113,7 +119,7 @@
   };
   act.addColor = function (color) {
     const t = U.snapFrame(now(), fps());
-    SE.change(U.t('slopedit.tl.add_colour_matte'), (p) => { const id = E.addGenerated(p, 'color', M.videoTracks(p)[0].id, t, 5, { color: color || '#1b1b22' }); A.select([id]); });
+    SE.change(U.t('slopedit.tl.add_colour_matte'), (p) => { const id = E.addGenerated(p, 'color', freeVideoTrack(p, t, 5, 0), t, 5, { color: color || '#1b1b22' }); A.select([id]); });
   };
   act.addTrack = (kind) => SE.change(U.t('slopedit.tl.add_track'), (p) => { M.addTrack(p, kind); });
   /** Add a transition to the selected clip, or to the cut nearest the playhead. */

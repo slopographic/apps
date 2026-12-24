@@ -5,7 +5,7 @@
   'use strict';
   const ns = (g.SlopTime = g.SlopTime || {});
   const T = g.SlopTime, Z = ns.zones, S = ns.state, W = ns.work, UI = ns.ui, $ = UI.$;
-  let zones = [];
+  let zones = [], signature = '';
   const t = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
 
   function renderChips() {
@@ -26,10 +26,15 @@
     }));
   }
 
-  function render() {
+  /** Draws the zones and the windows. The page's tick calls it 4 times a second, but it rebuilds only when its inputs
+   * changed (zones, day, step, my pattern), so its buttons keep focus and a slow click; force redraws for a new language. */
+  function render(force) {
     const p = S.prefs();
     const day = $('st-meet-date').value || UI.todayIn(p.zone);
     const step = Number($('st-meet-step').value) || 30;
+    const key = JSON.stringify([zones, day, step, p]);
+    if (!force && key === signature) return;
+    signature = key;
     const people = zones.map((z) => W.normalize({ zone: z, days: p.days, start: p.start, end: p.end }, z));
     const home = p.zone;
     renderChips();

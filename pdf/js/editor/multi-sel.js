@@ -138,4 +138,13 @@
     setGroup(made);
   };
   S.groupSet = setGroup;
+  /** Select all on the page shown (Mod+A, the Select setting's menu; a touch screen has no selection rectangle): what a
+   * rectangle over the whole page takes in the Select setting. */
+  Ed.selectAllOnPage = function () {
+    var p = Ed.page(), mode = Ed.pickMode ? Ed.pickMode() : 'all'; if (!p) return;
+    if (P && P.sel) P.clear();
+    if (S.obj && S.obj.sel) S.obj.select(null);
+    setGroup(mode === 'page' ? [] : p.annots.filter(function (a) { return !a.hidden && a.type !== 'texthl' && !SP.layers.isCover(a); }).map(function (a) { return a.id; }));
+    if (S.marqueeContent) return S.marqueeContent(p, [-1e6, -1e6], [1e6, 1e6]);
+  };
 })();

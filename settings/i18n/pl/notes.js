@@ -30,6 +30,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'settings.updates.release': 'Ta przeglądarka ma wydanie {version}.',
   'settings.updates.no_copy': 'Brak kopii offline: strony wczytują się z sieci.',
   'settings.updates.loading': 'Wczytywanie najnowszej wersji…',
+  'settings.updates.offline': 'Jesteś offline: nic nie zostało zmienione. Spróbuj ponownie, gdy będziesz połączony.',
   'settings.folder.needs_chromium': 'Foldery wymagają Chrome lub Edge. Slopographic przechowuje Twoje pliki w tej przeglądarce i niczego nie zapisuje na komputerze.',
   'settings.folder.none': 'Nie podłączono folderu.',
   'settings.folder.connect': 'Podłącz folder…',

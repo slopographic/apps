@@ -61,5 +61,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'expenses.cmd.new': '지출: 새 지출',
   'expenses.cmd.csv': '지출: CSV 다운로드',
   'expenses.cmd.void': '지출: 무효 처리…',
+  'expenses.cmd.pay': '지출: 지급 완료로 표시…',
   'expenses.cmd.copy': '지출: 사본 기록',
 });

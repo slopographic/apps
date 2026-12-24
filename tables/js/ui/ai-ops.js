@@ -6,8 +6,7 @@
 import { compare, isErr, parseNumber } from '../engine/values.js';
 import { colName, colIndex, parseCell, MAX_COLS } from '../engine/refs.js';
 import { parse } from '../engine/parser.js';
-import { print, adjustForStructure } from '../engine/printer.js';
-import { toNative, fromNative } from '../io/native.js';
+import { insertLines } from '../io/structure.js';
 
 const txt = (v) => (v === null || v === undefined ? '' : isErr(v) ? v.code : String(v));
 
@@ -124,29 +123,8 @@ export function clearFilter(sh) {
 }
 export const filteredCount = (sh) => { let n = 0; for (const p of sh.rows.values()) if (p && p.filtered) n++; return n; };
 
-/** A new workbook with an empty column inserted at index `at` of sheet si: cells, widths, merges, frozen panes,
-    formulas in every sheet, defined names, chart ranges and pivot sources and places moved. */
-export function insertColumn(wb, si, at) {
-  const obj = toNative(wb), target = obj.sheets[si], name = target.name;
-  const fix = (f, cur) => { try { return print(adjustForStructure(parse(String(f).replace(/^=/, '')), name, cur, 'c', at, 1)); } catch (e) { return f; } };
-  for (const e of target.cells) if (e[1] >= at) e[1]++;
-  target.cells.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  target.cols = target.cols.map(([c, p]) => [c >= at ? c + 1 : c, p]);
-  for (const m of target.merges) { if (m.c1 >= at) m.c1++; if (m.c2 >= at) m.c2++; }
-  if (target.freeze.c > at) target.freeze.c++;
-  for (const so of obj.sheets) {
-    for (const e of so.cells) if (e[2].f !== undefined) e[2].f = fix(e[2].f, so.name);
-    for (const ch of so.charts || []) ch.range = fix(ch.range, so.name);
-    for (const p of so.pivots || []) {
-      p.source.ref = fix(p.source.ref, p.source.sheet || so.name);
-      if (so === target && p.at.c >= at) p.at.c++;
-    }
-  }
-  for (const d of obj.names || []) d.ref = fix(d.ref, d.scope != null && obj.sheets[d.scope] ? obj.sheets[d.scope].name : '');
-  const out = fromNative(obj);
-  out.active = wb.active;
-  return out;
-}
+/** A new workbook with an empty column inserted at index `at` of sheet si (io/structure.js moves everything with it). */
+export const insertColumn = (wb, si, at) => insertLines(wb, si, 'c', at, 1);
 
 /** Fill rows r1..r2 of column c with a formula written for row r1 (relative references move down). */
 export function fillColumn(wb, sh, c, r1, r2, formula) {

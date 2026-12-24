@@ -96,6 +96,48 @@
       expect(dialog().querySelector('[role="status"]').textContent).toMatch(/bytes, expected/);
       expect(card('Speech to text').querySelector('.ai-pill').textContent).toBe('Needs download');
     });
+
+    it('Escape during a download stops it, stores nothing, and tells the caller; Get more again starts afresh', async () => {
+      await loadHub();
+      const signals = [];
+      win.fetch = (url, o) => new Promise((res, rej) => {
+        calls.push(String(url)); signals.push(o && o.signal);
+        if (o && o.signal) o.signal.addEventListener('abort', () => rej(new DOMException('The download was stopped', 'AbortError')));
+      });
+      let closed = 0, installed = 0;
+      win.SlopAIGetMore.open('whisper-tiny', { onClose: () => closed++, onInstalled: () => installed++ });
+      await waitFor(() => dialog());
+      const go = [...dialog().querySelectorAll('button')].find((b) => /^Download /.test(b.textContent));
+      go.click();
+      await waitFor(() => calls.length === 1, { timeout: 5000 });
+      expect(dialog().querySelector('progress').hidden).toBe(false);
+      expect([...dialog().querySelectorAll('footer button')][0].disabled).toBe(false);   // Cancel stays live
+      doc().dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      expect(dialog()).toBe(null);
+      expect(signals[0].aborted).toBe(true);
+      expect(closed).toBe(1);
+      await sleep(100);
+      expect(installed).toBe(0);
+      expect(calls.length).toBe(1);
+      expect(await win.SlopAIManager.status('whisper-tiny')).not.toBe('installed');
+    });
+
+    it('Remove asks in the site\'s own dialog, not the browser\'s', async () => {
+      await loadHub();
+      let asked = null, native = 0;
+      win.confirm = () => { native++; return false; };
+      win.SlopUI.confirm = async (title, msg) => { asked = [title, msg]; return false; };
+      const real = win.SlopAIManager.list;
+      win.SlopAIManager.list = async () => (await real()).map((r) => (r.model.id === 'whisper-tiny' ? Object.assign({}, r, { status: 'installed', installedAt: '2026-01-01T00:00:00Z' }) : r));
+      try {
+        await win.SlopAIHub.refresh();
+        const row = [...doc().querySelectorAll('.ai-model')].find((r) => r.textContent.includes('Whisper tiny'));
+        [...row.querySelectorAll('button')].find((b) => b.textContent === 'Remove').click();
+        await waitFor(() => asked);
+        expect(asked[0]).toBe('Remove Whisper tiny?');
+        expect(native).toBe(0);
+      } finally { win.SlopAIManager.list = real; }
+    });
   });
 
   run();

@@ -61,5 +61,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'expenses.cmd.new': 'Wydatki: dodaj nowy wydatek',
   'expenses.cmd.csv': 'Wydatki: pobierz CSV',
   'expenses.cmd.void': 'Wydatek: anuluj…',
+  'expenses.cmd.pay': 'Wydatek: oznacz jako zapłacony…',
   'expenses.cmd.copy': 'Wydatek: zarejestruj kopię',
 });

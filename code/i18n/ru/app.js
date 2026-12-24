@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'code.toast.no_cmds': 'Команды не загружены',
   'code.toast.start_failed': 'Slop Code не смог запуститься: {error}',
   'code.toast.in_trash': '«{name}» в корзине',
+  'code.toast.in_trash_unsaved': '«{name}» в корзине. Используйте «Сохранить как», чтобы сохранить изменения',
   'code.toast.restored': 'Несохранённые изменения восстановлены',
   'code.toast.save_failed': 'Не удалось сохранить: {error}',
   'code.toast.saved': 'Сохранено в Slop Drive',

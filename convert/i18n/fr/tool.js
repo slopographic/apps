@@ -45,6 +45,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'convert.row.with': 'Avec {name}',
   'convert.tool.choose_format': 'Choisissez le format à créer',
   'convert.tool.clear': 'Vider',
+  'convert.tool.clear_q': 'Vider les fichiers et leurs résultats ?',
+  'convert.tool.clear_body': 'Les fichiers convertis non téléchargés sont aussi supprimés, et une conversion en cours s’arrête.',
   'convert.tool.convert': 'Convertir',
   'convert.tool.converted': 'Converti',
   'convert.tool.converted_files': 'Fichiers convertis',

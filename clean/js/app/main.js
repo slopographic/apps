@@ -9,21 +9,33 @@
   const $ = (id) => document.getElementById(id);
   const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
   const S = (CL.state = { items: [], remove: window.SlopClean.resolve({}) });
-  let timer = 0;
+  let timer = 0, gen = 0, queue = Promise.resolve();
 
-  /** Read and add pictures, then clean them with the current choices. */
+  /** Read and add pictures, then clean only those with the current choices. */
   async function addFiles(files, extra = {}) {
     const list = [...files].filter(Boolean);
     if (!list.length) return;
-    for (const f of list) S.items.push(await CL.io.load(f, f.name, extra));
-    await runClean();
+    const added = [];
+    for (const f of list) added.push(await CL.io.load(f, f.name, extra));
+    S.items.push(...added);
+    await runClean(added);
   }
-  async function runClean() {
-    for (const it of S.items) await CL.io.clean(it, S.remove);
-    render();
+  /** Clean the given items (all by default). Passes run one after another, so two never write the same item; a pass
+   * over all items (a choice changed) makes any earlier pass stop at its next item, as its work is about to be redone. */
+  function runClean(items = S.items) {
+    if (items === S.items) gen++;
+    const my = gen, remove = { ...S.remove };
+    queue = queue.then(async () => {
+      for (const it of [...items]) {
+        if (my !== gen) return;
+        if (S.items.includes(it)) await CL.io.clean(it, remove);
+      }
+      render();
+    }).catch(() => render());
+    return queue;
   }
   /** Choices changed: clean again after a short pause, so a run of clicks does one pass. */
-  function changed() { clearTimeout(timer); timer = setTimeout(runClean, 120); render(); }
+  function changed() { clearTimeout(timer); timer = setTimeout(() => runClean(), 120); render(); }
 
   function removeAll() {
     S.remove = window.SlopClean.resolve({});
@@ -85,8 +97,10 @@
     window.SlopIntake.register({
       id: 'clean', accept: { types: ['image/*'], exts: ['.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff'], noun: 'clean.app.a_picture' },
       processAll: async (files, ctx) => {
-        for (const f of files) S.items.push(await CL.io.load(f, f.name, f.slopDrive ? { driveId: f.slopDrive.id } : {}));
-        await runClean();
+        const added = [];
+        for (const f of files) added.push(await CL.io.load(f, f.name, f.slopDrive ? { driveId: f.slopDrive.id } : {}));
+        S.items.push(...added);
+        await runClean(added);
         return files.map((f) => f.name);
       },
     });

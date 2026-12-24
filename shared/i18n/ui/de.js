@@ -226,6 +226,11 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.tabs.m_close_right': 'Tabs rechts schließen',
   'ui.tabs.blank': '{n} Tabs hatten auf diesem Gerät keinen gespeicherten Inhalt und wurden leer geöffnet.',
   'ui.tabs.blank#one': '{n} Tab hatte auf diesem Gerät keinen gespeicherten Inhalt und wurde leer geöffnet.',
+  'ui.tabs.what': 'deine geöffneten Tabs',
+  'ui.tabs.save_failed': 'Deine geöffneten Tabs konnten auf diesem Gerät nicht gespeichert werden, daher bringt ein Neuladen die letzten Änderungen möglicherweise nicht zurück.',
+  'ui.pwa.persist_granted': 'Vom Browser gesichert. Er hat zugesagt, Slop Drive zu behalten, daher wird es nicht gelöscht, um Speicher freizugeben. Das Löschen der Daten dieser Website würde deine Dateien trotzdem entfernen.',
+  'ui.pwa.persist_denied': 'Der Browser hat nicht zugesagt, Slop Drive zu behalten. Er kann es bei knappem Speicher trotzdem löschen. Exportiere zur Sicherheit eine Kopie mit Sicherung & Wiederherstellung.',
+  'ui.pwa.persist_unsupported': 'Dieser Browser kann nicht zusagen, Speicher zu behalten. Exportiere ab und zu eine Kopie mit Sicherung & Wiederherstellung.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Vollständig',
   'ui.viewmode.focus': 'Fokus',

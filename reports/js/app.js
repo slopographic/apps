@@ -173,7 +173,9 @@
     setTimeout(() => g.URL.revokeObjectURL(a.href), 1000);
   }
 
+  let editing = null;   // the id of the report in the editor when it opened
   function openEditor(def) {
+    editing = def.id;
     dom.json.value = JSON.stringify(def, null, 2);
     dom.err.textContent = '';
     dom.editor.hidden = false;
@@ -185,23 +187,30 @@
     dom.err.textContent = '';
   }
 
-  /** Checks the JSON, then keeps it as a saved report. A built-in id is refused by the store. */
-  function saveEditor() {
+  /** Checks the JSON, then keeps it as a saved report. A built-in id is refused by the store; another saved report's id
+   *  (typed in the JSON) replaces that report only after a question. */
+  async function saveEditor() {
     let def;
     try { def = JSON.parse(dom.json.value); } catch (e) { dom.err.textContent = t('reports.app.bad_json', { why: e.message }); return; }
     const errors = E.validate(def);
     if (errors.length) { dom.err.textContent = errors.join('. '); return; }
+    const other = def.id !== editing && R.saved.list().find((r) => r.id === def.id);
+    if (other && !(await g.SlopUI.confirm(t('reports.app.replace_title'), t('reports.app.replace_q', { title: other.title || other.id }), t('reports.app.replace'), { danger: true }))) return;
     const res = R.saved.save(def);
     if (!res.ok) { dom.err.textContent = res.error; return; }
     fillPicker();
     choose(def.id);
   }
 
-  function removeSaved() {
-    if (!S.saved || !g.confirm(t('reports.app.del_q', { title: S.def.title }))) return;
-    R.saved.remove(S.def.id);
+  /** Deletes the saved report shown, after a question; the toast's Undo keeps it again. */
+  async function removeSaved() {
+    if (!S.saved) return;
+    const def = S.def;
+    if (!(await g.SlopUI.confirm(t('reports.app.del_title'), t('reports.app.del_q', { title: def.title }), t('ui.delete'), { danger: true }))) return;
+    R.saved.remove(def.id);
     fillPicker();
     choose(R.BUILTIN[0].id);
+    g.SlopUI.toast(t('reports.app.deleted', { title: def.title }), 2400, { label: t('ui.undo'), run: () => { R.saved.save(def); fillPicker(); choose(def.id); } });
   }
 
   function newReport() {
@@ -213,7 +222,7 @@
 
   function editReport() {
     if (S.saved) { openEditor(S.def); return; }
-    openEditor({ ...S.def, id: `${S.def.id}-copy`, title: t('reports.app.copy', { title: S.def.title }) });
+    openEditor({ ...S.def, id: R.saved.freeId(S.def.id), title: t('reports.app.copy', { title: S.def.title }) });
   }
 
   /** The preset in a page address: { report } when it names a built-in report, else {}. */

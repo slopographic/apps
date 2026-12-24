@@ -33,5 +33,13 @@
     return write(list().filter((r) => r.id !== id));
   }
 
-  ns.saved = { KEY, VERSION, list, save, remove };
+  /** An id for a copy of base that no saved report has yet: <base>-copy, then <base>-copy-2, -copy-3… */
+  function freeId(base) {
+    const used = new Set(list().map((r) => r.id));
+    let id = `${base}-copy`;
+    for (let n = 2; used.has(id); n++) id = `${base}-copy-${n}`;
+    return id;
+  }
+
+  ns.saved = { KEY, VERSION, list, save, remove, freeId };
 })(typeof window !== 'undefined' ? window : globalThis);

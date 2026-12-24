@@ -83,4 +83,10 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'docs.buf.select_first': '請先選取要複製到剪貼簿的文字',
   'docs.buf.copied': '已複製到剪貼簿',
   'docs.buf.failed': '無法複製到剪貼簿',
+  'docs.sr.selected': '已選取 {n} 個字元',
+  'docs.sr.selected#one': '已選取 {n} 個字元',
+  'docs.sr.space': '空格',
+  'docs.sr.blank': '空白',
+  'docs.sr.mark_on': '{name} 開',
+  'docs.sr.mark_off': '{name} 關',
 });

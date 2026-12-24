@@ -12,6 +12,7 @@
   <script>try { localStorage.setItem('slop-firstrun:convert', '1'); } catch (e) { /* private window */ }</script>
 <script src="../harness.js"></script>
 <script type="module">
+// Covers: convert/js/preview/controller.js
 import { ConvertTool } from '../../convert/js/ui/tool.js';
 import { PreviewPanel } from '../../convert/js/preview/controller.js';
 import { pngOf } from './fixtures.js';
@@ -88,6 +89,36 @@ describe('JSON to CSV: typed text is converted as you type', () => {
     ta.dispatchEvent(new Event('input'));
     const err = await until(() => afterPanel(block).querySelector('.cv-pv-error'));
     expect(err.textContent.length).toBeGreaterThan(0);
+  });
+});
+
+describe('CSV to JSON: Swap and the files', () => {
+  const swapBtn = (block) => block.querySelector('.cv-pv-actions').querySelectorAll('button')[1];
+  it('Swap is offered for typed text, and not when the input is files it would replace', async () => {
+    const typed = mountPage({ conv: 'csv-to-json', from: ['csv'] });
+    const ta = typed.block.querySelector('textarea');
+    ta.value = 'a,b\n1,2\n';
+    ta.dispatchEvent(new Event('input'));
+    await until(() => upToDate(typed.block) && afterPanel(typed.block).textContent.includes('"a"'));
+    expect(swapBtn(typed.block).hidden).toBe(false);
+    const { block, tool } = mountPage({ conv: 'csv-to-json', from: ['csv'] });
+    await tool.addFiles([new File(['a,b\n1,2\n'], 'jan.csv', { type: 'text/csv' }), new File(['a,b\n3,4\n'], 'feb.csv', { type: 'text/csv' })]);
+    await until(() => upToDate(block) && afterPanel(block).textContent.includes('"a"'));
+    expect(swapBtn(block).hidden).toBe(true);
+    expect(tool.items.map((i) => i.name)).toEqual(['jan.csv', 'feb.csv']);
+  });
+  it('a checkbox tick does not build the preview again', async () => {
+    const { block, tool } = mountPage({ conv: 'csv-to-json', from: ['csv'] });
+    await tool.addFiles([new File(['a,b\n1,2\n'], 'jan.csv', { type: 'text/csv' }), new File(['a,b\n3,4\n'], 'feb.csv', { type: 'text/csv' })]);
+    await until(() => upToDate(block) && afterPanel(block).textContent.includes('"a"'));
+    const said = [];
+    const watch = new MutationObserver(() => said.push(block.querySelector('.cv-pv-status').textContent));
+    watch.observe(block.querySelector('.cv-pv-status'), { childList: true, characterData: true, subtree: true });
+    tool.select(tool.items[1], true);
+    await new Promise((r) => setTimeout(r, 400));
+    watch.disconnect();
+    expect(said).toEqual([]);
+    expect(upToDate(block)).toBe(true);
   });
 });
 

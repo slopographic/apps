@@ -60,6 +60,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'slopedit.io.saved': 'Salvato {name}',
   'slopedit.io.saved_drive': 'Salvato {name} in Slop Drive',
   'slopedit.io.save_failed': 'Impossibile salvare: {error}',
+  'slopedit.io.autosave_failed': 'Questo progetto non viene conservato in questo browser (lo spazio è pieno o bloccato). Salvalo come file di progetto per conservarlo.',
+  'slopedit.io.other_tab': 'SlopCut è aperto in un’altra scheda, che conserva il suo progetto in questo browser. Quello che fai qui non viene conservato: salvalo come file di progetto.',
   'slopedit.io.recording': 'Registrazione in tempo reale · {at} / {of}',
   'slopedit.io.reel_failed': 'Impossibile aprire il reel: {error}',
   'slopedit.io.reel_two': 'Il reel richiede almeno due foto; ne sono state lette {n}',

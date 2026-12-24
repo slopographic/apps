@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'biz.err.immutable': 'Tego rekordu nie można zmienić',
   'biz.err.posting_required': 'To przechodzi tylko przez własne reguły',
   'biz.err.deleted': 'Ten rekord został usunięty',
+  'biz.li.deleted_party': '{name} (usunięty)',
+  'biz.li.no_supplier': '(brak dostawcy)',
   'biz.err.in_use': 'Nadal w użyciu',
   'biz.err.insufficient_stock': 'Za mało towaru na stanie',
   'biz.err.overpayment': 'Więcej niż do zapłaty',

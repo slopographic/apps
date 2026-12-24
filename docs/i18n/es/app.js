@@ -97,4 +97,10 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'docs.buf.select_first': 'Selecciona un texto para copiarlo al portapapeles',
   'docs.buf.copied': 'Copiado al portapapeles',
   'docs.buf.failed': 'No se pudo copiar al portapapeles',
+  'docs.sr.selected': '{n} caracteres seleccionados',
+  'docs.sr.selected#one': '{n} carácter seleccionado',
+  'docs.sr.space': 'espacio',
+  'docs.sr.blank': 'en blanco',
+  'docs.sr.mark_on': '{name} activado',
+  'docs.sr.mark_off': '{name} desactivado',
 });

@@ -7,7 +7,11 @@
   'use strict';
   const S = g.SlopScan, $ = (id) => document.getElementById(id);
   const t = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
-  let frame = null, bar = null, zone = null;
+  let frame = null, bar = null, zone = null, kept = false;
+  /** Leaving the page asks first (shared/guard.js) while there are pages not saved since their last change: the photos
+   *  live only in this tab. An export (io.js) calls saved(). */
+  const guard = () => { if (g.SlopGuard) g.SlopGuard.setUnsaved('scan', !kept && S.pages.size() > 0); };
+  function saved() { kept = true; guard(); }
 
   function actions() {
     return [
@@ -43,14 +47,18 @@
     S.view.wire(); S.list.wire();
     $('sc-empty-camera').addEventListener('click', () => S.io.camera());
     wireDrop();
-    S.pages.on(() => { S.panel.paint(); S.io.forget(); if (zone && zone.empty) zone.empty(!S.pages.size()); });
+    S.pages.on((e) => {
+      S.panel.paint(); S.io.forget(); if (zone && zone.empty) zone.empty(!S.pages.size());
+      if (e.type !== 'select') kept = false;
+      guard();
+    });
     S.panel.paint();
     S.view.paint(true);
     if (g.SlopI18n && g.SlopI18n.on) g.SlopI18n.on(() => { barText(); S.panel.redraw(); });
     if (g.SlopHub) g.SlopHub.register('scan');
     g.SlopIntake.launch({ to: 'scan' });
   }
-  S.app = { frame: () => frame, added, bar: () => bar };
+  S.app = { frame: () => frame, added, bar: () => bar, saved };
   document.addEventListener('DOMContentLoaded', () => {
     try { boot(); } catch (e) { console.error(e); if (g.SlopUI) g.SlopUI.toast(t('scan.app.start_failed', { msg: e.message })); }
     document.body.classList.add('ready');

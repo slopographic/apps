@@ -4,12 +4,14 @@
  * what they made replaces the earlier results made from exactly the same files (converting a file again replaces its
  * result rather than piling up copies; a result of other files stays). Names stay unique (io/files.js uniqueName).
  *   installOutputs(Tool)   tool.clearOutputs(), addOutputs(list, keep), renderResults(), pickOut(output | null, on),
- *                          picked(), zipAll(list), zipPicked()
+ *                          picked(), zipAll(list), zipPicked(), askClear() (Clear: asks first while results wait to be
+ *                          downloaded), guardResults() (leaving the page asks then too: shared/guard.js)
  *   wireOutputs(tool)      the buttons of the results' head (in the constructor) */
 import { h } from './dom.js';
 import { tr } from '../core/i18n.js';
 import { fmtSize, uniqueName, saveBlob } from '../io/files.js';
 import { writeZip } from '../io/zip.js';
+import '../../../shared/guard.js';   // window.SlopGuard
 
 let lone = 0;
 /** The files an output was made from, as a key ('3,5'); an output that does not say is its own. */
@@ -26,7 +28,7 @@ function paintPicks(ui, outputs) {
   [...ui.outList.children].forEach((li, i) => li.classList.toggle('cv-selected', !!(outputs[i] && outputs[i].picked)));
 }
 
-export function drawResults(ui, outputs, onPick) {
+export function drawResults(ui, outputs, onPick, onSave = () => {}) {
   ui.results.hidden = !outputs.length;
   ui.zip.hidden = outputs.length < 2;
   const many = outputs.length > 1;
@@ -37,7 +39,7 @@ export function drawResults(ui, outputs, onPick) {
     return h('li', { class: 'cv-out-item' }, box,
       h('span', { class: 'cv-file-name', text: o.name }),
       h('span', { class: 'cv-file-meta', text: fmtSize(o.blob.size) + (o.mid ? ' · ' + tr('convert.tool.in_between') : '') }),
-      h('a', { class: 'cv-btn cv-small cv-primary', href: o.url, download: o.name }, tr('ui.download')));
+      h('a', { class: 'cv-btn cv-small cv-primary', href: o.url, download: o.name, onclick: () => onSave([o]) }, tr('ui.download')));
   }));
   paintPicks(ui, outputs);
 }
@@ -50,6 +52,7 @@ export function installOutputs(Tool) {
       this.ui.outList.replaceChildren();
       this.ui.results.hidden = true;
       if (this.side) this.side.paint();
+      this.guardResults();
     },
     /** keep: add to the list (a run of some files), replacing what was made from the same files; else start it again. */
     addOutputs(list, keep = false) {
@@ -58,8 +61,22 @@ export function installOutputs(Tool) {
       for (const o of this.outputs) if (!stay.includes(o)) URL.revokeObjectURL(o.url);
       const taken = new Set(stay.map((o) => o.name));
       this.outputs = [...stay, ...list.map((o) => ({ name: uniqueName(o.name, taken), blob: o.blob, url: URL.createObjectURL(o.blob), src: o.src || [], ...(o.mid ? { mid: true } : {}) }))];
+      this.guardResults();
     },
-    renderResults() { drawResults(this.ui, this.outputs, (o, on) => this.pickOut(o, on)); if (this.side) this.side.paint(); },
+    renderResults() { drawResults(this.ui, this.outputs, (o, on) => this.pickOut(o, on), (list) => this.saved(list)); if (this.side) this.side.paint(); },
+    /** These results were downloaded (a row's link, a zip). */
+    saved(list) { for (const o of list) o.saved = true; this.guardResults(); },
+    /** Leaving the page asks while it converts or a result has not been downloaded. The Convert dialog's tool hands its
+     *  results to its app, so it does not. */
+    guardResults() {
+      if (!this.opts.compact && window.SlopGuard) window.SlopGuard.setUnsaved(this.intakeId, this.busy || this.outputs.some((o) => !o.saved));
+    },
+    /** Clear (the button): asks first while it converts or results wait to be downloaded, since they go with the files. */
+    async askClear() {
+      const U = window.SlopUI, waiting = this.busy || this.outputs.some((o) => !o.saved);
+      if (waiting && U && U.confirm && !(await U.confirm(tr('convert.tool.clear_q'), tr('convert.tool.clear_body'), tr('convert.tool.clear'), { danger: true }))) return;
+      this.clear();
+    },
     /** Picks one result (or every one, o null) for Download selected. */
     pickOut(o, on) {
       for (const x of o ? [o] : this.outputs) x.picked = !!on;
@@ -73,12 +90,13 @@ export function installOutputs(Tool) {
       this.setStatus(tr('convert.tool.zipping'));
       const z = await writeZip(list.map((o) => ({ path: o.name, data: o.blob })));
       saveBlob(z, 'slop-convert.zip');
+      this.saved(list);
       this.setStatus(tr('convert.tool.zip_ready'));
     },
     /** Download selected: one file as itself, several as one zip. */
     zipPicked() {
       const p = this.picked();
-      if (p.length === 1) { saveBlob(p[0].blob, p[0].name); return Promise.resolve(); }
+      if (p.length === 1) { saveBlob(p[0].blob, p[0].name); this.saved(p); return Promise.resolve(); }
       return this.zipAll(p);
     },
   });

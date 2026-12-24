@@ -83,6 +83,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'crm.bk.exported': '{what} exporté(s)',
   'crm.bk.del_q': 'Supprimer {what} ?',
   'crm.bk.del_body': 'Ils passent dans la liste des suppressions. Leurs commandes et factures sont conservées.',
+  'crm.bk.del_keep': 'Leurs devis, commandes et factures sont conservés et affichent toujours leurs noms. Cette action est irréversible.',
   'crm.bk.deleted': 'Supprimé',
   'crm.bk.stage_aria': 'Changer l’étape des clients sélectionnés',
   'crm.bk.stage': 'Changer l’étape…',

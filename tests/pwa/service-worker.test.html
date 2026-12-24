@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>PWA · service worker</title>
+  <!-- Covers: service-worker.js -->
   <style>body { margin: 0; background: #111; color: #eee; font: 13px system-ui; }</style>
 </head>
 <body>
@@ -134,6 +135,19 @@
       w.listeners.activate({ waitUntil: (p) => { pending = p; } });
       await pending;
       expect(Object.keys(w.caches.stores)).toEqual(['other-app']);
+    });
+    it('a refresh message fetches the offline copies again, and a file that fails keeps its old copy', async () => {
+      const fresh = { ok: true, status: 200, type: 'basic', fresh: true, clone() { return this; } };
+      const w = load({ fetchImpl: (req) => (req.endsWith('/offline.html') ? Promise.reject(new TypeError('offline')) : fresh) });
+      w.caches.stores[w.CACHE] = new Map([[ORIGIN + '/offline.html', 'OLD OFFLINE'], [ORIGIN + '/index.html', 'OLD HOME']]);
+      let pending = null, answer = null;
+      w.listeners.message({ data: { type: 'refresh' }, ports: [{ postMessage: (m) => { answer = m; } }], waitUntil: (p) => { pending = p; } });
+      await pending;
+      const stored = w.caches.stores[w.CACHE];
+      expect(stored.get(ORIGIN + '/offline.html')).toBe('OLD OFFLINE');
+      expect(stored.get(ORIGIN + '/index.html').fresh).toBe(true);
+      expect(stored.size).toBe(w.PRECACHE.length);
+      expect(answer).toEqual({ done: true });
     });
   });
 

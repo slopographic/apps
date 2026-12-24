@@ -226,6 +226,11 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ui.tabs.m_close_right': 'Chiudi schede a destra',
   'ui.tabs.blank': '{n} schede non avevano contenuto salvato su questo dispositivo, quindi si sono aperte vuote.',
   'ui.tabs.blank#one': '{n} scheda non aveva contenuto salvato su questo dispositivo, quindi si è aperta vuota.',
+  'ui.tabs.what': 'le tue schede aperte',
+  'ui.tabs.save_failed': 'Le tue schede aperte non si sono potute conservare su questo dispositivo, quindi ricaricando la pagina potrebbero non tornare le ultime modifiche.',
+  'ui.pwa.persist_granted': 'Conservato dal browser. Ha accettato di conservare Slop Drive, quindi non verrà cancellato per liberare spazio. Cancellare i dati di questo sito eliminerebbe comunque i tuoi file.',
+  'ui.pwa.persist_denied': 'Il browser non ha promesso di conservare Slop Drive. Potrebbe comunque cancellarlo quando lo spazio scarseggia. Per sicurezza, esporta una copia con Backup e ripristino.',
+  'ui.pwa.persist_unsupported': 'Questo browser non può garantire la conservazione dello spazio di archiviazione. Esporta ogni tanto una copia con Backup e ripristino.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Completa',
   'ui.viewmode.focus': 'Concentrazione',

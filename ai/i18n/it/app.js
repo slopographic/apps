@@ -61,6 +61,9 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ai.ws.open_tab_tip': 'Apri questa app in una nuova scheda',
   'ai.ws.hide': 'Nascondi l’area di lavoro',
   'ai.ws.hide_tip': 'Nascondi l’area di lavoro (le app restano aperte)',
+  'ai.ws.close_unsaved_title': 'Chiudere {name}?',
+  'ai.ws.close_unsaved_body': '{name} ha modifiche non salvate. Chiudendo la sua scheda qui, andranno perse.',
+  'ai.ws.close_anyway': 'Chiudi comunque',
 
   'ai.launch.section': 'Apri un’app',
   'ai.launch.apps': 'App',

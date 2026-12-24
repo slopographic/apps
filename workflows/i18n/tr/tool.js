@@ -21,6 +21,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'workflows.lib.delete_q': '“{name}” silinsin mi?',
   'workflows.lib.gone': 'Bu iş akışı artık burada değil.',
   'workflows.lib.import_file': '.slopflow dosyası içe aktar…',
+  'workflows.lib.link_picture': 'Bir bağlantıdaki resim atlandı: bir iş akışındaki resimler bu cihazdan gelir.',
   'workflows.lib.no_step': 'Bu sayfada {id} adımı yok.',
   'workflows.lib.none': 'Henüz kayıtlı bir şey yok. Kaydet, iş akışını bu tarayıcıda tutar.',
   'workflows.lib.not_imported': 'içe aktarılmadı',

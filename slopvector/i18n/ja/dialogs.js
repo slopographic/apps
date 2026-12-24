@@ -77,4 +77,5 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'vector.config.open_title': 'ドキュメントを開く',
   'vector.config.replace': '開いているドキュメントを 「{name}」に置き換えますか？',
   'vector.config.kept': '開いているドキュメントは保持されました',
+  'vector.dlg.replace_unsaved': '開いているドキュメントには保存されていない変更があります。それでも置き換えますか？',
 });

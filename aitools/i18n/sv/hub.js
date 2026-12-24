@@ -21,6 +21,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'aitools.hub.from': 'Från {source} · används av {tools}',
   'aitools.hub.stored': 'Modellerna lagras på den här enheten i IndexedDB. Rensa webbplatsdata för att ta bort alla.',
   'aitools.hub.no_storage': 'Lagring är inte tillgänglig här, så nedladdade modeller kan inte sparas.',
+  'aitools.hub.remove_title': 'Ta bort {name}?',
   'aitools.hub.remove_q': 'Vill du ta bort {name} från den här enheten? Du kan ladda ned den igen senare.',
   'aitools.hub.remove_failed': 'Kunde inte ta bort {name}: {error}',
   'aitools.tool.ocr_name': 'OCR',

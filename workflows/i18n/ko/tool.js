@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'workflows.lib.delete_q': '“{name}”을(를) 삭제할까요?',
   'workflows.lib.gone': '그 워크플로는 더 이상 없습니다.',
   'workflows.lib.import_file': '.slopflow 파일 가져오기…',
+  'workflows.lib.link_picture': '링크의 사진은 제외되었습니다. 워크플로의 사진은 이 기기에서 가져옵니다.',
   'workflows.lib.no_step': '이 페이지에는 {id} 단계가 없습니다.',
   'workflows.lib.none': '아직 저장된 항목이 없습니다. 저장하면 워크플로가 이 브라우저에 보관됩니다.',
   'workflows.lib.not_imported': '가져오지 않았습니다',

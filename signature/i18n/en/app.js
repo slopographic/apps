@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'signature.msg.no_copy_html': 'The browser did not allow copying: use Download HTML.',
   'signature.msg.no_copy': 'The browser did not allow copying: select the signature above and press Ctrl+C (⌘C on a Mac).',
   'signature.msg.cleared': 'Cleared. Type your details.',
+  'signature.msg.replaced': 'Your signature was replaced',
   'signature.msg.seed': 'Sample seed {seed}. Type that seed again to get the same signature.',
 });

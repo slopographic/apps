@@ -25,6 +25,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'recorder.app.to_drive': 'Sauvegarder dans Slop Drive',
   'recorder.app.open_in': 'Ouvrir dans…',
   'recorder.app.discard': 'Abandonner',
+  'recorder.app.discard_q': 'Abandonner l’enregistrement non sauvegardé ?',
+  'recorder.app.discard_body': 'Elle n’existe que dans cet onglet. Téléchargez-la ou enregistrez-la dans Slop Drive pour la garder.',
   'recorder.app.open': 'Ouvrir un enregistrement…',
   'recorder.app.making': 'Création du fichier…',
   'recorder.app.save_failed': 'Enregistrement impossible : {why}',

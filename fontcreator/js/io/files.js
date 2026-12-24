@@ -23,7 +23,9 @@
     if (kind === 'woff2') raw = await g.FC.woff2.decompress(bytes);
     const r = F().importer.fromBytes(raw);
     S().load(r.project, t('fontcreator.io.undo_open', { name }));
-    g.SlopUI.toast(t('fontcreator.io.opened', { font: `${r.project.info.family} ${r.project.info.style}`, n: r.project.glyphs.length }) + (r.note ? `; ${r.note}` : ''), 5000);
+    g.SlopUI.toast(t('fontcreator.io.opened', { font: `${r.project.info.family} ${r.project.info.style}`, n: r.project.glyphs.length }) + (r.skipped ? '; ' + t('fontcreator.io.skipped_unencoded', { n: r.skipped }) : ''), 5000);
+    // past the cap whole scripts can be missing: say so where it cannot be missed
+    if (r.capped) g.SlopUI.alert(t('fontcreator.io.capped_title'), t('fontcreator.io.capped', { n: r.capped, max: F().model.MAX_GLYPHS }));
     return r;
   }
   async function take(file, ctx) {

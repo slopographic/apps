@@ -52,6 +52,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'crm.mn.moved': '{stage} に移動しました',
   'crm.mn.del_q': '{name} を削除しますか？',
   'crm.mn.del_body': '顧客は削除済みの一覧に移動します。注文書と請求書は保持されます。',
+  'crm.mn.del_keep': '見積書・注文書・請求書は保持され、引き続き名前が表示されます。この操作は取り消せません。',
+  'crm.mn.del_owed': '{name} には未払いの請求書があり、{amount} が残っています。見積書・注文書・請求書は保持され、引き続き名前が表示されます。この操作は取り消せません。',
   'crm.mn.deleted': '{name} を削除しました',
   'crm.mn.open': '開く',
   'crm.mn.edit': '編集…',

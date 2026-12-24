@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'expenses.ed.copy_of': '{name} のコピー',
   'expenses.ed.new': '新規経費',
   'expenses.ed.gone': 'その経費はもう存在しません。',
+  'expenses.ed.unsaved': 'この経費はまだ記録されていません。それでも離れますか？',
   'expenses.ed.description': '内容',
   'expenses.ed.without_tax': '税抜',
   'expenses.ed.paid_by': '支払方法',

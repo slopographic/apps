@@ -1,6 +1,7 @@
-// Stock count session, in memory: one location, counted quantities per product. Counting changes no stock.
+// Stock count session: one location, counted quantities per product. Counting changes no stock.
 // review() shows the difference against the book for each counted product. post() writes the differences as
-// count movements in one step (SlopData.stock.postCount). A session is not kept across a page reload.
+// count movements in one step (SlopData.stock.postCount). The open count is kept in SlopSession after every change,
+// so a reload, a closed tab or a trip to Slop Purchases brings it back; posting or cancelling forgets it.
 (function (g) {
   'use strict';
   const S = g.SlopData;
@@ -9,12 +10,31 @@
   let session = null; // { location, startedAt, tallies: Map<productId, counted> }
   const t = (k) => (g.SlopI18n ? g.SlopI18n.t(k) : k);
 
+  const KEY = 'count';
+
   const isOpen = () => !!session;
+
+  /** Keeps the open count in SlopSession, or forgets it once the count has ended. */
+  function keep() {
+    if (!g.SlopSession) return;
+    g.SlopSession.save('inventory', KEY, session ? { location: session.location, startedAt: session.startedAt, tallies: [...session.tallies] } : undefined);
+  }
+
+  /** Brings back the count that was open when the page was left. Never replaces a count opened since. */
+  async function restore() {
+    if (!g.SlopSession) return false;
+    const v = await g.SlopSession.load('inventory', KEY, null).catch(() => null);
+    if (session || !v || typeof v.location !== 'string' || !Array.isArray(v.tallies)) return false;
+    const tallies = new Map(v.tallies.filter((x) => Array.isArray(x) && typeof x[0] === 'string' && Number.isSafeInteger(x[1]) && x[1] >= 0));
+    session = { location: v.location, startedAt: Number(v.startedAt) || Date.now(), tallies };
+    return true;
+  }
 
   /** Opens a count at a location. Refused while another count is open. */
   function start(location) {
     if (session) return fail('invalid', `a count is already open at ${session.location}`);
     session = { location: NS.util.cleanLocation(location), startedAt: Date.now(), tallies: new Map() };
+    keep();
     return ok(snapshot());
   }
 
@@ -32,6 +52,7 @@
     if (!Number.isSafeInteger(next) || next < 0) return fail('invalid', t('inventory.ct.e_below'));
     if (next === 0) session.tallies.delete(productId);
     else session.tallies.set(productId, next);
+    keep();
     return ok(next);
   }
 
@@ -40,6 +61,7 @@
     if (!session) return fail('invalid', t('inventory.ct.e_none'));
     if (!Number.isSafeInteger(counted) || counted < 0) return fail('invalid', t('inventory.ct.e_whole'));
     session.tallies.set(productId, counted);
+    keep();
     return ok(counted);
   }
 
@@ -47,12 +69,14 @@
   function remove(productId) {
     if (!session) return fail('invalid', t('inventory.ct.e_none'));
     session.tallies.delete(productId);
+    keep();
     return ok(true);
   }
 
   /** Abandons the count. Nothing was written, so nothing is undone. */
   function cancel() {
     session = null;
+    keep();
     return ok(true);
   }
 
@@ -77,9 +101,9 @@
     if (!session) return fail('invalid', t('inventory.ct.e_none'));
     const counts = [...session.tallies].map(([productId, counted]) => ({ productId, counted }));
     const r = await S.stock.postCount({ location: session.location, counts, notes: notes || undefined });
-    if (r.ok) session = null;
+    if (r.ok) { session = null; keep(); }
     return r;
   }
 
-  NS.count = { isOpen, start, snapshot, add, set, remove, cancel, review, post };
+  NS.count = { isOpen, restore, start, snapshot, add, set, remove, cancel, review, post };
 })(typeof window !== 'undefined' ? window : globalThis);

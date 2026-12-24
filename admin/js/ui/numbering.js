@@ -9,6 +9,9 @@
   const t = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
   const LABEL = { invoice: 'admin.nu.invoices', order: 'admin.nu.orders' };   // keys
   const label = (id) => (LABEL[id] ? t(LABEL[id]) : id);
+  // The cards with typed, unsaved changes. A redraw (any store change, here or in another tab) keeps those cards as they
+  // are, so what is being typed is not thrown away; a save clears the mark.
+  const dirty = new Set();
 
   function card(seq) {
     const f = { prefix: el('input', { type: 'text', maxlength: 20, value: seq.prefix || '', 'data-field': 'prefix', autocomplete: 'off' }),
@@ -20,7 +23,7 @@
       const p = { id: seq.id, prefix: f.prefix.value, pad: f.pad.value, next: f.next.value };
       shown.textContent = NS.numbering.preview({ prefix: p.prefix, pad: Number(p.pad) || 1, next: Number(p.next) || 1 });
     };
-    for (const k of Object.keys(f)) f[k].addEventListener('input', update);
+    for (const k of Object.keys(f)) f[k].addEventListener('input', () => { dirty.add(seq.id); update(); });
     return el('section', { class: 'card', 'data-seq': seq.id },
       el('h2', { class: 'h3' }, label(seq.id)),
       el('p', { class: 'note' }, t('admin.nu.next') + ' ', shown),
@@ -30,7 +33,9 @@
         msg.textContent = '';
         const r = await NS.numbering.save(seq.id, { prefix: f.prefix.value, pad: f.pad.value, next: f.next.value });
         if (!r.ok) { msg.textContent = t('admin.co.not_saved', { why: NS.util.refusal(r) }); return; }
+        dirty.delete(seq.id);
         UI.toast(t('admin.nu.saved', { name: label(seq.id) }));
+        render();   // the store change came before the mark was cleared: draw the saved card now
         } }, t('admin.nu.save'))),
       msg);
   }
@@ -38,7 +43,8 @@
   async function render() {
     const r = await NS.numbering.list();
     if (!r.ok) { $('nCards').replaceChildren(el('p', { class: 'msg', role: 'alert' }, NS.util.refusal(r))); return; }
-    $('nCards').replaceChildren(...r.value.map(card));
+    const kept = (seq) => dirty.has(seq.id) && $('nCards').querySelector(`[data-seq="${seq.id}"]`);
+    $('nCards').replaceChildren(...r.value.map((seq) => kept(seq) || card(seq)));
   }
 
   NS.views = NS.views || {};

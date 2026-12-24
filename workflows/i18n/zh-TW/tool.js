@@ -21,6 +21,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'workflows.lib.delete_q': '要刪除「{name}」嗎？',
   'workflows.lib.gone': '該工作流程已不在此處。',
   'workflows.lib.import_file': '匯入 .slopflow 檔案…',
+  'workflows.lib.link_picture': '連結中的圖片已略過：工作流程中的圖片來自本裝置。',
   'workflows.lib.no_step': '此頁面沒有步驟 {id}。',
   'workflows.lib.none': '尚未儲存任何內容。「儲存」會將工作流程保留在此瀏覽器中。',
   'workflows.lib.not_imported': '未匯入',

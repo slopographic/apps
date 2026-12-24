@@ -12,6 +12,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'convert.app.what_h': '변환할 수 있는 것',
   'convert.app.what_p1': '이미지를 PNG, JPG, WebP, BMP, ICO와 PDF로 변환합니다. 이메일 메시지를 HTML, 텍스트와 첨부 파일 ZIP으로 변환합니다. 캘린더 파일을 CSV와 JSON으로, XML을 JSON으로 변환합니다. ZIP 파일의 압축을 풀고, 어떤 파일이든 ZIP으로 묶습니다. PDF 페이지를 이미지로 바꾸고, PDF를 합치고 나눕니다. CSV를 JSON으로, JSON을 CSV로, CSV를 Excel로 변환합니다. Markdown을 HTML로, HTML을 텍스트로, Base64와 URL 인코딩, 줄 끝 형식을 변환합니다. 각 변환기에는 자체 페이지도 있습니다.',
   'convert.app.what_p2': '일괄 변환을 지원합니다: 원하는 만큼 파일을 놓으세요. 변환된 파일은 하나씩 또는 zip 하나로 다운로드합니다.',
+  'convert.frame.cancel': '취소',
+  'convert.frame.cancel_tip': '변환을 중지합니다(지금까지 완료된 파일은 유지됩니다)',
   'convert.frame.convert_n': '파일 {n}개 변환',
   'convert.frame.convert_tip': '파일 변환 (Enter)',
   'convert.frame.converted_n': '변환됨 ({n})',

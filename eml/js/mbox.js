@@ -3,7 +3,8 @@
  *   isMbox(name, head)  true for a .mbox / .mbx file, or bytes that start with an mbox "From " separator line
  *   split(bytes)        Uint8Array[]: one message per separator ("From " at the start of a line that follows a blank
  *                       line, or the first line). The separator line is dropped, ">From " lines are unquoted (mboxrd and
- *                       mboxo both write them), and the newline before the next separator goes with it.
+ *                       mboxo both write them), and the newline before the next separator goes with it. A message
+ *                       with nothing to unquote is a view of the bytes given (no copy).
  * Works on the bytes as they are (a message keeps its own charset and line ends). */
 (function (root, factory) {
   const api = factory();
@@ -19,8 +20,18 @@
     return !!head && head.length > 5 && isFrom(head, 0);
   }
 
-  /** Index of the next LF at or after i, or the length. */
-  function eol(b, i) { while (i < b.length && b[i] !== LF) i++; return i; }
+  /** Index of the next LF at or after i, or the length. (indexOf, not a loop over every byte: a Takeout mailbox is GBs.) */
+  function eol(b, i) { const j = b.indexOf(LF, i); return j < 0 ? b.length : j; }
+  /** Is there a ">From " line (any number of >) in b[start, end)? Only then does a message need its own copy. */
+  function quoted(b, start, end) {
+    for (let i = start; i < end; i = eol(b, i) + 1) {
+      if (b[i] !== GT) continue;
+      let j = i;
+      while (j < end && b[j] === GT) j++;
+      if (isFrom(b, j)) return true;
+    }
+    return false;
+  }
 
   /** Start offsets of the separator lines. */
   function separators(b) {
@@ -35,8 +46,10 @@
     return out;
   }
 
-  /** One message's bytes, with each ">From " (any number of >) line losing one >. */
+  /** One message's bytes, with each ">From " (any number of >) line losing one >. A message with no such line is a view
+   *  of the file's bytes (subarray), not a copy. */
   function unquote(b, start, end) {
+    if (!quoted(b, start, end)) return b.subarray(start, end);
     const out = new Uint8Array(end - start);
     let n = 0, lineStart = true;
     for (let i = start; i < end; i++) {

@@ -61,6 +61,9 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'ai.ws.open_tab_tip': 'Открыть это приложение в новой вкладке',
   'ai.ws.hide': 'Скрыть рабочую область',
   'ai.ws.hide_tip': 'Скрыть рабочую область (приложения остаются открытыми)',
+  'ai.ws.close_unsaved_title': 'Закрыть {name}?',
+  'ai.ws.close_unsaved_body': '{name} содержит несохранённые изменения. Если закрыть его вкладку здесь, они будут потеряны.',
+  'ai.ws.close_anyway': 'Всё равно закрыть',
 
   'ai.launch.section': 'Открыть приложение',
   'ai.launch.apps': 'Приложения',

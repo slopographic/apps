@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'checksum.app.settings': 'Instellingen',
   'checksum.app.a_file': 'een bestand',
   'checksum.app.reading': '{name} wordt gelezen ({mb} MB)…',
+  'checksum.app.read_failed': '{name} kon niet worden gelezen. Kies het opnieuw, of een kopie ervan.',
   'checksum.app.hash_of': '{alg} van {name}',
   'checksum.app.choose_first': 'Kies eerst een bestand.',
   'checksum.app.not_hash': 'Dit lijkt niet op een hash (alleen de letters a tot en met f en cijfers).',

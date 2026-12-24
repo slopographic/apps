@@ -48,6 +48,8 @@ Status `building` in `shared/apps.js`.
 `toText`/`fromText` (.slopflow, no step ids stored), `encode`/`decode` (`?flow=`: deflate-raw + base64url, 'z' prefix; 'j'
 plain where the browser cannot compress). Passwords are never in a document: the step cards keep them in `S.secrets` for
 the visit. A share link leaves out a logo over 16 KB and says so.
+A picture option (the logo) keeps only a data: picture: a workflow opened from a link, a file or `?add=` with a picture
+given as a web address drops it and says so (`core/compat.js` localPictures), so the page never loads from another site.
 
 ## The tool: one mountable UI (`workflows/js/ui/mount.js`)
 

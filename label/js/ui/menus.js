@@ -33,7 +33,7 @@ function menuEdit() {
     { label: App.hist.canUndo ? LT('ui.undo_what', { what: App.hist.undoLabel }) : LT('label.cmd.undo'), key: K('undo'), disabled: !App.hist.canUndo, act: undo },
     { label: App.hist.canRedo ? LT('ui.redo_what', { what: App.hist.redoLabel }) : LT('label.cmd.redo'), key: K('redo'), disabled: !App.hist.canRedo, act: redo }, '-',
     { label: LT('label.cmd.cut'), key: K('cut'), disabled: !has, act: cutSel }, { label: LT('label.cmd.copy'), key: K('copy'), disabled: !has, act: copySel }, { label: LT('label.cmd.paste'), key: 'Ctrl+V', act: () => pasteClip() || SlopUI.toast(LT('label.cmd.nothing_to_paste')) },
-    { label: LT('label.cmd.duplicate'), key: K('duplicate'), disabled: !has, act: () => duplicateSel() }, { label: 'Delete', key: K('delete'), disabled: !has, act: deleteSel }, '-',
+    { label: LT('label.cmd.duplicate'), key: K('duplicate'), disabled: !has, act: () => duplicateSel() }, { label: LT('ui.delete'), key: K('delete'), disabled: !has, act: deleteSel }, '-',
     { label: LT('label.cmd.select_all'), key: K('selectAll'), act: selectAll }, { label: LT('label.cmd.deselect'), key: K('deselect'), disabled: !has, act: deselect },
   ];
 }

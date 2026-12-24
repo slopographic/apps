@@ -245,6 +245,26 @@
     }, { timeout: 40000 });
   });
 
+  // Covers: photoslop/js/app/commands.js
+  // Covers: photoslop/js/ui/panels.js
+  describe('The Layers list from the keyboard', () => {
+    /** A key pressed on the focused row (it bubbles through the window's capture listeners first, as a real one does). */
+    const rowKey = (k, mods = {}) => win.document.activeElement.dispatchEvent(new win.KeyboardEvent('keydown', Object.assign({ key: k, code: k === ' ' ? 'Space' : k, bubbles: true, cancelable: true }, mods)));
+    it('one row takes Tab; arrows move the active layer, Shift+arrow extends, Space toggles, with the Move tool on', async () => {
+      const s = await scene();
+      expect([...win.document.querySelectorAll('#panel-layers li.layer[tabindex="0"]')].map((r) => +r.dataset.id)).toEqual([s.c]);
+      row(s.c).focus();
+      rowKey('ArrowDown');
+      expect(W.D.activeId).toBe(s.b); expect(win.document.activeElement).toBe(row(s.b));
+      expect(L(s.b).x).toBe(0);   // not nudged
+      rowKey('ArrowDown', { shiftKey: true });
+      expect(sel().sort()).toEqual([s.a, s.b].sort()); expect(W.D.activeId).toBe(s.b);
+      rowKey(' ');
+      expect(sel()).toEqual([s.b]); expect(win.document.activeElement).toBe(row(s.a));
+      rowKey('ArrowUp');
+      expect(W.D.activeId).toBe(s.b); expect(sel()).toEqual([s.b]);
+    }, { timeout: 40000 });
+  });
   SlopTest.run({ name: 'PhotoSlop multi-layer selection' });
   </script>
 </body>

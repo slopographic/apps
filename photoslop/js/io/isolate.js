@@ -16,7 +16,7 @@ async function isolateSubject(id = D.activeId) {
   if (!L) return;
   if (isLiveLayer(L)) { toast(tr('photoslop.io.rasterize_first')); return; }
   if (L.mask && !(await confirmDlg(tr('photoslop.io.replace_mask'), tr('photoslop.io.replace_mask_body', { name: L.name }), tr('photoslop.io.continue')))) return;
-  const requestId = isoId(), name = (L.name || 'Layer') // i18n-ignore: a file name.replace(/[\\/:*?"<>|]+/g, '-') + '.png';
+  const requestId = isoId(), name = (L.name || 'Layer').replace(/[\\/:*?"<>|]+/g, '-') + '.png'; // i18n-ignore: a file name
   const blob = await canvasToBlob(copyCanvas(L.canvas), 'image/png');
   const fileId = await H.put(blob, { name, from: 'photoslop', meta: { requestId, intent: 'mask' } });
   ISO.pending.set(requestId, { docId: CUR && CUR.id, layerId: L.id, x: L.x, y: L.y, name: L.name, hadMask: !!L.mask });

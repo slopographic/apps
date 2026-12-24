@@ -28,8 +28,10 @@
     U.$('#searchCmd').addEventListener('click', function () { PR.actions.palette(); });
     var setKey = function () { U.$('#searchKey').textContent = PR.actions.keyFor('help.search') || (U.IS_MAC ? '⌘K' : 'Ctrl+K'); };
     setKey(); PR.on('keys', setKey);
-    PR.on('commit', function () { ST.schedule(); });
-    PR.on('doc', function () { V.request(); });
+    // the browser asks before the tab closes while the document has changes not saved to a file or Slop Drive (shared/guard.js)
+    var guard = function () { if (window.SlopGuard) window.SlopGuard.setUnsaved('press', !!S.dirty); };
+    PR.on('commit', function () { ST.schedule(); guard(); });
+    PR.on('doc', function () { V.request(); guard(); });
     PR.on('page', function () { V.request(); PR.ui.refreshPanels(); });
     addEventListener('pagehide', function () { if (S.dirty) ST.autosave(); });
     PR.actions.loadSlopCmd();
@@ -41,7 +43,7 @@
     return PR.intake.launch().catch(function () { return false; }).then(function (opened) {
       if (opened) return true;
       return ST.restore().then(function (saved) {
-        if (saved && saved.doc && !/[?&]new\b/.test(location.search)) { return PR.io.openDoc(saved.doc, saved.fileName).then(function () { S.dirty = true; U.toast(U.t('press.app.restored')); return true; }); }
+        if (saved && saved.doc && !/[?&]new\b/.test(location.search)) { return PR.io.openDoc(saved.doc, saved.fileName).then(function () { S.dirty = true; guard(); U.toast(U.t('press.app.restored')); return true; }); }
         return PR.io.openDoc(welcomeDoc()).then(function () { return true; });
       });
     }).catch(function (e) {

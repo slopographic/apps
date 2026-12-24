@@ -38,6 +38,25 @@
       expect(SlopTheme.has('pro')).toBe(BRAND_FACTS.themes.includes('dark'));
       expect(SlopTheme.has('mauve')).toBe(false);
     });
+    it('ai: More ▸ Theme paints the shared theme, so the text colour follows the background', async () => {
+      const f = document.createElement('iframe');
+      f.src = '../../ai/index.html';
+      document.body.appendChild(f);
+      const W = () => f.contentWindow;
+      let was = null;
+      try {
+        await waitFor(() => W().AI && W().AI.setTheme && W().SlopTheme, { timeout: 30000 });
+        was = W().SlopTheme.get();
+        const root = W().document.documentElement, css = () => W().getComputedStyle(root);
+        W().AI.setTheme('pro');
+        expect(root.getAttribute('data-slop-theme')).toBe('dark');
+        W().AI.setTheme('light');
+        expect(root.getAttribute('data-theme')).toBe('light');
+        expect(root.getAttribute('data-slop-theme')).toBe('light');
+        expect(css().getPropertyValue('--sl-text').trim()).toBe(W().SlopTheme.THEMES.find((x) => x.id === 'light').tokens.text);
+        expect(W().AI.prefs.theme).toBe('light');
+      } finally { if (was && W() && W().SlopTheme) W().SlopTheme.set(was); f.remove(); }
+    }, { timeout: 45000 });
     for (const [app, read] of APPS) it(`${app}: the menu offers the site's themes only`, async () => {
       const f = document.createElement('iframe');
       f.src = `../../${app}/index.html`;
@@ -46,6 +65,24 @@
         const got = await waitFor(() => { try { return f.contentWindow && read(f.contentWindow); } catch (e) { return null; } }, { timeout: 30000 });
         expect([...got]).toEqual(WANT);
       } finally { f.remove(); }
+    }, { timeout: 45000 });
+    it('drive: picking a theme in its own menu paints the shared colours too, not only data-theme', async () => {
+      const f = document.createElement('iframe');
+      f.src = '../../drive/index.html';
+      document.body.appendChild(f);
+      let W = null, before;
+      try {
+        W = await waitFor(() => { try { return f.contentWindow.DR && f.contentWindow.DR.setTheme && f.contentWindow.SlopTheme && f.contentWindow; } catch (e) { return null; } }, { timeout: 30000 });
+        before = W.SlopTheme.get();
+        const root = W.document.documentElement, was = root.getAttribute('data-slop-theme');
+        const pick = was === 'light' ? 'pro' : 'light';
+        if (!WANT.includes(pick)) return;
+        W.DR.setTheme(pick);
+        expect(root.getAttribute('data-theme')).toBe(pick);
+        expect(root.getAttribute('data-slop-theme')).toBe(SHARED[pick]);
+        const css = W.getComputedStyle(root);
+        expect(css.getPropertyValue('--sl-surface').trim()).toBe(W.SlopTheme.THEMES.find((x) => x.id === SHARED[pick]).tokens.surface);
+      } finally { if (W && before !== undefined) W.SlopTheme.set(before); f.remove(); }
     }, { timeout: 45000 });
   });
   run({ name: 'Theme · the apps\' own theme menus' });

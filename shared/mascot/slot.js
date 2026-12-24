@@ -97,7 +97,7 @@ function watch() {
 }
 
 /** The engine interface (shared/buddy/boot.js calls these). cfg.overlay: another overlay folder URL; cfg.size, cfg.roam,
- * cfg.reduce: the profile's options and reduced motion, for tests. */
+ * cfg.reduce: the profile's options and reduced motion, for tests; cfg.clock: the roaming's clock, for tests (roam.js). */
 export async function start(c) {
   cfg = c || {};
   if (cfg.overlay) base = new URL(cfg.overlay, location.href).href;
@@ -124,7 +124,7 @@ export async function start(c) {
   dock.dataset.mascot = mod.name || '';
   ui = attach(dock, { name: mod.name || 'Helper', size: { w: SW, h: SH }, inst: () => inst, moment: (m) => moment(m), reduce,
     hide: () => (typeof cfg.hide === 'function' ? cfg.hide() : show(false)), settle: () => roamer && roamer.settle() });
-  roamer = createRoam(dock, stage, { style: styleOf(cfg.roam !== undefined ? cfg.roam : OPTIONS.roam), calm: CALM, reduce, phone, ui,
+  roamer = createRoam(dock, stage, { style: styleOf(cfg.roam !== undefined ? cfg.roam : OPTIONS.roam), calm: CALM, reduce, phone, ui, clock: cfg.clock,
     hook: (fn, ...args) => { if (inst && typeof inst[fn] === 'function') { try { inst[fn](...args); } catch (e) { /* an overlay error never reaches the page */ } } } });
   if (visible) roamer.run(true);
   window.MascotSlot = { state, parts, moment, show };   // a debug and test hook, like the buddy's

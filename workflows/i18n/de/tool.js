@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'workflows.lib.delete_q': '„{name}“ löschen?',
   'workflows.lib.gone': 'Dieser Workflow ist nicht mehr vorhanden.',
   'workflows.lib.import_file': 'Eine .slopflow-Datei importieren…',
+  'workflows.lib.link_picture': 'Ein Bild aus einem Link wurde weggelassen: Bilder in einem Workflow stammen von diesem Gerät.',
   'workflows.lib.no_step': 'Diese Seite hat keinen Schritt {id}.',
   'workflows.lib.none': 'Noch nichts gespeichert. „Speichern“ behält den Workflow in diesem Browser.',
   'workflows.lib.not_imported': 'wurde nicht importiert',

@@ -39,6 +39,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'photoslop.core.step_move_layer': 'Ebene verschieben',
   'photoslop.core.no_layer_below': 'Es gibt keine Ebene darunter, mit der sich zusammenführen ließe',
   'photoslop.core.show_before_merge': 'Die Ebene vor dem Zusammenführen anzeigen',
+  'photoslop.core.show_below_before_merge': 'Die Ebene darunter vor dem Zusammenführen anzeigen',
+  'photoslop.core.show_hidden_before_merge': 'Die ausgeblendeten Ebenen vor dem Zusammenführen anzeigen',
   'photoslop.core.step_merge_down': 'Nach unten zusammenführen',
   'photoslop.core.step_merge_visible': 'Sichtbare zusammenführen',
   'photoslop.core.step_flatten': 'Reduzieren',

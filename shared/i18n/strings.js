@@ -9,6 +9,14 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('en', {
+    // The 404 page (404.html) and the offline page the service worker serves (offline.html)
+    'notfound.title': '404 · just slop here',
+    'notfound.text': 'This page doesn\'t exist (any more).',
+    'notfound.home': 'Go to the homepage',
+    'offline.title': 'You are offline',
+    'offline.text': 'This page was not saved on this device. Pages you opened before still work offline.',
+    'offline.drive': 'Open Slop Drive',
+
     'nav.home': 'Home',
     'nav.apps': 'Apps',
     'nav.status': 'Status',

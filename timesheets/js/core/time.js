@@ -92,7 +92,13 @@
     return out;
   }
 
-  const cell = (v) => { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  /** One CSV cell, quoted when needed; text a spreadsheet would run as a formula (= + - @, a tab or CR first) starts with '
+   *  while a number such as -12.50 stays a number. */
+  const cell = (v) => {
+    let s = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
 
   /** CSV of rows, oldest first: date, customer, project, description, hours (decimal), h:mm, rate, amount, currency, state.
    *  plain(minor, currency) is the plain money text (SlopData.money.plainMinor). */

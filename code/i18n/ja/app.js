@@ -58,6 +58,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'code.toast.no_cmds': 'コマンドが読み込まれていません',
   'code.toast.start_failed': 'Slop Code を起動できませんでした：{error}',
   'code.toast.in_trash': '「{name}」はゴミ箱にあります',
+  'code.toast.in_trash_unsaved': '「{name}」はゴミ箱にあります。変更を残すには「名前を付けて保存」を使ってください',
   'code.toast.restored': '未保存の変更を復元しました',
   'code.toast.save_failed': '保存できませんでした：{error}',
   'code.toast.saved': 'Slop Drive に保存しました',

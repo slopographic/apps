@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'expenses.ed.copy_of': 'نسخة من {name}',
   'expenses.ed.new': 'مصروف جديد',
   'expenses.ed.gone': 'هذا المصروف لم يعد موجودًا.',
+  'expenses.ed.unsaved': 'هذا المصروف غير مسجَّل بعد. هل تريد المغادرة على أي حال؟',
   'expenses.ed.description': 'الوصف',
   'expenses.ed.without_tax': 'بدون ضريبة',
   'expenses.ed.paid_by': 'دُفع بواسطة',

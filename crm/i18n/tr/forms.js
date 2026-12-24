@@ -83,6 +83,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'crm.bk.exported': "{what} dışa aktarıldı",
   'crm.bk.del_q': "{what} silinsin mi?",
   'crm.bk.del_body': "Silinenler listesine taşınırlar. Siparişleri ve faturaları korunur.",
+  'crm.bk.del_keep': "Teklifleri, siparişleri ve faturaları korunur ve adları görünmeye devam eder. Bu işlem geri alınamaz.",
   'crm.bk.deleted': "Silindi",
   'crm.bk.stage_aria': "Seçili müşterilerin aşamasını değiştir",
   'crm.bk.stage': "Aşamayı değiştir…",

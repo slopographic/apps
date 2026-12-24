@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'pdf.cmd.edit_objects': '编辑页面对象（图片、图形）',
   'pdf.cmd.edit_find': '在文档中查找…',
   'pdf.cmd.edit_select_all': '选择所有页面',
+  'pdf.cmd.edit_select_all_page': '选择页面上的所有内容',
   'pdf.cmd.edit_copy': '复制批注',
   'pdf.cmd.edit_paste': '粘贴批注',
   'pdf.cmd.edit_escape': '返回 / 取消选择',

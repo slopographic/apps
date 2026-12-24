@@ -53,7 +53,7 @@
     show(TABS.some(([k]) => k === h) ? h : tabOf(location.search) || 'world');
     setInterval(tick, 250);
     // a language change: the words each panel writes, drawn again (the static ones follow data-i18n)
-    if (window.SlopI18n) SlopI18n.on(() => { device(); ns.world.render(true); ns.my.render(); ns.meet.render(); ns.conv.renderConvert(); ns.conv.renderDiff(); ns.syncPanel.render(); ns.clocks.tick(true); });
+    if (window.SlopI18n) SlopI18n.on(() => { device(); ns.world.render(true); ns.my.render(true); ns.meet.render(true); ns.conv.renderConvert(); ns.conv.renderDiff(); ns.syncPanel.render(); ns.clocks.tick(true); });
   }
 
   window.SlopTimeApp = { show, tick, tabOf, get active() { return active; } };

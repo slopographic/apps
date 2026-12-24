@@ -27,6 +27,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'recorder.app.to_drive': 'Opslaan in Slop Drive',
   'recorder.app.open_in': 'Openen in…',
   'recorder.app.discard': 'Weggooien',
+  'recorder.app.discard_q': 'De opname die je niet hebt opgeslagen weggooien?',
+  'recorder.app.discard_body': 'Hij staat alleen in dit tabblad. Download hem of sla hem eerst op in Slop Drive om hem te bewaren.',
   'recorder.app.open': 'Opname openen…',
   'recorder.app.making': 'Bestand maken…',
   'recorder.app.save_failed': 'Kon niet opslaan: {why}',

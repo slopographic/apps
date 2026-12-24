@@ -52,6 +52,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'clean.err.unsupported': '{format} 파일은 지원되지 않습니다. 먼저 사진을 JPEG, PNG, WebP 또는 TIFF로 내보내세요.',
   'clean.err.not_picture': 'JPEG, PNG, WebP 또는 TIFF 사진이 아닙니다.',
   'clean.err.unreadable': '이 파일을 읽을 수 없습니다.',
+  'clean.err.damaged': '이 사진은 손상되어 읽을 수 없습니다 ({reason}).',
   'clean.err.clean_failed': '이 사진을 정리할 수 없습니다: {reason}. 원본은 그대로 있습니다.',
   'clean.err.cannot_write': '이 사진을 정리할 수 없습니다: {format} 파일은 지원되지 않습니다. 먼저 JPEG, PNG, WebP 또는 TIFF로 내보내세요. 원본은 그대로 있습니다.',
 });

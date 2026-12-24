@@ -192,7 +192,7 @@
       expect(parseFloat(q('.cd-hex-space').style.height)).toBeLessThan(8000001);
       const sc = scroller(), bottom = () => sc.getBoundingClientRect().bottom;
       sc.scrollTop = sc.scrollHeight;   // the very end
-      await waitFor(() => rowAt(69999984));
+      await waitFor(() => filled(69999984));
       expect(rowAt(69999984).textContent.startsWith('042c1d70  00 00')).toBe(true);
       expect([rowAt(69999984).getBoundingClientRect().bottom < bottom() + 1, rowAt(69999984).getBoundingClientRect().bottom > bottom() - 21, rowAt(70e6)]).toEqual([true, true, null]);
       sc.scrollTop = (sc.scrollHeight - sc.clientHeight) / 2;   // the middle
@@ -207,7 +207,7 @@
       await step('End', 70e6 - fullRows() * 16);
       await step('ArrowUp', 70e6 - (fullRows() + 1) * 16);
       h.goto(35e6 + 5);
-      await waitFor(() => info().startsWith('Offset 0x' + (35e6 + 5).toString(16) + ' ') && rowAt(35e6));
+      await waitFor(() => info().startsWith('Offset 0x' + (35e6 + 5).toString(16) + ' ') && filled(35e6));
       expect(rowAt(35e6).textContent.startsWith(hex8(35e6) + '  ')).toBe(true);
     }, { timeout: 40000 });
 

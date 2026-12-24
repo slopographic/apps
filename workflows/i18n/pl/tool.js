@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'workflows.lib.delete_q': 'Usunąć „{name}”?',
   'workflows.lib.gone': 'Tego przepływu już tu nie ma.',
   'workflows.lib.import_file': 'Zaimportuj plik .slopflow…',
+  'workflows.lib.link_picture': 'Zdjęcie z linku zostało pominięte: zdjęcia w przepływie pochodzą z tego urządzenia.',
   'workflows.lib.no_step': 'Ta strona nie ma kroku {id}.',
   'workflows.lib.none': 'Nic jeszcze nie zapisano. „Zapisz” przechowuje przepływ w tej przeglądarce.',
   'workflows.lib.not_imported': 'nie zaimportowano',

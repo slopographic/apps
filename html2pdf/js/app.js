@@ -80,7 +80,7 @@
     if (!hasSource()) return;
     const o = options(), src = cleaned();
     const used = H.printPath.print({
-      title: o.fileName, paper: o.paper, orientation: o.orientation,
+      title: o.fileName, paper: o.paper, orientation: o.orientation, margin: o.margin, scale: o.scale,
       html: S.printHtml(o, src), fullDocument: () => S.printDocument(o, src, o.fileName),
     });
     if (used) status('html2pdf.status.opened', { path: used === 'built-in' ? t('html2pdf.status.builtin') : used });
@@ -92,7 +92,7 @@
     window.SlopPrint.register('html2pdf', () => {
       if (!hasSource()) return null;
       const o = options(), src = cleaned();
-      return { title: o.fileName, html: S.printHtml(o, src), paper: o.paper, orientation: o.orientation };
+      return { title: o.fileName, html: S.printHtml(o, src), paper: o.paper, orientation: o.orientation, margin: o.margin, scale: o.scale };
     });
   }
 

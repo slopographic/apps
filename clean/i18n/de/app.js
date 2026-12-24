@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'clean.err.unsupported': 'Dateien im Format {format} werden nicht unterstützt. Das Bild zuerst als JPEG, PNG, WebP oder TIFF exportieren.',
   'clean.err.not_picture': 'Das ist kein Bild im Format JPEG, PNG, WebP oder TIFF.',
   'clean.err.unreadable': 'Diese Datei konnte nicht gelesen werden.',
+  'clean.err.damaged': 'Dieses Bild ist beschädigt und konnte nicht gelesen werden ({reason}).',
   'clean.err.clean_failed': 'Dieses Bild konnte nicht bereinigt werden: {reason}. Das Original bleibt unverändert.',
   'clean.err.cannot_write': 'Dieses Bild konnte nicht bereinigt werden: Dateien im Format {format} werden nicht unterstützt. Das Bild zuerst als JPEG, PNG, WebP oder TIFF exportieren. Das Original bleibt unverändert.',
 });

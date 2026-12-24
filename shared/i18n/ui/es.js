@@ -224,6 +224,11 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ui.tabs.m_close_right': 'Cerrar pestañas a la derecha',
   'ui.tabs.blank': '{n} pestañas no tenían contenido guardado en este dispositivo, así que se abrieron en blanco.',
   'ui.tabs.blank#one': '{n} pestaña no tenía contenido guardado en este dispositivo, así que se abrió en blanco.',
+  'ui.tabs.what': 'tus pestañas abiertas',
+  'ui.tabs.save_failed': 'Tus pestañas abiertas no se pudieron guardar en este dispositivo, así que al recargar puede que no se recuperen los últimos cambios.',
+  'ui.pwa.persist_granted': 'Lo guarda el navegador. Ha aceptado conservar Slop Drive, así que no se borrará para liberar espacio. Borrar los datos de este sitio eliminaría igualmente tus archivos.',
+  'ui.pwa.persist_denied': 'El navegador no ha prometido conservar Slop Drive. Aun así puede borrarlo cuando se quede sin espacio. Por si acaso, exporta una copia con Copia de seguridad y restauración.',
+  'ui.pwa.persist_unsupported': 'Este navegador no puede garantizar que conservará el almacenamiento. Exporta de vez en cuando una copia con Copia de seguridad y restauración.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Completa',
   'ui.viewmode.focus': 'Concentración',

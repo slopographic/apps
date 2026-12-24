@@ -47,6 +47,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'convert.row.with': 'Med {name}',
   'convert.tool.choose_format': 'Välj formatet som ska skapas',
   'convert.tool.clear': 'Rensa',
+  'convert.tool.clear_q': 'Rensa filerna och resultaten?',
+  'convert.tool.clear_body': 'De konverterade filer som inte har laddats ner försvinner också, och en konvertering som pågår stoppas.',
   'convert.tool.convert': 'Konvertera',
   'convert.tool.converted': 'Konverterade',
   'convert.tool.converted_files': 'Konverterade filer',

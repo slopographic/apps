@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'aitools.hub.from': 'Van {source} · gebruikt door {tools}',
   'aitools.hub.stored': 'Modellen worden op dit apparaat bewaard in IndexedDB. Wis de sitegegevens om ze allemaal te verwijderen.',
   'aitools.hub.no_storage': 'Opslag is hier niet beschikbaar, dus gedownloade modellen kunnen niet worden bewaard.',
+  'aitools.hub.remove_title': '{name} verwijderen?',
   'aitools.hub.remove_q': '{name} van dit apparaat verwijderen? Je kunt hem later opnieuw downloaden.',
   'aitools.hub.remove_failed': '{name} kon niet worden verwijderd: {error}',
   'aitools.tool.ocr_name': 'OCR',

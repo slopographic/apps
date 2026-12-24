@@ -34,6 +34,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'settings.updates.release': 'This browser has release {version}.',
   'settings.updates.no_copy': 'No offline copy yet: pages load from the network.',
   'settings.updates.loading': 'Loading the latest version…',
+  'settings.updates.offline': 'You are offline: nothing was changed. Try again when you are connected.',
 
   'settings.folder.needs_chromium': 'Folders need Chrome or Edge. Slopographic keeps your files in this browser, and nothing is written to your computer.',
   'settings.folder.none': 'No folder is connected.',

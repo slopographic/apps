@@ -84,4 +84,10 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'docs.buf.select_first': "Panoya kopyalamak için biraz metin seçin",
   'docs.buf.copied': "Panoya kopyalandı",
   'docs.buf.failed': "Panoya kopyalanamadı",
+  'docs.sr.selected': '{n} karakter seçildi',
+  'docs.sr.selected#one': '{n} karakter seçildi',
+  'docs.sr.space': 'boşluk',
+  'docs.sr.blank': 'boş',
+  'docs.sr.mark_on': '{name} açık',
+  'docs.sr.mark_off': '{name} kapalı',
 });

@@ -5,6 +5,7 @@
   const S = g.SlopData;
   const NS = (g.SlopInvoices = g.SlopInvoices || {});
   const { ok, fail } = S.result;
+  const tr = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
   const B = S.billing;
   /** A random PDF seed for a new document (the template is picked from it; see shared/docs/pdf-layouts.js). */
   const newSeed = () => (g.crypto && g.crypto.getRandomValues ? g.crypto.getRandomValues(new Uint32Array(1))[0] & 0x7fffffff : Math.floor(Math.random() * 2147483647));
@@ -16,9 +17,10 @@
       if (!inv.ok) return inv;
       const pays = await tx.list('payments');
       if (!pays.ok) return pays;
-      const cust = await tx.list('customers');
+      const cust = await tx.list('customers', { includeDeleted: true });
       if (!cust.ok) return cust;
-      const names = new Map(cust.value.map((c) => [c.id, c.name]));
+      // a deleted customer still names its invoices, marked as deleted
+      const names = new Map(cust.value.map((c) => [c.id, c.deletedAt ? tr('biz.li.deleted_party', { name: c.name }) : c.name]));
       const byInv = new Map();
       for (const p of pays.value) byInv.set(p.invoiceId, [...(byInv.get(p.invoiceId) || []), p]);
       const today = S.ledger.today();
@@ -27,7 +29,7 @@
         const p = byInv.get(r.id) || [];
         const balance = r.status === 'issued' ? B.balanceDue(r, p) : r.status === 'draft' ? r.total : 0;
         const overdue = r.status === 'issued' && balance > 0 && !!r.dueDate && r.dueDate < today;
-        return { ...r, customerName: names.get(r.customerId) || '(no customer)', paid: B.paidOn(p), balance, overdue };
+        return { ...r, customerName: names.get(r.customerId) || tr('biz.pr.no_customer'), paid: B.paidOn(p), balance, overdue };
       })
         .filter((r) => (status === 'all' ? true : status === 'overdue' ? r.overdue : r.status === status))
         .filter((r) => !q || [r.number, r.customerName, r.notes].some((t) => String(t || '').toLowerCase().includes(q)))
@@ -41,7 +43,7 @@
     const map = new Map();
     for (const r of rows) {
       if (r.status !== 'issued' || r.balance <= 0) continue;
-      const key = `${r.customerName}\u0000${r.currency}`;
+      const key = `${r.customerId}\u0000${r.currency}`;
       const row = map.get(key) || { key, customerId: r.customerId, customerName: r.customerName, currency: r.currency, due: 0, count: 0, overdue: 0 };
       row.due += r.balance;
       row.count += 1;

@@ -30,6 +30,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'remix.send.no_drive': 'ここでは Slop Drive を利用できません',
   'remix.send.sending': 'SlopCut に送信しています…',
   'remix.send.opened': 'SlopCut で開きました：クリップ {n} 件、マニフェスト {name}',
+  'remix.send.failed': 'SlopCut への送信に失敗しました：{msg}',
   'remix.export.first': '先に「リミックス」を押してから書き出してください',
   'remix.export.unsupported': 'このブラウザーではここで動画を録画できません。書き出すには「SlopCut に送る」を使ってください。',
   'remix.export.stop': '書き出しを停止',

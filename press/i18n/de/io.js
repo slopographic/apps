@@ -23,5 +23,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'press.io.page_alt': 'Seite {page}',
   'press.io.building_offline': 'Offline-Kopie wird erstellt…',
   'press.io.offline_done': '{name} heruntergeladen — von der Festplatte öffnen, es funktioniert offline',
-  'press.io.offline_failed': 'Offline-Kopie konnte nicht erstellt werden: {error}'
+  'press.io.offline_failed': 'Offline-Kopie konnte nicht erstellt werden: {error}',
+  'press.io.replace_title': 'Nicht gespeicherte Änderungen verwerfen?',
+  'press.io.replace_body': '{name} hat Änderungen, die nicht in einer Datei oder auf Slop Drive gespeichert sind. Beim Öffnen eines anderen Dokuments wird es ersetzt, und Rückgängig kann es nicht wiederherstellen.',
+  'press.io.replace_discard': 'Verwerfen und öffnen',
 });

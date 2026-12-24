@@ -12,6 +12,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'convert.app.what_h': '可轉換的內容',
   'convert.app.what_p1': '圖片可轉為 PNG、JPG、WebP、BMP 與 ICO，也可轉為 PDF。電子郵件可轉為 HTML、純文字，以及附件 ZIP。行事曆檔案可轉為 CSV 與 JSON。XML 可轉為 JSON。ZIP 檔案可解壓縮，任何檔案也可壓縮成 ZIP。PDF 頁面可轉為圖片，並可合併與分割 PDF。CSV 可轉為 JSON，JSON 可轉為 CSV，CSV 可轉為 Excel。Markdown 可轉為 HTML，HTML 可轉為純文字，並提供 Base64 與 URL 編碼，以及換行符號轉換。每個轉換器也都有自己的頁面。',
   'convert.app.what_p2': '支援批次處理：想拖放多少檔案都可以。轉換完成的檔案可逐一下載，或合併為一個 zip 下載。',
+  'convert.frame.cancel': '取消',
+  'convert.frame.cancel_tip': '停止轉換（已完成的檔案會保留）',
   'convert.frame.convert_n': '轉換 {n} 個檔案',
   'convert.frame.convert_tip': '轉換檔案（Enter）',
   'convert.frame.converted_n': '已轉換（{n}）',

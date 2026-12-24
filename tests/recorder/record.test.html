@@ -152,6 +152,35 @@
       expect(footer(D)[0]).toBe('Record');
     }, { timeout: 30000 });
 
+    it('Record again keeps an unsaved recording when the screen picker is refused, and asks before it is replaced', async () => {
+      const { W, R } = await open();
+      R.settings.set({ source: 'screen', countdown: 0, mic: false });
+      await R.app.record();
+      await sleep(1200);
+      const rec = await R.app.stop();
+      expect(R.save.unsaved()).toBe(true);
+      await waitFor(() => W.SlopGuard);
+      R.app.refresh();
+      expect(W.SlopGuard.hasUnsaved()).toBe(true);                                     // leaving the page asks
+      const asked = [];
+      W.SlopUI.confirm = async (title) => { asked.push(title); return asked.length > 1; };   // No, then Yes
+      expect(await R.app.record()).toBe('review');                                      // No: nothing asked of the browser
+      expect(R.app.recording()).toBe(rec);
+      RecFake.install(W, { refuse: 'display' });
+      let err = null;
+      try { await R.app.record(); } catch (e) { err = e; }
+      expect(err && err.message).toMatch(/Sharing the screen was not allowed/);
+      expect(asked.length).toBe(2);
+      expect(R.app.recording()).toBe(rec);                                              // still there after the refusal
+      expect(R.app.state()).toBe('review');
+      W.SlopUI.download = () => {};
+      await R.save.download();
+      expect(R.save.unsaved()).toBe(false);
+      expect(W.SlopGuard.hasUnsaved()).toBe(false);
+      expect(await R.app.openFile(new W.File([rec.blob], 'other.webm', { type: 'video/webm' }))).toBe('other.webm');
+      expect(asked.length).toBe(2);                                                     // a downloaded one goes without asking
+    }, { timeout: 40000 });
+
     it('a recording opened from this device is ready to trim, with its length read from the file', async () => {
       const { W, R } = await open();
       R.settings.set({ source: 'screen', countdown: 0, mic: false });

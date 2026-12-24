@@ -12,7 +12,8 @@
   // Covers: scan/index.html, scan/css/scan.css, scan/css/stage.css, scan/js/render.js, scan/js/io.js, scan/js/pdf.js, scan/js/ocr.js,
   //   scan/js/editor.js, scan/js/view.js, scan/js/list.js, scan/js/panel.js, scan/js/main.js, scan/js/sample.js, scan/js/commands.js,
   //   scan/js/ai-commands.js, scan/js/core/geom.js, scan/js/core/detect.js, scan/js/core/warp.js, scan/js/core/filters.js,
-  //   scan/js/core/page.js, scan/js/core/pages.js, shared/intake/sources.js, shared/slopui.js, shared/ocr/text-layer.js
+  //   scan/js/core/page.js, scan/js/core/pages.js, shared/intake/sources.js, shared/slopui.js, shared/ocr/text-layer.js,
+  //   scan/i18n/en/app.js, scan/i18n/sv/app.js (Undo after Remove and Apply to all; leaving asks while pages are unsaved)
   const { describe, it, expect, waitFor, sleep } = SlopTest;
   let W, D, S, got = [], picked = [], sent = [];
   const $ = (id) => D.getElementById(id);
@@ -83,8 +84,15 @@
       for (let i = 0; i < d.length; i += 4) if (!((d[i] === 0 || d[i] === 255) && d[i] === d[i + 1] && d[i] === d[i + 2])) other++;
       expect(other).toBe(0);
       expect($('sc-style-bw').getAttribute('aria-pressed')).toBe('true');
+      const second = S.pages.all().find((p) => p.id !== S.pages.current().id), was = second.style;
       $('sc-apply-all').click();
       expect(S.pages.all().every((p) => p.style === 'bw')).toBe(true);
+      if (was !== 'bw') {   // the toast's Undo gives the other page its own look back
+        D.querySelector('.sui-toast .sui-toast-act').click();
+        expect(S.pages.get(second.id).style).toBe(was);
+        $('sc-apply-all').click();
+        expect(S.pages.all().every((p) => p.style === 'bw')).toBe(true);
+      }
     });
 
     it('Corners shows the photo with four handles; the arrow keys move a corner and the page is made again', async () => {
@@ -163,6 +171,14 @@
       expect(picked[picked.length - 1].multiple).toBe(false);
       expect(S.pages.index(id)).toBe(1);
       expect(S.pages.size()).toBe(2);
+      expect(W.SlopGuard.hasUnsaved()).toBe(true);   // the photos live only in this tab: leaving asks first
+      const first = S.pages.all()[0].id;
+      D.querySelectorAll('.sc-row .sc-remove')[0].click();
+      expect(S.pages.size()).toBe(1);
+      D.querySelector('.sui-toast .sui-toast-act').click();   // Undo puts the same page back at its place
+      expect(S.pages.size()).toBe(2);
+      expect(S.pages.index(first)).toBe(0);
+      await waitFor(() => D.querySelectorAll('.sc-row .sc-remove').length === 2, { timeout: 3000 });
       D.querySelectorAll('.sc-row .sc-remove')[0].click();
       expect(S.pages.size()).toBe(1);
     }, { timeout: 30000 });
@@ -190,6 +206,17 @@
       expect(put.o.from).toBe('scan');
       expect((await pdfPages(put.blob))[0].width).toBe(612);
     }, { timeout: 40000 });
+
+    it('the model download dialog (Get more, opened for Searchable text) is styled: fixed over the app, its button on top', async () => {
+      const btn = W.SlopUI.el('button', { type: 'button', class: 'ai-pri' }, 'Download');
+      const ov = W.SlopUI.el('div', { class: 'ai-ov' }, W.SlopUI.el('div', { class: 'ai-dlg', role: 'dialog' }, W.SlopUI.el('footer', null, btn)));
+      D.body.append(ov);
+      try {
+        expect(W.getComputedStyle(ov).position).toBe('fixed');
+        const r = btn.getBoundingClientRect();
+        expect(D.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)).toBe(btn);
+      } finally { ov.remove(); }
+    });
   });
   SlopTest.run({ name: 'Slop Scan' });
   </script>

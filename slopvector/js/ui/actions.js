@@ -42,12 +42,14 @@
   /** msg(on): the toast after the switch (none when left out). */
   function togglePref(k, msg) { return function () { S.prefs[k] = !S.prefs[k]; savePrefs(); SV.requestRender(true); if (msg) UI.toast(msg(S.prefs[k])); }; }
 
-  act('file.new', ['mod+alt+n'], function () { newDocDialog(); });
-  act('file.open', ['mod+o'], function () { SV.intake.open(); });
+  /** Runs fn once the open document may be replaced (SV.confirmReplace: asks first when it has unsaved changes). */
+  function replacing(fn) { return function () { SV.confirmReplace().then(function (ok) { if (ok) fn(); }); }; }
+  act('file.new', ['mod+alt+n'], replacing(function () { newDocDialog(); }));
+  act('file.open', ['mod+o'], replacing(function () { SV.intake.open(); }));
   act('file.place', ['mod+shift+p'], function () { SV.intake.place(); });
-  act('file.openDrive', [], function () { SV.hub.openFromDrive(); });
+  act('file.openDrive', [], replacing(function () { SV.hub.openFromDrive(); }));
   act('file.placeDrive', [], function () { SV.hub.placeFromDrive(); });
-  act('file.sample', [], function () { SV.loadDoc(SV.sampleDoc(), { fit: true }); SV.commit('sample'); UI.toast(SV.t('vector.msg.say_hi')); });
+  act('file.sample', [], replacing(function () { SV.loadDoc(SV.sampleDoc(), { fit: true }); SV.commit('sample'); UI.toast(SV.t('vector.msg.say_hi')); }));
   act('file.save', ['mod+s'], function () { SV.hub.save(); }, { key: 'menu.save' });
   act('file.saveAs', ['mod+shift+s'], function () { saveAsDialog(); });
   act('file.exportSVG', [], function () { IO.exportPlainSVG(); });

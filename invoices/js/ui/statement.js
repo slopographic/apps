@@ -16,7 +16,7 @@
 
   /** Reads the customer, their invoices and the payments, and fills the currency pick. */
   async function load(customerId) {
-    const [c, inv, pay, cn, settings] = await Promise.all([S.store.get('customers', customerId), S.store.list('invoices'), S.store.list('payments'),
+    const [c, inv, pay, cn, settings] = await Promise.all([S.store.get('customers', customerId, { includeDeleted: true }), S.store.list('invoices'), S.store.list('payments'),
       S.store.list('creditNotes', { index: 'customerId', value: customerId }), U.settings()]);
     if (!c.ok || !c.value) { cur = null; return false; }
     const words = await g.SlopBiz.docLang.load(g.SlopBiz.docLang.pick('', settings.docLang), settings.locale);

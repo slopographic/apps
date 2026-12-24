@@ -5,6 +5,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('de', {
+    'notfound.title': '404 · hier gibt es nur Slop',
+    'notfound.text': 'Diese Seite existiert nicht (mehr).',
+    'notfound.home': 'Zur Startseite',
+    'offline.title': 'Sie sind offline',
+    'offline.text': 'Diese Seite wurde auf diesem Gerät nicht gespeichert. Zuvor geöffnete Seiten funktionieren weiterhin offline.',
+    'offline.drive': 'Slop Drive öffnen',
     'nav.home': 'Start',
     'nav.apps': 'Apps',
     'nav.status': 'Status',

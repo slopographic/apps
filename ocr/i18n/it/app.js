@@ -46,6 +46,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ocr.app.again_q': 'Leggere di nuovo il testo?',
   'ocr.app.again_body': 'Il nuovo testo sostituisce quello di ogni pagina, e le correzioni che hai fatto vanno perse.',
   'ocr.app.again': 'Leggi di nuovo',
+  'ocr.app.clear_q': 'Cancellare tutte le pagine e il loro testo?',
+  'ocr.app.clear_body': 'Verranno rimosse le pagine e il testo letto da esse, con le correzioni che hai fatto.',
   'ocr.app.making_pdf': 'Creazione del PDF ricercabile…',
   'ocr.app.pdf_saved': 'PDF ricercabile salvato. Il suo strato di testo è invisibile; serve per cercare e copiare.',
   'ocr.app.pdf_failed': 'Impossibile creare il PDF ricercabile: {error}',

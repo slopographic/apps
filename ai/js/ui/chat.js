@@ -101,6 +101,8 @@
     stop() { if (this.ctl) this.ctl.abort(); }
     async regenerate() {
       if (this.busy || !this.conv) return;
+      // no model: keep the reply (it would be dropped before generate() finds no engine)
+      if (!E.ready()) { AI.toast(AI.t('ai.chat.load_first')); AI.setTab('models'); return; }
       const ms = this.conv.messages;
       while (ms.length && ms[ms.length - 1].role !== 'user') ms.pop();
       if (!ms.length) return;
@@ -136,7 +138,7 @@
       }
       lives.forEach((l) => l && l.end());
       c.model = (E.label() || '');
-      try { await AI.db.put(c); } catch (e) { AI.toast(AI.t('ai.chat.save_failed', { why: e.message })); }
+      if (!c.deleted) try { await AI.db.put(c); } catch (e) { AI.toast(AI.t('ai.chat.save_failed', { why: e.message })); }
       if (this.conv === c) this.render();
       this.busy = false; this.ctl = null; this.syncButtons(); // only now: the list shows the saved messages
       if (window.SlopGuard) SlopGuard.setUnsaved('slop-ai-gen', false);

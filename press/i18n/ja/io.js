@@ -21,4 +21,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'press.io.building_offline': 'オフライン用のコピーを作成しています…',
   'press.io.offline_done': '{name} をダウンロードしました。ディスクから開いてください。オフラインでも動きます',
   'press.io.offline_failed': 'オフライン用のコピーを作成できませんでした：{error}',
+  'press.io.replace_title': '保存していない変更を破棄しますか？',
+  'press.io.replace_body': '{name} には、ファイルや Slop Drive に保存されていない変更があります。別のドキュメントを開くとこれは置き換えられ、元に戻すことはできません。',
+  'press.io.replace_discard': '破棄して開く',
 });

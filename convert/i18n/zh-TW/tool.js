@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'convert.row.with': '搭配 {name}',
   'convert.tool.choose_format': '選擇要產生的格式',
   'convert.tool.clear': '清除',
+  'convert.tool.clear_q': '清除檔案及其結果？',
+  'convert.tool.clear_body': '未下載的已轉換檔案也會一併清除，正在進行的轉換會停止。',
   'convert.tool.convert': '轉換',
   'convert.tool.converted': '已轉換',
   'convert.tool.converted_files': '已轉換的檔案',

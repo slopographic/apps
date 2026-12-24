@@ -24,6 +24,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'scan.list.down': 'Flytta ner',
   'scan.list.retake': 'Ta om',
   'scan.list.remove': 'Ta bort',
+  'scan.list.removed': 'Sida {n} togs bort',
   'scan.list.count': '{n} sidor',
   'scan.list.count#one': '{n} sida',
   'scan.style.original': 'Original',

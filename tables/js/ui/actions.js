@@ -5,8 +5,10 @@ import { transact } from './history.js';
 import { effStyle } from './grid.js';
 import { parseCsv } from '../io/csv.js';
 import { pasteBuffer } from './buffer.js';
-import { format } from '../engine/index.js';
-import { MAX_ROWS, MAX_COLS } from '../engine/refs.js';
+import * as Lines from '../io/structure.js';
+import { format, parse, print } from '../engine/index.js';
+import { moveAst, qualifyAst } from '../engine/printer.js';
+import { MAX_ROWS, MAX_COLS, unkey } from '../engine/refs.js';
 import { t } from '../i18n.js';
 
 const WHOLE_ROWS = (r1, r2) => r1 === 0 && r2 === MAX_ROWS - 1;
@@ -39,12 +41,20 @@ export function clearRange(what = 'contents') {
 }
 
 const COPY_LIMIT = 200000;
-const sizeOk = () => { const { r1, c1, r2, c2 } = range(); if ((r2 - r1 + 1) * (c2 - c1 + 1) <= COPY_LIMIT) return true; toast(t('tables.toast.copy_too_large')); return false; };
+const sizeOk = ({ r1, c1, r2, c2 }) => { if ((r2 - r1 + 1) * (c2 - c1 + 1) <= COPY_LIMIT) return true; toast(t('tables.toast.copy_too_large')); return false; };
+/** The selection cut back to where the sheet holds anything, so a whole column or the whole sheet copies its used part.
+    The top-left corner stays, so a paste lands where the selection's own cells would. */
+function copyRange() {
+  const { r1, c1, r2, c2 } = range(), u = sheet().usedRange();
+  if (!u) return { r1, c1, r2: r1, c2: c1 };
+  return { r1, c1, r2: Math.max(r1, Math.min(r2, u.r2)), c2: Math.max(c1, Math.min(c2, u.c2)) };
+}
 
 /** Copy the selection to the internal clipboard and to the system clipboard (or the given DataTransfer). */
 export function copySel(cut = false, dt = null) {
-  if (!sizeOk()) return;
-  const { r1, c1, r2, c2 } = range(), sh = sheet(), cells = [], lines = [];
+  const rect = copyRange();
+  if (!sizeOk(rect)) return;
+  const { r1, c1, r2, c2 } = rect, sh = sheet(), cells = [], lines = [];
   for (let r = r1; r <= r2; r++) {
     const row = [], texts = [];
     for (let c = c1; c <= c2; c++) {
@@ -56,14 +66,14 @@ export function copySel(cut = false, dt = null) {
     cells.push(row); lines.push(texts.join('\t'));
   }
   const text = lines.join('\n');
-  S.clip = { r1, c1, cells, text, cut };
+  S.clip = { r1, c1, cells, text, cut, sheet: sh };
   if (dt) dt.setData('text/plain', text);
   else if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
   if (cut) clearRange('all');
   redraw();
 }
 
-/** Paste from the browser clipboard text. Our own copy is pasted with its formulas shifted. */
+/** Paste from the browser clipboard text. Our own copy is pasted with its formulas shifted; a cut moves them as they are. */
 export function paste(text) {
   if (S.clip && (text === undefined || text === S.clip.text)) return pasteClip();
   if (pasteBuffer()) return;
@@ -73,18 +83,35 @@ export function paste(text) {
 function pasteClip() {
   const clip = S.clip, sh = sheet(), wb = S.wb, { r, c } = S.sel;
   const dr = r - clip.r1, dc = c - clip.c1, h = clip.cells.length, w = h ? clip.cells[0].length : 0;
+  const moved = clip.cut && wb.sheets.includes(clip.sheet), across = moved && clip.sheet !== sh;
+  const formula = (f) => {
+    if (!clip.cut) return wb.shiftFormula(f, dr, dc);
+    try { return across ? print(qualifyAst(parse(f), clip.sheet.name)) : f; } catch (e) { return f; }
+  };
   transact(() => wb.batch(() => {
     clip.cells.forEach((row, i) => row.forEach((cell, j) => {
       const tr = r + i, tc = c + j;
       if (!cell) { wb.clear(sh, tr, tc, tr, tc, 'all'); return; }
-      if (cell.f !== undefined) wb.setFormula(sh, tr, tc, wb.shiftFormula(cell.f, dr, dc), { lenient: true });
+      if (cell.f !== undefined) wb.setFormula(sh, tr, tc, formula(cell.f), { lenient: true });
       else wb.setValue(sh, tr, tc, cell.v ?? null);
       sh.ensure(tr, tc).s = cell.s || 0;
     }));
+    if (moved) repoint(wb, clip.sheet.name, sh.name, { r1: clip.r1, c1: clip.c1, r2: clip.r1 + h - 1, c2: clip.c1 + w - 1 }, dr, dc);
   }));
   S.sel = { r, c, er: r + h - 1, ec: c + w - 1 };
   if (clip.cut) S.clip = null;
   redraw();
+}
+
+/** After a cut and paste, formulas anywhere that pointed into the cut block follow it to its new place. */
+function repoint(wb, from, to, rect, dr, dc) {
+  const todo = [];
+  wb.eachFormula((s, k, cell) => {
+    if (!cell.ast) return;
+    const f = print(moveAst(cell.ast, from, to, s.name, rect, dr, dc));
+    if (f !== cell.f) todo.push([s, k, f]);
+  });
+  for (const [s, k, f] of todo) { const [fr, fc] = unkey(k); wb.setFormula(s, fr, fc, f, { lenient: true }); }
 }
 
 function pasteTsv(text) {
@@ -147,3 +174,24 @@ export function showAll() {
   transact(() => { const sh = sheet(); for (const o of [...sh.rows.values(), ...sh.cols.values()]) delete o.hidden; });
   redraw();
 }
+
+/* Inserting and deleting whole rows or columns (Edit menu, header menus, Ctrl+Alt+= and Ctrl+Alt+-): as many lines as the
+   selection spans, one undo step each; the selection stays where it was. axis 'r' or 'c'. */
+const span = (axis) => {
+  const { r1, c1, r2, c2 } = range(), rows = axis === 'r';
+  const lo = rows ? r1 : c1, hi = rows ? r2 : c2, whole = rows ? WHOLE_ROWS(r1, r2) : WHOLE_COLS(c1, c2);
+  return { lo, hi, count: whole ? 1 : hi - lo + 1 };
+};
+export function insertLines(axis, after = false) {
+  const { lo, hi, count } = span(axis), at = after ? hi + 1 : lo;
+  if (at >= (axis === 'r' ? MAX_ROWS : MAX_COLS)) return;
+  transact(() => { S.wb = Lines.insertLines(S.wb, S.si, axis, at, count); });
+  redraw();
+}
+export function deleteLines(axis) {
+  const { lo, count } = span(axis);
+  transact(() => { S.wb = Lines.removeLines(S.wb, S.si, axis, lo, count); });
+  redraw();
+}
+/** The key's lines: whole columns selected means columns, anything else rows (as Excel's Ctrl+plus and Ctrl+minus). */
+export const keyAxis = () => { const { r1, c1, r2, c2 } = range(); return WHOLE_ROWS(r1, r2) && !WHOLE_COLS(c1, c2) ? 'c' : 'r'; };

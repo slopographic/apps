@@ -49,6 +49,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'nodes.menu.add_note': 'Not ekle',
   'nodes.menu.delete_wire': 'Kabloyu sil',
   'nodes.menu.change_type': 'Türü değiştir',
+  'nodes.menu.connect_to': 'Çıkışı şuna bağla:',
+  'nodes.menu.disconnect_in': 'Girişin bağlantısını kes',
   'nodes.menu.disconnect': 'Tüm kabloların bağlantısını kes',
   'nodes.dlg.delete': '{name} sil',
   'nodes.dlg.delete_this': 'Bu düğümü sil',

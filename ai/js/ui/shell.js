@@ -26,9 +26,13 @@
     AI.emit('tab', { tab, first });
   };
 
+  /* The menu is the shared switcher (shared/theme): Pro is the shared Dark. SlopTheme paints the colour tokens as well
+     as data-theme; data-theme alone left the old theme's text colour on the new background. */
+  const SHARED_OF = { pro: 'dark', light: 'light', classic: 'classic' };
   AI.setTheme = function (t) {
-    document.documentElement.setAttribute('data-theme', t);
     AI.prefs.theme = t; AI.savePrefs();
+    const shared = window.SlopTheme && SHARED_OF[t];
+    if (!shared || !SlopTheme.set(shared).ok) { document.documentElement.setAttribute('data-theme', t); if (shared) SlopTheme.apply(shared); }
     AI.emit('theme', t);
   };
 

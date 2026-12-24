@@ -131,7 +131,7 @@
   async function removeSelected() {
     const n = NS.selection.size;
     if (!n) return;
-    const yes = await UI.confirm(tr('crm.bk.del_q', { what: plural(n) }), tr('crm.bk.del_body'), tr('ui.delete'), { danger: true });
+    const yes = await UI.confirm(tr('crm.bk.del_q', { what: plural(n) }), tr('crm.bk.del_keep'), tr('ui.delete'), { danger: true });
     if (!yes) return;
     const openGone = !!NS.state.current && NS.selection.has(NS.state.current);
     const res = await each((id) => NS.customers.remove(id), true);

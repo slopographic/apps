@@ -100,4 +100,12 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'docs.buf.select_first': 'Виділіть текст, щоб скопіювати його в буфер',
   'docs.buf.copied': 'Скопійовано в буфер',
   'docs.buf.failed': 'Не вдалося скопіювати в буфер',
+  'docs.sr.selected': 'Виділено символів: {n}',
+  'docs.sr.selected#one': 'Виділено {n} символ',
+  'docs.sr.selected#few': 'Виділено {n} символи',
+  'docs.sr.selected#many': 'Виділено {n} символів',
+  'docs.sr.space': 'пробіл',
+  'docs.sr.blank': 'порожньо',
+  'docs.sr.mark_on': '{name} увімкнено',
+  'docs.sr.mark_off': '{name} вимкнено',
 });

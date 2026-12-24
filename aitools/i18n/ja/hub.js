@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'aitools.hub.from': '提供元：{source} · 使用するツール：{tools}',
   'aitools.hub.stored': 'モデルは IndexedDB としてこのデバイスに保存されます。すべて削除するには、サイトのデータを消去してください。',
   'aitools.hub.no_storage': 'ここではストレージを利用できないため、ダウンロードしたモデルは保存できません。',
+  'aitools.hub.remove_title': '{name} を削除しますか？',
   'aitools.hub.remove_q': '{name} をこのデバイスから削除しますか？ 後からもう一度ダウンロードできます。',
   'aitools.hub.remove_failed': '{name} を削除できませんでした：{error}',
   'aitools.tool.ocr_name': 'OCR',

@@ -52,6 +52,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'clean.err.unsupported': '{format} ファイルはサポートされていません。先に、写真を JPEG、PNG、WebP、TIFF のいずれかで書き出してください。',
   'clean.err.not_picture': 'JPEG、PNG、WebP、TIFF の写真ではありません。',
   'clean.err.unreadable': 'このファイルは読み込めませんでした。',
+  'clean.err.damaged': 'この写真は破損しており、読み込めませんでした（{reason}）。',
   'clean.err.clean_failed': '写真を削除できませんでした：{reason}。元のファイルは変更されていません。',
   'clean.err.cannot_write': '写真を削除できませんでした：{format} ファイルはサポートされていません。先に JPEG、PNG、WebP、TIFF で書き出してください。元のファイルは変更されていません。',
 });

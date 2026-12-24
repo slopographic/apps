@@ -9,7 +9,7 @@
   <iframe id="app" style="width:1280px;height:860px"></iframe>
   <script src="../harness.js"></script>
   <script>
-  // Covers: signature/index.html, signature/js/app.js, signature/js/form.js, signature/js/model.js, signature/js/templates.js, signature/css/signature.css, signature/js/layout.js, shared/buffer/clipboard.js
+  // Covers: signature/index.html, signature/js/app.js, signature/i18n/en/app.js, signature/i18n/sv/app.js, signature/js/form.js, signature/js/model.js, signature/js/templates.js, signature/css/signature.css, signature/js/layout.js, shared/buffer/clipboard.js
   const { describe, it, expect, waitFor, run, sleep } = SlopTest;
   let W, D, A, copied, got;
   const $ = (id) => D.getElementById(id);
@@ -84,6 +84,19 @@
       await boot(1280, true);
       expect($('sg-name').value).toBe('Kim Park');
       expect($('sgSig').textContent).toContain('Kim Park');
+    });
+    it('Clear, the example and Random over typed details offer Undo, which brings them back', async () => {
+      type('name', 'Kim Park'); type('phone', '+46 8 123 456');
+      for (const id of ['sgReset', 'sgExample', 'sgRandom']) {
+        D.querySelectorAll('.sui-toast').forEach((n) => n.replaceChildren());
+        $(id).click();
+        await waitFor(() => $('sg-name').value !== 'Kim Park');
+        const undo = await waitFor(() => [...D.querySelectorAll('.sui-toast button')].find((b) => /Undo/.test(b.textContent)), { timeout: 5000 });
+        undo.click();
+        await waitFor(() => $('sg-name').value === 'Kim Park');
+        expect($('sg-phone').value).toBe('+46 8 123 456');
+        expect(A.state.name).toBe('Kim Park');
+      }
     });
     it('at 1280 px the form is a panel on the right, Copy signature at its foot copies', async () => {
       await boot(1280);

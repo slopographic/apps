@@ -18,6 +18,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'checksum.app.settings': 'Налаштування',
   'checksum.app.a_file': 'файл',
   'checksum.app.reading': 'Читання {name} ({mb} МБ)…',
+  'checksum.app.read_failed': 'Не вдалося прочитати {name}. Оберіть його знову або копію.',
   'checksum.app.hash_of': '{alg} для {name}',
   'checksum.app.choose_first': 'Спочатку виберіть файл.',
   'checksum.app.not_hash': 'Схоже, це не хеш (лише літери a–f і цифри).',

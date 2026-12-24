@@ -226,6 +226,11 @@ window.SlopI18n && window.SlopI18n.add('xh', {
   'ui.tabs.m_close_right': 'Vala iithebhu ezikwicala lasekunene',
   'ui.tabs.blank': 'Iithebhu ezi-{n} bezingenanto igciniweyo kwesi sixhobo, ngoko zivuleke zingenanto.',
   'ui.tabs.blank#one': 'Ithebhu e-{n} ibingenanto igciniweyo kwesi sixhobo, ngoko ivuleke ingenanto.',
+  'ui.tabs.what': 'iithebhu zakho ezivuliweyo',
+  'ui.tabs.save_failed': 'Iithebhu zakho ezivuliweyo azikwazanga ukugcinwa kwesi sixhobo, ngoko ukuphinda ulayishe kunokungabuyisi ezona zinguqulo zintsha.',
+  'ui.pwa.persist_granted': 'Igcinwe yisiphequluli. Sivumelene nokugcina i-Slop Drive, ngoko ayiyi kucocwa ukukhulula indawo. Ukucoca idatha yale sayithi kuya kucima iifayile zakho nangona kunjalo.',
+  'ui.pwa.persist_denied': 'Isiphequluli asizange sithembise ukugcina i-Slop Drive. Usenokuyicoca xa indawo iphelile. Ukuze ukhuseleke, khuphela ikopi nge-Backup & restore.',
+  'ui.pwa.persist_unsupported': 'Esi siphequluli asikwazi ukuthembisa ukugcina indawo yokugcina. Khupha ikopi nge-Backup & restore ngamanye amaxesha.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Epheleleyo',
   'ui.viewmode.focus': 'Ugxininiso',

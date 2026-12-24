@@ -9,6 +9,7 @@
   <iframe id="app"></iframe>
   <script src="../harness.js"></script>
   <script>
+  // Covers: tables/js/ui/ctxmenu.js, tables/js/ui/commands.js, tables/js/ui/actions.js (insert and delete rows and columns)
   const { describe, it, expect, waitFor } = SlopTest;
   let win, doc, T;
   const rows = () => [...doc.querySelectorAll('.sui-menu[data-level="0"] .sui-row')];
@@ -80,6 +81,45 @@
       pick('Select column');
       expect(T.S.sel.c).toBe(1);
       expect(T.S.sel.ec).toBe(1);
+    });
+
+    it('the row header menu inserts a row above: the cells move down, formulas follow, and undo takes it back', () => {
+      for (let r = 1; r <= 9; r++) T.setCell('D' + r, String(r));
+      T.setCell('D10', '=SUM(D1:D9)');
+      rightClick(doc.querySelector('.rh[data-r="2"]')); // column B is still selected: the right-click selects row 3
+      expect(T.S.sel.r).toBe(2);
+      expect(T.S.sel.er).toBe(2);
+      expect(labels()).toContain('Insert row below');
+      expect(labels()).toContain('Delete row');
+      pick('Insert row above');
+      expect(T.sheet.get(10, 3).f).toBe('SUM(D1:D10)');
+      expect(T.value('D3')).toBe(null);
+      expect(T.value('D4')).toBe(3);
+      expect(T.value('D11')).toBe(45);
+      T.undo();
+      expect(T.sheet.get(9, 3).f).toBe('SUM(D1:D9)');
+      expect(T.value('D3')).toBe(3);
+    });
+
+    it('the column header menu deletes a column (a reference into it becomes #REF!), and Ctrl+Alt+= inserts lines', () => {
+      T.setCell('E1', '5'); T.setCell('F1', '=E1+1');
+      rightClick(doc.querySelector('.ch[data-c="4"]'));
+      expect(labels()).toContain('Insert column left');
+      expect(labels()).toContain('Insert column right');
+      pick('Delete column');
+      expect(T.sheet.get(0, 4).f).toBe('#REF!+1');
+      T.undo();
+      expect(T.sheet.get(0, 5).f).toBe('E1+1');
+      const cmds = win.SlopCmd.list();
+      expect(cmds.find((c) => c.id === 'edit.insertLines').keys).toEqual(['Mod+Alt+=']);
+      expect(cmds.find((c) => c.id === 'edit.deleteLines').keys).toEqual(['Mod+Alt+-']);
+      T.select('E1');
+      T.command('edit.insertLines'); // one cell selected: a row above it
+      expect(T.value('E2')).toBe(5);
+      expect(T.sheet.get(1, 5).f).toBe('E2+1');
+      T.select('E1');
+      T.command('edit.deleteLines');
+      expect(T.value('E1')).toBe(5);
     });
 
     it('right-click on a sheet tab offers rename, delete and add, and Add sheet adds one', () => {

@@ -42,6 +42,9 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'gallery.act.restore_failed_body': '{error} Nic nie zostało zmienione.',
   'gallery.act.nothing_sort': 'Nie ma tu nic do posortowania.',
   'gallery.act.backup_saved': 'Kopia zapasowa zapisana ({kb} KB)',
+  'gallery.act.backup_making': 'Tworzenie kopii zapasowej…',
+  'gallery.act.backup_failed': 'Nie udało się utworzyć kopii zapasowej',
+  'gallery.act.backup_missing': 'Oryginał {name} brakuje w tej bibliotece, więc nie można utworzyć jego kopii zapasowej.',
 
   'gallery.album.new_title': 'Nowy album',
   'gallery.album.name': 'Nazwa albumu',

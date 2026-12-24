@@ -20,4 +20,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.sheets.sort_col': 'Trier la colonne {col}',
   'ui.sheets.filter_col': 'Filtrer la colonne {col}',
   'ui.sheets.col_filtered': 'La colonne {col} est filtrée',
+  'ui.sheets.sorted_asc': 'Triée par la colonne {col} (de A à Z)',
+  'ui.sheets.sorted_desc': 'Triée par la colonne {col} (de Z à A)',
+  'ui.sheets.no_match': 'Aucune ligne ne correspond aux filtres.',
 });

@@ -1,6 +1,7 @@
 /* Reel Remix tests (in the app's iframe): clips added through the real file input, Remix makes a timeline near the
    target length, Reshuffle changes the order, the export preset sets the sequence size, and the Layout lane:
-   a 1x1 then 1x3 switch, and add and delete of switches. */
+   a 1x1 then 1x3 switch, and add and delete of switches; Send to SlopCut stores each clip once and says a failure.
+   Covers: remix/js/send.js */
 (function () {
   'use strict';
   const { describe, it, expect, waitFor } = SlopTest;
@@ -127,6 +128,30 @@
       expect(RM().state.plan.segments.length >= 3).toBe(true);
       expect(RM().state.lane.length).toBe(RM().state.plan.segments.length);
       expect(doc().querySelectorAll('#rm-lanehost .lv-mark').length).toBe(RM().state.lane.length);
+    });
+    it('Send to SlopCut stores each clip in Drive once over two sends, and a failing store is said and frees Send', async () => {
+      await ready();
+      if (RM().state.items.length < 4) await addStills(6);
+      const hub = win().SlopHub, out = win().SlopOuttake, put = hub.put, get = hub.get, send = out.send;
+      const puts = [], recs = {};
+      let fail = false;
+      hub.put = async (blob, o) => { if (fail) throw new Error('quota full'); const id = 'f' + puts.length; puts.push(o.name); recs[id] = { id }; return id; };
+      hub.get = async (id) => recs[id] || null;
+      out.send = async () => true;
+      try {
+        const n = RM().media().length;
+        const a = RM().sendToSlopCut(), b = RM().sendToSlopCut(); // a double click
+        expect($('rm-send').disabled).toBe(true);
+        await a; await b;
+        expect(puts.length).toBe(n + 1);                          // the clips and one manifest
+        await RM().sendToSlopCut();
+        expect(puts.length).toBe(n + 2);                          // the clips again by id, a new manifest
+        RM().state.items.forEach((it) => { delete it.drive; });
+        fail = true;
+        expect(await RM().sendToSlopCut()).toBe(null);
+        expect($('rm-status').textContent.includes('quota full')).toBe(true);
+        expect($('rm-send').disabled).toBe(false);
+      } finally { hub.put = put; hub.get = get; out.send = send; }
     });
   });
 })();

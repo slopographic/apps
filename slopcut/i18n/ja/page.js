@@ -56,6 +56,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'slopedit.io.saved': '{name} を保存しました',
   'slopedit.io.saved_drive': '{name} を Slop Drive に保存しました',
   'slopedit.io.save_failed': '保存できませんでした：{error}',
+  'slopedit.io.autosave_failed': 'このプロジェクトはこのブラウザには保存されていません（ストレージがいっぱい、またはブロックされています）。残すにはプロジェクトファイルとして保存してください。',
+  'slopedit.io.other_tab': 'SlopCut は別のタブで開かれており、そちらがこのブラウザにプロジェクトを保存しています。ここでの作業は保存されません。プロジェクトファイルとして保存してください。',
   'slopedit.io.recording': 'リアルタイムで記録中 · {at} / {of}',
   'slopedit.io.reel_failed': 'リールを開けませんでした：{error}',
   'slopedit.io.reel_two': 'リールには写真が 2 枚以上必要です。読み取れたのは {n} 枚です',

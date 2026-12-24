@@ -5,6 +5,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('tr', {
+    'notfound.title': '404 · burada sadece slop var',
+    'notfound.text': 'Bu sayfa mevcut değil (artık).',
+    'notfound.home': 'Ana sayfaya git',
+    'offline.title': 'Çevrimdışısınız',
+    'offline.text': 'Bu sayfa bu cihaza kaydedilmedi. Daha önce açtığınız sayfalar çevrimdışı çalışmaya devam eder.',
+    'offline.drive': 'Slop Drive’ı aç',
     'nav.home': 'Ana sayfa',
     'nav.apps': 'Uygulamalar',
     'nav.status': 'Durum',

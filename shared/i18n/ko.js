@@ -5,6 +5,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('ko', {
+    'notfound.title': '404 · 여기에는 아무것도 없습니다',
+    'notfound.text': '이 페이지는 존재하지 않습니다(더 이상 없습니다).',
+    'notfound.home': '홈페이지로 이동',
+    'offline.title': '오프라인 상태입니다',
+    'offline.text': '이 페이지는 이 기기에 저장되지 않았습니다. 이전에 연 페이지는 오프라인에서도 계속 작동합니다.',
+    'offline.drive': 'Slop Drive 열기',
     'nav.home': '홈',
     'nav.apps': '앱',
     'nav.status': '상태',

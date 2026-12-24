@@ -47,6 +47,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ocr.app.again_q': 'Metin yeniden okunsun mu?',
   'ocr.app.again_body': 'Yeni metin her sayfadaki metnin yerine geçer ve yaptığınız düzeltmeler kaybolur.',
   'ocr.app.again': 'Yeniden oku',
+  'ocr.app.clear_q': 'Tüm sayfalar ve metinleri temizlensin mi?',
+  'ocr.app.clear_body': 'Sayfalar, bunlardan okunan metin ve yaptığınız düzeltmeler kaldırılır.',
   'ocr.app.making_pdf': 'Aranabilir PDF hazırlanıyor…',
   'ocr.app.pdf_saved': 'Aranabilir PDF kaydedildi. Metin katmanı görünmezdir; arama ve kopyalama için vardır.',
   'ocr.app.pdf_failed': 'Aranabilir PDF oluşturulamadı: {error}',

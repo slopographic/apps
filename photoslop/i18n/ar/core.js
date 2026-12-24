@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'photoslop.core.step_move_layer': "نقل الطبقة",
   'photoslop.core.no_layer_below': "لا توجد طبقة أسفل لدمجها فيها",
   'photoslop.core.show_before_merge': "أظهر الطبقة قبل دمجها",
+  "photoslop.core.show_below_before_merge": "أظهر الطبقة أسفلها قبل دمجها فيها",
+  "photoslop.core.show_hidden_before_merge": "أظهر الطبقات المخفية قبل دمجها",
   'photoslop.core.step_merge_down': "دمج للأسفل",
   'photoslop.core.step_merge_visible': "دمج المرئي",
   'photoslop.core.step_flatten': "تسطيح الصورة",

@@ -111,6 +111,20 @@
       expect($('qSummary').textContent).toBe('1 quote');
       set($('qStatus'), 'all');
     });
+    it('Decline from the list menu asks first, as the editor does; No leaves the quote open', async () => {
+      const c = (await S().store.list('customers')).value[0];
+      const q = (await W.SlopQuotes.quotes.save({ customerId: c.id, date: S().ledger.today(), lines: [{ description: 'Ask', qty: 1, unitPrice: 100, taxRate: 0 }] })).value;
+      const x = { ...(await S().store.get('quotes', q.id)).value };
+      const asked = [];
+      W.SlopUI.confirm = async (title, body, ok, o) => { asked.push(!!(o && o.danger)); return false; };
+      const decline = () => W.SlopQuotes.listView.menuFor(x).find((i) => i.label === 'Decline').act();
+      await decline();
+      expect(asked).toEqual([true]);
+      expect((await S().store.get('quotes', q.id)).value.status).toBe('draft');
+      W.SlopUI.confirm = async () => true;
+      await decline();
+      await waitFor(async () => (await S().store.get('quotes', q.id)).value.status === 'declined');
+    });
     it('Export PDF makes a PDF named after the quote, with Valid until on it', async () => {
       const q = (await S().store.list('quotes')).value.find((x) => x.number === 'QUO-0003');
       const r = await W.SlopQuotes.pdf.quotePdf(q.id);

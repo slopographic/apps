@@ -53,7 +53,7 @@ function configsDialog() {
       }),
       fBtn(LT('label.cmd.duplicate'), () => { const res = LabelConfigs.duplicate(r.id); if (!res.ok) SlopUI.toast(res.error); draw(); }),
       fBtn(LT('label.cfg.save_as_preset'), () => { const res = LabelConfigs.saveAsPreset(r.id); SlopUI.toast(res.ok ? persistNote(LT('label.cfg.saved_preset', { name: res.record.name })) : res.error); }),
-      fBtn('Delete', async () => {
+      fBtn(LT('ui.delete'), async () => {
         if (!(await SlopUI.confirm(LT('label.cfg.delete_this_config'), LT('label.cfg.delete_body', { name: r.name }), LT('ui.delete'), { danger: true }))) return;
         LabelConfigs.remove(r.id); draw();
       }));

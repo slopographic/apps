@@ -94,6 +94,11 @@ describe('SlopMenuButton search', () => {
     key(search(), 'ArrowDown'); key(document.activeElement, 'w');
     expect([document.activeElement, search().value, visible()]).toEqual([search(), 'to w', ['to-webp']]);
   });
+  it('the Enter that picks a word in an input method (Japanese, Chinese) does not pick a row', () => {
+    type('base');
+    for (const init of [{ isComposing: true }, { keyCode: 229 }]) search().dispatchEvent(new KeyboardEvent('keydown', Object.assign({ key: 'Enter', bubbles: true, cancelable: true }, init)));
+    expect([got, !!menu()]).toEqual([[], true]);
+  });
   it('Enter in the box picks the first match and closes', () => {
     type('base');
     key(search(), 'Enter');

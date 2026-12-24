@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'signature.msg.no_copy_html': 'Przeglądarka nie zezwoliła na kopiowanie: użyj Pobierz HTML.',
   'signature.msg.no_copy': 'Przeglądarka nie zezwoliła na kopiowanie: zaznacz podpis powyżej i naciśnij Ctrl+C (⌘C na Macu).',
   'signature.msg.cleared': 'Wyczyszczono. Wpisz swoje dane.',
+  'signature.msg.replaced': 'Twój podpis został zastąpiony',
   'signature.msg.seed': 'Ziarno przykładu {seed}. Wpisz je ponownie, aby dostać ten sam podpis.',
 });

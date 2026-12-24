@@ -118,41 +118,56 @@
         const c = check(s, f);
         if (c.ok) batch.take.push(f); else batch.refused.push({ file: f, name: f.name, reason: c.reason });
       }
-      // 2b. route: the app may send some files elsewhere (another spec, a dialog) and keep the rest
-      if (batch.take.length && s.route) {
-        const kept = await s.route(batch.take.slice(), batch);
-        if (Array.isArray(kept)) { batch.routed = batch.take.filter((f) => !kept.includes(f)); batch.take = kept; }
-        if (!batch.take.length) return finish(false);
+      // 2b-5: route, the before event, the gates and the before hook. One that fails (an app's hook throws on an odd file)
+      // refuses the files it held, with the reason, so the view ends (or the report comes) and the person sees why.
+      let early;
+      try { early = await gates(); } catch (e) {
+        if (env.warn) env.warn('SlopIntake: an app hook failed', e);
+        const why = (e && e.message) || tr('ui.intake.unreadable', 'could not be read');
+        for (const f of batch.take) batch.refused.push({ file: f, name: f.name, reason: why.includes(f.name) ? why : f.name + ' ' + why });
+        batch.take = [];
+        early = 'done';
       }
-      // 3. the before event: a listener may cancel the batch (detail.batch.cancel() or preventDefault)
-      if (batch.take.length && !emit('before', detail(batch))) batch.cancel();
-      if (batch.cancelled) return finish(true);
-      // 4. gates
-      if (batch.take.length && s.notice && env.notice) {
-        const notice = typeof s.notice === 'function' ? s.notice(batch) : s.notice;
-        if (notice && !(await env.notice(s, notice, batch))) return finish(true);
-      }
-      limits(s, batch);
-      const asks = sourcesOf(s, 'ask'); // the sources the Add or New choice is asked for (default: all)
-      if (batch.take.length && !batch.mode && s.hasOpen && (!asks || asks.includes(batch.source))) {
-        let open = false;
-        try { open = !!s.hasOpen(batch); } catch (e) { open = false; }
-        if (open) {
-          const name = s.openName ? s.openName(batch) : tr('ui.intake.open_doc', 'the open document');
-          const pick = env.choose ? await env.choose({ count: batch.take.length, names: batch.take.map((f) => f.name), name, source: batch.source, app: s.id, labels: s.labels }) : 'add';
-          if (!pick) return finish(true);
-          batch.mode = pick;
-        } else batch.mode = 'new';
-      }
-      if (batch.take.length && s.gate) { if ((await s.gate(batch)) === false) return finish(true); }
-      // 5. before hook
-      if (batch.take.length && s.before) {
-        const r = await s.before(batch);
-        if (r === false || batch.cancelled) return finish(true);
-        if (Array.isArray(r)) batch.take = r;
-        else if (r && r.take) batch.take = r.take;
-      }
+      if (early) return finish(early === 'cancel');
       if (!batch.take.length) return finish(false);
+      /** Steps 2b to 5. Resolves '' to go on, 'done' to finish now, 'cancel' to finish as cancelled. */
+      async function gates() {
+        // 2b. route: the app may send some files elsewhere (another spec, a dialog) and keep the rest
+        if (batch.take.length && s.route) {
+          const kept = await s.route(batch.take.slice(), batch);
+          if (Array.isArray(kept)) { batch.routed = batch.take.filter((f) => !kept.includes(f)); batch.take = kept; }
+          if (!batch.take.length) return 'done';
+        }
+        // 3. the before event: a listener may cancel the batch (detail.batch.cancel() or preventDefault)
+        if (batch.take.length && !emit('before', detail(batch))) batch.cancel();
+        if (batch.cancelled) return 'cancel';
+        // 4. gates
+        if (batch.take.length && s.notice && env.notice) {
+          const notice = typeof s.notice === 'function' ? s.notice(batch) : s.notice;
+          if (notice && !(await env.notice(s, notice, batch))) return 'cancel';
+        }
+        limits(s, batch);
+        const asks = sourcesOf(s, 'ask'); // the sources the Add or New choice is asked for (default: all)
+        if (batch.take.length && !batch.mode && s.hasOpen && (!asks || asks.includes(batch.source))) {
+          let open = false;
+          try { open = !!s.hasOpen(batch); } catch (e) { open = false; }
+          if (open) {
+            const name = s.openName ? s.openName(batch) : tr('ui.intake.open_doc', 'the open document');
+            const pick = env.choose ? await env.choose({ count: batch.take.length, names: batch.take.map((f) => f.name), name, source: batch.source, app: s.id, labels: s.labels }) : 'add';
+            if (!pick) return 'cancel';
+            batch.mode = pick;
+          } else batch.mode = 'new';
+        }
+        if (batch.take.length && s.gate) { if ((await s.gate(batch)) === false) return 'cancel'; }
+        // 5. before hook
+        if (batch.take.length && s.before) {
+          const r = await s.before(batch);
+          if (r === false || batch.cancelled) return 'cancel';
+          if (Array.isArray(r)) batch.take = r;
+          else if (r && r.take) batch.take = r.take;
+        }
+        return '';
+      }
       // 6. process: the whole batch (onAdd / onNew for the mode) or a file at a time in a bounded pool
       showRefused();
       const rows = new Map();
@@ -212,6 +227,7 @@
       const prev = chains.get(s.id) || Promise.resolve();
       const next = prev.then(() => run(s, input, opts)).catch((e) => {
         if (env.warn) env.warn('SlopIntake', e);
+        if (env.toast) env.toast(tr('ui.intake.read_failed', 'Could not read the files'), 'warn');   // never a drop that silently does nothing
         return { app: s.id, source: opts.source || 'api', added: [], skipped: [], cancelled: true, error: e };
       });
       chains.set(s.id, next);

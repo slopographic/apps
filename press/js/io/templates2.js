@@ -88,7 +88,12 @@
       var pi = id === 'magazine' ? 1 : 0, cv = TP.thumb(doc, pi, 300);
       PR.render.ready(doc).then(function () { var c2 = TP.thumb(doc, pi, 300); cv.getContext('2d').drawImage(c2, 0, 0); });
       b.append(cv, h('b', null, U.t('press.tpl.' + id + '_name')), h('small', null, U.t('press.tpl.' + id + '_desc')));
-      b.addEventListener('click', function () { dlg.close(true); PR.io.openDoc(TP.make(id)).then(function () { U.toast(U.t('press.tpl.opened', { name: U.t('press.tpl.' + id + '_name') })); }); });
+      b.addEventListener('click', function () {
+        dlg.close(true);
+        PR.io.confirmReplace().then(function (ok) {
+          if (ok) return PR.io.openDoc(TP.make(id)).then(function () { U.toast(U.t('press.tpl.opened', { name: U.t('press.tpl.' + id + '_name') })); });
+        });
+      });
       grid.append(b);
     });
     dlg = window.SlopUI.dialog({ title: U.t('press.tpl.title'), body: grid, cls: 'sui-wide', buttons: [{ label: U.t('menu.cancel') }] });

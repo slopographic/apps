@@ -103,5 +103,6 @@ Year, month, week, day, split and agenda views over the shared store. Events, th
 `js/ui/panel.js` mounts SlopFrame on `#cBody`: the calendar (`#main`) is the view, `#cSide` the panel. It shows the day
 the view is on (its events and to-dos; each opens in the editor), Show (To-dos, the time zone, the split's panes) and
 Calendar file (Import .ics, Export .ics, Config), with New event, the main button, at its foot. The event editor (js/ui/editor.js)
-opens in the same panel: the form, with Cancel, Delete and Save at its foot; Escape or Cancel puts the day back. On a phone (640 px) the panel is a bottom sheet whose closed state shows New event. Test:
+opens in the same panel: the form, with Cancel, Delete and Save at its foot; Escape or Cancel puts the day back. Opening
+another event (or an empty slot) over a form with edits asks first (Discard this event?; SlopFormReset). On a phone (640 px) the panel is a bottom sheet whose closed state shows New event. Test:
 `tests/calendar/panel.test.html`.

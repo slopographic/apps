@@ -60,6 +60,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'slopedit.io.saved': 'Saved {name}',
   'slopedit.io.saved_drive': 'Saved {name} to Slop Drive',
   'slopedit.io.save_failed': 'Could not save: {error}',
+  'slopedit.io.autosave_failed': 'This project is not being kept in this browser (the storage is full or blocked). Save it as a project file to keep it.',
+  'slopedit.io.other_tab': 'SlopCut is open in another tab, which keeps its project in this browser. What you make here is not kept: save it as a project file.',
   'slopedit.io.recording': 'Recording in real time · {at} / {of}',
   'slopedit.io.reel_failed': 'Could not open the reel: {error}',
   'slopedit.io.reel_two': 'The reel needs at least two photos; {n} could be read',

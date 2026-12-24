@@ -44,6 +44,8 @@
       const r = await TS.save({ title, list: f.list || 'Inbox', parentId: task.id, done: false });   // i18n-ignore: the stored name of the default list
       if (!r.ok) UI.toast(r.message); else { subInput.value = ''; subs.append(subRow(r.value)); }
     } }, t('todo.ed.add'));
+    // Enter in the subtask field adds the subtask; without this it would reach the dialog and press Save.
+    subInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); subAdd.click(); } });
     const body = el('form', { class: 'task-form', id: 'tForm', onsubmit: (e) => e.preventDefault() },
       field('teTitle', t('todo.ed.title'), inp('teTitle', 'text', f.title, t('todo.ed.title'), { maxlength: 200, required: true, autofocus: true })),
       field('tNotes', t('todo.ed.notes'), el('textarea', { id: 'tNotes', rows: 3, maxlength: 5000, 'aria-label': t('todo.ed.notes') }, f.notes || '')),
@@ -91,7 +93,7 @@
     const buttons = [{ label: t('menu.cancel') }];
     if (task) buttons.push({ label: t('ui.delete'), danger: true, act: remove });
     buttons.push({ label: t('menu.save'), primary: true, act: async () => ((await save()) ? undefined : false) });
-    return UI.dialog({ title: task ? t('todo.ed.edit_task') : t('todo.ed.new_task'), body, buttons, cls: 'task-dlg', dismissable: true });
+    return UI.dialog({ title: task ? t('todo.ed.edit_task') : t('todo.ed.new_task'), body, buttons, cls: 'task-dlg' });   // not dismissable: a tap beside the form must not lose what was typed
   }
 
   /** One subtask in the dialog: its title and a checkbox that completes it at once. */

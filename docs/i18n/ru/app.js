@@ -99,4 +99,12 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'docs.buf.select_first': 'Выделите текст, который нужно скопировать в буфер',
   'docs.buf.copied': 'Скопировано в буфер',
   'docs.buf.failed': 'Не удалось скопировать в буфер',
+  'docs.sr.selected': 'Выделено символов: {n}',
+  'docs.sr.selected#one': 'Выделен {n} символ',
+  'docs.sr.selected#few': 'Выделено {n} символа',
+  'docs.sr.selected#many': 'Выделено {n} символов',
+  'docs.sr.space': 'пробел',
+  'docs.sr.blank': 'пусто',
+  'docs.sr.mark_on': '{name} включено',
+  'docs.sr.mark_off': '{name} выключено',
 });

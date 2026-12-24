@@ -18,22 +18,22 @@ const kbps = (value, list) => ({ key: 'bitrate', type: 'select', get label() { r
 
 /** The audio track of a file, re-encoded: codec args for ffmpeg after '-c:a'. */
 function audioTo(output, codec) {
-  return async (files, o = {}) => {
+  return async (files, o = {}, ctx = {}) => {
     const f = files[0];
     const rate = o.bitrate ? ['-b:a', `${Number(o.bitrate)}k`] : [];
     return [await convertVideo(f.file, {
-      name: base(f.name), output,
+      name: base(f.name), output, progress: ctx.progress, signal: ctx.signal,
       args: (i, out) => ['-i', i, '-vn', '-map_metadata', '0', '-c:a', ...codec, ...rate, out],
     })];
   };
 }
 
 function gifToMp4() {
-  return async (files, o = {}) => {
+  return async (files, o = {}, ctx = {}) => {
     const f = files[0];
     const q = String(Number(o.crf ?? 23));
     return [await convertVideo(f.file, {
-      name: base(f.name), output: 'mp4',
+      name: base(f.name), output: 'mp4', progress: ctx.progress, signal: ctx.signal,
       // H.264 in yuv420p needs even sides, so an odd GIF size is rounded down by one pixel
       args: (i, out) => ['-i', i, '-movflags', '+faststart', '-vf', 'scale=trunc(iw/2)*2:trunc(ih/2)*2', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', q, '-pix_fmt', 'yuv420p', '-an', out],
     })];

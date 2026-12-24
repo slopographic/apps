@@ -23,6 +23,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'pdf.cmd.edit_objects': 'Edytuj obiekty strony (obrazy, grafiki)',
   'pdf.cmd.edit_find': 'Znajdź w dokumencie…',
   'pdf.cmd.edit_select_all': 'Zaznacz wszystkie strony',
+  'pdf.cmd.edit_select_all_page': 'Zaznacz wszystko na stronie',
   'pdf.cmd.edit_copy': 'Kopiuj adnotację',
   'pdf.cmd.edit_paste': 'Wklej adnotację',
   'pdf.cmd.edit_escape': 'Wróć / odznacz',

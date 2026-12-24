@@ -49,6 +49,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'nodes.menu.add_note': 'Notiz hinzufügen',
   'nodes.menu.delete_wire': 'Verbindung löschen',
   'nodes.menu.change_type': 'Typ ändern',
+  'nodes.menu.connect_to': 'Ausgang verbinden mit',
+  'nodes.menu.disconnect_in': 'Eingang trennen',
   'nodes.menu.disconnect': 'Alle Verbindungen trennen',
   'nodes.dlg.delete': '{name} löschen',
   'nodes.dlg.delete_this': 'Diesen Knoten löschen',

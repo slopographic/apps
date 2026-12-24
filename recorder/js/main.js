@@ -27,6 +27,7 @@
       rec ? { id: 'rc-discard', label: t('recorder.app.discard'), run: discard } : null,
     ];
     side.footer(acts.filter(Boolean), { stack: true, more: t('ui.settings') });
+    if (g.SlopGuard) g.SlopGuard.setUnsaved('recorder', on || R.save.unsaved());   // leaving the page asks first
     R.settings.lock(on);
     bar.setActions([{ id: 'open', label: t('recorder.app.open'), icon: 'open', disabled: on, onClick: () => g.SlopIntake.pick({ to: 'recorder', multiple: false }) }]);
   }
@@ -49,13 +50,20 @@
       onDone: finished,   // Stop, or the person stopped sharing in the browser's own bar
     };
   }
+  /** True when the recording on the stage may be replaced: it is kept somewhere, or the person says to discard it. */
+  async function letGo() {
+    if (!R.save.unsaved()) return true;
+    return !!(await g.SlopUI.confirm(t('recorder.app.discard_q'), t('recorder.app.discard_body'), t('recorder.app.discard'), { danger: true }));
+  }
   async function record(opts) {
     if (session) throw new Error('A recording is already going on.');
     if (opts) R.settings.set(opts);
-    if (rec) discard();
+    if (rec && !(await letGo())) return state();
+    if (session) throw new Error('A recording is already going on.');
     session = R.session.create(hooks());
     try {
       await session.start(R.settings.get());
+      if (rec) discard();   // only once the new one is going: a cancelled screen picker keeps the last recording
       R.view.live(session.preview);
       syncFooter();
       if (frame.isPhone()) frame.showView();
@@ -75,8 +83,8 @@
   }
   function cancel() { if (session) { session.cancel(); session = null; R.view.live(null); R.view.count(0); R.view.timer(0, ''); syncFooter(); } }
   function togglePause() { if (!session) return; if (session.state === 'paused') session.resume(); else session.pause(); }
-  function take(r) {
-    rec = r; R.save.use(r); R.view.review(r); R.settings.formatsFor(r.audioOnly); syncFooter();
+  function take(r, fromFile) {
+    rec = r; R.save.use(r, fromFile); R.view.review(r); R.settings.formatsFor(r.audioOnly); syncFooter();
   }
   function discard() { rec = null; R.save.use(null); R.view.review(null); note(''); syncFooter(); }
 
@@ -94,7 +102,8 @@
       audioOnly = audioOnly || !v.videoWidth;
     } finally { URL.revokeObjectURL(url); }
     if (!ms) throw new Error(t('recorder.err.no_length'));
-    take({ blob: file, type: file.type, ext: isWebm ? 'webm' : ext, ms, audioOnly, notes: [], name: file.name });
+    if (rec && !(await letGo())) return null;
+    take({ blob: file, type: file.type, ext: isWebm ? 'webm' : ext, ms, audioOnly, notes: [], name: file.name }, true);
     note(t('recorder.app.opened', { name: file.name, len: R.plan.seconds(ms / 1000) }));
     return file.name;
   }

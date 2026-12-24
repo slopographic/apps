@@ -58,6 +58,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'hex.app.empty_file': '{name} är tom',
   'hex.app.drive_title': 'Öppna i Slop Hex',
   'hex.app.saved': 'Sparade {name} i Slop Drive',
+  'hex.app.save_failed': 'Kunde inte spara i Slop Drive: {error}',
   'hex.app.downloaded': 'Laddade ned {name}',
   'hex.app.select_first': 'Markera några byte först',
   'hex.app.copy_max': 'Markera högst 1 MB för att kopiera',

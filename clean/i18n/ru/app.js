@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'clean.err.unsupported': 'Файлы {format} не поддерживаются. Сначала экспортируйте изображение как JPEG, PNG, WebP или TIFF.',
   'clean.err.not_picture': 'Это не изображение JPEG, PNG, WebP или TIFF.',
   'clean.err.unreadable': 'Этот файл не удалось прочитать.',
+  'clean.err.damaged': 'Это изображение повреждено и не может быть прочитано ({reason}).',
   'clean.err.clean_failed': 'Не удалось очистить это изображение: {reason}. Исходный файл не изменён.',
   'clean.err.cannot_write': 'Не удалось очистить это изображение: файлы {format} не поддерживаются. Сначала экспортируйте их как JPEG, PNG, WebP или TIFF. Исходный файл не изменён.',
 });

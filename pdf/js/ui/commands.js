@@ -70,6 +70,7 @@
       cmd('edit.undo', t('ui.undo'), G.edit, ['Mod+Z'], function () { A.undo(); }, function () { return E.canUndo() && !inField() && noMenu(); }),
       cmd('edit.redo', t('ui.redo'), G.edit, ['Shift+Mod+Z', 'Mod+Y'], function () { A.redo(); }, function () { return E.canRedo() && !inField() && noMenu(); }),
       cmd('edit.selectAll', t('pdf.cmd.edit_select_all'), G.edit, ['Mod+A'], function () { O.selectAll(); }, function () { return grid() && idle(); }),
+      cmd('edit.selectAllOnPage', t('pdf.cmd.edit_select_all_page'), G.edit, ['Mod+A'], function () { Ed.selectAllOnPage(); }, function () { return pg() && idle() && Ed.uniOn(); }, { keywords: ['group', 'everything', 'objects'] }),
       cmd('edit.selectNone', t('ui.select_none'), G.edit, [], function () { O.setSelection([]); }, function () { return O.sel.size > 0; }),
       cmd('edit.duplicate', t('ui.duplicate'), G.edit, ['Mod+D'], function () { if (pg()) Ed.duplicateSelected(); else A.duplicate(A.targetIds()); }, function () { return quiet() && (pg() ? Ed.canCopy() : has()); }, { keywords: ['copy', 'pages', 'annotation'] }),
       cmd('edit.copy', t('pdf.se.cmd_copy'), G.edit, ['Mod+C'], function () { Ed.copy(); }, function () { return pg() && quiet() && Ed.canCopy() && !textSel(); }),

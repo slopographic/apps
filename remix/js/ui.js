@@ -189,16 +189,17 @@
     slotsCut = ci;
     const row = $('rm-slots');
     if (ci < 0) { row.replaceChildren(); return; }
-    const btn = (label, title, fn, cls) => Object.assign(document.createElement('button'), { type: 'button', className: 'rm-btn rm-slotlock' + (cls || ''), innerHTML: label, title, onclick: fn });
+    // The label is text, never markup (a clip's file name can hold '<img onerror>'); only the fixed lock icon is HTML.
+    const btn = (label, title, fn, cls, lock) => { const b = Object.assign(document.createElement('button'), { type: 'button', className: 'rm-btn rm-slotlock' + (cls || ''), textContent: label, title, onclick: fn }); if (lock) b.insertAdjacentHTML('afterbegin', LOCK_SVG + ' '); return b; };
     const head = Object.assign(document.createElement('span'), { className: 'rm-size', textContent: tx('remix.ui.cut_head', { n: ci + 1 }) });
     const reset = btn(tx('remix.ui.reset_pos'), tx('remix.ui.reset_pos_tip'), () => { RM.resetPan(ci); renderPlan(); status(tx('remix.ui.pos_reset', { n: ci + 1 })); });
     const out = [head, reset];
     for (const x of plan.cuts[ci]) {
       const on = SV.locks.has(st.locks, ci, x.slot), m = st.items.find((q) => q.id === x.media);
       const kind = m && m.kind === 'image' ? 'photo' : 'video', nm = m ? m.name : '?', kw = tx(kind === 'photo' ? 'remix.ui.kind_photo' : 'remix.ui.kind_video');
-      out.push(btn(LOCK_SVG + ' ' + tx('remix.ui.slot_btn', { n: x.slot + 1 }), tx(on ? 'remix.ui.unlock_slot' : 'remix.ui.lock_slot', { slot: x.slot + 1, cut: ci + 1 }), () => {
+      out.push(btn(tx('remix.ui.slot_btn', { n: x.slot + 1 }), tx(on ? 'remix.ui.unlock_slot' : 'remix.ui.lock_slot', { slot: x.slot + 1, cut: ci + 1 }), () => {
         RM.toggleLock(ci, x.slot); slotsCut = -2; renderSlots(); renderPlan(); status(tx(on ? 'remix.ui.slot_unlocked' : 'remix.ui.slot_locked', { slot: x.slot + 1, cut: ci + 1 }));
-      }, on ? ' on' : ''));
+      }, on ? ' on' : '', true));
       const setFor = (key, what) => { RM.setOverride(key, kind); slotsCut = -2; renderSlots(); status(tx('remix.ui.uses_settings', { what, kind: kw })); };
       out.push(btn(tx('remix.ui.set_slot', { n: x.slot + 1 }), tx('remix.ui.set_slot_tip', { n: x.slot + 1, kind: kw }), () => setFor('s:' + x.slot, tx('remix.ui.slot_btn', { n: x.slot + 1 }))));
       if (m) out.push(btn(tx('remix.ui.set_clip', { name: nm }), tx('remix.ui.set_clip_tip', { name: nm, kind: kw }), () => setFor('m:' + m.id, nm)));

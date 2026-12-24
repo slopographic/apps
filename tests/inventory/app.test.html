@@ -57,11 +57,11 @@
       const [sku, ean, name, price, tax] = formInputs();
       sku.value = 'W-EAN-1'; ean.value = CODE; name.value = 'Washer'; price.value = '12.50'; tax.value = '20';
       $('pSave').click();
-      await waitFor(() => $('pRows').querySelector('[data-id]'));
-      const row = $('pRows').querySelector('[data-id]');
-      expect(row.querySelector('.c-name').textContent).toContain('Washer');
-      expect(row.querySelector('.c-name').textContent).toContain('W-EAN-1');
-      expect(row.querySelectorAll('[role="cell"]')).toHaveLength(1);
+      await waitFor(() => $('pRows').querySelector('.sl-row'));
+      const row = $('pRows').querySelector('.sl-row');
+      expect(row.querySelector('.sl-title').textContent).toBe('Washer');
+      expect(row.querySelector('.sl-meta').textContent).toContain('W-EAN-1');
+      expect(row.querySelector('.sl-amount')).toBe(null);
       expect($('pRows').textContent).not.toContain('$12.50');
       expect($('pRows').textContent).not.toContain(CODE);
       expect($('pSummary').textContent).toContain('stock value');
@@ -124,6 +124,30 @@
       expect($('scanInput').isConnected).toBe(true);
     });
 
+    it('the camera stops when you leave the Scan tab or the page is hidden, and starts again on return', async () => {
+      // Covers: inventory/js/ui/scan-view.js, inventory/js/ui/app.js
+      const streams = [];
+      win().BarcodeDetector = class { static async getSupportedFormats() { return ['ean_13']; } async detect() { return []; } };
+      Object.defineProperty(win().navigator, 'mediaDevices', { configurable: true,
+        value: { getUserMedia: async () => { const s = doc().createElement('canvas').captureStream(); streams.push(s); return s; } } });
+      const live = () => streams.length && streams[streams.length - 1].getTracks()[0].readyState === 'live';
+      $('modeCamera').click();
+      await waitFor(() => live());
+      $('tab-products').click();
+      await waitFor(() => !$('view-products').hidden);
+      await waitFor(() => !live());
+      $('tab-scan').click();
+      await waitFor(() => streams.length === 2 && live());
+      Object.defineProperty(doc(), 'hidden', { configurable: true, get: () => true });
+      doc().dispatchEvent(new (win().Event)('visibilitychange'));
+      await waitFor(() => !live());
+      delete doc().hidden;
+      doc().dispatchEvent(new (win().Event)('visibilitychange'));
+      await waitFor(() => streams.length === 3 && live());
+      $('modeKeyboard').click();
+      expect(live()).toBe(false);
+    });
+
     it('the stock tab shows the levels and the movement history of a product', async () => {
       $('tab-stock').click();
       await waitFor(() => !$('view-stock').hidden);
@@ -176,7 +200,22 @@
       await waitFor(() => $('lowList').textContent.includes('12 on order'), { timeout: 8000 });
       expect([...$('lowList').querySelectorAll('a.btn')].some((x) => x.getAttribute('href') === `../purchases/#reorder/${p.id}`)).toBe(true);
       $('tab-products').click();
-      await waitFor(() => [...doc().querySelectorAll('#pRows .chip.ordered')].some((c) => c.textContent === '12 on order'), { timeout: 8000 });
+      await waitFor(() => [...doc().querySelectorAll('#pRows .sl-chip.ordered')].some((c) => c.textContent === '12 on order'), { timeout: 8000 });
+    });
+    it('the product list is one Tab stop with arrow keys, and marks the product open in the form', async () => {
+      // Covers: inventory/js/ui/products.js, inventory/js/ui/product-form.js, inventory/index.html
+      const rowEls = () => [...$('pRows').querySelectorAll('.sl-row')];
+      await waitFor(() => rowEls().length >= 2);
+      expect(rowEls().filter((r) => r.tabIndex === 0)).toHaveLength(1);
+      rowEls()[0].focus();
+      rowEls()[0].dispatchEvent(new (win().KeyboardEvent)('keydown', { key: 'ArrowDown', bubbles: true }));
+      expect(doc().activeElement).toBe(rowEls()[1]);
+      const name = rowEls()[1].querySelector('.sl-title').textContent;
+      rowEls()[1].dispatchEvent(new (win().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true }));
+      await waitFor(() => formOpen() && formInputs()[2].value === name);
+      await waitFor(() => rowEls().filter((r) => r.classList.contains('is-selected')).map((r) => r.querySelector('.sl-title').textContent).join() === name);
+      $('pCancel').click();
+      await waitFor(() => !rowEls().some((r) => r.classList.contains('is-selected')));
     });
     it('the Price list tab shows every product with its price with tax as a printable sheet; search and CSV', async () => {
       // Covers: inventory/js/ui/prices.js, inventory/js/core/pricelist.js, inventory/index.html, shared/biz/sheet.js, shared/biz/sheet.css

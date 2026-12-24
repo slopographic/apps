@@ -30,7 +30,10 @@ and no first-visit picture; `onResults(outputs)` is called after each Convert. R
 - **Layout** (`frame.js`, the suite rule in shared/frame/HANDOFF.md): on File convert's own pages the tool is a SlopFrame:
   the files on the left (flow picture, drop zone, bulk bar, cards) and a panel on the right with the summary (`#cv-note`,
   `#cv-status`), the converted files and Convert + Clear at its foot (Convert stays the form's submit button through its
-  `form` attribute). On a phone the panel is a bottom sheet whose closed state shows Convert; a run's results open it.
+  `form` attribute). While a run goes on Convert is Cancel (`ConvertTool.cancel`: an AbortSignal reaches each conversion as
+  `ctx.signal`, the files not done say Cancelled); Clear stops a run too and drops its results. The Clear button asks
+  first while results have not been downloaded, and so does leaving the page (SlopGuard, `outputs.js`).
+  On a phone the panel is a bottom sheet whose closed state shows Convert; a run's results open it.
   A compact tool (a dialog) keeps its one column. Test: `tests/convert/panel.test.html`.
 - **Drop zone** (`#cv-drop`, SlopDrop): always the upload area at the top. Once there are files it is a strip of one fixed
   height (76 px, "Add more files"), so nothing above the list moves; the zone's own progress list and status are hidden
@@ -224,8 +227,10 @@ typed text, the target or an option changes. The preview debounces that by 150 m
   (`ConvertTool.setText`), so Convert and Download handle it like a file. A file as input disables the box.
 - **Errors** from the converter show in the after panel in place (`role="alert"`).
 - **Actions.** Copy (text, or a picture as PNG where the browser allows it), Download (the whole conversion, one
-  file or a zip), and Swap for reversible text conversions (`REVERSE` in `spec.js`). Swap moves the output into
-  the input and switches the page to the reverse conversion (`ConvertTool.swapText`).
+  file or a zip), and Swap for reversible text conversions (`REVERSE` in `spec.js`), shown only when the input is typed
+  text (it replaces the input). Swap moves the output into the input and switches the page to the reverse conversion
+  (`ConvertTool.swapText`). A change that leaves the conversion, its files and its option values as they were (a
+  checkbox tick) does not run the preview again.
 - **Limits.** Text larger than 256 KB shows its first part, and the note says so. Pictures larger than 12 MB are
   drawn at 1200 px wide. PDF previews render page 1 only, and `pdf-to-images` and `split-pdf` run page 1 unless a
   page range is typed. Whenever a preview ran only part of the job, Download, Copy and Swap run the full conversion.

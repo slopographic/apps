@@ -71,4 +71,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'colors.io.saved': 'Zapisano {name} na Slop Drive',
   'colors.io.ase_binary': 'Plik .ase jest binarny: pobierz go albo zapisz na Slop Drive',
   'colors.io.copied': 'Skopiowano paletę jako {name}',
+  'colors.io.opened': 'Otwarto paletę {name}',
+  'colors.io.capped': '{name} ma {n} kolorów: paleta zachowuje pierwsze {max}',
+  'colors.app.pal_cleared': 'Wyczyszczono paletę',
+  'colors.app.pal_replaced': 'Paleta to teraz {name}',
 });

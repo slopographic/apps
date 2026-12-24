@@ -71,4 +71,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'colors.io.saved': '{name} opgeslagen in Slop Drive',
   'colors.io.ase_binary': 'Een .ase-bestand is binair: download het of sla het op in Slop Drive',
   'colors.io.copied': 'Palet gekopieerd als {name}',
+  'colors.io.opened': 'Palet {name} geopend',
+  'colors.io.capped': '{name} heeft {n} kleuren: het palet houdt de eerste {max} over',
+  'colors.app.pal_cleared': 'Palet leeggemaakt',
+  'colors.app.pal_replaced': 'Het palet is nu {name}',
 });

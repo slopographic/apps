@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'photoslop.core.step_move_layer': 'Перемістити шар',
   'photoslop.core.no_layer_below': 'Немає шару нижче, з яким можна об’єднати',
   'photoslop.core.show_before_merge': 'Покажіть шар перед об’єднанням',
+  'photoslop.core.show_below_before_merge': 'Покажіть шар під ним перед об’єднанням з ним',
+  'photoslop.core.show_hidden_before_merge': 'Покажіть приховані шари перед об’єднанням',
   'photoslop.core.step_merge_down': 'Об’єднати з нижнім',
   'photoslop.core.step_merge_visible': 'Об’єднати видимі',
   'photoslop.core.step_flatten': 'Звести зображення',

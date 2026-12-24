@@ -45,6 +45,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'convert.row.with': 'Mit {name}',
   'convert.tool.choose_format': 'Format für die Konvertierung wählen',
   'convert.tool.clear': 'Leeren',
+  'convert.tool.clear_q': 'Dateien und ihre Ergebnisse leeren?',
+  'convert.tool.clear_body': 'Auch die konvertierten Dateien, die nicht heruntergeladen wurden, werden entfernt, und eine laufende Konvertierung wird beendet.',
   'convert.tool.convert': 'Konvertieren',
   'convert.tool.converted': 'Konvertiert',
   'convert.tool.converted_files': 'Konvertierte Dateien',

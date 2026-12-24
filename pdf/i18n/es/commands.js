@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'pdf.cmd.edit_objects': 'Editar objetos de la página (imágenes, dibujos)',
   'pdf.cmd.edit_find': 'Buscar en el documento…',
   'pdf.cmd.edit_select_all': 'Seleccionar todas las páginas',
+  'pdf.cmd.edit_select_all_page': 'Seleccionar todo lo de la página',
   'pdf.cmd.edit_copy': 'Copiar anotación',
   'pdf.cmd.edit_paste': 'Pegar anotación',
   'pdf.cmd.edit_escape': 'Volver / quitar la selección',

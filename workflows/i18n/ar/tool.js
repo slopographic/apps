@@ -21,6 +21,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'workflows.lib.delete_q': 'حذف “{name}”؟',
   'workflows.lib.gone': 'سير العمل هذا لم يعد موجودًا.',
   'workflows.lib.import_file': 'استيراد ملف .slopflow…',
+  'workflows.lib.link_picture': 'تم حذف صورة من الرابط: الصور في سير العمل تأتي من هذا الجهاز.',
   'workflows.lib.no_step': 'هذه الصفحة لا تحتوي على الخطوة {id}.',
   'workflows.lib.none': 'لا يوجد شيء محفوظ بعد. يحفظ «حفظ» سير العمل في هذا المتصفح.',
   'workflows.lib.not_imported': 'لم يُستورد',

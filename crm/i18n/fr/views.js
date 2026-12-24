@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'crm.mn.moved': 'Déplacé vers {stage}',
   'crm.mn.del_q': 'Supprimer {name} ?',
   'crm.mn.del_body': 'Le client passe dans la liste des suppressions. Ses commandes et factures sont conservées.',
+  'crm.mn.del_keep': 'Ses devis, commandes et factures sont conservés et affichent toujours son nom. Cette action est irréversible.',
+  'crm.mn.del_owed': '{name} doit encore {amount} sur des factures impayées. Ses devis, commandes et factures sont conservés et affichent toujours son nom. Cette action est irréversible.',
   'crm.mn.deleted': '{name} supprimé',
   'crm.mn.open': 'Ouvrir',
   'crm.mn.edit': 'Modifier…',

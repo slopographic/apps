@@ -51,6 +51,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'nodes.menu.add_note': 'Add a note',
   'nodes.menu.delete_wire': 'Delete wire',
   'nodes.menu.change_type': 'Change type',
+  'nodes.menu.connect_to': 'Connect output to',
+  'nodes.menu.disconnect_in': 'Disconnect input',
   'nodes.menu.disconnect': 'Disconnect all wires',
 
   'nodes.dlg.delete': 'Delete {name}',

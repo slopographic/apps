@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'expenses.ed.copy_of': 'Kopia av {name}',
   'expenses.ed.new': 'Ny utgift',
   'expenses.ed.gone': 'Utgiften finns inte längre.',
+  'expenses.ed.unsaved': 'Utgiften är inte registrerad än. Vill du lämna ändå?',
   'expenses.ed.description': 'Beskrivning',
   'expenses.ed.without_tax': 'Utan moms',
   'expenses.ed.paid_by': 'Betalt med',

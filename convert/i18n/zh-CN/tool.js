@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'convert.row.with': '使用 {name}',
   'convert.tool.choose_format': '选择要生成的格式',
   'convert.tool.clear': '清除',
+  'convert.tool.clear_q': '清除文件及其结果？',
+  'convert.tool.clear_body': '未下载的已转换文件也会一并清除，正在进行的转换会停止。',
   'convert.tool.convert': '转换',
   'convert.tool.converted': '已转换',
   'convert.tool.converted_files': '已转换的文件',

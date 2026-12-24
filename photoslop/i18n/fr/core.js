@@ -39,6 +39,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'photoslop.core.step_move_layer': 'Déplacer le calque',
   'photoslop.core.no_layer_below': 'Il n’y a aucun calque en dessous pour fusionner',
   'photoslop.core.show_before_merge': 'Affichez le calque avant de le fusionner',
+  'photoslop.core.show_below_before_merge': 'Affichez le calque du dessous avant de le fusionner avec lui',
+  'photoslop.core.show_hidden_before_merge': 'Affichez les calques masqués avant de les fusionner',
   'photoslop.core.step_merge_down': 'Fusionner avec le calque du dessous',
   'photoslop.core.step_merge_visible': 'Fusionner les calques visibles',
   'photoslop.core.step_flatten': 'Aplatir l’image',

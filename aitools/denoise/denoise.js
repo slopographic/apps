@@ -1,11 +1,13 @@
-/* Denoise page: a photo in, a filtered copy out. The filters run on this page with no model, on a copy reduced to
- * 2048 px on its long side. The before and after slider clips the filtered canvas over the original. */
+/* Denoise page: a photo in, a filtered copy out. The filters need no model; they run in a worker (filters.worker.js), so
+ * the page stays responsive, on a copy reduced to 2048 px on its long side. While they run, Apply is Stop. The before
+ * and after slider clips the filtered canvas over the original. */
 (function () {
   'use strict';
   const T = window.SlopAITools, F = window.SlopAIFilters, $ = (id) => document.getElementById(id);
   const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
   const MAX = 2048;
-  let src = null, outCanvas = null;
+  let src = null, outCanvas = null, worker = null;   // worker: the filter running now
+  const WORKER_URL = new URL('filters.worker.js', document.currentScript.src).href;
 
   /** Draws the image at most MAX px on its long side; returns the RGBA data and size. */
   function load(bitmap) {
@@ -18,21 +20,42 @@
     canvas.width = w; canvas.height = h;
     canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(rgba), w, h), 0, 0);
   }
+  /** The main button: Apply, or Stop while a filter runs. */
+  function running(on) { $('run').textContent = on ? t('aitools.denoise.stop') : t('ui.apply'); }
+  /** Stops the running filter (nothing changes on the page). */
+  function stop() { if (worker) { worker.terminate(); worker = null; running(false); } }
+  function finish(rgba, shot, t0) {
+    paint($('after'), rgba, shot.w, shot.h);
+    outCanvas = $('after');
+    $('msg').textContent = t('aitools.denoise.done', { s: ((performance.now() - t0) / 1000).toFixed(1) });
+    $('compare').hidden = false; $('dl').disabled = false; $('run').disabled = false;
+  }
   function apply() {
     if (!src) return;
-    $('run').disabled = true; $('msg').textContent = t('aitools.denoise.filtering');
-    // Yield once so the message shows before the loop starts.
-    setTimeout(() => {
-      const t0 = performance.now();
-      const rgba = F.denoise(src.rgba, src.w, src.h, { mode: $('mode').value, strength: +$('strength').value });
-      paint($('after'), rgba, src.w, src.h);
-      outCanvas = $('after');
-      $('msg').textContent = t('aitools.denoise.done', { s: ((performance.now() - t0) / 1000).toFixed(1) });
-      $('compare').hidden = false; $('dl').disabled = false; $('run').disabled = false;
-    }, 30);
+    if (worker) { stop(); $('msg').textContent = t('aitools.denoise.stopped'); return; }
+    const opts = { mode: $('mode').value, strength: +$('strength').value }, t0 = performance.now(), shot = src;
+    $('msg').textContent = t('aitools.denoise.filtering');
+    let w = null;
+    try { w = new Worker(WORKER_URL); } catch (e) { w = null; }
+    if (!w) {   // no workers here: on the page, after one yield so the message shows first
+      $('run').disabled = true;
+      setTimeout(() => finish(F.denoise(shot.rgba, shot.w, shot.h, opts), shot, t0), 30);
+      return;
+    }
+    worker = w; running(true);
+    const copy = shot.rgba.slice();   // the worker takes the copy; the picture stays for the next run
+    w.onmessage = (e) => {
+      if (worker !== w) return;
+      stop();
+      if (e.data.error) { $('msg').textContent = t('aitools.denoise.failed', { error: e.data.error }); return; }
+      finish(new Uint8ClampedArray(e.data.rgba), shot, t0);
+    };
+    w.onerror = (e) => { if (worker !== w) return; stop(); $('msg').textContent = t('aitools.denoise.failed', { error: e.message || String(e) }); };
+    w.postMessage({ rgba: copy.buffer, w: shot.w, h: shot.h, mode: opts.mode, strength: opts.strength }, [copy.buffer]);
   }
   function pick(f) {
     if (!f || !/^image\//.test(f.type)) { $('msg').textContent = t('aitools.page.choose_image'); return; }
+    stop();   // a filter still running was for the last photo
     createImageBitmap(f).then((bmp) => {
       src = load(bmp);
       paint($('before'), src.rgba, src.w, src.h);

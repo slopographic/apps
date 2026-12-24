@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'signature.msg.no_copy_html': '브라우저가 복사를 허용하지 않았습니다. HTML 다운로드를 사용하세요.',
   'signature.msg.no_copy': '브라우저가 복사를 허용하지 않았습니다. 위의 서명을 선택하고 Ctrl+C를 누르세요(Mac에서는 ⌘C).',
   'signature.msg.cleared': '지웠습니다. 정보를 입력하세요.',
+  'signature.msg.replaced': '서명을 바꿨습니다',
   'signature.msg.seed': '샘플 시드 {seed}. 같은 서명을 얻으려면 이 시드를 다시 입력하세요.',
 });

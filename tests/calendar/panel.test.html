@@ -64,6 +64,29 @@
       await closeDialogs();
     }, { timeout: 60000 });
 
+    it('opening another event over a form with edits asks first; Cancel keeps the typed text, Discard opens the other', async () => {
+      D.getElementById('cNew').click();
+      const title = await waitFor(() => D.getElementById('evTitle'), { timeout: 5000 });
+      title.value = 'Half typed';
+      title.dispatchEvent(new W.Event('input', { bubbles: true }));
+      const other = (await W.SlopData.store.list('events')).value.find((e) => e.title === 'Panel check');
+      const asked = () => [...D.querySelectorAll('.sui-dlg')].find((d) => d.textContent.includes('Discard this event?'));
+      W.SlopCal.editor.open({ event: other, zone: W.SlopCal.state.zone });
+      await waitFor(asked, { timeout: 5000 });
+      [...asked().querySelectorAll('.sui-btn')].find((b) => b.textContent.trim() === 'Cancel').click();
+      await waitFor(() => !asked(), { timeout: 5000 });
+      expect(D.getElementById('evTitle').value).toBe('Half typed');
+      W.SlopCal.editor.open({ event: other, zone: W.SlopCal.state.zone });
+      await waitFor(asked, { timeout: 5000 });
+      [...asked().querySelectorAll('.sui-btn')].find((b) => b.textContent.trim() === 'Discard').click();
+      await waitFor(() => D.getElementById('evTitle') && D.getElementById('evTitle').value === 'Panel check', { timeout: 5000 });
+      // a form with no edits is replaced at once
+      W.SlopCal.editor.open({ event: other, zone: W.SlopCal.state.zone });
+      await sleep(200);
+      expect(!!asked()).toBe(false);
+      await closeDialogs();
+    }, { timeout: 60000 });
+
     it('at 390 the closed sheet shows New event at the bottom; Day opens it; no sideways scroll', async () => {
       await open(390);
       const nw = D.getElementById('cNew'), r = nw.getBoundingClientRect();

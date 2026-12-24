@@ -85,4 +85,10 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'docs.buf.select_first': 'Seleziona del testo da copiare negli appunti',
   'docs.buf.copied': 'Copiato negli appunti',
   'docs.buf.failed': 'Impossibile copiare negli appunti',
+  'docs.sr.selected': '{n} caratteri selezionati',
+  'docs.sr.selected#one': '{n} carattere selezionato',
+  'docs.sr.space': 'spazio',
+  'docs.sr.blank': 'vuoto',
+  'docs.sr.mark_on': '{name} attivo',
+  'docs.sr.mark_off': '{name} disattivo',
 });

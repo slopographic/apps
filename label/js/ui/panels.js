@@ -118,7 +118,7 @@ function deleteVar(v) {
   const used = App.doc.objects.some((o) => varRefs(o.content).includes(v.name));
   const go = () => editDoc((d) => { d.vars = d.vars.filter((x) => x.id !== v.id); }, LT('label.panels.delete_variable'));
   if (!used) return go();
-  SlopUI.confirm(LT('label.panels.delete_variable_2'), `{${v.name}} is used on the label. Deleting it leaves the placeholder text in place.`, 'Delete', { danger: true }).then((ok) => ok && go());
+  SlopUI.confirm(LT('label.panels.delete_variable_2'), LT('label.panels.var_used', { name: v.name }), LT('ui.delete'), { danger: true }).then((ok) => ok && go());
 }
 
 /* ---------------- data ---------------- */

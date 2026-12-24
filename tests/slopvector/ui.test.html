@@ -25,7 +25,19 @@
       await closed();
       expect([SV.state.doc.width, SV.state.doc.height]).toEqual([640, 480]);
     });
+    it('asks before New replaces unsaved changes, and Cancel keeps them', async () => {
+      SV.activeLayer().children.push(SV.mk.rect(0, 0, 10, 10, 0, {})); SV.commit('unsaved');
+      const n = SV.state.doc.layers[0].children.length;
+      SV.runAction('file.new');
+      await waitFor(() => doc().querySelector('.sui-dlg') && /not saved/.test(doc().querySelector('.sui-dlg').textContent));
+      expect(doc().getElementById('f-w')).toBe(null);
+      doc().querySelector('.sui-dlg .sui-x').click(); await closed();
+      expect(SV.state.doc.layers[0].children.length).toBe(n);
+      expect(SV.isDirty()).toBe(true);
+      SV.activeLayer().children.pop(); SV.commit('cleanup'); SV.markSaved(); // the later tests count the shapes
+    });
     it('keeps a dialog open when validation fails', async () => {
+      SV.markSaved();
       SV.runAction('file.new');
       await waitFor(() => doc().getElementById('f-w'));
       doc().getElementById('f-w').value = '0';
@@ -210,6 +222,7 @@
     });
     it('Open from Slop Drive… picks a file in the shared picker', async () => {
       const id = await W.SlopHub.put(svgDoc('#7a5cff'), { name: 'Picked.svg', from: 'test' });
+      SV.markSaved();
       SV.runAction('file.openDrive');
       const item = await waitFor(() => [...doc().querySelectorAll('.hub-item')].find((b) => b.textContent.includes('Picked.svg')));
       item.click(); await waitFor(() => SV.state.doc.name === 'Picked');

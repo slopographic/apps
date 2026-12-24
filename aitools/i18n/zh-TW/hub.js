@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'aitools.hub.from': '來源：{source} · 使用工具：{tools}',
   'aitools.hub.stored': '模型會以 IndexedDB 的形式儲存在此裝置上。清除網站資料即可全部移除。',
   'aitools.hub.no_storage': '此處無法使用儲存空間，因此無法保留已下載的模型。',
+  'aitools.hub.remove_title': '移除 {name}？',
   'aitools.hub.remove_q': '要從此裝置移除 {name} 嗎？您之後可以再次下載。',
   'aitools.hub.remove_failed': '無法移除 {name}：{error}',
   'aitools.tool.ocr_name': 'OCR',

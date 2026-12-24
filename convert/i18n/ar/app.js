@@ -13,6 +13,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'convert.app.what_h': 'ما الذي يحوّله',
   'convert.app.what_p1': 'الصور إلى PNG وJPG وWebP وBMP وICO، وإلى PDF. رسائل البريد الإلكتروني إلى HTML ونص وأرشيف ZIP للمرفقات. ملفات التقويم إلى CSV وJSON. وXML إلى JSON. وملفات ZIP تُفك ضغطها، وأي ملفات تُضغط. صفحات PDF إلى صور، ودمج PDF وتقسيمه. وCSV إلى JSON، وJSON إلى CSV، وCSV إلى Excel. وMarkdown إلى HTML، وHTML إلى نص، وترميز Base64 وURL، ونهايات الأسطر. ولكل محوّل صفحته الخاصة أيضًا.',
   'convert.app.what_p2': 'تعمل الدفعات: أفلِت أي عدد من الملفات. تُنزَّل الملفات المحوّلة واحدًا تلو الآخر، أو كملف zip واحد.',
+  'convert.frame.cancel': 'إلغاء',
+  'convert.frame.cancel_tip': 'إيقاف التحويل (تبقى الملفات التي تم تحويلها حتى الآن)',
   'convert.frame.convert_n': 'تحويل {n} ملفات',
   'convert.frame.convert_tip': 'تحويل الملفات (Enter)',
   'convert.frame.converted_n': 'تم التحويل ({n})',

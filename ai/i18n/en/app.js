@@ -61,6 +61,9 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ai.ws.open_tab_tip': 'Open this app in a new tab',
   'ai.ws.hide': 'Hide the workspace',
   'ai.ws.hide_tip': 'Hide the workspace (the apps stay open)',
+  'ai.ws.close_unsaved_title': 'Close {name}?',
+  'ai.ws.close_unsaved_body': '{name} has unsaved changes. Closing its tab here loses them.',
+  'ai.ws.close_anyway': 'Close anyway',
 
   'ai.launch.section': 'Open an app',
   'ai.launch.apps': 'Apps',

@@ -69,7 +69,7 @@ function toolCommands() {
   C2('brush-softer', 'brush_softer', ['Shift+['], () => brushStep(false, true), { when: hasBrush });
   for (let n = 0; n <= 9; n++) C2('opacity-' + n, 'tool_opacity', [String(n)], () => toolOpacity(n), { when: hasBrush, hidden: true }, { pct: n ? n * 10 : 100 });
   for (const [dir, dx, dy] of [['left', -1, 0], ['right', 1, 0], ['up', 0, -1], ['down', 0, 1]]) {
-    const A = 'Arrow' + dir[0].toUpperCase() + dir.slice(1), isMove = () => UI.tool === 'move' && !TRANSFORM.active;   // i18n-ignore: ids, class names, key names or text for agents
+    const A = 'Arrow' + dir[0].toUpperCase() + dir.slice(1), isMove = () => UI.tool === 'move' && !TRANSFORM.active && !inLayerList();   // i18n-ignore: ids, class names, key names or text for agents
     C2('nudge-' + dir, 'nudge_' + dir, [A], () => nudge(dx, dy), { when: isMove, repeat: true }, { n: 1 });
     C2('nudge-' + dir + '-10', 'nudge_' + dir, ['Shift+' + A], () => nudge(dx * 10, dy * 10), { when: isMove, repeat: true }, { n: 10 });
   }
@@ -85,8 +85,10 @@ function toolCommands() {
 // Space-to-pan and tool keys (Enter/Esc/Backspace in transforms, crop, lassos) win over shortcuts, as before.
 /** Keys pressed in an open menu (SlopUI or the menu bar) belong to the menu, not the tools. */
 function inMenu(e) { return !!(e.target.closest && e.target.closest('[role="menu"]')); }
+/** Focus is on a row of the Layers list or a menu-bar button, which take their own arrows and Space (ui/panels.js, ui/chrome.js). */
+const inLayerList = () => !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('ul.layers, #menubar'));
 function onEarlyKey(e) {
-  if (!CMD_ON || SlopUI.openDialogs || isTyping(e.target) || inMenu(e) || (window.SlopCmd && SlopCmd.isOpen)) return;
+  if (!CMD_ON || SlopUI.openDialogs || isTyping(e.target) || inMenu(e) || inLayerList() || (window.SlopCmd && SlopCmd.isOpen)) return;
   if (e.code === 'Space' && !e.ctrlKey && !e.metaKey) { if (!e.repeat) { V.space = true; V.el.classList.add('space'); } e.preventDefault(); e.stopImmediatePropagation(); return; }   // i18n-ignore: ids, class names, key names or text for agents
   const t = currentTool();
   if (t.onKey && t.onKey(e)) { e.preventDefault(); e.stopImmediatePropagation(); dirty(); return; }

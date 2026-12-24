@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'signature.msg.no_copy_html': 'De browser staat kopiëren niet toe: gebruik HTML downloaden.',
   'signature.msg.no_copy': 'De browser staat kopiëren niet toe: selecteer de handtekening hierboven en druk op Ctrl+C (⌘C op een Mac).',
   'signature.msg.cleared': 'Gewist. Typ je gegevens.',
+  'signature.msg.replaced': 'Je handtekening is vervangen',
   'signature.msg.seed': 'Startcode {seed}. Typ die startcode opnieuw in om dezelfde handtekening te krijgen.',
 });

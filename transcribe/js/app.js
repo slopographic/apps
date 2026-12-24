@@ -40,9 +40,31 @@ const engine = {
 };
 const q = createQueue({ engine, onChange: () => draw() });
 const current = () => (selected && q.get(selected)) || null;
+/** Transcripts only in this tab: read, and not downloaded, saved or copied since (a correction or a new reading after a
+ *  save counts as not kept). The page asks before they are cleared, removed or the page is left. */
+const kept = (x) => !!x.kept && x.kept.segments === x.segments && x.kept.text === x.text;
+const unkept = (list) => list.filter((x) => x.status === 'done' && !kept(x));
+const keep = (it) => { it.kept = { segments: it.segments, text: it.text }; guardSync(); };
+function guardSync() { if (window.SlopGuard) window.SlopGuard.setUnsaved('transcribe', unkept(q.items).length > 0); }
+async function letGo(list) {
+  if (!unkept(list).length) return true;
+  return !!(await window.SlopUI.confirm(t('transcribe.app.drop_q', 'Remove transcripts you have not saved?'),
+    t('transcribe.app.drop_body', 'They are only in this tab. Download them or save them to Slop Drive first to keep them.'), t('transcribe.app.drop_ok', 'Remove'), { danger: true }));
+}
+async function removeOne(id) {
+  const it = q.get(id);
+  if (!it || !(await letGo([it]))) return;
+  if (q.remove(id) && selected === id) selected = null;
+  draw();
+}
+async function clearAll() {
+  if (q.busy || !(await letGo(q.items))) return;
+  if (q.clear()) { selected = null; say(''); draw(); }
+}
 
 function draw() {
-  drawList(q, selected, { select, remove: (id) => { q.remove(id); if (selected === id) selected = null; draw(); } });
+  drawList(q, selected, { select, remove: removeOne });
+  guardSync();
   const it = current();
   if (document.activeElement !== $('trText')) $('trText').value = textFor(it, { times });
   drawTranscript(it, { times });
@@ -73,6 +95,7 @@ function add(files) {
 /** Reads every waiting file. opts (from the commands, ai-commands.js): a language and a model instead of the chosen ones. */
 async function run(opts) {
   const o = opts && !(opts instanceof Event) ? opts : {};
+  if (q.busy) { draw(); return; }   // the run going on reads a file put back in line (Transcribe again) too
   say('');
   await q.run({ language: o.language || models.choice.language, choose: (lang) => o.model || models.choice.chooseFor(lang), onStatus: say });
   const list = q.items, bad = list.filter((x) => x.status === 'error').length;
@@ -100,7 +123,9 @@ async function exportAs(format, then) {
   const it = current();
   if (!it || it.status !== 'done') return;
   const out = await fileOf(it, format, { times });
-  return then(out);
+  const r = await then(out);
+  if (r !== false) keep(it);
+  return r;
 }
 
 /** The File format list in the current language (the formats' English labels stay for the commands). */
@@ -130,21 +155,21 @@ function wire() {
   if (preset.format) $('trFormat').value = preset.format;
   $('trRun').addEventListener('click', () => run());
   $('trStop').addEventListener('click', () => { q.stop(); say(t('transcribe.app.stopping')); });
-  $('trClear').addEventListener('click', () => { if (q.clear()) { selected = null; say(''); draw(); } });
+  $('trClear').addEventListener('click', clearAll);
   $('trRecord').addEventListener('click', toggleRecord);
   $('trTimes').addEventListener('change', (e) => { times = e.target.checked; const it = current(); if (it && it.text == null) $('trText').value = textFor(it, { times }); draw(); });
-  $('trText').addEventListener('input', () => { const it = current(); if (it && it.status === 'done') { q.edit(it.id, $('trText').value); drawTranscript(it, { times }); } });
+  $('trText').addEventListener('input', () => { const it = current(); if (it && it.status === 'done') { q.edit(it.id, $('trText').value); drawTranscript(it, { times }); guardSync(); } });
   $('trRevert').addEventListener('click', () => { const it = current(); if (it) { q.edit(it.id, null); $('trText').value = textFor(it, { times }); draw(); } });
-  $('trCopy').addEventListener('click', async () => { const it = current(); if (!it) return; try { await navigator.clipboard.writeText(textOf(it, { times })); say(t('transcribe.app.copied')); } catch (e) { say(t('transcribe.app.copy_failed')); } });
+  $('trCopy').addEventListener('click', async () => { const it = current(); if (!it) return; try { await navigator.clipboard.writeText(textOf(it, { times })); keep(it); say(t('transcribe.app.copied')); } catch (e) { say(t('transcribe.app.copy_failed')); } });
   $('trDownload').addEventListener('click', () => exportAs($('trFormat').value, (o) => T.download(o.name, o.blob)));
-  $('trDrive').addEventListener('click', () => exportAs($('trFormat').value, async (o) => { const id = await T.toDrive(o.name, o.blob, 'transcribe'); say(id ? t('transcribe.app.saved', '', { name: o.name }) : t('transcribe.app.no_drive')); }));
-  $('trDocs').addEventListener('click', () => exportAs('docx', async (o) => { const id = await T.toDrive(o.name, o.blob, 'transcribe'); if (id) T.openDocs(id); else say(t('transcribe.app.no_drive')); }));
+  $('trDrive').addEventListener('click', () => exportAs($('trFormat').value, async (o) => { const id = await T.toDrive(o.name, o.blob, 'transcribe'); say(id ? t('transcribe.app.saved', '', { name: o.name }) : t('transcribe.app.no_drive')); return !!id; }));
+  $('trDocs').addEventListener('click', () => exportAs('docx', async (o) => { const id = await T.toDrive(o.name, o.blob, 'transcribe'); if (id) T.openDocs(id); else say(t('transcribe.app.no_drive')); return !!id; }));
   draw();
 }
 
 const models = wireChoice({ queue: q, run, draw: () => draw(), say, catalog: C, manager: window.SlopAIManager, ui: window.SlopUI, prefs: createPrefs('speech') });
 // engine is exposed so a test can stand in a fake Whisper (the real model is a download the tests do not make)
-window.SlopTranscribe = { queue: q, engine, add, run, select, presetOf, models, get selected() { return selected; } };
+window.SlopTranscribe = { queue: q, engine, add, run, select, presetOf, models, clear: clearAll, remove: removeOne, unsaved: () => unkept(q.items).length, get selected() { return selected; } };
 T.gate('speech', () => { $('trUi').hidden = false; if (window.SlopHub) window.SlopHub.register('transcribe'); window.SlopIntake.launch({ to: 'transcribe' }); });
 wire();
 // a language change: the format list, the record button, the model button, the list and the transcript pane

@@ -98,4 +98,10 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'docs.buf.select_first': 'Select some text to copy to the buffer',
   'docs.buf.copied': 'Copied to the buffer',
   'docs.buf.failed': 'Could not copy to the buffer',
+  'docs.sr.selected': '{n} characters selected',
+  'docs.sr.selected#one': '{n} character selected',
+  'docs.sr.space': 'space',
+  'docs.sr.blank': 'blank',
+  'docs.sr.mark_on': '{name} on',
+  'docs.sr.mark_off': '{name} off',
 });

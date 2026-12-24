@@ -240,6 +240,11 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ui.tabs.m_close_right': 'Zamknij karty po prawej',
   'ui.tabs.blank': '{n} kart nie miało zapisanej zawartości na tym urządzeniu, więc otwarto je puste.',
   'ui.tabs.blank#one': '{n} karta nie miała zapisanej zawartości na tym urządzeniu, więc otwarto ją pustą.',
+  'ui.tabs.what': 'otwarte karty',
+  'ui.tabs.save_failed': 'Otwartych kart nie udało się zachować na tym urządzeniu, więc po przeładowaniu najnowsze zmiany mogą nie wrócić.',
+  'ui.pwa.persist_granted': 'Zachowane przez przeglądarkę. Przeglądarka zgodziła się zachować Slop Drive, więc nie zostanie usunięte, by zwolnić miejsce. Wyczyszczenie danych tej strony nadal usunie Twoje pliki.',
+  'ui.pwa.persist_denied': 'Przeglądarka nie obiecała zachować Slop Drive. Może je jeszcze usunąć, gdy zabraknie miejsca. Dla bezpieczeństwa wyeksportuj kopię w Kopia i przywracanie.',
+  'ui.pwa.persist_unsupported': 'Ta przeglądarka nie może zagwarantować zachowania pamięci. Od czasu do czasu eksportuj kopię w Kopia i przywracanie.',
   'ui.tabs.blank#few': '{n} karty nie miały zapisanej zawartości na tym urządzeniu, więc otwarto je puste.',
   'ui.tabs.blank#many': '{n} kart nie miało zapisanej zawartości na tym urządzeniu, więc otwarto je puste.',
   // view modes (shared/viewmode/viewmode.js)

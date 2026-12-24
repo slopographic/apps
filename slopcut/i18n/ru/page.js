@@ -69,6 +69,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'slopedit.io.saved': 'Сохранено: {name}',
   'slopedit.io.saved_drive': 'Сохранено в Slop Drive: {name}',
   'slopedit.io.save_failed': 'Не удалось сохранить: {error}',
+  'slopedit.io.autosave_failed': 'Этот проект не сохраняется в этом браузере (хранилище заполнено или заблокировано). Сохраните его как файл проекта, чтобы не потерять.',
+  'slopedit.io.other_tab': 'SlopCut открыт в другой вкладке, которая хранит свой проект в этом браузере. То, что вы делаете здесь, не сохраняется: сохраните это как файл проекта.',
   'slopedit.io.recording': 'Запись в реальном времени · {at} / {of}',
   'slopedit.io.reel_failed': 'Не удалось открыть ролик: {error}',
   'slopedit.io.reel_two': 'Для ролика нужно минимум два фото; прочитано: {n}',

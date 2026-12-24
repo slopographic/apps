@@ -12,6 +12,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'convert.app.what_h': 'Das wird konvertiert',
   'convert.app.what_p1': 'Bilder in PNG, JPG, WebP, BMP und ICO sowie in PDF. E-Mails in HTML, Text und eine ZIP-Datei mit den Anhängen. Kalenderdateien in CSV und JSON. XML in JSON. ZIP-Dateien werden entpackt, beliebige Dateien gepackt. PDF-Seiten in Bilder, PDFs zusammenführen und teilen. CSV in JSON, JSON in CSV, CSV in Excel. Markdown in HTML, HTML in Text, Base64- und URL-Kodierung sowie Zeilenenden. Jeder Konverter hat außerdem eine eigene Seite.',
   'convert.app.what_p2': 'Stapelverarbeitung ist möglich: beliebig viele Dateien auf einmal ablegen. Die konvertierten Dateien werden einzeln oder als eine ZIP-Datei heruntergeladen.',
+  'convert.frame.cancel': 'Abbrechen',
+  'convert.frame.cancel_tip': 'Konvertierung beenden (die bisher fertigen Dateien bleiben erhalten)',
   'convert.frame.convert_n': '{n} Dateien konvertieren',
   'convert.frame.convert_tip': 'Dateien konvertieren (Enter)',
   'convert.frame.converted_n': 'Konvertiert ({n})',

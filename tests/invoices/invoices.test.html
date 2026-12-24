@@ -146,7 +146,15 @@
       expect(rows).toHaveLength(1);
       expect(rows[0].balance).toBe(2000);
       const due = NS.invoices.outstanding(must(await NS.invoices.list({})));
-      expect(due).toEqual([{ key: 'Acme Ltd\u0000USD', customerId: c.id, customerName: 'Acme Ltd', currency: 'USD', due: 2000, count: 1, overdue: 2000 }]);
+      expect(due).toEqual([{ key: `${c.id}\u0000USD`, customerId: c.id, customerName: 'Acme Ltd', currency: 'USD', due: 2000, count: 1, overdue: 2000 }]);
+    });
+    it('two customers with the same name owe on separate rows, each opening its own statement', () => {
+      const rows = [
+        { status: 'issued', customerId: 'c1', customerName: 'John Smith', currency: 'USD', balance: 1000, overdue: false },
+        { status: 'issued', customerId: 'c2', customerName: 'John Smith', currency: 'USD', balance: 2500, overdue: true },
+      ];
+      const due = NS.invoices.outstanding(rows);
+      expect(due.map((d) => [d.customerId, d.due, d.overdue])).toEqual([['c1', 1000, 0], ['c2', 2500, 2500]]);
     });
     it('an order can be invoiced from the orders data: the draft copies its lines and keeps the link', async () => {
       const c = await customer();

@@ -10,6 +10,7 @@
   <script src="../../upscale/js/core/models.js"></script>
   <script src="../../upscale/js/engine/engine.js"></script>
   <script src="../../upscale/js/engine/pipeline.js"></script>
+  <script src="../../upscale/js/app/io.js"></script>
   <script>
   const { describe, it, expect } = SlopTest;
   const PL = window.SlopUpscalePipeline, MD = window.SlopUpscaleModels;
@@ -104,6 +105,36 @@
         expect(r.bundled).toBe(m.bundled);
         expect(r.licence).toBe(m.licence);
       }
+    });
+  });
+
+  describe('Slop Upscale: transparency', () => {
+    /** A 100 × 100 logo: a red square on a transparent background. */
+    function logo() {
+      const c = document.createElement('canvas');
+      c.width = c.height = 100;
+      const x = c.getContext('2d'); x.fillStyle = '#e02020'; x.fillRect(30, 30, 40, 40);
+      return c;
+    }
+    const px = async (blob, x, y) => {
+      const b = await createImageBitmap(blob), c = document.createElement('canvas');
+      c.width = b.width; c.height = b.height;
+      const g = c.getContext('2d'); g.drawImage(b, 0, 0);
+      return [...g.getImageData(x, y, 1, 1).data];
+    };
+    it('a transparent PNG stays transparent at 2×, and its red edge does not darken (Lanczos)', async () => {
+      const out = await PL.run(logo(), { scale: 2, model: null, tile: 64, overlap: 8 });
+      const png = await window.SlopUpscale.io.encode(out, 'png');
+      expect((await px(png, 2, 2))[3]).toBe(0);
+      const edge = await px(png, 59, 100);   // just outside the square's left side: partly transparent
+      if (edge[3] > 20) expect(edge[0]).toBeGreaterThan(200);
+    });
+    it('JPEG output puts transparent areas on white, not black', async () => {
+      const jpg = await window.SlopUpscale.io.encode(logo(), 'jpeg', 0.92);
+      const corner = await px(jpg, 2, 2);
+      expect(corner[0]).toBeGreaterThan(245); expect(corner[1]).toBeGreaterThan(245); expect(corner[2]).toBeGreaterThan(245);
+      const mid = await px(jpg, 50, 50);
+      expect(mid[0]).toBeGreaterThan(200); expect(mid[1]).toBeLessThan(60);
     });
   });
 

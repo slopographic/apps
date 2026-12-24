@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'aitools.hub.from': 'Джерело: {source} · використовують: {tools}',
   'aitools.hub.stored': 'Моделі зберігаються на цьому пристрої в IndexedDB. Щоб видалити їх усі, очистьте дані сайту.',
   'aitools.hub.no_storage': 'Сховище тут недоступне, тож завантажені моделі не можна зберегти.',
+  'aitools.hub.remove_title': 'Вилучити {name}?',
   'aitools.hub.remove_q': 'Вилучити {name} з цього пристрою? Пізніше його можна буде завантажити знову.',
   'aitools.hub.remove_failed': 'Не вдалося вилучити {name}: {error}',
   'aitools.tool.ocr_name': 'OCR',

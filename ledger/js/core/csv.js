@@ -5,9 +5,11 @@
   const NS = (g.SlopLedger = g.SlopLedger || {});
   const U = NS.util;
 
-  /** One CSV cell: quoted when it holds a comma, quote or line break. */
+  /** One CSV cell: quoted when it holds a comma, quote or line break. Text a spreadsheet would run as a formula (= + - @,
+   *  a tab or a carriage return first: a bank line or an imported memo) starts with ' instead; a number such as -12.50 stays one. */
   function cell(v) {
-    const s = v === undefined || v === null ? '' : String(v);
+    let s = v === undefined || v === null ? '' : String(v);
+    if (/^[=+\-@\t\r]/.test(s) && !/^-?\d+(\.\d+)?$/.test(s)) s = "'" + s;
     return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   }
   const toCsv = (rows) => `${rows.map((r) => r.map(cell).join(',')).join('\r\n')}\r\n`;

@@ -21,4 +21,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'press.io.building_offline': '正在製作離線副本…',
   'press.io.offline_done': '已下載 {name}：從磁碟開啟即可離線使用',
   'press.io.offline_failed': '無法製作離線副本：{error}',
+  'press.io.replace_title': '捨棄未儲存的變更？',
+  'press.io.replace_body': '{name} 有尚未儲存到檔案或 Slop Drive 的變更。開啟另一份文件會將其取代，且無法透過復原找回。',
+  'press.io.replace_discard': '捨棄並開啟',
 });

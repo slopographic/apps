@@ -59,6 +59,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'code.toast.no_cmds': '命令尚未載入',
   'code.toast.start_failed': 'Slop Code 無法啟動：{error}',
   'code.toast.in_trash': '「{name}」已在垃圾桶中',
+  'code.toast.in_trash_unsaved': '「{name}」已在垃圾桶中。若要保留您的變更，請使用「另存新檔」',
   'code.toast.restored': '已還原您未儲存的變更',
   'code.toast.save_failed': '無法儲存：{error}',
   'code.toast.saved': '已儲存到 Slop Drive',

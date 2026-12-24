@@ -38,6 +38,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'photoslop.core.step_move_layer': '레이어 이동',
   'photoslop.core.no_layer_below': '아래쪽에 병합할 레이어가 없습니다',
   'photoslop.core.show_before_merge': '병합하기 전에 레이어를 표시하세요',
+  'photoslop.core.show_below_before_merge': '병합하기 전에 아래 레이어를 표시하세요',
+  'photoslop.core.show_hidden_before_merge': '병합하기 전에 숨겨진 레이어를 표시하세요',
   'photoslop.core.step_merge_down': '아래 레이어와 병합',
   'photoslop.core.step_merge_visible': '보이는 레이어 병합',
   'photoslop.core.step_flatten': '이미지 평면화',

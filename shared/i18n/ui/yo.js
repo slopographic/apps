@@ -220,6 +220,11 @@ window.SlopI18n && window.SlopI18n.add('yo', {
   'ui.tabs.m_close_others': 'Pa àwọn taabu míràn',
   'ui.tabs.m_close_right': 'Pa àwọn taabu ní apa ọ̀tún',
   'ui.tabs.blank': 'Táàbù {n} kò ní àkóónú tí a fi pamọ́ lórí ẹ̀rọ yìí, nítorí náà wọ́n ṣí ní òfìfo.',
+  'ui.tabs.what': 'àwọn taabu rẹ tí o ṣí',
+  'ui.tabs.save_failed': 'A kò lè fi àwọn taabu rẹ tí o ṣí pamọ́ sórí ẹ̀rọ yìí, nítorí náà àtúnṣe lè má mú àwọn àyípadà tuntun padà wá.',
+  'ui.pwa.persist_granted': 'Aṣàwákiri ló ń pamọ́. Ó ti gbà láti pa Slop Drive mọ́, nítorí náà a kò ní pa á rẹ́ láti gba àyè. Píparẹ́ àwọn dátà ojúlé yìí yóò tún pa àwọn fáìlì rẹ rẹ́.',
+  'ui.pwa.persist_denied': 'Aṣàwákiri kò ṣe ìlérí láti pa Slop Drive mọ́. Ó lè pa á rẹ́ nígbà tí àyè bá tán. Fún ààbò, kó ẹ̀dà jáde pẹ̀lú Ẹ̀dà ìpamọ́ àti ìmúbọ̀sípò.',
+  'ui.pwa.persist_unsupported': 'Aṣàwákiri yìí kò lè ṣe ìlérí pé yóò pa ìpamọ́ mọ́. Kó ẹ̀dà jáde pẹ̀lú Ẹ̀dà ìpamọ́ àti ìmúbọ̀sípò nígbà tí ó bá yẹ.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Kíkún',
   'ui.viewmode.focus': 'Àfojúsùn',

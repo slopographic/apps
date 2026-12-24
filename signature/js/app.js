@@ -50,15 +50,21 @@
     const page = `<!doctype html>\n<html><head><meta charset="utf-8"><title>${M.esc(s.name || 'Signature')}</title></head><body>\n${current.html}\n</body></html>\n`;
     UI.download(new Blob([page], { type: 'text/html' }), `${name}-signature.html`);
   }
-  function reset() { F.fill(M.blank()); render(); say(tr('signature.msg.cleared')); }
-  function example() { F.fill(M.sample()); render(); say(''); }
+  /** Fills the form with next. When that replaces details of the person's own (not the blank form), a toast offers Undo. */
+  function replace(next) {
+    const prev = F.read(), filled = M.FIELDS.some((f) => String(prev[f.key] || '').trim());
+    F.fill(next); render();
+    if (filled && JSON.stringify(F.read()) !== JSON.stringify(prev) && g.SlopUndo) g.SlopUndo.toast(tr('signature.msg.replaced'), () => { F.fill(prev); render(); say(''); });
+  }
+  function reset() { replace(M.blank()); say(tr('signature.msg.cleared')); }
+  function example() { replace(M.sample()); say(''); }
   /** A random signature from a seed (a new one when none is given), with its logo drawn. Resolves the sample. */
   async function random(seed, locale) {
     const r = NS.sample.make(seed == null || seed === '' ? g.SlopSample.newSeed() : seed, locale || $('sgSeedLang').value);
     $('sgSeed').value = r.seed;
     let st = r.state;
     if (r.logo) { try { st = Object.assign({}, st, { image: await NS.logo.png(Object.assign({ colour: st.accent }, r.logo)) }); } catch (e) { /* no canvas: the signature without a logo */ } }
-    F.fill(st); render();
+    replace(st);
     say(tr('signature.msg.seed', { seed: String(r.seed) }));
     return r;
   }

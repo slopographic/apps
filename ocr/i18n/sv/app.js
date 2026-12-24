@@ -47,6 +47,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ocr.app.again_q': 'Vill du läsa texten igen?',
   'ocr.app.again_body': 'Den nya texten ersätter texten på alla sidor, och dina rättelser går förlorade.',
   'ocr.app.again': 'Läs igen',
+  'ocr.app.clear_q': 'Vill du rensa alla sidor och deras text?',
+  'ocr.app.clear_body': 'Sidorna och texten som lästes från dem, med dina rättelser, tas bort.',
   'ocr.app.making_pdf': 'Skapar den sökbara PDF:en…',
   'ocr.app.pdf_saved': 'Sökbar PDF sparad. Dess textlager är osynligt; det finns där för sökning och kopiering.',
   'ocr.app.pdf_failed': 'Den sökbara PDF:en kunde inte skapas: {error}',

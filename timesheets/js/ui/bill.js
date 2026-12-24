@@ -1,6 +1,7 @@
 // Slop Timesheets billing: choose a customer, tick the open billable time to bill (all of it at first), set the tax rate,
 // and make a draft invoice (SlopData.timesheets.toInvoice: one line per entry, due after the payment terms). The invoice is
-// checked and issued in Slop Invoices. Time in another currency than the first ticked one waits for its own invoice.
+// checked and issued in Slop Invoices. An invoice is in one currency: only the time in the company's currency (or in the
+// first entry's) is ticked at first, and ticked time in two currencies has no total and no invoice until one is unticked.
 (function (g) {
   'use strict';
   const S = g.SlopData, B = g.SlopBiz, UI = g.SlopUI, h = g.SlopBiz.h;
@@ -22,6 +23,8 @@
 
   function paintTotal() {
     const list = ticked();
+    const curs = [...new Set(list.map((x) => x.currency))];
+    if (curs.length > 1) { $('bTotal').textContent = t('timesheets.bi.mixed', { currencies: curs.join(', ') }); $('bMake').disabled = true; return; }
     const cur = list[0] ? list[0].currency : settings.currency;
     const net = list.reduce((s, x) => s + x.amount, 0), tax = S.money.taxOn(net, bp() ?? 0);
     $('bTotal').textContent = list.length ? t('timesheets.bi.total', { n: list.length, time: NS.core.hm(list.reduce((s, x) => s + x.minutes, 0)), amount: B.money(net + tax, cur, settings.locale) }) + (tax ? ' ' + t('timesheets.bi.with_tax', { tax: B.money(tax, cur, settings.locale) }) : '') : t('timesheets.bi.none');
@@ -31,8 +34,9 @@
   function paintRows() {
     const cid = $('bCustomer').value;
     const mine = open.filter((x) => x.customerId === cid).sort((a, b) => (a.date < b.date ? -1 : 1));
+    const first = mine.some((x) => x.currency === settings.currency) ? settings.currency : mine.length ? mine[0].currency : '';
     $('bRows').replaceChildren(...mine.map((x) => h('label', { class: 'bill-row' },
-      h('input', { type: 'checkbox', value: x.id, checked: true, onchange: paintTotal }),
+      h('input', { type: 'checkbox', value: x.id, checked: x.currency === first, onchange: paintTotal }),
       h('span', { class: 'bill-what' }, h('b', { text: x.description }), h('span', { class: 'sub', text: [x.date, x.project].filter(Boolean).join(' · ') })),
       h('span', { class: 'num', text: `${NS.core.hm(x.minutes)} h` }), h('span', { class: 'num', text: B.money(x.amount, x.currency, settings.locale) }))));
     $('bEmpty').hidden = mine.length > 0;

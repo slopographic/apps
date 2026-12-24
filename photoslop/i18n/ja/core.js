@@ -38,6 +38,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'photoslop.core.step_move_layer': 'レイヤーを移動',
   'photoslop.core.no_layer_below': '結合先となる下のレイヤーがありません',
   'photoslop.core.show_before_merge': '結合する前にレイヤーを表示してください',
+  'photoslop.core.show_below_before_merge': '結合する前に下のレイヤーを表示してください',
+  'photoslop.core.show_hidden_before_merge': '結合する前に非表示のレイヤーを表示してください',
   'photoslop.core.step_merge_down': '下のレイヤーと結合',
   'photoslop.core.step_merge_visible': '表示中のレイヤーを結合',
   'photoslop.core.step_flatten': '画像を統合',

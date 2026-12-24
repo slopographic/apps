@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'hex.app.empty_file': '{name} は空です',
   'hex.app.drive_title': 'Slop Hex で開く',
   'hex.app.saved': '{name} を Slop Drive に保存しました',
+  'hex.app.save_failed': 'Slop Drive に保存できませんでした: {error}',
   'hex.app.downloaded': '{name} をダウンロードしました',
   'hex.app.select_first': '先にバイトを選択してください',
   'hex.app.copy_max': 'コピーするには 1 MB 以下を選択してください',

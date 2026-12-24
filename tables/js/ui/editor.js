@@ -56,13 +56,19 @@ function setText(text, from) {
   if (from !== fx) fx.value = text;
 }
 
+/** A formula's syntax error in the chosen language (its code in tables.formula.*), else the engine's English message. */
+function formulaError(err) {
+  const key = 'tables.formula.' + err.code, I = globalThis.SlopI18n;
+  return err.code && I && I.has(key) ? t(key, err.vars) : err.message;
+}
+
 /** Commit the edit, optionally moving the active cell by (dr, dc) afterwards. False if the entry was refused. */
 export function commitEdit(dr = 0, dc = 0) {
   const e = S.edit;
   if (!e) return true;
   if (e.text !== e.orig) {
     try { transact(() => S.wb.input(sheet(), e.r, e.c, e.text)); }
-    catch (err) { toast(err.message ? ('pos' in err ? t('tables.toast.bad_formula', { error: err.message }) : err.message) : t('tables.toast.invalid_entry')); (e.from === 'bar' ? $('fx') : els().editor).focus(); return false; }
+    catch (err) { toast(err.message ? ('pos' in err ? t('tables.toast.bad_formula', { error: formulaError(err) }) : err.message) : t('tables.toast.invalid_entry')); (e.from === 'bar' ? $('fx') : els().editor).focus(); return false; }
   }
   S.edit = null;
   if (dr || dc) moveTo(e.r + dr, e.c + dc);

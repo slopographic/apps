@@ -78,6 +78,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
 
   'eml.err.already_open': 'är redan öppen',
   'eml.err.no_messages': 'innehåller inga meddelanden',
+  'eml.app.reading': 'Läser meddelande {n} av {total}…',
   'eml.err.unreadable': 'kunde inte läsas',
   'eml.err.unknown': 'okänt fel',
   'eml.err.start': 'Slop EML kunde inte starta: {error}',

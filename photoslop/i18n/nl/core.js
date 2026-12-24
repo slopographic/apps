@@ -39,6 +39,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'photoslop.core.step_move_layer': 'Laag verplaatsen',
   'photoslop.core.no_layer_below': 'Er is geen laag onder om mee samen te voegen',
   'photoslop.core.show_before_merge': 'Toon de laag voordat je hem samenvoegt',
+  'photoslop.core.show_below_before_merge': 'Toon de laag eronder voordat je hem samenvoegt',
+  'photoslop.core.show_hidden_before_merge': 'Toon de verborgen lagen voordat je ze samenvoegt',
   'photoslop.core.step_merge_down': 'Naar beneden samenvoegen',
   'photoslop.core.step_merge_visible': 'Zichtbare lagen samenvoegen',
   'photoslop.core.step_flatten': 'Afbeelding reduceren',

@@ -158,6 +158,32 @@ test('.ics import reports what it simplified and reads floating times in the fal
   assert.equal(r.total, 2);
 });
 
+test('.ics import leaves out cancelled events, reads Outlook zone names, and says what it does not keep', () => {
+  const text = [
+    'BEGIN:VCALENDAR',
+    'BEGIN:VEVENT', 'UID:w1', 'SUMMARY:Weekly', 'DTSTART;TZID=Europe/Paris:20260105T090000', 'DTEND;TZID=Europe/Paris:20260105T100000',
+    'RRULE:FREQ=WEEKLY', 'EXDATE;TZID=Europe/Paris:20260112T090000', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:w1', 'SUMMARY:Weekly', 'RECURRENCE-ID;TZID=Europe/Paris:20260119T090000', 'DTSTART;TZID=Europe/Paris:20260119T130000',
+    'DTEND;TZID=Europe/Paris:20260119T140000', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:o1', 'SUMMARY:Outlook', 'DTSTART;TZID=Pacific Standard Time:20260105T090000', 'DTEND;TZID=Pacific Standard Time:20260105T100000', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:o2', 'SUMMARY:Odd zone', 'DTSTART;TZID=Somewhere/Else:20260105T090000', 'DTEND;TZID=Somewhere/Else:20260105T100000', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:c1', 'SUMMARY:Off', 'STATUS:CANCELLED', 'DTSTART:20260106T090000Z', 'DTEND:20260106T100000Z', 'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+  const r = I.parse(text, { fallbackZone: 'Asia/Tokyo' });
+  same(r.events.map((e) => e.title), ['Weekly', 'Weekly', 'Outlook', 'Odd zone']);
+  const outlook = r.events[2];
+  assert.equal(outlook.tz, 'America/Los_Angeles');
+  assert.equal(outlook.start, ms(2026, 1, 5, 9, 0, 'America/Los_Angeles'));
+  assert.equal(r.events[3].tz, 'Asia/Tokyo');
+  const said = r.warnings.map((w) => `${w.title}: ${w.message}`);
+  assert.ok(said.includes('Weekly: days taken out of the repeat are not kept, so the event shows on them too'), said.join('\n'));
+  assert.ok(said.some((m) => m.startsWith('Weekly: a change to one day of a repeating event')), said.join('\n'));
+  assert.ok(said.includes('Odd zone: time zone Somewhere/Else is not known, so its times are read in Asia/Tokyo'), said.join('\n'));
+  assert.ok(said.includes('Off: cancelled, so it was left out'), said.join('\n'));
+  assert.equal(r.total, 5);
+});
+
 test('.ics import reads a UTC DTSTART with an alarm as minutes before', () => {
   const text = 'BEGIN:VEVENT\r\nUID:z\r\nSUMMARY:Ping\r\nDTSTART:20261001T120000Z\r\nDTEND:20261001T130000Z\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nTRIGGER:-PT1H\r\nEND:VALARM\r\nEND:VEVENT\r\n';
   const e = I.parse(text, { fallbackZone: PARIS }).events[0];

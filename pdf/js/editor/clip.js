@@ -1,6 +1,7 @@
 /* Slop PDF — copy, cut and paste of what is selected in the page view: annotations (text boxes, pictures, signatures, shapes;
    a group of them, multi-sel.js), a block of the page's own text (select-edit.js: copied as an editable paragraph frame in its
-   own font, size and colour, para-model.js) and a picture or placed artwork of the page (obj-mode.js: copied as a picture).
+   own font, size and colour, para-model.js) and a picture or placed artwork of the page (obj-mode.js: copied as a picture);
+   a group with the page's own content (multi-content.js) takes each of those as one would alone.
    Paste is "paste in place": on another page the copy lands at the same position; on its own page (and on each further paste
    to one page) a little lower and to the right, so copies never stack unseen. Paste on all pages / on pages… (a range) puts
    one copy on each page at that position (logos, stamps). The clipboard is kept across open documents (pictures carry
@@ -25,14 +26,24 @@
       return base ? [JSON.parse(JSON.stringify(base))] : [];
     }
     var o = O.live() && O.selected();
-    if (o) {
-      var png = await O.png(p, o), bytes = new Uint8Array(await png.blob.arrayBuffer()), r = O.rect(p, o);
-      var asset = E.addAsset({ mime: 'image/png', url: U.bytesToDataURL(bytes, 'image/png'), w: Math.round(r.w * 2), h: Math.round(r.h * 2), name: png.name });
-      return [{ id: U.uid('a'), type: 'image', asset: asset.id, opacity: 1, rot: 0, cx: r.x + r.w / 2, cy: r.y + r.h / 2, w: r.w, h: r.h }];
+    if (o) return [await picture(p, o)];
+    var list = S.selectedIds().map(function (id) { return JSON.parse(JSON.stringify(S.findAnnot(id))); }).filter(Boolean);
+    // the page's own content in the group (multi-content.js): a picture of each object, an editable frame of each block
+    var C = S.multi;
+    if (C && C.count()) {
+      var objs = C.objs.slice(), blocks = C.blocks.slice(), all = O.list(p) || [];
+      for (var i = 0; i < objs.length; i++) { var ob = all.filter(function (x) { return x.id === objs[i]; })[0]; if (ob) list.push(await picture(p, ob)); }
+      for (var k = 0; k < blocks.length; k++) list.push(JSON.parse(JSON.stringify((await P.fromBlocks(p, [blocks[k]], { to: null, paper: [] })).annot)));
     }
-    return S.selectedIds().map(function (id) { return JSON.parse(JSON.stringify(S.findAnnot(id))); }).filter(Boolean);
+    return list;
   }
-  Ed.canCopy = function () { return !!(Ed.page() && ((P.sel && P.sel.pid === Ed.pid) || (O.live() && O.selected()) || S.selectedIds().length)); };
+  /** A page object o of page p as a picture annotation in its place. */
+  async function picture(p, o) {
+    var png = await O.png(p, o), bytes = new Uint8Array(await png.blob.arrayBuffer()), r = O.rect(p, o);
+    var asset = E.addAsset({ mime: 'image/png', url: U.bytesToDataURL(bytes, 'image/png'), w: Math.round(r.w * 2), h: Math.round(r.h * 2), name: png.name });
+    return { id: U.uid('a'), type: 'image', asset: asset.id, opacity: 1, rot: 0, cx: r.x + r.w / 2, cy: r.y + r.h / 2, w: r.w, h: r.h };
+  }
+  Ed.canCopy = function () { return !!(Ed.page() && ((P.sel && P.sel.pid === Ed.pid) || (O.live() && O.selected()) || S.selectedIds().length || (S.multi && S.multi.count()))); };
   /** Copies the selection: resolves the number of things copied. */
   Ed.copy = async function () {
     var list = await taken(); if (!list.length) return 0;
@@ -108,6 +119,7 @@
   Ed.duplicateSelected = async function () {
     if (P.sel && P.sel.pid === Ed.pid) { var keep = clip; await Ed.copy(); Ed.paste(); clip = keep; return; }
     if (O.live() && O.selected()) return O.act.duplicate();
+    if (S.multi && S.multi.count()) { var kept = clip; await Ed.copy(); Ed.paste(); clip = kept; return; } // the page's content too
     return dup.apply(this, arguments);
   };
 

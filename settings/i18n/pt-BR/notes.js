@@ -29,6 +29,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'settings.updates.release': 'Este navegador tem a versão {version}.',
   'settings.updates.no_copy': 'Ainda não há cópia offline: as páginas são carregadas pela rede.',
   'settings.updates.loading': 'Carregando a versão mais recente…',
+  'settings.updates.offline': 'Você está offline: nada foi alterado. Tente novamente quando estiver conectado.',
   'settings.folder.needs_chromium': 'As pastas exigem Chrome ou Edge. O Slopographic mantém os seus arquivos neste navegador, e nada é gravado no seu computador.',
   'settings.folder.none': 'Nenhuma pasta está conectada.',
   'settings.folder.connect': 'Conectar pasta…',

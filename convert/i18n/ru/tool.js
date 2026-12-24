@@ -49,6 +49,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'convert.row.with': 'С {name}',
   'convert.tool.choose_format': 'Выберите формат для результата',
   'convert.tool.clear': 'Очистить',
+  'convert.tool.clear_q': 'Очистить файлы и их результаты?',
+  'convert.tool.clear_body': 'Также удалятся преобразованные файлы, которые не были скачаны, а текущее преобразование остановится.',
   'convert.tool.convert': 'Преобразовать',
   'convert.tool.converted': 'Преобразовано',
   'convert.tool.converted_files': 'Преобразованные файлы',

@@ -226,6 +226,11 @@ window.SlopI18n && window.SlopI18n.add('zu', {
   'ui.tabs.m_close_right': 'Vala amathebhu angakwesokudla',
   'ui.tabs.blank': 'Amathebhu angu-{n} ayengenakho okulondoloziwe kule divayisi, ngakho avuleke engenalutho.',
   'ui.tabs.blank#one': 'Ithebhu engu-{n} yayingenakho okulondoloziwe kule divayisi, ngakho ivuleke ingenalutho.',
+  'ui.tabs.what': 'amathebhu akho avulekile',
+  'ui.tabs.save_failed': 'Amathebhu akho avulekile angakwazi ukulondolozwa kule divayisi, ngakho ukulayisha kabusha kungase kungabuyiseli izinguquko zakamuva.',
+  'ui.pwa.persist_granted': 'Ilondolozwe isiphequluli. Sesivumile ukugcina i-Slop Drive, ngakho ngeke isulwe ukukhulula isikhala. Ukusula idatha yalesi siza kuzosusa namafayela akho.',
+  'ui.pwa.persist_denied': 'Isiphequluli asikaze sithembise ukugcina i-Slop Drive. Singayisula uma isikhala siphelelwa. Ukuze uphephe, thumela ikopi nge-Backup & restore.',
+  'ui.pwa.persist_unsupported': 'Lesi siphequluli asikwazi ukuthembisa ukugcina isitoreji. Thumela ikopi nge-Backup & restore njalo ngesikhathi.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Kugcwele',
   'ui.viewmode.focus': 'Ukugxila',

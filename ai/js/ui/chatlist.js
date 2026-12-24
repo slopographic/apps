@@ -63,8 +63,11 @@
   AI.deleteConv = async function (c) {
     c = c || panel.conv; if (!c) return;
     if (!(await window.SlopUI.confirm(AI.t('ai.chat.delete_q'), AI.t('ai.chat.delete_body', { title: c.title }), AI.t('ui.delete'), { danger: true }))) return;
+    const open = panel.conv && panel.conv.id === c.id;
+    c.deleted = true;
+    if (open) panel.conv.deleted = true;   // a reply still streaming into it must not save it back (ui/chat.js generate)
     await AI.db.remove(c.id);
-    if (panel.conv && panel.conv.id === c.id) AI.newChat(); else refresh();
+    if (open) AI.newChat(); else refresh();
   };
   AI.exportItems = function (c) {
     const get = () => c || panel.conv;

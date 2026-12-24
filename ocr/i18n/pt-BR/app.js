@@ -46,6 +46,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'ocr.app.again_q': 'Ler o texto de novo?',
   'ocr.app.again_body': 'O novo texto substitui o texto de todas as páginas, e as correções que você fez são perdidas.',
   'ocr.app.again': 'Ler de novo',
+  'ocr.app.clear_q': 'Limpar todas as páginas e o texto delas?',
+  'ocr.app.clear_body': 'As páginas e o texto lido delas, com as correções que você fez, serão removidos.',
   'ocr.app.making_pdf': 'Criando o PDF pesquisável…',
   'ocr.app.pdf_saved': 'PDF pesquisável salvo. A camada de texto é invisível; ela existe para pesquisar e copiar.',
   'ocr.app.pdf_failed': 'Não foi possível criar o PDF pesquisável: {error}',

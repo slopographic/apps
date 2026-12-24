@@ -102,9 +102,14 @@
     }).then(function () { btn.disabled = !(C && C.state().rates); });
   }
 
+  /** Merges into the settings record as stored now (not this page's copy), so the Defaults section's saves are kept. */
   function saveSetting(patch) {
     if (!settings) return;
-    D.store.put('settings', Object.assign({}, settings, patch)).then(function (r) {
+    D.store.transact(function (tx) {
+      return tx.get('settings', 'main').then(function (c) {
+        return c.ok ? tx.put('settings', Object.assign({}, c.value || settings, patch)) : c;
+      });
+    }).then(function (r) {
       if (r.ok) settings = r.value; else Say.text(status, r.message);
       syncSwitch();
     });
@@ -153,6 +158,15 @@
   }
 
   start().catch(function () { Say.key(status, 'settings.rates.unreadable'); });
+  // a save from another section, another tab or a loaded folder config: keep this copy current
+  D.store.subscribe(function (e) {
+    if (!e.changes.some(function (c) { return c.collection === 'settings'; })) return;
+    D.store.get('settings', 'main').then(function (r) {
+      if (!r.ok || !r.value) return;
+      settings = r.value;   // only "Update on open" follows: the status line keeps what it says
+      openSw.checked = !!settings.ratesUpdateOnOpen;
+    });
+  });
   I.on(function () { renderTable(); });   // the empty row's words (the status lines follow by their data-i18n mark)
   window.SlopRates = { sync: syncSwitch, refresh: renderTable };
 })();

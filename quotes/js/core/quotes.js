@@ -5,6 +5,7 @@
   const S = g.SlopData;
   const NS = (g.SlopQuotes = g.SlopQuotes || {});
   const { ok, fail } = S.result;
+  const tr = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
 
   /** Quotes with a status filter ('expired' = open and past their valid-until date) and a search over number, customer
    *  and notes. Each row has customerName and expired. Newest number first. */
@@ -12,12 +13,13 @@
     return S.store.readAll(async (tx) => {
       const o = await tx.list('quotes');
       if (!o.ok) return o;
-      const c = await tx.list('customers');
+      const c = await tx.list('customers', { includeDeleted: true });
       if (!c.ok) return c;
-      const names = new Map(c.value.map((x) => [x.id, x.name]));
+      // a deleted customer still names its documents, marked as deleted
+      const names = new Map(c.value.map((x) => [x.id, x.deletedAt ? tr('biz.li.deleted_party', { name: x.name }) : x.name]));
       const day = S.ledger.today(), q = String(search).trim().toLowerCase();
       const rows = o.value
-        .map((r) => ({ ...r, customerName: names.get(r.customerId) || '(no customer)', expired: S.quotes.isExpired(r, day) }))
+        .map((r) => ({ ...r, customerName: names.get(r.customerId) || tr('biz.pr.no_customer'), expired: S.quotes.isExpired(r, day) }))
         .filter((r) => status === 'all' || (status === 'expired' ? r.expired : r.status === status))
         .filter((r) => !q || [r.number, r.customerName, r.notes].some((t) => String(t || '').toLowerCase().includes(q)))
         .sort((a, b) => String(b.number).localeCompare(String(a.number)));

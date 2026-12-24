@@ -86,7 +86,7 @@
     }, { once: true });
   }
 
-  /** Opens the dialog. o: { title, html? | blob? | pdfUrl?, pages?, paper?, orientation? }. Returns the SlopUI dialog or null. */
+  /** Opens the dialog. o: { title, html? | blob? | pdfUrl?, pages?, paper?, orientation?, margin?, scale? }. Returns the SlopUI dialog or null. */
   function open(o = {}) {
     if (!window.SlopUI || dialogOpen) return null;
     const job = { title: String(o.title || document.title || say('menu.print')), root: o.root || rootAttrs(), css: '' };
@@ -98,12 +98,13 @@
     else { toast(say('ui.print.nothing')); return null; }
     const isPdf = job.html === undefined;
     const U = window.SlopUI, el = U.el;
-    const init = { paper: PAPERS[o.paper] ? o.paper : 'A4', orientation: o.orientation === 'landscape' ? 'landscape' : 'portrait', pages: String(o.pages || '').trim() };
+    const init = { paper: PAPERS[o.paper] ? o.paper : 'A4', orientation: o.orientation === 'landscape' ? 'landscape' : 'portrait',
+      margin: Object.prototype.hasOwnProperty.call(MARGIN_MM, o.margin) ? o.margin : 'normal', scale: o.scale === '100' ? '100' : 'fit', pages: String(o.pages || '').trim() };
 
     const paper = U.select(Object.keys(PAPERS).map((k) => [k, k]), init.paper);
     const orient = U.select([['portrait', say('ui.print.portrait')], ['landscape', say('ui.print.landscape')]], init.orientation);
-    const margin = U.select([['normal', say('ui.print.normal')], ['narrow', say('ui.print.narrow')], ['none', say('ui.none')]], 'normal');
-    const scale = U.select([['fit', say('ui.print.fit')], ['100', say('ui.print.actual')]], 'fit');
+    const margin = U.select([['normal', say('ui.print.normal')], ['narrow', say('ui.print.narrow')], ['none', say('ui.none')]], init.margin);
+    const scale = U.select([['fit', say('ui.print.fit')], ['100', say('ui.print.actual')]], init.scale);
     const pagesIn = el('input', { class: 'sui-input', type: 'text', placeholder: say('ui.print.pages_hint'), value: init.pages, 'aria-label': say('ui.print.range'), autocomplete: 'off', spellcheck: 'false' });
     const copiesIn = U.number(1, 1, 99);
     const help = el('p', { class: 'sui-p sp-help', role: 'status' });

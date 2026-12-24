@@ -85,6 +85,15 @@
       await waitFor(() => W.innerWidth === 390);
       expect(D.documentElement.scrollWidth <= 391).toBe(true);
     });
+    it('a deleted customer still owes on its own row, marked deleted, and its statement still opens', async () => {
+      expect((await S().store.remove('customers', c.id)).ok).toBe(true);
+      W.SlopInvoices.app.go('list');
+      await waitFor(() => D.querySelectorAll('#iOutstanding .sl-row').length === 1 && D.querySelector('#iOutstanding .sl-row').textContent.includes('Ada Ltd (deleted)'), { timeout: 8000 });
+      D.querySelector('#iOutstanding .sl-row').click();
+      await waitFor(() => W.location.hash === `#s/${c.id}` && !$('view-statement').hidden && D.querySelector('.statement'));
+      expect(D.querySelector('.st-to').textContent).toContain('Ada Ltd');
+      expect(D.querySelector('.st-total').textContent).toBe('Balance owed$110.00');
+    });
   });
   run();
   </script>

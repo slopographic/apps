@@ -7,6 +7,7 @@
   const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
   let photo = null;          // { blob, name, driveId } for the picture on the page
   let suggestions = [];
+  let job = 0;               // the running suggestion's number: a new photo bumps it, and the old result is dropped
 
   /** Suggestions as toggle buttons: a tap adds the tag to the text box, or removes it. */
   function renderSuggestions() {
@@ -24,6 +25,7 @@
   }
   function showPhoto(blob, name, driveId, text) {
     photo = { blob, name, driveId };
+    job++;
     const img = $('pic');
     if (img.src && img.src.startsWith('blob:')) URL.revokeObjectURL(img.src);
     img.src = URL.createObjectURL(blob); img.hidden = false;
@@ -33,16 +35,18 @@
   }
   async function suggest() {
     if (!photo) return;
+    const my = ++job, src = photo, mine = () => my === job;
     $('run').disabled = true; $('msg').textContent = t('aitools.tags.reading');
     try {
       await T.ensure('mobilenetv3-l100', (s) => ($('msg').textContent = s));
-      const img = await T.image(photo.blob);
+      const img = await T.image(src.blob);
       const r = await T.call('classify', { bitmap: img.bitmap, w: img.w, h: img.h }, { transfer: [img.bitmap] });
+      if (!mine()) return;   // another photo came in meanwhile: these tags are not its
       suggestions = r.tags.filter((tag) => tag.p >= 0.02);
       renderSuggestions();
       $('msg').textContent = suggestions.length ? t('aitools.tags.tap') : t('aitools.tags.none');
-    } catch (e) { $('msg').textContent = t('aitools.tags.failed', { error: e.message }); }
-    finally { $('run').disabled = false; }
+    } catch (e) { if (mine()) $('msg').textContent = t('aitools.tags.failed', { error: e.message }); }
+    finally { if (mine()) $('run').disabled = false; }
   }
   /** Saves the tags: onto the Drive record of a picked photo, or a new Drive record for an upload. */
   async function save() {

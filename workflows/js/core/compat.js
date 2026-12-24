@@ -4,12 +4,23 @@
  *     → [{ ok, op, in: [kinds] | null, out: [kinds] | null, message }] one per step; null kinds = any (a step that takes
  *       any file and keeps it, Rename, before anything fixes the kind)
  *   firstProblem(result) → { index, message } | null
- *   kindsLabel(kinds) → 'PNG, JPG'  */
+ *   kindsLabel(kinds) → 'PNG, JPG'
+ *   localPictures(op, options) → n   drops a picture option (Watermark's logo) that is not a data: picture, so a shared
+ *                                 link or file cannot make the page load from another site; n: how many were dropped  */
 import { TAG } from '../../../convert/js/core/chain.js';
 import { tr } from './text.js';
 
 export const kindsLabel = (kinds) => (kinds && kinds.length ? kinds.map(TAG).join(', ') : tr('workflows.step.any', 'any file'));
 const uniq = (list) => [...new Set(list)];
+const LOCAL_PICTURE = /^data:image\/(png|jpeg|webp|gif|svg\+xml);base64,/i;
+
+/** Keeps a step's pictures on this device: an image option holds a data: picture or nothing. Changes options in place. */
+export function localPictures(op, options) {
+  let n = 0;
+  if (!op || !options) return n;
+  for (const o of op.options) if (o.type === 'image' && options[o.key] && !LOCAL_PICTURE.test(String(options[o.key]))) { delete options[o.key]; n++; }
+  return n;
+}
 
 /** The kinds a workflow with no files yet is checked against: what its first step takes (none for "any file"). */
 export function assumedKinds(op) {

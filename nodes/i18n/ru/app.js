@@ -55,6 +55,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'nodes.menu.add_note': 'Добавить заметку',
   'nodes.menu.delete_wire': 'Удалить провод',
   'nodes.menu.change_type': 'Сменить тип',
+  'nodes.menu.connect_to': 'Соединить выход с',
+  'nodes.menu.disconnect_in': 'Отсоединить вход',
   'nodes.menu.disconnect': 'Отключить все провода',
 
   'nodes.dlg.delete': 'Удалить {name}',

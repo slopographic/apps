@@ -1,4 +1,6 @@
-/* SlopCut tests: the timeline model (split, trim, ripple, move/overwrite, snapping, links, undo). */
+/* SlopCut tests: the timeline model (split, trim, ripple, move/overwrite, snapping, links, undo; Undo of Remove media
+   brings the file back with its clips; a locked track keeps its clips through paste, drops and a colour matte).
+   Covers: slopcut/js/core/history.js, slopcut/js/media/library.js, slopcut/js/timeline/actions.js, slopcut/js/timeline/menu.js */
 (function () {
   'use strict';
   const { describe, it, expect } = SlopTest;
@@ -145,6 +147,49 @@
       expect(SE.doc.clips.length).toBe(2);
       expect(Math.min(...SE.doc.clips.map((c) => c.start))).toBe(0);
       SE.doc.media = SE.doc.media.filter((m) => m.id !== 'keep');
+    });
+    it('Undo after Remove media brings the file back to the bin with its clips; Redo takes both out again', async () => {
+      await ST.reset();
+      const SE = ST.SE;
+      const png = await SE.synth.png(16, 16, (g) => { g.fillStyle = '#336699'; g.fillRect(0, 0, 16, 16); });
+      const [m] = await SE.media.importFiles([new ST.win.File([png], 'gone.png', { type: 'image/png' })]);
+      SE.change('add', (p) => ST.E.addMedia(p, m, ST.M.videoTracks(p)[0].id, 0));
+      SE.media.remove(m.id);
+      expect(SE.doc.clips.length).toBe(0);
+      expect(SE.doc.media.some((x) => x.id === m.id)).toBe(false);
+      expect(SE.history.undo()).toBe(true);
+      expect(SE.doc.clips.filter((c) => c.media === m.id).length).toBe(1);
+      expect(SE.doc.media.some((x) => x.id === m.id)).toBe(true);
+      expect(SE.media.ready(m.id)).toBe(true);
+      expect(!!(await SE.util.idb.getMedia(m.id))).toBe(true);           // stored again for a reload
+      expect(SE.history.redo()).toBe(true);
+      expect(SE.doc.clips.length).toBe(0);
+      expect(SE.doc.media.some((x) => x.id === m.id)).toBe(false);
+      expect(SE.media.ready(m.id)).toBe(false);
+    });
+    it('a colour matte goes on a free track, and paste, a dropped title or file never cut into a locked track', async () => {
+      await ST.reset();
+      const SE = ST.SE, M = ST.M, V1 = () => M.videoTracks(SE.doc)[0];
+      const v1 = () => M.clipsOn(SE.doc, V1().id).map((c) => [c.start, c.dur]);
+      SE.change('m', (p) => ST.matte(p, 0, 0, 30, '#ff0000'));
+      SE.player.seek(10);
+      SE.act.addColor('#00ff00');                                      // the Effects tab's matte tile
+      expect(v1()).toEqual([[0, 30]]);
+      expect(SE.doc.clips.find((c) => c.color === '#00ff00').track === V1().id).toBe(false);
+      SE.change('lock', (p) => { M.videoTracks(p)[0].lock = true; });
+      SE.app.select([SE.doc.clips.find((c) => c.color === '#ff0000').id]);
+      SE.act.copy();
+      SE.player.seek(5);
+      SE.act.paste();
+      expect(v1()).toEqual([[0, 30]]);
+      const tg = { x: 0, y: 0, t: 3, row: { track: V1() } };
+      SE.timeline.dropFx({ kind: 'title', preset: {} }, tg);
+      SE.timeline.dropFx({ kind: 'color', color: '#0000ff' }, tg);
+      const png = await SE.synth.png(16, 16, (g) => { g.fillStyle = '#999'; g.fillRect(0, 0, 16, 16); });
+      await SE.timeline.dropFiles([new ST.win.File([png], 'on-locked.png', { type: 'image/png' })], tg);
+      expect(v1()).toEqual([[0, 30]]);
+      expect(SE.doc.media.some((m) => m.name === 'on-locked.png')).toBe(true);   // in the bin, not placed
+      SE.change('unlock', (p) => { M.videoTracks(p)[0].lock = false; });
     });
     it('parses and formats timecode', () => {
       const U = ST.SE.util;

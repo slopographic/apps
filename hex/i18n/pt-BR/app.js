@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'hex.app.empty_file': '{name} está vazio',
   'hex.app.drive_title': 'Abrir no Slop Hex',
   'hex.app.saved': '{name} salvo no Slop Drive',
+  'hex.app.save_failed': 'Não foi possível salvar no Slop Drive: {error}',
   'hex.app.downloaded': '{name} baixado',
   'hex.app.select_first': 'Selecione alguns bytes primeiro',
   'hex.app.copy_max': 'Selecione até 1 MB para copiar',

@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'code.toast.no_cmds': 'Команди не завантажено',
   'code.toast.start_failed': 'Slop Code не вдалося запустити: {error}',
   'code.toast.in_trash': '«{name}» у кошику',
+  'code.toast.in_trash_unsaved': '«{name}» у кошику. Скористайтеся «Зберегти як», щоб зберегти зміни',
   'code.toast.restored': 'Незбережені зміни відновлено',
   'code.toast.save_failed': 'Не вдалося зберегти: {error}',
   'code.toast.saved': 'Збережено в Slop Drive',

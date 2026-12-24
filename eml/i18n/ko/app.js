@@ -69,6 +69,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'eml.cmd.images': '내장 이미지 표시',
   'eml.err.already_open': '이미 열려 있습니다',
   'eml.err.no_messages': '메시지가 없습니다',
+  'eml.app.reading': '메시지 {n}/{total} 읽는 중…',
   'eml.err.unreadable': '읽을 수 없습니다',
   'eml.err.unknown': '알 수 없는 오류',
   'eml.err.start': 'Slop EML을 시작할 수 없습니다: {error}',

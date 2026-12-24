@@ -69,12 +69,17 @@
     return S.viewerP;
   }
 
+  /* The depth and the mask belong to the picture they were made from (img): when another picture opened while the model
+     worked, the result is dropped (null), not kept as the new picture's. */
   /** Depth from the model when installed (run once per picture), else null for the brightness fallback. */
-  async function ensureDepth() {
+  async function ensureDepth(img) {
     if (S.depth || S.depthFailed || !S.depthInstalled) return S.depth;
     try {
-      S.depth = await ns.depth.estimate(S.img.rgba, S.img.W, S.img.H, say);
+      const depth = await ns.depth.estimate(img.rgba, img.W, img.H, say);
+      if (S.img !== img) return null;
+      S.depth = depth;
     } catch (e) {
+      if (S.img !== img) return null;
       S.depthFailed = true;
       sayT(() => t('img3d.status.depth_failed', { error: e.message }), true);
     }
@@ -82,12 +87,13 @@
   }
 
   /** The subject mask from SlopCutout (the Quality matting model), once per picture. */
-  async function ensureMask() {
+  async function ensureMask(img) {
     if (S.mask) return S.mask;
     sayT(() => t('img3d.status.separating'));
-    const input = new ImageData(new Uint8ClampedArray(S.img.rgba), S.img.W, S.img.H);
+    const input = new ImageData(new Uint8ClampedArray(img.rgba), img.W, img.H);
     const r = await window.SlopCutout.removeBackground(input, { model: 'quality',
       onProgress: (p) => { if (p && p.phase) sayT(() => t('img3d.status.separating_phase', { phase: p.phase })); } });
+    if (S.img !== img) return null;
     const data = Float32Array.from(r.mask, (v) => v / 255);
     S.mask = { data, w: r.width, h: r.height };
     return S.mask;
@@ -98,11 +104,13 @@
     if (!S.img) return;
     if (S.busy) { S.again = true; return; }
     S.busy = true;
+    const img = S.img;
     try {
       const subject = $('subject').checked;
-      if (subject) await ensureMask();
-      const depth = await ensureDepth();
-      S.prep = ns.prepare(S.img.rgba, S.img.W, S.img.H, { grid: +$('grid').value, depth, mask: subject ? S.mask : null, invert: $('invert').checked });
+      if (subject) await ensureMask(img);
+      const depth = img === S.img ? await ensureDepth(img) : null;
+      if (img !== S.img) return;   // another picture opened meanwhile: the build queued for it (S.again) runs next
+      S.prep = ns.prepare(img.rgba, img.W, img.H, { grid: +$('grid').value, depth, mask: subject ? S.mask : null, invert: $('invert').checked });
       S.item = itemFor(S.prep, $('mode').value);
       const v = await viewer();
       v.show(S.item);

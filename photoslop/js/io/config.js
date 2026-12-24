@@ -12,13 +12,14 @@
 
   /** Layers waiting for their picture after an import: { id, file, x, y }. */
   const PS = (window.PSConfig = { waiting: [] });
+  PS.place = (file) => place(file);   // the intake spec below calls it; tests too
 
   async function read() {
     const layers = [];
     for (const L of D.layers) {
       const blob = await canvasToBlob(L.canvas);
       layers.push({
-        name: String(L.name || 'Layer').slice(0, 120), // i18n-ignore: written into the config file visible: !!L.visible, locked: !!L.locked,
+        name: String(L.name || 'Layer').slice(0, 120), visible: !!L.visible, locked: !!L.locked, // i18n-ignore: written into the config file
         opacity: r3(L.opacity), blend: L.blend || 'normal', x: Math.round(L.x || 0), y: Math.round(L.y || 0),
         image: { name: safeFile(L.name) + '.png', size: blob ? blob.size : 0 },
       });
@@ -32,8 +33,8 @@
     if (i < 0) return false;
     const w = PS.waiting.splice(i, 1)[0];
     const img = await loadImage(URL.createObjectURL(file));
-    const c = mkCanvas(D.w, D.h);
-    cx(c).drawImage(img, w.x, w.y);
+    const c = mkCanvas(img.naturalWidth || img.width, img.naturalHeight || img.height);   // the layer record is already at w.x, w.y
+    cx(c).drawImage(img, 0, 0);
     patchLayer(w.id, { canvas: c });
     commit(tr('photoslop.io.step_place_picture'));
     return true;

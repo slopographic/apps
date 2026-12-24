@@ -57,9 +57,13 @@
     var proto = M.create({ pages: 4, facing: true });
     var f = setupForm(proto, true);
     SU().dialog({ title: t('press.dlg.new_doc_title'), body: f.body, cls: 'pr-mid', buttons: [{ label: t('press.dlg.templates'), act: function () { setTimeout(UI.templates, 160); } }, { label: t('menu.cancel') }, { label: t('press.dlg.create'), primary: true, act: function () {
-      var o = f.read(), doc = M.create({ name: t('ui.untitled'), w: o.w, h: o.h, unit: o.unit, facing: o.facing, pages: o.pages, margins: o.margins, columns: o.columns, bleed: o.bleed, startPage: o.startPage });
-      doc.slug = o.slug; doc.baseline = o.baseline;
-      PR.setDoc(doc); PR.view.fitPage(); U.toast(t('ui.new_document'));
+      var o = f.read();
+      return PR.io.confirmReplace().then(function (ok) {
+        if (!ok) return false;   // keeps this dialog open
+        var doc = M.create({ name: t('ui.untitled'), w: o.w, h: o.h, unit: o.unit, facing: o.facing, pages: o.pages, margins: o.margins, columns: o.columns, bleed: o.bleed, startPage: o.startPage });
+        doc.slug = o.slug; doc.baseline = o.baseline;
+        PR.setDoc(doc); PR.view.fitPage(); U.toast(t('ui.new_document'));
+      });
     } }] });
   };
   UI.docSetup = function (tab) {

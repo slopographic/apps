@@ -43,15 +43,21 @@
     return /^[^\s<>"]+\.[^\s<>"]+$/.test(str) ? 'https://' + str : '';
   }
   const COLOUR = /^#[0-9a-f]{6}$/i;
+  // A picture from this device or the logo maker is a PNG data address of several KB: the field's 2000 is for web
+  // addresses. A data address is kept whole up to DATA_MAX and dropped above it (a cut one draws only its top rows).
+  const DATA_IMAGE = /^data:image\/(png|jpeg|gif);base64,/, DATA_MAX = 1000000;
   function clean(state) {
     const s = Object.assign(blank(), state || {}), out = {};
-    for (const f of FIELDS) out[f.key] = String(s[f.key] == null ? '' : s[f.key]).trim().slice(0, f.max);
+    for (const f of FIELDS) {
+      const v = String(s[f.key] == null ? '' : s[f.key]).trim();
+      out[f.key] = f.key === 'image' && DATA_IMAGE.test(v) ? (v.length <= DATA_MAX ? v : '') : v.slice(0, f.max);
+    }
     out.template = ['classic', 'side', 'compact', 'banner'].includes(s.template) ? s.template : STYLE.template;
     out.accent = COLOUR.test(s.accent) ? s.accent : STYLE.accent;
     out.font = String(s.font || STYLE.font).replace(/[;{}<>"]/g, '');
     out.imageSize = Math.min(160, Math.max(32, Number(s.imageSize) || STYLE.imageSize));
     out.round = !!s.round;
-    out.imageHref = /^data:image\/(png|jpeg|gif);base64,/.test(out.image) ? out.image : href('url', out.image);
+    out.imageHref = DATA_IMAGE.test(out.image) ? out.image : href('url', out.image);
     out.websiteHref = href('url', out.website);
     out.ctaHref = href('url', out.ctaUrl);
     out.socials = Object.keys(SOCIAL).map((id) => ({ id, label: SOCIAL[id], url: href('url', out[id]) })).filter((x) => x.url);

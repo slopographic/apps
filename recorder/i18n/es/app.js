@@ -25,6 +25,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'recorder.app.to_drive': 'Guardar en Slop Drive',
   'recorder.app.open_in': 'Abrir en…',
   'recorder.app.discard': 'Descartar',
+  'recorder.app.discard_q': '¿Descartar la grabación que no has guardado?',
+  'recorder.app.discard_body': 'Solo está en esta pestaña. Descárgala o guárdala antes en Slop Drive para conservarla.',
   'recorder.app.open': 'Abrir grabación…',
   'recorder.app.making': 'Creando el archivo…',
   'recorder.app.save_failed': 'No se pudo guardar: {why}',

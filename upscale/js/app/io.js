@@ -42,12 +42,23 @@
   IO.mime = (fmt) => MIME[fmt] || 'image/png';
   IO.encode = function (canvas, fmt, q) {
     const type = MIME[fmt];
+    if (fmt === 'jpeg') canvas = onWhite(canvas);   // JPEG has no alpha: transparent areas turn white, never black
     return new Promise((res, rej) => canvas.toBlob((b) => {
       if (!b) rej(new Error(t('upscale.io.not_written')));
       else if (b.type !== type) rej(new Error(t('upscale.io.no_format', { fmt: fmt.toUpperCase() })));
       else res(b);
     }, type, fmt === 'png' ? undefined : q));
   };
+
+  /** A copy of the canvas drawn over white (the original keeps its transparency for PNG and WebP). */
+  function onWhite(src) {
+    const c = document.createElement('canvas');
+    c.width = src.width; c.height = src.height;
+    const g2 = c.getContext('2d');
+    g2.fillStyle = '#fff'; g2.fillRect(0, 0, c.width, c.height);
+    g2.drawImage(src, 0, 0);
+    return c;
+  }
 
   IO.formatSupported = async function (fmt) {
     if (fmt === 'png') return true;

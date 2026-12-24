@@ -24,7 +24,7 @@ Slop Drive, and download. Status in `shared/apps.js` is `building`, group `creat
   actions still wrap below 1440 px.
 - `js/core/` (pure, no DOM, loads in Node): `xform.js` (4×4 maths, Euler XYZ in degrees), `snap.js`, `geometry.js`
   (primitives as parameters), `blob.js` (icosphere plus value noise, seeded), `model.js` (scene and tree), `ops.js`
-  (duplicate, group, ungroup, reparent, move, set field, bounds), `history.js` (snapshot undo with merge keys),
+  (duplicate, group, ungroup, reparent, move, set field, bounds), `history.js` (snapshot undo with merge keys; the model's clone shares strings, so a picture is held once),
   `format.js` (.s3d serialise, parse and validate), and the mesh editing set: `mesh.js` (welded
   polygon working form, bake of primitives, edge map, compact), `meshrender.js` (flat-where-it-bends render arrays),
   `meshsel.js` (element selection, mode conversion, edge loops, screen picks), `meshops.js` (extrude, delete,

@@ -36,6 +36,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'projects.ed.waits': 'Aguarda (terminar antes de isto começar)',
   'projects.ed.waiting': 'Aguardando esta: {names}.',
   'projects.ed.task': 'Tarefa',
+  'projects.ed.unsaved': 'Esta tarefa tem alterações não salvas. Sair mesmo assim?',
   'projects.pr.blue': 'Azul',
   'projects.pr.green': 'Verde',
   'projects.pr.amber': 'Âmbar',

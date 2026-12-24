@@ -35,6 +35,16 @@ test('clean trims, keeps a known template and colour, and lists only the filled 
   assert.equal(M.clean({ image: 'data:image/svg+xml;base64,AAAA' }).imageHref, '');
 });
 
+test('a picture kept as a data address is not cut to the web-address length', () => {
+  const pic = 'data:image/png;base64,' + 'A'.repeat(20000);
+  const s = M.clean({ image: pic });
+  assert.equal(s.image.length, pic.length);
+  assert.equal(s.imageHref, pic);
+  assert.ok(T.html(Object.assign(M.clean(M.sample()), { image: pic, imageHref: pic })).includes(pic));
+  assert.equal(M.clean({ image: 'https://a.example/' + 'x'.repeat(5000) }).image.length, 2000, 'a web address keeps its limit');
+  assert.equal(M.clean({ image: 'data:image/png;base64,' + 'A'.repeat(2000000) }).imageHref, '', 'an oversized one is dropped, not cut');
+});
+
 test('problems name each field that will not work', () => {
   const p = M.problems({ email: 'alex', website: 'nope nope', phone: '1', ctaUrl: 'a.example' });
   assert.deepEqual(JSON.parse(JSON.stringify(p.map((x) => x.key))), ['website', 'phone', 'email', 'cta']);

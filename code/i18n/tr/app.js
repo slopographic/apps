@@ -60,6 +60,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'code.toast.no_cmds': 'Komutlar yüklenmedi',
   'code.toast.start_failed': 'Slop Code başlatılamadı: {error}',
   'code.toast.in_trash': '“{name}” Çöp Kutusu’nda',
+  'code.toast.in_trash_unsaved': '“{name}” Çöp Kutusu’nda. Değişikliklerinizi korumak için “Farklı kaydet” seçeneğini kullanın',
   'code.toast.restored': 'Kaydedilmemiş değişiklikleriniz geri yüklendi',
   'code.toast.save_failed': 'Kaydedilemedi: {error}',
   'code.toast.saved': 'Slop Drive’a kaydedildi',

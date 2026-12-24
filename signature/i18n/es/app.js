@@ -51,5 +51,6 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'signature.msg.no_copy_html': 'El navegador no permitió copiar: usa Descargar HTML.',
   'signature.msg.no_copy': 'El navegador no permitió copiar: selecciona la firma de arriba y pulsa Ctrl+C (⌘C en un Mac).',
   'signature.msg.cleared': 'Borrado. Escribe tus datos.',
+  'signature.msg.replaced': 'Se ha reemplazado tu firma',
   'signature.msg.seed': 'Semilla de muestra {seed}. Escribe otra vez esa semilla para obtener la misma firma.',
 });
