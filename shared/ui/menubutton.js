@@ -10,6 +10,7 @@
  *     onPick: (value) => { ... },
  *     search: 'auto',                                      // a search box at the top: true, false, or 'auto' (6+ choices)
  *     anchor: () => element,                               // optional: open under this one instead (a More it is folded into)
+ *     kind: 'pick' | 'actions',                            // radio rows (a choice) or plain command rows; default: 'pick' when a row is checked
  *   });
  *   mb.open(); mb.close(); mb.isOpen(); mb.destroy();
  *
@@ -87,6 +88,8 @@
       if (o.label) m.setAttribute('aria-label', o.label);
       const list = (typeof o.items === 'function' ? o.items() : o.items) || [];
       const count = list.filter((it) => it && it.heading === undefined).length;
+      // a list with a checked row is a picker (radio rows); one without is a list of commands (Export ▾, Open in ▾)
+      const picker = o.kind ? o.kind === 'pick' : list.some((it) => it && it.checked);
       search = (o.search === true || ((o.search === undefined || o.search === 'auto') && count >= 6)) ? searchBox(m) : null;
       let group = null;
       const newGroup = (heading) => {
@@ -112,8 +115,8 @@
         r.type = 'button';
         r.className = 'smb-row';
         r.tabIndex = -1;
-        r.setAttribute('role', 'menuitemradio');
-        r.setAttribute('aria-checked', String(!!it.checked));
+        r.setAttribute('role', picker ? 'menuitemradio' : 'menuitem');
+        if (picker) r.setAttribute('aria-checked', String(!!it.checked));
         r.dataset.value = it.value;
         r.dataset.find = [it.label, it.value, ...(it.keywords || [])].join(' ').toLowerCase();
         if (it.disabled) r.disabled = true;

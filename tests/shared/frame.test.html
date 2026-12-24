@@ -146,6 +146,7 @@
       await waitFor(() => D.querySelector('.smb-menu[role="menu"]'), { timeout: 2000 });
       const rowsEl = [...D.querySelectorAll('.smb-menu[role="menu"] .smb-row')];
       expect(rowsEl.map((r) => r.textContent.trim())).toEqual(['PDF', 'CSV']);
+      expect(rowsEl.map((r) => r.getAttribute('role') + ':' + r.hasAttribute('aria-checked'))).toEqual(['menuitem:false', 'menuitem:false']);   // commands, not radios
       rowsEl[1].click();
       expect(ran).toEqual(['csv']);
       D.getElementById('x-menu').focus();
