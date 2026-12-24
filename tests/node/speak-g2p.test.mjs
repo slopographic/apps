@@ -36,7 +36,7 @@ test('normalize: numbers, money, percentages, ordinals, years, times and symbols
   assert.equal(N.expand('At 10:30 am and 9:05, not 7:00'), "At ten thirty A M and nine oh five, not seven o'clock");
   assert.equal(N.expand('Dr. Smith & Mr. Jones live on Main St. near St. Paul'), 'Doctor Smith and Mister Jones live on Main Street near Saint Paul');
   assert.equal(N.expand('1,2,3 and 1/2'), 'one, two, three and one half');
-  assert.equal(N.expand('Mail me at anna@example.com or see https://slopographic.com/speak.'), 'Mail me at anna at example dot com or see slopographic dot com slash speak.');
+  assert.equal(N.expand('Mail me at anna@example.com or see https://www.example.org/speak.'), 'Mail me at anna at example dot com or see example dot org slash speak.');
   assert.equal(N.expand('No. 5 and #2'), 'number five and number two');
 });
 

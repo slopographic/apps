@@ -87,7 +87,7 @@
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const ABBR_RE = new RegExp('(^|[\\s("“])(' + Object.keys(ABBR).map(esc).join('|') + ')(?=\\s|$|[,;:)])', 'g');
 
-  /** A web address or an email as words: 'slopographic dot com', 'anna at example dot com'. */
+  /** A web address or an email as words: 'example dot org', 'anna at example dot com'. */
   function address(s) {
     const t = s.replace(/^[a-z]+:\/\//i, '').replace(/^www\./i, '').replace(/\/+$/, '');
     return ' ' + t.replace(/@/g, ' at ').replace(/\./g, ' dot ').replace(/\//g, ' slash ').replace(/[-_]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
