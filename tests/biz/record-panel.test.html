@@ -134,9 +134,9 @@
       const [sku, , name, price] = D.querySelectorAll('#pFields input');
       sku.value = 'RP-1'; name.value = 'Panel item'; price.value = '4.00';
       save.click();
-      await waitFor(() => D.querySelector('#pRows [data-id]'), { timeout: 10000 });
+      await waitFor(() => D.querySelector('#pRows .sl-row'), { timeout: 10000 });
       expect(D.querySelectorAll('.sui-dlg').length).toBe(0);
-      D.querySelector('#pRows [data-id]').click();   // a row opens in the same panel
+      D.querySelector('#pRows .sl-row').click();   // a row opens in the same panel
       await waitFor(() => save.textContent === 'Save' && D.getElementById('pFormTitle').textContent === 'Edit Panel item');
       expect(shown(D.getElementById('pCancel'))).toBe(true);
       f.remove();

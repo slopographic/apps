@@ -31,7 +31,9 @@ more). A product with no reorder level is never flagged low. `shared/apps.js` ga
 ## What works
 
 - Products: search, sort (name, SKU), filter to low stock, add, edit, delete (refused while stock
-  movements exist, with the reason). Right-click or the Menu key on a row: Edit product, Show movements, Delete.
+  movements exist, with the reason). The rows are a SlopList (shared/ui/list.js): one Tab stop, the arrow keys, Home
+  and End, and the product open in the form marked. Right-click or the Menu key on a row: Edit product, Show
+  movements, Reorder in Slop Purchases, Delete.
   Each list row shows the product name and the part number (SKU) only. Price, tax, EAN, on hand and reorder level
   are not in the rows: they are in the product form, the reports and the CSV export. A low product still shows its
   SKU in the warning colour, the low-stock filter still works, and the line above the list still gives the stock value

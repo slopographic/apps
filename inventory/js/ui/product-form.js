@@ -77,6 +77,7 @@
     clear();
     words();
     $('pCancel').hidden = !p && !o.sku && !o.ean;
+    if (NS.views && NS.views.products) NS.views.products.draw();   // the list marks the product now in the form
     if (o.show === false) return;
     if (NS.state.view !== 'products') await NS.app.show('products');
     const rp = NS.productPanel;
@@ -112,5 +113,5 @@
     return true;
   }
 
-  NS.productForm = { open, save };
+  NS.productForm = { open, save, editing: () => (opts && opts.product ? opts.product.id : null) };
 })(typeof window !== 'undefined' ? window : globalThis);

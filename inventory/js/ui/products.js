@@ -1,5 +1,5 @@
-// Products view: search, sort, low-stock filter, the product rows, and the row menu (edit, show movements, reorder in Slop
-// Purchases, delete).
+// Products view: search, sort, low-stock filter, the product rows (SlopList, shared/ui/list.js: one Tab stop, the arrow
+// keys, the product open in the form marked), and the row menu (edit, show movements, reorder in Slop Purchases, delete).
 (function (g) {
   'use strict';
   const S = g.SlopData;
@@ -7,7 +7,7 @@
   const U = NS.util;
   const UI = g.SlopUI;
   const $ = (id) => document.getElementById(id);
-  let rows = [];
+  let rows = null, list = null;   // rows: null until the first read
   const t = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
 
   const COMPARE = {
@@ -17,25 +17,24 @@
 
   /** A list row shows the product name and the part number (SKU), and how many are on order. Price, tax, stock and EAN are in
    *  the form and reports. */
-  function rowEl(r) {
-    return U.h('div', { class: 'row' + (r.low ? ' is-low' : ''), role: 'row', tabindex: 0, dataset: { id: r.id } },
-      U.h('span', { role: 'cell', class: 'c-name' }, U.h('b', { class: 'mono', text: r.sku }), U.h('span', { class: 'sub', text: r.name }),
-        r.onOrder ? U.h('span', { class: 'chip ordered', text: t('inventory.pr.on_order', { n: r.onOrder }) }) : null));   // i18n-ignore: CSS class names
+  function row(r) {
+    return { title: r.name, cls: r.low ? 'is-low' : '', selected: r.id === NS.productForm.editing(),
+      meta: [r.sku, r.onOrder ? { chip: t('inventory.pr.on_order', { n: r.onOrder }), cls: 'ordered' } : null] };
   }
 
   /** Redraws the rows from the last read, applying the search, filter and sort. */
   function draw() {
+    if (!list || !rows) return;
     const st = NS.state.settings || { currency: 'USD', locale: 'en-US' };
     const q = $('pSearch').value.trim().toLowerCase();
     const filter = $('pFilter').value;
-    const list = rows
+    const shown = rows
       .filter((r) => (!q || [r.sku, r.ean, r.name].some((x) => String(x).toLowerCase().includes(q))))
       .filter((r) => filter !== 'low' || r.low)
       .sort(COMPARE[$('pSort').value] || COMPARE.name);
-    $('pRows').replaceChildren(...list.map((r) => rowEl(r)));
-    $('pEmpty').hidden = list.length > 0;
+    list.set(shown);
     const tot = NS.rows.totalsOf(rows);
-    $('pSummary').textContent = t('inventory.pr.summary', { products: t('inventory.pr.products', { n: tot.products }), low: tot.low, value: U.money(tot.value, st.currency, st.locale), shown: list.length });
+    $('pSummary').textContent = t('inventory.pr.summary', { products: t('inventory.pr.products', { n: tot.products }), low: tot.low, value: U.money(tot.value, st.currency, st.locale), shown: shown.length });
   }
 
   async function refresh() {
@@ -69,27 +68,14 @@
     $('pSort').addEventListener('change', draw);
     $('pFilter').addEventListener('change', draw);
     $('pAdd').addEventListener('click', () => NS.productForm.open({ onSaved: () => NS.app.refresh() }));
-    const box = $('pRows');
-    box.addEventListener('click', (e) => { const row = e.target.closest('[data-id]'); if (row) openEdit(row.dataset.id); });
-    box.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter') return;
-      const row = e.target.closest('[data-id]');
-      if (row) openEdit(row.dataset.id);
-    });
-    if (g.SlopCtx) {
-      SlopCtx.bind(box, (target) => {
-        const row = target && target.closest ? target.closest('[data-id]') : null;
-        if (!row) return null;
-        const id = row.dataset.id;
-        return [
-          { label: t('inventory.pr.edit'), act: () => openEdit(id) },
-          { label: t('inventory.pr.moves'), act: () => NS.app.show('stock', id) },
-          { label: t('inventory.pr.reorder'), act: () => reorder(id) },
-          '-',
-          { label: t('inventory.pr.del_q'), act: () => remove(id) },
-        ];
-      });
-    }
+    list = g.SlopList.mount($('pRows'), { label: 'inventory.page.product_col', empty: $('pEmpty'), row, open: (r) => openEdit(r.id),
+      menu: (r) => [
+        { label: t('inventory.pr.edit'), act: () => openEdit(r.id) },
+        { label: t('inventory.pr.moves'), act: () => NS.app.show('stock', r.id) },
+        { label: t('inventory.pr.reorder'), act: () => reorder(r.id) },
+        '-',
+        { label: t('inventory.pr.del_q'), act: () => remove(r.id) },
+      ] });
   }
 
   /** Slop Purchases with a reorder for the product; in a new tab while a count is open, so the count stays in view. */
