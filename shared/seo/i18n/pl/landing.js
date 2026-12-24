@@ -79,7 +79,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.checksum.title': 'Darmowe narzędzie do sum kontrolnych: skróty SHA-256 | Slopographic',
   'seo.landing.checksum.description': 'Checksum oblicza SHA-256, SHA-384, SHA-512 i SHA-1 dla dowolnego pliku w przeglądarce i sprawdza go względem opublikowanego skrótu. Bez wysyłania.',
   'seo.landing.unzip.title': 'Darmowe rozpakowywanie online: wypakuj pliki ZIP, RAR i 7z | Slopographic',
-  'seo.landing.unzip.description': 'Slop Unzip otwiera na twoim urządzeniu pliki ZIP, RAR, 7z, TAR, GZ, XZ i ISO, podgląda je i wypakowuje pliki do folderu albo na Slop Drive. Nic nie jest wysyłane.',
+  'seo.landing.unzip.description': 'Slop Unzip otwiera na urządzeniu pliki ZIP, RAR, 7z, TAR, GZ, XZ i ISO, podgląda je i wypakowuje pliki do folderu albo na Slop Drive. Nic nie jest wysyłane.',
   'seo.landing.diff.title': 'Darmowe porównywanie: teksty, pliki, PDF-y i obrazy | Slopographic',
   'seo.landing.diff.description': 'Slop Compare pokazuje zmiany między dwoma tekstami, plikami kodu, JSON, CSV, PDF-ami lub obrazami, obok siebie i słowo po słowie. Za darmo, bez wysyłania.',
   'seo.landing.nodes.title': 'Darmowy kalkulator węzłów: połączone formuły na żywo | Slopographic',

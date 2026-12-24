@@ -75,7 +75,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.checksum.title': 'Checksum: SHA-256 bestandshash online controleren, gratis | Slopographic',
   'seo.app.checksum.description': 'Bereken SHA-256, SHA-384, SHA-512 of SHA-1 voor elk bestand in je browser en vergelijk het met een gepubliceerde hash. Er wordt niets geüpload.',
   'seo.app.unzip.title': 'Slop Unzip: ZIP-, RAR- en 7z-bestanden openen in je browser | Slopographic',
-  'seo.app.unzip.description': 'Open ZIP-, RAR-, 7z-, TAR- en GZ-archieven in je browser, kijk erin, bekijk bestanden en pak er één of alle uit. Maak ook ZIP-bestanden. Er wordt niets geüpload.',
+  'seo.app.unzip.description': 'Open ZIP-, RAR-, 7z-, TAR- en GZ-archieven in je browser, kijk erin, bekijk bestanden en pak één of alle uit. Maak ook ZIP-bestanden. Er wordt niets geüpload.',
   'seo.app.diff.title': 'Slop Compare: bestanden, PDF’s en afbeeldingen vergelijken | Slopographic',
   'seo.app.diff.description': 'Vergelijk teksten, codebestanden, JSON, CSV, PDF’s of afbeeldingen in je browser: elke wijziging woord voor woord, met rapport en .patch. Niets geüpload.',
   'seo.app.nodes.title': 'Slopnodes: knooppuntcalculator, live formules | Slopographic',

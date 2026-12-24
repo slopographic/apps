@@ -2,7 +2,7 @@
 window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.task.unzip.open-rar-file.crumb': 'فتح ملف RAR',
   'seo.task.unzip.open-rar-file.title': 'فتح ملف RAR على الإنترنت مجانًا: فك ضغط RAR في متصفحك',
-  'seo.task.unzip.open-rar-file.description': 'افتح ملف RAR في متصفحك واستخرج ما بداخله، دون تثبيت تطبيق ودون رفع أي شيء. RAR 4 وRAR 5، على الحاسوب أو الهاتف.',
+  'seo.task.unzip.open-rar-file.description': 'افتح ملف RAR في متصفحك واستخرج ما بداخله، دون تثبيت أي تطبيق ودون رفع أي شيء. يدعم RAR 4 وRAR 5، على الحاسوب أو على الهاتف.',
   'seo.task.unzip.open-rar-file.h1': 'افتح ملف RAR في متصفحك',
   'seo.task.unzip.open-rar-file.lead': 'RAR هو تنسيق WinRAR، ولا تفتحه أنظمة Windows وmacOS والهواتف وحدها. يقرأ Slop Unzip أرشيفات RAR 4 وRAR 5 على جهازك: انظر داخلها، وعاين الصور والنصوص، واستخرج ملفًا واحدًا أو الكل.',
   'seo.task.unzip.open-rar-file.cta': 'افتح ملف RAR',
@@ -34,7 +34,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.task.unzip.open-7z-file.faq.2.1': 'لا. يُقرأ الأرشيف على جهازك ولا يُرسل شيء إلى أي مكان.',
   'seo.task.unzip.make-zip-file.crumb': 'إنشاء ملف ZIP',
   'seo.task.unzip.make-zip-file.title': 'إنشاء ملف ZIP على الإنترنت مجانًا: ضغط الملفات والمجلدات',
-  'seo.task.unzip.make-zip-file.description': 'أنشئ ملف ZIP من ملفات ومجلدات في متصفحك: أفلِتها، واحتفظ بالمجلدات، واختر الضغط، ونزّل ملف ZIP واحدًا. لا يُرفع أي شيء.',
+  'seo.task.unzip.make-zip-file.description': 'أنشئ ملف ZIP من ملفات ومجلدات في متصفحك: أفلِتها، واحتفظ بالمجلدات، واختر مستوى الضغط، ونزّل ملف ZIP واحدًا. لا يُرفع أي شيء.',
   'seo.task.unzip.make-zip-file.h1': 'إنشاء ملف ZIP من ملفات ومجلدات',
   'seo.task.unzip.make-zip-file.lead': 'يجمع ZIP ملفات كثيرة في ملف واحد، للبريد أو الدردشة أو النسخ الاحتياطي. أفلِت ملفات أو مجلدات كاملة على Slop Unzip، فيضغطها في ملف ZIP واحد على جهازك مع الاحتفاظ بالمجلدات كما كانت.',
   'seo.task.unzip.make-zip-file.cta': 'إنشاء ZIP',

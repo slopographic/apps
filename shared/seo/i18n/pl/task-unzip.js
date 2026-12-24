@@ -18,7 +18,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.task.unzip.open-rar-file.faq.2.1': 'Tak. Otwórz RAR i naciśnij Pobierz jako ZIP: te same pliki i foldery w ZIP-ie, który otworzy każdy komputer.',
   'seo.task.unzip.open-7z-file.crumb': 'Otwórz plik 7z',
   'seo.task.unzip.open-7z-file.title': 'Otwórz plik 7z online, za darmo: wypakuj archiwa 7-Zip',
-  'seo.task.unzip.open-7z-file.description': 'Otwieraj pliki 7z w przeglądarce i wypakowuj je, bez instalowania 7-Zip i bez wysyłania czegokolwiek. LZMA i LZMA2, foldery zachowane, na komputerze lub telefonie.',
+  'seo.task.unzip.open-7z-file.description': 'Otwieraj pliki 7z w przeglądarce i wypakowuj je, bez instalowania 7-Zip i bez wysyłania plików. LZMA i LZMA2, foldery zachowane, na komputerze lub telefonie.',
   'seo.task.unzip.open-7z-file.h1': 'Otwórz plik 7z bez instalowania 7-Zip',
   'seo.task.unzip.open-7z-file.lead': '7z to format 7-Zip. Pakuje ciaśniej niż ZIP, ale większość komputerów i telefonów sama go nie otworzy. Slop Unzip czyta archiwa 7z w przeglądarce i pozwala wypakować pliki, których potrzebujesz.',
   'seo.task.unzip.open-7z-file.cta': 'Otwórz plik 7z',

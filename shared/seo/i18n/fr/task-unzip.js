@@ -1,8 +1,8 @@
 /* SEO copy, fr: task-unzip. Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.unzip.open-rar-file.crumb': 'Ouvrir un fichier RAR',
-  'seo.task.unzip.open-rar-file.title': 'Ouvrir un fichier RAR en ligne, gratuit : extraire un RAR dans votre navigateur',
-  'seo.task.unzip.open-rar-file.description': 'Ouvrez un fichier RAR dans votre navigateur et extrayez ce qu\'il contient, sans application à installer et sans rien envoyer. RAR 4 et RAR 5, sur ordinateur ou sur téléphone.',
+  'seo.task.unzip.open-rar-file.title': 'Ouvrir un RAR en ligne, gratuit : extraire un RAR dans votre navigateur',
+  'seo.task.unzip.open-rar-file.description': 'Ouvrez un fichier RAR dans votre navigateur et extrayez son contenu, sans application à installer ni envoi. RAR 4 et RAR 5, sur ordinateur ou téléphone.',
   'seo.task.unzip.open-rar-file.h1': 'Ouvrir un fichier RAR dans votre navigateur',
   'seo.task.unzip.open-rar-file.lead': 'RAR est le format de WinRAR, que Windows, macOS et les téléphones n\'ouvrent pas seuls. Slop Unzip lit les archives RAR 4 et RAR 5 sur votre appareil : regardez dedans, prévisualisez images et textes, et extrayez un fichier ou tous.',
   'seo.task.unzip.open-rar-file.cta': 'Ouvrir un fichier RAR',
@@ -18,7 +18,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.unzip.open-rar-file.faq.2.1': 'Oui. Ouvrez le RAR et appuyez sur Télécharger en ZIP : mêmes fichiers et dossiers, dans un ZIP que tous les ordinateurs ouvrent.',
   'seo.task.unzip.open-7z-file.crumb': 'Ouvrir un fichier 7z',
   'seo.task.unzip.open-7z-file.title': 'Ouvrir un fichier 7z en ligne, gratuit : extraire les archives 7-Zip',
-  'seo.task.unzip.open-7z-file.description': 'Ouvrez des fichiers 7z dans votre navigateur et extrayez-les, sans installer 7-Zip et sans rien envoyer. LZMA et LZMA2, dossiers conservés, sur ordinateur ou sur téléphone.',
+  'seo.task.unzip.open-7z-file.description': 'Ouvrez des fichiers 7z dans le navigateur et extrayez-les, sans installer 7-Zip ni rien envoyer. LZMA et LZMA2, dossiers conservés, sur ordinateur ou téléphone.',
   'seo.task.unzip.open-7z-file.h1': 'Ouvrir un fichier 7z sans installer 7-Zip',
   'seo.task.unzip.open-7z-file.lead': '7z est le format de 7-Zip. Il compresse plus serré que ZIP, mais la plupart des ordinateurs et téléphones ne l\'ouvrent pas seuls. Slop Unzip lit les archives 7z dans votre navigateur et vous laisse extraire les fichiers dont vous avez besoin.',
   'seo.task.unzip.open-7z-file.cta': 'Ouvrir un fichier 7z',
@@ -34,7 +34,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.unzip.open-7z-file.faq.2.1': 'Non. L\'archive est lue sur votre appareil et rien n\'est envoyé nulle part.',
   'seo.task.unzip.make-zip-file.crumb': 'Créer un fichier ZIP',
   'seo.task.unzip.make-zip-file.title': 'Créer un fichier ZIP en ligne, gratuit : compresser fichiers et dossiers',
-  'seo.task.unzip.make-zip-file.description': 'Créez un ZIP à partir de fichiers et de dossiers dans votre navigateur : déposez-les, gardez les dossiers, choisissez la compression et téléchargez un seul ZIP. Rien n\'est envoyé.',
+  'seo.task.unzip.make-zip-file.description': 'Créez un ZIP de fichiers et dossiers dans le navigateur : déposez-les, gardez les dossiers, choisissez la compression et téléchargez un ZIP. Rien n\'est envoyé.',
   'seo.task.unzip.make-zip-file.h1': 'Créer un fichier ZIP à partir de fichiers et de dossiers',
   'seo.task.unzip.make-zip-file.lead': 'Un ZIP réunit beaucoup de fichiers en un seul, pour un e-mail, une discussion ou une sauvegarde. Déposez des fichiers ou des dossiers entiers sur Slop Unzip : ils sont rassemblés dans un ZIP sur votre appareil, dossiers tels quels.',
   'seo.task.unzip.make-zip-file.cta': 'Créer un ZIP',

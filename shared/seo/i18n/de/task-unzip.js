@@ -18,7 +18,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.task.unzip.open-rar-file.faq.2.1': 'Ja. Öffne die RAR und drücke Als ZIP herunterladen: dieselben Dateien und Ordner, als ZIP, die jeder Computer öffnet.',
   'seo.task.unzip.open-7z-file.crumb': '7z-Datei öffnen',
   'seo.task.unzip.open-7z-file.title': '7z-Datei online öffnen, kostenlos: 7-Zip-Archive entpacken',
-  'seo.task.unzip.open-7z-file.description': 'Öffne 7z-Dateien im Browser und entpacke sie, ohne 7-Zip zu installieren und ohne Upload. LZMA und LZMA2, Ordner bleiben erhalten, auf dem Computer oder dem Handy.',
+  'seo.task.unzip.open-7z-file.description': 'Öffne 7z-Dateien im Browser und entpacke sie, ohne 7-Zip zu installieren und ohne Upload. LZMA und LZMA2, Ordner bleiben erhalten, auf Computer oder Handy.',
   'seo.task.unzip.open-7z-file.h1': '7z-Datei öffnen, ohne 7-Zip zu installieren',
   'seo.task.unzip.open-7z-file.lead': '7z ist das Format von 7-Zip. Es packt Dateien kleiner als ZIP, doch die meisten Computer und Handys öffnen es nicht von allein. Slop Unzip liest 7z-Archive in deinem Browser und lässt dich die Dateien entpacken, die du brauchst.',
   'seo.task.unzip.open-7z-file.cta': '7z-Datei öffnen',

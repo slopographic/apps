@@ -79,7 +79,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.landing.checksum.title': 'Checksum: hash e verifica SHA-256 dei file, gratis | Slopographic',
   'seo.landing.checksum.description': 'Checksum calcola gli hash SHA-256, SHA-384, SHA-512 e SHA-1 di ogni file nel browser e verifica un file rispetto a un hash pubblicato. Nulla viene caricato.',
   'seo.landing.unzip.title': 'Estrazione online gratuita: estrai file ZIP, RAR e 7z | Slopographic',
-  'seo.landing.unzip.description': 'Slop Unzip apre sul tuo dispositivo file ZIP, RAR, 7z, TAR, GZ, XZ e ISO, ne mostra l\'anteprima ed estrae i file in una cartella o su Slop Drive. Non viene caricato nulla.',
+  'seo.landing.unzip.description': 'Slop Unzip apre sul tuo dispositivo file ZIP, RAR, 7z, TAR, GZ, XZ e ISO, li visualizza ed estrae i file in una cartella o su Slop Drive. Nulla viene caricato.',
   'seo.landing.diff.title': 'Strumento di confronto gratuito: testi, file, PDF e immagini | Slopographic',
   'seo.landing.diff.description': 'Slop Compare mostra cosa è cambiato tra due testi, file di codice, JSON o CSV, PDF o immagini, affiancati e parola per parola, gratis. Nulla viene caricato.',
   'seo.landing.nodes.title': 'Calcolatrice a nodi gratuita con formule in tempo reale | Slopographic',

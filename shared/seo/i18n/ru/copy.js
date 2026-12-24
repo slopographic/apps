@@ -75,7 +75,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.app.checksum.title': 'Checksum: онлайн-проверка хеша SHA-256 файла, бесплатно | Slopographic',
   'seo.app.checksum.description': 'Считайте SHA-256, SHA-384, SHA-512 или SHA-1 для любого файла в браузере и сверяйте его с опубликованным хешем. Ничего не отправляется.',
   'seo.app.unzip.title': 'Slop Unzip: открывайте ZIP-, RAR- и 7z-файлы в браузере | Slopographic',
-  'seo.app.unzip.description': 'Открывайте архивы ZIP, RAR, 7z, TAR и GZ в браузере, смотрите содержимое, просматривайте файлы и извлекайте один или все. Также создавайте ZIP-файлы. Ничего не загружается.',
+  'seo.app.unzip.description': 'Открывайте архивы ZIP, RAR, 7z, TAR и GZ в браузере, просматривайте файлы и извлекайте один или все. Также создавайте ZIP-файлы. Ничего не загружается.',
   'seo.app.diff.title': 'Slop Compare: сравнение текстов, файлов, PDF и изображений | Slopographic',
   'seo.app.diff.description': 'Сравнивайте два текста, файлы кода, JSON, CSV, PDF или изображения в браузере: каждое изменение по словам, отчёт и .patch. Ничего не отправляется.',
   'seo.app.nodes.title': 'Slopnodes: калькулятор узлов с живыми формулами | Slopographic',

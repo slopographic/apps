@@ -18,7 +18,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.task.unzip.open-rar-file.faq.2.1': 'Ja. Open de RAR en druk op Downloaden als ZIP: dezelfde bestanden en mappen, in een ZIP die elke computer opent.',
   'seo.task.unzip.open-7z-file.crumb': 'Een 7z-bestand openen',
   'seo.task.unzip.open-7z-file.title': 'Een 7z-bestand online openen, gratis: 7-Zip-archieven uitpakken',
-  'seo.task.unzip.open-7z-file.description': 'Open 7z-bestanden in je browser en pak ze uit, zonder 7-Zip te installeren en zonder upload. LZMA en LZMA2, mappen blijven behouden, op een computer of telefoon.',
+  'seo.task.unzip.open-7z-file.description': 'Open 7z-bestanden in je browser en pak ze uit, zonder 7-Zip te installeren en zonder upload. LZMA en LZMA2, mappen blijven behouden, op computer of telefoon.',
   'seo.task.unzip.open-7z-file.h1': 'Een 7z-bestand openen zonder 7-Zip te installeren',
   'seo.task.unzip.open-7z-file.lead': '7z is het formaat van 7-Zip. Het pakt strakker dan ZIP, maar de meeste computers en telefoons openen het niet vanzelf. Slop Unzip leest 7z-archieven in je browser en laat je de bestanden uitpakken die je nodig hebt.',
   'seo.task.unzip.open-7z-file.cta': 'Een 7z-bestand openen',
