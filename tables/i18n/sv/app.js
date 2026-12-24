@@ -17,6 +17,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'tables.app.name_box': 'Namnruta',
   'tables.app.formula_bar': 'Formelfält',
   'tables.app.grid': 'Kalkylarkets rutnät',
+  'tables.a11y.cell': '{ref}, {text}',
+  'tables.a11y.cell_empty': '{ref}, tom',
   'tables.app.cell_editor': 'Cellredigerare',
   'tables.app.about': 'Ett kalkylprogram som körs helt i den här webbläsaren. Arbetsböcker sparas i Slop Drive på den här enheten; inget laddas upp. Formler: motorn har över 300 funktioner.',
 

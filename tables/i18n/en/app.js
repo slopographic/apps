@@ -17,6 +17,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'tables.app.name_box': 'Name box',
   'tables.app.formula_bar': 'Formula bar',
   'tables.app.grid': 'Spreadsheet grid',
+  'tables.a11y.cell': '{ref}, {text}',
+  'tables.a11y.cell_empty': '{ref}, blank',
   'tables.app.cell_editor': 'Cell editor',
   'tables.app.about': 'A spreadsheet that runs entirely in this browser. Workbooks are saved to Slop Drive on this device; nothing is uploaded. Formulas: the engine has over 300 functions.',
 
