@@ -26,7 +26,7 @@
       if (mod && k.toLowerCase() === 'a') return run(() => DR.selectAll());
       if (mod && k.toLowerCase() === 'c' && !e.shiftKey) return run(() => DR.clipCopy(false));
       if (mod && k.toLowerCase() === 'x') return run(() => DR.clipCopy(true));
-      if (mod && k.toLowerCase() === 'v') return run(() => DR.paste(one && one.isFolder && !one.trashedAt ? one.id : DR.dest()));
+      if (mod && k.toLowerCase() === 'v') return run(() => DR.paste(DR.pasteTarget(one)));
       if (mod && k.toLowerCase() === 'd') return run(() => items.length && DR.duplicate(items));
       if (mod && k.toLowerCase() === 'm') return run(() => items.length && DR.moveDialog(items));
       // New folder is Ctrl+Alt+Shift+N, as in Slop Code (Chrome keeps Ctrl+Shift+N for an incognito window); e.code, since a
@@ -34,6 +34,8 @@
       if (mod && e.altKey && e.shiftKey && e.code === 'KeyN') return run(() => DR.newFolder(DR.dest()));
       if (mod && k.toLowerCase() === 'u') return run(() => DR.uploadPicker(false));
       if (mod && k.toLowerCase() === 'f') return run(() => $('search').focus());
+      // Cmd+Backspace is a Mac's Move to Trash (no forward Delete key there), so it is checked before the other modified keys bail
+      if ((k === 'Delete' || (k === 'Backspace' && mod)) && items.length) return run(() => (e.shiftKey || S.section === 'trash' ? DR.purge(items) : DR.trash(items)));
       if (mod) return;
       if (k === '/') return run(() => $('search').focus());
       if (k === '?') return run(() => DR.shortcutsDialog());
@@ -43,7 +45,6 @@
       if (k === 'i' || k === 'I') return run(() => DR.toggleInfo());
       if ((k === 's' || k === 'S') && items.length && S.section !== 'trash') return run(() => DR.setStar(items, !items.every((x) => x.starred)));
       if (k === 'F2' && one) return run(() => DR.rename(one));
-      if ((k === 'Delete' || (k === 'Backspace' && e.metaKey)) && items.length) return run(() => (e.shiftKey || S.section === 'trash' ? DR.purge(items) : DR.trash(items)));
       if (k === 'Backspace' || (e.altKey && k === 'ArrowUp')) return run(() => DR.up());
       if (k === 'Enter' && one) return run(() => DR.open(one));
       if (k === ' ' && one && !one.isFolder) return run(() => DR.quickLook(one));
