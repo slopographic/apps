@@ -34,6 +34,10 @@ balance, reversals, and exchange rates. Browser only, local only. All rules live
 - **Bank statements besides CSV**: the Bank tab reads OFX/QFX, QIF, camt.053 and MT940 through `shared/finance/`
   (`core/bank.js` `linesFromStatement`), with the same line keys as CSV. Pending camt entries are skipped; a statement in
   another currency than the base is refused. CSV files that are not UTF-8 are read as Windows-1252.
+- **Bank accounts**: the Bank tab's picker lists the chart's cash and bank accounts (10xx and 19xx assets, else every
+  asset) by their names, and remembers the last one in this browser. Pay bill, Payment for and Record as expense post to
+  1000 or 1010 by their method, so on any other account a line can only be matched or set aside. Unmatch remembers the
+  entry on the line (`rejected`), and no later match pairs them again.
 
 ## Limits
 - Posted entries cannot be edited or deleted; correct them with a reversal and a new entry.
