@@ -10,7 +10,16 @@
   DR.themeLabel = (t) => DR.t('drive.theme.' + t);
 
   DR.setView = function (v) { if (!DR.VIEWS.some((x) => x[0] === v)) return; S.view = v; S.sort = S.sorts[v] || { key: 'name', dir: 1 }; DR.savePrefs(); DR.render(); };
-  DR.setTheme = function (t) { document.documentElement.setAttribute('data-theme', t); try { localStorage.setItem('slop-drive.theme', JSON.stringify(t)); } catch (e) { /* blocked */ } };
+  /** A choice made here is the shared Slop theme (SlopTheme paints data-theme and the --sl-* colours together, and writes
+   * this app's key); without it, or when it cannot save, the page is still painted with the choice. */
+  DR.setTheme = function (t) {
+    const shared = { pro: 'dark', light: 'light', classic: 'classic' }[t];
+    const r = window.SlopTheme && shared ? SlopTheme.set(shared) : { ok: false };
+    if (r.ok) return;
+    if (window.SlopTheme && shared) SlopTheme.apply(shared);
+    document.documentElement.setAttribute('data-theme', t);
+    try { localStorage.setItem('slop-drive.theme', JSON.stringify(t)); } catch (e) { /* blocked */ }
+  };
 
   DR.renderCrumbs = function () {
     const box = $('crumbs'); box.replaceChildren();
