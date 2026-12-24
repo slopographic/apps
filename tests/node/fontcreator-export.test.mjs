@@ -153,3 +153,12 @@ test('the handwriting sheet: boxes on pages with their guide lines, the corner s
   const cut = SH.cut(img, [1, 0, 0, 0, 1, 0, 0, 0, 1], { x: 2, y: 2, w: 10, h: 6 });
   assert.equal(cut.width, 10); assert.equal(cut.height, 6); assert.equal(cut.data[0], 200);
 });
+
+test('a font past the glyph cap counts the characters it left out apart from the glyphs with no character', () => {
+  // 1 .notdef, 2 unencoded alternates, then more encoded glyphs than a project holds
+  const n = M.MAX_GLYPHS + 120, glyphs = { get: (i) => ({ unicode: i === 0 || i > n ? undefined : 0x4e00 + i, advanceWidth: 500, path: { commands: [] } }) };
+  const r = I.fromFont({ names: {}, unitsPerEm: 1000, ascender: 800, descender: -200, numGlyphs: n + 3, glyphs });
+  assert.equal(r.project.glyphs.length, M.MAX_GLYPHS);
+  assert.equal(r.skipped, 2);
+  assert.equal(r.capped, n - (M.MAX_GLYPHS - 1));
+});

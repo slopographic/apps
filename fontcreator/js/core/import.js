@@ -2,7 +2,7 @@
  * every glyph that has a character (outlines in font units; TrueType quadratics become cubics exactly; composite glyphs
  * come in drawn) and its pair kerning (the 'kern' table and GPOS pair adjustments, formats 1 and 2). Glyphs with no
  * character (ligatures, alternates) are left out: this app writes no substitution features. Pure; opentype.js parses.
- *   fromBytes(bytes) → { project, skipped, note }   a .ttf, .otf or .woff (WOFF2: unpack it first, io/woff2.js)
+ *   fromBytes(bytes) → { project, skipped, capped }   skipped: glyphs with no character; capped: characters past MAX_GLYPHS   a .ttf, .otf or .woff (WOFF2: unpack it first, io/woff2.js)
  *   fromFont(otFont) → the same, from an opentype.Font */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory;
@@ -71,7 +71,7 @@
     });
     p.glyphs = [];
     const byIndex = new Map();
-    let skipped = 0;
+    let skipped = 0, capped = 0;
     for (let i = 0; i < f.numGlyphs; i++) {
       const gl = f.glyphs.get(i);
       const cps = (gl.unicodes && gl.unicodes.length ? gl.unicodes : gl.unicode != null ? [gl.unicode] : []).filter((c) => c >= 0x20);
@@ -81,7 +81,7 @@
       const adv = Math.round(gl.advanceWidth || 0);
       if (i === 0) { p.glyphs.push({ id: '.notdef', name: '.notdef', unicode: null, advance: adv, contours }); byIndex.set(0, '.notdef'); continue; }
       for (const cp of cps) {
-        if (p.glyphs.length >= M.MAX_GLYPHS) { skipped++; continue; }
+        if (p.glyphs.length >= M.MAX_GLYPHS) { capped++; continue; }
         if (p.glyphs.some((g) => g.unicode === cp)) continue;
         p.glyphs.push({ id: CS.idOf(cp), name: CS.nameOf(cp), unicode: cp, advance: adv, contours: contours.map((c) => ({ closed: c.closed, pts: c.pts.map((q) => Object.assign({}, q)) })) });
         if (!byIndex.has(i)) byIndex.set(i, CS.idOf(cp));
@@ -96,7 +96,7 @@
     if (!p.metrics.capHeight && cap) { const b = P.bbox(cap.contours); if (b) p.metrics.capHeight = Math.round(b.y + b.h); }
     if (!p.metrics.xHeight && x) { const b = P.bbox(x.contours); if (b) p.metrics.xHeight = Math.round(b.y + b.h); }
     const clean = M.clean(p);
-    return { project: clean, skipped, note: skipped ? `${skipped} glyph${skipped === 1 ? '' : 's'} with no character (ligatures, alternates) left out` : '' };
+    return { project: clean, skipped, capped };
   }
   function fromBytes(bytes) {
     if (!OT) throw new Error('The font library is not loaded');
