@@ -168,10 +168,11 @@
     A.toolChanged();
     S.updateUndo(); S.updateStatus();
   }
+  function keyHint(id) { var k = A.key(id); return k ? ' (' + k + ')' : ''; } // the user's own shortcut, ⌘ on a Mac
   S.updateUndo = function () {
     S.els.btnUndo.disabled = !E.canUndo(); S.els.btnRedo.disabled = !E.canRedo();
-    S.els.btnUndo.title = E.canUndo() ? t('ui.undo_what', { what: E.undoLabel() }) + ' (Ctrl+Z)' : t('pdf.app.nothing_undo');
-    S.els.btnRedo.title = E.canRedo() ? t('ui.redo_what', { what: E.redoLabel() }) + ' (Ctrl+Shift+Z)' : t('pdf.app.nothing_redo');
+    S.els.btnUndo.title = E.canUndo() ? t('ui.undo_what', { what: E.undoLabel() }) + keyHint('edit.undo') : t('pdf.app.nothing_undo');
+    S.els.btnRedo.title = E.canRedo() ? t('ui.redo_what', { what: E.redoLabel() }) + keyHint('edit.redo') : t('pdf.app.nothing_redo');
   }
   var statusMsg = '', statusT = 0;
   A.status = function (msg, kind) {

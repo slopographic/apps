@@ -22,14 +22,15 @@
   };
   A.reverse = function () { var ids = O.selected(); E.commit(t('pdf.act.undo_reverse'), function (st) { E.ops.reverse(st, ids.length > 1 ? ids : null); }); A.announce(t(ids.length > 1 ? 'pdf.act.reversed_sel' : 'pdf.act.reversed_all')); };
   A.sort = function (mode) { E.commit(t('pdf.act.undo_sort'), function (st) { E.ops.sort(st, mode); }); A.announce(t('pdf.act.sorted')); };
-  S.insertIndex = function () {
-    var idx = O.selectedIndices(), w = A.insertOpts.where, n = E.state.pages.length;
+  // where = 'start' | 'before' | 'after' | 'end'; a menu passes its own, the Organize panel's Position is the default
+  S.insertIndex = function (where) {
+    var idx = O.selectedIndices(), w = where || A.insertOpts.where, n = E.state.pages.length;
     if (w === 'start') return 0;
     if (w === 'end' || !idx.length) return n;
     return w === 'before' ? idx[0] : idx[idx.length - 1] + 1;
   }
-  A.insertBlank = function () {
-    var o = A.insertOpts, at = S.insertIndex(), w, hh;
+  A.insertBlank = function (opts) {
+    var o = A.insertOpts, at = S.insertIndex(opts && opts.where), w, hh;
     if (o.size === 'same') {
       var nb = E.state.pages[at - 1] || E.state.pages[at];
       if (nb) { var vs = E.viewSize(nb); w = vs.w; hh = vs.h; } else { w = E.SIZES.a4[0]; hh = E.SIZES.a4[1]; }
@@ -43,27 +44,27 @@
     A.announce(t('pdf.act.inserted_blank', { pos: String(at + 1) }));
   };
   var OPEN_ACCEPT = 'application/pdf,.pdf,image/png,image/jpeg,image/webp,image/gif';
-  A.insertFromFile = function () {
-    return SlopIntake.pick({ to: 'pdf', accept: OPEN_ACCEPT, mode: 'add', data: { at: S.insertIndex() } }); // ui/drop.js
+  A.insertFromFile = function (opts) {
+    return SlopIntake.pick({ to: 'pdf', accept: OPEN_ACCEPT, mode: 'add', data: { at: S.insertIndex(opts && opts.where) } }); // ui/drop.js
   };
   A.pageMenuItems = function () {
     var ids = A.targetIds(), one = ids.length === 1;
     return [
-      { label: t('pdf.act.open_page_view'), key: 'Enter', act: function () { A.openPage(ids[0]); }, disabled: !one },
+      { label: t('pdf.act.open_page_view'), key: A.key('view.page'), act: function () { A.openPage(ids[0]); }, disabled: !one },
       '-',
-      { label: t('pdf.act.rotate_right'), key: 'R', act: function () { A.rotate(ids, 90); } },
-      { label: t('pdf.act.rotate_left'), key: 'Shift+R', act: function () { A.rotate(ids, -90); } },
-      { label: t('ui.duplicate'), key: 'Ctrl+D', act: function () { A.duplicate(ids); } },
+      { label: t('pdf.act.rotate_right'), key: A.key('pages.rotateRight'), act: function () { A.rotate(ids, 90); } },
+      { label: t('pdf.act.rotate_left'), key: A.key('pages.rotateLeft'), act: function () { A.rotate(ids, -90); } },
+      { label: t('ui.duplicate'), key: A.key('edit.duplicate'), act: function () { A.duplicate(ids); } },
       { label: t('pdf.act.crop_pages'), act: function () { A.openCrop(ids); } },
       { label: t('pdf.act.extract_new'), act: function () { A.extract(); } },
       one && A.sendSub ? A.sendSub(A.sendPageItems(ids[0]), t('pdf.act.send_page_to'), t('pdf.act.send_no_app')) : null,
       '-',
-      { label: t('pdf.act.insert_blank_after'), act: function () { A.insertOpts.where = 'after'; A.insertBlank(); } },
-      { label: t('pdf.act.insert_file_after'), act: function () { A.insertOpts.where = 'after'; A.insertFromFile(); } },
+      { label: t('pdf.act.insert_blank_after'), act: function () { A.insertBlank({ where: 'after' }); } },
+      { label: t('pdf.act.insert_file_after'), act: function () { A.insertFromFile({ where: 'after' }); } },
       { label: t('pdf.act.move_start'), act: function () { E.commit(t('pdf.act.undo_move'), function (st) { E.ops.move(st, ids, 0); }); } },
       { label: t('pdf.act.move_end'), act: function () { E.commit(t('pdf.act.undo_move'), function (st) { E.ops.move(st, ids, st.pages.length); }); } },
       '-',
-      { label: t('ui.delete'), key: 'Del', act: function () { A.remove(ids); } }
+      { label: t('ui.delete'), key: A.key('edit.delete'), act: function () { A.remove(ids); } }
     ];
   };
   A.splitPreview = function () {

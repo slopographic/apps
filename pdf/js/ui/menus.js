@@ -90,8 +90,8 @@
       { label: t('pdf.menu.duplicate_pages'), key: A.key('edit.duplicate'), act: function () { A.duplicate(A.targetIds()); }, disabled: !has },
       { label: t('pdf.menu.delete_pages'), key: A.key('edit.delete'), act: function () { A.remove(pg ? [Ed.pid] : A.targetIds()); }, disabled: !has },
       { label: t('pdf.menu.reverse'), act: A.reverse, disabled: !has },
-      { label: t('pdf.menu.insert_blank'), act: A.insertBlank, disabled: !has },
-      { label: t('pdf.menu.insert_file'), act: A.insertFromFile, disabled: !has }
+      { label: t('pdf.menu.insert_blank'), act: function () { A.insertBlank(); }, disabled: !has },
+      { label: t('pdf.menu.insert_file'), act: function () { A.insertFromFile(); }, disabled: !has }
     ];
   }
   S.viewMenu = function () {
