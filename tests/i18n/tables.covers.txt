@@ -5581,6 +5581,11 @@ Covers: sheetview/i18n/tr/app.js
 Covers: sheetview/i18n/uk/app.js
 Covers: sheetview/i18n/zh-CN/app.js
 Covers: sheetview/i18n/zh-TW/app.js
+Covers: shrink/i18n/en/app.js
+Covers: shrink/i18n/en/run.js
+Covers: shrink/i18n/index.js
+Covers: shrink/i18n/sv/app.js
+Covers: shrink/i18n/sv/run.js
 Covers: signature/i18n/ar/app.js
 Covers: signature/i18n/ar/copy.js
 Covers: signature/i18n/ar/form.js

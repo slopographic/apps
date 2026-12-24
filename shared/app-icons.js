@@ -72,6 +72,7 @@
     signature: '<rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 13l18 13 18-13"/><path d="M14 33c3-5 5-5 6-2s3 3 5-1 4-3 5 0 3 2 6-1"/>',
     transcribe: '<rect x="18" y="6" width="12" height="22" rx="6"/><path d="M12 22a12 12 0 0 0 24 0M24 34v6M17 40h14"/>',
     recorder: '<rect x="5" y="9" width="38" height="26" rx="3"/><path d="M17 41h14M24 35v6"/><circle cx="24" cy="22" r="6"/>',
+    shrink: '<rect x="16" y="18" width="16" height="12" rx="2"/><path d="M22 21v6l5-3z"/><path d="M6 6l8 8M14 7v7H7M42 6l-8 8M34 7v7h7M6 42l8-8M14 41v-7H7M42 42l-8-8M34 41v-7h7"/>',
     serials: '<path d="M8 10v28M13 10v28M17 10v28M23 10v28M27 10v28M33 10v28M38 10v28M42 10v28"/>',
     qr: '<rect x="6" y="6" width="14" height="14" rx="1.5"/><rect x="11" y="11" width="4" height="4"/><rect x="28" y="6" width="14" height="14" rx="1.5"/><rect x="33" y="11" width="4" height="4"/><rect x="6" y="28" width="14" height="14" rx="1.5"/><rect x="11" y="33" width="4" height="4"/><path d="M28 28h4v4h-4zM36 28h6M28 36v6h4M36 36h6v6h-6z"/>',
     colors: '<path d="M24 6c-10 0-18 7.5-18 17 0 8 6 13 12 13h3a3 3 0 0 1 2.2 5A2 2 0 0 0 24 44c10 0 18-8 18-19S34 6 24 6z"/><circle cx="15" cy="20" r="3"/><circle cx="23" cy="14" r="3"/><circle cx="32" cy="17" r="3"/><circle cx="34" cy="27" r="3"/>',

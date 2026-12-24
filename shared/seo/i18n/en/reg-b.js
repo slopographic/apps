@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -63,6 +60,13 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.recorder.features.1': 'Countdown, pause and resume, and a live timer',
   'seo.reg.recorder.features.2': 'Trim the start and end after recording',
   'seo.reg.recorder.features.3': 'WebM, MP4 or GIF; save to Slop Drive or open in SlopCut',
+  'seo.reg.shrink.title': 'Video compressor to a target size',
+  'seo.reg.shrink.tagline': 'Shrink a video to fit Discord, email or any size limit. Nothing uploaded.',
+  'seo.reg.shrink.features.0': 'Goals for Discord (10 MB) and email (25 MB), or any size',
+  'seo.reg.shrink.features.1': 'The bitrate worked out from the length, two passes to fit',
+  'seo.reg.shrink.features.2': 'Picture size and frame rate picked for the goal, or your own',
+  'seo.reg.shrink.features.3': 'Fast on this browser\'s own encoder, the video engine for the rest',
+  'seo.reg.shrink.features.4': 'MP4 or WebM; save to Slop Drive or open in SlopCut',
   'seo.reg.signature.title': 'Email signature generator',
   'seo.reg.signature.tagline': 'An email signature for Gmail, Outlook or Apple Mail. Nothing uploaded.',
   'seo.reg.signature.features.0': 'Name, title, company, phone, email, website, address and social links',

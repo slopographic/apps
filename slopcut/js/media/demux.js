@@ -1,6 +1,8 @@
 /* SlopCut: a small ISO-BMFF (MP4/MOV) demuxer for frame-accurate decoding with WebCodecs.
-   SE.demux.mp4(blob) → { duration, tracks: [{ id, type, codec, timescale, width, height, description,
+   SE.demux.mp4(blob) → { duration, tracks: [{ id, type, codec, timescale, width, height, rotation, description,
    sampleRate, channels, samples: [{ offset, size, dts, pts, dur, key }] (decode order, seconds) }] }
+   rotation: 0, 90, 180 or 270 from the track's matrix (a phone's portrait video is stored on its side); an AAC or MP3
+   track's codec and AudioSpecificConfig come from its esds box. Slop Shrink reads files with it too (shrink/js/media).
    Only reads the moov box up front; sample data is read on demand with SE.demux.reader(blob). */
 (function () {
   'use strict';
@@ -39,6 +41,26 @@
     }
     return null;
   }
+  /** An esds box (version and flags, then the ES, DecoderConfig and DecoderSpecificInfo descriptors): the codec, and for AAC
+   *  the AudioSpecificConfig AudioDecoder needs as its description. */
+  function esds(u) {
+    if (!u) return null;
+    let p = 4, oti = 0, dsi = null;
+    const len = () => { let n = 0, b; do { b = u[p++]; n = (n << 7) | (b & 0x7f); } while (b & 0x80 && p < u.length); return n; };
+    while (p < u.length) {
+      const tag = u[p++], n = len(), end = p + n;
+      if (tag === 3) {   // ES_ID, flags, then a dependency, a URL and an OCR id as the flags say; the descriptors follow inside
+        const f = u[p + 2], dep = f & 0x80 ? 2 : 0;
+        p += 3 + dep + (f & 0x40 ? 1 + u[p + 3 + dep] : 0) + (f & 0x20 ? 2 : 0);
+        continue;
+      }
+      if (tag === 4) { oti = u[p]; p += 13; continue; }
+      if (tag === 5) dsi = u.slice(p, end);
+      p = end;
+    }
+    if (oti === 0x6b || oti === 0x69) return { codec: 'mp3' };
+    return dsi && dsi.length ? { codec: 'mp4a.40.' + ((dsi[0] >> 3) || 2), description: dsi } : null;
+  }
   function codecOf(dv, entry, kids) {
     const fourcc = entry.type;
     const box = (t) => find(kids, t);
@@ -67,7 +89,10 @@
       const u = bytes(c), prof = u[1] >> 5, lvl = u[1] & 31, tierB = u[2] >> 7, hbd = (u[2] >> 6) & 1, twelve = (u[2] >> 5) & 1;
       return { codec: 'av01.' + prof + '.' + String(lvl).padStart(2, '0') + (tierB ? 'H' : 'M') + '.' + (hbd ? (twelve ? '12' : '10') : '08'), description: u.slice() };
     }
-    if (fourcc === 'mp4a') return { codec: 'mp4a.40.2' };
+    if (fourcc === 'mp4a') {   // a QuickTime file keeps its esds inside a wave box
+      const w = box('wave'), es = box('esds') || (w && find(boxes(dv, w.data, w.end), 'esds'));
+      return esds(es && bytes(es)) || { codec: 'mp4a.40.2' };
+    }
     if (fourcc === 'Opus') return { codec: 'opus' }; // i18n-ignore: a codec name
     return { codec: fourcc };
   }
@@ -79,7 +104,12 @@
     const handler = String.fromCharCode(...[0, 1, 2, 3].map((i) => dv.getUint8(hdlr.data + 8 + i)));
     const type = handler === 'vide' ? 'video' : handler === 'soun' ? 'audio' : handler;
     const t = { id: 0, type, timescale, samples: [] };
-    const tkhd = find(trak.kids, 'tkhd'); if (tkhd) t.id = dv.getUint32(tkhd.data + (dv.getUint8(tkhd.data) ? 20 : 12));
+    const tkhd = find(trak.kids, 'tkhd');
+    if (tkhd) {
+      const v1 = dv.getUint8(tkhd.data), m = tkhd.data + (v1 ? 52 : 40);   // the matrix: a b u / c d v / x y w (16.16)
+      t.id = dv.getUint32(tkhd.data + (v1 ? 20 : 12));
+      if (m + 8 <= tkhd.end) t.rotation = (Math.round((Math.atan2(dv.getInt32(m + 4), dv.getInt32(m)) * 180) / Math.PI) + 360) % 360;
+    }
     const stsd = find(stbl.kids, 'stsd');
     if (stsd) {
       const e = boxes(dv, stsd.data + 8, stsd.end)[0];

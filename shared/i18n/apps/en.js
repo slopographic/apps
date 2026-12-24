@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.mq.serials': 'count unique serials',
   'seo.mq.transcribe': 'Voice and audio to text',
   'seo.mq.recorder': 'Screen recorder',
+  'seo.mq.shrink': 'Video compressor to a target size',
   'seo.mq.signature': 'Email signature generator',
   'seo.mq.qr': 'QR code generator',
   'seo.mq.colors': 'Colour picker',
