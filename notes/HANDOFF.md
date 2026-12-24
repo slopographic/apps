@@ -23,7 +23,8 @@ Slop Notes keeps notebooks, folders and Markdown notes in Slop Drive. It is regi
   - PDF: the print view. A hidden frame holds the note's page and the print dialog opens; "Save as PDF" gives the PDF.
   - Word (.doc): HTML with the Office namespaces, which Word opens.
   - Whole notebook as a zip of Markdown or HTML files, in folders, through the shared zip writer (`shared/office/zip.js`). Notebook menu: Export notebook.
-- **Trash:** Delete moves a note to the Slop Drive Trash. Deleting a notebook or a folder moves everything in it to the Trash. Restore from the Drive Trash.
+- **Trash:** Delete moves a note to the Slop Drive Trash. Deleting a notebook or a folder moves everything in it to the Trash. The toast's Undo (or Ctrl+Z outside the note's text) takes it back out (`js/undo.js`, SlopUndo); later, restore from the Drive Trash.
+- **The note list:** one Tab stop; ArrowUp, ArrowDown, Home and End move, Enter opens. Shift-click or Shift+arrow picks a range, Ctrl-click (⌘-click) adds or drops one, Escape lets go. The right-click menu of picked notes moves them to a folder or notebook, pins them, exports them as one Markdown zip, or trashes them after one question (`js/bulk.js`). Notes (the picked ones together) drag onto a notebook, a folder or Whole notebook in the sidebar (`js/pick.js`). Every move can be undone like the Trash.
 - **Commands (SlopCmd):** New note (Ctrl+Alt+N), New notebook, New folder, Export as .md or .html, Search notes (Ctrl+Shift+F), Pin or unpin (Ctrl+Alt+P), Move to Trash, Cycle view (Ctrl+Alt+V), Next and Previous note (Ctrl+Alt+Arrow keys).
 - **Phone (390 px):** the note list or the editor, one at a time (Back returns to the list). The notebooks, folders and tags are a drawer from the left over them: View ▸ Notebooks opens and closes it (`SlopSheet` from `shared/ui/sheet.js`, `side: 'start'`, attached in `js/main.js`), and the shared ×, Escape, a tap outside, a swipe left or choosing a notebook or folder close it. `S.pane` no longer has a 'side' value.
 
@@ -43,6 +44,7 @@ Slop Notes keeps notebooks, folders and Markdown notes in Slop Drive. It is regi
 - `js/state.js`: the shared state and the filters the list, tags and folders use.
 - `js/actions.js`: every change (new, rename, pin, move, trash, select, export). The views and menus call these.
 - `js/side.js`, `js/list.js`, `js/editor.js`: the sidebar, the note list and the editor with the preview, the caret insert and the HTML-table paste.
+- `js/pick.js`, `js/bulk.js`, `js/undo.js`: the list's keys, picking and drag; the actions on several notes; undo for moves and the Trash. Tests: `tests/notes/list.test.html`.
 - `js/menus.js`: right-click menus, the Export items (`exportItems`) and F2 rename. `js/commands.js`: the SlopCmd commands.
 - `js/blocks.js`: the block menu and its dialogs. `js/table.js`: the Markdown table builder and the HTML table converter. `js/video.js`: video links and the card.
 - `js/markdown.js`: the renderer (tables, callouts). `js/export.js`: the .md, .html, .txt, .doc and print exports and the notebook zip. `js/plain.js`: Markdown to plain text. `js/dom.js`: small DOM helpers.

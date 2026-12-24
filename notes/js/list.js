@@ -1,6 +1,8 @@
-/* The note list: the notes the sidebar and the search allow, pinned first, newest first. */
+/* The note list: the notes the sidebar and the search allow, pinned first, newest first. Its keys, picking and drag are
+ * in pick.js. */
 import { S, visibleNotes, snippet, curBook, curFolder } from './state.js';
 import * as A from './actions.js';
+import { decorate, onRowClick } from './pick.js';
 import { $, el, clear, dateText, t } from './dom.js';
 
 function crumb() {
@@ -14,12 +16,12 @@ export function renderList() {
   const items = visibleNotes();
   for (const n of items) {
     const meta = [dateText(n.modified), n.tags.length ? n.tags.map((g) => '#' + g).join(' ') : ''].filter(Boolean).join(' · ');
-    box.append(el('button', { class: 'nt-note' + (n.id === S.noteId ? ' on' : ''), type: 'button', 'data-kind': 'note', 'data-id': n.id,
-      'aria-current': n.id === S.noteId ? 'true' : null, onclick: () => A.selectNote(n.id) },
+    box.append(decorate(el('button', { class: 'nt-note' + (n.id === S.noteId ? ' on' : ''), type: 'button', 'data-kind': 'note', 'data-id': n.id,
+      'aria-current': n.id === S.noteId ? 'true' : null, onclick: (e) => { if (!onRowClick(e, n.id)) A.selectNote(n.id); } },
     el('span', { class: 'nt-note-top' }, n.pinned ? el('span', { class: 'nt-pin', title: t('notes.app.pinned'), 'aria-label': t('notes.app.pinned') }, '★') : null,
       el('span', { class: 'nt-note-title' }, n.title || t('ui.untitled'))),
     el('span', { class: 'nt-note-snip' }, snippet(n.body) || t('notes.app.no_text')),
-    el('span', { class: 'nt-note-meta' }, meta)));
+    el('span', { class: 'nt-note-meta' }, meta)), n.id));
   }
   const none = $('nt-none');
   none.hidden = items.length > 0;

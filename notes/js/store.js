@@ -91,6 +91,10 @@ export async function trash(ids) {
   const now = Date.now();
   for (const id of ids) await SH().update(id, { trashedAt: now });
 }
+/** Takes items out of the Drive Trash (the undo of trash). */
+export async function untrash(ids) {
+  for (const id of ids) await SH().update(id, { trashedAt: null });
+}
 
 /* ---------- debounced saves ---------- */
 const dirty = new Map();
