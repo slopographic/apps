@@ -19,15 +19,17 @@ const SEP = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
 /** A link target that is safe to put in href (the text is already escaped): web, mail, phone, in-page or relative. */
 const safeHref = (u) => globalThis.SlopSanitize.url(u, 'link');
 
-/** Inline Markdown on one line of text. Code spans are pulled out first so their contents stay literal. */
+/** Inline Markdown on one line of text. Code spans are pulled out first so their contents stay literal; so are the
+ * finished image tags and link openings, so the emphasis rules never reach into an address (…/_build_/…). */
 export function inline(raw) {
   const spans = [];
-  let s = String(raw).replace(/`([^`\n]+)`/g, (_, c) => { spans.push('<code>' + esc(c) + '</code>'); return '\u0001' + (spans.length - 1) + '\u0001'; });
+  const hold = (html) => { spans.push(html); return '\u0001' + (spans.length - 1) + '\u0001'; };
+  let s = String(raw).replace(/`([^`\n]+)`/g, (_, c) => hold('<code>' + esc(c) + '</code>'));
   s = esc(s);
-  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => (/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=]+$/i.test(url) ? `<img alt="${alt}" src="${url}">` : alt));
+  s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, url) => (/^data:image\/(png|jpe?g|gif|webp);base64,[a-z0-9+/=]+$/i.test(url) ? hold(`<img alt="${alt}" src="${url}">`) : alt));
   s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, text, url) => {
     const h = safeHref(url);
-    return h ? `<a href="${h}" target="_blank" rel="noopener noreferrer">${text}</a>` : text;
+    return h ? `${hold(`<a href="${h}" target="_blank" rel="noopener noreferrer">`)}${text}</a>` : text;
   });
   s = s.replace(/\*\*([^*\n]+?)\*\*/g, '<strong>$1</strong>').replace(/__([^_\n]+?)__/g, '<strong>$1</strong>');
   s = s.replace(/~~([^~\n]+?)~~/g, '<del>$1</del>');
