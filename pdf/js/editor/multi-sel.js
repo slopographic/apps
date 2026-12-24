@@ -127,7 +127,7 @@
   Ed.setProp = function (key, val, keyOf) {
     if (group.length < 2) return setProp.apply(this, arguments);
     var has = function (x) { var k = keyOf ? keyOf(x) : key; return k && (x[k] !== undefined || (k === 'opacity' && x.type !== 'whiteout' && x.type !== 'redact')) ? k : null; };
-    each(function () { return U.t('pdf.ed.undo_change_prop', { prop: Ed.propLabel(key) }); }, function (q, ids) {
+    each(function () { return U.t('pdf.ed.undo_change_prop', { prop: Ed.propLabel(keyOf ? 'color' : key) }); }, function (q, ids) {
       q.annots.forEach(function (x) { var k = ids.indexOf(x.id) >= 0 && has(x); if (k) S.applyProp(x, k, val); });
     }, 'gprop:' + group.join() + ':' + key);
   };

@@ -19,8 +19,6 @@
 @media (pointer: coarse) { .obj-h { width: 20px; height: 20px; margin: -10px 0 0 -10px; } .obj-rot { width: 22px; height: 22px; margin: -44px 0 0 -11px; } }
 #btnObjects.on { background: var(--accent-soft, rgba(212, 255, 58, .16)); color: var(--fg); box-shadow: inset 0 0 0 1px var(--accent-line, #d4ff3a); }
 .selbar-btn.is-danger { color: var(--danger, #ff5a6e); }
-.obj-pop { flex-direction: column; gap: 2px; min-width: 170px; }
-.obj-pop .selbar-btn { justify-content: flex-start; }
 
 /* PDF layers (optional content groups) in the Layers section */
 .ocg-sec { margin-top: 12px; }

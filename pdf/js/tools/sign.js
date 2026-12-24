@@ -95,14 +95,15 @@
       });
       panes.saved.append(grid, h('button', { type: 'button', class: 'btn sm danger-text', onclick: function () { SlopUI.confirm(t('pdf.tool.sign.clear_saved'), t('pdf.tool.sign.clear_all_msg'), t('pdf.tool.sign.clear'), { danger: true }).then(function (ok) { if (ok) { S.clear(); chosen = null; paintSaved(); paintTabs(); } }); } }, t('pdf.tool.sign.clear_all')));
     }
-    function paintTabs() {
-      tabs.innerHTML = '';
-      [['draw', t('pdf.tool.sign.tab_draw')], ['type', t('pdf.tool.sign.tab_type')], ['saved', t('pdf.tool.sign.tab_saved', { n: S.saved().length })]].forEach(function (tb) {
-        var b = h('button', { type: 'button', role: 'tab', class: 'sg-tab' + (tab === tb[0] ? ' on' : ''), 'aria-selected': tab === tb[0] ? 'true' : 'false' }, tb[1]);
-        b.addEventListener('click', function () { tab = tb[0]; paintTabs(); show(); });
-        tabs.appendChild(b);
-      });
-    }
+    // the tabs: SlopTabs (shared/ui/tabs.js: one tabbable tab, the arrow keys, Home and End); only the Saved count changes
+    var tabEls = {};
+    [['draw', t('pdf.tool.sign.tab_draw')], ['type', t('pdf.tool.sign.tab_type')], ['saved', '']].forEach(function (tb) {
+      tabs.appendChild(tabEls[tb[0]] = h('button', { type: 'button', role: 'tab', class: 'sg-tab', 'data-view': tb[0], 'aria-selected': 'false' }, tb[1]));
+    });
+    function paintTabs() { tabEls.saved.textContent = t('pdf.tool.sign.tab_saved', { n: S.saved().length }); }
+    var tabsUI = SlopTabs.mount(tabs, { panel: function (k) { return panes[k]; }, onShow: function (k) {
+      tab = k; Object.keys(tabEls).forEach(function (x) { tabEls[x].classList.toggle('on', x === k); }); show();
+    } });
     var body = h('div', { class: 'sg' }, tabs, panes.draw, panes.type, panes.saved);
     var saveChk = SlopUI.check(t('pdf.tool.sign.save_check'), true);
     body.appendChild(h('div', { class: 'sg-save' }, saveChk.el));
@@ -128,7 +129,7 @@
       return false;
     }
     var dlg = SlopUI.dialog({ title: t('pdf.tool.sign.dlg_title'), body: body, cls: 'sui-wide sp-sign-dlg', buttons: [{ label: t('menu.cancel') }, { label: t('pdf.tool.sign.place'), primary: true, act: place }] });
-    paintTabs(); show();
+    paintTabs(); tabsUI.show(tab);
 
     function sizePad() {
       requestAnimationFrame(function () {

@@ -23,7 +23,7 @@
     PT.reset();
     PT.win.getSelection().removeAllRanges();
     // a Replace dialog left open by an earlier spec covers the page and takes the pointer (it is modal)
-    const fm = doc().querySelector('.find-modal'); if (fm) fm.hidden = true;
+    if (PT.win.SlopPdfFind && PT.win.SlopPdfFind.closeReplace) PT.win.SlopPdfFind.closeReplace();
     await PT.open(await PT.makePdf(pages), name);
     const id = PT.E.state.pages[0].id;
     PT.A.openPage(id);

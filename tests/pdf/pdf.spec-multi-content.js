@@ -79,7 +79,11 @@
     it('pictures with no q/cm of their own and an inline image move in one step, then delete in one step', async () => {
       await SE.open(await bare(), 'mc-bare.pdf'); await objs();
       expect(all(await PT.painted(await PT.E.build()))).toEqual(['image 160,60', 'image 40,60', 'inline 300,200']);
-      const sel = async () => { await SE.drag(SE.at(20, 90), 340 * z(), 190 * z()); await waitFor(() => C().objs.length === 3, { timeout: 5000 }); };
+      const sel = async () => {
+        await objs(); // the objects of the content shown now (a move made a new copy)
+        await SE.drag(SE.at(20, 90), 340 * z(), 190 * z());
+        try { await waitFor(() => C().objs.length === 3, { timeout: 5000 }); } catch (e) { throw new Error('selected ' + JSON.stringify(C().objs) + ' of ' + JSON.stringify((await objs()).map((o) => o.id + ' ' + o.box))); }
+      };
       await sel();
       expect(C().blocks.length).toBe(0);
       SE.key(doc().body, 'ArrowRight', { shiftKey: true });
