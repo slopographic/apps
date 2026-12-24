@@ -55,6 +55,7 @@
     ['signature', 'E-postsignatur', 'En e-postsignatur för Gmail, Outlook eller Apple Mail.'],
     ['qr', 'QR-koder', 'QR-koder för länkar, wifi, kontakter och mer.'],
     ['colors', 'Färger', 'Plocka färger, skapa paletter och kontrollera kontrast.'],
+    ['text', 'Ordräknare', 'Räkna ord och tecken, ändra skiftläge, sortera rader, sök och ersätt.'],
     ['fontcreator', 'Typsnittsverktyg', 'Skapa ett eget typsnitt: rita, spåra din handstil eller redigera ett typsnitt.'],
     ['scan', 'Dokumentskanner', 'Foton av sidor till en ren PDF: kanterna hittas, skuggorna försvinner.'],
     ['workflows', 'Arbetsflöden', 'Koppla ihop appar till ett arbetsflöde för många filer.'],

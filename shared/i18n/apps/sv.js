@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.eml.title': 'Visa och konvertera EML-filer', 'seo.reg.eml.tagline': 'Förhandsgranska, skriv ut och konvertera e-postfiler (.eml). Inget laddas upp.', 'seo.mq.eml': 'Visa och konvertera EML-filer',
   'seo.reg.checksum.title': 'Checksum: kontrollera filers kontrollsummor', 'seo.reg.checksum.tagline': 'SHA-256 och andra kontrollsummor för valfri fil. Inget laddas upp.', 'seo.mq.checksum': 'kontrollera filers kontrollsummor',
   'seo.reg.diff.title': 'Slop Compare: jämför två texter, filer, PDF:er eller bilder', 'seo.reg.diff.tagline': 'Jämför två texter, filer, PDF:er eller bilder och se varje ändring. Inget laddas upp.', 'seo.mq.diff': 'jämför två texter',
+  'seo.reg.text.title': 'Ordräknare och textverktyg', 'seo.reg.text.tagline': 'Räkna ord och tecken, ändra skiftläge, sortera rader, sök och ersätt. Inget laddas upp.', 'seo.mq.text': 'Ordräknare och textverktyg',
   'seo.reg.nodes.title': 'Slopnodes: nodkalkylator', 'seo.reg.nodes.tagline': 'En nodkalkylator: namngivna formler, sammankopplade, som uppdateras direkt. Inget laddas upp.', 'seo.mq.nodes': 'nodkalkylator',
   'seo.reg.serials.title': 'Serial counter: räkna unika serienummer i foton', 'seo.reg.serials.tagline': 'Räkna unika serienummer i en mängd foton. Inget laddas upp.', 'seo.mq.serials': 'räkna unika serienummer i foton',
   'seo.reg.transcribe.title': 'Tal och ljud till text', 'seo.reg.transcribe.tagline': 'Tal, MP3 eller video till text på din enhet. Inget laddas upp.', 'seo.mq.transcribe': 'Tal och ljud till text',

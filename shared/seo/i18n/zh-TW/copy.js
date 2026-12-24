@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.app.checksum.description': '在瀏覽器中為任何檔案計算 SHA-256、SHA-384、SHA-512 或 SHA-1，並與公布的雜湊值比對。檔案不會上傳。',
   'seo.app.diff.title': 'Slop Compare：比較兩段文字、檔案、PDF 或圖片 | Slopographic',
   'seo.app.diff.description': '在瀏覽器中比較兩段文字、程式碼檔、JSON、CSV、PDF 或圖片：逐字顯示每一處變更，並產生報告與 .patch。檔案不會上傳。',
+  'seo.app.text.title': 'Slop Text：免費字數統計與文字工具 | Slopographic',
+  'seo.app.text.description': '邊輸入邊統計字數、字元數和閱讀時間，檢查關鍵字密度，切換大小寫，排序行，並在瀏覽器中搜尋與取代。內容不會上傳。',
   'seo.app.nodes.title': 'Slopnodes：即時公式的節點計算機 | Slopographic',
   'seo.app.nodes.description': '節點計算機：以名稱串連的命名公式，變更任一數值，下游所有節點都會即時更新。在瀏覽器中執行，適合工程與財務試算。',
   'seo.app.sorter.title': 'Slop Photo Sorter：滑動挑出最佳照片 | Slopographic',

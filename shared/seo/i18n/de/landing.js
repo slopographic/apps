@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.landing.checksum.description': 'Checksum berechnet SHA-256-, SHA-384-, SHA-512- und SHA-1-Hashes jeder Datei im Browser und prüft sie gegen einen veröffentlichten Hash. Kein Upload.',
   'seo.landing.diff.title': 'Kostenloses Vergleichswerkzeug für Texte, Dateien, PDFs | Slopographic',
   'seo.landing.diff.description': 'Slop Compare zeigt Änderungen zwischen zwei Texten, Code-, JSON- oder CSV-Dateien, PDFs oder Bildern, nebeneinander und Wort für Wort. Kostenlos.',
+  'seo.landing.text.title': 'Kostenloser Wortzähler und Zeichenzähler online | Slop Text',
+  'seo.landing.text.description': 'Kostenloser Wortzähler: Wörter, Zeichen, Sätze, Lesezeit und Schlüsselwortdichte, dazu Schreibweise ändern, Suchen und Ersetzen. Nichts wird hochgeladen.',
   'seo.landing.nodes.title': 'Kostenloser Knotenrechner mit Live-Formeln | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes ist ein Knotenrechner: benannte Formeln, über ihre Namen verbunden, mit Einheiten, Währung und Datum. Änderungen aktualisieren alle Knoten.',
   'seo.landing.sorter.title': 'Fotoauswahl: mit Wischen das Beste behalten | Slop Photo Sorter',

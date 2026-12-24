@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.eml.title': 'EMLのプレビューと変換', 'seo.reg.eml.tagline': 'メールファイル（.eml）をプレビュー、印刷、変換します。アップロードはありません。', 'seo.mq.eml': 'EMLのプレビューと変換',
   'seo.reg.checksum.title': 'Checksum：ファイルのハッシュ確認ツール', 'seo.reg.checksum.tagline': '任意のファイルのSHA-256などのハッシュ。アップロードはありません。', 'seo.mq.checksum': 'Checksum：ファイルのハッシュ確認ツール',
   'seo.reg.diff.title': 'Slop Compare：2つのテキスト、ファイル、PDF、画像の差分', 'seo.reg.diff.tagline': '2つのテキスト、ファイル、PDF、画像を比較し、すべての変更点を表示します。アップロードはありません。', 'seo.mq.diff': 'Slop Compare：2つのテキスト、ファイル、PDF、画像の差分',
+  'seo.reg.text.title': '文字数カウントとテキストツール', 'seo.reg.text.tagline': '単語と文字を数え、大文字小文字を変え、行を並べ替え、検索と置換ができます。アップロードはされません。', 'seo.mq.text': '文字数カウントとテキストツール',
   'seo.reg.nodes.title': 'Slopnodes：ノード計算機', 'seo.reg.nodes.tagline': '名前を付けた数式をつないで、リアルタイムに更新するノード計算機です。アップロードはありません。', 'seo.mq.nodes': 'Slopnodes：ノード計算機',
   'seo.reg.serials.title': 'シリアル番号カウンター：写真から一意のシリアルを数える', 'seo.reg.serials.tagline': '一連の写真の中から一意のシリアル番号を数えます。アップロードはありません。', 'seo.mq.serials': 'シリアル番号カウンター：写真から一意のシリアルを数える',
   'seo.reg.transcribe.title': '音声と音声ファイルのテキスト変換', 'seo.reg.transcribe.tagline': '声、MP3、動画を端末上でテキストに変換します。アップロードはありません。', 'seo.mq.transcribe': '音声と音声ファイルのテキスト変換',

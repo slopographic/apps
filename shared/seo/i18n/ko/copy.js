@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.app.checksum.description': '브라우저에서 어떤 파일이든 SHA-256, SHA-384, SHA-512 또는 SHA-1을 계산하고, 공개된 해시와 비교하세요. 업로드되지 않습니다.',
   'seo.app.diff.title': 'Slop Compare: 텍스트, 파일, PDF, 이미지 비교 | Slopographic',
   'seo.app.diff.description': '브라우저에서 두 텍스트, 코드 파일, JSON, CSV, PDF, 이미지를 비교하세요. 모든 변경 사항을 단어 단위로 보여 주고 보고서와 .patch 파일을 만듭니다. 업로드되지 않습니다.',
+  'seo.app.text.title': 'Slop Text: 무료 단어 수 세기 및 텍스트 도구 | Slopographic',
+  'seo.app.text.description': '입력하는 동안 단어, 글자, 읽는 시간을 세고, 키워드 밀도를 확인하고, 대소문자를 바꾸고, 줄을 정렬하고, 브라우저에서 찾아서 바꿀 수 있습니다. 아무것도 업로드되지 않습니다.',
   'seo.app.nodes.title': 'Slopnodes: 실시간 수식이 있는 노드 계산기 | Slopographic',
   'seo.app.nodes.description': '이름 붙인 수식을 이름으로 연결하는 노드 계산기입니다. 값을 바꾸면 아래에 연결된 모든 노드가 갱신됩니다. 브라우저에서 실행됩니다.',
   'seo.app.sorter.title': 'Slop Photo Sorter: 밀어서 좋은 사진 고르기 | Slopographic',

@@ -37,6 +37,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.appdesc.eml': '預覽電子郵件檔案（.eml）、列印，或儲存為 PDF。遠端圖片會被封鎖。',
   'ui.appdesc.checksum': '為此裝置上的任何檔案計算 SHA-256、SHA-1、SHA-384 或 SHA-512 雜湊值，並以公布的雜湊值核對檔案。',
   'ui.appdesc.diff': '比較兩份文字、程式碼檔案、JSON、CSV、PDF 或圖片，逐字查看每一項變更，然後下載報告或 .patch。',
+  'ui.appdesc.text': '邊輸入邊統計字數、字元數、句子和閱讀時間，查看關鍵字密度，切換大小寫，排序與整理行，並使用正規表示式搜尋與取代。',
   'ui.appdesc.nodes': '節點計算機：每個節點是一個名稱與一條公式，在另一條公式中使用的名稱即為連線，變更會更新下游的每個節點。單位、貨幣與日期與 Slopculator 相同。',
   'ui.appdesc.signature': '製作電子郵件簽名，包含您的姓名、職稱、公司、聯絡資料、標誌與社群連結，然後複製到 Gmail、Outlook 或 Apple Mail。',
   'ui.appdesc.transcribe': '在此裝置上將語音錄音、MP3 或影片的聲音轉為文字，然後儲存為文字、Word 或字幕。',

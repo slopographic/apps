@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.landing.checksum.description': 'Checksum beräknar SHA-256, SHA-384, SHA-512 och SHA-1 för valfri fil i webbläsaren och jämför en fil med en publicerad hash. Inget laddas upp.',
   'seo.landing.diff.title': 'Gratis jämförelseverktyg: texter, filer, PDF:er och bilder | Slopographic',
   'seo.landing.diff.description': 'Slop Compare visar vad som ändrats mellan två texter, kodfiler, JSON- eller CSV-filer, PDF:er eller bilder, sida vid sida och ord för ord. Inget laddas upp.',
+  'seo.landing.text.title': 'Gratis ordräknare och teckenräknare på nätet | Slop Text',
+  'seo.landing.text.description': 'Gratis ordräknare: ord, tecken, meningar, lästid och nyckelordstäthet, plus skiftlägesbyte, radsortering och sök och ersätt. Inget laddas upp.',
   'seo.landing.nodes.title': 'Gratis nodkalkylator: levande formler som kopplas ihop | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes är en nodkalkylator: namngivna formler kopplade via namn, med enheter, valuta och datum. En ändring uppdaterar alla noder direkt. Inget laddas upp.',
   'seo.landing.sorter.title': 'Gallra foton: svep för att behålla de bästa, gratis | Slop Photo Sorter',

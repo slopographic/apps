@@ -49,6 +49,7 @@
     eml: ['eml', 'email', 'mail', 'message', 'outlook', 'pdf', 'print email', 'attachments'],
     checksum: ['checksum', 'hash', 'sha256', 'sha-256', 'sha1', 'verify', 'integrity', 'file hash'],
     diff: ['diff', 'compare', 'difference', 'text compare', 'file compare', 'pdf compare', 'image compare', 'json diff', 'csv diff', 'patch'],
+    text: ['word counter', 'character counter', 'case converter', 'uppercase', 'sort lines', 'remove duplicate lines', 'find and replace', 'regex', 'keyword density', 'reading time'],
     nodes: ['node', 'graph', 'calculator', 'formula', 'spreadsheet', 'variables', 'wire', 'flow', 'live'],
     signature: ['email signature', 'signature generator', 'gmail signature', 'outlook signature', 'apple mail signature', 'html signature', 'business signature', 'email footer'],
     speak: ['text to speech', 'tts', 'read aloud', 'read out loud', 'narrate', 'audiobook', 'voice over', 'text to mp3', 'listen', 'natural reader'],

@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'ui.appdesc.eml': 'Visualize arquivos de e-mail (.eml), imprima-os ou salve-os em PDF. Imagens remotas são bloqueadas.',
   'ui.appdesc.checksum': 'Calcule hashes SHA-256, SHA-1, SHA-384 ou SHA-512 de qualquer arquivo neste dispositivo, e confira um arquivo com um hash publicado.',
   'ui.appdesc.diff': 'Compare dois textos, arquivos de código, JSON, CSV, PDFs ou imagens e veja cada mudança, palavra por palavra, depois baixe um relatório ou um .patch.',
+  'ui.appdesc.text': 'Conta palavras, caracteres, frases e tempo de leitura enquanto você digita, mostra a densidade de palavras-chave, muda maiúsculas, ordena e limpa linhas, e busca e substitui com expressões regulares.',
   'ui.appdesc.nodes': 'Uma calculadora de nós: cada nó é um nome e uma fórmula; um nome usado em outra fórmula é um fio, e uma mudança atualiza todos os nós seguintes. Unidades, moeda e datas como no Slopculator.',
   'ui.appdesc.signature': 'Crie uma assinatura de e-mail com seu nome, cargo, empresa, contatos, logotipo e links de redes sociais, depois copie para Gmail, Outlook ou Apple Mail.',
   'ui.appdesc.transcribe': 'Transforme uma gravação de voz, um MP3 ou o som de um vídeo em texto neste dispositivo, depois salve como texto, Word ou legendas.',

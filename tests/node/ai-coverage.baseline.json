@@ -350,6 +350,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "text": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "nodes": {
   "create": true,
   "add": true,

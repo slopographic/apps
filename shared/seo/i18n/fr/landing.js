@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.checksum.description': 'Checksum calcule les empreintes SHA-256, SHA-384, SHA-512 et SHA-1 de tout fichier dans le navigateur, et vérifie une empreinte publiée. Rien n’est envoyé.',
   'seo.landing.diff.title': 'Comparaison gratuite : textes, fichiers, PDF et images | Slopographic',
   'seo.landing.diff.description': 'Slop Compare montre ce qui a changé entre deux textes, fichiers de code, JSON ou CSV, PDF ou images, côte à côte et mot à mot, gratuitement. Rien n’est envoyé.',
+  'seo.landing.text.title': 'Compteur de mots et de caractères gratuit en ligne | Slop Text',
+  'seo.landing.text.description': 'Compteur de mots gratuit : caractères, phrases, temps de lecture et densité des mots-clés, avec changement de casse et chercher-remplacer. Rien n’est envoyé.',
   'seo.landing.nodes.title': 'Calculatrice à nœuds gratuite : formules en direct reliées | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes est une calculatrice à nœuds : des formules nommées reliées par leurs noms, avec unités, devises et dates. Une modification met à jour tous les nœuds.',
   'seo.landing.sorter.title': 'Tri de photos gratuit : garder les meilleures | Slop Photo Sorter',

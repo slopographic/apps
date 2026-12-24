@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.landing.checksum.description': 'Checksum calcola gli hash SHA-256, SHA-384, SHA-512 e SHA-1 di ogni file nel browser e verifica un file rispetto a un hash pubblicato. Nulla viene caricato.',
   'seo.landing.diff.title': 'Strumento di confronto gratuito: testi, file, PDF e immagini | Slopographic',
   'seo.landing.diff.description': 'Slop Compare mostra cosa è cambiato tra due testi, file di codice, JSON o CSV, PDF o immagini, affiancati e parola per parola, gratis. Nulla viene caricato.',
+  'seo.landing.text.title': 'Contatore di parole e di caratteri gratis online | Slop Text',
+  'seo.landing.text.description': 'Contatore di parole gratis: caratteri, frasi, tempo di lettura e densità delle parole chiave, più cambio maiuscole e cerca e sostituisci. Non si carica nulla.',
   'seo.landing.nodes.title': 'Calcolatrice a nodi gratuita con formule in tempo reale | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes è una calcolatrice a nodi: formule con nome, collegate per nome, con unità, valute e date. Ogni modifica aggiorna tutti i nodi. Nulla viene caricato.',
   'seo.landing.sorter.title': 'Selezione di foto: scorri per tenere le migliori | Slop Photo Sorter',

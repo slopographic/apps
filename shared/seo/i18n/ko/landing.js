@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.checksum.description': 'Checksum은 브라우저에서 어떤 파일이든 SHA-256, SHA-384, SHA-512, SHA-1 해시를 계산하고, 공개된 해시와 파일을 비교합니다. 아무것도 업로드되지 않습니다.',
   'seo.landing.diff.title': '무료 비교 도구: 텍스트, 파일, PDF, 이미지 비교 | Slopographic',
   'seo.landing.diff.description': 'Slop Compare는 두 텍스트, 코드 파일, JSON이나 CSV 파일, PDF 또는 이미지의 변경 사항을 나란히, 단어 단위로 보여 줍니다. 무료이며 아무것도 업로드되지 않습니다.',
+  'seo.landing.text.title': '무료 단어 수 세기 및 글자 수 세기 온라인 | Slop Text',
+  'seo.landing.text.description': '무료 단어 수 세기: 단어, 글자, 문장, 읽는 시간, 키워드 밀도와 함께 대소문자 변환기, 줄 정렬기, 찾아서 바꾸기를 제공합니다. 아무것도 업로드되지 않습니다.',
   'seo.landing.nodes.title': '무료 노드 계산기: 실시간 수식을 서로 연결 | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes는 이름 붙인 수식을 이름으로 연결하는 노드 계산기입니다. 단위, 통화, 날짜를 지원하며, 값을 바꾸면 모든 노드가 한꺼번에 갱신됩니다. 아무것도 업로드되지 않습니다.',
   'seo.landing.sorter.title': '사진 골라내기 도구: 밀어서 가장 좋은 사진 남기기, 무료 | Slop Photo Sorter',

@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.landing.checksum.description': 'Checksum computes SHA-256, SHA-384, SHA-512 and SHA-1 hashes for any file in your browser, and checks a file against a published hash. Nothing is uploaded.',
   'seo.landing.diff.title': 'Free diff tool: compare texts, files, PDFs and images | Slopographic',
   'seo.landing.diff.description': 'Slop Compare shows what changed between two texts, code files, JSON or CSV files, PDFs or images, side by side and word by word, free. Nothing is uploaded.',
+  'seo.landing.text.title': 'Free word counter and character counter online | Slop Text',
+  'seo.landing.text.description': 'Free word counter: words, characters, sentences, reading time and keyword density, plus a case converter, line sorter and find and replace. Nothing is uploaded.',
   'seo.landing.nodes.title': 'Free node calculator: live formulas wired together | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes is a node calculator: named formulas wired by their names, with units, currency and dates. Changes update every node at once. Nothing is uploaded.',
   'seo.landing.sorter.title': 'Photo culling tool: swipe to keep the best, free | Slop Photo Sorter',

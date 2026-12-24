@@ -32,7 +32,7 @@ const CATEGORY = {
   purchases: 'BusinessApplication', timesheets: 'BusinessApplication', expenses: 'BusinessApplication',
   invoices: 'BusinessApplication', notes: 'ProductivityApplication', paste: 'UtilitiesApplication',
   effects: 'MultimediaApplication', hex: 'DeveloperApplication', sheetview: 'BusinessApplication',
-  eml: 'UtilitiesApplication', checksum: 'UtilitiesApplication', diff: 'UtilitiesApplication',
+  eml: 'UtilitiesApplication', checksum: 'UtilitiesApplication', diff: 'UtilitiesApplication', text: 'UtilitiesApplication',
   nodes: 'BusinessApplication', sorter: 'MultimediaApplication', signature: 'BusinessApplication',
   transcribe: 'BusinessApplication', speak: 'MultimediaApplication', recorder: 'MultimediaApplication', shrink: 'MultimediaApplication', audio: 'MultimediaApplication', serials: 'BusinessApplication',
   qr: 'UtilitiesApplication', colors: 'DesignApplication', fontcreator: 'DesignApplication', scan: 'BusinessApplication',

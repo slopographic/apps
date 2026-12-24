@@ -68,6 +68,7 @@
     eml: '<rect x="6" y="11" width="36" height="26" rx="3"/><path d="M7 14l17 13 17-13"/><path d="M10 33h8M30 33h8"/>',
     checksum: '<path d="M17 7 13 41M35 7 31 41M7 18h34M6 30h34"/>',
     diff: '<rect x="6" y="8" width="15" height="32" rx="2"/><rect x="27" y="8" width="15" height="32" rx="2"/><path d="M10 15h7M10 21h4M10 27h7M31 15h7M31 21h7M31 27h3"/><path d="M21 24h6"/>',
+    text: '<path d="M7 11h21M17.5 11v27"/><path d="M31 19h10M31 26h10M31 33h6"/><path d="M13 38h9"/>',
     nodes: '<circle cx="12" cy="14" r="3"/><circle cx="36" cy="14" r="3"/><circle cx="24" cy="34" r="3"/><path d="M15 14h18M13 17l9 14M35 17l-9 14"/>',
     signature: '<rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 13l18 13 18-13"/><path d="M14 33c3-5 5-5 6-2s3 3 5-1 4-3 5 0 3 2 6-1"/>',
     speak: '<path d="M8 18v12h7l10 8V10l-10 8z"/><path d="M31 18a8 8 0 0 1 0 12M35 13a14 14 0 0 1 0 22"/>',

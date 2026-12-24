@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.landing.checksum.description': 'Checksum 在浏览器中为任意文件计算 SHA-256、SHA-384、SHA-512 和 SHA-1 哈希值，并可将文件与已发布的哈希值比对。不上传任何内容。',
   'seo.landing.diff.title': '免费比较工具：比较文本、文件、PDF 和图片 | Slopographic',
   'seo.landing.diff.description': 'Slop Compare 免费显示两段文本、代码文件、JSON 或 CSV 文件、PDF 或图片之间的变化，支持并排和逐词对比。不上传任何内容。',
+  'seo.landing.text.title': '在线免费字数统计和字符统计 | Slop Text',
+  'seo.landing.text.description': '免费字数统计：字数、字符数、句子、阅读时间和关键词密度，另有大小写转换、行排序和查找替换。内容不会上传。',
   'seo.landing.nodes.title': '免费节点计算器：实时公式相互连接 | Slopographic',
   'seo.landing.nodes.description': 'Slopnodes 是一款节点计算器：用名称相互引用的命名公式，可带单位、货币和日期。修改一个值，所有节点会同时更新。不上传任何内容。',
   'seo.landing.sorter.title': '照片筛选工具：左右滑动保留最佳照片，免费 | Slop Photo Sorter',
