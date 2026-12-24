@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.landing.eml.description': 'Slop EML zeigt und druckt E-Mail-Dateien (.eml) und Postfächer (.mbox): Kopfzeilen, HTML, Text und Anhänge, Export als PDF, Text und CSV.',
   'seo.landing.checksum.title': 'Prüfsummen-Werkzeug: SHA-256-Hashes berechnen und prüfen | Slopographic',
   'seo.landing.checksum.description': 'Checksum berechnet SHA-256-, SHA-384-, SHA-512- und SHA-1-Hashes jeder Datei im Browser und prüft sie gegen einen veröffentlichten Hash. Kein Upload.',
+  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.landing.diff.title': 'Kostenloses Vergleichswerkzeug für Texte, Dateien, PDFs | Slopographic',
   'seo.landing.diff.description': 'Slop Compare zeigt Änderungen zwischen zwei Texten, Code-, JSON- oder CSV-Dateien, PDFs oder Bildern, nebeneinander und Wort für Wort. Kostenlos.',
   'seo.landing.nodes.title': 'Kostenloser Knotenrechner mit Live-Formeln | Slopographic',

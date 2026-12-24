@@ -92,7 +92,7 @@
     return { entries, guessed };
   }
   function open(blob, e, entries) {
-    if (e.sparse) throw B.fail('sparse', 'A sparse file', { name: e.name });
+    if (e.sparse) throw B.fail('sparse', 'A sparse file', { file: e.name });
     if (e.hard && entries) {
       const target = entries.find((x) => x !== e && !x.hard && x.name === e.linkName);
       if (target) return blob.slice(target.offset, target.offset + target.size).stream();

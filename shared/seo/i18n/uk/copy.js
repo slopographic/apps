@@ -74,6 +74,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.app.eml.description': 'Відкривайте файли .eml і поштові скриньки .mbox у браузері. Читайте, шукайте й друкуйте їх, об’єднуйте багато в один PDF або експортуйте текст і CSV.',
   'seo.app.checksum.title': 'Checksum: онлайн-перевірка хешу файлу SHA-256, безкоштовно | Slopographic',
   'seo.app.checksum.description': 'Обчисліть SHA-256, SHA-384, SHA-512 або SHA-1 для будь-якого файлу у браузері й звірте його з опублікованим хешем. Нічого не вивантажується.',
+  'seo.app.unzip.title': 'Slop Unzip: open ZIP, RAR and 7z files in your browser | Slopographic',   // English until translated (Slop Unzip)
+  'seo.app.unzip.description': 'Open ZIP, RAR, 7z, TAR and GZ archives in your browser, look inside, preview files and extract one or all. Make ZIP files too. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.app.diff.title': 'Slop Compare: порівняння текстів, файлів, PDF і зображень | Slopographic',
   'seo.app.diff.description': 'Порівнюйте два тексти, файли коду, JSON, CSV, PDF або зображення у браузері: кожна зміна слово за словом, звіт і .patch. Нічого не вивантажується.',
   'seo.app.nodes.title': 'Slopnodes: калькулятор із вузлами та живими формулами | Slopographic',

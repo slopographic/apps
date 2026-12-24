@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.landing.eml.description': 'Slop EML переглядає й друкує файли .eml і .mbox: заголовки, HTML, текст і вкладення, а також експорт у PDF, текст і CSV. Нічого не вивантажується.',
   'seo.landing.checksum.title': 'Checksum: онлайн-перевірка хешу SHA-256, безкоштовно | Slopographic',
   'seo.landing.checksum.description': 'Checksum обчислює хеші SHA-256, SHA-384, SHA-512 і SHA-1 для будь-якого файлу у браузері й звіряє файл з опублікованим хешем. Нічого не вивантажується.',
+  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.landing.diff.title': 'Безкоштовне порівняння текстів, файлів, PDF і зображень | Slopographic',
   'seo.landing.diff.description': 'Slop Compare показує зміни між двома текстами, файлами коду, JSON, CSV, PDF чи зображеннями, поруч і слово за словом. Безкоштовно, без вивантаження.',
   'seo.landing.nodes.title': 'Калькулятор на вузлах з живими формулами | Slopographic',

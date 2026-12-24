@@ -31,6 +31,12 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.checksum.features.0': 'SHA-256, SHA-384, SHA-512, SHA-1',
   'seo.reg.checksum.features.1': '파일을 공개된 해시와 비교',
   'seo.reg.checksum.features.2': '이 기기에서 파일을 읽음',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64, classic passwords), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
   'seo.reg.diff.title': 'Slop Compare: 두 텍스트, 파일, PDF, 사진 비교',
   'seo.reg.diff.tagline': '두 텍스트, 파일, PDF, 사진을 비교하고 모든 변경 사항을 보세요. 업로드되지 않습니다.',
   'seo.reg.diff.features.0': '텍스트와 코드를 나란히 또는 통합으로, 단어 단위로',

@@ -172,6 +172,7 @@ Kind: tool (open → settings → run → save), editor, records (list + form), 
 | Slop Scan | scan/ | other | new: SlopFrame from the start | done | the pages are the list, the page (its result or its corners) the view; the panel holds the page's look, brightness and contrast, the PDF's size, margins, quality and OCR, Download PDF at its foot with Open in Slop PDF, Save as pictures and Open in… (Download PDF and More on a phone) |
 | Slop Effects | effects/ | editor | properties right, Render in the header | done | its own panel and SlopSheet, the shared footer (bare) |
 | Checksum | checksum/ | tool | three stacked cards, Copy under the hash | done | |
+| Slop Unzip | unzip/ | tool | new: SlopFrame from the start | done | the archive's tree is the list (tabs for several archives and the new ZIP), the file in hand the view; the panel holds the archive's facts, its password and names, the file's actions and the extract settings, Extract all (or Extract N ticked) at its foot with Save to Slop Drive and Download as ZIP; a new ZIP: its name and compression, Make ZIP at the foot |
 | Slop Compare | diff/ | tool | new: A and B and the result in the view | done | Compare and Export at the panel's foot; the settings and the report's Save and Open in in the panel |
 | Serial counter | serials/ | tool | one column, bar + actions | done | |
 | Slop Photo Sorter | sorter/ | tool | one column, Start and downloads in bars | done | the view filters stay above the photos |

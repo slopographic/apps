@@ -38,6 +38,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.appdesc.hex': 'En hexredigerare: visa och ändra valfri fil som byte, med sökning, offset och sidindelning för stora filer.',
   'ui.appdesc.eml': 'Förhandsgranska e-postfiler (.eml), skriv ut dem eller spara dem som PDF. Fjärrbilder blockeras.',
   'ui.appdesc.checksum': 'Beräkna SHA-256-, SHA-1-, SHA-384- eller SHA-512-kontrollsummor för valfri fil på den här enheten och jämför en fil med en publicerad kontrollsumma.',
+  'ui.appdesc.unzip': 'Öppna ZIP-, RAR-, 7z-, TAR- och GZ-arkiv på den här enheten, titta i dem, förhandsgranska filer och extrahera en, några eller alla, eller packa filer i en ny ZIP.',
   'ui.appdesc.diff': 'Jämför två texter, kodfiler, JSON, CSV, PDF:er eller bilder och se varje ändring, ord för ord, och ladda ned en rapport eller en .patch.',
   'ui.appdesc.nodes': 'En nodkalkylator: varje nod är ett namn och en formel, ett namn som används i en annan formel är en koppling, och en ändring uppdaterar alla noder efter. Enheter, valuta och datum som i Slopculator.',
   'ui.appdesc.signature': 'Skapa en e-postsignatur med namn, titel, företag, kontaktuppgifter, logotyp och sociala länkar, och kopiera in den i Gmail, Outlook eller Apple Mail.',

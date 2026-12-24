@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.eml.description': 'Slop EML은 이메일 파일(.eml)과 메일함(.mbox)을 미리 보고 인쇄합니다. 머리글, HTML, 텍스트, 첨부 파일, 검색 가능한 목록을 지원하며 PDF, 텍스트, CSV로 내보냅니다.',
   'seo.landing.checksum.title': '무료 파일 체크섬 도구: SHA-256 해시 계산과 검사 | Slopographic',
   'seo.landing.checksum.description': 'Checksum은 브라우저에서 어떤 파일이든 SHA-256, SHA-384, SHA-512, SHA-1 해시를 계산하고, 공개된 해시와 파일을 비교합니다. 아무것도 업로드되지 않습니다.',
+  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.landing.diff.title': '무료 비교 도구: 텍스트, 파일, PDF, 이미지 비교 | Slopographic',
   'seo.landing.diff.description': 'Slop Compare는 두 텍스트, 코드 파일, JSON이나 CSV 파일, PDF 또는 이미지의 변경 사항을 나란히, 단어 단위로 보여 줍니다. 무료이며 아무것도 업로드되지 않습니다.',
   'seo.landing.nodes.title': '무료 노드 계산기: 실시간 수식을 서로 연결 | Slopographic',

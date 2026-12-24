@@ -74,6 +74,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.app.eml.description': '브라우저에서 .eml 파일과 .mbox 메일함을 엽니다. 읽고, 검색하고, 인쇄하고, 여러 메일을 PDF 하나로 합치거나 텍스트와 CSV로 내보낼 수 있습니다. 업로드되지 않습니다.',
   'seo.app.checksum.title': 'Checksum: 온라인 SHA-256 파일 해시 검사, 무료 | Slopographic',
   'seo.app.checksum.description': '브라우저에서 어떤 파일이든 SHA-256, SHA-384, SHA-512 또는 SHA-1을 계산하고, 공개된 해시와 비교하세요. 업로드되지 않습니다.',
+  'seo.app.unzip.title': 'Slop Unzip: open ZIP, RAR and 7z files in your browser | Slopographic',   // English until translated (Slop Unzip)
+  'seo.app.unzip.description': 'Open ZIP, RAR, 7z, TAR and GZ archives in your browser, look inside, preview files and extract one or all. Make ZIP files too. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.app.diff.title': 'Slop Compare: 텍스트, 파일, PDF, 이미지 비교 | Slopographic',
   'seo.app.diff.description': '브라우저에서 두 텍스트, 코드 파일, JSON, CSV, PDF, 이미지를 비교하세요. 모든 변경 사항을 단어 단위로 보여 주고 보고서와 .patch 파일을 만듭니다. 업로드되지 않습니다.',
   'seo.app.nodes.title': 'Slopnodes: 실시간 수식이 있는 노드 계산기 | Slopographic',

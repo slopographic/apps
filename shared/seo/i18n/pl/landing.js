@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.eml.description': 'Slop EML podgląda i drukuje pliki e-mail (.eml) i skrzynki (.mbox): nagłówki, HTML, tekst i załączniki, przeszukiwalną listę, eksport do PDF, tekstu i CSV.',
   'seo.landing.checksum.title': 'Darmowe narzędzie do sum kontrolnych: skróty SHA-256 | Slopographic',
   'seo.landing.checksum.description': 'Checksum oblicza SHA-256, SHA-384, SHA-512 i SHA-1 dla dowolnego pliku w przeglądarce i sprawdza go względem opublikowanego skrótu. Bez wysyłania.',
+  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.landing.diff.title': 'Darmowe porównywanie: teksty, pliki, PDF-y i obrazy | Slopographic',
   'seo.landing.diff.description': 'Slop Compare pokazuje zmiany między dwoma tekstami, plikami kodu, JSON, CSV, PDF-ami lub obrazami, obok siebie i słowo po słowie. Za darmo, bez wysyłania.',
   'seo.landing.nodes.title': 'Darmowy kalkulator węzłów: połączone formuły na żywo | Slopographic',

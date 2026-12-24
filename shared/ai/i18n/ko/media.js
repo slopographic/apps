@@ -211,4 +211,18 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'prompts.paint_classic.how.what': '예: 곧은 선이나 완벽한 원',
   'prompts.paint_classic.frame': '액자 넣기',
   'prompts.paint_classic.frame.text': '{app}에서 그림 주위에 간단한 액자를 넣어 주세요.',
+  'prompts.unzip.inside': 'What is in this archive?',   // English until translated (Slop Unzip)
+  'prompts.unzip.inside.text': 'List what is in the archive open in {app}: its folders, how many files of each kind, and the biggest ones.',   // English until translated (Slop Unzip)
+  'prompts.unzip.find': 'Find and tick files',   // English until translated (Slop Unzip)
+  'prompts.unzip.find.text': 'Tick the files in the archive open in {app} that match this, and tell me how many there are: {what}',   // English until translated (Slop Unzip)
+  'prompts.unzip.find.what': 'e.g. all the photos, or every PDF',   // English until translated (Slop Unzip)
+  'prompts.unzip.to_zip': 'Make it a ZIP',   // English until translated (Slop Unzip)
+  'prompts.unzip.to_zip.text': 'Download the archive open in {app} as a ZIP, so it opens on any computer.',   // English until translated (Slop Unzip)
+  'prompts.unzip.safe': 'Is it safe to open?',   // English until translated (Slop Unzip)
+  'prompts.unzip.safe.text': 'Look at the file names in the archive open in {app} and tell me which could be harmful to open (programs, scripts, macros, double extensions) and why.',   // English until translated (Slop Unzip)
+  'prompts.unzip.readme': 'Read the README',   // English until translated (Slop Unzip)
+  'prompts.unzip.readme.text': 'Read the README or other text file in the archive open in {app} and sum up what it says.',   // English until translated (Slop Unzip)
+  'prompts.unzip.formats': 'ZIP, RAR or 7z?',   // English until translated (Slop Unzip)
+  'prompts.unzip.formats.text': 'Explain the difference between ZIP, RAR, 7z and TAR.GZ in plain words, and which one to use to send files to someone.',   // English until translated (Slop Unzip)
+  'prompts.unzip.var.what': 'Which files',   // English until translated (Slop Unzip)
 });

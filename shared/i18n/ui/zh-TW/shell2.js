@@ -36,6 +36,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.appdesc.hex': '十六進位編輯器：以位元組檢視與變更任何檔案，支援搜尋、位移位置，並可分頁處理大型檔案。',
   'ui.appdesc.eml': '預覽電子郵件檔案（.eml）、列印，或儲存為 PDF。遠端圖片會被封鎖。',
   'ui.appdesc.checksum': '為此裝置上的任何檔案計算 SHA-256、SHA-1、SHA-384 或 SHA-512 雜湊值，並以公布的雜湊值核對檔案。',
+  'ui.appdesc.unzip': 'Open ZIP, RAR, 7z, TAR and GZ archives on this device, look inside, preview files and extract one, a few or all of them, or pack files into a new ZIP.',   // English until translated (Slop Unzip)
   'ui.appdesc.diff': '比較兩份文字、程式碼檔案、JSON、CSV、PDF 或圖片，逐字查看每一項變更，然後下載報告或 .patch。',
   'ui.appdesc.nodes': '節點計算機：每個節點是一個名稱與一條公式，在另一條公式中使用的名稱即為連線，變更會更新下游的每個節點。單位、貨幣與日期與 Slopculator 相同。',
   'ui.appdesc.signature': '製作電子郵件簽名，包含您的姓名、職稱、公司、聯絡資料、標誌與社群連結，然後複製到 Gmail、Outlook 或 Apple Mail。',

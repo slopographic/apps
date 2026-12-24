@@ -31,6 +31,12 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.checksum.features.0': 'SHA-256、SHA-384、SHA-512、SHA-1',
   'seo.reg.checksum.features.1': '公開されたハッシュとファイルを照合',
   'seo.reg.checksum.features.2': 'ファイルはこの端末で読み込まれる',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64, classic passwords), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
   'seo.reg.diff.title': 'Slop Compare：2つのテキスト、ファイル、PDF、画像の差分',
   'seo.reg.diff.tagline': '2つのテキスト、ファイル、PDF、画像を比較し、すべての変更点を表示します。アップロードはありません。',
   'seo.reg.diff.features.0': 'テキストとコードを左右に並べるか統合表示、単語単位',

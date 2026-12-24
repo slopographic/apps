@@ -9,7 +9,7 @@ that this file is up to date and that no covered app loses a create, add or expo
 the picture look_at_canvas and app_snapshot take (`own` or `page`), **Driven** whether those commands reach an assistant
 in another app (the Slop AI workspace, open_in_app, agents). **Full** is all of it. ✗ marks a gap.
 
-Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
+Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 
 | App | Create | Add | Edit | Export | Operations | State | Snapshot | Driven | Covered | Full |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -50,6 +50,7 @@ Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
 | Slop Hex (`hex`) | ✓ 1 | ✓ 2 | ✓ 4 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop EML (`eml`) | ✓ 1 | ✓ 2 | ✓ 6 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Checksum (`checksum`) | ✓ 1 | ✓ 2 | ✓ 1 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Unzip (`unzip`) | ✓ 1 | ✓ 2 | ✓ 3 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Compare (`diff`) | ✓ 1 | ✓ 2 | ✓ 2 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
 | Slopnodes (`nodes`) | ✓ 2 | ✓ 1 | ✓ 4 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Serial counter (`serials`) | ✓ 1 | ✓ 3 | ✓ 4 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
@@ -348,6 +349,13 @@ Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
 - add: `add_text`, `paste_hash`
 - edit: `hash_file`
 - export: `save_hash`
+
+### Slop Unzip
+
+- create: `new_zip`
+- add: `add_files`, `add_text_file`
+- edit: `open_archive`, `remove_files`, `tick_files`
+- export: `download_zip`, `save_to_drive`
 
 ### Slop Compare
 

@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.landing.eml.description': 'Slop EML previews and prints email files (.eml) and mailboxes (.mbox): headers, HTML, text and attachments, a searchable list, and exports to PDF, text and CSV.',
   'seo.landing.checksum.title': 'Free file checksum tool: SHA-256 hashes and checks | Slopographic',
   'seo.landing.checksum.description': 'Checksum computes SHA-256, SHA-384, SHA-512 and SHA-1 hashes for any file in your browser, and checks a file against a published hash. Nothing is uploaded.',
+  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',
+  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',
   'seo.landing.diff.title': 'Free diff tool: compare texts, files, PDFs and images | Slopographic',
   'seo.landing.diff.description': 'Slop Compare shows what changed between two texts, code files, JSON or CSV files, PDFs or images, side by side and word by word, free. Nothing is uploaded.',
   'seo.landing.nodes.title': 'Free node calculator: live formulas wired together | Slopographic',

@@ -74,6 +74,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.app.eml.description': '在浏览器中打开 .eml 文件和 .mbox 邮箱。可阅读、搜索和打印，把多封邮件合并为一个 PDF，或导出文本和 CSV。不上传任何内容。',
   'seo.app.checksum.title': 'Checksum：免费在线 SHA-256 文件哈希校验 | Slopographic',
   'seo.app.checksum.description': '在浏览器中为任意文件计算 SHA-256、SHA-384、SHA-512 或 SHA-1，并与已发布的哈希值比对。图片不会上传。',
+  'seo.app.unzip.title': 'Slop Unzip: open ZIP, RAR and 7z files in your browser | Slopographic',   // English until translated (Slop Unzip)
+  'seo.app.unzip.description': 'Open ZIP, RAR, 7z, TAR and GZ archives in your browser, look inside, preview files and extract one or all. Make ZIP files too. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.app.diff.title': 'Slop Compare：比较两段文本、文件、PDF 或图片 | Slopographic',
   'seo.app.diff.description': '在浏览器中比较两段文本、代码、JSON、CSV、PDF 或图片：逐词显示每处改动，生成报告和 .patch 文件。不上传任何内容。',
   'seo.app.nodes.title': 'Slopnodes：带实时公式的节点计算器 | Slopographic',

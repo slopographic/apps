@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.eml.description': 'Slop EMLは、メールファイル（.eml）とメールボックス（.mbox）をプレビューして印刷します。ヘッダー、HTML、テキスト、添付ファイル、検索できる一覧に対応し、PDF、テキスト、CSVに書き出せます。',
   'seo.landing.checksum.title': '無料のファイルチェックサムツール：SHA-256のハッシュを計算と照合 | Slopographic',
   'seo.landing.checksum.description': 'Checksumは、ブラウザーで任意のファイルのSHA-256、SHA-384、SHA-512、SHA-1のハッシュを計算し、公開されたハッシュとファイルを照合します。アップロードはありません。',
+  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.landing.diff.title': '無料の差分ツール：テキスト、ファイル、PDF、画像を比較 | Slopographic',
   'seo.landing.diff.description': 'Slop Compareは、2つのテキスト、コードファイル、JSONやCSVのファイル、PDF、画像の変更点を、左右に並べて単語単位で示します。無料で、アップロードはありません。',
   'seo.landing.nodes.title': '無料のノード計算機：数式がつながるライブ計算 | Slopographic',

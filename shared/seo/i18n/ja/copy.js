@@ -74,6 +74,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.app.eml.description': '.emlファイルと.mboxのメールボックスをブラウザーで開けます。読む、検索する、印刷する、複数をまとめて1つのPDFにする、テキストやCSVに書き出すことができます。アップロードはありません。',
   'seo.app.checksum.title': 'Checksum：SHA-256のファイルハッシュをオンラインで確認、無料 | Slopographic',
   'seo.app.checksum.description': 'ブラウザーで任意のファイルのSHA-256、SHA-384、SHA-512、SHA-1を計算し、公開されたハッシュ値と照合できます。ファイルはアップロードされません。',
+  'seo.app.unzip.title': 'Slop Unzip: open ZIP, RAR and 7z files in your browser | Slopographic',   // English until translated (Slop Unzip)
+  'seo.app.unzip.description': 'Open ZIP, RAR, 7z, TAR and GZ archives in your browser, look inside, preview files and extract one or all. Make ZIP files too. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.app.diff.title': 'Slop Compare：2つのテキスト、ファイル、PDF、画像を比較 | Slopographic',
   'seo.app.diff.description': 'ブラウザーで2つのテキスト、コードファイル、JSON、CSV、PDF、画像を比較できます。変更は単語ごとに表示され、レポートと.patchも作れます。ファイルはアップロードされません。',
   'seo.app.nodes.title': 'Slopnodes：数式が即時に反映されるノード計算機 | Slopographic',

@@ -31,6 +31,12 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.reg.checksum.features.0': 'SHA-256, SHA-384, SHA-512 y SHA-1',
   'seo.reg.checksum.features.1': 'Compara un archivo con un hash publicado',
   'seo.reg.checksum.features.2': 'Lee el archivo en este dispositivo',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64, classic passwords), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
   'seo.reg.diff.title': 'Slop Compare: compara dos textos, archivos, PDF o imágenes',
   'seo.reg.diff.tagline': 'Compara dos textos, archivos, PDF o imágenes y ve cada cambio. No se sube nada.',
   'seo.reg.diff.features.0': 'Textos y código lado a lado o unificados, palabra por palabra',

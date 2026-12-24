@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.landing.eml.description': 'Slop EML toont en drukt e-mailbestanden (.eml) en mailboxen (.mbox) af: kopregels, HTML, tekst en bijlagen, en export naar pdf, tekst en CSV.',
   'seo.landing.checksum.title': 'Gratis checksumtool: SHA-256-hashes en controle | Slopographic',
   'seo.landing.checksum.description': 'Checksum berekent SHA-256-, SHA-384-, SHA-512- en SHA-1-hashes van elk bestand in je browser en controleert een bestand tegen een gepubliceerde hash.',
+  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.landing.diff.title': 'Gratis vergelijkingstool: teksten, pdf’s en afbeeldingen | Slopographic',
   'seo.landing.diff.description': 'Slop Compare toont wat er tussen twee teksten, bestanden, JSON- of CSV-bestanden, pdf’s of afbeeldingen is veranderd, naast elkaar en woord voor woord. Gratis.',
   'seo.landing.nodes.title': 'Gratis knooppuntrekenmachine: live formules verbonden | Slopographic',

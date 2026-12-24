@@ -36,6 +36,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.appdesc.hex': '十六进制编辑器：以字节形式查看和修改任意文件，支持查找、偏移量和大文件分页。',
   'ui.appdesc.eml': '预览电子邮件文件（.eml），打印或保存为 PDF。远程图片会被阻止。',
   'ui.appdesc.checksum': '为此设备上的任意文件计算 SHA-256、SHA-1、SHA-384 或 SHA-512 哈希值，并与已公布的哈希值进行核对。',
+  'ui.appdesc.unzip': 'Open ZIP, RAR, 7z, TAR and GZ archives on this device, look inside, preview files and extract one, a few or all of them, or pack files into a new ZIP.',   // English until translated (Slop Unzip)
   'ui.appdesc.diff': '比较两段文本、代码文件、JSON、CSV、PDF 或图片，逐词查看每一处更改，然后下载报告或 .patch 文件。',
   'ui.appdesc.nodes': '节点计算器：每个节点是一个名称和一个公式，另一个公式中使用的名称即为连线，修改后会更新所有下游节点。单位、货币和日期与 Slopculator 相同。',
   'ui.appdesc.signature': '制作包含姓名、职位、公司、联系方式、标志和社交链接的电子邮件签名，然后复制到 Gmail、Outlook 或 Apple Mail。',

@@ -74,6 +74,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.app.eml.description': 'Open .eml files and .mbox mailboxes in your browser. Read, search and print them, combine many into one PDF, or export text and CSV. Nothing uploaded.',
   'seo.app.checksum.title': 'Checksum: SHA-256 file hash checker online, free | Slopographic',
   'seo.app.checksum.description': 'Compute SHA-256, SHA-384, SHA-512 or SHA-1 for any file in your browser, and check it against a published hash. Nothing is uploaded.',
+  'seo.app.unzip.title': 'Slop Unzip: open ZIP, RAR and 7z files in your browser | Slopographic',
+  'seo.app.unzip.description': 'Open ZIP, RAR, 7z, TAR and GZ archives in your browser, look inside, preview files and extract one or all. Make ZIP files too. Nothing is uploaded.',
   'seo.app.diff.title': 'Slop Compare: compare two texts, files, PDFs or images | Slopographic',
   'seo.app.diff.description': 'Compare two texts, code files, JSON, CSV, PDFs or images in your browser: every change word by word, a report and a .patch. Nothing is uploaded.',
   'seo.app.nodes.title': 'Slopnodes: node calculator with live formulas | Slopographic',

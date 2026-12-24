@@ -119,13 +119,13 @@
   }
   async function open(blob, e, { password = '', crypt = null } = {}) {
     if (e.dir) return new Blob([]).stream();
-    if (e.aes) throw fail('aes', 'AES-encrypted entry', { name: e.name });
+    if (e.aes) throw fail('aes', 'AES-encrypted entry', { file: e.name });
     const method = e.method;
-    if (method !== 0 && method !== 8) throw fail('method', 'Compression method ' + e.methodName, { method: e.methodName, name: e.name });
+    if (method !== 0 && method !== 8) throw fail('method', 'Compression method ' + e.methodName, { method: e.methodName, file: e.name });
     const { start, time } = await dataStart(blob, e);
     let s = blob.slice(start, start + e.csize).stream();
     if (e.encrypted) {
-      if (!password) throw fail('password', 'Password needed', { name: e.name });
+      if (!password) throw fail('password', 'Password needed', { file: e.name });
       if (!crypt) throw fail('password', 'No decrypter');
       const check8 = e.flags & 8 ? (time >> 8) & 255 : e.crc >>> 24;
       s = s.pipeThrough(crypt.decrypt(password, check8));

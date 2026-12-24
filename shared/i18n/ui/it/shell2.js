@@ -38,6 +38,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ui.appdesc.hex': 'Un editor esadecimale: visualizza e modifica qualsiasi file come byte, con ricerca, offset e paginazione per file grandi.',
   'ui.appdesc.eml': 'Visualizza in anteprima i file e-mail (.eml), stampali o salvali in PDF. Le immagini remote vengono bloccate.',
   'ui.appdesc.checksum': 'Calcola gli hash SHA-256, SHA-1, SHA-384 o SHA-512 di qualsiasi file su questo dispositivo, e verifica un file rispetto a un hash pubblicato.',
+  'ui.appdesc.unzip': 'Open ZIP, RAR, 7z, TAR and GZ archives on this device, look inside, preview files and extract one, a few or all of them, or pack files into a new ZIP.',   // English until translated (Slop Unzip)
   'ui.appdesc.diff': 'Confronta due testi, file di codice, JSON, CSV, PDF o immagini e vedi ogni modifica, parola per parola, poi scarica un rapporto o un .patch.',
   'ui.appdesc.nodes': 'Un calcolatore a nodi: ogni nodo è un nome e una formula, un nome usato in un’altra formula è un filo, e una modifica aggiorna ogni nodo a valle. Unità, valute e date come in Slopculator.',
   'ui.appdesc.signature': 'Crea una firma e-mail con nome, qualifica, azienda, recapiti, logo e link social, poi copiala in Gmail, Outlook o Apple Mail.',

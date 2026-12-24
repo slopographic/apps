@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.eml.description': 'Slop EML e-posta dosyalarını (.eml) ve posta kutularını (.mbox) önizler, yazdırır: başlıklar, HTML, metin, ekler; PDF, metin ve CSV dışa aktarma.',
   'seo.landing.checksum.title': 'Ücretsiz dosya sağlama toplamı aracı: SHA-256 özetleri | Slopographic',
   'seo.landing.checksum.description': 'Checksum, herhangi bir dosya için SHA-256, SHA-384, SHA-512 ve SHA-1 özetlerini tarayıcınızda hesaplar ve yayımlanmış bir özetle denetler. Yükleme yok.',
+  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
   'seo.landing.diff.title': 'Ücretsiz fark aracı: metin, dosya, PDF ve resim | Slopographic',
   'seo.landing.diff.description': 'Slop Compare iki metin, kod dosyası, JSON ya da CSV, PDF ya da resim arasındaki değişiklikleri yan yana ve kelime kelime gösterir. Ücretsiz; yükleme yok.',
   'seo.landing.nodes.title': 'Ücretsiz düğüm hesap makinesi: canlı formüller | Slopographic',

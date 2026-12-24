@@ -10,7 +10,7 @@ const IDS = [
   'aitools', 'reports', 'ocr', 'scan', 'html2pdf', 'clean', 'ai', 'docs', 'tables',
   'slides', 'press', 'remix', 'slopedit', 'resize', 'upscale', 'contacts', 'inventory',
   'orders', 'quotes', 'purchases', 'timesheets', 'expenses', 'invoices', 'notes', 'paste',
-  'effects', 'img3d', 'sheetview', 'hex', 'eml', 'checksum', 'diff', 'nodes',
+  'effects', 'img3d', 'sheetview', 'hex', 'eml', 'checksum', 'unzip', 'diff', 'nodes',
   'sorter', 'signature', 'transcribe', 'recorder', 'serials', 'qr', 'colors', 'fontcreator',
   'workflows', 'convert', 'calculator', 'time', 'crm', 'calendar', 'todo', 'projects',
   'reminders', 'ledger', 'admin', 'drive', 'code', 'gallery', '3d', 'music',
