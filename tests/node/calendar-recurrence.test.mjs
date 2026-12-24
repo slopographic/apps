@@ -158,7 +158,7 @@ test('.ics import reports what it simplified and reads floating times in the fal
   assert.equal(r.total, 2);
 });
 
-test('.ics import leaves out cancelled events, reads Outlook zone names, and says what it does not keep', () => {
+test('.ics import leaves out cancelled events, reads Outlook zone names, keeps the days taken out of a series, and says what it changes', () => {
   const text = [
     'BEGIN:VCALENDAR',
     'BEGIN:VEVENT', 'UID:w1', 'SUMMARY:Weekly', 'DTSTART;TZID=Europe/Paris:20260105T090000', 'DTEND;TZID=Europe/Paris:20260105T100000',
@@ -177,8 +177,11 @@ test('.ics import leaves out cancelled events, reads Outlook zone names, and say
   assert.equal(outlook.start, ms(2026, 1, 5, 9, 0, 'America/Los_Angeles'));
   assert.equal(r.events[3].tz, 'Asia/Tokyo');
   const said = r.warnings.map((w) => `${w.title}: ${w.message}`);
-  assert.ok(said.includes('Weekly: days taken out of the repeat are not kept, so the event shows on them too'), said.join('\n'));
-  assert.ok(said.some((m) => m.startsWith('Weekly: a change to one day of a repeating event')), said.join('\n'));
+  same(r.events[0].exdates, ['2026-01-12', '2026-01-19']);   // the EXDATE, and the day changed on its own
+  assert.equal(r.events[1].uid, 'w1#2026-01-19');
+  assert.equal(r.events[1].freq, 'none');
+  assert.equal(r.events[1].start, ms(2026, 1, 19, 13, 0, PARIS));
+  assert.ok(!said.some((m) => m.startsWith('Weekly:')), said.join('\n'));
   assert.ok(said.includes('Odd zone: time zone Somewhere/Else is not known, so its times are read in Asia/Tokyo'), said.join('\n'));
   assert.ok(said.includes('Off: cancelled, so it was left out'), said.join('\n'));
   assert.equal(r.total, 5);
@@ -218,4 +221,31 @@ test('SlopRecur.describe in English and Swedish: the repeat, and the end day in 
   same(sv.SlopIcs.parse(ics, { fallbackZone: 'UTC' }).warnings.map((w) => w.message), ['BYDAY stöds inte, så den upprepas varje vecka utan det']);
   // an event with no SUMMARY was titled "(untitled)" in every language
   same(sv.SlopIcs.parse(ics.replace('SUMMARY:A\r\n', ''), { fallbackZone: 'UTC' }).events.map((e) => e.title), ['Namnlös']);
+});
+
+test('days taken out of a series are skipped, a cancelled day of a series only takes the day out, and export writes EXDATE back', () => {
+  const text = [
+    'BEGIN:VCALENDAR',
+    'BEGIN:VEVENT', 'UID:s1', 'SUMMARY:Standup', 'DTSTART;TZID=Europe/Paris:20260105T090000', 'DTEND;TZID=Europe/Paris:20260105T091500',
+    'RRULE:FREQ=DAILY', 'EXDATE;TZID=Europe/Paris:20260106T090000,20260107T090000', 'EXDATE:20260108T080000Z', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:s1', 'SUMMARY:Standup', 'RECURRENCE-ID;TZID=Europe/Paris:20260109T090000', 'STATUS:CANCELLED',
+    'DTSTART;TZID=Europe/Paris:20260109T090000', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:h1', 'SUMMARY:Gym', 'DTSTART;VALUE=DATE:20260105', 'RRULE:FREQ=WEEKLY', 'EXDATE;VALUE=DATE:20260112', 'END:VEVENT',
+    'END:VCALENDAR',
+  ].join('\r\n');
+  const r = I.parse(text, { fallbackZone: PARIS });
+  same(r.events.map((e) => e.title), ['Standup', 'Gym']);
+  assert.equal(r.warnings.length, 0);
+  const standup = { ...plain(r.events[0]), id: 'e1' };
+  same(standup.exdates, ['2026-01-06', '2026-01-07', '2026-01-08', '2026-01-09']);
+  const days = R.occurrences(standup, ms(2026, 1, 5, 0, 0, PARIS), ms(2026, 1, 12, 0, 0, PARIS), PARIS).map((o) => o.startDay);
+  same(days, ['2026-01-05', '2026-01-10', '2026-01-11']);
+  const gym = { ...plain(r.events[1]), id: 'e2' };
+  same(R.occurrences(gym, ms(2026, 1, 1, 0, 0, PARIS), ms(2026, 1, 27, 0, 0, PARIS), PARIS).map((o) => o.startDay), ['2026-01-05', '2026-01-19', '2026-01-26']);
+  const out = I.build([standup, gym], { now: Date.UTC(2026, 0, 1) });
+  const lines = I.unfold(out);   // the long EXDATE line is folded at 75 octets
+  assert.ok(lines.includes('EXDATE;TZID=Europe/Paris:20260106T090000,20260107T090000,20260108T090000,20260109T090000'), out);
+  assert.ok(lines.includes('EXDATE;VALUE=DATE:20260112'), out);
+  const back = I.parse(out, { fallbackZone: TOKYO });
+  same(back.events.map((e) => e.exdates), [standup.exdates, ['2026-01-12']]);
 });

@@ -1,8 +1,10 @@
 // iCalendar (.ics) subset, RFC 5545: VEVENT with UID, DTSTAMP, DTSTART, DTEND, SUMMARY, LOCATION, DESCRIPTION, RRULE
 // (FREQ daily, weekly, monthly, yearly with UNTIL), and VALARM (a DISPLAY alarm, as minutes before). Timed events use
 // TZID (the zone name Intl understands) and no VTIMEZONE block; all-day events use VALUE=DATE. X-SLOP-COLOR and
-// X-SLOP-KIND keep the colour and kind. STATUS:CANCELLED events are left out; EXDATE and RECURRENCE-ID (a day taken
-// out of a series, or moved) are not kept, and the import says so. Import never writes anything: it returns the records and warnings for a preview.
+// X-SLOP-KIND keep the colour and kind. STATUS:CANCELLED events are left out. EXDATE (days taken out of a series) is kept
+// as the event's exdates; a RECURRENCE-ID block (one day of a series changed) becomes an event of its own (UID
+// "<uid>#<day>") and that day is taken out of the series, and a cancelled one only takes the day out. Export writes
+// exdates as EXDATE. Import never writes anything: it returns the records and warnings for a preview.
 // Exposes window.SlopIcs. Needs tz.js and rrule.js first.
 (function (g) {
   'use strict';
@@ -65,6 +67,9 @@
         r += `;UNTIL=${ev.allDay ? compact(ev.until) : utcStamp(T.wallToUtc(d.y, d.mo, d.d, 23, 59, ev.tz, 59))}`;
       }
       L.push(r);
+      const ex = (Array.isArray(ev.exdates) ? ev.exdates : []).filter((day) => T.parseDay(day));
+      if (ex.length && ev.allDay) L.push(`EXDATE;VALUE=DATE:${ex.map(compact).join(',')}`);
+      else if (ex.length) L.push(`EXDATE;TZID=${ev.tz}:${ex.map((day) => compact(day) + wallStamp(ev.start, ev.tz).slice(8)).join(',')}`);   // the series' own time on each day
     }
     L.push(`X-SLOP-COLOR:${ev.color || 'blue'}`, `X-SLOP-KIND:${ev.kind || 'event'}`);
     if (ev.remind !== undefined && ev.remind !== null) {
@@ -144,7 +149,7 @@
    * warnings are { uid, title, message } for anything that was simplified or left out.
    */
   function parse(text, { fallbackZone = T.deviceZone() } = {}) {
-    const events = [], warnings = [];
+    const events = [], warnings = [], moved = [];
     let cur = null, total = 0, inAlarm = false, alarmMin = null;
     for (const line of unfold(text)) {
       const p = prop(line);
@@ -152,28 +157,38 @@
       if (p.name === 'BEGIN' && p.value === 'VEVENT') { cur = { props: {} }; total++; alarmMin = null; continue; }
       if (p.name === 'BEGIN' && p.value === 'VALARM' && cur) { inAlarm = true; continue; }
       if (p.name === 'END' && p.value === 'VALARM') { inAlarm = false; if (cur && alarmMin !== null) cur.props.REMIND = alarmMin; continue; }
-      if (p.name === 'END' && p.value === 'VEVENT') { if (cur) events.push(finish(cur, fallbackZone, warnings)); cur = null; continue; }
+      if (p.name === 'END' && p.value === 'VEVENT') { if (cur) events.push(finish(cur, fallbackZone, warnings, moved)); cur = null; continue; }
       if (!cur) continue;
       if (inAlarm) { if (p.name === 'TRIGGER') alarmMin = trigger(p.value); continue; }
+      if (p.name === 'EXDATE') { (cur.exdates = cur.exdates || []).push(p); continue; }   // one or more lines, each a list
       cur.props[p.name] = { ...p, value: p.value };
+    }
+    // a day of a series changed or cancelled on its own: the series leaves that day out
+    for (const m of moved) {
+      const series = events.find((e) => e && e.uid === m.uid && e.freq !== 'none');
+      if (series) series.exdates = dayList((series.exdates || []).concat(dayOf(m.rid, series.tz)));
     }
     return { events: events.filter(Boolean), warnings, total };
   }
 
+  /** The day of a DTSTART-like value in a zone. */
+  const dayOf = (w, tz) => (w.allDay ? w.day : T.parts(w.ms, tz).day);
+  /** Days sorted, each once, at most 1000 (the record's limit). */
+  const dayList = (days) => [...new Set(days)].sort().slice(-1000);
+
   /** Turns the collected properties of one VEVENT into an event record (or null when it has no usable start). */
-  function finish(cur, zone, warnings) {
+  function finish(cur, zone, warnings, moved) {
     const P = cur.props;
     const uid = P.UID ? unesc(P.UID.value) : '';
     const title = P.SUMMARY ? unesc(P.SUMMARY.value) : tr('ui.untitled');   // in the language of the import
     const warn = (message) => warnings.push({ uid, title, message });
-    if (P.STATUS && P.STATUS.value.trim().toUpperCase() === 'CANCELLED') { warn(tr('ui.ics.cancelled')); return null; }
+    const rid = P['RECURRENCE-ID'] && uid ? when(P['RECURRENCE-ID'], zone) : null;   // this block changes one day of a series
+    if (rid) moved.push({ uid, rid });
+    if (P.STATUS && P.STATUS.value.trim().toUpperCase() === 'CANCELLED') { if (!rid) warn(tr('ui.ics.cancelled')); return null; }
     const s = P.DTSTART && when(P.DTSTART, zone);
     if (!s) { warn(tr('ui.ics.no_start')); return null; }
     if (P.DTSTART.params.TZID && !zoneOf(P.DTSTART.params.TZID)) warn(tr('ui.ics.zone_unknown', { zone: P.DTSTART.params.TZID, used: zone }));
-    // one changed or removed day of a series: not kept, so the preview says so (the series shows its usual time that day)
-    if (P['RECURRENCE-ID']) warn(tr('ui.ics.moved_one'));
-    if (P.EXDATE && P.RRULE) warn(tr('ui.ics.exdate'));
-    const rec = { title, uid, color: 'blue', kind: 'event', freq: 'none', tz: zone };
+    const rec = { title, uid: rid ? `${uid}#${dayOf(rid, rid.tz || zone)}`.slice(0, 120) : uid, color: 'blue', kind: 'event', freq: 'none', tz: zone };
     if (P['X-SLOP-COLOR'] && /^[a-z]+$/.test(P['X-SLOP-COLOR'].value)) rec.color = P['X-SLOP-COLOR'].value;
     if (P['X-SLOP-KIND'] && ['event', 'call', 'meeting'].includes(P['X-SLOP-KIND'].value)) rec.kind = P['X-SLOP-KIND'].value;
     if (P.LOCATION) rec.location = unesc(P.LOCATION.value);
@@ -199,6 +214,11 @@
       rec.freq = r.freq;
       if (r.until) rec.until = r.until;
       for (const m of r.warn || []) warn(m);
+    }
+    if (rec.freq !== 'none' && cur.exdates) {
+      const days = [];
+      for (const p of cur.exdates) for (const v of p.value.split(',')) { const w = when({ params: p.params, value: v }, rec.tz); if (w) days.push(dayOf(w, rec.tz)); }
+      if (days.length) rec.exdates = dayList(days);
     }
     return rec;
   }

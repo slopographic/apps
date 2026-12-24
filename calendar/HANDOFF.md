@@ -54,7 +54,8 @@ Year, month, week, day, split and agenda views over the shared store. Events, th
 ## Repeats (`shared/calendar/rrule.js`)
 - Daily, weekly, monthly, yearly, with an inclusive end day. Dates step on the event's own wall clock, so a 09:00 weekly event
   stays at 09:00 across daylight saving. Monthly and yearly repeats skip dates that do not exist (31 February, 29 February).
-- Dragging or resizing a repeating event changes the whole series. Single-occurrence exceptions are not supported.
+- Dragging or resizing a repeating event changes the whole series. `exdates` (days in the event's zone) are taken out of the
+  repeat (from an .ics EXDATE or RECURRENCE-ID); the editor has no way to take out one day yet.
   A series that moves across a daylight saving change moves by the instant difference.
 
 ## .ics (RFC 5545 subset, `shared/calendar/ics.js`)
@@ -63,6 +64,10 @@ Year, month, week, day, split and agenda views over the shared store. Events, th
   VALUE=DATE. Lines fold at 75 octets.
 - Read: the same, plus UTC and floating times (floating uses the viewer's zone). INTERVAL other than 1 and BY* parts are not kept:
   the import warns and repeats by FREQ alone. Unknown RRULE forms import once, with a warning.
+- EXDATE (any number of lines and lists, dates or times) becomes the event's `exdates`, and export writes them back as one
+  EXDATE line (at the series' own time). A RECURRENCE-ID block (one day of a series changed) is imported as an event of its own
+  with UID `<uid>#<day>`, and that day is taken out of the series; a cancelled one only takes the day out. Test:
+  `tests/node/calendar-recurrence.test.mjs`.
 - Import shows a preview first: how many will be added, how many are skipped because their UID is already here, and the
   warnings. Nothing is written until the person confirms, and the write is one transaction.
 
