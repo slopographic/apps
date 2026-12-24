@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'ui.appdesc.nodes': 'Uma calculadora de nós: cada nó é um nome e uma fórmula; um nome usado em outra fórmula é um fio, e uma mudança atualiza todos os nós seguintes. Unidades, moeda e datas como no Slopculator.',
   'ui.appdesc.signature': 'Crie uma assinatura de e-mail com seu nome, cargo, empresa, contatos, logotipo e links de redes sociais, depois copie para Gmail, Outlook ou Apple Mail.',
   'ui.appdesc.transcribe': 'Transforme uma gravação de voz, um MP3 ou o som de um vídeo em texto neste dispositivo, depois salve como texto, Word ou legendas.',
+  'ui.appdesc.stems': 'Tire a voz de uma música para karaokê na hora, ou separe-a em voz, bateria, baixo e outros com IA no seu dispositivo. Também encontra o BPM e o tom.',
   'ui.appdesc.recorder': 'Grave sua tela, uma janela ou aba, sua webcam ou microfone, ou a tela com a webcam em um canto. Corte e salve como WebM, MP4 ou GIF.',
   'ui.appdesc.sorter': 'Passe uma pilha de fotos uma a uma: curta, não curta ou marque cada uma, depois guarde as melhores como ZIP ou no Slop Drive.',
   'ui.appdesc.serials': 'Conte números de série únicos em um lote de fotos: uma tabela de séries únicas, uma tabela de totais e exportação CSV, tudo neste dispositivo.',

@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.serials.title': 'Serienummerteller: unieke serienummers tellen uit foto’s', 'seo.reg.serials.tagline': 'Tel unieke serienummers in een reeks foto’s. Niets geüpload.', 'seo.mq.serials': 'Serienummerteller',
   'seo.reg.transcribe.title': 'Stem en audio naar tekst', 'seo.reg.transcribe.tagline': 'Stem, mp3 of video naar tekst, op je apparaat. Niets geüpload.', 'seo.mq.transcribe': 'Stem en audio naar tekst',
   'seo.reg.recorder.title': 'Schermopnemer', 'seo.reg.recorder.tagline': 'Neem je scherm, webcam of microfoon op. Niets geüpload.', 'seo.mq.recorder': 'Schermopnemer',
+  'seo.reg.stems.title': 'Zangverwijderaar en stemsplitser', 'seo.reg.stems.tagline': 'Zang verwijderen, een nummer in stems splitsen, de BPM en toonsoort vinden. Er wordt niets geüpload.', 'seo.mq.stems': 'Zangverwijderaar en stemsplitser',
   'seo.reg.signature.title': 'Generator voor e-mailhandtekeningen', 'seo.reg.signature.tagline': 'Een e-mailhandtekening voor Gmail, Outlook of Apple Mail. Niets geüpload.', 'seo.mq.signature': 'Generator voor e-mailhandtekeningen',
   'seo.reg.qr.title': 'QR-codegenerator', 'seo.reg.qr.tagline': 'QR-codes voor links, wifi, contacten en meer. Niets geüpload.', 'seo.mq.qr': 'QR-codegenerator',
   'seo.reg.colors.title': 'Kleurkiezer, palettengenerator en contrastcontrole', 'seo.reg.colors.tagline': 'Kleuren kiezen uit foto’s, paletten maken en contrast controleren. Niets geüpload.', 'seo.mq.colors': 'Kleurkiezer',

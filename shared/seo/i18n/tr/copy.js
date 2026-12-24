@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.transcribe.description': 'Sesinizi kaydedin ya da MP3, WAV veya video dosyaları ekleyin; Whisper ile metni cihazınızda alın. Düzeltin, sonra metin, Word ya da altyazı olarak kaydedin.',
   'seo.app.recorder.title': 'Slop Recorder: tarayıcınızda ücretsiz ekran kaydedici | Slopographic',
   'seo.app.recorder.description': 'Ekranınızı, bir sekmeyi, web kameranızı ya da mikrofonunuzu kaydedin; ekranı köşede web kameranızla da. Kırpın, WebM, MP4 ya da GIF olarak kaydedin.',
+  'seo.app.stems.title': 'Slop Stems: ücretsiz vokal kaldırıcı ve stem ayırıcı | Slopographic',
+  'seo.app.stems.description': 'Karaoke için bir şarkıdan sesi çıkarın, yapay zekâyla vokal, davul, bas ve diğer olarak ayırın ve BPM ile tonaliteyi bulun. Tarayıcınızda, hiçbir şey yüklenmez.',
   'seo.app.serials.title': 'Seri sayacı: fotoğraflardan benzersiz seri sayın | Slopographic',
   'seo.app.serials.description': 'Bir grup fotoğraftan seri numaralarını okuyun, her benzersiz seriyi bir kez sayın ve toplamların tablosunu alın. Tarayıcınızda çalışır; hiçbir şey yüklenmez.',
   'seo.app.qr.title': 'QR SLOP: bağlantılar, Wi-Fi ve kişiler için QR kodları | Slopographic',

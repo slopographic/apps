@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.landing.transcribe.description': 'Registra la voce o aggiungi file audio e video, e Whisper trasforma il parlato in testo nel browser. Modificalo, poi salvalo come TXT, Word, SRT o VTT.',
   'seo.landing.recorder.title': 'Registratore dello schermo gratuito con webcam, online | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder registra schermo, finestra o scheda, webcam e microfono nel browser, con conto alla rovescia, pausa e ritaglio. Senza registrazione né filigrana.',
+  'seo.landing.stems.title': 'Rimozione voce e separazione tracce gratuita con rilevatore di BPM e tonalità | Slop Stems',
+  'seo.landing.stems.description': 'Slop Stems toglie la voce da un brano subito, lo divide in quattro tracce con l\'IA sul tuo dispositivo e trova tempo e tonalità. Nessuna registrazione, nessun caricamento.',
   'seo.landing.serials.title': 'Contatore gratuito di numeri di serie dalle foto | Slopographic',
   'seo.landing.serials.description': 'Il contatore legge i numeri di serie da un lotto di foto su questo dispositivo, conta ogni seriale unico una sola volta e ne dà il totale. Nulla viene caricato.',
   'seo.landing.qr.title': 'Generatore gratuito di codici QR con logo, Wi-Fi e vCard | QR SLOP',

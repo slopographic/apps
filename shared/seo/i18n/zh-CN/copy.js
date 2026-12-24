@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.app.transcribe.description': '录制你的声音，或添加 MP3、WAV 或视频文件，借助 Whisper 在设备上获取文字。校正后可保存为文本、Word 或字幕。',
   'seo.app.recorder.title': 'Slop Recorder：免费的浏览器屏幕录制工具 | Slopographic',
   'seo.app.recorder.description': '录制屏幕、标签页、摄像头或麦克风，也可录制屏幕并在角落显示摄像头画面。可剪辑，并保存为 WebM、MP4 或 GIF。不上传任何内容。',
+  'seo.app.stems.title': 'Slop Stems：免费人声去除与音轨分离 | Slopographic',
+  'seo.app.stems.description': '为卡拉 OK 去除歌曲人声，用 AI 把它分成人声、鼓、贝斯和其他，并找出 BPM 和调性。在浏览器中完成，不上传任何内容。',
   'seo.app.serials.title': 'Serial counter：从照片中统计唯一序列号 | Slopographic',
   'seo.app.serials.description': '从一批照片中读取序列号，并将每个唯一序列号只计一次，附带汇总表。在浏览器中运行，不上传任何内容。',
   'seo.app.qr.title': 'QR SLOP：链接、Wi-Fi 和联系人的二维码 | Slopographic',

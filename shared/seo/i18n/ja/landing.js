@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.transcribe.description': '声を録音するか、音声や動画のファイルを追加すると、Whisperがブラウザーの中で音声をテキストに変換します。修正してから、TXT、Word、SRT、VTTで保存できます。',
   'seo.landing.recorder.title': 'ウェブカメラ付きの無料オンライン画面録画、インストール不要 | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorderは、画面、ウィンドウやタブ、ウェブカメラ、マイクをブラウザーで録画します。カウントダウン、一時停止、トリミングに対応しています。サインアップも透かしもありません。',
+  'seo.landing.stems.title': 'BPM・キー検出付きの無料ボーカル除去・ステム分離 | Slop Stems',
+  'seo.landing.stems.description': 'Slop Stems は曲からすぐにボーカルを抜き、この端末上のAIで4つのステムに分け、テンポとキーを調べます。登録もアップロードも不要です。',
   'seo.landing.serials.title': '写真から数える無料のシリアル番号カウンター | Slopographic',
   'seo.landing.serials.description': 'シリアル番号カウンターは、この端末で一連の写真からシリアル番号を読み取り、一意のシリアルを1回ずつ数えて数量を合計します。アップロードはありません。',
   'seo.landing.qr.title': 'ロゴ、Wi-Fi、vCard付きの無料QRコード作成 | QR SLOP',

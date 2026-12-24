@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.app.transcribe.description': 'Sprache aufnehmen oder MP3-, WAV- und Videodateien laden. Whisper erstellt den Text auf dem Gerät. Korrigieren, dann als Text, Word oder Untertitel speichern.',
   'seo.app.recorder.title': 'Slop Recorder: kostenloser Bildschirmrecorder im Browser | Slopographic',
   'seo.app.recorder.description': 'Bildschirm, einen Tab, Webcam oder Mikrofon aufnehmen, auch mit Webcam-Ecke. Zuschneiden, speichern als WebM, MP4 oder GIF. Nichts wird hochgeladen.',
+  'seo.app.stems.title': 'Slop Stems: kostenloser Gesangsentferner und Stem-Splitter | Slopographic',
+  'seo.app.stems.description': 'Entfernen Sie den Gesang aus einem Song für Karaoke, teilen Sie ihn mit KI in Gesang, Schlagzeug, Bass und Andere auf und finden Sie BPM und Tonart. Im Browser, nichts wird hochgeladen.',
   'seo.app.serials.title': 'Seriennummern-Zähler: eindeutige Nummern aus Fotos zählen | Slopographic',
   'seo.app.serials.description': 'Seriennummern aus einer Reihe von Fotos auslesen und jede eindeutige Nummer einmal zählen, mit einer Summentabelle. Läuft im Browser; nichts wird hochgeladen.',
   'seo.app.qr.title': 'QR SLOP: QR-Codes für Links, WLAN und Kontakte | Slopographic',

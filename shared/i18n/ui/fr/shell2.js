@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.appdesc.nodes': 'Une calculatrice à nœuds : chaque nœud est un nom et une formule, un nom utilisé dans une autre formule est un fil, et une modification met à jour chaque nœud en aval. Unités, devises et dates comme dans Slopculator.',
   'ui.appdesc.signature': 'Créez une signature d’e-mail avec votre nom, votre fonction, votre entreprise, vos coordonnées, votre logo et vos liens sociaux, puis copiez-la dans Gmail, Outlook ou Apple Mail.',
   'ui.appdesc.transcribe': 'Transformez un enregistrement vocal, un MP3 ou le son d’une vidéo en texte sur cet appareil, puis enregistrez-le en texte, Word ou sous-titres.',
+  'ui.appdesc.stems': 'Retire la voix d\'un morceau pour le karaoké immédiat, ou le sépare en voix, batterie, basse et autres avec l\'IA sur votre appareil. Trouve aussi le BPM et la tonalité.',
   'ui.appdesc.recorder': 'Enregistrez votre écran, une fenêtre ou un onglet, votre webcam ou votre micro, ou l’écran avec la webcam dans un coin. Découpez-le et enregistrez en WebM, MP4 ou GIF.',
   'ui.appdesc.sorter': 'Parcourez une pile de photos une à une : aimez, n’aimez pas ou étiquetez chacune, puis gardez les meilleures en ZIP ou dans Slop Drive.',
   'ui.appdesc.serials': 'Comptez les numéros de série uniques dans un lot de photos : un tableau des numéros uniques, un tableau des totaux et un export CSV, le tout sur cet appareil.',

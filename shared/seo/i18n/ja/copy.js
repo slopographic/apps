@@ -86,6 +86,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.app.transcribe.description': '声を録音するか、MP3、WAV、動画ファイルを追加すると、Whisperで端末上でテキストに変換されます。修正してから、テキスト、Word、字幕として保存できます。',
   'seo.app.recorder.title': 'Slop Recorder：ブラウザーで使える無料の画面録画 | Slopographic',
   'seo.app.recorder.description': '画面、タブ、ウェブカメラ、マイク、または画面の隅にウェブカメラを表示した状態を録画できます。トリミングして、WebM、MP4、GIFで保存できます。アップロードはありません。',
+  'seo.app.stems.title': 'Slop Stems: 無料のボーカル除去・ステム分離 | Slopographic',
+  'seo.app.stems.description': 'カラオケ用に曲からボーカルを抜き、AIでボーカル、ドラム、ベース、その他に分け、BPMとキーを調べます。ブラウザ内で処理され、アップロードは行いません。',
   'seo.app.serials.title': 'シリアル番号カウンター：写真から一意のシリアルを数える | Slopographic',
   'seo.app.serials.description': '一連の写真からシリアル番号を読み取り、一意のシリアルを1回ずつ数えて合計表にします。ブラウザーで動き、アップロードはありません。',
   'seo.app.qr.title': 'QR SLOP：リンク、Wi-Fi、連絡先のQRコード | Slopographic',

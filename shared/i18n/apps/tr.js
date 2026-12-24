@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.reg.serials.title': 'Seri sayacı: fotoğraflardan benzersiz seri sayın', 'seo.reg.serials.tagline': 'Bir grup fotoğraftaki benzersiz seri numaralarını sayın. Hiçbir şey yüklenmez.', 'seo.mq.serials': 'Seri sayacı',
   'seo.reg.transcribe.title': 'Sesten ve ses kaydından metne', 'seo.reg.transcribe.tagline': 'Ses, MP3 ya da videodan cihazınızda metin. Hiçbir şey yüklenmez.', 'seo.mq.transcribe': 'Sesten ve ses kaydından metne',
   'seo.reg.recorder.title': 'Ekran kaydedici', 'seo.reg.recorder.tagline': 'Ekranınızı, web kameranızı ya da mikrofonunuzu kaydedin. Hiçbir şey yüklenmez.', 'seo.mq.recorder': 'Ekran kaydedici',
+  'seo.reg.stems.title': 'Vokal kaldırıcı ve stem ayırıcı', 'seo.reg.stems.tagline': 'Sesi çıkarın, bir şarkıyı stemlere ayırın, BPM ve tonaliteyi bulun. Hiçbir şey yüklenmez.', 'seo.mq.stems': 'Vokal kaldırıcı ve stem ayırıcı',
   'seo.reg.signature.title': 'E-posta imzası oluşturucu', 'seo.reg.signature.tagline': 'Gmail, Outlook ya da Apple Mail için bir e-posta imzası. Hiçbir şey yüklenmez.', 'seo.mq.signature': 'E-posta imzası oluşturucu',
   'seo.reg.qr.title': 'QR kodu oluşturucu', 'seo.reg.qr.tagline': 'Bağlantılar, Wi-Fi, kişiler ve daha fazlası için QR kodları. Hiçbir şey yüklenmez.', 'seo.mq.qr': 'QR kodu oluşturucu',
   'seo.reg.colors.title': 'Renk seçici, palet oluşturucu ve kontrast denetleyicisi', 'seo.reg.colors.tagline': 'Resimlerden renk seçin, palet yapın ve kontrastı denetleyin. Hiçbir şey yüklenmez.', 'seo.mq.colors': 'Renk seçici',

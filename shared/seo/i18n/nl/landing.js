@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.landing.transcribe.description': 'Neem je stem op of voeg audio- en videobestanden toe, en Whisper zet de spraak in je browser om in tekst. Bewerk de tekst en sla op als TXT, Word, SRT of VTT.',
   'seo.landing.recorder.title': 'Gratis online schermopname met webcam, zonder installatie | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder neemt je scherm, een venster of tabblad, je webcam en microfoon op in de browser, met aftelling, pauze en bijsnijden. Geen watermerk.',
+  'seo.landing.stems.title': 'Gratis zangverwijderaar en stemsplitser met BPM- en toonsoortvinder | Slop Stems',
+  'seo.landing.stems.description': 'Slop Stems haalt de zang meteen uit een nummer, splitst het met AI op je apparaat in vier stems en vindt het tempo en de toonsoort. Geen account, geen upload.',
   'seo.landing.serials.title': 'Gratis teller voor serienummers uit foto’s | Slopographic',
   'seo.landing.serials.description': 'Serienummerteller leest serienummers uit een reeks foto’s op dit apparaat, telt elk uniek serienummer één keer en totaliseert. Er wordt niets geüpload.',
   'seo.landing.qr.title': 'Gratis QR-codegenerator met logo, wifi en vCard | QR SLOP',

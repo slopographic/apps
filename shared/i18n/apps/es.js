@@ -43,6 +43,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.reg.serials.title': 'Contador de números de serie desde fotos', 'seo.reg.serials.tagline': 'Cuenta números de serie únicos en un lote de fotos. No se sube nada.', 'seo.mq.serials': 'Contador de números de serie desde fotos',
   'seo.reg.transcribe.title': 'De voz y audio a texto', 'seo.reg.transcribe.tagline': 'De voz, MP3 o vídeo a texto, en tu dispositivo. No se sube nada.', 'seo.mq.transcribe': 'De voz y audio a texto',
   'seo.reg.recorder.title': 'Grabador de pantalla', 'seo.reg.recorder.tagline': 'Graba tu pantalla, cámara web o micrófono. No se sube nada.', 'seo.mq.recorder': 'Grabador de pantalla',
+  'seo.reg.stems.title': 'Quitavoces y separador de pistas', 'seo.reg.stems.tagline': 'Quita la voz, separa una canción en pistas, encuentra su BPM y tonalidad. No se sube nada.', 'seo.mq.stems': 'Quitavoces y separador de pistas',
   'seo.reg.signature.title': 'Generador de firmas de correo', 'seo.reg.signature.tagline': 'Una firma de correo para Gmail, Outlook o Apple Mail. No se sube nada.', 'seo.mq.signature': 'Generador de firmas de correo',
   'seo.reg.qr.title': 'Generador de códigos QR', 'seo.reg.qr.tagline': 'Códigos QR para enlaces, Wi-Fi, contactos y más. No se sube nada.', 'seo.mq.qr': 'Generador de códigos QR',
   'seo.reg.colors.title': 'Cuentagotas, generador de paletas y comprobador de contraste', 'seo.reg.colors.tagline': 'Toma colores de imágenes, crea paletas y comprueba el contraste. No se sube nada.', 'seo.mq.colors': 'Cuentagotas',

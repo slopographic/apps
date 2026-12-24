@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.landing.transcribe.description': '錄下您的聲音，或加入音訊與影片檔，Whisper 會在瀏覽器中將語音轉為文字。校正後可儲存為 TXT、Word、SRT 或 VTT。',
   'seo.landing.recorder.title': '免費線上螢幕錄影，附網路攝影機，無需安裝 | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder 可在瀏覽器中錄製您的螢幕、視窗或分頁、網路攝影機與麥克風，並提供倒數計時、暫停與修剪。無需註冊，也沒有浮水印。',
+  'seo.landing.stems.title': '免費人聲去除與音軌分離，附 BPM 與調性偵測 | Slop Stems',
+  'seo.landing.stems.description': 'Slop Stems 可立即去除歌曲中的人聲，用這台裝置上的 AI 將其分成四軌，並找出速度與調性。無需註冊，無需上傳。',
   'seo.landing.serials.title': '免費照片序號計數工具 | Slopographic',
   'seo.landing.serials.description': '序號計數器可在此裝置上從一批照片讀取序號，將每個不重複的序號列出一次，並統計數量。不會上傳任何內容。',
   'seo.landing.qr.title': '免費 QR Code 產生器，附標誌、Wi-Fi 與 vCard | QR SLOP',
