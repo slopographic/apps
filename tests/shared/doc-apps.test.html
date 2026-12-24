@@ -157,6 +157,18 @@
         expect(E.id() !== null).toBe(true);   // the record stays loaded for the edit tab, but it is not on screen
         expect(on()).toEqual([false, false, false]);
       });
+      it('the list picks rows (Ctrl click) and its bar offers the bulk actions on them', async () => {
+        // Covers: invoices/js/ui/list.js, orders/js/ui/list.js, quotes/js/ui/list.js, purchases/js/ui/list.js, shared/ui/list.js
+        const host = $(a.summary.replace('Summary', 'Rows')), box = () => host.querySelector('.sl-list');
+        await waitFor(() => box() && box().querySelectorAll('.sl-row').length === 2);
+        expect(box().getAttribute('role')).toBe('listbox');
+        for (const r of box().querySelectorAll('.sl-row')) r.dispatchEvent(new W.MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
+        const bar = host.querySelector('.sl-bulk'), labels = () => [...bar.querySelectorAll('button')].map((b) => b.textContent);
+        await waitFor(() => !bar.hidden);
+        expect([bar.querySelector('.sl-bulk-n').textContent, labels().includes('Export PDF'), $('view-edit').hidden]).toEqual(['2 selected', true, true]);   // picked, none opened
+        [...bar.querySelectorAll('button')].pop().click();   // Clear selection
+        expect(bar.hidden).toBe(true);
+      });
       it('a record whose customer was deleted keeps the name, marked deleted', async () => {
         // Covers: invoices/js/core/invoices.js, orders/js/core/orders.js, quotes/js/core/quotes.js, purchases/js/core/purchases.js
         const c = (await W.SlopData.store.list('customers')).value.find((x) => x.name === 'Ada Ltd');

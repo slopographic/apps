@@ -93,6 +93,12 @@
     });
   }
 
+  /** The bulk actions on the picked rows (SlopList's select): issue the drafts, download each PDF. */
+  const bulk = () => ({ why: (r) => U.refusal(r), after: draw, actions: [
+    { label: () => t('invoices.ed.issue'), only: (x) => x.status === 'draft', ask: () => UI.confirm(t('invoices.ed.issue_q'), t('invoices.ed.issue_body'), t('invoices.ed.issue_ok')), run: (x) => NS.invoices.issue(x.id) },
+    { label: () => t('invoices.ed.pdf'), run: (x) => NS.preview.pdf(x.id) },
+  ] });
+
   function mount() {
     $('iSearch').addEventListener('input', draw);
     $('iStatus').addEventListener('change', draw);
@@ -101,7 +107,7 @@
     $('iFromOrder').addEventListener('click', fromOrder);
     NS.sampleActions.mount();
     list = g.SlopList.mount($('iRows'), { label: 'invoices.li.label', count: 'invoices.li.count', summary: $('iSummary'), empty: $('iEmpty'),
-      row, open: (x) => NS.app.go(`i/${x.id}`), menu: menuFor });
+      row, open: (x) => NS.app.go(`i/${x.id}`), menu: menuFor, select: bulk() });
     owed = g.SlopList.mount($('iOutstanding'), { key: 'key', label: 'invoices.li.owed_label', count: 'invoices.li.owed_count',
       empty: 'invoices.li.owed_empty', row: owedRow,
       open: (d) => NS.app.go(`s/${d.customerId}`), menu: (d) => [{ label: t('invoices.li.statement'), act: () => NS.app.go(`s/${d.customerId}`) }] });

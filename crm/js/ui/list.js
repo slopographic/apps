@@ -1,6 +1,7 @@
 // The Customers tab. The list is the first screen on every size. Click a column header to sort it (the Sort box does
 // the same on phones), switch between comfortable and compact rows, and filter with the sidebar (groups and tags).
-// A row opens the customer; its checkbox selects it for bulk actions; Actions or right-click opens the board's menu.
+// A row opens the customer; its checkbox, Ctrl or Cmd click, Shift click (a range), Space, Shift+arrows and Ctrl+A pick
+// rows for bulk actions (SlopList.select, shared/ui/list.js); Actions or right-click opens the board's menu.
 (function (g) {
   'use strict';
   const NS = (g.SlopCrm = g.SlopCrm || {});
@@ -35,7 +36,7 @@
     const sub = [c.company, c.email, c.phone].filter(Boolean).join(' · ') || tr('crm.li.no_details');
     return el('li', { class: 'row', role: 'listitem', 'data-id': c.id, 'data-name': c.name, 'data-stage': c.stage },
       el('input', { type: 'checkbox', class: 'row-check', 'data-id': c.id, 'aria-label': tr('crm.li.select', { name: c.name }),
-        checked: NS.selection.has(c.id), onchange: (e) => NS.bulk.toggle(c.id, e.target.checked) }),
+        checked: NS.selection.has(c.id) }),   // picked through NS.picks (its handle), painted by NS.bulk
       el('button', { type: 'button', class: 'row-open', onclick: () => NS.app.show('customer', c.id) },
         NS.parts.avatar(c, 'av'),
         el('span', { class: 'row-text' }, el('b', null, c.name), el('span', { class: 'row-sub' }, sub),
@@ -116,6 +117,8 @@
     const saved = pref.get('sort', null);
     if (saved && SORTS.some(([k]) => k === saved.key) && (saved.dir === 'asc' || saved.dir === 'desc')) sort = saved;
     NS.bulk.mount();
+    NS.picks = g.SlopList.select($('cRows'), { handle: '.row-check', keys: () => NS.bulk.shownIds(), onChange: (ids) => NS.bulk.pick(ids),
+      focus: (id) => { const b = $('cRows').querySelector(`.row[data-id="${CSS.escape(id)}"] .row-open`); if (b) b.focus(); } });
     $('cSearch').addEventListener('input', render);
     for (const id of ['cStage', 'cCat']) $(id).addEventListener('change', render);
     fillChoices();

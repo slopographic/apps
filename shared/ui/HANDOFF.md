@@ -31,6 +31,25 @@ and `#few`/`#many`/... where a language needs them), drawn with `SlopI18n.t(key,
 Chip classes: `good`, `warn`, `void`. A row class `is-void` greys and strikes the title and amount. Tests:
 `tests/shared/list.test.html`.
 
+### Picking rows (multi-select, opt-in)
+
+`select: { actions, why, after, onChange }` turns picking on (Invoices, Orders, Quotes and Purchases use it). The list
+becomes a `listbox` of `option` rows with `aria-selected`. Ctrl or Cmd click adds or removes a row without opening it,
+Shift click picks the range from the last clicked row (Ctrl+Shift adds the range), a plain click opens as before and
+drops the picks. On a row: Space toggles, Shift+ArrowUp/Down extends, Ctrl+A picks every row, Escape drops the picks. On
+a touch screen the row menu (a long press) ends with Select, and while rows are picked a tap toggles.
+
+A bar over the rows (`.sl-bulk`) says how many are picked and has a button per action, for the picked rows it applies to
+(`only(rec)`; "Issue (2)" when it applies to fewer), and Clear selection. An action is
+`{ label, only?(rec), ask?(recs) -> Promise<bool>, danger?, run(rec) -> Result | bool | Promise }`: it asks once, runs
+on each row in turn, then a toast says how many worked and why the first refusal failed (`why(result)`, the app's
+refusal words), and `after()` redraws. `list.selected()` is the picked records; `list.picks` the model below.
+
+`SlopList.select(box, { keys, onChange, focus, handle, aria })` is the same picking on a list the app draws itself (rows
+are the box's children with `data-key` or `data-id`). Slop CRM uses it on its grid with `handle: '.row-check'` (a click
+on the row's checkbox always toggles; the app paints the boxes) and keeps its own bulk bar; `set(keys, true)` hands the
+app's selection back without calling `onChange`. Tests: `tests/shared/list-select.test.html`, `tests/crm/bulk.test.html`.
+
 ## tabs.js (`window.SlopTabs`)
 
 The view tabs of a page: a `role="tablist"` of `role="tab"` buttons with `data-view`, and a panel per view
@@ -139,6 +158,18 @@ Result; `undo()` runs the newest and resolves `{ ok, label }` or `{ ok: false, m
 makes Ctrl+Z (Cmd+Z) call `run()` unless a text field, a dialog or a menu has the focus. `SlopUndo.toast(what, run)` says
 what was done with an Undo button. Used by Slop Calendar (event drags) and Slop Projects (every move, edit and delete).
 Tests: `tests/projects/board.test.html` (undo of moves and deletes), `tests/calendar/drag.test.html`.
+
+Redo: `push(label, undo, redo)` also records how to do the step again; `redo()` then does the step `undo()` last
+reversed (`redoNext`, `redoSize`), and a new `push` drops it. `keys()` binds Ctrl+Shift+Z, Cmd+Shift+Z and Ctrl+Y to
+redo while there is one (`{ redo }` replaces it).
+
+`SlopUndo.history({ snapshot, restore, limit = 200, coalesce = 800 })` is the editors' snapshot stack in one place:
+`push(label, key)` BEFORE a change keeps `snapshot()`; `undo()` and `redo()` call `restore(state)` and return the step's
+label (false when there is none); changes with the same `key` within `coalesce` ms are one step (a drag, a slider,
+typing); `canUndo()`, `canRedo()`, `label('undo' | 'redo')`, `drop()`, `clear()`, `breakCoalesce()`, `on(fn)` (after
+every change of the stacks, for a menu's Undo and Redo rows). It has the API of Slides' `SS.History`, so the editors
+with their own stacks (Slides, SlopCut, 3D, Effects, PDF, SlopIsolate, Tables) can move to it one by one: their
+`history.js` becomes a call to it. Tests: `tests/node/undo.test.mjs`.
 
 ## Phone sheets and drawers (`sheet.js`, SlopSheet)
 

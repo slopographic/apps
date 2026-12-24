@@ -19,3 +19,10 @@
 .sl-row.is-selected { background: color-mix(in srgb, var(--sui-accent, var(--accent, #d4ff3a)) 14%, transparent); box-shadow: inset 3px 0 0 var(--sui-accent, var(--accent, #d4ff3a)); }
 .sl-list.is-static .sl-row { cursor: default; }
 .sl-empty { margin: 24px 12px; color: var(--sui-mute, var(--mute, #8a8a8a)); }
+/* picking rows (opts.select): a picked row, and the bar that counts the picks and holds the bulk actions */
+.sl-row.is-picked { background: color-mix(in srgb, var(--sui-accent, var(--accent, #d4ff3a)) 24%, transparent); }
+.sl-row.is-picked .sl-title::before { content: '✓ '; color: var(--sui-accent, var(--accent, #d4ff3a)); }
+.sl-bulk { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 8px 12px;
+  background: var(--sui-panel, var(--panel, Canvas)); border-bottom: 1px solid var(--sui-line, var(--line, rgba(127, 127, 127, .25))); }
+.sl-bulk[hidden] { display: none; }
+.sl-bulk-n { font-weight: 600; margin-inline-end: auto; }

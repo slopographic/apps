@@ -16,5 +16,12 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.finder.not_sorted': 'not sorted',
   'ui.list.count': '{n} items',
   'ui.list.count#one': '{n} item',
+  'ui.list.n_picked': '{n} selected',
+  'ui.list.clear_picks': 'Clear selection',
+  'ui.list.pick': 'Select',
+  'ui.list.unpick': 'Deselect',
+  'ui.list.bulk_label': 'Selected rows',
+  'ui.list.bulk_done': '{what}: done for {done} of {total}',
+  'ui.list.bulk_part': '{what}: done for {done} of {total}. {why}',
   'ui.list.empty_any': 'Nothing here yet.',
 });

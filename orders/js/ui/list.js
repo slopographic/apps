@@ -59,13 +59,21 @@
     return items;
   }
 
+  /** The bulk actions on the picked rows (SlopList's select): confirm or cancel them, download each PDF. */
+  const bulk = () => ({ why: (r) => U.refusal(r), after: draw, actions: [
+    { label: () => t('orders.ed.confirm'), only: (x) => x.status === 'draft', run: (x) => NS.actions.confirmId(x.id) },
+    { label: () => t('orders.ed.cancel'), danger: true, only: (x) => x.status === 'draft' || x.status === 'open', run: (x) => NS.actions.cancelId(x.id),
+      ask: (xs) => UI.confirm(t('orders.ed.cancel'), t('orders.ed.cancel_body', { number: xs.map((x) => x.number).join(', ') }), t('orders.ed.cancel'), { danger: true }) },
+    { label: () => t('orders.ed.pdf'), run: (x) => NS.page.exportPdf(x.id) },
+  ] });
+
   function mount() {
     $('oSearch').addEventListener('input', draw);
     $('oStatus').addEventListener('change', draw);
     $('oNew').addEventListener('click', () => NS.app.go('new'));
     NS.sampleActions.mount();
     list = g.SlopList.mount($('oRows'), { label: 'orders.li.label', count: 'orders.li.count', summary: $('oSummary'),
-      empty: 'orders.li.empty', row, open: (x) => NS.app.go(`o/${x.id}`), menu: menuFor });
+      empty: 'orders.li.empty', row, open: (x) => NS.app.go(`o/${x.id}`), menu: menuFor, select: bulk() });
   }
 
   NS.listView = { mount, draw, menuFor };
