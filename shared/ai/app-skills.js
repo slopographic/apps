@@ -26,6 +26,7 @@
     "resize": {"create":["new_batch"],"add":["add_files"],"ops":["resize.image"]},
     "upscale": {"create":["new_upscale"],"add":["add_file"],"ops":["upscale.image"]},
     "watermark": {"create":["new_batch"],"add":["add_pictures"],"ops":["watermark.apply"]},
+    "compress": {"create":["new_batch"],"add":["add_pictures"],"ops":[]},
     "contacts": {"create":["create_record"],"add":["create_record"],"ops":[]},
     "inventory": {"create":["create_record"],"add":["create_record"],"ops":[]},
     "orders": {"create":["create_order","create_record"],"add":["create_record"],"ops":[]},

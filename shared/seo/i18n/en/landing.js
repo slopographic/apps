@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.landing.all-tools.description': 'Every free tool on Slopographic in one list: PDF, image, video, audio, document and business tasks that run in your browser, with no upload and no account.',
   'seo.landing.watermark.title': 'Watermark photos, videos and PDFs at once, free | Slop Watermark',
   'seo.landing.watermark.description': 'Watermark hundreds of photos, videos and PDFs at once with your logo or text: nine positions, tiling, a live preview and a ZIP. Free, nothing uploaded.',
+  'seo.landing.compress.title': 'Image compressor: make JPEG, PNG and WebP smaller, free | Slop Compress',
+  'seo.landing.compress.description': 'Free image compressor in your browser: make JPEG, PNG, WebP and AVIF pictures smaller in bulk, to a quality or a file size. No upload, no sign-up.',
   'seo.landing.photoslop.title': 'Free online photo editor with layers, masks and PSD | PhotoSlop',
   'seo.landing.photoslop.description': 'Free online photo editor in your browser: layers, masks, 17 blend modes, PSD open and save, filters and healing tools. No install, no account, nothing uploaded.',
   'seo.landing.vector.title': 'Free online vector editor: SVG, pen tool and layers | SlopVector',

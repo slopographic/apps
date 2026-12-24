@@ -9,7 +9,7 @@ that this file is up to date and that no covered app loses a create, add or expo
 the picture look_at_canvas and app_snapshot take (`own` or `page`), **Driven** whether those commands reach an assistant
 in another app (the Slop AI workspace, open_in_app, agents). **Full** is all of it. ✗ marks a gap.
 
-Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
+Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 
 | App | Create | Add | Edit | Export | Operations | State | Snapshot | Driven | Covered | Full |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -34,6 +34,7 @@ Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
 | Slop Resize (`resize`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Upscale (`upscale`) | ✓ 1 | ✓ 1 | ✓ 2 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Watermark (`watermark`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Compress (`compress`) | ✓ 1 | ✓ 1 | ✓ 2 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Contacts (`contacts`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 |  | ✓ records | ✓ page | ✓ | yes | yes |
 | Slop Inventory (`inventory`) | ✓ 1 | ✓ 1 | ✓ 4 | ✓ 1 |  | ✓ records | ✓ page | ✓ | yes | yes |
 | Slop Orders (`orders`) | ✓ 2 | ✓ 1 | ✓ 3 | ✓ 2 |  | ✓ records | ✓ page | ✓ | yes | yes |
@@ -236,6 +237,13 @@ Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
 - edit: `apply_watermark`, `set_logo`, `set_watermark`
 - export: `save_results`
 - operations: `watermark.apply`
+
+### Slop Compress
+
+- create: `new_batch`
+- add: `add_pictures`
+- edit: `compress_all`, `set_compression`
+- export: `save_results`
 
 ### Slop Contacts
 

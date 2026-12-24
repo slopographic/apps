@@ -8,7 +8,7 @@ import { hydrate, seg } from './i18n.mjs';
 const IDS = [
   'best', 'all-tools', 'watermark', 'photoslop', 'vector', 'pdf', 'label', 'cutout',
   'aitools', 'reports', 'ocr', 'scan', 'html2pdf', 'clean', 'ai', 'docs', 'tables',
-  'slides', 'press', 'remix', 'slopedit', 'resize', 'upscale', 'contacts', 'inventory',
+  'slides', 'press', 'remix', 'slopedit', 'resize', 'upscale', 'compress', 'contacts', 'inventory',
   'orders', 'quotes', 'purchases', 'timesheets', 'expenses', 'invoices', 'notes', 'paste',
   'effects', 'img3d', 'sheetview', 'hex', 'eml', 'checksum', 'diff', 'nodes',
   'sorter', 'signature', 'transcribe', 'recorder', 'serials', 'qr', 'colors', 'fontcreator',

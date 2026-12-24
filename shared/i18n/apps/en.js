@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.mq.resize': 'Image and video resizer',
   'seo.mq.upscale': 'Image and video upscaler',
   'seo.mq.watermark': 'Bulk watermark for photos',
+  'seo.mq.compress': 'Image compressor',
   'seo.mq.contacts': 'Contacts',
   'seo.mq.inventory': 'Inventory and barcode scanning',
   'seo.mq.orders': 'Orders',

@@ -66,6 +66,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.appdesc.music': 'Spela upp ljudet i Slop Drive, med spellistor, sökning i vågformen, blanda och upprepa.',
   'ui.appdesc.authenticator': 'Klistra in valfri text och ta reda på om den läses som äkta slop eller en billig mänsklig förfalskning.',
   'ui.appdesc.watermark': 'Vattenstämpla många bilder på en gång med din logotyp eller text och ladda ned alla som en ZIP. Inget laddas upp.',
+  'ui.appdesc.compress': 'Gör många bilder mindre på en gång: JPEG, WebP, AVIF och PNG med färre färger, en kvalitet eller en filstorlek, ett före och efter-reglage, storlek och metadata. Inget laddas upp.',
   'ui.appdesc.paint_classic': '1998 på nytt: alla verktyg från MS Paint, i ett fönster som känns som då.',
   'ui.theme.not_listed': 'Det temat finns inte i listan.',
   'ui.theme.no_storage': 'Kunde inte spara: webbläsarens lagring är blockerad.',

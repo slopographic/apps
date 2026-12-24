@@ -188,6 +188,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "compress": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "contacts": {
   "create": true,
   "add": true,

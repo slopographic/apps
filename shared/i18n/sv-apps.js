@@ -27,6 +27,7 @@
     ['resize', 'Ändra storlek', 'Ändra storlek på bilder och videor. Inget laddas upp.'],
     ['upscale', 'Förstora bilder', 'Större och skarpare bilder med AI på din enhet.'],
     ['watermark', 'Vattenstämpel', 'Vattenstämpla bilder, videor och PDF:er med logotyp eller text.'],
+    ['compress', 'Bildkomprimering', 'Gör bilder mindre: JPEG, PNG, WebP och AVIF, många på en gång. Inget laddas upp.'],
     ['contacts', 'Kontakter', 'Adressbok med vCard och CSV in och ut, dubbletter sammanslagna.'],
     ['inventory', 'Lager', 'Produkter, lagersaldo och streckkodsläsning.'],
     ['orders', 'Order', 'Kunder, produkter och order.'],

@@ -21,5 +21,6 @@ import { TASKS as colors } from './colors.mjs';
 import { TASKS as recorder } from './recorder.mjs';
 import { TASKS as fontcreator } from './fontcreator.mjs';
 import { TASKS as filemaker } from './filemaker.mjs';
+import { TASKS as compress } from './compress.mjs';
 
-export const FACTS = [...cutout, ...creative, ...creative2, ...creative3, ...documents, ...documents2, ...documents3, ...documents4, ...business, ...business2, ...business3, ...everyday, ...everyday2, ...threed, ...finance, ...raw, ...compare, ...recorder, ...colors, ...fontcreator, ...filemaker];
+export const FACTS = [...cutout, ...creative, ...creative2, ...creative3, ...documents, ...documents2, ...documents3, ...documents4, ...business, ...business2, ...business3, ...everyday, ...everyday2, ...threed, ...finance, ...raw, ...compare, ...recorder, ...colors, ...fontcreator, ...filemaker, ...compress];

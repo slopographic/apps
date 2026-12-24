@@ -27,7 +27,7 @@ const CATEGORY = {
   clean: 'UtilitiesApplication', ai: 'BusinessApplication', docs: 'BusinessApplication',
   tables: 'BusinessApplication', slides: 'BusinessApplication', press: 'DesignApplication',
   remix: 'MultimediaApplication', slopedit: 'MultimediaApplication', resize: 'MultimediaApplication',
-  upscale: 'MultimediaApplication', watermark: 'MultimediaApplication', contacts: 'BusinessApplication',
+  upscale: 'MultimediaApplication', watermark: 'MultimediaApplication', compress: 'MultimediaApplication', contacts: 'BusinessApplication',
   inventory: 'BusinessApplication', orders: 'BusinessApplication', quotes: 'BusinessApplication',
   purchases: 'BusinessApplication', timesheets: 'BusinessApplication', expenses: 'BusinessApplication',
   invoices: 'BusinessApplication', notes: 'ProductivityApplication', paste: 'UtilitiesApplication',
