@@ -45,6 +45,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.mq.recorder': 'Screen recorder',
   'seo.mq.signature': 'Email signature generator',
   'seo.mq.qr': 'QR code generator',
+  'seo.mq.wheel': 'Spin the wheel',
   'seo.mq.colors': 'Colour picker',
   'seo.mq.fontcreator': 'Font creator',
   'seo.mq.workflows': 'Batch workflows',

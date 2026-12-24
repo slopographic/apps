@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -74,6 +71,12 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.qr.features.1': 'Colours, error correction and a transparent background',
   'seo.reg.qr.features.2': 'Download as SVG or PNG, or copy the text',
   'seo.reg.qr.features.3': 'Batch: one code per line',
+  'seo.reg.wheel.title': 'Spin the wheel: random name picker',
+  'seo.reg.wheel.tagline': 'Spin a wheel of names, make teams, flip a coin or roll dice. Nothing uploaded.',
+  'seo.reg.wheel.features.0': 'Names or options typed or pasted, with weights for more chance',
+  'seo.reg.wheel.features.1': 'A fair spin with a winner pop; remove the winner for a raffle',
+  'seo.reg.wheel.features.2': 'Teams, coin flips, dice and random numbers',
+  'seo.reg.wheel.features.3': 'A history of results, and a link that shares the list',
   'seo.reg.colors.title': 'Colour picker, palette generator and contrast checker',
   'seo.reg.colors.tagline': 'Pick colours from pictures, make palettes and check contrast. Nothing uploaded.',
   'seo.reg.colors.features.0': 'Eyedropper with a magnifier, and the main colours of a picture',

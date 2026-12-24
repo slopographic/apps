@@ -9,7 +9,7 @@ that this file is up to date and that no covered app loses a create, add or expo
 the picture look_at_canvas and app_snapshot take (`own` or `page`), **Driven** whether those commands reach an assistant
 in another app (the Slop AI workspace, open_in_app, agents). **Full** is all of it. ✗ marks a gap.
 
-Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
+Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 
 | App | Create | Add | Edit | Export | Operations | State | Snapshot | Driven | Covered | Full |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -57,6 +57,7 @@ Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
 | Slop Recorder (`recorder`) | ✓ 1 | ✓ 1 | ✓ 6 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Signature (`signature`) | ✓ 1 | ✓ 2 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | QR SLOP (`qr`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Wheel (`wheel`) | ✓ 1 | ✓ 1 | ✓ 9 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Colors (`colors`) | ✓ 1 | ✓ 2 | ✓ 10 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Font (`fontcreator`) | ✓ 1 | ✓ 6 | ✓ 17 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Workflows (`workflows`) | ✓ 1 | ✓ 1 | ✓ 7 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
@@ -399,6 +400,13 @@ Covered: 63 of 63 apps. Full suite: 63 of 63 apps.
 - add: `add_logo`
 - edit: `remove_logo`, `set_content`, `set_design`
 - export: `export_qr`
+
+### Slop Wheel
+
+- create: `new_wheel`
+- add: `add_entries`
+- edit: `flip_coin`, `make_teams`, `pick_number`, `remove_entry`, `roll_dice`, `set_weight`, `set_wheel`, `sort_entries`, `spin_wheel`
+- export: `export_list`
 
 ### Slop Colors
 

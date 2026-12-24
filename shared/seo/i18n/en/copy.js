@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.app.serials.description': 'Read serial numbers from a batch of photos and count each unique serial once, with a table of totals. Runs in your browser; nothing is uploaded.',
   'seo.app.qr.title': 'QR SLOP: QR codes for links, Wi-Fi and contacts | Slopographic',
   'seo.app.qr.description': 'QR codes for text, links, email, Wi-Fi, contacts, locations and events. Download SVG or PNG, with transparency if you need it. Nothing is uploaded.',
+  'seo.app.wheel.title': 'Slop Wheel: spin the wheel, random name picker | Slopographic',
+  'seo.app.wheel.description': 'Spin a wheel of names with weights, remove the winner for a raffle, make random teams, flip a coin, roll dice or pick a number. Free, nothing uploaded.',
   'seo.app.colors.title': 'Slop Colors: colour picker, palettes and contrast | Slopographic',
   'seo.app.colors.description': 'Pick colours from any picture, make palettes on a colour wheel (RGB, RYB or OKLCH), check WCAG contrast and export CSS, Tailwind, ASE or GPL. Nothing uploaded.',
   'seo.app.fontcreator.title': 'Slop Font: make your own font in the browser | Slopographic',

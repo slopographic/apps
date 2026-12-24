@@ -45,6 +45,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.recorder.title': 'Skärminspelning', 'seo.reg.recorder.tagline': 'Spela in skärmen, webbkameran eller mikrofonen. Inget laddas upp.', 'seo.mq.recorder': 'Skärminspelning',
   'seo.reg.signature.title': 'Skapa e-postsignatur', 'seo.reg.signature.tagline': 'En e-postsignatur för Gmail, Outlook eller Apple Mail. Inget laddas upp.', 'seo.mq.signature': 'Skapa e-postsignatur',
   'seo.reg.qr.title': 'Skapa QR-koder', 'seo.reg.qr.tagline': 'QR-koder för länkar, Wi-Fi, kontakter med mera. Inget laddas upp.', 'seo.mq.qr': 'Skapa QR-koder',
+  'seo.reg.wheel.title': 'Snurra hjulet: slumpa fram ett namn', 'seo.reg.wheel.tagline': 'Snurra ett hjul med namn, gör lag, singla slant eller slå tärning. Inget laddas upp.', 'seo.mq.wheel': 'Snurra hjulet',
   'seo.reg.colors.title': 'Färgväljare, palettgenerator och kontrastkontroll', 'seo.reg.colors.tagline': 'Hämta färger från bilder, skapa paletter och kontrollera kontrast. Inget laddas upp.', 'seo.mq.colors': 'Färgväljare',
   'seo.reg.fontcreator.title': 'Skapa teckensnitt', 'seo.reg.fontcreator.tagline': 'Gör ditt eget teckensnitt: rita det, spåra din handstil eller redigera ett teckensnitt. Inget laddas upp.', 'seo.mq.fontcreator': 'Skapa teckensnitt',
   'seo.reg.workflows.title': 'Arbetsflöden för många filer över flera appar', 'seo.reg.workflows.tagline': 'Koppla ihop appar till ett arbetsflöde för många filer. Inget laddas upp.', 'seo.mq.workflows': 'Arbetsflöden för många filer över flera appar',

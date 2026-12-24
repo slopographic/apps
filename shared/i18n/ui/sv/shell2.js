@@ -46,6 +46,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.appdesc.sorter': 'Svep genom en hög bilder en i taget: gilla, ogilla eller tagga varje bild och behåll de bästa som ZIP eller i Slop Drive.',
   'ui.appdesc.serials': 'Räkna unika serienummer i en mängd bilder: en tabell med unika serienummer, en tabell med summor och CSV-export, allt på den här enheten.',
   'ui.appdesc.qr': 'Skapa QR-koder för länkar, wifi, kontakter, händelser och mer, i färg, som SVG eller PNG, eller många på en gång.',
+  'ui.appdesc.wheel': 'Snurra ett hjul med namn eller alternativ, med vikter, ta bort vinnaren vid en dragning, dela upp en lista i lag, singla slant, slå tärning och slumpa tal.',
   'ui.appdesc.colors': 'Plocka färger ur en bild, hitta dess huvudfärger, skapa paletter och harmonier, kontrollera WCAG-kontrast och konvertera HEX, RGB, HSL, OKLCH och CMYK.',
   'ui.appdesc.fontcreator': 'Skapa ett eget typsnitt i webbläsaren: rita tecken med penna och former, spåra din handstil från ett utskrivbart ark, redigera en TTF, OTF, WOFF eller WOFF2, kerna par och exportera TTF, OTF, WOFF2 och CSS.',
   'ui.appdesc.workflows': 'Koppla ihop appar till ett arbetsflöde: ta bort bakgrunder, vattenstämpla, ändra storlek, konvertera, komprimera och zippa många filer på en gång.',

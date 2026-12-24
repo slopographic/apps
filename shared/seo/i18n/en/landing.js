@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.landing.serials.description': 'Serial counter reads serial numbers from a batch of photos on this device, lists each unique serial once and totals the quantity. Nothing is uploaded.',
   'seo.landing.qr.title': 'Free QR code generator with logo, Wi-Fi and vCard | QR SLOP',
   'seo.landing.qr.description': 'Free QR code generator: links, Wi-Fi, vCard, SMS and events, with your logo, colours, batch mode and SVG or PNG download. No account, nothing uploaded.',
+  'seo.landing.wheel.title': 'Free spin the wheel and random name picker | Slop Wheel',
+  'seo.landing.wheel.description': 'Free wheel spinner and random picker: weighted names, a fair spin, remove the winner, a team generator, coin flip, dice and random numbers. Nothing is uploaded.',
   'seo.landing.colors.title': 'Free colour picker, palette generator and contrast checker | Slop Colors',
   'seo.landing.colors.description': 'Free colour picker and palette generator: a colour wheel with harmonies, an eyedropper on your pictures, a 50 to 950 ramp, a WCAG contrast checker and exports.',
   'seo.landing.fontcreator.title': 'Free font maker: make a font from your handwriting | Slop Font',

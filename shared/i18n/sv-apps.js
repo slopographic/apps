@@ -50,6 +50,7 @@
     ['recorder', 'Skärminspelning', 'Spela in skärmen, webbkameran eller mikrofonen.'],
     ['signature', 'E-postsignatur', 'En e-postsignatur för Gmail, Outlook eller Apple Mail.'],
     ['qr', 'QR-koder', 'QR-koder för länkar, wifi, kontakter och mer.'],
+    ['wheel', 'Lyckohjul', 'Snurra ett hjul med namn, gör lag, singla slant eller slå tärning.'],
     ['colors', 'Färger', 'Plocka färger, skapa paletter och kontrollera kontrast.'],
     ['fontcreator', 'Typsnittsverktyg', 'Skapa ett eget typsnitt: rita, spåra din handstil eller redigera ett typsnitt.'],
     ['scan', 'Dokumentskanner', 'Foton av sidor till en ren PDF: kanterna hittas, skuggorna försvinner.'],
