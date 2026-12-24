@@ -8,7 +8,7 @@
 <body>
   <script src="../harness.js"></script>
   <script>
-  // Covers: admin/js/ui/app.js, shared/biz/router.js, admin/js/ui/company.js
+  // Covers: admin/js/ui/app.js, shared/biz/router.js, admin/js/ui/company.js, admin/js/ui/numbering.js
   const { describe, it, expect, waitFor, run } = SlopTest;
   const frame = document.createElement('iframe');
   frame.style.cssText = 'width:390px;height:820px;border:0;position:fixed;left:0;top:0;background:#111';
@@ -116,6 +116,41 @@
       $('cSave').click();
       await waitFor(() => $('cMsg').textContent.includes('from 0 to 100'), { timeout: 8000 });
       expect((await S().store.get('settings', 'main')).value.defaultTaxRate).toBe(750);
+    });
+
+    it('a redraw (a save in another tab) keeps what is typed in the profile after the field lost focus, until it is saved', async () => {
+      $('cRate').value = '7.5';
+      $('cName').value = 'Acme Typed Ltd';
+      $('cName').dispatchEvent(new (win().Event)('input', { bubbles: true }));
+      doc().activeElement.blur();
+      await win().SlopAdmin.views.company.render();   // what the router runs on any store change
+      expect($('cName').value).toBe('Acme Typed Ltd');
+      $('cName').value = 'Acme Test Ltd';
+      $('cSave').click();
+      await waitFor(async () => (await S().store.get('settings', 'main')).value.companyName === 'Acme Test Ltd', { timeout: 8000 });
+      $('cName').value = 'not stored';   // saved: the next redraw shows the stored profile again
+      doc().activeElement.blur();
+      await win().SlopAdmin.views.company.render();
+      expect($('cName').value).toBe('Acme Test Ltd');
+    });
+
+    it('a redraw keeps a numbering card with unsaved typing, and redraws the others', async () => {
+      // Covers: admin/js/ui/numbering.js
+      win().SlopAdmin.app.show('numbering');
+      await waitFor(() => doc().querySelector('[data-seq="invoice"] [data-field="prefix"]'), { timeout: 8000 });
+      const prefix = doc().querySelector('[data-seq="invoice"] [data-field="prefix"]');
+      const order = doc().querySelector('[data-seq="order"]');
+      prefix.value = 'TYPED-';
+      prefix.dispatchEvent(new (win().Event)('input', { bubbles: true }));
+      prefix.blur();
+      await win().SlopAdmin.views.numbering.render();
+      expect(doc().querySelector('[data-seq="invoice"] [data-field="prefix"]')).toBe(prefix);
+      expect(prefix.value).toBe('TYPED-');
+      expect(doc().querySelector('[data-seq="invoice"] .preview').textContent).toMatch(/^TYPED-/);
+      expect(doc().querySelector('[data-seq="order"]') === order).toBe(false);
+      prefix.value = (await S().store.get('numbering', 'invoice')).value.prefix;   // saved unchanged: the mark is cleared
+      doc().querySelector('[data-seq="invoice"] .btn.primary').click();
+      await waitFor(() => doc().querySelector('[data-seq="invoice"] [data-field="prefix"]') !== prefix, { timeout: 8000 });
     });
 
     it('the invoice number can only move forward', async () => {
