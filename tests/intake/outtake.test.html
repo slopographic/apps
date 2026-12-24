@@ -17,8 +17,13 @@
   // and the toolbar button; SlopHub.openIn and sendMenuItems are the same builder. sendTo and saveToDrive are stubbed.
   const { describe, it, expect, waitFor, run } = SlopTest;
   const H = window.SlopHub, O = window.SlopOuttake;
-  const sent = [];
-  H.sendTo = async (to, blob, name) => { sent.push([to, name, blob.size]); return 'id-' + to; };
+  const sent = [], realSendTo = H.sendTo;
+  let lastOpts = null;
+  H.sendTo = async (to, blob, name, opts) => { sent.push([to, name, blob.size]); lastOpts = opts; return 'id-' + to; };
+  // window.open makes a fake tab (a real one would stay open beside the test): { url, closed, location }, or null (blocked)
+  const tabs = [];
+  let blocking = false;
+  window.open = (url) => { if (blocking) return null; const w = { url, closed: false, location: { href: url || 'about:blank' }, close() { this.closed = true; } }; tabs.push(w); return w; };
   H.saveToDrive = async (blob, name) => { sent.push(['drive', name]); return 'saved'; };
   const png = () => new Blob([new Uint8Array([137, 80, 78, 71])], { type: 'image/png' });
   const out = (extra) => Object.assign({ from: 'cutout', get: png, name: 'cut.png', type: 'image/png' }, extra);
@@ -67,6 +72,32 @@
       expect(l).toContain('Add to a workflow… (image/png)');
       expect(l).toContain('Run a workflow…');
       expect(l.indexOf('Run a workflow…') < l.indexOf('Save to Slop Drive…')).toBe(true);
+    });
+  });
+
+  describe('the new tab opens inside the click', () => {
+    it('Open in… opens the tab at once, before the export and the Drive write, and hands it to sendTo', async () => {
+      let ready;
+      const slow = out({ get: () => new Promise((r) => { ready = () => r(png()); }) });
+      tabs.length = 0;
+      const p = O.items(slow).find((i) => i.label === 'Open in ' + takers()[0].name).act();
+      expect(tabs.length).toBe(1);   // synchronously: the click's permission to open a tab is still there
+      expect(tabs[0].location.href).toBe('about:blank');
+      ready(); await p;
+      expect(lastOpts.win).toBe(tabs[0]);
+    });
+    it('sendTo points that tab at the app; a blocked tab leaves this page where it is and offers Open in a toast', async () => {
+      const a = takers()[0], here = location.href, w = window.open('');
+      expect(await realSendTo(a.id, null, 'x.png', { id: 'f1', win: w })).toBe('f1');
+      expect(w.location.href).toBe(H.urlOf(a, { drive: 'f1' }));
+      blocking = true;
+      try { await realSendTo(a.id, null, 'x.png', { id: 'f2', win: null }); } finally { blocking = false; }
+      expect(location.href).toBe(here);
+      const toast = document.querySelector('.sui-toast');
+      expect(toast.textContent).toContain('The browser kept the new tab closed');
+      tabs.length = 0;
+      toast.querySelector('.sui-toast-act').click();   // a fresh click: the tab opens on the file
+      expect(tabs.map((x) => x.url)).toEqual([H.urlOf(a, { drive: 'f2' })]);
     });
   });
 

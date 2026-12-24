@@ -186,6 +186,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.intake.refused': '{label} ({n} will be refused)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Opened in {app}',
+  'ui.outtake.blocked': 'The browser kept the new tab closed. The file is in Slop Drive.',
+  'ui.outtake.open': 'Open {app}',
   'ui.outtake.open_in': 'Open in {app}',
   'ui.outtake.open_in_dots': 'Open in…',
   'ui.outtake.save_drive': 'Save to Slop Drive…',

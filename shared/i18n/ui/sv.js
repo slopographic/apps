@@ -184,6 +184,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.intake.refused': '{label} ({n} tas inte emot)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Öppnades i {app}',
+  'ui.outtake.blocked': 'Webbläsaren höll den nya fliken stängd. Filen finns i Slop Drive.',
+  'ui.outtake.open': 'Öppna {app}',
   'ui.outtake.open_in': 'Öppna i {app}',
   'ui.outtake.open_in_dots': 'Öppna i…',
   'ui.outtake.save_drive': 'Spara i Slop Drive…',
