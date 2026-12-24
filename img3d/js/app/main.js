@@ -215,9 +215,7 @@
       id: 'img3d', limit: 1, notice: FIRST_USE, accept: { types: ['image/*'], get noun() { return t('img3d.app.a_picture'); } },
       process: async (f) => { await openBlob(f, f.name); return f.name; },
     });
-    $('btnOpen').addEventListener('click', () => SlopIntake.pick({ to: 'img3d', multiple: false }));
     SlopIntake.dropTarget($('vp'), { to: 'img3d' });
-    $('btnDrive').addEventListener('click', () => SlopIntake.fromDrive({ to: 'img3d', title: t('img3d.app.drive_title') }));
     $('btnMore').addEventListener('click', async () => { await loadLib(); if (window.SlopLibrary) SlopLibrary.open({ onInstalled: refreshDepthNote }); });
     $('btnObj').addEventListener('click', exportObj);
     $('btnGlb').addEventListener('click', exportGlb);
@@ -229,7 +227,10 @@
   }
 
   /** For the assistant's commands (ai-commands.js, loaded when the AI panel first asks): the page's own steps. */
-  ns.app = { state: () => S, openBlob, useDepthMap, build, opts, meshNow, phaseText, idle: () => !S.busy && !S.again };
+  /** The header's Open image… and From Slop Drive… (the app bar's actions, js/app/layout.js). */
+  const pick = () => SlopIntake.pick({ to: 'img3d', multiple: false });
+  const fromDrive = () => SlopIntake.fromDrive({ to: 'img3d', title: t('img3d.app.drive_title') });
+  ns.app = { state: () => S, openBlob, useDepthMap, build, opts, meshNow, phaseText, pick, fromDrive, idle: () => !S.busy && !S.again };
   function commands() {
     const C = window.SlopCmd;
     if (!C || !C.init) return;

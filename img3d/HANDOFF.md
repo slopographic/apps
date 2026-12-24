@@ -67,6 +67,8 @@ small (MIT) was not evaluated; V2 Small is Apache-2.0 and its ONNX file is on a 
 - `js/render/orbit.js` (orbit, pan, zoom, frame; vendor/three has no OrbitControls), `js/render/view.js` (three.js r170
   from `vendor/three`, mesh, points, splats).
 - `js/app/image.js` (decode), `js/app/export.js` (OBJ, GLB, Open in Slop 3D), `js/app/main.js` (page controller).
+- `js/app/layout.js`: the header (the shared app bar, `shared/appbar`: home link, name, Open image… and From Slop Drive…,
+  which go into its ⋯ menu on a narrow window) and the View · Panel frame (`shared/frame`).
 - Shared code used: `shared/cutout/cutout.js` (background remover), `shared/library/*` (Get more, loaded on demand),
   `shared/hub.js` (SlopHub: Drive, `sendTo`, `consumeLaunch`), `shared/slopui.js`, `shared/theme/theme.js`.
 - Slop 3D core, loaded by the page for export: `3d/js/core/{xform,snap,geometry,blob,model,ops,obj}.js`. OBJ comes from
