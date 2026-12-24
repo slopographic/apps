@@ -68,9 +68,10 @@
       const cmds = W.SlopExpenses.commands.list, cmd = (id) => cmds.find((c) => c.id === id);
       expect(cmd('expense.void').when()).toBe(true);
       expect(cmd('expense.pay').when()).toBe(true);
+      await waitFor(() => !D.querySelector('.sui-dlg'));   // the last test's dialog is removed a moment after it closes
       W.SlopExpenses.listView.menu(r.value).find((i) => i.label === 'Mark as paid…').act();
       await waitFor(() => D.querySelector('.sui-dlg'));
-      [...D.querySelectorAll('.sui-dlg button')].find((b) => b.textContent === 'Mark as paid').click();
+      [...[...D.querySelectorAll('.sui-dlg')].pop().querySelectorAll('button')].find((b) => b.textContent === 'Mark as paid').click();
       await waitFor(() => $('ePay').hidden && $('eView').textContent.includes('Recorded in the books'));
       expect(cmd('expense.pay').when()).toBe(false);
     });
