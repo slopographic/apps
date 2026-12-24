@@ -91,7 +91,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.recorder.title': 'Enregistreur d’écran gratuit avec webcam, sans installation | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder enregistre écran, fenêtre ou onglet, webcam et micro dans le navigateur, avec compte à rebours, pause et découpe. Sans inscription ni filigrane.',
   'seo.landing.shrink.title': 'Compresseur vidéo gratuit à une taille visée, sans envoi | Slopographic',
-  'seo.landing.shrink.description': 'Slop Shrink compresse une vidéo pour la faire tenir en 8, 10, 25 ou 50 Mo, ou à votre taille, dans le navigateur, avec deux passes pour y arriver. Sans inscription ni filigrane.',
+  'seo.landing.shrink.description': 'Slop Shrink compresse une vidéo pour la faire tenir en 8, 10, 25 ou 50 Mo, ou à votre taille, dans le navigateur, en deux passes. Sans inscription ni filigrane.',
   'seo.landing.serials.title': 'Compteur de numéros de série gratuit | Slopographic',
   'seo.landing.serials.description': 'Le compteur lit les numéros de série d’un lot de photos sur cet appareil, liste chaque numéro unique une fois et totalise les quantités. Rien n’est envoyé.',
   'seo.landing.qr.title': 'Générateur gratuit de QR code avec logo et Wi-Fi | QR SLOP',

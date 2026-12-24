@@ -37,7 +37,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.task.shrink.compress-video-for-email.faq.2.1': 'نعم. افتحها معًا: تظهر في القائمة على اليسار، ويجعل تصغير كل واحد منها يتسع للهدف بالتناوب.',
   'seo.task.shrink.compress-video-to-8mb.crumb': '8 MB',
   'seo.task.shrink.compress-video-to-8mb.title': 'ضغط فيديو إلى 8 MB عبر الإنترنت، مجانًا وعلى جهازك',
-  'seo.task.shrink.compress-video-to-8mb.description': 'صغّر فيديو إلى 8 MB أو أي حجم: يُحسب معدل البت من المدة، ويجعله مروران يتسع، وتوضح الخطة كيف سيبدو. لا يُرفع أي شيء.',
+  'seo.task.shrink.compress-video-to-8mb.description': 'صغّر فيديو إلى 8 MB أو أي حجم: يُحسب معدل البت من المدة، ويجعله مروران يتسع، وتوضح الخطة كيف سيبدو. داخل متصفحك، لا يُرفع أي شيء.',
   'seo.task.shrink.compress-video-to-8mb.h1': 'ضغط فيديو إلى 8 MB',
   'seo.task.shrink.compress-video-to-8mb.lead': 'تقبل بعض تطبيقات الدردشة والمنتديات والروبوتات ملفات حتى 8 MB. يجعل Slop Shrink الفيديو يتسع لهذا الحجم: يحسب معدل البت من المدة والصوت، ويختار حجم الصورة ومعدل الإطارات، ويتحقق من النتيجة مقابل الهدف.',
   'seo.task.shrink.compress-video-to-8mb.cta': 'تصغير فيديو إلى 8 MB',

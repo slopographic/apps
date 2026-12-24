@@ -20,7 +20,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.task.shrink.compress-video-for-discord.faq.2.1': 'Evet. Boyut hedefi altından 50 MB seçin ya da Özel altına kendi boyutunuzu yazın.',
   'seo.task.shrink.compress-video-for-email.crumb': 'E-posta için',
   'seo.task.shrink.compress-video-for-email.title': 'E-posta için video sıkıştırma: Gmail için 25 MB’ın altında, ücretsiz',
-  'seo.task.shrink.compress-video-for-email.description': 'Bir e-postaya eklenecek kadar küçük bir video yapın: Slop Shrink, Gmail için 25 MB’ın altına ya da belirlediğiniz boyuta iki geçişte sığdırır. Tarayıcınızda, yükleme yok.',
+  'seo.task.shrink.compress-video-for-email.description': 'Bir e-postaya eklenecek kadar küçük bir video yapın: Slop Shrink, Gmail için 25 MB’ın altına ya da sizin boyutunuza iki geçişte sığdırır. Yükleme yok.',
   'seo.task.shrink.compress-video-for-email.h1': 'Bir e-postaya eklemek için videoyu sıkıştırın',
   'seo.task.shrink.compress-video-for-email.lead': 'Gmail 25 MB’a kadar ek kabul eder, bazı posta hizmetleri daha azını kabul eder. Slop Shrink bir videoyu seçtiğiniz boyuta sığdırır, sesi korur ve telefonlarda ve bilgisayarlarda oynatılan bir MP4 üretir. Tarayıcınızda çalışır.',
   'seo.task.shrink.compress-video-for-email.cta': 'E-posta için bir videoyu küçültün',
