@@ -58,6 +58,11 @@
 
   /** Opens a project by id (and remembers it). */
   async function open(id) {
+    // a task open in the panel belongs to the project shown: it closes first (asking when it was changed)
+    if (id !== state.pid && NS.taskPanel && NS.taskPanel.isOpen()) {
+      if (!(await NS.taskPanel.leave())) { NS.toolbar.render(); return; }
+      NS.taskPanel.close();
+    }
     state.pid = id;
     put(KEY, id);
     await reload();
