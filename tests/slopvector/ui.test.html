@@ -34,6 +34,7 @@
       doc().querySelector('.sui-dlg .sui-x').click(); await closed();
       expect(SV.state.doc.layers[0].children.length).toBe(n);
       expect(SV.isDirty()).toBe(true);
+      SV.activeLayer().children.pop(); SV.commit('cleanup'); SV.markSaved(); // the later tests count the shapes
     });
     it('keeps a dialog open when validation fails', async () => {
       SV.markSaved();
