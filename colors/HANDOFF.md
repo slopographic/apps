@@ -46,9 +46,9 @@ change (shared/urlstate); on load it wins over the browser's saved state, so a l
 | `js/core/wheel.js` | the wheel's geometry: a place `{ a, r, v }` ↔ a colour per wheel, the handles' places, `drag` (what moving a handle does), `nudge` (keys). Pure. |
 | `js/wheel.js`, `js/wheel-draw.js` | the wheel on the page (handles, pointer and keys, its lists and slider) and its canvas. |
 | `js/core/kmeans.js` | seeded k-means++ in OKLab on sampled pixels; means in RGB so a flat block gives its exact colour. |
-| `js/core/formats.js`, `js/core/ase.js` | CSS variables, Tailwind config, JSON, GIMP .gpl, Adobe .ase (RGB written; RGB, CMYK, Lab, Gray read). |
+| `js/core/formats.js`, `js/core/ase.js` | CSS variables, Tailwind config, JSON, GIMP .gpl, Adobe .ase (RGB written; RGB, CMYK, Lab, Gray read). A file they cannot read throws English with an i18n `.key` (`colors.io.*`); `js/io.js` shows it in the page's language. |
 | `../shared/color/contrast.js` | the site's one copy of the WCAG maths (also used by tests/a11y/contrast.js and tests/node/theme-contrast.test.mjs). |
-| `js/state.js` | the one state (current, palette, fg/bg, panel choices, wheel, custom), kept in localStorage `slop-colors`; colour, harmony and wheel also in the address. |
+| `js/state.js` | the one state (current, palette, fg/bg, panel choices, wheel, custom), kept in localStorage `slop-colors`; colour, harmony and wheel also in the address. Undo and redo (Ctrl+Z, Ctrl+Shift+Z) of the colours and the palette: each palette change one step, colour changes under 500 ms apart one. |
 | `js/swatches.js`, `js/picture.js`, `js/contrast-ui.js`, `js/panel.js`, `js/io.js`, `js/main.js` | the page. |
 | `js/commands.js`, `js/ai-commands.js` | Ctrl+K commands (with "Wheel: set harmony to …", "Wheel: use the … wheel", "Wheel: go to the colour wheel"); the assistant's commands with schemas, loaded on demand (the wheel's: `set_wheel`, `move_wheel_handle`, `read_wheel`). |
 | `../shared/ops/colors.js` | the operation `colors.palette` (a picture → a palette file) for Workflows and the AI panel. |
