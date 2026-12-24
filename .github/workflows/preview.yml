@@ -7,7 +7,8 @@ name: Preview of testing
 # read that (a robots.txt block alone would hide the tag); the pages' canonical links point at slopographic.com, and
 # main's own robots.txt and sitemap are untouched, so the live site is indexed as before. The push uses PREVIEW_TOKEN.
 # The SEO pages of the languages besides the root one (/sv/) are not committed: the build writes them here, as the
-# production deploy does (.github/workflows/pages.yml; tools/seo/write.mjs --langs), before the noindex pass covers them.
+# production deploy does (.github/workflows/pages.yml; tools/seo/write.mjs --langs), before the noindex pass covers them,
+# and so are the offline downloads the landing pages link (tools/offline/build-all.mjs).
 on:
   push:
     branches: [testing]
@@ -36,6 +37,7 @@ jobs:
           git archive HEAD | tar -x -C ../preview
           cd ../preview
           node tools/seo/write.mjs --langs
+          node tools/offline/build-all.mjs   # downloads/<id>.html, which the landing pages link
           rm -rf CNAME .github .githooks .gitignore sitemap*.xml
           printf 'User-agent: *\nAllow: /\n' > robots.txt
           find . -name '*.html' -not -path './tests/*' -print0 | xargs -0 sed -i '0,/<head>/s//<head><meta name="robots" content="noindex, nofollow">/'
