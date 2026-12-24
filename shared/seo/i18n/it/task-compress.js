@@ -19,7 +19,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.task.compress.compress-png.faq.2.1': 'Con l’opzione Mantieni l’originale quando è già più piccolo attiva, un file che crescerebbe resta com’era, e l’elenco lo indica.',
   'seo.task.compress.compress-jpeg.crumb': 'Comprimi JPEG',
   'seo.task.compress.compress-jpeg.title': 'Comprimi foto JPEG in blocco: file più leggeri, stesso aspetto',
-  'seo.task.compress.compress-jpeg.description': 'Rendi più leggere le tue foto JPEG nel browser: scegli qualità o dimensione del file, confronta prima e dopo, ridimensiona, rimuovi il luogo. Nessun caricamento.',
+  'seo.task.compress.compress-jpeg.description': 'Alleggerisci le tue foto JPEG nel browser: scegli qualità o dimensione del file, confronta prima e dopo, ridimensiona, rimuovi il luogo. Nessun caricamento.',
   'seo.task.compress.compress-jpeg.h1': 'Comprimi foto JPEG',
   'seo.task.compress.compress-jpeg.lead': 'Le foto di uno smartphone o di una fotocamera vengono salvate a qualità molto alta. Riscritte a qualità 80, la maggior parte pesa un quarto e si vede uguale.',
   'seo.task.compress.compress-jpeg.cta': 'Comprimi foto JPEG',

@@ -36,7 +36,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.task.compress.compress-jpeg.faq.2.1': 'Sí. En Metadatos elige Conservar, sin el lugar: se mantienen la cámara, la fecha y los derechos de autor, y se quita la posición GPS.',
   'seo.task.compress.tinypng-alternative.crumb': 'Alternativa a TinyPNG',
   'seo.task.compress.tinypng-alternative.title': 'Una alternativa gratis a TinyPNG, sin límite de archivos y sin subida',
-  'seo.task.compress.tinypng-alternative.description': 'Comprime imágenes PNG, JPEG, WebP y AVIF como TinyPNG, pero en el navegador: sin subida, sin cuenta, sin límite de archivos y con un deslizador de antes y después.',
+  'seo.task.compress.tinypng-alternative.description': 'Comprime PNG, JPEG, WebP y AVIF como TinyPNG, pero en el navegador: sin subida, sin cuenta, sin límite de archivos y con un deslizador de antes y después.',
   'seo.task.compress.tinypng-alternative.h1': 'Una alternativa a TinyPNG que mantiene tus imágenes en tu ordenador',
   'seo.task.compress.tinypng-alternative.lead': 'Los compresores en línea suben cada imagen a un servidor y limitan cuántas puedes hacer. Slop Compress hace el mismo trabajo en tu navegador: suelta todas las imágenes que quieras y se comprimen a la vez.',
   'seo.task.compress.tinypng-alternative.cta': 'Comprimir imágenes',

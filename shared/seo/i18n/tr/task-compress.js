@@ -1,7 +1,7 @@
 /* SEO copy, Türkçe: task-compress. Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.task.compress.compress-png.crumb': 'PNG sıkıştır',
-  'seo.task.compress.compress-png.title': 'PNG dosyalarını çevrimiçi sıkıştırın: yüzde 80’e kadar küçük, ücretsiz, yüklemesiz',
+  'seo.task.compress.compress-png.title': 'PNG’leri çevrimiçi sıkıştırın: %80’e kadar küçük, ücretsiz, yüklemesiz',
   'seo.task.compress.compress-png.description': 'PNG ekran görüntülerini, logoları ve grafikleri TinyPNG gibi daha az renkle veya kayıpsız küçültün. Birçok dosya bir arada, hiçbir şey yüklenmez.',
   'seo.task.compress.compress-png.h1': 'PNG dosyalarını daha az renkle sıkıştırın',
   'seo.task.compress.compress-png.lead': 'PNG ekran görüntülerinin ve grafiklerinin çoğu, biçimin tutabileceğinden çok daha az renk kullanır. Slop Compress her resim için en fazla 256 renk seçer ve resmi yeniden yazar; çoğu zaman yüzde 60 ila 80 küçülür, keskin kenarlar ve saydam kısımlar korunur.',
@@ -19,7 +19,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.task.compress.compress-png.faq.2.1': 'Özgün zaten daha küçükse özgünü koru seçeneği açıkken, büyüyecek bir dosya olduğu gibi kalır ve liste bunu belirtir.',
   'seo.task.compress.compress-jpeg.crumb': 'JPEG sıkıştır',
   'seo.task.compress.compress-jpeg.title': 'JPEG fotoğraflarını toplu sıkıştırın: aynı görünümde daha küçük dosyalar',
-  'seo.task.compress.compress-jpeg.description': 'JPEG fotoğraflarını tarayıcınızda küçültün: kalite ya da dosya boyutu seçin, önce ve sonrayı karşılaştırın, boyutlandırın, konumu kaldırın. Hiçbir şey yüklenmez.',
+  'seo.task.compress.compress-jpeg.description': 'JPEG fotoğraflarını tarayıcınızda küçültün: kalite ya da dosya boyutu seçin, önce ve sonrayı karşılaştırın, boyutlandırın, konumu kaldırın. Yükleme yok.',
   'seo.task.compress.compress-jpeg.h1': 'JPEG fotoğraflarını sıkıştırın',
   'seo.task.compress.compress-jpeg.lead': 'Telefon ya da kameradan gelen fotoğraflar çok yüksek kalitede kaydedilir. 80 kalitede yeniden yazıldığında çoğu dörtte bir boyuta iner ve aynı görünür.',
   'seo.task.compress.compress-jpeg.cta': 'JPEG fotoğraflarını sıkıştır',
@@ -35,7 +35,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.task.compress.compress-jpeg.faq.2.0': 'Kamerayı ve tarihi tutup konumu kaldırabilir miyim?',
   'seo.task.compress.compress-jpeg.faq.2.1': 'Evet. Meta veri altında Konum olmadan koru seçeneğini seçin: kamera, tarih ve telif hakkı kalır, GPS konumu kaldırılır.',
   'seo.task.compress.tinypng-alternative.crumb': 'TinyPNG alternatifi',
-  'seo.task.compress.tinypng-alternative.title': 'Dosya sınırı olmayan ve yükleme gerektirmeyen ücretsiz bir TinyPNG alternatifi',
+  'seo.task.compress.tinypng-alternative.title': 'Ücretsiz TinyPNG alternatifi: dosya sınırı yok, yükleme yok',
   'seo.task.compress.tinypng-alternative.description': 'PNG, JPEG, WebP ve AVIF resimlerini TinyPNG gibi sıkıştırın, ama tarayıcıda: yükleme yok, hesap yok, dosya sınırı yok, önce ve sonra kaydırıcısıyla.',
   'seo.task.compress.tinypng-alternative.h1': 'Resimlerinizi bilgisayarınızda tutan bir TinyPNG alternatifi',
   'seo.task.compress.tinypng-alternative.lead': 'Çevrimiçi sıkıştırıcılar her resmi bir sunucuya yükler ve kaç resim yapabileceğinizi sınırlar. Slop Compress aynı işi tarayıcınızda yapar: istediğiniz kadar resmi bırakın, hepsi aynı anda sıkıştırılır.',

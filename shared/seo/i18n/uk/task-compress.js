@@ -36,7 +36,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.task.compress.compress-jpeg.faq.2.1': 'Так. У Метаданих оберіть Зберегти без місця зйомки: камера, дата й авторські права лишаються, а GPS-координати вилучаються.',
   'seo.task.compress.tinypng-alternative.crumb': 'Альтернатива TinyPNG',
   'seo.task.compress.tinypng-alternative.title': 'Безкоштовна альтернатива TinyPNG без обмежень на файли й без завантаження',
-  'seo.task.compress.tinypng-alternative.description': 'Стискайте зображення PNG, JPEG, WebP і AVIF, як у TinyPNG, але в браузері: без завантаження, без облікового запису, без обмеження кількості файлів, з повзунком «До і після».',
+  'seo.task.compress.tinypng-alternative.description': 'Стискайте PNG, JPEG, WebP і AVIF, як у TinyPNG, але в браузері: без завантаження, без реєстрації, без обмеження кількості файлів, з повзунком «До і після».',
   'seo.task.compress.tinypng-alternative.h1': 'Альтернатива TinyPNG, яка зберігає ваші зображення на вашому комп’ютері',
   'seo.task.compress.tinypng-alternative.lead': 'Онлайн-компресори завантажують кожне зображення на сервер і обмежують їх кількість. Slop Compress виконує таку саму роботу у вашому браузері: перетягніть скільки завгодно зображень, і всі вони стискаються одразу.',
   'seo.task.compress.tinypng-alternative.cta': 'Стиснути зображення',

@@ -45,7 +45,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.app.watermark.title': 'Slop Watermark: علامات مائية للصور والفيديو وPDF | Slopographic',
   'seo.app.watermark.description': 'ضع علامة مائية على الصور والفيديوهات وملفات PDF دفعة واحدة بشعارك أو نصك: طبقات، وتسعة مواضع، وتكرار، ودوران. نزّل كل ملف أو ملف ZIP. ولا يُرفع أي شيء.',
   'seo.app.compress.title': 'Slop Compress: ضغط صور JPEG وPNG وWebP وAVIF | Slopographic',
-  'seo.app.compress.description': 'اضغط عدة صور دفعة واحدة في متصفحك: JPEG وWebP وAVIF وPNG بعدد ألوان أقل، حسب الجودة أو حجم الملف. لا يتم رفع شيء.',
+  'seo.app.compress.description': 'اضغط عدة صور دفعة واحدة في متصفحك: JPEG وWebP وAVIF وPNG بعدد ألوان أقل، حسب الجودة أو حجم الملف. ولا يُرفع أي شيء من جهازك.',
   'seo.app.contacts.title': 'مدير جهات اتصال مجاني: vCard وCSV والمكررات | Slopographic',
   'seo.app.contacts.description': 'دفتر عناوين لمتصفحك. استورد vCard 2.1 و3.0 و4.0 أو CSV، ودمج المكررات، وصدّر لأجهزة iOS وAndroid وGoogle وOutlook. وتبقى جهات اتصالك على جهازك.',
   'seo.app.inventory.title': 'متتبع مخزون ومنتجات بالباركود مجاني: Slop Inventory | Slopographic',
