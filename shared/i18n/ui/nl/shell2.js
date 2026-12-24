@@ -45,6 +45,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.appdesc.serials': 'Tel unieke serienummers uit een reeks foto’s: een tabel met unieke serienummers, een tabel met totalen en een csv-export, alles op dit apparaat.',
   'ui.appdesc.qr': 'Maak QR-codes voor links, wifi, contacten, afspraken en meer, in kleur, als SVG of PNG, of in groepen.',
   'ui.appdesc.colors': 'Kies kleuren uit een foto, vind de belangrijkste kleuren, maak paletten en harmonieën, controleer het WCAG-contrast en converteer HEX, RGB, HSL, OKLCH en CMYK.',
+  'ui.appdesc.diagram': 'Teken stroomschema’s en diagrammen met vakken, beslissingen en verbindingen die om de vakken heen lopen, of schrijf ze als Mermaid-tekst; exporteer SVG en PNG.',
   'ui.appdesc.fontcreator': 'Maak je eigen lettertype in de browser: teken letters met een pen en vormen, traceer je handschrift van een afdrukbaar blad, bewerk een TTF, OTF, WOFF of WOFF2, stel paarsgewijze spatiëring in en exporteer TTF, OTF, WOFF2 en CSS.',
   'ui.appdesc.workflows': 'Koppel apps tot één batchwerkstroom: verwijder achtergronden, voeg een watermerk toe, verklein, converteer, comprimeer en zip veel bestanden tegelijk.',
   'ui.appdesc.convert': 'Converteer afbeeldingen, pdf’s, csv, JSON, Markdown en Base64, in batch, op je apparaat.',

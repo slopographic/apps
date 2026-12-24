@@ -96,6 +96,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.qr.description': 'Générateur gratuit de QR code : liens, Wi-Fi, vCard, SMS et événements, avec logo, couleurs, mode par lot et téléchargement SVG ou PNG. Sans compte.',
   'seo.landing.colors.title': 'Pipette et générateur de palettes gratuits, contraste | Slop Colors',
   'seo.landing.colors.description': 'Pipette et générateur de palettes gratuits : roue chromatique avec harmonies, pipette sur vos images, gamme de 50 à 950, contrôle WCAG et exports.',
+  'seo.landing.diagram.title': 'Éditeur d’organigrammes et Mermaid gratuit dans le navigateur | Slop Diagram',
+  'seo.landing.diagram.description': 'Éditeur d’organigrammes et de diagrammes gratuit : glissez des blocs, reliez-les et les liens restent attachés, ou tapez du texte Mermaid et regardez-le se dessiner. SVG, PNG et JSON, sans envoi.',
   'seo.landing.fontcreator.title': 'Créateur de polices gratuit, à partir de votre écriture | Slop Font',
   'seo.landing.fontcreator.description': 'Créateur de polices gratuit dans le navigateur : dessinez des lettres, tracez une feuille d’écriture et téléchargez TTF, OTF ou WOFF2. Sans compte.',
   'seo.landing.workflows.title': 'Flux par lots pour photos et PDF dans le navigateur | Slopographic',

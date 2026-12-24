@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.qr.description': 'QR-codes voor tekst, links, e-mail, wifi, contacten, locaties en evenementen. Download SVG of PNG, indien nodig met transparantie. Er wordt niets geüpload.',
   'seo.app.colors.title': 'Slop Colors: kleurkiezer, paletten en contrast | Slopographic',
   'seo.app.colors.description': 'Kies kleuren uit elke afbeelding, maak paletten op een kleurenwiel (RGB, RYB of OKLCH), controleer WCAG-contrast en exporteer CSS, Tailwind, ASE of GPL.',
+  'seo.app.diagram.title': 'Slop Diagram: maker van stroomschema’s met Mermaid-tekst | Slopographic',
+  'seo.app.diagram.description': 'Teken stroomschema’s en diagrammen in je browser: vakken, beslissingen en verbindingen die eromheen lopen, of Mermaid-tekst. Exporteer SVG en PNG. Er wordt niets geüpload.',
   'seo.app.fontcreator.title': 'Slop Font: eigen lettertype maken online | Slopographic',
   'seo.app.fontcreator.description': 'Teken een lettertype, trek je handschrift over of bewerk TTF, OTF of WOFF2. Pen, vormen, kerning en een lettertest. Export naar TTF, OTF, WOFF2 en CSS.',
   'seo.app.workflows.title': 'Slop Workflows: batchworkflows over apps heen | Slopographic',

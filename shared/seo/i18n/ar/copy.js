@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.app.qr.description': 'رموز QR للنصوص والروابط والبريد الإلكتروني وWi-Fi وجهات الاتصال والمواقع والأحداث. نزّلها بصيغة SVG أو PNG، مع الشفافية عند الحاجة. ولا يُرفع شيء.',
   'seo.app.colors.title': 'Slop Colors: منتقي ألوان ولوحات وتباين | Slopographic',
   'seo.app.colors.description': 'التقط ألواناً من أي صورة، وأنشئ لوحات على عجلة الألوان (RGB أو RYB أو OKLCH)، وافحص تباين WCAG، وصدّر CSS وTailwind وASE أو GPL. لا يُرفع شيء.',
+  'seo.app.diagram.title': 'Slop Diagram: منشئ مخططات تدفق بنص Mermaid | Slopographic',
+  'seo.app.diagram.description': 'ارسم مخططات التدفق والمخططات في متصفحك: صناديق وقرارات وروابط تلتف حول الصناديق، أو نص Mermaid. صدّر SVG وPNG. لا يُرفع أي شيء.',
   'seo.app.fontcreator.title': 'Slop Font: أنشئ خطك الخاص في المتصفح | Slopographic',
   'seo.app.fontcreator.description': 'ارسم خطاً، أو تتبّع خطك اليدوي، أو حرّر ملف TTF أو OTF أو WOFF2. قلم وأشكال وتباعد بين الأزواج واختبار للخط؛ صدّر TTF وOTF وWOFF2 وCSS. ولا يُرفع شيء.',
   'seo.app.workflows.title': 'Slop Workflows: سير عمل دفعي عبر التطبيقات | Slopographic',

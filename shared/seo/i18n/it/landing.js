@@ -96,6 +96,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.landing.qr.description': 'Generatore gratuito di codici QR: link, Wi-Fi, vCard, SMS ed eventi, con logo, colori, modalità batch e download SVG o PNG. Nulla viene caricato.',
   'seo.landing.colors.title': 'Contagocce e generatore di palette gratuiti | Slop Colors',
   'seo.landing.colors.description': 'Contagocce e generatore di palette gratuiti: ruota cromatica con armonie, contagocce sulle tue immagini, scala da 50 a 950, controllo WCAG ed esportazioni.',
+  'seo.landing.diagram.title': 'Creatore gratuito di diagrammi di flusso e editor Mermaid nel browser | Slop Diagram',
+  'seo.landing.diagram.description': 'Creatore gratuito di diagrammi di flusso e diagrammi: trascina i riquadri, collegali e restano agganciati, oppure digita testo Mermaid e guarda come si disegna. SVG, PNG e JSON, senza caricamenti.',
   'seo.landing.fontcreator.title': 'Creatore di font gratuito dalla tua calligrafia | Slop Font',
   'seo.landing.fontcreator.description': 'Creatore di font gratuito nel browser: disegna lettere, traccia un foglio di scrittura a mano, crenatura, e scarica TTF, OTF o WOFF2 con CSS.',
   'seo.landing.workflows.title': 'Flussi di lavoro in batch per foto e PDF nel browser, gratis | Slopographic',

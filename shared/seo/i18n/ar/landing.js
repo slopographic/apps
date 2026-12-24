@@ -96,6 +96,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.landing.qr.description': 'مولّد رموز QR مجاني: روابط وWi-Fi وvCard ورسائل ومناسبات، مع شعارك وألوانك ووضع الدفعات وتنزيل SVG أو PNG. دون حساب، ولا يُرفع أي شيء.',
   'seo.landing.colors.title': 'منتقي ألوان ومولّد لوحات وفاحص تباين مجاني | Slop Colors',
   'seo.landing.colors.description': 'منتقي ألوان ومولّد لوحات مجاني: عجلة ألوان بتناسقات، وقطارة على صورك، وتدرج من 50 إلى 950، وفاحص تباين WCAG، وتصدير لكل الصيغ.',
+  'seo.landing.diagram.title': 'منشئ مخططات تدفق مجاني ومحرر Mermaid في متصفحك | Slop Diagram',
+  'seo.landing.diagram.description': 'منشئ مجاني لمخططات التدفق والمخططات: اسحب الصناديق واربطها فتبقى الروابط متصلة، أو اكتب نص Mermaid وشاهده يُرسم. SVG وPNG وJSON، دون رفع.',
   'seo.landing.fontcreator.title': 'صانع خطوط مجاني: أنشئ خطاً من خطك اليدوي | Slop Font',
   'seo.landing.fontcreator.description': 'صانع خطوط مجاني في متصفحك: ارسم الحروف، وتتبّع ورقة كتابة يدوية، واضبط تباعد الأزواج، ونزّل TTF وOTF وWOFF2 مع CSS. دون حساب ودون رفع.',
   'seo.landing.workflows.title': 'سير عمل دفعي للصور وملفات PDF في متصفحك مجاناً | Slopographic',

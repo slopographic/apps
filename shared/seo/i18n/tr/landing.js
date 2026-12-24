@@ -96,6 +96,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.qr.description': 'Ücretsiz QR kodu oluşturucu: bağlantılar, Wi-Fi, vCard, SMS ve etkinlikler; logonuz, renkleriniz, toplu kip ve SVG ya da PNG indirme. Hesap yok, yükleme yok.',
   'seo.landing.colors.title': 'Ücretsiz renk seçici, palet ve kontrast denetleyicisi | Slop Colors',
   'seo.landing.colors.description': 'Renk çemberinde uyumlu paletler, resimlerinizde damlalık, 50’den 950’ye skala, WCAG kontrast denetleyicisi ve dışa aktarmalar. Ücretsiz, yükleme yok.',
+  'seo.landing.diagram.title': 'Tarayıcıda ücretsiz akış şeması oluşturucu ve Mermaid düzenleyici | Slop Diagram',
+  'seo.landing.diagram.description': 'Ücretsiz akış şeması ve diyagram oluşturucu: kutuları sürükleyin, bağlayın, bağlantılar yerinde kalsın, ya da Mermaid metni yazıp çizilişini izleyin. SVG, PNG ve JSON, yükleme yok.',
   'seo.landing.fontcreator.title': 'Ücretsiz yazı tipi yapıcı: el yazınızdan yazı tipi | Slop Font',
   'seo.landing.fontcreator.description': 'Tarayıcınızda ücretsiz yazı tipi yapıcı: harf çizin, el yazınızı izleyin, ikilileri kerning yapın; CSS’li TTF, OTF ve WOFF2 indirin. Hesap yok.',
   'seo.landing.workflows.title': 'Tarayıcınızda toplu fotoğraf ve PDF iş akışları, ücretsiz | Slopographic',

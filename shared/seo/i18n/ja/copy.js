@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.app.qr.description': 'テキスト、リンク、メール、Wi-Fi、連絡先、位置情報、イベントのQRコードを作成できます。SVGまたはPNGでダウンロードでき、必要なら背景を透過できます。アップロードはありません。',
   'seo.app.colors.title': 'Slop Colors：色の抽出、パレット、コントラスト確認 | Slopographic',
   'seo.app.colors.description': '任意の画像から色を抽出し、色相環（RGB、RYB、OKLCH）でパレットを作れます。WCAGのコントラストを確認でき、CSS、Tailwind、ASE、GPLで書き出せます。アップロードはありません。',
+  'seo.app.diagram.title': 'Slop Diagram: Mermaid テキスト対応のフローチャート作成 | Slopographic',
+  'seo.app.diagram.description': 'ブラウザでフローチャートや図を描画: 箱、判断、箱を回り込む線、または Mermaid テキスト。SVG と PNG で書き出し。アップロードなし。',
   'seo.app.fontcreator.title': 'Slop Font：ブラウザーで自分のフォントを作成 | Slopographic',
   'seo.app.fontcreator.description': 'フォントを描いたり、手書き文字をトレースしたり、TTF、OTF、WOFF2を編集できます。ペン、図形、カーニング、文字の表示テストに対応し、TTF、OTF、WOFF2、CSSで書き出せます。アップロードはありません。',
   'seo.app.workflows.title': 'Slop Workflows：アプリをまたぐ一括処理ワークフロー | Slopographic',

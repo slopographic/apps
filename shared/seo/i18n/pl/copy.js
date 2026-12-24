@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.app.qr.description': 'Kody QR dla tekstu, linków, e-maili, Wi-Fi, kontaktów, lokalizacji i wydarzeń. Pobierz SVG lub PNG, także z przezroczystością. Nic nie jest przesyłane.',
   'seo.app.colors.title': 'Slop Colors: pipeta, palety i kontrast | Slopographic',
   'seo.app.colors.description': 'Pobieraj kolory ze zdjęć, twórz palety na kole barw (RGB, RYB, OKLCH), sprawdzaj kontrast WCAG, eksportuj CSS, Tailwind, ASE lub GPL. Bez wysyłania.',
+  'seo.app.diagram.title': 'Slop Diagram: kreator schematów blokowych z tekstem Mermaid | Slopographic',
+  'seo.app.diagram.description': 'Rysuj schematy blokowe i diagramy w przeglądarce: pola, decyzje i połączenia omijające pola, albo tekst Mermaid. Eksportuj SVG i PNG. Nic nie jest wysyłane.',
   'seo.app.fontcreator.title': 'Slop Font: własna czcionka w przeglądarce | Slopographic',
   'seo.app.fontcreator.description': 'Rysuj czcionkę, obrysuj pismo odręczne lub edytuj TTF, OTF albo WOFF2. Pióro, kształty, kerning, test kroju i eksport TTF, OTF, WOFF2 i CSS. Bez wysyłania.',
   'seo.app.workflows.title': 'Slop Workflows: przepływy wsadowe | Slopographic',

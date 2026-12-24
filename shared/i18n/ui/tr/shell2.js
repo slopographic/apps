@@ -45,6 +45,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.appdesc.serials': 'Bir fotoğraf grubundan benzersiz seri numaralarını sayın: benzersiz seri numaraları tablosu, toplamlar tablosu ve bir CSV dışa aktarımı; hepsi bu cihazda.',
   'ui.appdesc.qr': 'Bağlantılar, Wi-Fi, kişiler, etkinlikler ve daha fazlası için QR kodları üretin; renkli olarak, SVG ya da PNG biçiminde ya da toplu olarak.',
   'ui.appdesc.colors': 'Bir resimden renk seçin, ana renklerini bulun, paletler ve uyumlar oluşturun, WCAG kontrastını denetleyin ve HEX, RGB, HSL, OKLCH ve CMYK arasında dönüştürün.',
+  'ui.appdesc.diagram': 'Kutular, kararlar ve kutuların etrafından dolaşan bağlantılarla akış şemaları ve diyagramlar çizin ya da Mermaid metni olarak yazın; SVG ve PNG dışa aktarın.',
   'ui.appdesc.fontcreator': 'Tarayıcıda kendi yazı tipinizi yapın: kalem ve şekillerle glifler çizin, yazdırılabilir bir sayfadan el yazınızı izleyin, bir TTF, OTF, WOFF ya da WOFF2 düzenleyin, harf aralıklarını ayarlayın ve TTF, OTF, WOFF2 ve CSS olarak dışa aktarın.',
   'ui.appdesc.workflows': 'Uygulamaları tek bir toplu iş akışında zincirleyin: arka planları kaldırın, filigran ekleyin, yeniden boyutlandırın, dönüştürün, sıkıştırın ve çok sayıda dosyayı aynı anda zipleyin.',
   'ui.appdesc.convert': 'Resimleri, PDF’leri, CSV, JSON, Markdown ve Base64’ü toplu olarak, cihazınızda dönüştürün.',

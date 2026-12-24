@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ui.appdesc.serials': '写真の一群からシリアル番号を数えます。一意のシリアル番号の表、合計の表、CSV の書き出しを、すべてこのデバイス上で行います。',
   'ui.appdesc.qr': 'リンク、Wi-Fi、連絡先、予定などの QR コードを、色付きで、SVG または PNG で、または一括で作成します。',
   'ui.appdesc.colors': '画像から色を取り出し、主な色を調べ、パレットや配色を作成し、WCAG のコントラストを確認して、HEX、RGB、HSL、OKLCH、CMYK を変換します。',
+  'ui.appdesc.diagram': 'ボックス、判断、ボックスを回り込む線でフローチャートや図を描画します。Mermaid のテキストとして書くこともできます。SVG と PNG を書き出せます。',
   'ui.appdesc.fontcreator': 'ブラウザーで独自のフォントを作成します。ペンと図形でグリフを描き、印刷用シートに書いた手書きの文字をトレースし、TTF、OTF、WOFF、WOFF2 を編集し、ペアのカーニングを調整して、TTF、OTF、WOFF2、CSS として書き出せます。',
   'ui.appdesc.workflows': 'アプリをつないで 1 つのバッチ処理ワークフローにします。背景の削除、透かし、サイズ変更、変換、圧縮、多数のファイルの一括 ZIP 化を行えます。',
   'ui.appdesc.convert': '画像、PDF、CSV、JSON、Markdown、Base64 を、デバイス上でまとめて変換します。',

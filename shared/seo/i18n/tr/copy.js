@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.qr.description': 'Metin, bağlantılar, e-posta, Wi-Fi, kişiler, konumlar ve etkinlikler için QR kodları. SVG ya da PNG indirin; gerekirse şeffaf. Hiçbir şey yüklenmez.',
   'seo.app.colors.title': 'Slop Colors: renk seçici, paletler ve kontrast | Slopographic',
   'seo.app.colors.description': 'Herhangi bir resimden renk seçin, renk çemberinde paletler oluşturun (RGB, RYB, OKLCH), WCAG kontrastını denetleyin; CSS, Tailwind, ASE, GPL dışa aktarın.',
+  'seo.app.diagram.title': 'Slop Diagram: Mermaid metniyle akış şeması oluşturucu | Slopographic',
+  'seo.app.diagram.description': 'Tarayıcınızda akış şemaları ve diyagramlar çizin: kutular, kararlar ve kutuların etrafından dolaşan bağlantılar ya da Mermaid metni. SVG ve PNG dışa aktarın. Hiçbir şey yüklenmez.',
   'seo.app.fontcreator.title': 'Slop Font: tarayıcınızda kendi yazı tipinizi yapın | Slopographic',
   'seo.app.fontcreator.description': 'Yazı tipi çizin, el yazınızı izleyin ya da TTF, OTF veya WOFF2 düzenleyin. Kalem, şekiller, kerning ve yazı testi; TTF, OTF, WOFF2 ve CSS olarak dışa aktarın.',
   'seo.app.workflows.title': 'Slop Workflows: uygulamalar arası toplu iş akışları | Slopographic',

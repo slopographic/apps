@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.app.qr.description': '为文本、链接、电子邮件、Wi-Fi、联系人、位置和活动生成二维码。可下载 SVG 或 PNG，需要时保留透明背景。不上传任何内容。',
   'seo.app.colors.title': 'Slop Colors：取色器、调色板和对比度 | Slopographic',
   'seo.app.colors.description': '从任意图片取色，在色轮（RGB、RYB 或 OKLCH）上制作调色板，检查 WCAG 对比度，并导出 CSS、Tailwind、ASE 或 GPL。不上传任何内容。',
+  'seo.app.diagram.title': 'Slop Diagram：支持 Mermaid 文本的流程图制作工具 | Slopographic',
+  'seo.app.diagram.description': '在浏览器中绘制流程图和图表：方框、判断、绕过方框的连线，或 Mermaid 文本。可导出 SVG 和 PNG。不上传任何内容。',
   'seo.app.fontcreator.title': 'Slop Font：在浏览器中制作你自己的字体 | Slopographic',
   'seo.app.fontcreator.description': '绘制字体、描摹手写字迹，或编辑 TTF、OTF 或 WOFF2。支持钢笔、形状、字距调整和字体测试；可导出 TTF、OTF、WOFF2 和 CSS。不上传任何内容。',
   'seo.app.workflows.title': 'Slop Workflows：跨应用的批量工作流 | Slopographic',

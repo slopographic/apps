@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.app.qr.description': '為文字、連結、電子郵件、Wi-Fi、聯絡人、地點與活動製作 QR Code。可下載 SVG 或 PNG，需要時可保留透明背景。檔案不會上傳。',
   'seo.app.colors.title': 'Slop Colors：顏色選取器、調色盤與對比 | Slopographic',
   'seo.app.colors.description': '從任何圖片取色，在色輪上建立調色盤（RGB、RYB 或 OKLCH），檢查 WCAG 對比，並匯出 CSS、Tailwind、ASE 或 GPL。檔案不會上傳。',
+  'seo.app.diagram.title': 'Slop Diagram：支援 Mermaid 文字的流程圖製作工具 | Slopographic',
+  'seo.app.diagram.description': '在瀏覽器中繪製流程圖和圖表：方塊、判斷、繞過方塊的連線，或 Mermaid 文字。可匯出 SVG 和 PNG。不上傳任何內容。',
   'seo.app.fontcreator.title': 'Slop Font：在瀏覽器中製作您自己的字型 | Slopographic',
   'seo.app.fontcreator.description': '繪製字型、描摹您的手寫字，或編輯 TTF、OTF、WOFF2。提供鋼筆、形狀、字距與字型測試；可匯出 TTF、OTF、WOFF2 與 CSS。檔案不會上傳。',
   'seo.app.workflows.title': 'Slop Workflows：跨應用程式的批次工作流程 | Slopographic',
