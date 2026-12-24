@@ -32,12 +32,12 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.reg.checksum.features.0': 'SHA-256, SHA-384, SHA-512 і SHA-1',
   'seo.reg.checksum.features.1': 'Звірка файлу з опублікованим хешем',
   'seo.reg.checksum.features.2': 'Читає файл на цьому пристрої',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.0': 'ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.title': 'Розпакувальник архівів: ZIP, RAR, 7z і TAR',
+  'seo.reg.unzip.tagline': 'Відкривайте й розпаковуйте файли ZIP, RAR, 7z і TAR. Нічого не вивантажується.',
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64, паролі та AES), RAR 4 і 5, 7z, TAR, GZ, BZ2, XZ, CAB і ISO',
+  'seo.reg.unzip.features.1': 'Перегляд дерева тек; перегляд зображень, тексту, звуку, відео та PDF',
+  'seo.reg.unzip.features.2': 'Розпакування одного файлу, позначених або всіх — у теку чи на Slop Drive',
+  'seo.reg.unzip.features.3': 'Створення нового ZIP із перетягнутих файлів і тек',
   'seo.reg.diff.title': 'Slop Compare: порівняння двох текстів, файлів, PDF чи зображень',
   'seo.reg.diff.tagline': 'Порівнюйте два тексти, файли, PDF або зображення й бачте кожну зміну. Нічого не вивантажується.',
   'seo.reg.diff.features.0': 'Тексти й код поруч або єдиним виглядом, слово за словом',

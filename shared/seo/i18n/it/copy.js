@@ -74,8 +74,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.app.eml.description': 'Apri file .eml e caselle .mbox nel browser. Leggi, cerca e stampa le email, unisci più messaggi in un PDF o esporta testo e CSV. Nulla viene caricato.',
   'seo.app.checksum.title': 'Checksum: verifica online l’hash SHA-256 di un file, gratis | Slopographic',
   'seo.app.checksum.description': 'Calcola SHA-256, SHA-384, SHA-512 o SHA-1 di qualsiasi file nel browser e confrontalo con un hash pubblicato. Nulla viene caricato.',
-  'seo.app.unzip.title': 'Slop Unzip: open ZIP, RAR and 7z files in your browser | Slopographic',   // English until translated (Slop Unzip)
-  'seo.app.unzip.description': 'Open ZIP, RAR, 7z, TAR and GZ archives in your browser, look inside, preview files and extract one or all. Make ZIP files too. Nothing is uploaded.',   // English until translated (Slop Unzip)
+  'seo.app.unzip.title': 'Slop Unzip: apri file ZIP, RAR e 7z nel browser | Slopographic',
+  'seo.app.unzip.description': 'Apri archivi ZIP, RAR, 7z, TAR e GZ nel browser, guarda dentro, anteprima dei file ed estrai uno o tutti. Crea anche file ZIP. Non viene caricato nulla.',
   'seo.app.diff.title': 'Slop Compare: confronta due testi, file, PDF o immagini | Slopographic',
   'seo.app.diff.description': 'Confronta due testi, file di codice, JSON, CSV, PDF o immagini nel browser: ogni modifica parola per parola, un report e una .patch. Nulla viene caricato.',
   'seo.app.nodes.title': 'Slopnodes: calcolatrice a nodi con formule in tempo reale | Slopographic',

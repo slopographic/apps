@@ -211,18 +211,18 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'prompts.paint_classic.how.what': '예: 곧은 선이나 완벽한 원',
   'prompts.paint_classic.frame': '액자 넣기',
   'prompts.paint_classic.frame.text': '{app}에서 그림 주위에 간단한 액자를 넣어 주세요.',
-  'prompts.unzip.inside': 'What is in this archive?',   // English until translated (Slop Unzip)
-  'prompts.unzip.inside.text': 'List what is in the archive open in {app}: its folders, how many files of each kind, and the biggest ones.',   // English until translated (Slop Unzip)
-  'prompts.unzip.find': 'Find and tick files',   // English until translated (Slop Unzip)
-  'prompts.unzip.find.text': 'Tick the files in the archive open in {app} that match this, and tell me how many there are: {what}',   // English until translated (Slop Unzip)
-  'prompts.unzip.find.what': 'e.g. all the photos, or every PDF',   // English until translated (Slop Unzip)
-  'prompts.unzip.to_zip': 'Make it a ZIP',   // English until translated (Slop Unzip)
-  'prompts.unzip.to_zip.text': 'Download the archive open in {app} as a ZIP, so it opens on any computer.',   // English until translated (Slop Unzip)
-  'prompts.unzip.safe': 'Is it safe to open?',   // English until translated (Slop Unzip)
-  'prompts.unzip.safe.text': 'Look at the file names in the archive open in {app} and tell me which could be harmful to open (programs, scripts, macros, double extensions) and why.',   // English until translated (Slop Unzip)
-  'prompts.unzip.readme': 'Read the README',   // English until translated (Slop Unzip)
-  'prompts.unzip.readme.text': 'Read the README or other text file in the archive open in {app} and sum up what it says.',   // English until translated (Slop Unzip)
-  'prompts.unzip.formats': 'ZIP, RAR or 7z?',   // English until translated (Slop Unzip)
-  'prompts.unzip.formats.text': 'Explain the difference between ZIP, RAR, 7z and TAR.GZ in plain words, and which one to use to send files to someone.',   // English until translated (Slop Unzip)
-  'prompts.unzip.var.what': 'Which files',   // English until translated (Slop Unzip)
+  'prompts.unzip.inside': '이 압축 파일에는 무엇이 있나요?',
+  'prompts.unzip.inside.text': '{app}에서 열린 압축 파일의 내용을 나열해 주세요: 폴더, 종류별 파일 수, 가장 큰 파일.',
+  'prompts.unzip.find': '파일을 찾아 선택하기',
+  'prompts.unzip.find.text': '{app}에서 열린 압축 파일 안에서 이에 맞는 파일을 선택하고, 몇 개인지 알려 주세요: {what}',
+  'prompts.unzip.find.what': '예: 모든 사진, 또는 모든 PDF',
+  'prompts.unzip.to_zip': 'ZIP으로 만들기',
+  'prompts.unzip.to_zip.text': '{app}에서 열린 압축 파일을 ZIP으로 내려받아 어떤 컴퓨터에서든 열리게 해 주세요.',
+  'prompts.unzip.safe': '열어도 안전한가요?',
+  'prompts.unzip.safe.text': '{app}에서 열린 압축 파일의 파일 이름을 보고, 열면 위험할 수 있는 것(프로그램, 스크립트, 매크로, 이중 확장자)을 이유와 함께 알려 주세요.',
+  'prompts.unzip.readme': 'README 읽기',
+  'prompts.unzip.readme.text': '{app}에서 열린 압축 파일의 README나 다른 텍스트 파일을 읽고 내용을 요약해 주세요.',
+  'prompts.unzip.formats': 'ZIP, RAR, 7z 중 무엇?',
+  'prompts.unzip.formats.text': 'ZIP, RAR, 7z, TAR.GZ의 차이를 쉬운 말로 설명하고, 누군가에게 파일을 보낼 때 무엇을 써야 하는지 알려 주세요.',
+  'prompts.unzip.var.what': '어떤 파일',
 });

@@ -211,18 +211,18 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'prompts.paint_classic.how.what': 'np. prostą linię albo idealny okrąg',
   'prompts.paint_classic.frame': 'Dodaj ramkę',
   'prompts.paint_classic.frame.text': 'Dodaj prostą ramkę wokół obrazu w {app}.',
-  'prompts.unzip.inside': 'What is in this archive?',   // English until translated (Slop Unzip)
-  'prompts.unzip.inside.text': 'List what is in the archive open in {app}: its folders, how many files of each kind, and the biggest ones.',   // English until translated (Slop Unzip)
-  'prompts.unzip.find': 'Find and tick files',   // English until translated (Slop Unzip)
-  'prompts.unzip.find.text': 'Tick the files in the archive open in {app} that match this, and tell me how many there are: {what}',   // English until translated (Slop Unzip)
-  'prompts.unzip.find.what': 'e.g. all the photos, or every PDF',   // English until translated (Slop Unzip)
-  'prompts.unzip.to_zip': 'Make it a ZIP',   // English until translated (Slop Unzip)
-  'prompts.unzip.to_zip.text': 'Download the archive open in {app} as a ZIP, so it opens on any computer.',   // English until translated (Slop Unzip)
-  'prompts.unzip.safe': 'Is it safe to open?',   // English until translated (Slop Unzip)
-  'prompts.unzip.safe.text': 'Look at the file names in the archive open in {app} and tell me which could be harmful to open (programs, scripts, macros, double extensions) and why.',   // English until translated (Slop Unzip)
-  'prompts.unzip.readme': 'Read the README',   // English until translated (Slop Unzip)
-  'prompts.unzip.readme.text': 'Read the README or other text file in the archive open in {app} and sum up what it says.',   // English until translated (Slop Unzip)
-  'prompts.unzip.formats': 'ZIP, RAR or 7z?',   // English until translated (Slop Unzip)
-  'prompts.unzip.formats.text': 'Explain the difference between ZIP, RAR, 7z and TAR.GZ in plain words, and which one to use to send files to someone.',   // English until translated (Slop Unzip)
-  'prompts.unzip.var.what': 'Which files',   // English until translated (Slop Unzip)
+  'prompts.unzip.inside': 'Co jest w tym archiwum?',
+  'prompts.unzip.inside.text': 'Wymień, co jest w archiwum otwartym w {app}: jego foldery, ile plików każdego rodzaju i największe.',
+  'prompts.unzip.find': 'Znajdź i zaznacz pliki',
+  'prompts.unzip.find.text': 'Zaznacz pliki w archiwum otwartym w {app}, które pasują do tego, i powiedz, ile ich jest: {what}',
+  'prompts.unzip.find.what': 'np. wszystkie zdjęcia albo każdy PDF',
+  'prompts.unzip.to_zip': 'Zamień na ZIP',
+  'prompts.unzip.to_zip.text': 'Pobierz archiwum otwarte w {app} jako ZIP, żeby otwierało się na każdym komputerze.',
+  'prompts.unzip.safe': 'Czy bezpiecznie je otworzyć?',
+  'prompts.unzip.safe.text': 'Spójrz na nazwy plików w archiwum otwartym w {app} i powiedz, które mogą być niebezpieczne do otwarcia (programy, skrypty, makra, podwójne rozszerzenia) i dlaczego.',
+  'prompts.unzip.readme': 'Przeczytaj README',
+  'prompts.unzip.readme.text': 'Przeczytaj README lub inny plik tekstowy w archiwum otwartym w {app} i streść, co mówi.',
+  'prompts.unzip.formats': 'ZIP, RAR czy 7z?',
+  'prompts.unzip.formats.text': 'Wyjaśnij prostymi słowami różnicę między ZIP, RAR, 7z i TAR.GZ oraz który wybrać, żeby wysłać pliki komuś.',
+  'prompts.unzip.var.what': 'Które pliki',
 });

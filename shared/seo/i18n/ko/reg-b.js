@@ -31,12 +31,12 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.checksum.features.0': 'SHA-256, SHA-384, SHA-512, SHA-1',
   'seo.reg.checksum.features.1': '파일을 공개된 해시와 비교',
   'seo.reg.checksum.features.2': '이 기기에서 파일을 읽음',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.0': 'ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.title': '압축 파일 풀기 도구: ZIP, RAR, 7z, TAR',
+  'seo.reg.unzip.tagline': 'ZIP, RAR, 7z, TAR 파일을 열고 풉니다. 아무것도 업로드되지 않습니다.',
+  'seo.reg.unzip.features.0': 'ZIP(ZIP64, 암호, AES), RAR 4와 5, 7z, TAR, GZ, BZ2, XZ, CAB, ISO',
+  'seo.reg.unzip.features.1': '폴더 트리를 탐색하고, 그림, 텍스트, 소리, 동영상, PDF를 미리 보기',
+  'seo.reg.unzip.features.2': '파일 하나, 선택한 파일 또는 전부를 폴더나 Slop Drive에 풀기',
+  'seo.reg.unzip.features.3': '끌어 놓은 파일과 폴더로 새 ZIP 만들기',
   'seo.reg.diff.title': 'Slop Compare: 두 텍스트, 파일, PDF, 사진 비교',
   'seo.reg.diff.tagline': '두 텍스트, 파일, PDF, 사진을 비교하고 모든 변경 사항을 보세요. 업로드되지 않습니다.',
   'seo.reg.diff.features.0': '텍스트와 코드를 나란히 또는 통합으로, 단어 단위로',

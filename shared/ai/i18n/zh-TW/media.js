@@ -211,18 +211,18 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'prompts.paint_classic.how.what': '例如：一條直線或一個完美的圓',
   'prompts.paint_classic.frame': '加上外框',
   'prompts.paint_classic.frame.text': '請在 {app} 中為圖片加上一個簡單的外框。',
-  'prompts.unzip.inside': 'What is in this archive?',   // English until translated (Slop Unzip)
-  'prompts.unzip.inside.text': 'List what is in the archive open in {app}: its folders, how many files of each kind, and the biggest ones.',   // English until translated (Slop Unzip)
-  'prompts.unzip.find': 'Find and tick files',   // English until translated (Slop Unzip)
-  'prompts.unzip.find.text': 'Tick the files in the archive open in {app} that match this, and tell me how many there are: {what}',   // English until translated (Slop Unzip)
-  'prompts.unzip.find.what': 'e.g. all the photos, or every PDF',   // English until translated (Slop Unzip)
-  'prompts.unzip.to_zip': 'Make it a ZIP',   // English until translated (Slop Unzip)
-  'prompts.unzip.to_zip.text': 'Download the archive open in {app} as a ZIP, so it opens on any computer.',   // English until translated (Slop Unzip)
-  'prompts.unzip.safe': 'Is it safe to open?',   // English until translated (Slop Unzip)
-  'prompts.unzip.safe.text': 'Look at the file names in the archive open in {app} and tell me which could be harmful to open (programs, scripts, macros, double extensions) and why.',   // English until translated (Slop Unzip)
-  'prompts.unzip.readme': 'Read the README',   // English until translated (Slop Unzip)
-  'prompts.unzip.readme.text': 'Read the README or other text file in the archive open in {app} and sum up what it says.',   // English until translated (Slop Unzip)
-  'prompts.unzip.formats': 'ZIP, RAR or 7z?',   // English until translated (Slop Unzip)
-  'prompts.unzip.formats.text': 'Explain the difference between ZIP, RAR, 7z and TAR.GZ in plain words, and which one to use to send files to someone.',   // English until translated (Slop Unzip)
-  'prompts.unzip.var.what': 'Which files',   // English until translated (Slop Unzip)
+  'prompts.unzip.inside': '這個壓縮檔裡有什麼？',
+  'prompts.unzip.inside.text': '列出在 {app} 中開啟的壓縮檔內容：其中的資料夾、每種類型的檔案數量，以及最大的檔案。',
+  'prompts.unzip.find': '尋找並勾選檔案',
+  'prompts.unzip.find.text': '勾選在 {app} 中開啟的壓縮檔裡符合此條件的檔案，並告訴我有幾個：{what}',
+  'prompts.unzip.find.what': '例如：所有照片，或每個 PDF',
+  'prompts.unzip.to_zip': '轉換為 ZIP',
+  'prompts.unzip.to_zip.text': '將在 {app} 中開啟的壓縮檔下載為 ZIP，讓它能在任何電腦上開啟。',
+  'prompts.unzip.safe': '開啟它安全嗎？',
+  'prompts.unzip.safe.text': '查看在 {app} 中開啟的壓縮檔裡的檔名，告訴我哪些檔案開啟後可能有害（程式、指令稿、巨集、雙副檔名）以及原因。',
+  'prompts.unzip.readme': '閱讀 README',
+  'prompts.unzip.readme.text': '閱讀在 {app} 中開啟的壓縮檔中的 README 或其他文字檔，並摘要其內容。',
+  'prompts.unzip.formats': 'ZIP、RAR 還是 7z？',
+  'prompts.unzip.formats.text': '用淺顯的語言解釋 ZIP、RAR、7z 與 TAR.GZ 的差異，以及寄送檔案給別人時應該使用哪一種。',
+  'prompts.unzip.var.what': '哪些檔案',
 });

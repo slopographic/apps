@@ -32,12 +32,12 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.checksum.features.0': 'SHA-256, SHA-384, SHA-512 i SHA-1',
   'seo.reg.checksum.features.1': 'Sprawdź plik względem opublikowanego skrótu',
   'seo.reg.checksum.features.2': 'Czyta plik na tym urządzeniu',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.0': 'ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.title': 'Rozpakowywarka archiwów: ZIP, RAR, 7z i TAR',
+  'seo.reg.unzip.tagline': 'Otwieraj i wypakowuj pliki ZIP, RAR, 7z i TAR. Nic nie jest wysyłane.',
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64, hasła i AES), RAR 4 i 5, 7z, TAR, GZ, BZ2, XZ, CAB i ISO',
+  'seo.reg.unzip.features.1': 'Przeglądaj drzewo folderów; podglądaj obrazy, tekst, dźwięk, wideo i PDF-y',
+  'seo.reg.unzip.features.2': 'Wypakuj jeden plik, zaznaczone lub wszystkie, do folderu albo na Slop Drive',
+  'seo.reg.unzip.features.3': 'Utwórz nowy ZIP z upuszczonych plików i folderów',
   'seo.reg.diff.title': 'Slop Compare: porównaj teksty, pliki, PDF-y lub obrazy',
   'seo.reg.diff.tagline': 'Porównuj dwa teksty, pliki, PDF-y lub obrazy i zobacz każdą zmianę. Nic nie jest przesyłane.',
   'seo.reg.diff.features.0': 'Teksty i kod obok siebie lub zunifikowane, słowo po słowie',

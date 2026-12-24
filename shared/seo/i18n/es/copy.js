@@ -74,8 +74,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.app.eml.description': 'Abre archivos .eml y buzones .mbox en tu navegador. Léelos, búscalos e imprímelos, une muchos en un PDF, o exporta texto y CSV. No se sube nada.',
   'seo.app.checksum.title': 'Checksum: comprobador online gratis de hash SHA-256 | Slopographic',
   'seo.app.checksum.description': 'Calcula SHA-256, SHA-384, SHA-512 o SHA-1 de cualquier archivo en tu navegador, y compáralo con un hash publicado. No se sube nada.',
-  'seo.app.unzip.title': 'Slop Unzip: open ZIP, RAR and 7z files in your browser | Slopographic',   // English until translated (Slop Unzip)
-  'seo.app.unzip.description': 'Open ZIP, RAR, 7z, TAR and GZ archives in your browser, look inside, preview files and extract one or all. Make ZIP files too. Nothing is uploaded.',   // English until translated (Slop Unzip)
+  'seo.app.unzip.title': 'Slop Unzip: abre archivos ZIP, RAR y 7z en tu navegador | Slopographic',
+  'seo.app.unzip.description': 'Abre archivos ZIP, RAR, 7z, TAR y GZ en tu navegador, mira dentro, previsualiza archivos y extrae uno o todos. También crea archivos ZIP. No se sube nada.',
   'seo.app.diff.title': 'Slop Compare: compara dos textos, archivos, PDF o imágenes | Slopographic',
   'seo.app.diff.description': 'Compara dos textos, archivos de código, JSON, CSV, PDF o imágenes en tu navegador: cada cambio palabra por palabra, un informe y un .patch. No se sube nada.',
   'seo.app.nodes.title': 'Slopnodes: calculadora de nodos con fórmulas en directo | Slopographic',

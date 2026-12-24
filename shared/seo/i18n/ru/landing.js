@@ -78,8 +78,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.landing.eml.description': 'Slop EML открывает и печатает письма (.eml) и почтовые ящики (.mbox): заголовки, HTML, текст и вложения, список с поиском, экспорт в PDF, текст и CSV.',
   'seo.landing.checksum.title': 'Бесплатная проверка контрольной суммы файла: хеши SHA-256 | Slopographic',
   'seo.landing.checksum.description': 'Checksum считает хеши SHA-256, SHA-384, SHA-512 и SHA-1 для любого файла в браузере и сверяет файл с опубликованным хешем. Ничего не отправляется.',
-  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
-  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.title': 'Бесплатная распаковка онлайн: извлечение ZIP, RAR и 7z | Slopographic',
+  'seo.landing.unzip.description': 'Slop Unzip открывает на вашем устройстве файлы ZIP, RAR, 7z, TAR, GZ, XZ и ISO, показывает их содержимое и извлекает файлы в папку или на Slop Drive. Ничего не загружается.',
   'seo.landing.diff.title': 'Бесплатное сравнение: тексты, файлы, PDF и изображения | Slopographic',
   'seo.landing.diff.description': 'Slop Compare показывает, что изменилось между двумя текстами, файлами кода, JSON или CSV, PDF и изображениями: бок о бок и по словам. Ничего не отправляется.',
   'seo.landing.nodes.title': 'Бесплатный калькулятор узлов: связанные живые формулы | Slopographic',

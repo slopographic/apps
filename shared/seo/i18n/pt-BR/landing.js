@@ -78,8 +78,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.landing.eml.description': 'O Slop EML mostra e imprime arquivos .eml e .mbox: cabeçalhos, HTML, texto e anexos, lista pesquisável e exportação em PDF, texto e CSV.',
   'seo.landing.checksum.title': 'Ferramenta grátis de checksum: hashes e verificação SHA-256 | Slopographic',
   'seo.landing.checksum.description': 'O Checksum calcula hashes SHA-256, SHA-384, SHA-512 e SHA-1 de qualquer arquivo no navegador e confere um arquivo com um hash publicado. Nada é enviado.',
-  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
-  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.title': 'Descompactar online grátis: extrair arquivos ZIP, RAR e 7z | Slopographic',
+  'seo.landing.unzip.description': 'O Slop Unzip abre arquivos ZIP, RAR, 7z, TAR, GZ, XZ e ISO no seu dispositivo, visualiza-os e extrai os arquivos para uma pasta ou para o Slop Drive. Nada é enviado.',
   'seo.landing.diff.title': 'Comparação grátis de textos, arquivos, PDFs e imagens | Slopographic',
   'seo.landing.diff.description': 'O Slop Compare mostra o que mudou entre dois textos, arquivos de código, JSON ou CSV, PDFs ou imagens, lado a lado e palavra por palavra. Nada é enviado.',
   'seo.landing.nodes.title': 'Calculadora de nós grátis: fórmulas ao vivo ligadas entre si | Slopographic',

@@ -31,12 +31,12 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.checksum.features.0': 'SHA-256 وSHA-384 وSHA-512 وSHA-1',
   'seo.reg.checksum.features.1': 'تحقق من الملف مقارنةً ببصمة منشورة',
   'seo.reg.checksum.features.2': 'يقرأ الملف على هذا الجهاز',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.0': 'ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.title': 'مستخرج الأرشيفات: ZIP وRAR و7z وTAR',
+  'seo.reg.unzip.tagline': 'افتح ملفات ZIP وRAR و7z وTAR واستخرجها. لا يُرفع أي شيء.',
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64 وكلمات المرور وAES)، وRAR 4 و5، و7z، وTAR، وGZ، وBZ2، وXZ، وCAB، وISO',
+  'seo.reg.unzip.features.1': 'تصفح شجرة المجلدات؛ عاين الصور والنصوص والأصوات والفيديو وPDF',
+  'seo.reg.unzip.features.2': 'استخرج ملفًا واحدًا أو المحدد أو الكل إلى مجلد أو إلى Slop Drive',
+  'seo.reg.unzip.features.3': 'أنشئ ZIP جديدًا من الملفات والمجلدات التي تُفلتها',
   'seo.reg.diff.title': 'Slop Compare: قارن نصين أو ملفين أو PDF أو صورتين',
   'seo.reg.diff.tagline': 'قارن نصين أو ملفين أو PDF أو صورتين، وشاهد كل تغيير. لا يُرفع أي شيء.',
   'seo.reg.diff.features.0': 'النصوص والشيفرات جنباً إلى جنب أو موحّدة، كلمةً بكلمة',

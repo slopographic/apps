@@ -31,12 +31,12 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.checksum.features.0': 'SHA-256, SHA-384, SHA-512 en SHA-1',
   'seo.reg.checksum.features.1': 'Een bestand controleren tegen een gepubliceerde hash',
   'seo.reg.checksum.features.2': 'Leest het bestand op dit apparaat',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.0': 'ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.title': 'Archiefuitpakker: ZIP, RAR, 7z en TAR',
+  'seo.reg.unzip.tagline': 'Open ZIP-, RAR-, 7z- en TAR-bestanden en pak ze uit. Er wordt niets geüpload.',
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64, wachtwoorden en AES), RAR 4 en 5, 7z, TAR, GZ, BZ2, XZ, CAB en ISO',
+  'seo.reg.unzip.features.1': 'Blader door de mappenboom; bekijk afbeeldingen, tekst, geluid, video en PDF\'s',
+  'seo.reg.unzip.features.2': 'Pak één bestand, de aangevinkte of alle uit, naar een map of Slop Drive',
+  'seo.reg.unzip.features.3': 'Maak een nieuwe ZIP van neergezette bestanden en mappen',
   'seo.reg.diff.title': 'Slop Compare: twee teksten, bestanden, pdf’s of afbeeldingen vergelijken',
   'seo.reg.diff.tagline': 'Vergelijk twee teksten, bestanden, pdf’s of afbeeldingen en zie elke wijziging. Niets geüpload.',
   'seo.reg.diff.features.0': 'Teksten en code naast elkaar of samengevoegd, woord voor woord',

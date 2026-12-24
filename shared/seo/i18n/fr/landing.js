@@ -78,8 +78,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.eml.description': 'Slop EML affiche et imprime les courriels (.eml) et boîtes (.mbox) : en-têtes, HTML, texte et pièces jointes, avec export PDF, texte et CSV.',
   'seo.landing.checksum.title': 'Outil gratuit de somme de contrôle : empreintes SHA-256 | Slopographic',
   'seo.landing.checksum.description': 'Checksum calcule les empreintes SHA-256, SHA-384, SHA-512 et SHA-1 de tout fichier dans le navigateur, et vérifie une empreinte publiée. Rien n’est envoyé.',
-  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
-  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.title': 'Décompresser en ligne gratuitement : extraire ZIP, RAR et 7z | Slopographic',
+  'seo.landing.unzip.description': 'Slop Unzip ouvre sur votre appareil les fichiers ZIP, RAR, 7z, TAR, GZ, XZ et ISO, les prévisualise et extrait les fichiers vers un dossier ou sur Slop Drive. Rien n\'est envoyé.',
   'seo.landing.diff.title': 'Comparaison gratuite : textes, fichiers, PDF et images | Slopographic',
   'seo.landing.diff.description': 'Slop Compare montre ce qui a changé entre deux textes, fichiers de code, JSON ou CSV, PDF ou images, côte à côte et mot à mot, gratuitement. Rien n’est envoyé.',
   'seo.landing.nodes.title': 'Calculatrice à nœuds gratuite : formules en direct reliées | Slopographic',

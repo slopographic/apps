@@ -78,8 +78,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.landing.eml.description': 'يعرض Slop EML رسائل البريد (.eml) وصناديقه (.mbox) ويطبعها: الترويسات وHTML والنص والمرفقات، مع قائمة قابلة للبحث، وتصدير إلى PDF والنص وCSV.',
   'seo.landing.checksum.title': 'أداة مجانية لفحص بصمة الملفات: بصمات SHA-256 والتحقق | Slopographic',
   'seo.landing.checksum.description': 'يحسب Checksum بصمات SHA-256 وSHA-384 وSHA-512 وSHA-1 لأي ملف في متصفحك، ويتحقق من الملف مقارنةً ببصمة منشورة. ولا يُرفع أي شيء.',
-  'seo.landing.unzip.title': 'Free online unzip: extract ZIP, RAR and 7z files | Slopographic',   // English until translated (Slop Unzip)
-  'seo.landing.unzip.description': 'Slop Unzip opens ZIP, RAR, 7z, TAR, GZ, XZ and ISO files on your device, previews them and extracts files to a folder or Slop Drive. Nothing is uploaded.',   // English until translated (Slop Unzip)
+  'seo.landing.unzip.title': 'فك ضغط مجاني على الإنترنت: استخرج ملفات ZIP وRAR و7z | Slopographic',
+  'seo.landing.unzip.description': 'يفتح Slop Unzip ملفات ZIP وRAR و7z وTAR وGZ وXZ وISO على جهازك، ويعرضها، ويستخرج الملفات إلى مجلد أو إلى Slop Drive. لا يُرفع أي شيء.',
   'seo.landing.diff.title': 'أداة مقارنة مجانية: قارن النصوص والملفات وPDF والصور | Slopographic',
   'seo.landing.diff.description': 'يُظهر Slop Compare ما تغيّر بين نصين أو ملفي شيفرة أو JSON أو CSV أو PDF أو صورتين، جنباً إلى جنب وكلمةً بكلمة، مجاناً. ولا يُرفع أي شيء.',
   'seo.landing.nodes.title': 'آلة حاسبة عقدية مجانية: معادلات حية مربوطة ببعضها | Slopographic',

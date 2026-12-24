@@ -38,7 +38,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ui.appdesc.hex': '16 進数エディター：どのファイルもバイト単位で表示・変更でき、検索、オフセット表示、大容量ファイルのページ送りに対応しています。',
   'ui.appdesc.eml': 'メールファイル（.eml）をプレビュー、印刷、または PDF で保存します。外部の画像はブロックされます。',
   'ui.appdesc.checksum': 'このデバイス上のどのファイルでも SHA-256、SHA-1、SHA-384、SHA-512 のハッシュを計算し、公開されたハッシュとファイルを照合できます。',
-  'ui.appdesc.unzip': 'Open ZIP, RAR, 7z, TAR and GZ archives on this device, look inside, preview files and extract one, a few or all of them, or pack files into a new ZIP.',   // English until translated (Slop Unzip)
+  'ui.appdesc.unzip': 'この端末で ZIP、RAR、7z、TAR、GZ のアーカイブを開き、中身を見て、ファイルをプレビューし、1 つ、いくつか、またはすべてを展開したり、ファイルを新しい ZIP にまとめたりできます。',
   'ui.appdesc.diff': '2 つのテキスト、コードファイル、JSON、CSV、PDF、画像を比較し、すべての変更を単語単位で確認して、レポートまたは .patch をダウンロードできます。',
   'ui.appdesc.nodes': 'ノード式の電卓です。各ノードは名前と数式で、別の数式で使われた名前は配線になり、変更は後続のすべてのノードに反映されます。単位、通貨、日付は Slopculator と同じです。',
   'ui.appdesc.signature': '名前、肩書き、会社、連絡先、ロゴ、SNS のリンクを含むメール署名を作成し、Gmail、Outlook、Apple Mail にコピーできます。',

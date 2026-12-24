@@ -74,8 +74,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.eml.description': 'Tarayıcınızda .eml dosyaları ve .mbox posta kutularını açın. Okuyun, arayın, yazdırın, tek PDF\'de birleştirin ya da metin ve CSV dışa aktarın.',
   'seo.app.checksum.title': 'Checksum: ücretsiz çevrimiçi SHA-256 dosya özeti | Slopographic',
   'seo.app.checksum.description': 'Tarayıcınızda herhangi bir dosya için SHA-256, SHA-384, SHA-512 ya da SHA-1 hesaplayın ve yayımlanmış bir özetle karşılaştırın. Hiçbir şey yüklenmez.',
-  'seo.app.unzip.title': 'Slop Unzip: open ZIP, RAR and 7z files in your browser | Slopographic',   // English until translated (Slop Unzip)
-  'seo.app.unzip.description': 'Open ZIP, RAR, 7z, TAR and GZ archives in your browser, look inside, preview files and extract one or all. Make ZIP files too. Nothing is uploaded.',   // English until translated (Slop Unzip)
+  'seo.app.unzip.title': 'Slop Unzip: tarayıcınızda ZIP, RAR ve 7z dosyalarını açın | Slopographic',
+  'seo.app.unzip.description': 'ZIP, RAR, 7z, TAR ve GZ arşivlerini tarayıcınızda açın, içine bakın, dosyaları önizleyin ve birini ya da hepsini çıkarın. ZIP dosyaları da oluşturun. Hiçbir şey yüklenmez.',
   'seo.app.diff.title': 'Slop Compare: metin, PDF ve resim karşılaştırma | Slopographic',
   'seo.app.diff.description': 'Tarayıcınızda iki metni, kod dosyasını, JSON, CSV, PDF ya da resmi karşılaştırın: her değişiklik kelime kelime, bir rapor ve bir .patch. Hiçbir şey yüklenmez.',
   'seo.app.nodes.title': 'Slopnodes: canlı formüllü düğüm hesap makinesi | Slopographic',

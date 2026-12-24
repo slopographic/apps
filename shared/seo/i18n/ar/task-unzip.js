@@ -1,51 +1,51 @@
-/* SEO copy, ar: task-unzip. English until translated (Slop Unzip). Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
+/* SEO copy, ar: task-unzip. Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('ar', {
-  'seo.task.unzip.open-rar-file.crumb': 'Open a RAR file',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.title': 'Open a RAR file online, free: extract RAR in your browser',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.description': 'Open a RAR file in your browser and extract what is inside, with no app to install and nothing uploaded. RAR 4 and RAR 5, on a computer or a phone.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.h1': 'Open a RAR file in your browser',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.lead': 'RAR is the format of WinRAR, and Windows, macOS and phones do not open it on their own. Slop Unzip reads RAR 4 and RAR 5 archives on your device: look inside, preview the pictures and text, and extract one file or all of them.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.cta': 'Open a RAR file',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.steps.0': 'Open Slop Unzip and drop the .rar file on the page, or press Open.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.steps.1': 'The folders and files appear on the left; open a folder to see what is in it.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.steps.2': 'Click a file to preview it, or tick the files you want.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.steps.3': 'Press Extract all (or Extract N ticked) and pick a folder, or save the files to Slop Drive, or download them as one ZIP.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.faq.0.0': 'Is the RAR file uploaded?',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.faq.0.1': 'No. Your browser reads the archive on your device, and the files never leave it.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.faq.1.0': 'Does it open RAR files with a password?',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.faq.1.1': 'Not yet. A RAR with a password says so in plain words; RAR files without one open in full.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.faq.2.0': 'Can I turn a RAR into a ZIP?',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-rar-file.faq.2.1': 'Yes. Open the RAR and press Download as ZIP: the same files and folders, as a ZIP every computer opens.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.crumb': 'Open a 7z file',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.title': 'Open a 7z file online, free: extract 7-Zip archives',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.description': 'Open 7z files in your browser and extract them, with no 7-Zip to install and nothing uploaded. LZMA and LZMA2, folders kept, on a computer or a phone.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.h1': 'Open a 7z file without installing 7-Zip',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.lead': '7z is the format of 7-Zip. It packs files tighter than ZIP, but most computers and phones cannot open it on their own. Slop Unzip reads 7z archives in your browser and lets you extract the files you need.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.cta': 'Open a 7z file',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.steps.0': 'Open Slop Unzip and drop the .7z file on the page.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.steps.1': 'Look through the folders on the left, and click a file to preview it.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.steps.2': 'Tick the files you want, or none for all of them.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.steps.3': 'Press Extract and choose a folder, or save the files to Slop Drive.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.faq.0.0': 'Why does a big 7z take a while to show one file?',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.faq.0.1': 'Most 7z archives are solid: their files are packed as one stream, so reaching a file means unpacking the ones before it. Extract all reads the archive once.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.faq.1.0': 'Does it open encrypted 7z files?',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.faq.1.1': 'Not yet. Slop Unzip says so when a 7z has a password.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.faq.2.0': 'Is anything uploaded?',   // English until translated (Slop Unzip)
-  'seo.task.unzip.open-7z-file.faq.2.1': 'No. The archive is read on your device and nothing is sent anywhere.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.crumb': 'Make a ZIP file',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.title': 'Make a ZIP file online, free: zip files and folders',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.description': 'Make a ZIP file from files and folders in your browser: drop them, keep the folders, choose the compression and download one ZIP. Nothing is uploaded.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.h1': 'Make a ZIP file from files and folders',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.lead': 'A ZIP puts many files into one, for an email, a chat or a backup. Drop files or whole folders on Slop Unzip and it packs them into one ZIP on your device, with the folders kept as they were.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.cta': 'Make a ZIP',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.steps.0': 'Open Slop Unzip and drop files or folders on the page, or choose New ZIP from files.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.steps.1': 'Check the list, and remove what you do not want (Undo brings it back).',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.steps.2': 'Name the ZIP and choose the compression on the right.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.steps.3': 'Press Make ZIP to download it, or save it to Slop Drive.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.faq.0.0': 'Are photos compressed again?',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.faq.0.1': 'No. Photos, videos and other archives are compressed already, so by default they are stored as they are and only what gets smaller is compressed.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.faq.1.0': 'Is there a size limit?',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.faq.1.1': 'Only your device\'s memory and disk. Files over 4 GB and ZIPs of more than 65 535 files get ZIP64 records, which current systems open.',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.faq.2.0': 'Are my files uploaded?',   // English until translated (Slop Unzip)
-  'seo.task.unzip.make-zip-file.faq.2.1': 'No. The ZIP is made in your browser and the files never leave your device.',   // English until translated (Slop Unzip)
+  'seo.task.unzip.open-rar-file.crumb': 'فتح ملف RAR',
+  'seo.task.unzip.open-rar-file.title': 'فتح ملف RAR على الإنترنت مجانًا: فك ضغط RAR في متصفحك',
+  'seo.task.unzip.open-rar-file.description': 'افتح ملف RAR في متصفحك واستخرج ما بداخله، دون تثبيت تطبيق ودون رفع أي شيء. RAR 4 وRAR 5، على الحاسوب أو الهاتف.',
+  'seo.task.unzip.open-rar-file.h1': 'افتح ملف RAR في متصفحك',
+  'seo.task.unzip.open-rar-file.lead': 'RAR هو تنسيق WinRAR، ولا تفتحه أنظمة Windows وmacOS والهواتف وحدها. يقرأ Slop Unzip أرشيفات RAR 4 وRAR 5 على جهازك: انظر داخلها، وعاين الصور والنصوص، واستخرج ملفًا واحدًا أو الكل.',
+  'seo.task.unzip.open-rar-file.cta': 'افتح ملف RAR',
+  'seo.task.unzip.open-rar-file.steps.0': 'افتح Slop Unzip وأفلِت ملف ‎.rar في الصفحة، أو اضغط فتح.',
+  'seo.task.unzip.open-rar-file.steps.1': 'تظهر المجلدات والملفات على اليسار؛ افتح مجلدًا لترى ما فيه.',
+  'seo.task.unzip.open-rar-file.steps.2': 'انقر على ملف لمعاينته، أو حدد الملفات التي تريدها.',
+  'seo.task.unzip.open-rar-file.steps.3': 'اضغط استخراج الكل (أو استخراج المحدد N)، واختر مجلدًا، أو احفظ الملفات في Slop Drive، أو نزّلها كملف ZIP واحد.',
+  'seo.task.unzip.open-rar-file.faq.0.0': 'هل يُرفع ملف RAR؟',
+  'seo.task.unzip.open-rar-file.faq.0.1': 'لا. يقرأ متصفحك الأرشيف على جهازك، ولا تغادر الملفات الجهاز أبدًا.',
+  'seo.task.unzip.open-rar-file.faq.1.0': 'هل يفتح ملفات RAR المحمية بكلمة مرور؟',
+  'seo.task.unzip.open-rar-file.faq.1.1': 'ليس بعد. ملف RAR المحمي بكلمة مرور يُعلِم بذلك بوضوح؛ أما ملفات RAR بلا كلمة مرور فتُفتح كاملة.',
+  'seo.task.unzip.open-rar-file.faq.2.0': 'هل يمكنني تحويل RAR إلى ZIP؟',
+  'seo.task.unzip.open-rar-file.faq.2.1': 'نعم. افتح ملف RAR واضغط تنزيل كـ ZIP: الملفات والمجلدات نفسها في ملف ZIP يفتحه كل حاسوب.',
+  'seo.task.unzip.open-7z-file.crumb': 'فتح ملف 7z',
+  'seo.task.unzip.open-7z-file.title': 'فتح ملف 7z على الإنترنت مجانًا: استخراج أرشيفات 7-Zip',
+  'seo.task.unzip.open-7z-file.description': 'افتح ملفات 7z في متصفحك واستخرجها، دون تثبيت 7-Zip ودون رفع أي شيء. LZMA وLZMA2 مع الحفاظ على المجلدات، على الحاسوب أو الهاتف.',
+  'seo.task.unzip.open-7z-file.h1': 'افتح ملف 7z دون تثبيت 7-Zip',
+  'seo.task.unzip.open-7z-file.lead': '7z هو تنسيق 7-Zip. يضغط أكثر من ZIP، لكن معظم الحواسيب والهواتف لا تفتحه وحدها. يقرأ Slop Unzip أرشيفات 7z في متصفحك ويتيح لك استخراج الملفات التي تحتاجها.',
+  'seo.task.unzip.open-7z-file.cta': 'افتح ملف 7z',
+  'seo.task.unzip.open-7z-file.steps.0': 'افتح Slop Unzip وأفلِت ملف ‎.7z في الصفحة.',
+  'seo.task.unzip.open-7z-file.steps.1': 'تصفح المجلدات على اليسار، وانقر على ملف لمعاينته.',
+  'seo.task.unzip.open-7z-file.steps.2': 'حدد الملفات التي تريدها، أو لا شيء لتحديد الكل.',
+  'seo.task.unzip.open-7z-file.steps.3': 'اضغط استخراج واختر مجلدًا، أو احفظ الملفات في Slop Drive.',
+  'seo.task.unzip.open-7z-file.faq.0.0': 'لماذا يستغرق ملف 7z كبير وقتًا ليعرض ملفًا واحدًا؟',
+  'seo.task.unzip.open-7z-file.faq.0.1': 'معظم أرشيفات 7z متصلة: ملفاتها مضغوطة في تيار واحد، لذا للوصول إلى ملف يجب فك ضغط ما قبله. استخراج الكل يقرأ الأرشيف مرة واحدة.',
+  'seo.task.unzip.open-7z-file.faq.1.0': 'هل يفتح ملفات 7z المشفّرة؟',
+  'seo.task.unzip.open-7z-file.faq.1.1': 'ليس بعد. يُعلِم Slop Unzip عندما يكون لملف 7z كلمة مرور.',
+  'seo.task.unzip.open-7z-file.faq.2.0': 'هل يُرفع أي شيء؟',
+  'seo.task.unzip.open-7z-file.faq.2.1': 'لا. يُقرأ الأرشيف على جهازك ولا يُرسل شيء إلى أي مكان.',
+  'seo.task.unzip.make-zip-file.crumb': 'إنشاء ملف ZIP',
+  'seo.task.unzip.make-zip-file.title': 'إنشاء ملف ZIP على الإنترنت مجانًا: ضغط الملفات والمجلدات',
+  'seo.task.unzip.make-zip-file.description': 'أنشئ ملف ZIP من ملفات ومجلدات في متصفحك: أفلِتها، واحتفظ بالمجلدات، واختر الضغط، ونزّل ملف ZIP واحدًا. لا يُرفع أي شيء.',
+  'seo.task.unzip.make-zip-file.h1': 'إنشاء ملف ZIP من ملفات ومجلدات',
+  'seo.task.unzip.make-zip-file.lead': 'يجمع ZIP ملفات كثيرة في ملف واحد، للبريد أو الدردشة أو النسخ الاحتياطي. أفلِت ملفات أو مجلدات كاملة على Slop Unzip، فيضغطها في ملف ZIP واحد على جهازك مع الاحتفاظ بالمجلدات كما كانت.',
+  'seo.task.unzip.make-zip-file.cta': 'إنشاء ZIP',
+  'seo.task.unzip.make-zip-file.steps.0': 'افتح Slop Unzip وأفلِت ملفات أو مجلدات في الصفحة، أو اختر ZIP جديد من ملفات.',
+  'seo.task.unzip.make-zip-file.steps.1': 'راجع القائمة وأزل ما لا تريده (تراجع يعيده).',
+  'seo.task.unzip.make-zip-file.steps.2': 'سمِّ ملف ZIP واختر الضغط من اليمين.',
+  'seo.task.unzip.make-zip-file.steps.3': 'اضغط إنشاء ZIP لتنزيله، أو احفظه في Slop Drive.',
+  'seo.task.unzip.make-zip-file.faq.0.0': 'هل تُضغط الصور مرة أخرى؟',
+  'seo.task.unzip.make-zip-file.faq.0.1': 'لا. الصور والفيديوهات والأرشيفات الأخرى مضغوطة أصلًا، لذلك تُخزَّن كما هي افتراضيًا، ولا يُضغط إلا ما يصبح أصغر.',
+  'seo.task.unzip.make-zip-file.faq.1.0': 'هل هناك حد للحجم؟',
+  'seo.task.unzip.make-zip-file.faq.1.1': 'فقط ذاكرة جهازك وقرصه. الملفات التي تتجاوز 4 GB وملفات ZIP التي تحتوي على أكثر من 65 535 ملفًا تحصل على سجلات ZIP64 تفتحها الأنظمة الحديثة.',
+  'seo.task.unzip.make-zip-file.faq.2.0': 'هل تُرفع ملفاتي؟',
+  'seo.task.unzip.make-zip-file.faq.2.1': 'لا. يُنشأ ملف ZIP في متصفحك، ولا تغادر الملفات جهازك أبدًا.',
 });

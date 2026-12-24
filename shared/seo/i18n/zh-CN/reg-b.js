@@ -31,12 +31,12 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.reg.checksum.features.0': 'SHA-256、SHA-384、SHA-512 和 SHA-1',
   'seo.reg.checksum.features.1': '将文件与已发布的哈希值比对',
   'seo.reg.checksum.features.2': '在这台设备上读取文件',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.0': 'ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.title': '压缩包解压工具：ZIP、RAR、7z 和 TAR',
+  'seo.reg.unzip.tagline': '打开 ZIP、RAR、7z 和 TAR 文件并解压。不会上传任何内容。',
+  'seo.reg.unzip.features.0': 'ZIP（ZIP64、密码和 AES）、RAR 4 和 5、7z、TAR、GZ、BZ2、XZ、CAB 和 ISO',
+  'seo.reg.unzip.features.1': '浏览文件夹树；预览图片、文本、声音、视频和 PDF',
+  'seo.reg.unzip.features.2': '解压一个文件、已勾选的文件或全部文件到文件夹或 Slop Drive',
+  'seo.reg.unzip.features.3': '用拖入的文件和文件夹制作新的 ZIP',
   'seo.reg.diff.title': 'Slop Compare：比较两段文本、文件、PDF 或图片',
   'seo.reg.diff.tagline': '比较两段文本、文件、PDF 或图片，查看每一处变化。不上传任何内容。',
   'seo.reg.diff.features.0': '文本和代码并排或统一显示，逐词对比',

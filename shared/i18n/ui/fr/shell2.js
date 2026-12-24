@@ -36,7 +36,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.appdesc.hex': 'Un éditeur hexadécimal : affichez et modifiez n’importe quel fichier octet par octet, avec recherche, décalages et pagination des gros fichiers.',
   'ui.appdesc.eml': 'Prévisualisez les fichiers e-mail (.eml), imprimez-les ou enregistrez-les en PDF. Les images distantes sont bloquées.',
   'ui.appdesc.checksum': 'Calculez les empreintes SHA-256, SHA-1, SHA-384 ou SHA-512 de n’importe quel fichier de cet appareil, et vérifiez un fichier par rapport à une empreinte publiée.',
-  'ui.appdesc.unzip': 'Open ZIP, RAR, 7z, TAR and GZ archives on this device, look inside, preview files and extract one, a few or all of them, or pack files into a new ZIP.',   // English until translated (Slop Unzip)
+  'ui.appdesc.unzip': 'Ouvrez les archives ZIP, RAR, 7z, TAR et GZ sur cet appareil, regardez dedans, prévisualisez les fichiers et extrayez-en un, quelques-uns ou tous, ou compressez des fichiers dans un nouveau ZIP.',
   'ui.appdesc.diff': 'Comparez deux textes, fichiers de code, JSON, CSV, PDF ou images, voyez chaque modification mot à mot, puis téléchargez un rapport ou un .patch.',
   'ui.appdesc.nodes': 'Une calculatrice à nœuds : chaque nœud est un nom et une formule, un nom utilisé dans une autre formule est un fil, et une modification met à jour chaque nœud en aval. Unités, devises et dates comme dans Slopculator.',
   'ui.appdesc.signature': 'Créez une signature d’e-mail avec votre nom, votre fonction, votre entreprise, vos coordonnées, votre logo et vos liens sociaux, puis copiez-la dans Gmail, Outlook ou Apple Mail.',

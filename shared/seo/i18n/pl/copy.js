@@ -74,8 +74,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.app.eml.description': 'Otwieraj pliki .eml i skrzynki .mbox w przeglądarce. Czytaj, przeszukuj i drukuj je, łącz wiele w jeden PDF albo eksportuj tekst i CSV. Nic nie jest przesyłane.',
   'seo.app.checksum.title': 'Checksum: darmowy sprawdzacz skrótu SHA-256 online | Slopographic',
   'seo.app.checksum.description': 'Oblicz SHA-256, SHA-384, SHA-512 lub SHA-1 dla dowolnego pliku w przeglądarce i porównaj go z opublikowanym skrótem. Nic nie jest przesyłane.',
-  'seo.app.unzip.title': 'Slop Unzip: open ZIP, RAR and 7z files in your browser | Slopographic',   // English until translated (Slop Unzip)
-  'seo.app.unzip.description': 'Open ZIP, RAR, 7z, TAR and GZ archives in your browser, look inside, preview files and extract one or all. Make ZIP files too. Nothing is uploaded.',   // English until translated (Slop Unzip)
+  'seo.app.unzip.title': 'Slop Unzip: otwórz pliki ZIP, RAR i 7z w przeglądarce | Slopographic',
+  'seo.app.unzip.description': 'Otwieraj archiwa ZIP, RAR, 7z, TAR i GZ w przeglądarce, zaglądaj do środka, podglądaj pliki i wypakuj jeden lub wszystkie. Twórz też pliki ZIP. Nic nie jest wysyłane.',
   'seo.app.diff.title': 'Slop Compare: porównaj dwa teksty, pliki, PDF-y lub obrazy | Slopographic',
   'seo.app.diff.description': 'Porównuj dwa teksty, pliki kodu, JSON, CSV, PDF-y lub obrazy w przeglądarce: każda zmiana słowo po słowie, raport i plik .patch. Nic nie jest przesyłane.',
   'seo.app.nodes.title': 'Slopnodes: kalkulator węzłów z formułami | Slopographic',

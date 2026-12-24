@@ -31,12 +31,12 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.checksum.features.0': 'SHA-256、SHA-384、SHA-512 與 SHA-1',
   'seo.reg.checksum.features.1': '與公布的雜湊值核對檔案',
   'seo.reg.checksum.features.2': '在此裝置上讀取檔案',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.0': 'ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',   // English until translated (Slop Unzip)
-  'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',   // English until translated (Slop Unzip)
+  'seo.reg.unzip.title': '壓縮檔解壓縮工具：ZIP、RAR、7z 與 TAR',
+  'seo.reg.unzip.tagline': '開啟 ZIP、RAR、7z 與 TAR 檔案並解壓縮。不會上傳任何內容。',
+  'seo.reg.unzip.features.0': 'ZIP（ZIP64、密碼與 AES）、RAR 4 與 5、7z、TAR、GZ、BZ2、XZ、CAB 與 ISO',
+  'seo.reg.unzip.features.1': '瀏覽資料夾樹；預覽圖片、文字、聲音、影片與 PDF',
+  'seo.reg.unzip.features.2': '將一個檔案、已勾選的檔案或全部解壓縮到資料夾或 Slop Drive',
+  'seo.reg.unzip.features.3': '用拖入的檔案與資料夾建立新的 ZIP',
   'seo.reg.diff.title': 'Slop Compare：比對兩段文字、檔案、PDF 或圖片',
   'seo.reg.diff.tagline': '比較兩段文字、檔案、PDF 或圖片，查看每一項變更。不會上傳任何內容。',
   'seo.reg.diff.features.0': '文字與程式碼以並排或統一方式呈現，逐字比對',
