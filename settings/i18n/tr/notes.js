@@ -30,6 +30,9 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'settings.rates.same_pair': 'İki farklı para birimi seçin.',
   'settings.rates.saved': '{pair} {rate} kuru {date} için kaydedildi.',
   'settings.rates.unreadable': 'Döviz kurları bu tarayıcıda okunamadı.',
+  'settings.rates.source_manual': 'Sizin girdiğiniz',
+  'settings.rates.source_ecb': 'ECB',
+  'settings.rates.ecb_ref': '{date} tarihli ECB referans kuru',
 
   'settings.updates.release': 'Bu tarayıcıda {version} sürümü var.',
   'settings.updates.no_copy': 'Henüz çevrimdışı kopya yok: sayfalar ağdan yüklenir.',

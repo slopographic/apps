@@ -30,6 +30,9 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'settings.rates.same_pair': 'Виберіть дві різні валюти.',
   'settings.rates.saved': 'Збережено {pair} {rate} на {date}.',
   'settings.rates.unreadable': 'Курси валют не вдалося прочитати в цьому браузері.',
+  'settings.rates.source_manual': 'Введено вами',
+  'settings.rates.source_ecb': 'ЄЦБ',
+  'settings.rates.ecb_ref': 'Довідковий курс ЄЦБ на {date}',
 
   'settings.updates.release': 'Цей браузер має випуск {version}.',
   'settings.updates.no_copy': 'Автономної копії ще немає: сторінки завантажуються з мережі.',

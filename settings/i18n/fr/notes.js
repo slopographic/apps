@@ -29,6 +29,9 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'settings.rates.same_pair': 'Choisissez deux devises différentes.',
   'settings.rates.saved': '{pair} {rate} enregistré pour le {date}.',
   'settings.rates.unreadable': 'Les taux de change n’ont pas pu être lus dans ce navigateur.',
+  'settings.rates.source_manual': 'Saisi par vous',
+  'settings.rates.source_ecb': 'BCE',
+  'settings.rates.ecb_ref': 'Taux de référence de la BCE du {date}',
 
   'settings.updates.release': 'Ce navigateur a la version {version}.',
   'settings.updates.no_copy': 'Aucune copie hors ligne pour l’instant : les pages se chargent depuis le réseau.',
