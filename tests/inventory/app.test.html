@@ -217,6 +217,35 @@
       $('pCancel').click();
       await waitFor(() => !rowEls().some((r) => r.classList.contains('is-selected')));
     });
+    it('opening a product over a new one being typed asks first: Keep editing keeps it, Discard opens the product', async () => {
+      // Covers: inventory/js/ui/product-form.js, inventory/js/ui/products.js
+      const rowEls = () => [...$('pRows').querySelectorAll('.sl-row')];
+      const dlg = () => doc().querySelector('.sui-back:not(.sui-out) .sui-dlg');
+      const press = (label) => [...dlg().querySelectorAll('.sui-foot button')].find((b) => b.textContent === label).click();
+      const state = () => `dialog: ${dlg() ? dlg().textContent : 'none'}; fields: ${formInputs().map((i) => i.value).join('|')}; title: ${$('pFormTitle').textContent}`;
+      const until = (what, pred) => waitFor(pred, { timeout: 5000 }).catch(() => { throw new Error(`${what}: ${state()}`); });
+      $('pAdd').click();
+      await until('form open', () => formOpen() && doc().activeElement === formInputs()[0]);   // focused once it is filled
+      const [sku, , name] = formInputs();
+      sku.value = 'HALF-TYPED'; sku.dispatchEvent(new (win().Event)('input', { bubbles: true }));
+      expect(win().SlopGuard.hasUnsaved()).toBe(true);
+      const other = rowEls()[0].querySelector('.sl-title').textContent;
+      rowEls()[0].dispatchEvent(new (win().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true }));
+      await until('asked on a row', () => dlg() && dlg().textContent.includes('Discard your changes?'));
+      press('Keep editing');
+      await until('kept', () => !dlg());
+      expect(formInputs()[0].value).toBe('HALF-TYPED');
+      $('pAdd').click();
+      await until('asked on Add', () => dlg());
+      press('Discard');
+      await until('discarded', () => !dlg() && formInputs()[0].value === '');
+      expect(win().SlopGuard.hasUnsaved()).toBe(false);
+      rowEls()[0].dispatchEvent(new (win().KeyboardEvent)('keydown', { key: 'Enter', bubbles: true }));
+      await until('product opened', () => formInputs()[2].value === other);
+      expect(dlg()).toBe(null);
+      expect(name.isConnected).toBe(true);
+      $('pCancel').click();
+    });
     it('the Price list tab shows every product with its price with tax as a printable sheet; search and CSV', async () => {
       // Covers: inventory/js/ui/prices.js, inventory/js/core/pricelist.js, inventory/index.html, shared/biz/sheet.js, shared/biz/sheet.css
       $('tab-prices').click();
