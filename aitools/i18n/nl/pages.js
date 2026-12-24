@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'aitools.speech.decoding': 'De audio decoderen…',
   'aitools.speech.too_long': 'De audio is langer dan 2 uur.',
   'aitools.speech.too_short': 'De audio is te kort om uit te schrijven.',
+  'aitools.speech.cancel': 'Annuleren',
+  'aitools.speech.cancelled': 'Geannuleerd. Er is niets uitgeschreven.',
   'aitools.speech.progress': '{done} van {total} gelezen',
   'aitools.speech.done': '{n} segmenten, {language}, gelezen met {model}. Controleer de tekst voordat je hem gebruikt.',
   'aitools.speech.done#one': '{n} segment, {language}, gelezen met {model}. Controleer de tekst voordat je hem gebruikt.',

@@ -46,6 +46,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'aitools.speech.decoding': 'Dekodowanie dźwięku…',
   'aitools.speech.too_long': 'Nagranie jest dłuższe niż 2 godziny.',
   'aitools.speech.too_short': 'Nagranie jest za krótkie, aby je transkrybować.',
+  'aitools.speech.cancel': 'Anuluj',
+  'aitools.speech.cancelled': 'Anulowano. Nic nie zostało przetranskrybowane.',
   'aitools.speech.progress': 'Odczytano {done} z {total}',
   'aitools.speech.done': 'Segmentów: {n}, {language}, odczytano modelem {model}. Sprawdź tekst przed użyciem.',
   'aitools.speech.done#one': 'Segment: {n}, {language}, odczytano modelem {model}. Sprawdź tekst przed użyciem.',

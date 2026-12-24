@@ -40,6 +40,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'aitools.speech.decoding': '音声をデコードしています…',
   'aitools.speech.too_long': '音声が 2 時間を超えています。',
   'aitools.speech.too_short': '音声が短すぎて文字起こしできません。',
+  'aitools.speech.cancel': 'キャンセル',
+  'aitools.speech.cancelled': 'キャンセルしました。文字起こしは行われていません。',
   'aitools.speech.progress': '{total} 件中 {done} 件を読み取りました',
   'aitools.speech.done': '{n} セグメント、{language}、{model} で読み取りました。使用する前にテキストを確認してください。',
   'aitools.speech.none': 'このファイルには音声が見つかりませんでした。',

@@ -34,6 +34,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ai.chat.from_drive': 'من Slop Drive…',
   'ai.chat.text_only': '{name}: الملفات النصية فقط يمكن إرفاقها حاليًا',
   'ai.chat.first_part': 'أول 24 ألف حرف',
+  'ai.chat.first_chars': 'أول {n} حرفًا',
+  'ai.chat.too_long': 'هذا أكبر مما يستطيع النموذج قراءته دفعة واحدة. أرفق ملفًا أقصر، أو ابدأ محادثة جديدة.',
   'ai.chat.remove_att': 'إزالة {name}',
   'ai.chat.load_first': 'حمّل نموذجًا أولًا',
   'ai.chat.allow': 'السماح',
