@@ -119,6 +119,7 @@
     }
     let tk = tg.row.track;
     if (tk.kind !== 'video') tk = M.videoTracks(SE.doc).slice(-1)[0];
+    if (tk.lock) { SlopUI.toast(U.t('slopedit.tl.that_track_is_locked')); return; }
     const start = TL.snapT(tg.t);
     const made = { title: U.t('slopedit.tl.add_title'), graphic: U.t('slopedit.tl.add_graphic') }[fx.kind] || U.t('slopedit.tl.add_colour_matte');
     const dur = fx.kind === 'title' ? 4 : fx.kind === 'graphic' ? 3 : 5;
@@ -133,6 +134,7 @@
   TL.dropFiles = async function (files, tg) {
     const metas = await SE.media.importFiles(files);
     if (!metas.length || !tg.row) return metas;
+    if (tg.row.track.lock) { SlopUI.toast(U.t('slopedit.tl.that_track_is_locked')); return metas; }   // in the bin, not placed
     let t = TL.snapT(tg.t);
     SE.change(U.t('slopedit.tl.add_clip'), (p) => {
       let ids = [];
