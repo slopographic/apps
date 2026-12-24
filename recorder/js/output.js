@@ -21,13 +21,15 @@
     v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
     v.style.cssText = 'position:fixed;left:-10px;top:-10px;width:2px;height:2px;opacity:0;pointer-events:none';
     document.body.append(v);
+    let cap = null, rec = null;
     try {
       await once(v, 'loadedmetadata');
       v.currentTime = start;
       await once(v, 'seeked');
-      const cap = v.captureStream ? v.captureStream() : v.mozCaptureStream();
+      cap = v.captureStream ? v.captureStream() : v.mozCaptureStream();
       const P = R.plan, mime = P.pickMime((type) => MediaRecorder.isTypeSupported(type), !cap.getVideoTracks().length && !v.videoWidth);
-      const rec = new MediaRecorder(cap, mime ? { mimeType: mime, videoBitsPerSecond: 6e6 } : undefined), parts = [];
+      rec = new MediaRecorder(cap, mime ? { mimeType: mime, videoBitsPerSecond: 6e6 } : undefined);
+      const parts = [];
       rec.ondataavailable = (e) => { if (e.data && e.data.size) parts.push(e.data); };
       const stopped = new Promise((res) => { rec.onstop = res; });
       await v.play();
@@ -50,7 +52,12 @@
       const bytes = new Uint8Array(await out.arrayBuffer());
       const ms = R.webm.measure(bytes) || (end - start) * 1000;
       return new Blob([R.webm.setDuration(bytes, ms)], { type: out.type });
-    } finally { v.remove(); URL.revokeObjectURL(url); }
+    } finally {
+      v.pause();   // also when cancelled: the recorder and the stream stop with the player
+      if (rec && rec.state !== 'inactive') rec.stop();
+      if (cap) cap.getTracks().forEach((track) => track.stop());
+      v.remove(); URL.revokeObjectURL(url);
+    }
   }
 
   async function viaEngine(rec, format, trim, opts, o) {
