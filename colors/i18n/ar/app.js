@@ -70,4 +70,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'colors.io.saved': 'تم حفظ {name} في Slop Drive',
   'colors.io.ase_binary': 'ملف .ase ثنائي: نزّله أو احفظه في Slop Drive',
   'colors.io.copied': 'تم نسخ اللوحة كـ {name}',
+  'colors.io.opened': 'تم فتح اللوحة {name}',
+  'colors.io.capped': '{name} يحتوي على {n} لونًا: تحتفظ اللوحة بأول {max}',
+  'colors.app.pal_cleared': 'تم مسح اللوحة',
+  'colors.app.pal_replaced': 'اللوحة الآن هي {name}',
 });

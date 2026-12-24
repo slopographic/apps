@@ -70,5 +70,9 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'colors.io.empty': 'Die Palette ist leer: Zuerst Farben hinzufügen',
   'colors.io.saved': '{name} in Slop Drive gespeichert',
   'colors.io.ase_binary': 'Eine .ase-Datei ist binär: Herunterladen oder in Slop Drive speichern',
-  'colors.io.copied': 'Palette als {name} kopiert'
+  'colors.io.copied': 'Palette als {name} kopiert',
+  'colors.io.opened': 'Palette {name} geöffnet',
+  'colors.io.capped': '{name} hat {n} Farben: Die Palette behält die ersten {max}',
+  'colors.app.pal_cleared': 'Palette geleert',
+  'colors.app.pal_replaced': 'Die Palette ist jetzt {name}',
 });

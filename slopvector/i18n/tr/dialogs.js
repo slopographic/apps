@@ -77,4 +77,5 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'vector.config.open_title': "Belge aç",
   'vector.config.replace': "Açık belge “{name}” ile değiştirilsin mi?",
   'vector.config.kept': "açık belge korundu",
+  'vector.dlg.replace_unsaved': 'Açık belgede kaydedilmemiş değişiklikler var. Yine de değiştirilsin mi?',
 });

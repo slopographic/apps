@@ -71,4 +71,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'colors.io.saved': '{name} Slop Drive’a kaydedildi',
   'colors.io.ase_binary': 'Bir .ase dosyası ikili biçimdedir: indirin ya da Slop Drive’a kaydedin',
   'colors.io.copied': 'Palet {name} olarak kopyalandı',
+  'colors.io.opened': '{name} paleti açıldı',
+  'colors.io.capped': '{name} {n} renge sahip: palet ilk {max} rengi tutar',
+  'colors.app.pal_cleared': 'Palet temizlendi',
+  'colors.app.pal_replaced': 'Palet artık {name}',
 });

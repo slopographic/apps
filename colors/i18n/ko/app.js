@@ -71,4 +71,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'colors.io.saved': '{name}을(를) Slop Drive에 저장했습니다',
   'colors.io.ase_binary': '.ase 파일은 이진 파일입니다. 다운로드하거나 Slop Drive에 저장하세요',
   'colors.io.copied': '팔레트를 {name} 형식으로 복사했습니다',
+  'colors.io.opened': '팔레트 {name}을(를) 열었습니다',
+  'colors.io.capped': '{name}에는 색이 {n}개 있습니다. 팔레트에는 처음 {max}개만 남깁니다',
+  'colors.app.pal_cleared': '팔레트를 비웠습니다',
+  'colors.app.pal_replaced': '팔레트가 이제 {name}입니다',
 });

@@ -71,4 +71,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'colors.io.saved': 'Сохранено в Slop Drive: {name}',
   'colors.io.ase_binary': 'Файл .ase двоичный: скачайте его или сохраните в Slop Drive',
   'colors.io.copied': 'Палитра скопирована как {name}',
+  'colors.io.opened': 'Открыта палитра {name}',
+  'colors.io.capped': 'В {name} {n} цветов: в палитре останутся первые {max}',
+  'colors.app.pal_cleared': 'Палитра очищена',
+  'colors.app.pal_replaced': 'Теперь палитра — {name}',
 });

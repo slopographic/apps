@@ -71,4 +71,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'colors.io.saved': '已将 {name} 保存到 Slop Drive',
   'colors.io.ase_binary': '.ase 文件为二进制格式：请下载或保存到 Slop Drive',
   'colors.io.copied': '已将调色板复制为 {name}',
+  'colors.io.opened': '已打开调色板 {name}',
+  'colors.io.capped': '{name} 有 {n} 个颜色：调色板保留前 {max} 个',
+  'colors.app.pal_cleared': '已清除调色板',
+  'colors.app.pal_replaced': '调色板现在是 {name}',
 });
