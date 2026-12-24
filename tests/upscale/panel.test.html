@@ -108,6 +108,16 @@
       expect(run(W)).toBeTruthy();
     }, { timeout: 90000 });
 
+    it('a file that cannot be opened is reported in the page\'s language', async () => {
+      const W = await open(1280);
+      W.SlopI18n.set('sv');
+      await waitFor(() => W.SlopUpscale.t('upscale.run.open_failed') === 'kunde inte öppnas', { timeout: 8000 });
+      try {
+        const sum = await W.SlopIntake.take([new W.File([new Uint8Array([1, 2, 3])], 'trasig.png', { type: 'image/png' })], { to: 'upscale' });
+        expect(sum.skipped.map((x) => x.reason)).toEqual(['trasig.png kunde inte öppnas']);
+      } finally { W.SlopI18n.set('en'); }
+    }, { timeout: 30000 });
+
     it('a video result shown on screen gets one object URL, revoked when another file shows or the list empties', async () => {
       const W = await open(1280), S = W.SlopUpscale.app.S, made = [], gone = [];
       await W.SlopUpscale.controller.open(await picture(W, 'p.png', 20, 20, '#c33'));

@@ -269,7 +269,7 @@
     g.SlopIntake.register({
       id: 'upscale', limit: 50, notice: WD.firstUse(MD.get(QUALITY_ID).bytes), driveAccept: ['image/*', 'video/*'],
       accept: { types: ['image/*', 'video/*'], exts: ['.jpg', '.jpeg', '.png', '.webp', '.avif', '.gif', '.mp4', '.m4v', '.mov', '.webm'], noun: 'upscale.drop.noun' },
-      process: async (file, ctx) => { if (!(await open(file, { drive: ctx.drive ? ctx.drive.id : null }))) throw new Error('could not be opened'); return file.name; },
+      process: async (file, ctx) => { if (!(await open(file, { drive: ctx.drive ? ctx.drive.id : null }))) throw new Error(t('upscale.run.open_failed')); return file.name; },
     });
   }
 

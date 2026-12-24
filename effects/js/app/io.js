@@ -29,7 +29,7 @@
     async function read(f, ctx) {
       if (/json/.test(f.type || '') || /\.json$/i.test(f.name || '')) return openProjectFile(f, ctx.drive ? ctx.drive.id : '');
       const kind = kindFor(f.type, f.name);
-      if (!kind) throw new Error('is not an image or video');
+      if (!kind) throw new Error(T('effects.io.not_media_reason'));
       if (ctx.mode === 'relink') {
         const entry = await M().add({ id: ctx.data.mediaId, name: f.name, size: f.size, kind }, f);
         S.edit(T('effects.undo.relink'), (d) => ns.layers.addMedia(d, M().info(entry)));
@@ -121,10 +121,11 @@
 
     /** A project file (from Slop Drive: driveId, so Save writes back to it). Throws the reason when it cannot be opened. */
     async function openProjectFile(f, driveId) {
-      const parsed = P().fromFile(await f.text());
+      let parsed;
+      try { parsed = P().fromFile(await f.text()); } catch (e) { throw new Error(T('effects.io.open_reason', { why: T('effects.io.not_project') })); }
       const check = g.SlopConfig ? P().checkConfig(g.SlopConfig, parsed.data) : { ok: true, errors: [] };
-      if (!check.ok) throw new Error(`cannot be opened: ${check.errors[0] ? check.errors[0].path + ' ' + check.errors[0].message : 'the file is not valid'}`);
-      if (!openRows(parsed.data, T('effects.undo.open', { name: parsed.name }), { name: parsed.name, driveId })) throw new Error('cannot be opened');
+      if (!check.ok) throw new Error(T('effects.io.open_reason', { why: check.errors[0] ? check.errors[0].path + ' ' + check.errors[0].message : T('effects.io.invalid') }));
+      if (!openRows(parsed.data, T('effects.undo.open', { name: parsed.name }), { name: parsed.name, driveId })) throw new Error(T('effects.io.open_reason_plain'));
       return f.name;
     }
     const openDrive = () => g.SlopIntake.fromDrive({ to: 'effects', accept: ['application/json'], title: T('effects.io.open_title') });

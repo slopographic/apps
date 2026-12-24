@@ -41,6 +41,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'upscale.run.empty': 'Inget uppskalat än. Resultat och förlopp visas här.',
   'upscale.run.ready': 'Välj 2× eller 4× och sedan Skala upp.',
   'upscale.run.not_media': 'Det är varken en bild eller en video',
+  'upscale.run.open_failed': 'kunde inte öppnas',
   'upscale.run.wait': 'Vänta tills körningen är klar, eller avbryt den',
   'upscale.run.starting': 'Startar {model}…',
   'upscale.run.starting_video': 'Startar {model} för video…',
