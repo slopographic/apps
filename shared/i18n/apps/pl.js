@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.qr.title': 'Generator kodów QR', 'seo.reg.qr.tagline': 'Kody QR do linków, Wi-Fi, kontaktów i nie tylko. Nic nie jest przesyłane.', 'seo.mq.qr': 'Generator kodów QR',
   'seo.reg.colors.title': 'Pipeta kolorów, generator palet i sprawdzacz kontrastu', 'seo.reg.colors.tagline': 'Pobieraj kolory ze zdjęć, twórz palety i sprawdzaj kontrast. Nic nie jest przesyłane.', 'seo.mq.colors': 'Pipeta kolorów',
   'seo.reg.fontcreator.title': 'Kreator czcionek', 'seo.reg.fontcreator.tagline': 'Zrób własną czcionkę: narysuj ją, obrysuj swoje pismo odręczne lub edytuj czcionkę. Nic nie jest przesyłane.', 'seo.mq.fontcreator': 'Kreator czcionek',
+  'seo.reg.trace.title': 'Konwerter obrazu na SVG', 'seo.reg.trace.tagline': 'Zamieniaj logo, skany i ikony w czysty SVG. Nic nie jest wysyłane.', 'seo.mq.trace': 'Konwerter obrazu na SVG',
   'seo.reg.workflows.title': 'Przepływy wsadowe między aplikacjami', 'seo.reg.workflows.tagline': 'Połącz aplikacje w jeden przepływ dla partii plików. Nic nie jest przesyłane.', 'seo.mq.workflows': 'Przepływy wsadowe między aplikacjami',
   'seo.reg.convert.title': 'Konwerter plików', 'seo.reg.convert.tagline': 'Obrazy, PDF-y, dane i tekst, konwertowane na Twoim urządzeniu.', 'seo.mq.convert': 'Konwerter plików',
   'seo.reg.calculator.title': 'Kalkulator z taśmą papierową', 'seo.reg.calculator.tagline': 'Kalkulator z taśmą papierową, jednostkami, walutami, datami i godzinami. Nic nie jest przesyłane.', 'seo.mq.calculator': 'Kalkulator z taśmą papierową',

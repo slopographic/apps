@@ -52,6 +52,7 @@
     ['qr', 'QR-koder', 'QR-koder för länkar, wifi, kontakter och mer.'],
     ['colors', 'Färger', 'Plocka färger, skapa paletter och kontrollera kontrast.'],
     ['fontcreator', 'Typsnittsverktyg', 'Skapa ett eget typsnitt: rita, spåra din handstil eller redigera ett typsnitt.'],
+    ['trace', 'Bild till SVG', 'Gör logotyper, skanningar och ikoner till ren SVG.'],
     ['scan', 'Dokumentskanner', 'Foton av sidor till en ren PDF: kanterna hittas, skuggorna försvinner.'],
     ['workflows', 'Arbetsflöden', 'Koppla ihop appar till ett arbetsflöde för många filer.'],
     ['convert', 'Filkonverterare', 'Bilder, PDF:er, data och text, konverterade på din enhet.'],

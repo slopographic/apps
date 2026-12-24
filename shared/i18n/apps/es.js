@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.reg.qr.title': 'Generador de códigos QR', 'seo.reg.qr.tagline': 'Códigos QR para enlaces, Wi-Fi, contactos y más. No se sube nada.', 'seo.mq.qr': 'Generador de códigos QR',
   'seo.reg.colors.title': 'Cuentagotas, generador de paletas y comprobador de contraste', 'seo.reg.colors.tagline': 'Toma colores de imágenes, crea paletas y comprueba el contraste. No se sube nada.', 'seo.mq.colors': 'Cuentagotas',
   'seo.reg.fontcreator.title': 'Creador de fuentes', 'seo.reg.fontcreator.tagline': 'Crea tu propia fuente: dibújala, calca tu letra o edita una fuente. No se sube nada.', 'seo.mq.fontcreator': 'Creador de fuentes',
+  'seo.reg.trace.title': 'Convertidor de imagen a SVG', 'seo.reg.trace.tagline': 'Convierte logotipos, escaneos e iconos en SVG limpio. No se sube nada.', 'seo.mq.trace': 'Convertidor de imagen a SVG',
   'seo.reg.workflows.title': 'Flujos de trabajo por lotes entre apps', 'seo.reg.workflows.tagline': 'Encadena apps en un flujo de trabajo para un lote de archivos. No se sube nada.', 'seo.mq.workflows': 'Flujos de trabajo por lotes entre apps',
   'seo.reg.convert.title': 'Convertidor de archivos', 'seo.reg.convert.tagline': 'Imágenes, PDF, datos y texto, convertidos en tu dispositivo.', 'seo.mq.convert': 'Convertidor de archivos',
   'seo.reg.calculator.title': 'Calculadora con cinta de papel', 'seo.reg.calculator.tagline': 'Una calculadora con cinta de papel, unidades, moneda, fechas y horas. No se sube nada.', 'seo.mq.calculator': 'Calculadora con cinta de papel',

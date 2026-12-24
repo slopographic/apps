@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -88,6 +85,13 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.fontcreator.features.2': 'Trace handwriting from a printable sheet or a photo; draw from SVG',
   'seo.reg.fontcreator.features.3': 'Open TTF, OTF, WOFF and WOFF2 to edit; kerning pairs; type test',
   'seo.reg.fontcreator.features.4': 'Export TTF, OTF, WOFF2 and WOFF with a CSS @font-face rule',
+  'seo.reg.trace.title': 'Image to SVG converter',
+  'seo.reg.trace.tagline': 'Turn logos, scans and icons into clean SVG. Nothing uploaded.',
+  'seo.reg.trace.features.0': 'Black and white with a threshold, or colour with one layer per colour',
+  'seo.reg.trace.features.1': 'Smooth curves and crisp corners: detail, smoothing, corners and speckle removal',
+  'seo.reg.trace.features.2': 'Presets for logos, line art, icons and photos; leave out any colour',
+  'seo.reg.trace.features.3': 'The original and the trace side by side, zoomed together',
+  'seo.reg.trace.features.4': 'Download the SVG, copy it, or open it in SlopVector',
   'seo.reg.workflows.title': 'Batch workflows across apps',
   'seo.reg.workflows.tagline': 'Chain apps into one workflow for a batch of files. Nothing uploaded.',
   'seo.reg.workflows.features.0': 'Remove background, watermark, resize, upscale and clean in one run',
