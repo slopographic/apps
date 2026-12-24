@@ -54,6 +54,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.dlg.reset_form_plain': 'Bu form sıfırlansın mı? Düzenlemeleriniz kaybolur.',
   'ui.undo.nothing': 'Geri alınacak bir şey yok.',
   'ui.undo.failed': 'Bu işlem geri alınamadı.',
+  'ui.undo.nothing_redo': 'Yinelenecek bir şey yok.',
+  'ui.undo.redo_failed': 'Bu işlem yinelenemedi.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Panel',
   'ui.frame.list': 'Liste',
@@ -185,6 +187,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.intake.refused': '{label} ({n} reddedilecek)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Şurada açıldı: {app}',
+  'ui.outtake.blocked': 'Tarayıcı yeni sekmeyi kapalı tuttu. Dosya Slop Drive içinde.',
+  'ui.outtake.open': '{app} uygulamasını aç',
   'ui.outtake.open_in': 'Şurada aç: {app}',
   'ui.outtake.open_in_dots': 'Şurada aç…',
   'ui.outtake.save_drive': 'Slop Drive’a kaydet…',
@@ -211,6 +215,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.tabs.new_tip': 'Yeni belge (Ctrl+T)',
   'ui.tabs.all': 'Tüm açık belgeler',
   'ui.tabs.close_tip': 'Kapat (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Yeni belge ({key})',
+  'ui.tabs.close_tip_key': 'Kapat ({key})',
   'ui.tabs.orig_name': 'Özgün ad: {name}',
   'ui.tabs.unsaved': 'kaydedilmemiş değişiklikler',
   'ui.tabs.doc_name': 'Belge adı',

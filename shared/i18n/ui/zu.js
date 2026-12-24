@@ -54,6 +54,8 @@ window.SlopI18n && window.SlopI18n.add('zu', {
   'ui.dlg.reset_form_plain': 'Setha kabusha leli fomu? Izinguquko zakho zizolahleka.',
   'ui.undo.nothing': 'Akukho okungahlehliswa.',
   'ui.undo.failed': 'Akukwazekanga ukuhlehlisa lokho.',
+  'ui.undo.nothing_redo': 'Akukho okuzokwenziwa futhi.',
+  'ui.undo.redo_failed': 'Akukwazekanga ukwenza lokho futhi.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Iphaneli',
   'ui.frame.list': 'Uhlu',
@@ -185,6 +187,8 @@ window.SlopI18n && window.SlopI18n.add('zu', {
   'ui.intake.refused': '{label} (okungu-{n} kuzonqatshwa)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Kuvulwe ku-{app}',
+  'ui.outtake.blocked': 'Isiphequluli sigcine ithebhu entsha ivaliwe. Ifayela lisesi-Slop Drive.',
+  'ui.outtake.open': 'Vula i-{app}',
   'ui.outtake.open_in': 'Vula ku-{app}',
   'ui.outtake.open_in_dots': 'Vula ku…',
   'ui.outtake.save_drive': 'Londoloza ku-Slop Drive…',
@@ -211,6 +215,8 @@ window.SlopI18n && window.SlopI18n.add('zu', {
   'ui.tabs.new_tip': 'Idokhumenti entsha (Ctrl+T)',
   'ui.tabs.all': 'Wonke amadokhumenti avuliwe',
   'ui.tabs.close_tip': 'Vala (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Idokhumenti entsha ({key})',
+  'ui.tabs.close_tip_key': 'Vala ({key})',
   'ui.tabs.orig_name': 'Igama langempela: {name}',
   'ui.tabs.unsaved': 'izinguquko ezingalondoloziwe',
   'ui.tabs.doc_name': 'Igama ledokhumenti',

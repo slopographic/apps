@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('ha', {
   'ui.dlg.reset_form_plain': 'A sake saita wannan fom? Gyaran da ka yi zai ɓace.',
   'ui.undo.nothing': 'Babu abin da za a warware.',
   'ui.undo.failed': 'An kasa warware wannan.',
+  'ui.undo.nothing_redo': 'Babu abin da za a sake yi.',
+  'ui.undo.redo_failed': 'An kasa sake yin hakan.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Fanel',
   'ui.frame.list': 'Jeri',
@@ -184,6 +186,8 @@ window.SlopI18n && window.SlopI18n.add('ha', {
   'ui.intake.refused': '{label} (za a ƙi {n})',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'An buɗe a {app}',
+  'ui.outtake.blocked': 'Burauza ta ajiye sabon shafin a rufe. Fayil ɗin yana cikin Slop Drive.',
+  'ui.outtake.open': 'Buɗe {app}',
   'ui.outtake.open_in': 'Buɗe a {app}',
   'ui.outtake.open_in_dots': 'Buɗe a…',
   'ui.outtake.save_drive': 'Ajiye a Slop Drive…',
@@ -210,6 +214,8 @@ window.SlopI18n && window.SlopI18n.add('ha', {
   'ui.tabs.new_tip': 'Sabuwar takarda (Ctrl+T)',
   'ui.tabs.all': 'Duk takardun da ke buɗe',
   'ui.tabs.close_tip': 'Rufe (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Sabuwar takarda ({key})',
+  'ui.tabs.close_tip_key': 'Rufe ({key})',
   'ui.tabs.orig_name': 'Ainihin suna: {name}',
   'ui.tabs.unsaved': 'canje-canjen da ba a ajiye ba',
   'ui.tabs.doc_name': 'Sunan takarda',

@@ -28,5 +28,12 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ui.list.count#few': '{n} عناصر',
   'ui.list.count#many': '{n} عنصرًا',
   'ui.list.count': '{n} عنصر',
+  'ui.list.n_picked': '{n} محدد',
+  'ui.list.clear_picks': 'مسح التحديد',
+  'ui.list.pick': 'تحديد',
+  'ui.list.unpick': 'إلغاء التحديد',
+  'ui.list.bulk_label': 'الصفوف المحددة',
+  'ui.list.bulk_done': '{what}: تم لـ {done} من {total}',
+  'ui.list.bulk_part': '{what}: تم لـ {done} من {total}. {why}',
   'ui.list.empty_any': 'لا يوجد شيء هنا بعد.',
 });

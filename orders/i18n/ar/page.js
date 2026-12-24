@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'orders.cmd.samples': 'الطلبات: عينات عشوائية… (خيارات)',
   'orders.cmd.del_samples': 'الطلبات: حذف كل العينات…',
   'orders.cmd.save': 'الطلب: حفظ',
+  'orders.cmd.pdf': 'الطلب: تصدير PDF',
   'orders.cmd.confirm': 'الطلب: تأكيد (من مسودة إلى مؤكد)',
   'orders.cmd.fulfil': 'الطلب: تنفيذ وإخراج المخزون…',
   'orders.cmd.cancel': 'الطلب: إلغاء…',

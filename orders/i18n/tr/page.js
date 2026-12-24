@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'orders.cmd.samples': 'Siparişler: rastgele örnekler… (seçenekler)',
   'orders.cmd.del_samples': 'Siparişler: tüm örnekleri sil…',
   'orders.cmd.save': 'Sipariş: kaydet',
+  'orders.cmd.pdf': 'Sipariş: PDF dışa aktar',
   'orders.cmd.confirm': 'Sipariş: onayla (taslaktan onaylıya)',
   'orders.cmd.fulfil': 'Sipariş: tamamla ve stoktan düş…',
   'orders.cmd.cancel': 'Sipariş: iptal et…',

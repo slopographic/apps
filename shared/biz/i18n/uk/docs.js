@@ -54,6 +54,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'biz.ln.custom': 'Власний рядок (без товару)',
   'biz.ln.new_product': '+ Новий товар…',
   'biz.ln.desc': 'Опис',
+  'biz.ln.removed': 'Рядок видалено',
   'biz.ln.qty': 'Кільк.',
   'biz.ln.unit_price': 'Ціна за одиницю ({currency})',
   'biz.ln.tax': 'Податок %',

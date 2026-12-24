@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'orders.cmd.samples': 'Заказы: случайные примеры… (параметры)',
   'orders.cmd.del_samples': 'Заказы: удалить все примеры…',
   'orders.cmd.save': 'Заказ: сохранить',
+  'orders.cmd.pdf': 'Заказ: экспорт в PDF',
   'orders.cmd.confirm': 'Заказ: подтвердить (из черновика в подтверждённый)',
   'orders.cmd.fulfil': 'Заказ: выполнить и списать со склада…',
   'orders.cmd.cancel': 'Заказ: отменить…',

@@ -54,6 +54,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'biz.ln.custom': 'Linha avulsa (sem produto)',
   'biz.ln.new_product': '+ Novo produto…',
   'biz.ln.desc': 'Descrição',
+  'biz.ln.removed': 'Linha removida',
   'biz.ln.qty': 'Qtd',
   'biz.ln.unit_price': 'Preço unitário ({currency})',
   'biz.ln.tax': 'Imposto %',

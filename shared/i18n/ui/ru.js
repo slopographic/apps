@@ -54,6 +54,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'ui.dlg.reset_form_plain': 'Сбросить форму? Ваши изменения будут потеряны.',
   'ui.undo.nothing': 'Нечего отменять.',
   'ui.undo.failed': 'Не удалось отменить это действие.',
+  'ui.undo.nothing_redo': 'Нечего повторять.',
+  'ui.undo.redo_failed': 'Не удалось повторить действие.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Панель',
   'ui.frame.list': 'Список',
@@ -199,6 +201,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'ui.intake.refused': '{label} (не будет принято: {n})',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Открыто в {app}',
+  'ui.outtake.blocked': 'Браузер не открыл новую вкладку. Файл находится в Slop Drive.',
+  'ui.outtake.open': 'Открыть {app}',
   'ui.outtake.open_in': 'Открыть в {app}',
   'ui.outtake.open_in_dots': 'Открыть в…',
   'ui.outtake.save_drive': 'Сохранить в Slop Drive…',
@@ -225,6 +229,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'ui.tabs.new_tip': 'Новый документ (Ctrl+T)',
   'ui.tabs.all': 'Все открытые документы',
   'ui.tabs.close_tip': 'Закрыть (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Новый документ ({key})',
+  'ui.tabs.close_tip_key': 'Закрыть ({key})',
   'ui.tabs.orig_name': 'Исходное имя: {name}',
   'ui.tabs.unsaved': 'несохранённые изменения',
   'ui.tabs.doc_name': 'Имя документа',

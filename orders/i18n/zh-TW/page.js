@@ -41,6 +41,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'orders.cmd.samples': '訂單：隨機範例…（選項）',
   'orders.cmd.del_samples': '訂單：刪除所有範例…',
   'orders.cmd.save': '訂單：儲存',
+  'orders.cmd.pdf': '訂單：匯出 PDF',
   'orders.cmd.confirm': '訂單：確認（草稿改為已確認）',
   'orders.cmd.fulfil': '訂單：出貨並扣除庫存…',
   'orders.cmd.cancel': '訂單：取消…',

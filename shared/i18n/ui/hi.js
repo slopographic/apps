@@ -52,6 +52,8 @@ window.SlopI18n && window.SlopI18n.add('hi', {
   'ui.dlg.reset_form_plain': 'यह फ़ॉर्म रीसेट करें? आपके बदलाव मिट जाएंगे।',
   'ui.undo.nothing': 'पूर्ववत करने के लिए कुछ नहीं है।',
   'ui.undo.failed': 'इसे पूर्ववत नहीं किया जा सका।',
+  'ui.undo.nothing_redo': 'फिर से करने के लिए कुछ नहीं है।',
+  'ui.undo.redo_failed': 'उसे फिर से नहीं किया जा सका।',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'पैनल',
   'ui.frame.list': 'सूची',
@@ -183,6 +185,8 @@ window.SlopI18n && window.SlopI18n.add('hi', {
   'ui.intake.refused': '{label} ({n} अस्वीकार होंगी)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': '{app} में खोला गया',
+  'ui.outtake.blocked': 'ब्राउज़र ने नया टैब बंद रखा। फ़ाइल Slop Drive में है।',
+  'ui.outtake.open': '{app} खोलें',
   'ui.outtake.open_in': '{app} में खोलें',
   'ui.outtake.open_in_dots': 'इसमें खोलें…',
   'ui.outtake.save_drive': 'Slop Drive में सहेजें…',
@@ -209,6 +213,8 @@ window.SlopI18n && window.SlopI18n.add('hi', {
   'ui.tabs.new_tip': 'नया दस्तावेज़ (Ctrl+T)',
   'ui.tabs.all': 'सभी खुले दस्तावेज़',
   'ui.tabs.close_tip': 'बंद करें (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'नया दस्तावेज़ ({key})',
+  'ui.tabs.close_tip_key': 'बंद करें ({key})',
   'ui.tabs.orig_name': 'मूल नाम: {name}',
   'ui.tabs.unsaved': 'बिना सहेजे बदलाव',
   'ui.tabs.doc_name': 'दस्तावेज़ का नाम',
