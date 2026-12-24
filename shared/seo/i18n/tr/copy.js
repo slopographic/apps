@@ -100,6 +100,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.shrink.description': 'Bir videoyu boyut sınırına sıkıştırın: Discord için 10 MB, e-posta için 25 MB ya da kendi boyutunuz. Ücretsiz, yükleme yok, cihazınızda.',
   'seo.app.audio.title': 'Slop Audio: ücretsiz ses düzenleyici ve MP3 kesici | Slopographic',
   'seo.app.audio.description': 'MP3 ve WAV dosyalarını kesin ve birleştirin, hızı ve perdeyi değiştirin, gürültüyü kaldırın ve zil sesleri hazırlayın, tarayıcınızda. Hiçbir şey yüklenmez.',
+  'seo.app.stems.title': 'Slop Stems: ücretsiz vokal kaldırıcı ve stem ayırıcı | Slopographic',
+  'seo.app.stems.description': 'Karaoke için bir şarkıdan sesi çıkarın, yapay zekâyla vokal, davul, bas ve diğer olarak ayırın ve BPM ile tonaliteyi bulun. Tarayıcınızda, hiçbir şey yüklenmez.',
   'seo.app.serials.title': 'Seri sayacı: fotoğraflardan benzersiz seri sayın | Slopographic',
   'seo.app.serials.description': 'Bir grup fotoğraftan seri numaralarını okuyun, her benzersiz seriyi bir kez sayın ve toplamların tablosunu alın. Tarayıcınızda çalışır; hiçbir şey yüklenmez.',
   'seo.app.qr.title': 'QR SLOP: bağlantılar, Wi-Fi ve kişiler için QR kodları | Slopographic',

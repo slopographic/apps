@@ -53,6 +53,7 @@
     ['recorder', 'Skärminspelning', 'Spela in skärmen, webbkameran eller mikrofonen.'],
     ['shrink', 'Videokomprimering', 'Krymp en video så att den ryms i Discord, e-post eller valfri storleksgräns.'],
     ['audio', 'Ljudredigerare', 'Klipp, sätt ihop och snygga till ljud, och spara som MP3 eller WAV.'],
+    ['stems', 'Sångborttagning', 'Ta bort sången ur en låt, dela upp den i stämmor och hitta BPM och tonart.'],
     ['signature', 'E-postsignatur', 'En e-postsignatur för Gmail, Outlook eller Apple Mail.'],
     ['qr', 'QR-koder', 'QR-koder för länkar, wifi, kontakter och mer.'],
     ['wheel', 'Lyckohjul', 'Snurra ett hjul med namn, gör lag, singla slant eller slå tärning.'],

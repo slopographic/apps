@@ -100,6 +100,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.shrink.description': 'Comprimeer een video naar een groottelimiet: 10 MB voor Discord, 25 MB voor e-mail of je eigen. Gratis, zonder upload, op je apparaat.',
   'seo.app.audio.title': 'Slop Audio: gratis audio-editor en MP3-knipper in je browser | Slopographic',
   'seo.app.audio.description': 'Knip, snijd bij en voeg MP3- en WAV-bestanden samen, voeg fades toe, wijzig snelheid en toonhoogte, verwijder ruis en maak beltonen. Er wordt niets geüpload.',
+  'seo.app.stems.title': 'Slop Stems: gratis zangverwijderaar en stemsplitser | Slopographic',
+  'seo.app.stems.description': 'Haal de zang uit een nummer voor karaoke, splits het met AI in zang, drums, bas en overig, en vind de BPM en toonsoort. In je browser, er wordt niets geüpload.',
   'seo.app.serials.title': 'Serienummerteller: unieke serienummers tellen uit foto’s | Slopographic',
   'seo.app.serials.description': 'Lees serienummers uit een reeks foto’s en tel elk uniek serienummer één keer, met een tabel met totalen. Draait in je browser; er wordt niets geüpload.',
   'seo.app.qr.title': 'QR SLOP: QR-codes voor links, wifi en contacten | Slopographic',

@@ -100,6 +100,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.app.shrink.description': '将视频压缩到大小限制：Discord 用 10 MB，邮件用 25 MB，或自定义。免费，无需上传，在您的设备上完成。',
   'seo.app.audio.title': 'Slop Audio：浏览器中的免费音频编辑器和 MP3 剪切工具 | Slopographic',
   'seo.app.audio.description': '在浏览器中剪切、修剪和拼接 MP3 与 WAV 文件，添加淡入淡出，更改速度和音调，去除噪声并制作铃声。不会上传任何内容。',
+  'seo.app.stems.title': 'Slop Stems：免费人声去除与音轨分离 | Slopographic',
+  'seo.app.stems.description': '为卡拉 OK 去除歌曲人声，用 AI 把它分成人声、鼓、贝斯和其他，并找出 BPM 和调性。在浏览器中完成，不上传任何内容。',
   'seo.app.serials.title': 'Serial counter：从照片中统计唯一序列号 | Slopographic',
   'seo.app.serials.description': '从一批照片中读取序列号，并将每个唯一序列号只计一次，附带汇总表。在浏览器中运行，不上传任何内容。',
   'seo.app.qr.title': 'QR SLOP：链接、Wi-Fi 和联系人的二维码 | Slopographic',

@@ -637,5 +637,14 @@
   "state": "app",
   "snapshot": "page",
   "driven": true
+ },
+ "stems": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
  }
 }

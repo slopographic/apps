@@ -104,6 +104,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.shrink.description': 'Slop Shrink kompresuje wideo do 8, 10, 25 lub 50 MB albo do Twojego rozmiaru, w przeglądarce, w dwóch przebiegach. Bez rejestracji i znaku wodnego.',
   'seo.landing.audio.title': 'Darmowe cięcie MP3 i łączenie dźwięku online, bez wysyłania | Slopographic',
   'seo.landing.audio.description': 'Slop Audio tnie i łączy dźwięk w przeglądarce: wyciszenia, głośność, szybkość i wysokość, korektor, redukcja szumów i dzwonki, zapisywane jako MP3 lub WAV.',
+  'seo.landing.stems.title': 'Darmowy usuwacz wokalu i separator ścieżek z BPM i tonacją | Slop Stems',
+  'seo.landing.stems.description': 'Slop Stems usuwa wokal z utworu od razu, dzieli go na cztery ścieżki za pomocą AI na twoim urządzeniu i znajduje tempo i tonację. Bez rejestracji i wysyłania.',
   'seo.landing.serials.title': 'Darmowy licznik numerów seryjnych ze zdjęć | Slopographic',
   'seo.landing.serials.description': 'Licznik numerów seryjnych odczytuje numery z partii zdjęć na tym urządzeniu, wypisuje każdy unikalny numer raz i sumuje ilość. Nic nie jest przesyłane.',
   'seo.landing.qr.title': 'Darmowy generator kodów QR z logo, Wi-Fi i vCard | QR SLOP',

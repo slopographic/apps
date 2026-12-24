@@ -77,6 +77,7 @@
     audio: '<path d="M5 24h3M12 18v12M18 12v24M24 20v8M30 9v30M36 16v16M42 22v4"/><path d="M15 4h-4v40h4M33 4h4v40h-4"/>',
     recorder: '<rect x="5" y="9" width="38" height="26" rx="3"/><path d="M17 41h14M24 35v6"/><circle cx="24" cy="22" r="6"/>',
     shrink: '<rect x="16" y="18" width="16" height="12" rx="2"/><path d="M22 21v6l5-3z"/><path d="M6 6l8 8M14 7v7H7M42 6l-8 8M34 7v7h7M6 42l8-8M14 41v-7H7M42 42l-8-8M34 41v-7h7"/>',
+    stems: '<path d="M5 24h3l3-9 4 18 3-13 3 7 2-3h2"/><path d="M25 24c5 0 6-11 12-11h6M25 24h18M25 24c5 0 6 11 12 11h6"/>',
     serials: '<path d="M8 10v28M13 10v28M17 10v28M23 10v28M27 10v28M33 10v28M38 10v28M42 10v28"/>',
     qr: '<rect x="6" y="6" width="14" height="14" rx="1.5"/><rect x="11" y="11" width="4" height="4"/><rect x="28" y="6" width="14" height="14" rx="1.5"/><rect x="33" y="11" width="4" height="4"/><rect x="6" y="28" width="14" height="14" rx="1.5"/><rect x="11" y="33" width="4" height="4"/><path d="M28 28h4v4h-4zM36 28h6M28 36v6h4M36 36h6v6h-6z"/>',
     wheel: '<circle cx="24" cy="27" r="14"/><circle cx="24" cy="27" r="3"/><path d="M24 13v11M24 30v11M10 27h11M27 27h11M14.1 17.1l7.8 7.8M26.1 29.1l7.8 7.8M33.9 17.1l-7.8 7.8M21.9 29.1l-7.8 7.8"/><path d="M20 6h8l-4 7z"/>',

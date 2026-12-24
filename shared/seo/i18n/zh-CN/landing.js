@@ -104,6 +104,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.landing.shrink.description': 'Slop Shrink 在浏览器中将视频压缩到 8、10、25 或 50 MB，或您自定义的大小，并通过两遍处理达到目标。无需注册，无水印。',
   'seo.landing.audio.title': '免费在线 MP3 剪切与音频拼接，无需上传 | Slopographic',
   'seo.landing.audio.description': 'Slop Audio 在浏览器中剪切、修剪和拼接音频：淡入淡出、音量、速度与音调、均衡器、降噪和铃声，可保存为 MP3 或 WAV。',
+  'seo.landing.stems.title': '免费人声去除与音轨分离，附 BPM 和调性识别 | Slop Stems',
+  'seo.landing.stems.description': 'Slop Stems 可立即去除歌曲中的人声，用本设备上的 AI 将其分成四轨，并找出速度和调性。无需注册，无需上传。',
   'seo.landing.serials.title': '免费的照片序列号计数工具 | Slopographic',
   'seo.landing.serials.description': '序列号计数工具在这台设备上从一批照片中读取序列号，每个唯一序列号只列出一次，并汇总数量。不上传任何内容。',
   'seo.landing.qr.title': '免费二维码生成器，支持徽标、Wi-Fi 和 vCard | QR SLOP',

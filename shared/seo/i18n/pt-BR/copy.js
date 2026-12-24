@@ -100,6 +100,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.app.shrink.description': 'Comprima um vídeo para um limite de tamanho: 10 MB para o Discord, 25 MB para e-mail ou o seu. Grátis, sem envio, no seu dispositivo.',
   'seo.app.audio.title': 'Slop Audio: editor de áudio e cortador de MP3 grátis | Slopographic',
   'seo.app.audio.description': 'Corte, apare e junte arquivos MP3 e WAV, aplique fades, mude a velocidade e o tom, remova ruído e crie toques no navegador. Nada é enviado.',
+  'seo.app.stems.title': 'Slop Stems: removedor de voz e separador de stems grátis | Slopographic',
+  'seo.app.stems.description': 'Remova a voz de uma música para karaokê, separe-a em voz, bateria, baixo e outros com IA, e descubra o BPM e o tom. No navegador, nada é enviado.',
   'seo.app.serials.title': 'Contador de séries: conte números de série em fotos | Slopographic',
   'seo.app.serials.description': 'Leia números de série de um lote de fotos e conte cada série única uma vez, com uma tabela de totais. Roda no navegador; nada é enviado.',
   'seo.app.qr.title': 'QR SLOP: QR codes para links, Wi-Fi e contatos | Slopographic',

@@ -11,7 +11,7 @@ const IDS = [
   'slides', 'press', 'remix', 'slopedit', 'resize', 'upscale', 'compress', 'contacts', 'inventory',
   'orders', 'quotes', 'purchases', 'timesheets', 'expenses', 'invoices', 'notes', 'paste',
   'effects', 'img3d', 'sheetview', 'hex', 'eml', 'checksum', 'unzip', 'diff', 'text', 'nodes',
-  'sorter', 'signature', 'transcribe', 'speak', 'recorder', 'shrink', 'audio', 'serials', 'qr', 'wheel', 'colors', 'fontcreator', 'trace',
+  'sorter', 'signature', 'transcribe', 'speak', 'recorder', 'shrink', 'audio', 'stems', 'serials', 'qr', 'wheel', 'colors', 'fontcreator', 'trace',
   'workflows', 'convert', 'calculator', 'time', 'crm', 'calendar', 'todo', 'projects',
   'reminders', 'ledger', 'admin', 'drive', 'code', 'gallery', '3d', 'music',
   'paint-classic', 'slop-365', 'creative-slop-pro', 'compare',

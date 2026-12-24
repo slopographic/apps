@@ -46,6 +46,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ui.appdesc.signature': 'Crea una firma de correo con tu nombre, cargo, empresa, datos de contacto, logotipo y enlaces a redes sociales, y luego cópiala en Gmail, Outlook o Apple Mail.',
   'ui.appdesc.transcribe': 'Convierte una grabación de voz, un MP3 o el sonido de un vídeo en texto en este dispositivo, y luego guárdalo como texto, Word o subtítulos.',
   'ui.appdesc.speak': 'Escucha cualquier texto en voz alta con las voces de tu navegador, con cada frase resaltada mientras se lee, o guárdalo como archivo WAV o MP3 creado en este dispositivo.',
+  'ui.appdesc.stems': 'Quita la voz de una canción para karaoke al instante, o sepárala en voz, batería, bajo y otros con IA en tu dispositivo. También encuentra el BPM y la tonalidad.',
   'ui.appdesc.recorder': 'Graba tu pantalla, una ventana o pestaña, tu webcam o micrófono, o la pantalla con la webcam en una esquina. Recorta y guarda como WebM, MP4 o GIF.',
   'ui.appdesc.shrink': 'Reduce un video para que quepa en un límite de tamaño: 10 MB para Discord, 25 MB para el correo o cualquier tamaño. La tasa de bits se calcula a partir de la duración, con dos pasadas para ajustarse, en este dispositivo.',
   'ui.appdesc.audio': 'Corta, recorta y une archivos de audio en este dispositivo: fundidos, volumen, velocidad y tono, ecualizador y reducción de ruido, guardados como MP3, WAV o tono de llamada.',

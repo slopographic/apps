@@ -56,6 +56,7 @@
     speak: ['text to speech', 'tts', 'read aloud', 'read out loud', 'narrate', 'audiobook', 'voice over', 'text to mp3', 'listen', 'natural reader'],
     transcribe: ['transcribe', 'transcription', 'speech to text', 'voice to text', 'audio to text', 'mp3 to text', 'dictation', 'subtitles', 'srt', 'meeting notes'],
     audio: ['audio editor', 'mp3 cutter', 'trim audio', 'cut mp3', 'join audio', 'merge mp3', 'ringtone maker', 'noise reduction', 'change pitch', 'fade out'],
+    stems: ['vocal remover', 'remove vocals', 'karaoke', 'instrumental', 'acapella', 'stem splitter', 'bpm finder', 'key finder', 'camelot', 'spleeter'],
     recorder: ['screen recorder', 'record screen', 'screen capture', 'webcam recorder', 'voice recorder', 'loom', 'screencast', 'record tab'],
     shrink: ['compress video', 'video compressor', 'shrink video', 'reduce video size', 'discord', '8mb', '10mb', '25mb', 'email video', 'target size'],
     sorter: ['photo sorter', 'image sorter', 'swipe photos', 'tinder for photos', 'cull photos', 'keep or delete', 'pick best photos', 'tag photos'],

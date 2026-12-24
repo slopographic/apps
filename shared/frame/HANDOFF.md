@@ -165,6 +165,7 @@ Kind: tool (open → settings → run → save), editor, records (list + form), 
 | Slop Recorder | recorder/ | tool | new: stage centre, settings right, Record at the panel's foot | done | |
 | Slop Shrink | shrink/ | tool | new: SlopFrame from the start | done | the videos left (two or more), the video with Original and Shrunk, its progress and the result in the view; the panel holds the size goal, picture, sound and file settings and the Plan, Shrink at its foot (Cancel while it runs, Download and Save to Slop Drive once done) |
 | Slop Audio | audio/ | tool | new: SlopFrame from the start | done | the wave, its tools and the line of news in the view; Selection, Effect, Files and Save as in the panel, Download {format} at its foot with Save to Slop Drive and Open in… (stack); a phone bottom sheet whose closed state keeps Download |
+| Slop Stems | stems/ | tool | new: SlopFrame from the start | done | the song in the view (waveform, Play, the mixer: solo, mute, volume per stem); the panel holds Split (instant karaoke or AI stems, the model), Karaoke, Tempo and key, Export; Open song…, Split into 4 stems or Download at its foot with Save to Slop Drive and Open in…; a phone bottom sheet |
 | SlopClean | clean/ | tool | choices panel right, Copy and clean in the header | done | |
 | Slop HTML to PDF | html2pdf/ | tool | settings LEFT, Print in the header | done | |
 | Slop Image to 3D | img3d/ | tool | settings LEFT, Send in the header | done | |

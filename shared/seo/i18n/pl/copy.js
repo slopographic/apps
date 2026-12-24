@@ -100,6 +100,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.app.shrink.description': 'Skompresuj wideo do limitu rozmiaru: 10 MB dla Discorda, 25 MB dla poczty albo własny. Za darmo, bez wysyłania, na Twoim urządzeniu.',
   'seo.app.audio.title': 'Slop Audio: darmowy edytor dźwięku i cięcie MP3 | Slopographic',
   'seo.app.audio.description': 'Tnij, przycinaj i łącz pliki MP3 i WAV, dodawaj wyciszenia, zmieniaj szybkość i wysokość, usuwaj szumy i twórz dzwonki w przeglądarce. Nic nie jest wysyłane.',
+  'seo.app.stems.title': 'Slop Stems: darmowy usuwacz wokalu i separator ścieżek | Slopographic',
+  'seo.app.stems.description': 'Usuń wokal z utworu do karaoke, podziel go na wokal, perkusję, bas i inne za pomocą AI oraz znajdź jego BPM i tonację. W przeglądarce, nic nie jest wysyłane.',
   'seo.app.serials.title': 'Licznik numerów seryjnych: zlicz unikalne numery ze zdjęć | Slopographic',
   'seo.app.serials.description': 'Odczytaj numery seryjne z partii zdjęć i policz każdy unikalny numer raz, z tabelą sum. Działa w przeglądarce; nic nie jest przesyłane.',
   'seo.app.qr.title': 'QR SLOP: kody QR do linków, Wi-Fi i kontaktów | Slopographic',

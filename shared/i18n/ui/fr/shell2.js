@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.appdesc.signature': 'Créez une signature d’e-mail avec votre nom, votre fonction, votre entreprise, vos coordonnées, votre logo et vos liens sociaux, puis copiez-la dans Gmail, Outlook ou Apple Mail.',
   'ui.appdesc.transcribe': 'Transformez un enregistrement vocal, un MP3 ou le son d’une vidéo en texte sur cet appareil, puis enregistrez-le en texte, Word ou sous-titres.',
   'ui.appdesc.speak': 'Faites lire n\'importe quel texte à voix haute avec les voix de votre navigateur, chaque phrase en surbrillance pendant la lecture, ou enregistrez-le en fichier WAV ou MP3 créé sur cet appareil.',
+  'ui.appdesc.stems': 'Retire la voix d\'un morceau pour le karaoké immédiat, ou le sépare en voix, batterie, basse et autres avec l\'IA sur votre appareil. Trouve aussi le BPM et la tonalité.',
   'ui.appdesc.recorder': 'Enregistrez votre écran, une fenêtre ou un onglet, votre webcam ou votre micro, ou l’écran avec la webcam dans un coin. Découpez-le et enregistrez en WebM, MP4 ou GIF.',
   'ui.appdesc.shrink': 'Réduisez une vidéo pour qu’elle tienne dans une limite de taille : 10 Mo pour Discord, 25 Mo pour l’e-mail, ou une taille libre. Le débit est calculé d’après la durée, avec deux passes pour tenir, sur cet appareil.',
   'ui.appdesc.audio': 'Couper, rogner et assembler des fichiers audio sur cet appareil : fondus, volume, vitesse et hauteur, égaliseur et réduction de bruit, enregistrés en MP3, WAV ou sonnerie.',
