@@ -165,13 +165,15 @@
       P.state.pages.push({ label: 'page.png', done: true, edited: true, text: 'Fixed by hand', lines: [] });
       P.refresh();
       expect(win().SlopGuard.hasUnsaved()).toBe(true);
-      const button = (label) => [...doc().querySelectorAll('.sui-dlg .sui-btn')].find((b) => b.textContent.trim() === label);
+      // the open dialog only: one that was just cancelled stays in the page while it fades out
+      const button = (label) => [...doc().querySelectorAll('.sui-back:not(.sui-out) .sui-dlg .sui-btn')].find((b) => b.textContent.trim() === label);
       doc().getElementById('clear').click();
       await waitFor(() => button('Cancel'), { timeout: 3000 });
-      expect(doc().querySelector('.sui-dlg').textContent).toContain('Clear every page');
+      expect(doc().querySelector('.sui-back:not(.sui-out) .sui-dlg').textContent).toContain('Clear every page');
       button('Cancel').click();
       await sleep(50);
       expect(P.state.pages.length).toBe(1);
+      await waitFor(() => !button('Cancel'), { timeout: 3000 });
       doc().getElementById('clear').click();
       await waitFor(() => button('Clear'), { timeout: 3000 });
       button('Clear').click();
