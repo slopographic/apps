@@ -54,7 +54,9 @@
 
 @media (pointer: coarse) { .tl-mini { min-height: 44px; } }
 @media (max-width: 900px) {
-  .tl-panes { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  /* stacked: each box keeps its own height and the view scrolls (the panes never shrink under their content) */
+  .tl-panes { grid-template-columns: minmax(0, 1fr); min-height: 0; flex: none; }
+  .tl-pane { min-height: auto; }
   .tl-text { min-height: 9em; height: 30vh; }
   .tl-empty { min-height: 0; padding: 14px; }
   .tl-line { grid-template-columns: minmax(0, 1fr); gap: 4px; }

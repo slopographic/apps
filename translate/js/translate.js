@@ -29,9 +29,9 @@
     if (why === 'no-gpu') return t('translate.err.no_gpu');
     if (why === 'need-model') return t('translate.err.need_model');
     if (why === 'detect') return t('translate.err.detect');
-    if (e && e.name === 'NotAllowedError') return t('translate.err.click');
-    if (e && (e.name === 'NetworkError' || /network|fetch/i.test(why))) return t('translate.err.network');
-    if (e && e.name === 'QuotaExceededError') return t('translate.err.space');
+    if (e && e.name === 'NotAllowedError') return t('translate.err.click');   // i18n-ignore: error names
+    if (e && (e.name === 'NetworkError' || /network|fetch/i.test(why))) return t('translate.err.network');   // i18n-ignore: error names
+    if (e && e.name === 'QuotaExceededError') return t('translate.err.space');   // i18n-ignore: error names
     return t('translate.err.other', { msg: why || String(e) });
   }
 

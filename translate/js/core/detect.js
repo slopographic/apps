@@ -12,26 +12,26 @@
   'use strict';
   // the most common words of each language, written as in running text (lower case)
   const WORDS = {
-    en: 'the and of to a in is it you that he was for on are with as i his they be at one have this from or had by not but what we can',
-    es: 'de la que el en y a los se del las un por con no una su para es al lo como más pero sus le ya o este sí porque esta',
-    fr: 'de la le et les des en un du une que est pour qui dans pas au sur ne plus par il se ce sont avec je vous nous',
-    de: 'der die und in den von zu das mit sich des auf für ist im dem nicht ein eine als auch es an werden aus er hat dass sie nach ich',
-    it: 'di e il la che in a per un è del non sono le con una della si da al lo gli ma come più anche io nel questo',
-    pt: 'de a o que e do da em um para é com não uma os no se na por mais as dos como mas ao ele das à seu sua você',
-    nl: 'de en van het een in is dat op te zijn met voor niet aan er ook als maar om bij dan nog wat ik je we heeft',
+    en: 'the and of to a in is it you that he was for on are with as i his they be at one have this from or had by not but what we can',   // i18n-ignore: common words, data
+    es: 'de la que el en y a los se del las un por con no una su para es al lo como más pero sus le ya o este sí porque esta',   // i18n-ignore: common words, data
+    fr: 'de la le et les des en un du une que est pour qui dans pas au sur ne plus par il se ce sont avec je vous nous',   // i18n-ignore: common words, data
+    de: 'der die und in den von zu das mit sich des auf für ist im dem nicht ein eine als auch es an werden aus er hat dass sie nach ich',   // i18n-ignore: common words, data
+    it: 'di e il la che in a per un è del non sono le con una della si da al lo gli ma come più anche io nel questo',   // i18n-ignore: common words, data
+    pt: 'de a o que e do da em um para é com não uma os no se na por mais as dos como mas ao ele das à seu sua você',   // i18n-ignore: common words, data
+    nl: 'de en van het een in is dat op te zijn met voor niet aan er ook als maar om bij dan nog wat ik je we heeft',   // i18n-ignore: common words, data
     sv: 'och i att det som en på är av för med till den har de inte om ett var jag men från vi så kan sig du eller',
     da: 'og i at det er en til på som de med han af for ikke der var mig sig men et har om vi jeg kan hun du',
     nb: 'og i det som er en til på av for med at ikke har de var jeg seg han men et om vi kan hun du deg',
-    fi: 'ja on ei se että hän oli ole kun mutta niin tai mitä myös vain jos sen ovat kuin minä sinä me te he tämä',
-    pl: 'i w nie na się z to że do jest jak o co ale tak po od za już jego czy dla przez są być ja ty',
-    cs: 'a se na je že v to s z do o jak ale by jsem jsou si k tak už co pro byl jako ve mi bylo',
+    fi: 'ja on ei se että hän oli ole kun mutta niin tai mitä myös vain jos sen ovat kuin minä sinä me te he tämä',   // i18n-ignore: common words, data
+    pl: 'i w nie na się z to że do jest jak o co ale tak po od za już jego czy dla przez są być ja ty',   // i18n-ignore: common words, data
+    cs: 'a se na je že v to s z do o jak ale by jsem jsou si k tak už co pro byl jako ve mi bylo',   // i18n-ignore: common words, data
     ro: 'și de în la cu a o pe un să nu că din este care se mai ce sunt pentru dar ca sau eu tu el',
-    hu: 'a az és hogy nem is egy ez de van meg el csak már mint még volt vagy ha sem azt ki én te',
+    hu: 'a az és hogy nem is egy ez de van meg el csak már mint még volt vagy ha sem azt ki én te',   // i18n-ignore: common words, data
     tr: 've bir bu da de için ile ne çok ama gibi daha var mi ben sen o ki en kadar olan değil',
-    id: 'yang dan di ini itu dengan untuk tidak dari dalam akan pada ada saya kami juga ke bisa atau mereka',
-    vi: 'và của là có không được trong cho một những người này với đã các để khi đến như tôi bạn',
-    sw: 'na ya wa kwa za la ni katika kuwa hii yake au lakini sana pia hiyo mimi wewe yeye sisi',
-    ca: 'de la i el que a en les els per un una del amb no es és al com més però seu',
+    id: 'yang dan di ini itu dengan untuk tidak dari dalam akan pada ada saya kami juga ke bisa atau mereka',   // i18n-ignore: common words, data
+    vi: 'và của là có không được trong cho một những người này với đã các để khi đến như tôi bạn',   // i18n-ignore: common words, data
+    sw: 'na ya wa kwa za la ni katika kuwa hii yake au lakini sana pia hiyo mimi wewe yeye sisi',   // i18n-ignore: common words, data
+    ca: 'de la i el que a en les els per un una del amb no es és al com més però seu',   // i18n-ignore: common words, data
   };
   const SETS = {};
   for (const k in WORDS) SETS[k] = new Set(WORDS[k].split(' '));

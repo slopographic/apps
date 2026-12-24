@@ -28,10 +28,10 @@
   function system(from, to, many) {
     return [
       `You are a translation engine. Translate ${from ? 'from ' + from + ' ' : ''}into ${to}.`,
-      many ? 'Each input line starts with a number in square brackets, like [1]. Answer with exactly the same numbered lines, in the same order, each one translated. Never merge or split lines.'
-        : 'Answer with the translation only.',
-      'Do not explain, do not add notes, quotes or a title. Keep names, numbers and punctuation.',
-      'Copy every mark like ⟦0⟧ or ⟦12⟧ exactly where it belongs in the sentence.',
+      many ? 'Each input line starts with a number in square brackets, like [1]. Answer with exactly the same numbered lines, in the same order, each one translated. Never merge or split lines.'   // i18n-ignore: the model's instructions
+        : 'Answer with the translation only.',   // i18n-ignore: the model's instructions
+      'Do not explain, do not add notes, quotes or a title. Keep names, numbers and punctuation.',   // i18n-ignore: the model's instructions
+      'Copy every mark like ⟦0⟧ or ⟦12⟧ exactly where it belongs in the sentence.',   // i18n-ignore: the model's instructions
     ].join('\n');
   }
   function messages(texts, from, to) {

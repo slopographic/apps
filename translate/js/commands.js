@@ -17,7 +17,7 @@
       { id: 'translate.swap', title: t('translate.cmd.swap'), group: t('translate.panel.title'), keys: ['Mod+Shift+S'], keywords: ['reverse', 'switch', 'languages'], when: () => !S.busy, run: () => T.app.swap() },
       { id: 'translate.copy', title: t('translate.cmd.copy'), group: t('menu.edit'), keys: [], keywords: ['clipboard'], when: has, run: () => T.files.copy() },
       { id: 'translate.download', title: t('translate.cmd.download'), group: t('menu.file'), keys: [], keywords: ['save', 'export', 'srt', 'vtt', 'txt'], when: has, run: () => T.files.download() },
-      { id: 'translate.both', title: t('translate.cmd.both'), group: t('menu.file'), keys: [], keywords: ['bilingual', 'dual', 'two languages'], when: () => has() && !!S.model && !S.edited, run: () => T.files.both() },
+      { id: 'translate.both', title: t('translate.cmd.both'), group: t('menu.file'), keys: [], keywords: ['bilingual', 'dual', 'two languages'], when: () => has() && !!S.model && !S.edited, run: () => T.files.both() },   // i18n-ignore: search keywords
       { id: 'translate.open', title: t('translate.cmd.open'), group: t('menu.file'), keys: [], keywords: ['file', 'subtitles', 'import'], run: () => g.SlopIntake.pick({ to: 'translate' }) },
       { id: 'translate.clear', title: t('translate.cmd.clear'), group: t('menu.edit'), keys: [], when: () => !!($('tl-src').value || $('tl-out').value), run: () => T.app.clear() },
       { id: 'translate.undo', title: t('translate.cmd.undo'), group: t('menu.edit'), keys: [], when: () => T.history.size > 0, run: () => T.app.undo() },

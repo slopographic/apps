@@ -18,6 +18,8 @@
       { key: 'view', title: t('translate.panel.view'), settings: $('tl-set-view') },
     ]);
   }
+  /** A command's shortcut as this computer writes it (⌘↩ on a Mac), the PC form until the commands are registered. */
+  const key = (id, pc) => (g.SlopCmd && g.SlopCmd.keyFor ? g.SlopCmd.keyFor(id) : '') || pc;
   let shape = '';
   /** The footer on every change; the sections only when their headings change (the glossary's count, the language). */
   function paint() {
@@ -27,11 +29,11 @@
     const F = T.files;
     side.footer([
       S.busy ? { id: 'tl-stop', label: t('translate.foot.stop'), primary: true, run: () => T.go.stop() }
-        : { id: 'tl-run', label: t('translate.foot.run'), primary: true, disabled: !src, title: t('translate.foot.run_tip'), run: () => T.go.translate() },
+        : { id: 'tl-run', label: t('translate.foot.run'), primary: true, disabled: !src, title: t('translate.foot.run_tip', { key: key('translate.run', 'Ctrl+Enter') }), run: () => T.go.translate() },
       { id: 'tl-copy', label: t('ui.copy'), disabled: !has || S.busy, run: () => F.copy() },
       { id: 'tl-download', label: t('ui.download'), disabled: !has || S.busy, run: () => F.download() },
       { id: 'tl-more', label: t('translate.foot.more'), disabled: !has || S.busy, menu: () => F.moreItems() },
-    ], { stack: true, more: t('ui.settings'), note: t('translate.foot.note') });
+    ], { stack: true, more: t('ui.settings'), note: t('translate.foot.note', { run: key('translate.run', 'Ctrl+Enter'), swap: key('translate.swap', 'Ctrl+Shift+S') }) });
     for (const b of $('tl-view').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.view === S.view));
   }
   function wire() {

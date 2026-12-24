@@ -14,7 +14,7 @@
   'use strict';
   const T = (g.SlopTranslate = g.SlopTranslate || {});
   const KEY = 'slop-translate.model';
-  const BEST = ['Qwen2.5-1.5B-Instruct-q4f16_1-MLC', 'Qwen2.5-3B-Instruct-q4f16_1-MLC', 'gemma-2-2b-it-q4f16_1-MLC', 'Llama-3.2-3B-Instruct-q4f16_1-MLC', 'Qwen2.5-7B-Instruct-q4f16_1-MLC'];
+  const BEST = ['Qwen2.5-1.5B-Instruct-q4f16_1-MLC', 'Qwen2.5-3B-Instruct-q4f16_1-MLC', 'gemma-2-2b-it-q4f16_1-MLC', 'Llama-3.2-3B-Instruct-q4f16_1-MLC', 'Qwen2.5-7B-Instruct-q4f16_1-MLC'];   // i18n-ignore: model ids
   const here = (document.currentScript && document.currentScript.src) || location.href;
   let kitP = null, local = null;
   const K = () => g.SlopAIKit;
