@@ -30,6 +30,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'recorder.app.discard_body': '它只在這個分頁中。要保留，請先下載或儲存到 Slop Drive。',
   'recorder.app.open': '開啟錄製內容…',
   'recorder.app.making': '正在製作檔案…',
+  'recorder.app.making_pct': '正在製作檔案… {pct}%',
   'recorder.app.save_failed': '無法儲存：{why}',
   'recorder.app.saved_drive': '已將 {name} 儲存到 Slop Drive。',
   'recorder.app.recorded': '已錄製 {len}。如有需要可先裁剪，再儲存。',

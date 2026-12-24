@@ -29,6 +29,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'recorder.app.discard_body': '이 탭에만 있습니다. 보관하려면 먼저 다운로드하거나 Slop Drive에 저장하세요.',
   'recorder.app.open': '녹화 파일 열기…',
   'recorder.app.making': '파일을 만드는 중…',
+  'recorder.app.making_pct': '파일을 만드는 중… {pct}%',
   'recorder.app.save_failed': '저장하지 못했습니다: {why}',
   'recorder.app.saved_drive': '{name}을(를) Slop Drive에 저장했습니다.',
   'recorder.app.recorded': '{len} 녹화했습니다. 원하면 자른 뒤 저장하세요.',

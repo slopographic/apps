@@ -29,6 +29,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'recorder.app.discard_body': 'Sie ist nur in diesem Tab. Lade sie herunter oder speichere sie vorher in Slop Drive, um sie zu behalten.',
   'recorder.app.open': 'Aufnahme öffnen…',
   'recorder.app.making': 'Datei wird erstellt…',
+  'recorder.app.making_pct': 'Datei wird erstellt… {pct} %',
   'recorder.app.save_failed': 'Speichern nicht möglich: {why}',
   'recorder.app.saved_drive': '{name} in Slop Drive gespeichert.',
   'recorder.app.recorded': 'Aufnahme {len}. Bei Bedarf zuschneiden, dann speichern.',

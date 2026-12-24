@@ -61,4 +61,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'remix.config.add_files': 'Dosya ekle…',
   'remix.intake.noun': 'bir resim ya da video',
   'remix.intake.music_noun': 'bir ses ya da video dosyası',
+  'remix.export.rendering_cut': 'SlopCut’ta işleniyor: {pct}%',
+  'remix.export.exported': '{name} dışa aktarıldı.',
+  'remix.export.exported_drive': '{name} Slop Drive’a dışa aktarıldı.',
 });

@@ -30,6 +30,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'recorder.app.discard_body': 'Jest tylko w tej karcie. Aby go zachować, najpierw pobierz go lub zapisz na Slop Drive.',
   'recorder.app.open': 'Otwórz nagranie…',
   'recorder.app.making': 'Tworzenie pliku…',
+  'recorder.app.making_pct': 'Tworzenie pliku… {pct} %',
   'recorder.app.save_failed': 'Nie udało się zapisać: {why}',
   'recorder.app.saved_drive': 'Zapisano {name} na Slop Drive.',
   'recorder.app.recorded': 'Nagrano {len}. Jeśli chcesz, przytnij je, a potem zapisz.',

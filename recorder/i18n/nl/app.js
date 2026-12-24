@@ -31,6 +31,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'recorder.app.discard_body': 'Hij staat alleen in dit tabblad. Download hem of sla hem eerst op in Slop Drive om hem te bewaren.',
   'recorder.app.open': 'Opname openen…',
   'recorder.app.making': 'Bestand maken…',
+  'recorder.app.making_pct': 'Bestand maken… {pct} %',
   'recorder.app.save_failed': 'Kon niet opslaan: {why}',
   'recorder.app.saved_drive': '{name} opgeslagen in Slop Drive.',
   'recorder.app.recorded': 'Opgenomen: {len}. Snijd hem bij als je wilt en sla hem dan op.',

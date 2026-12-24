@@ -29,6 +29,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'recorder.app.discard_body': 'Ela está só nesta aba. Baixe-a ou salve-a no Slop Drive antes para mantê-la.',
   'recorder.app.open': 'Abrir gravação…',
   'recorder.app.making': 'Criando o arquivo…',
+  'recorder.app.making_pct': 'Criando o arquivo… {pct} %',
   'recorder.app.save_failed': 'Não foi possível salvar: {why}',
   'recorder.app.saved_drive': '{name} salvo no Slop Drive.',
   'recorder.app.recorded': 'Gravação de {len}. Corte se quiser e depois salve.',

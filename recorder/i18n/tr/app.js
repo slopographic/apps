@@ -30,6 +30,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'recorder.app.discard_body': 'Yalnızca bu sekmede. Saklamak için önce indir ya da Slop Drive’a kaydet.',
   'recorder.app.open': 'Kaydı aç…',
   'recorder.app.making': 'Dosya oluşturuluyor…',
+  'recorder.app.making_pct': 'Dosya oluşturuluyor… {pct} %',
   'recorder.app.save_failed': 'Kaydedilemedi: {why}',
   'recorder.app.saved_drive': '{name}, Slop Drive’a kaydedildi.',
   'recorder.app.recorded': '{len} kaydedildi. İsterseniz kırpın, sonra kaydedin.',
