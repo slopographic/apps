@@ -146,4 +146,10 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'tables.toast.nothing_to_sort': 'Click in a table of at least two rows first.',
   'tables.toast.filtered': '{shown} of {total} rows shown.',
   'tables.toast.filter_cleared': '{n} hidden rows are shown again.',
+  'tables.panel.title': 'Selection',
+  'tables.panel.format': 'Format',
+  'tables.panel.selection': 'Cells',
+  'tables.panel.chart': 'Chart',
+  'tables.panel.pivot': 'Pivot table',
+  'tables.panel.toggle': 'Show or hide the selection panel (Ctrl+Alt+B)',
 });

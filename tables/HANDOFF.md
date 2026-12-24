@@ -23,6 +23,10 @@ conditional formats, validation, find and comments are not built yet (see "Known
   hide, resize, chart moves) the step keeps that part before and after; without one (sheet add/rename/delete, insert or
   delete lines, pivots, freeze, the assistant) a snapshot of the native JSON. Capped at 500 steps or 48 MB. `beginStep(scope)`/`commitStep` for drags.
 - `js/ui/sheets.js`: tabs: switch, add, rename (double-click or menu), delete, right-click menu.
+- `js/ui/panel.js`: the panel on the right (shared/frame/panel.js, the suite rule): the selection's range, Format (bold,
+  italic, align, colours, borders, number format), Data (sort, filter) and the selected chart or pivot table, or Insert;
+  Save (the main button) and Download in its footer. The top bar's panel button, View ▸ Selection panel and Ctrl+Alt+B hide
+  it (remembered); its edge resizes it; at 720 px and under it is a bottom sheet whose closed state still shows Save.
 - `js/ui/chrome.js`: toolbar state, name box (type `B7` or `A1:C9` to jump), formula bar sync, status (Count, Sum, Average), save state, document title.
 - `js/ui/commands.js`: every command (id, title, group, keys, `when`). Registered with SlopCmd (palette and remappable keys, ⌘K button). Without SlopCmd, `runShortcut` handles the Ctrl/⌘ keys. The menus (File, Edit, Format, View, Sheets, Help) are built from the same list.
 - `js/ui/ai-commands.js`, `js/ui/ai-ops.js`: the Slop AI panel's commands with argument schemas (hidden from the palette, one undo

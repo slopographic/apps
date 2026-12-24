@@ -12,6 +12,7 @@ import * as F from './storage.js';
 import { tabs } from './tabs.js';
 import * as A from './actions.js';
 import * as FMT from './format.js';
+import * as panel from './panel.js';
 import * as ctxmenu from './ctxmenu.js';
 import * as TPL from './templates.js';
 import * as sidebar from './sidebar.js';
@@ -25,7 +26,7 @@ import { toBlob } from '../io/native.js';
 import { parseCell } from '../engine/refs.js';
 import { onLang } from '../i18n.js';
 
-const paint = () => { grid.render(); objects.render(); chrome.render(); sidebar.render(); };
+const paint = () => { grid.render(); objects.render(); chrome.render(); sidebar.render(); panel.render(); };
 
 function bindToolbar() {
   $('btnUndo').addEventListener('click', undo);
@@ -51,7 +52,7 @@ function bindToolbar() {
 }
 
 function boot() {
-  grid.init(); pointer.init(); keys.init(); editor.init(); chrome.init(); cmd.init(); A.bindClipboard(); ctxmenu.init(); sidebar.init(); objects.init(); wireDrop();
+  grid.init(); pointer.init(); keys.init(); editor.init(); chrome.init(); cmd.init(); A.bindClipboard(); ctxmenu.init(); sidebar.init(); objects.init(); panel.init(); wireDrop();
   setPainter(paint);
   $('vp').addEventListener('scroll', () => redraw());
   addEventListener('resize', () => redraw());

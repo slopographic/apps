@@ -61,4 +61,5 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'tables.cmd.data_sort_range': 'Sort range…',
   'tables.cmd.data_filter': 'Filter by this column…',
   'tables.cmd.data_clear_filter': 'Clear filter',
+  'tables.cmd.view_panel': 'Selection panel',
 });

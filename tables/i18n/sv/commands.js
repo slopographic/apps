@@ -60,4 +60,5 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'tables.cmd.data_sort_range': 'Sortera område…',
   'tables.cmd.data_filter': 'Filtrera efter den här kolumnen…',
   'tables.cmd.data_clear_filter': 'Rensa filter',
+  'tables.cmd.view_panel': 'Markeringspanel',
 });

@@ -5,6 +5,7 @@ import { undo, redo, canUndo, canRedo } from './history.js';
 import * as A from './actions.js';
 import * as FMT from './format.js';
 import * as DATA from './data.js';
+import * as PANEL from './panel.js';
 import * as F from './storage.js';
 import * as Sh from './sheets.js';
 import * as TPL from './templates.js';
@@ -57,6 +58,7 @@ export const COMMANDS = [
   ...DATA.commands(idle),
   { id: 'view.freeze', tk: 'view_freeze', group: 'view', run: () => A.freezeAt() },
   { id: 'view.unfreeze', tk: 'view_unfreeze', group: 'view', run: () => A.unfreeze() },
+  { id: 'view.panel', tk: 'view_panel', group: 'view', keys: ['Mod+Alt+B'], run: () => PANEL.toggle() },
   { id: 'sheet.add', tk: 'sheet_add', group: 'sheets', run: () => Sh.add() },
   { id: 'sheet.rename', tk: 'sheet_rename', group: 'sheets', run: () => Sh.rename() },
   { id: 'sheet.delete', tk: 'sheet_delete', group: 'sheets', run: () => Sh.remove() },
@@ -110,6 +112,11 @@ export function init() {
 const keyText = (c) => (window.SlopCmd ? window.SlopCmd.keyFor(c.id) : (c.keys || [])[0]) || '';
 const item = (id, label) => { const c = byId[id]; return { id, label: label || titleOf(c), key: keyText(c), disabled: !!(c.when && !c.when()), act: () => c.run() }; };
 
+/** File ▸ Download's rows (also the panel's Download button, panel.js). */
+export const downloadItems = () => [item('file.stab', t('tables.menu.download_stab')), item('file.csv'), item('file.xlsx')];
+/** A menu's rows by their command ids (the panel's buttons, panel.js). */
+export const items = (ids) => ids.map((id) => item(id));
+
 /** The names on the menu bar, by the menus() keys. */
 const MENU_KEYS = { File: 'menu.file', Edit: 'menu.edit', Format: 'ui.mb.format', Insert: 'ui.mb.insert', Data: 'tables.menu.data', View: 'menu.view', Sheets: 'tables.menu.sheets', Help: 'menu.help' };
 export const menuLabel = (name) => t(MENU_KEYS[name] || name);
@@ -120,7 +127,7 @@ export function menus() {
   return {
     File: [item('file.new'), item('file.fromTemplate'), item('file.open'), item('file.openFile'), '-', item('file.save'), item('file.saveAs'), item('file.saveTemplate'), '-',
       { label: t('tables.menu.config'), sub: ['tables.config.export', 'tables.config.template', 'tables.config.import', 'tables.config.ai'].map((id) => item(id)) }, '-',
-      { label: t('ui.download'), sub: [item('file.stab', t('tables.menu.download_stab')), item('file.csv'), item('file.xlsx')] }],
+      { label: t('ui.download'), sub: downloadItems() }],
     Edit: [item('edit.undo'), item('edit.redo'), '-',
       { id: 'edit.cut', label: t('ui.cut'), key: 'Ctrl+X', act: () => document.execCommand('cut') },
       { id: 'edit.copy', label: t('ui.copy'), key: 'Ctrl+C', act: () => document.execCommand('copy') },
@@ -134,7 +141,7 @@ export function menus() {
       { id: 'format.nf', label: t('tables.app.number_format'), sub: NUMBER_FORMATS.map((_, i) => item('format.nf' + i)) }],
     Insert: [item('insert.chart'), item('insert.pivot'), '-', item('data.refreshPivots')],
     Data: [item('data.sortAsc'), item('data.sortDesc'), item('data.sortRange'), '-', item('data.filter'), item('data.clearFilter')],
-    View: [item('view.freeze'), item('view.unfreeze')],
+    View: [item('view.freeze'), item('view.unfreeze'), '-', { ...item('view.panel'), check: PANEL.shown() }],
     Sheets: [item('sheet.add'), item('sheet.rename'), item('sheet.delete')],
     Help: [window.SlopCmd ? { label: t('ui.cmd.palette_dots'), key: keyText({ id: 'cmd.palette' }), act: () => window.SlopCmd.open() } : null,
       item('help.keys'), '-', item('help.about')],

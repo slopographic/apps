@@ -146,4 +146,10 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'tables.toast.nothing_to_sort': 'Klicka först i en tabell med minst två rader.',
   'tables.toast.filtered': '{shown} av {total} rader visas.',
   'tables.toast.filter_cleared': '{n} dolda rader visas igen.',
+  'tables.panel.title': 'Markering',
+  'tables.panel.format': 'Format',
+  'tables.panel.selection': 'Celler',
+  'tables.panel.chart': 'Diagram',
+  'tables.panel.pivot': 'Pivottabell',
+  'tables.panel.toggle': 'Visa eller dölj markeringspanelen (Ctrl+Alt+B)',
 });
