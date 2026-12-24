@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'workflows.lib.delete_q': 'Ta bort ”{name}”?',
   'workflows.lib.gone': 'Arbetsflödet finns inte längre här.',
   'workflows.lib.import_file': 'Importera en .slopflow-fil…',
+  'workflows.lib.link_picture': 'En bild från en länk lämnades bort: bilder i ett arbetsflöde kommer från den här enheten.',
   'workflows.lib.no_step': 'Den här sidan har inget steg {id}.',
   'workflows.lib.none': 'Inget sparat än. Spara behåller arbetsflödet i den här webbläsaren.',
   'workflows.lib.not_imported': 'importerades inte',
