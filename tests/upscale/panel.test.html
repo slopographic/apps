@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><title>Slop Upscale: the right panel (settings and the Upscale button), the files list, the phone sheet, the keys</title>
 <style>body { margin: 0; } iframe { border: 0; display: block; height: 800px; }</style></head>
 <body>
-  <!-- Covers: upscale/js/app/layout.js, upscale/js/app/main.js, upscale/js/app/output.js, upscale/js/app/io.js, upscale/js/app/commands.js, upscale/index.html, upscale/css/upscale.css, shared/frame/panel.js, shared/frame/frame.js, shared/frame/frame.css -->
+  <!-- Covers: upscale/js/app/layout.js, upscale/js/app/main.js, upscale/js/app/output.js, upscale/js/app/io.js, upscale/js/app/results.js, upscale/js/app/commands.js, upscale/index.html, upscale/css/upscale.css, shared/frame/panel.js, shared/frame/frame.js, shared/frame/frame.css -->
   <script>try { localStorage.setItem('slop-firstrun:upscale', '1'); localStorage.removeItem('slop-frame:upscale'); } catch (e) { /* private window */ }</script>
   <script src="../harness.js"></script>
   <script>
@@ -57,8 +57,8 @@
       run(W).click();
       await waitFor(() => done(W) && W.SlopUpscale.app.S.item.out, { timeout: 40000 });
       expect(W.SlopGuard.hasUnsaved()).toBe(true);   // leaving now asks first: the result is only in this tab
-      const out = W.SlopUpscale.app.S.item.out.canvas;
-      expect([out.width, out.height]).toEqual([200, 160]);
+      const out = W.SlopUpscale.app.S.item.out;
+      expect([out.w, out.h]).toEqual([200, 160]);
       expect(W.document.getElementById('up-status').textContent).toContain('Fast (FSRCNN x2)');
       expect(W.document.getElementById('up-download').disabled).toBe(false);
     }, { timeout: 60000 });
@@ -71,8 +71,8 @@
       sel.value = 'lanczos'; sel.dispatchEvent(new Event('change'));
       run(W).click();
       await waitFor(() => done(W) && W.SlopUpscale.app.S.item.out, { timeout: 40000 });
-      const out = W.SlopUpscale.app.S.item.out.canvas;
-      expect([out.width, out.height]).toEqual([120, 80]);
+      const out = W.SlopUpscale.app.S.item.out;
+      expect([out.w, out.h]).toEqual([120, 80]);
     }, { timeout: 60000 });
 
     it('two files: the list shows on the left, the button says "Upscale 2 pictures" and upscales both, then a ZIP is offered', async () => {
@@ -84,7 +84,7 @@
       expect(run(W).textContent).toBe('Upscale 2 pictures');
       run(W).click();
       await waitFor(() => done(W), { timeout: 40000 });
-      expect(W.SlopUpscale.app.S.items.map((it) => [it.out.canvas.width, it.out.canvas.height])).toEqual([[80, 60], [40, 40]]);
+      expect(W.SlopUpscale.app.S.items.map((it) => [it.out.w, it.out.h])).toEqual([[80, 60], [40, 40]]);
       expect(D.getElementById('up-zip').textContent).toBe('Download all (ZIP, 2)');
       expect(D.getElementById('up-count').textContent).toBe('2 files, 2 done');
     }, { timeout: 60000 });
@@ -97,7 +97,7 @@
       await W.SlopUpscale.controller.open(await picture(W, 'k.png', 40, 40, '#963'));
       D.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', ctrlKey: !W.SlopCmd.mac, metaKey: W.SlopCmd.mac, bubbles: true, cancelable: true }));
       await waitFor(() => done(W) && W.SlopUpscale.app.S.item.out, { timeout: 40000 });
-      expect(W.SlopUpscale.app.S.item.out.canvas.width).toBe(80);
+      expect(W.SlopUpscale.app.S.item.out.w).toBe(80);
       await W.SlopUpscale.controller.open(await picture(W, 'big.png', 1200, 900, '#246'));
       run(W).click();
       await waitFor(() => D.getElementById('up-cancel'), { timeout: 10000 });
@@ -117,6 +117,31 @@
         expect(sum.skipped.map((x) => x.reason)).toEqual(['trasig.png kunde inte öppnas']);
       } finally { W.SlopI18n.set('en'); }
     }, { timeout: 30000 });
+
+    it('a finished picture keeps a PNG, not canvases: the source is decoded again for a re-run, and JPEG is made on download', async () => {
+      const W = await open(1280), D = W.document, S = W.SlopUpscale.app.S;
+      await W.SlopUpscale.controller.open(await picture(W, 'm.png', 50, 40, '#58c'));
+      expect('canvas' in S.item).toBe(false);
+      run(W).click();
+      await waitFor(() => done(W) && S.item.out, { timeout: 40000 });
+      const out = S.item.out;
+      expect(Object.keys(out).sort()).toEqual(['h', 'png', 'scale', 'w']);
+      expect(out.png.type).toBe('image/png');
+      expect(D.querySelector('#up-stage .up-after img.up-result')).toBeTruthy();
+      const shown = await W.createImageBitmap(out.png);
+      expect([shown.width, shown.height]).toEqual([100, 80]);
+      S.format = 'jpeg';
+      try {
+        const jpg = await W.SlopUpscale.output.resultBlob(S.item);
+        expect(jpg.type).toBe('image/jpeg');
+        const b = await W.createImageBitmap(jpg);
+        expect([b.width, b.height]).toEqual([100, 80]);
+      } finally { S.format = 'png'; }
+      D.getElementById('up-scale-4').click();   // the same file again, at 4×: its source is decoded from the file
+      run(W).click();
+      await waitFor(() => done(W) && S.item.out && S.item.out.w === 200, { timeout: 40000 });
+      expect(S.item.out.h).toBe(160);
+    }, { timeout: 60000 });
 
     it('a video result shown on screen gets one object URL, revoked when another file shows or the list empties', async () => {
       const W = await open(1280), S = W.SlopUpscale.app.S, made = [], gone = [];
@@ -153,7 +178,7 @@
       expect(run(W).getBoundingClientRect().bottom).toBeLessThanOrEqual(844);
       run(W).click();
       await waitFor(() => done(W) && W.SlopUpscale.app.S.item.out, { timeout: 40000 });
-      expect(W.SlopUpscale.app.S.item.out.canvas.width).toBe(120);
+      expect(W.SlopUpscale.app.S.item.out.w).toBe(120);
       expect(D.documentElement.scrollWidth).toBeLessThanOrEqual(390);
     }, { timeout: 60000 });
   });

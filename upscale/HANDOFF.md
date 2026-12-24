@@ -17,6 +17,7 @@ Slop Drive in a "Slop Upscale" folder.
 | `js/engine/worker.js` | Worker: ONNX Runtime Web (`ort.wasm.min.mjs`, WebAssembly only), sessions, per-tile inference. |
 | `js/engine/pipeline.js` | Page side: `run(canvas, {scale, model, bytes})` tiles the picture and paints each core into the output canvas. Size limit: 64 MP, 16384 px a side. |
 | `js/app/io.js` | Decode (createImageBitmap, `<img>` fallback), encode (PNG, JPEG, WebP; refuses a silent PNG fallback), file names. |
+| `js/app/results.js` | What a file keeps: no canvas (the source is decoded from the file for each run; a result is one PNG blob, encoded to the chosen format on Download, ZIP, Save and Open in…), and the stage (before, after slider, videos) with one object URL. |
 | `js/app/slider.js` | Before and after: the result clipped at a range input (mouse, touch, keys). |
 | `js/app/drive.js` | Slop Drive: the "Slop Upscale" folder (tagged `app: upscale`), save, pick. |
 | `js/video/run.js` | Video: seek each frame in a muted `<video>`, upscale it, `VideoEncoder`, mux to MP4 (H.264) or WebM (VP9). |
