@@ -15,7 +15,7 @@
   // notice per batch; Open, Slop Drive's Open and launch open a document, the others place into the open one. File ▸ Send
   // to is the one builder (SlopOuttake).
   const { describe, it, expect, waitFor, run } = SlopTest;
-  let W, D, seen = [], notices = 0, events = [];
+  let W, D, seen = [], notices = 0, events = [], asked = 0;
   async function boot() {
     const fr = document.getElementById('app');
     fr.src = '../../press/index.html?new';
@@ -26,6 +26,8 @@
     s.process = (f, ctx) => { seen.push([ctx.source, ctx.mode || 'place']); return reader(f, ctx); };
     s.notice = { title: 'First use', lines: ['test'] };
     W.SlopFirstRun = { once: async () => { notices++; return true; } };
+    // opening over unsaved changes asks first (PR.io.confirmReplace): these tests discard them
+    W.SlopUI.confirm = async () => { asked++; return true; };
     for (const t of ['before', 'file', 'after']) W.SlopIntake.on(t, (d) => { events.push([t, d.app, d.source]); });
   }
   async function png(name) {
@@ -74,8 +76,10 @@
     it('File ▸ Open… opens a new document', async () => {
       const f = await png('opened.png');
       W.SlopUI.pickFiles = async () => [f];
+      asked = 0;
       await through('picker', 'new', () => W.PR.actions.run('file.open'), 1);
       await waitFor(() => W.PR.state.doc.name === 'opened');
+      expect(asked).toBe(1);   // the placed pictures were unsaved work
     });
     it('Place from Slop Drive', async () => {
       const blob = await png('drive.png');
