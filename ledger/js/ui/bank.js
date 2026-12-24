@@ -62,8 +62,10 @@
     return pairs.length;
   }
 
+  /** Set aside or bring back keep the line's rejected moves; Unmatch adds its move to them (core/bank.js unmatched). */
   async function setStatus(line, status) {
-    const r = await S.store.put('bankLines', { ...line, status, journalId: status === 'matched' ? line.journalId : undefined });
+    const next = line.status === 'matched' && status === 'open' ? NS.bank.unmatched(line) : { ...line, status, journalId: status === 'matched' ? line.journalId : undefined };
+    const r = await S.store.put('bankLines', next);
     if (!r.ok) UI.alert(t('ledger.bk.not_changed'), NS.util.refusal(r));
     await render();
   }

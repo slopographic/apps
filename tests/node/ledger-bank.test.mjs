@@ -52,3 +52,15 @@ test('match: same amount within the days allowed, nearest date first, each move 
   assert.deepEqual(plain(pairs), [['a', 'j1'], ['c', 'j2']]);   // c is 1 day from j2, b 2 days: c wins; j9 belongs to e; d is too far from j4
   assert.deepEqual(plain(B.match(lines, mv, { days: 2 }).map((p) => p.line.key)), ['a', 'c']);
 });
+
+test('unmatched: the line is open again and its move is never matched to it again; other moves still are', () => {
+  const line = B.unmatched({ key: 'a', date: '2026-10-21', amount: -450, status: 'matched', journalId: 'j1' });
+  assert.deepEqual(plain(line), { key: 'a', date: '2026-10-21', amount: -450, status: 'open', rejected: ['j1'] });
+  const mv = [{ journalId: 'j1', date: '2026-10-21', amount: -450 }];
+  assert.deepEqual(plain(B.match([line], mv)), []);
+  const pairs = B.match([line], [...mv, { journalId: 'j2', date: '2026-10-23', amount: -450 }]);
+  assert.deepEqual(plain(pairs.map((p) => p.move.journalId)), ['j2']);
+  const again = B.unmatched({ ...line, status: 'matched', journalId: 'j2' });
+  assert.deepEqual(plain(again.rejected), ['j1', 'j2']);
+  assert.equal(B.unmatched({ ...line, status: 'matched', journalId: 'j1', rejected: Array.from({ length: 60 }, (_, i) => `x${i}`) }).rejected.length, 50);
+});

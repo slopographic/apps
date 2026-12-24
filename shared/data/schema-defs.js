@@ -159,11 +159,12 @@
     // Bank statement lines imported into Slop Ledger to reconcile: each one is matched to the journal entry that moved the
     // same account by the same amount, recorded as a payment or an expense, or set aside. key is unique per line of a
     // statement (date, amount, text and its place among identical lines), so importing a statement twice adds nothing.
+    // rejected: the journal entries the person unmatched from this line, never matched to it again.
     bankLines: { key: 'id', unique: ['key'],
       indexes: [{ name: 'key', key: 'key', unique: true }, { name: 'status', key: 'status' }, { name: 'date', key: 'date' }], fields: {
       id: F.id({ req: true }), key: F.str({ req: true, max: 400 }), account: F.str({ req: true, max: 4, pattern: /^\d{4}$/ }), date: F.date({ req: true }),
       description: F.str({ max: 300 }), amount: F.int({ req: true, min: -1e12, max: 1e12 }), currency: F.cur({}),
-      status: F.en(ENUM.bankLineStatus, { def: 'open' }), journalId: F.id({}), source: F.str({ max: 200 }), importedAt: F.ts({}) } },
+      status: F.en(ENUM.bankLineStatus, { def: 'open' }), journalId: F.id({}), rejected: { t: 'strings', max: 50, itemMax: 80 }, source: F.str({ max: 200 }), importedAt: F.ts({}) } },
     accounts: { key: 'code', noRemove: 'ui.data.rm.accounts', indexes: [{ name: 'type', key: 'type' }], fields: {
       code: F.str({ req: true, max: 4, pattern: /^\d{4}$/ }), name: F.str({ req: true }), type: F.en(ENUM.accountType, { req: true }) } },
     journal: { key: 'id', immutable: true, postingOnly: true, unique: ['source'], check: (r) => [...journalErrors(r.lines), ...fxErrors(r)],

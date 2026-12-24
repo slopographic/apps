@@ -82,6 +82,13 @@
       press(rowOf('Coffee Corner'), 'Bring back');
       await waitFor(() => stat('To review') === '1');
     });
+    it('an unmatched line stays open: Match again does not pair it with the move it was taken from', async () => {
+      expect(await W.SlopLedger.bankView.autoMatch()).toBe(0);
+      await W.SlopLedger.bankView.render();
+      expect(stat('To review')).toBe('1');
+      const line = (await S().store.list('bankLines')).value.find((l) => l.description === 'Coffee Corner');
+      expect([line.status, line.journalId, line.rejected.length]).toEqual(['open', undefined, 1]);
+    });
   });
   run();
   </script>
