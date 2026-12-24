@@ -1,8 +1,5 @@
 {
-  "ai/index.html": {"P4":1},
-  "ai/js/ui/workspace.js": {"P4":1},
   "aitools/get-more.js": {"P3":1},
-  "aitools/hub.js": {"P1":1},
   "code/index.html": {"P4":1},
   "drive/js/ui/viewer.js": {"P4":2},
   "pdf/js/editor/obj-bar.js": {"P2":1},
