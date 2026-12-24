@@ -32,6 +32,9 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'gallery.act.restore_failed_body': '{error} Hiçbir şey değiştirilmedi.',
   'gallery.act.nothing_sort': 'Burada sıralanacak bir şey yok.',
   'gallery.act.backup_saved': 'Yedek kaydedildi ({kb} KB)',
+  'gallery.act.backup_making': 'Yedek alınıyor…',
+  'gallery.act.backup_failed': 'Yedekleme başarısız',
+  'gallery.act.backup_missing': '{name} dosyasının orijinali bu kitaplıkta yok, bu yüzden yedeklenemez.',
 
   'gallery.album.new_title': 'Yeni albüm',
   'gallery.album.name': 'Albüm adı',

@@ -21,4 +21,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'ui.sheets.sort_col': 'Ordenar coluna {col}',
   'ui.sheets.filter_col': 'Filtrar coluna {col}',
   'ui.sheets.col_filtered': 'A coluna {col} está filtrada',
+  'ui.sheets.sorted_asc': 'Ordenada pela coluna {col} (de A a Z)',
+  'ui.sheets.sorted_desc': 'Ordenada pela coluna {col} (de Z a A)',
+  'ui.sheets.no_match': 'Nenhuma linha corresponde aos filtros.',
 });
