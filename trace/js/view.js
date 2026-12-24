@@ -89,6 +89,7 @@
     status();
   }
   function zoomed(k, fitted) {
+    $('tr-pane-orig').classList.toggle('is-pixels', k >= 3);   // zoomed in far, the picture's own pixels show sharp
     const b = $('tr-zoom-level');
     b.textContent = Math.round(k * 100) + '%';
     b.setAttribute('aria-pressed', String(fitted));

@@ -32,7 +32,7 @@
   const DEFAULTS = Object.freeze({ mode: 'mono', threshold: null, invert: false, source: 'auto', fill: '#000000', colors: 6, background: 'keep',
     hidden: Object.freeze([]), detail: 5, smoothing: 2, corners: 1, speckle: 4, turnpolicy: 'minority', decimals: 2 });
   const PRESETS = Object.freeze({
-    logo: Object.freeze({ mode: 'color', colors: 4, detail: 6, smoothing: 2, corners: 1, speckle: 6 }),
+    logo: Object.freeze({ mode: 'color', colors: 6, detail: 6, smoothing: 2, corners: 1, speckle: 6 }),
     lineart: Object.freeze({ mode: 'mono', threshold: null, invert: false, detail: 6, smoothing: 3, corners: 1.1, speckle: 12 }),
     icon: Object.freeze({ mode: 'mono', threshold: null, invert: false, detail: 5, smoothing: 1, corners: 0.8, speckle: 2 }),
     photo: Object.freeze({ mode: 'color', colors: 10, detail: 4, smoothing: 4, corners: 1.2, speckle: 30 }),

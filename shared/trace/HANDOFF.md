@@ -63,7 +63,7 @@ Options (`SlopTrace.DEFAULTS`, ranges in `LIMITS`; `normalize` brings anything i
 | `decimals` | `2` | 0 … 3 decimals in the path data (the picture's pixels) |
 | `scale` | detail's | a fixed scale for the traced bitmap instead (1/16 … 4) |
 
-Presets (`SlopTrace.PRESETS`): `logo` (colour, 4), `lineart` (black and white, more speckle removal), `icon`
+Presets (`SlopTrace.PRESETS`): `logo` (colour, up to 6), `lineart` (black and white, more speckle removal), `icon`
 (black and white, sharper corners), `photo` (colour, 10, smoother). Apply one on top of the current options.
 
 ## How it works (one bitmap)

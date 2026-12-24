@@ -105,7 +105,7 @@
       expect(A.state.opts.threshold).toBe(110);
       await settled();
       expect(A.state.result.threshold).toBe(110);
-      expect($('tr-auto').querySelector('input').checked).toBe(false);
+      expect($('tr-auto').checked).toBe(false);
       $('tr-stage').focus();
       D.dispatchEvent(new W.KeyboardEvent('keydown', { key: 'z', ctrlKey: true, bubbles: true }));
       expect(A.state.opts.threshold).toBe(null);
