@@ -26,6 +26,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'cutout.app.no_image': 'Ingen bild',
   'cutout.app.local_only': 'Endast lokalt',
   'cutout.app.choose_images': 'Välj bilder',
+  'cutout.app.choose_files': 'Välj bilder eller videor',
   'cutout.app.try_sample': 'Prova ett exempel',
   'cutout.app.download_fmt': 'Ladda ned {fmt}',
   'cutout.app.export_n_zip': 'Exportera {n} bilder (ZIP)',

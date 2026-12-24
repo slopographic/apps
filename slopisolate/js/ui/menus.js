@@ -149,7 +149,7 @@
   }
   /** The empty view's buttons (again after a language change). */
   function labels() {
-    U.btnIcon($('#emptyOpen'), 'open', t('cutout.app.choose_images'));
+    U.btnIcon($('#emptyOpen'), 'open', t('cutout.app.choose_files'));
     U.btnIcon($('#emptySample'), 'sparkle', t('cutout.app.try_sample'));
   }
   /** Undo/redo enabled state and their tooltips follow the active image's history. */
