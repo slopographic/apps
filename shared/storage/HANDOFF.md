@@ -46,6 +46,7 @@ Pages load them after `shared/hub.js` or `shared/data/store.js`, and after `shar
 | `shared/data/store.js` `errOf()` | `handle(e, { what: 'this change' })` on a quota Result | CRM, Orders, Invoices, Inventory, Contacts, Calendar, To-do, Ledger, Reminders |
 | `slopcut/js/core/util.js` `tx()` | `handle(e, { what: 'this media' })` | Cut (imported media, autosave) |
 | `docs/js/ui/files.js` `draftPut`, `tables/js/ui/drafts.js`, `slides/js/io/draft.js`, `label/js/io/files.js` autosave, `photoslop/js/io/save.js` recovery | `handle(e, { once: … })` | drafts and autosaves: the person is told once |
+| `shared/doctabs/session.js` `flush()` | `handle(e, { what: 'ui.tabs.what', once: 'doctabs:<app>', retry: flush })`; any other failed write: one notice | the open tabs of Docs, Tables, Notes, Slides, Hex, Label and PDF (their unsaved content); the edits stay pending and are written again on the next flush |
 | `settings/storage.js` + `settings/storage-keep.js` | `SlopStorage.estimate/clear`, `SlopQuota.estimate/request` | the Storage section of Settings: meter, Keep my files, the browser's limit, Connect a folder (links to `drive/#connect-folder`) |
 
 Not wired: SlopVector's localStorage autosave already shows its own "storage full" toast (it cannot tell full from blocked).

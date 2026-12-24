@@ -227,6 +227,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.tabs.m_close_right': 'Close tabs to the right',
   'ui.tabs.blank': '{n} tabs had no saved content on this device, so they opened blank.',
   'ui.tabs.blank#one': 'A tab had no saved content on this device, so it opened blank.',
+  'ui.tabs.what': 'your open tabs',
+  'ui.tabs.save_failed': 'Your open tabs could not be kept on this device, so a reload may not bring back the latest changes.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Full',
   'ui.viewmode.focus': 'Focus',

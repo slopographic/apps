@@ -225,6 +225,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.tabs.m_close_right': 'Stäng flikar till höger',
   'ui.tabs.blank': '{n} flikar hade inget sparat innehåll på den här enheten, så de öppnades tomma.',
   'ui.tabs.blank#one': 'En flik hade inget sparat innehåll på den här enheten, så den öppnades tom.',
+  'ui.tabs.what': 'dina öppna flikar',
+  'ui.tabs.save_failed': 'Dina öppna flikar kunde inte sparas på den här enheten, så de senaste ändringarna kanske inte kommer tillbaka när sidan laddas om.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Fullständig',
   'ui.viewmode.focus': 'Fokus',
