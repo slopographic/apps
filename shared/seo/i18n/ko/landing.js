@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.nodes.description': 'Slopnodes는 이름 붙인 수식을 이름으로 연결하는 노드 계산기입니다. 단위, 통화, 날짜를 지원하며, 값을 바꾸면 모든 노드가 한꺼번에 갱신됩니다. 아무것도 업로드되지 않습니다.',
   'seo.landing.sorter.title': '사진 골라내기 도구: 밀어서 가장 좋은 사진 남기기, 무료 | Slop Photo Sorter',
   'seo.landing.sorter.description': '화살표 키로 사진 묶음을 골라내세요. 사진마다 좋아요, 싫어요, 태그를 붙이고, 고른 사진은 ZIP으로, 목록은 CSV로 받습니다. 무료이며 아무것도 업로드되지 않습니다.',
+  'seo.landing.collage.title': '사진 콜라주 만들기: 격자, 모자이크, 자유 배치, 무료 | Slop Collage',
+  'seo.landing.collage.description': '사진 2~9장을 격자, 모자이크 또는 자유 배치로 놓고, 각 사진을 옮기고 확대하며, 테두리와 캡션을 넣으세요. PNG, JPEG, PDF로 저장. 로컬에서 작동.',
   'seo.landing.signature.title': 'Gmail과 Outlook용 무료 이메일 서명 생성기 | Slopographic',
   'seo.landing.signature.description': 'Slop Signature는 로고, 연락처, 소셜 링크가 있는 전문적인 이메일 서명을 만듭니다. Gmail, Outlook, Apple Mail에 복사해 넣으세요. 무료입니다.',
   'seo.landing.transcribe.title': '음성을 텍스트로: 기기에서 녹음하고 받아쓰기 | Slopographic',

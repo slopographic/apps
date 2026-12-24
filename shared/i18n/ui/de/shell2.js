@@ -51,6 +51,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.appdesc.shrink': 'Ein Video so verkleinern, dass es in eine Größengrenze passt: 10 MB für Discord, 25 MB für E-Mail oder eine beliebige Größe. Die Bitrate wird aus der Länge berechnet, mit zwei Durchläufen zum Passen, auf diesem Gerät.',
   'ui.appdesc.audio': 'Audio auf diesem Gerät schneiden, zuschneiden und zusammenfügen: Ein- und Ausblenden, Lautstärke, Tempo und Tonhöhe, Equalizer und Rauschunterdrückung, gespeichert als MP3, WAV oder Klingelton.',
   'ui.appdesc.sorter': 'Einen Stapel Fotos nach dem anderen durchblättern: jedes mit Gefällt mir, Gefällt nicht oder Schlagwort versehen und dann das Beste als ZIP oder in Slop Drive behalten.',
+  'ui.appdesc.collage': 'Erstelle eine Fotocollage: 2 bis 9 Fotos in einem Raster, als Mosaik oder frei, jedes in seiner Zelle verschoben und gezoomt, mit Abstand, Rahmen, abgerundeten Ecken und Bildtexten, als PNG, JPEG oder PDF für Druck oder Social Media.',
   'ui.appdesc.serials': 'Eindeutige Seriennummern aus einer Reihe von Fotos zählen: eine Tabelle der eindeutigen Seriennummern, eine Summentabelle und ein CSV-Export, alles auf diesem Gerät.',
   'ui.appdesc.qr': 'QR-Codes für Links, WLAN, Kontakte, Termine und mehr erstellen, farbig, als SVG oder PNG oder im Stapel.',
   'ui.appdesc.wheel': 'Drehe ein Rad mit Namen oder Optionen und Gewichtungen, nimm den Gewinner für eine Verlosung vom Rad, teile eine Liste in Teams auf, wirf Münzen, würfle und wähle Zufallszahlen.',

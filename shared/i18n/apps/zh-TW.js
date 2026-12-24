@@ -68,6 +68,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.drive.title': '檔案儲存（Drive）', 'seo.reg.drive.tagline': '來自每個應用程式的所有檔案，集中在一個本機雲端硬碟。', 'seo.mq.drive': '檔案儲存（Drive）',
   'seo.reg.code.title': '程式碼編輯器', 'seo.reg.code.tagline': 'Slop Drive 檔案的程式碼編輯器。不會上傳任何內容。', 'seo.mq.code': '程式碼編輯器',
   'seo.reg.sorter.title': '照片分類工具：滑動挑出最佳照片', 'seo.reg.sorter.tagline': '滑動瀏覽照片：喜歡、不喜歡、加上標籤，保留最好的。不會上傳任何內容。', 'seo.mq.sorter': '照片分類工具：滑動挑出最佳照片',
+  'seo.reg.collage.title': '照片拼貼製作', 'seo.reg.collage.tagline': '方格、馬賽克或自由版面的照片拼貼，適用於列印與社群媒體。不上傳任何內容。', 'seo.mq.collage': '照片拼貼製作',
   'seo.reg.gallery.title': '照片庫', 'seo.reg.gallery.tagline': '您的照片庫，保存在此裝置上。', 'seo.mq.gallery': '照片庫',
   'seo.reg.3d.title': '3D 建模工具', 'seo.reg.3d.tagline': '簡單模型與場景的 3D 編輯器。不會上傳任何內容。', 'seo.mq.3d': '3D 建模工具',
   'seo.reg.music.title': '音樂播放器', 'seo.reg.music.tagline': '播放您 Slop Drive 中的音訊。不會上傳任何內容。', 'seo.mq.music': '音樂播放器',

@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.nodes.description': 'Bir düğüm hesap makinesi: adlandırılmış formüller adlarıyla birbirine bağlanır. Bir değeri değiştirin, altındaki her düğüm güncellenir. Tarayıcınızda çalışır.',
   'seo.app.sorter.title': 'Slop Photo Sorter: en iyi fotoğrafları kaydırarak seçin | Slopographic',
   'seo.app.sorter.description': 'Fotoğrafları ya da bir klasörü bırakıp birer birer kaydırın; her birini beğenin, beğenmeyin ya da etiketleyin. Seçtiklerinizi ZIP olarak indirin. Yükleme yok.',
+  'seo.app.collage.title': 'Slop Collage: ücretsiz fotoğraf kolajı, filigransız | Slopographic',
+  'seo.app.collage.description': 'Tarayıcıda fotoğraf kolajı yapın: ızgara, mozaik ya da serbest biçimde 2 ila 9 fotoğraf, kenarlık ve altyazılarla. Baskı ya da sosyal medya için PNG, JPEG, PDF.',
   'seo.app.signature.title': 'Slop Signature: e-posta imzası oluşturucu | Slopographic',
   'seo.app.signature.description': 'Bilgilerinizi, logonuzu ve sosyal bağlantılarınızı dört şablonlu bir e-posta imzasına koyun, sonra Gmail, Outlook ya da Apple Mail’e kopyalayın. Ücretsiz.',
   'seo.app.transcribe.title': 'Slop Transcribe: ses, MP3 ve videodan metne | Slopographic',

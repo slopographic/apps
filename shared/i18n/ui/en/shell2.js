@@ -52,6 +52,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.appdesc.shrink': 'Shrink a video to fit a size limit: 10 MB for Discord, 25 MB for email, or any size. The bitrate is worked out from the length, with two passes to fit, on this device.',
   'ui.appdesc.audio': 'Cut, trim and join audio files on this device: fades, volume, speed and pitch, an equaliser and noise reduction, saved as MP3, WAV or a ringtone.',
   'ui.appdesc.sorter': 'Swipe through a pile of photos one at a time: like, dislike or tag each one, then keep the best as a ZIP or in Slop Drive.',
+  'ui.appdesc.collage': 'Make a photo collage: 2 to 9 photos in a grid, a mosaic or freeform, each moved and zoomed in its cell, with spacing, borders, rounded corners and captions, as a PNG, JPEG or PDF for print or social.',
   'ui.appdesc.serials': 'Count unique serial numbers from a batch of photos: a table of unique serials, a table of totals and a CSV export, all on this device.',
   'ui.appdesc.qr': 'Make QR codes for links, Wi-Fi, contacts, events and more, in colour, as SVG or PNG, or in batches.',
   'ui.appdesc.wheel': 'Spin a wheel of names or options with weights, take the winner off for a raffle, split a list into teams, flip coins, roll dice and pick random numbers.',

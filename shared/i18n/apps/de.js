@@ -68,6 +68,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.reg.drive.title': 'Dateispeicher (Drive)', 'seo.reg.drive.tagline': 'Jede Datei aus jeder App, in einem lokalen Laufwerk.', 'seo.mq.drive': 'Dateispeicher',
   'seo.reg.code.title': 'Code-Editor', 'seo.reg.code.tagline': 'Ein Code-Editor für Ihre Dateien im Slop Drive. Nichts wird hochgeladen.', 'seo.mq.code': 'Code-Editor',
   'seo.reg.sorter.title': 'Fotosortierer: mit Wischen das Beste behalten', 'seo.reg.sorter.tagline': 'Mit Wischen durch Fotos: gefällt, gefällt nicht, schlagwortieren, das Beste behalten. Nichts wird hochgeladen.', 'seo.mq.sorter': 'Fotosortierer',
+  'seo.reg.collage.title': 'Fotocollage-Macher', 'seo.reg.collage.tagline': 'Fotocollagen im Raster, als Mosaik oder frei, für Druck und Social Media. Nichts wird hochgeladen.', 'seo.mq.collage': 'Fotocollage-Macher',
   'seo.reg.gallery.title': 'Fotogalerie', 'seo.reg.gallery.tagline': 'Ihre Fotobibliothek, auf diesem Gerät.', 'seo.mq.gallery': 'Fotogalerie',
   'seo.reg.3d.title': '3D-Modellierer', 'seo.reg.3d.tagline': 'Ein 3D-Editor für einfache Modelle und Szenen. Nichts wird hochgeladen.', 'seo.mq.3d': '3D-Modellierer',
   'seo.reg.music.title': 'Musikplayer', 'seo.reg.music.tagline': 'Den Ton in Ihrem Slop Drive abspielen. Nichts wird hochgeladen.', 'seo.mq.music': 'Musikplayer',

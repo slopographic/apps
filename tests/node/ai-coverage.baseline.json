@@ -602,6 +602,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "collage": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "gallery": {
   "create": true,
   "add": true,

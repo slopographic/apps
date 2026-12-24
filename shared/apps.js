@@ -138,8 +138,7 @@
       icon: 'doc', status: 'building' }),
     A('effects', 'app', 'Slop Effects', 'effects/', 'Motion design in the browser. Nothing uploaded.', { title: 'Motion graphics editor', group: 'creative', accepts: ['application/json', 'image/*', 'video/*'], features: ['Layers, keyframes and easing', 'Graph editor and seeded random motion', 'Blur, glow, shadow, colour, grain, vignette, glitch', 'WebM, MP4 and PNG sequence'], icon: 'film', status: 'beta' }),
     A('img3d', 'app', 'Slop Image to 3D', 'img3d/', 'Turn a picture into a 3D model. Runs on your device.', { title: 'Image to 3D', group: 'creative', accepts: ['image/*'], creates: [],
-    features: ['Height-field mesh from depth', 'Point cloud and splat view', 'Optional subject-only cut-out', 'OBJ and GLB export, open in Slop 3D'],
-    icon: 'spark', status: 'building' }),
+      features: ['Height-field mesh from depth', 'Point cloud and splat view', 'Optional subject-only cut-out', 'OBJ and GLB export, open in Slop 3D'], icon: 'spark', status: 'building' }),
     A('sheetview', 'app', 'Slop Sheets', 'sheetview/', 'Open and browse spreadsheets on this device. Nothing uploaded.', { title: 'Spreadsheet viewer', group: 'business', tool: true,
       accepts: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv', 'text/tab-separated-values'],
       features: ['Opens XLSX, CSV and TSV, several files as tabs', 'Sort and filter any column, then export what you see', 'Table styles and colours, saved on this device', 'Open a sheet in Slop Table'],
@@ -241,6 +240,8 @@
       accepts: ['image/*'],
       features: ['Drop photos or a whole folder, then swipe one at a time', 'Like, dislike, skip and tag with the arrow keys or the buttons', 'Download the liked photos as a ZIP, save them to Slop Drive, or the list as CSV'],
       icon: 'grid' }),
+    A('collage', 'app', 'Slop Collage', 'collage/', 'Photo collages in a grid, a mosaic or freeform, for print and social. Nothing uploaded.', { title: 'Photo collage maker', group: 'creative', tool: true, accepts: ['image/*'],
+      features: ['2 to 9 photos: grids, mosaics and freeform', 'Drag a photo to move it, zoom it, or drop it on another cell to swap', 'Spacing, borders, rounded corners, background and captions', 'Square, story and banner sizes; A4, Letter and 10 × 15 cm at 300 dpi', 'PNG, JPEG or PDF, with undo'], icon: 'grid', status: 'beta' }),
     A('gallery', 'app', 'Slop Gallery', 'gallery/', 'Your photo library, on this device.', { title: 'Photo gallery', group: 'creative',
       accepts: ['image/*'],
       features: ['Timeline, albums & favourites', 'Camera RAW thumbnails and viewer', 'Sort mode: like, dislike and tag', 'Exact duplicate finder', 'One-file backup & restore'],
@@ -278,7 +279,7 @@
     workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'],
     calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
     admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'],
-    sorter: ['Photo Sorter'], gallery: ['Gallery'], '3d': ['3D Modeller'], music: ['Music Player'], wheel: ['Wheel Spinner'],
+    sorter: ['Photo Sorter'], collage: ['Collage Maker'], gallery: ['Gallery'], '3d': ['3D Modeller'], music: ['Music Player'], wheel: ['Wheel Spinner'],
     authenticator: ['AI Text Detector', 'Check whether a text reads as machine-written.'], 'paint-classic': ['Paint Classic', 'A simple paint program in the classic style.'],
   };
   window.SLOP_ALL_APPS = window.SLOP_APPS;   // with the apps a profile hides (registry checks read this one)

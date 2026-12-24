@@ -68,6 +68,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.drive.title': 'Fillagring (Drive)', 'seo.reg.drive.tagline': 'Alla filer från alla appar, på en lokal enhet.', 'seo.mq.drive': 'Fillagring',
   'seo.reg.code.title': 'Kodredigerare', 'seo.reg.code.tagline': 'En kodredigerare för dina filer i Slop Drive. Inget laddas upp.', 'seo.mq.code': 'Kodredigerare',
   'seo.reg.sorter.title': 'Fotosortering: svep och behåll de bästa', 'seo.reg.sorter.tagline': 'Svep genom foton: gilla, ogilla, tagga och behåll de bästa. Inget laddas upp.', 'seo.mq.sorter': 'Fotosortering',
+  'seo.reg.collage.title': 'Collagemakare för foton', 'seo.reg.collage.tagline': 'Fotocollage i ett rutnät, en mosaik eller fritt, för utskrift och sociala medier. Inget laddas upp.', 'seo.mq.collage': 'Collagemakare för foton',
   'seo.reg.gallery.title': 'Bildgalleri', 'seo.reg.gallery.tagline': 'Ditt bildbibliotek, på den här enheten.', 'seo.mq.gallery': 'Bildgalleri',
   'seo.reg.3d.title': '3D-modellering', 'seo.reg.3d.tagline': 'En 3D-redigerare för enkla modeller och scener. Inget laddas upp.', 'seo.mq.3d': '3D-modellering',
   'seo.reg.music.title': 'Musikspelare', 'seo.reg.music.tagline': 'Spela upp ljudet i din Slop Drive. Inget laddas upp.', 'seo.mq.music': 'Musikspelare',

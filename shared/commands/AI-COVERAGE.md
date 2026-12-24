@@ -80,6 +80,7 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 | Slop Drive (`drive`) | ✓ 2 | ✓ 1 | ✓ 4 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Code (`code`) | ✓ 1 | ✓ 1 | ✓ 5 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Photo Sorter (`sorter`) | ✓ 1 | ✓ 2 | ✓ 3 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Collage (`collage`) | ✓ 1 | ✓ 1 | ✓ 9 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Gallery (`gallery`) | ✓ 1 | ✓ 2 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop 3D (`3d`) | ✓ 2 | ✓ 2 | ✓ 8 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Music (`music`) | ✓ 1 | ✓ 1 | ✓ 18 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
@@ -568,6 +569,13 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 - add: `add_photos`, `add_tags`
 - edit: `remove_photos`, `remove_tag`, `set_decision`
 - export: `export_photos`
+
+### Slop Collage
+
+- create: `new_collage`
+- add: `add_photos`
+- edit: `edit_photo`, `remove_photo`, `set_caption`, `set_caption_style`, `set_layout`, `set_look`, `set_page_size`, `shuffle_photos`, `swap_photos`
+- export: `export_collage`
 
 ### Slop Gallery
 

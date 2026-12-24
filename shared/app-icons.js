@@ -99,5 +99,6 @@
     reports: '<path d="M6 40h22"/><path d="M10 40V28M17 40V18M24 40V24"/><circle cx="34" cy="17" r="6"/><path d="M38.5 21.5 42 25"/>',
     watermark: '<rect x="6" y="8" width="36" height="32" rx="3"/><path d="M6 32l11-10 8 7 6-5 11 9"/><path d="M14 16l-4 4M24 16l-4 4M34 16l-4 4"/>',
     compress: '<rect x="15" y="15" width="18" height="18" rx="2"/><path d="M6 6l7 7M13 7v6H7M42 6l-7 7M35 7v6h6M6 42l7-7M7 35h6v6M42 42l-7-7M41 35h-6v6"/><path d="M18 30l4-5 3 3 2-2 3 4"/>',
+    collage: '<rect x="6" y="8" width="36" height="32" rx="3"/><path d="M25 8v32M25 23h17"/><circle cx="14" cy="18" r="3"/><path d="M6 34l7-7 6 5M29 19l4-5 5 5M29 35l4-5 5 5"/>',
   });
 })();

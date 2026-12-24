@@ -78,6 +78,7 @@
     ['drive', 'Filer', 'Alla filer från alla appar, på en lokal plats.'],
     ['code', 'Kodredigerare', 'En kodredigerare för dina filer. Inget laddas upp.'],
     ['sorter', 'Fotosortering', 'Svep genom bilder och behåll de bästa.'],
+    ['collage', 'Collagemakare', 'Sätt ihop foton till ett collage för utskrift och sociala medier.'],
     ['gallery', 'Bildgalleri', 'Ditt bildbibliotek, på den här enheten.'],
     ['3d', '3D-modellering', 'En 3D-redigerare för enkla modeller och scener.'],
     ['music', 'Musikspelare', 'Spela upp ljudfilerna bland dina filer.'],

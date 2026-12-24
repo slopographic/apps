@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.landing.nodes.description': 'O Slopnodes é uma calculadora de nós: fórmulas com nome, ligadas entre si, com unidades, moedas e datas. Uma mudança atualiza tudo. Nada é enviado.',
   'seo.landing.sorter.title': 'Seleção de fotos: guarde as melhores, grátis | Slop Photo Sorter',
   'seo.landing.sorter.description': 'Selecione um monte de fotos com as setas do teclado: curta, descarte ou etiquete cada uma e baixe as escolhidas em ZIP ou a lista em CSV. Grátis, sem envio.',
+  'seo.landing.collage.title': 'Criador de colagens: grade, mosaico e livre, grátis | Slop Collage',
+  'seo.landing.collage.description': 'Coloque de 2 a 9 fotos em uma grade, um mosaico ou um layout livre, mova e amplie cada uma, com bordas e legendas. Salve em PNG, JPEG ou PDF. Local.',
   'seo.landing.signature.title': 'Gerador grátis de assinatura de e-mail para Gmail e Outlook | Slopographic',
   'seo.landing.signature.description': 'O Slop Signature cria uma assinatura de e-mail profissional com o seu logotipo, contatos e redes sociais. Copie para Gmail, Outlook ou Apple Mail. Grátis.',
   'seo.landing.transcribe.title': 'Voz em texto: grave e transcreva no seu dispositivo | Slopographic',

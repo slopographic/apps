@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.nodes.description': 'Een knooppuntcalculator: benoemde formules die je aan hun namen koppelt. Verander een waarde en elk knooppunt daarna werkt bij. Draait in je browser.',
   'seo.app.sorter.title': 'Slop Photo Sorter: swipen om de beste foto’s te houden | Slopographic',
   'seo.app.sorter.description': 'Zet foto’s of een map neer en veeg er één voor één doorheen: like, dislike of tag elke foto. Download de bewaarde foto’s als ZIP. Er wordt niets geüpload.',
+  'seo.app.collage.title': 'Slop Collage: gratis fotocollagemaker zonder watermerk | Slopographic',
+  'seo.app.collage.description': 'Maak een fotocollage in je browser: 2 tot 9 foto\'s in een raster, mozaïek of vrije vorm, met randen en bijschriften. Voor print of social media: PNG, JPEG, PDF.',
   'seo.app.signature.title': 'Slop Signature: e-mailhandtekening maken | Slopographic',
   'seo.app.signature.description': 'Maak een e-mailhandtekening met je gegevens, logo en social-links in vier sjablonen en kopieer die daarna naar Gmail, Outlook of Apple Mail. Gratis.',
   'seo.app.transcribe.title': 'Slop Transcribe: spraak en video naar tekst | Slopographic',

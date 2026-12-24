@@ -68,6 +68,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.drive.title': 'Bestandsopslag (Drive)', 'seo.reg.drive.tagline': 'Elk bestand van elke app, in één lokale schijf.', 'seo.mq.drive': 'Bestandsopslag',
   'seo.reg.code.title': 'Codeeditor', 'seo.reg.code.tagline': 'Een codeeditor voor je Slop Drive-bestanden. Niets geüpload.', 'seo.mq.code': 'Codeeditor',
   'seo.reg.sorter.title': 'Fotosorteerder: vegen om de beste te houden', 'seo.reg.sorter.tagline': 'Veeg door foto’s: leuk, niet leuk, taggen, de beste houden. Niets geüpload.', 'seo.mq.sorter': 'Fotosorteerder',
+  'seo.reg.collage.title': 'Fotocollagemaker', 'seo.reg.collage.tagline': 'Fotocollages in een raster, een mozaïek of vrije vorm, voor print en sociale media. Er wordt niets geüpload.', 'seo.mq.collage': 'Fotocollagemaker',
   'seo.reg.gallery.title': 'Fotogalerij', 'seo.reg.gallery.tagline': 'Je fotobibliotheek, op dit apparaat.', 'seo.mq.gallery': 'Fotogalerij',
   'seo.reg.3d.title': '3D-modelleur', 'seo.reg.3d.tagline': 'Een 3D-editor voor eenvoudige modellen en scènes. Niets geüpload.', 'seo.mq.3d': '3D-modelleur',
   'seo.reg.music.title': 'Muziekspeler', 'seo.reg.music.tagline': 'Speel de audio in je Slop Drive af. Niets geüpload.', 'seo.mq.music': 'Muziekspeler',

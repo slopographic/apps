@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.landing.nodes.description': 'Slopnodes 是一款节点计算器：用名称相互引用的命名公式，可带单位、货币和日期。修改一个值，所有节点会同时更新。不上传任何内容。',
   'seo.landing.sorter.title': '照片筛选工具：左右滑动保留最佳照片，免费 | Slop Photo Sorter',
   'seo.landing.sorter.description': '用方向键筛选一批照片：为每张照片选择喜欢、不喜欢或加标签，然后把保留的照片打包为 ZIP 下载，或把列表导出为 CSV。免费，不上传任何内容。',
+  'seo.landing.collage.title': '照片拼贴制作：网格、马赛克和自由布局，免费 | Slop Collage',
+  'seo.landing.collage.description': '将 2 到 9 张照片排成网格、马赛克或自由布局，逐张移动和缩放，并添加边框和标题。可保存为 PNG、JPEG 或 PDF。本地完成。',
   'seo.landing.signature.title': '免费电子邮件签名生成器，适用于 Gmail 和 Outlook | Slopographic',
   'seo.landing.signature.description': 'Slop Signature 制作专业的电子邮件签名，包含你的徽标、联系方式和社交链接。可复制到 Gmail、Outlook 或 Apple Mail 中。免费。',
   'seo.landing.transcribe.title': '语音转文字：在你的设备上录制和转录 | Slopographic',

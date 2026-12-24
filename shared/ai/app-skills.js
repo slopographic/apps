@@ -72,6 +72,7 @@
     "drive": {"create":["new_document","new_folder"],"add":["add_file"],"ops":[]},
     "code": {"create":["new_file"],"add":["insert_text"],"ops":[]},
     "sorter": {"create":["new_sort"],"add":["add_photos","add_tags"],"ops":[]},
+    "collage": {"create":["new_collage"],"add":["add_photos"],"ops":[]},
     "gallery": {"create":["new_album"],"add":["add_photos","add_to_album"],"ops":[]},
     "3d": {"create":["build_scene","new_scene"],"add":["add_model","add_object"],"ops":[]},
     "music": {"create":["create_playlist"],"add":["add_to_playlist"],"ops":[]},

@@ -51,6 +51,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ui.appdesc.shrink': 'Zmniejsz wideo tak, by zmieściło się w limicie rozmiaru: 10 MB dla Discorda, 25 MB dla poczty albo dowolny rozmiar. Przepływność jest wyliczana z długości, z dwoma przebiegami dopasowania, na tym urządzeniu.',
   'ui.appdesc.audio': 'Tnij, przycinaj i łącz pliki audio na tym urządzeniu: wyciszenia, głośność, szybkość i wysokość, korektor i redukcja szumów, zapisywane jako MP3, WAV lub dzwonek.',
   'ui.appdesc.sorter': 'Przeglądaj stos zdjęć po jednym: polub, nie polub lub otaguj każde, potem zachowaj najlepsze jako ZIP albo w Slop Drive.',
+  'ui.appdesc.collage': 'Twórz kolaż zdjęć: od 2 do 9 zdjęć w siatce, mozaice lub swobodnym układzie, każde przesunięte i powiększone w swojej komórce, z odstępami, obramowaniami, zaokrąglonymi rogami i podpisami, jako PNG, JPEG lub PDF do druku albo mediów społecznościowych.',
   'ui.appdesc.serials': 'Policz unikalne numery seryjne z partii zdjęć: tabelę unikalnych numerów, tabelę sum i eksport CSV, wszystko na tym urządzeniu.',
   'ui.appdesc.qr': 'Twórz kody QR dla linków, Wi-Fi, kontaktów, wydarzeń i nie tylko, w kolorze, jako SVG lub PNG, albo w seriach.',
   'ui.appdesc.wheel': 'Zakręć kołem z imionami lub opcjami i wagami, zdejmij zwycięzcę z koła w losowaniu, podziel listę na zespoły, rzucaj monetami, kostkami i losuj liczby.',

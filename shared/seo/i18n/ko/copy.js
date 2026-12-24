@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.app.nodes.description': '이름 붙인 수식을 이름으로 연결하는 노드 계산기입니다. 값을 바꾸면 아래에 연결된 모든 노드가 갱신됩니다. 브라우저에서 실행됩니다.',
   'seo.app.sorter.title': 'Slop Photo Sorter: 밀어서 좋은 사진 고르기 | Slopographic',
   'seo.app.sorter.description': '사진이나 폴더를 놓고 한 장씩 넘기세요. 각 사진에 좋아요, 싫어요, 태그를 붙이고 고른 사진을 ZIP으로 받습니다. 업로드되지 않습니다.',
+  'seo.app.collage.title': 'Slop Collage: 무료 사진 콜라주 만들기, 워터마크 없음 | Slopographic',
+  'seo.app.collage.description': '브라우저에서 사진 콜라주를 만드세요: 격자, 모자이크 또는 자유 배치로 사진 2~9장을 간격, 테두리, 캡션과 함께 배치합니다. PNG, JPEG, PDF로 저장.',
   'seo.app.signature.title': 'Slop Signature: 이메일 서명 만들기 | Slopographic',
   'seo.app.signature.description': '내 정보, 로고, 소셜 링크를 넣어 이메일 서명을 4가지 서식으로 만드세요. 그다음 Gmail, Outlook, Apple Mail에 복사해 넣으면 됩니다. 무료입니다.',
   'seo.app.transcribe.title': 'Slop Transcribe: 음성, MP3, 영상을 텍스트로 | Slopographic',

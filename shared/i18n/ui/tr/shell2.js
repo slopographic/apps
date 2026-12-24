@@ -49,6 +49,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.appdesc.shrink': 'Bir videoyu bir boyut sınırına sığacak şekilde küçültün: Discord için 10 MB, e-posta için 25 MB ya da herhangi bir boyut. Bit hızı süreden hesaplanır, sığması için iki geçiş yapılır, bu cihazda.',
   'ui.appdesc.audio': 'Bu cihazda ses dosyalarını kesin, kırpın ve birleştirin: geçiş efektleri, ses seviyesi, hız ve perde, ekolayzır ve gürültü azaltma; MP3, WAV ya da zil sesi olarak kaydedin.',
   'ui.appdesc.sorter': 'Bir yığın fotoğrafı tek tek kaydırın: her birini beğenin, beğenmeyin ya da etiketleyin; ardından en iyilerini ZIP olarak ya da Slop Drive’da tutun.',
+  'ui.appdesc.collage': 'Bir fotoğraf kolajı yapın: bir ızgarada, mozaikte ya da serbest biçimde 2 ila 9 fotoğraf, her biri hücresinde taşınmış ve yakınlaştırılmış; aralık, kenarlık, yuvarlatılmış köşeler ve altyazılarla; baskı ya da sosyal medya için PNG, JPEG ya da PDF olarak.',
   'ui.appdesc.serials': 'Bir fotoğraf grubundan benzersiz seri numaralarını sayın: benzersiz seri numaraları tablosu, toplamlar tablosu ve bir CSV dışa aktarımı; hepsi bu cihazda.',
   'ui.appdesc.qr': 'Bağlantılar, Wi-Fi, kişiler, etkinlikler ve daha fazlası için QR kodları üretin; renkli olarak, SVG ya da PNG biçiminde ya da toplu olarak.',
   'ui.appdesc.wheel': 'Ağırlıklı isim ya da seçeneklerden oluşan bir çarkı çevirin, bir çekiliş için kazananı çarktan çıkarın, bir listeyi takımlara bölün, para atın, zar atın ve rastgele sayılar seçin.',

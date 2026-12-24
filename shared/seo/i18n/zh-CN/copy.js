@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.app.nodes.description': '节点计算器：用名称相互引用的命名公式。修改一个值，其下游的所有节点都会自动更新。在浏览器中运行。',
   'seo.app.sorter.title': 'Slop Photo Sorter：左右滑动保留最佳照片 | Slopographic',
   'seo.app.sorter.description': '拖入照片或文件夹，逐张左右滑动：喜欢、不喜欢或为每张加标签。把保留的照片打包为 ZIP 下载。图片不会上传。',
+  'seo.app.collage.title': 'Slop Collage：免费照片拼贴制作，无水印 | Slopographic',
+  'seo.app.collage.description': '在浏览器中制作照片拼贴：2 到 9 张照片排成网格、马赛克或自由布局，可加边框和标题。适合打印或社交媒体，保存为 PNG、JPEG 或 PDF。',
   'seo.app.signature.title': 'Slop Signature：电子邮件签名生成器 | Slopographic',
   'seo.app.signature.description': '用你的信息、徽标和社交链接，从四种模板制作电子邮件签名，然后复制到 Gmail、Outlook 或 Apple Mail。免费。',
   'seo.app.transcribe.title': 'Slop Transcribe：语音、MP3 和视频转文字 | Slopographic',

@@ -68,6 +68,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.drive.title': 'ファイルストレージ（Drive）', 'seo.reg.drive.tagline': 'すべてのアプリのすべてのファイルを、1つのローカルドライブに。', 'seo.mq.drive': 'ファイルストレージ（Drive）',
   'seo.reg.code.title': 'コードエディター', 'seo.reg.code.tagline': 'Slop Driveのファイル向けのコードエディターです。アップロードはありません。', 'seo.mq.code': 'コードエディター',
   'seo.reg.sorter.title': '写真の選別：スワイプで良い写真を残す', 'seo.reg.sorter.tagline': '写真をスワイプして、いいね、よくない、タグ付けで、良い写真を残します。アップロードはありません。', 'seo.mq.sorter': '写真の選別：スワイプで良い写真を残す',
+  'seo.reg.collage.title': '写真コラージュ作成', 'seo.reg.collage.tagline': '格子、モザイク、自由配置の写真コラージュ。印刷とソーシャルメディア向け。アップロードはされません。', 'seo.mq.collage': '写真コラージュ作成',
   'seo.reg.gallery.title': '写真ギャラリー', 'seo.reg.gallery.tagline': 'この端末にある写真ライブラリ。', 'seo.mq.gallery': '写真ギャラリー',
   'seo.reg.3d.title': '3Dモデラー', 'seo.reg.3d.tagline': 'シンプルなモデルとシーンのための3Dエディターです。アップロードはありません。', 'seo.mq.3d': '3Dモデラー',
   'seo.reg.music.title': '音楽プレーヤー', 'seo.reg.music.tagline': 'Slop Driveの音声を再生します。アップロードはありません。', 'seo.mq.music': '音楽プレーヤー',

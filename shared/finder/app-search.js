@@ -60,6 +60,7 @@
     translate: ['translator', 'translate text', 'translate subtitles', 'srt translator', 'vtt', 'google translate', 'deepl', 'offline translator', 'detect language', 'glossary'],
     recorder: ['screen recorder', 'record screen', 'screen capture', 'webcam recorder', 'voice recorder', 'loom', 'screencast', 'record tab'],
     shrink: ['compress video', 'video compressor', 'shrink video', 'reduce video size', 'discord', '8mb', '10mb', '25mb', 'email video', 'target size'],
+    collage: ['collage', 'photo collage', 'collage maker', 'photo grid', 'picture collage', 'instagram collage', 'photo montage', 'mosaic', 'print collage', 'canva'],
     sorter: ['photo sorter', 'image sorter', 'swipe photos', 'tinder for photos', 'cull photos', 'keep or delete', 'pick best photos', 'tag photos'],
     serials: ['serial', 'serial number', 'cisco', 'inventory', 'count', 'photos', 'ocr', 'asset', 'label', 'quantity'],
     qr: ['qr', 'qr code', 'barcode', 'wifi', 'wi-fi', 'vcard', 'link code', 'generate'],
