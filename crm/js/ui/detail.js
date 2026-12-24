@@ -1,6 +1,7 @@
 // The customer detail panel: photo and name, contact details (every phone, email and address with its label), tags and
 // groups, pipeline stage and follow-up, categories, dated notes, and the orders and invoices of this customer (read from
-// the shared collections). Re-drawn whenever the store changes.
+// the shared collections). Re-drawn when the open customer, its orders and invoices or the settings change; what the
+// person has typed and not saved (a note, categories, a call to schedule) and the focus are carried over the redraw.
 (function (g) {
   'use strict';
   const NS = (g.SlopCrm = g.SlopCrm || {});
@@ -50,13 +51,16 @@
   function pipeline(c) {
     const stage = el('select', { id: 'dStage', 'aria-label': tr('crm.dt.stage_aria'), onchange: (e) => NS.menu.moveTo(c.id, e.target.value) },
       NS.STAGES.map((s) => el('option', { value: s, selected: s === c.stage }, NS.stageLabel(s))));
+    // saved on blur or Enter, not on each change: typing a year digit by digit is a change per digit
+    const saveFollow = async (e) => {
+      const v = e.target.value;
+      if (v === (c.followUp || '')) return;
+      if (v && !NS.util.isDate(v)) { UI.toast(tr('crm.dt.bad_date')); return; }
+      const r = await NS.customers.setFollowUp(c.id, v);
+      if (!r.ok) UI.toast(NS.util.refusal(r));
+    };
     const follow = el('input', { type: 'date', id: 'dFollow', value: c.followUp || '', 'aria-label': tr('crm.dt.follow_aria'),
-      onchange: async (e) => {
-        const v = e.target.value;
-        if (v && !NS.util.isDate(v)) { UI.toast(tr('crm.dt.bad_date')); return; }
-        const r = await NS.customers.setFollowUp(c.id, v);
-        if (!r.ok) UI.toast(NS.util.refusal(r));
-      } });
+      onblur: saveFollow, onkeydown: (e) => { if (e.key === 'Enter') saveFollow(e); } });
     return sect(tr('crm.dt.pipeline'),
     el('label', { class: 'field' }, el('span', null, tr('crm.dt.stage')), stage),
     el('label', { class: 'field' }, el('span', null, tr('crm.dt.follow_aria')), follow),
@@ -79,6 +83,7 @@
     const add = async () => {
       if (!NS.util.isDate(date.value)) { UI.toast(tr('crm.dt.note_need_date')); return; }
       const r = await NS.customers.addNote(c.id, text.value, date.value);
+      if (r.ok) text.value = '';
       UI.toast(r.ok ? tr('crm.dt.note_added') : NS.util.refusal(r));
     };
     const list = NS.notes.newestFirst(NS.notes.parse(c.notes));
@@ -122,22 +127,55 @@
     if (fp) fp.footer(list);
   }
 
+  // The fields a person types into. A field whose value differs from the one it was drawn with holds unsaved typing.
+  const DRAFTS = ['dFollow', 'dCats', 'dNoteDate', 'dNoteText', 'dSchedDay', 'dSchedTime', 'dSchedKind'];
+  let shown = { id: null, sig: '', drawn: {} };
+
+  /** Shows a message in place of the customer; the next customer drawn is drawn fresh. */
+  function plain(node) {
+    shown = { id: null, sig: '', drawn: {} };
+    foot([]);
+    $('dBody').replaceChildren(node);
+  }
+
+  /** The unsaved values and the focused field (with its caret) of the panel now on screen. */
+  function typing() {
+    const kept = {};
+    for (const k of DRAFTS) { const x = $(k); if (x && x.value !== shown.drawn[k]) kept[k] = x.value; }
+    const a = document.activeElement, focus = a && DRAFTS.includes(a.id) ? a.id : null;
+    const caret = a && a.id === 'dNoteText' ? [a.selectionStart, a.selectionEnd] : null;
+    return { kept, focus, caret };
+  }
+
+  function putBack({ kept, focus, caret }) {
+    for (const k of DRAFTS) { const x = $(k); if (x) shown.drawn[k] = x.value; }
+    for (const [k, v] of Object.entries(kept)) $(k).value = v;
+    if (focus) $(focus).focus({ preventScroll: true });
+    if (caret) $('dNoteText').setSelectionRange(caret[0], caret[1]);
+  }
+
   async function render() {
     const body = $('dBody');
     const id = NS.state.current;
-    foot([]);
-    if (!id) { body.replaceChildren(el('p', { class: 'empty' }, tr('crm.dt.pick'))); return; }
+    if (!id) { plain(el('p', { class: 'empty' }, tr('crm.dt.pick'))); return; }
     const r = await NS.customers.get(id);
-    if (!r.ok) { body.replaceChildren(el('p', { class: 'msg', role: 'alert' }, NS.util.refusal(r))); return; }
-    if (!r.value) { body.replaceChildren(el('p', { class: 'empty' }, tr('crm.dt.gone'))); return; }
+    if (!r.ok) { plain(el('p', { class: 'msg', role: 'alert' }, NS.util.refusal(r))); return; }
+    if (!r.value) { plain(el('p', { class: 'empty' }, tr('crm.dt.gone'))); return; }
     const c = r.value, cur = NS.state.settings;
     const h = await NS.history.of(id);
-    if (!h.ok) { body.replaceChildren(el('p', { class: 'msg', role: 'alert' }, NS.util.refusal(h))); return; }
+    if (!h.ok) { plain(el('p', { class: 'msg', role: 'alert' }, NS.util.refusal(h))); return; }
+    // the labels are drawn too (tags and groups by name), so their records count; another customer's change does not
+    const labels = await NS.labels.load();
+    const sig = JSON.stringify([c, h.value, cur, labels.ok ? labels.value : null, document.documentElement.lang]);
+    if (id === shown.id && sig === shown.sig) return;
+    const was = id === shown.id ? typing() : { kept: {}, focus: null, caret: null };
+    shown = { id, sig, drawn: {} };
     body.replaceChildren(header(c), contact(c), tagsAndGroups(c), pipeline(c), categories(c), notes(c, cur.locale), schedule(c),
       sect(tr('crm.dt.orders'), docList(h.value.orders, cur, cur.locale, tr('crm.dt.orders'), tr('crm.dt.no_orders'))),
       sect(tr('crm.dt.invoices'), docList(h.value.invoices, cur, cur.locale, tr('crm.dt.invoices'), tr('crm.dt.no_invoices'))));
       foot([{ el: el('button', { type: 'button', class: 'btn primary', onclick: () => NS.form.open(c.id) }, tr('crm.dt.edit')) },   // i18n-ignore: class names
       { el: el('button', { type: 'button', class: 'btn danger', onclick: () => NS.menu.removeCustomer(c) }, tr('crm.dt.delete')) }]);   // i18n-ignore: class names
+    putBack(was);
   }
 
   NS.views = NS.views || {};
