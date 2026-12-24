@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.task.collage.photo-collage-maker.faq.3.1': 'Ja. JPEG-, PNG-, WebP- und HEIC-Fotos funktionieren alle; HEIC wird von Safari gelesen oder von einem Decoder, den die Seite einmal nachlädt.',
   'seo.task.collage.instagram-collage.crumb': 'Instagram-Collage',
   'seo.task.collage.instagram-collage.title': 'Instagram-Collage-Macher: quadratisch, Hochformat 4:5 und Story',
-  'seo.task.collage.instagram-collage.description': 'Mach eine Collage in den Formaten, die Instagram verwendet: Quadrat 1080 × 1080, Hochformat-Beitrag 1080 × 1350 oder Story 1080 × 1920. Gratis, im Browser, nichts wird hochgeladen.',
+  'seo.task.collage.instagram-collage.description': 'Mach eine Collage in den Instagram-Formaten: Quadrat 1080 × 1080, Hochformat 1080 × 1350 oder Story 1080 × 1920. Gratis, im Browser, nichts wird hochgeladen.',
   'seo.task.collage.instagram-collage.h1': 'Eine Collage für Instagram erstellen',
   'seo.task.collage.instagram-collage.lead': 'Ein Beitrag oder eine Story wirkt am besten in dem Format, in dem Instagram sie zeigt. Slop Collage beginnt mit dem Hochformat 4:5 und ordnet deine Fotos dafür an, fertig zum Posten.',
   'seo.task.collage.instagram-collage.cta': 'Instagram-Collage erstellen',

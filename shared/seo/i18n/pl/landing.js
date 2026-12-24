@@ -85,7 +85,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.sorter.title': 'Selekcja zdjęć: przesuń, by zostawić najlepsze | Slop Photo Sorter',
   'seo.landing.sorter.description': 'Przeglądaj stos zdjęć strzałkami: polub, odrzuć lub otaguj każde, potem pobierz wybrane jako ZIP albo listę jako CSV. Za darmo, nic nie jest przesyłane.',
   'seo.landing.collage.title': 'Kreator kolaży: siatka, mozaika i swobodny układ, za darmo | Slop Collage',
-  'seo.landing.collage.description': 'Ułóż od 2 do 9 zdjęć w siatce, mozaice lub swobodnym układzie, przesuwaj i powiększaj każde, dodaj obramowania i podpisy. Zapisz jako PNG, JPEG lub PDF. Lokalnie.',
+  'seo.landing.collage.description': 'Ułóż od 2 do 9 zdjęć w siatce, mozaice lub swobodnym układzie, przesuwaj i powiększaj każde, dodaj ramki i podpisy. Zapisz jako PNG, JPEG lub PDF. Lokalnie.',
   'seo.landing.signature.title': 'Darmowy generator podpisu e-mail do Gmaila i Outlooka | Slopographic',
   'seo.landing.signature.description': 'Slop Signature tworzy podpis e-mail z logo, danymi i linkami społecznościowymi. Skopiuj go do Gmaila, Outlooka lub Apple Mail. Za darmo.',
   'seo.landing.transcribe.title': 'Głos na tekst: nagraj i przepisz na swoim urządzeniu | Slopographic',

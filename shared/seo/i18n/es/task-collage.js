@@ -1,8 +1,8 @@
 /* SEO copy, español: task-collage. Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('es', {
   'seo.task.collage.photo-collage-maker.crumb': 'Creador de collages de fotos',
-  'seo.task.collage.photo-collage-maker.title': 'Creador de collages de fotos online: gratis, sin marca de agua, sin registro',
-  'seo.task.collage.photo-collage-maker.description': 'Crea un collage de fotos en tu navegador: de 2 a 9 fotos en una cuadrícula, un mosaico o en forma libre, con espaciado, bordes y pies de foto. Guárdalo como PNG, JPEG o PDF.',
+  'seo.task.collage.photo-collage-maker.title': 'Creador de collages de fotos online: gratis, sin marca de agua ni registro',
+  'seo.task.collage.photo-collage-maker.description': 'Crea un collage de fotos en tu navegador: de 2 a 9 fotos en cuadrícula, mosaico o forma libre, con espaciado, bordes y pies de foto. Guarda PNG, JPEG o PDF.',
   'seo.task.collage.photo-collage-maker.h1': 'Crea un collage de fotos',
   'seo.task.collage.photo-collage-maker.lead': 'Elige tus fotos y Slop Collage las coloca por ti. Mueve y amplía cada una en su celda, intercámbialas, añade bordes y pies de foto, y descarga el resultado. Tus fotos nunca salen de tu dispositivo.',
   'seo.task.collage.photo-collage-maker.cta': 'Crear un collage',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.task.collage.photo-collage-maker.faq.3.1': 'Sí. Las fotos JPEG, PNG, WebP y HEIC funcionan; Safari lee HEIC, o lo hace un decodificador que la página descarga una vez.',
   'seo.task.collage.instagram-collage.crumb': 'Collage para Instagram',
   'seo.task.collage.instagram-collage.title': 'Creador de collages para Instagram: cuadrado, vertical 4:5 e historia',
-  'seo.task.collage.instagram-collage.description': 'Crea un collage en los tamaños que usa Instagram: cuadrado de 1080 × 1080, publicación vertical de 1080 × 1350 o historia de 1080 × 1920. Gratis, en tu navegador, sin subir nada.',
+  'seo.task.collage.instagram-collage.description': 'Crea un collage en los tamaños de Instagram: cuadrado 1080 × 1080, vertical 1080 × 1350 o historia 1080 × 1920. Gratis, en tu navegador, sin subir nada.',
   'seo.task.collage.instagram-collage.h1': 'Crea un collage para Instagram',
   'seo.task.collage.instagram-collage.lead': 'Una publicación o una historia se ve mejor en el tamaño en que Instagram la muestra. Slop Collage empieza con el tamaño vertical 4:5 y coloca tus fotos para él, listo para publicar.',
   'seo.task.collage.instagram-collage.cta': 'Crear un collage para Instagram',

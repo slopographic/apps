@@ -85,7 +85,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.sorter.title': 'Fotoğraf eleme aracı: en iyileri tutmak için kaydırın | Slop Photo Sorter',
   'seo.landing.sorter.description': 'Bir yığın fotoğrafı ok tuşlarıyla eleyin: beğenin, beğenmeyin ya da etiketleyin; tutulanları ZIP, listeyi CSV indirin. Ücretsiz, yükleme yok.',
   'seo.landing.collage.title': 'Kolaj oluşturucu: ızgara, mozaik ve serbest, ücretsiz | Slop Collage',
-  'seo.landing.collage.description': '2 ila 9 fotoğrafı bir ızgarada, mozaikte ya da serbest düzende yerleştirin, her birini taşıyın ve yakınlaştırın; kenarlık ve altyazı ekleyin. PNG, JPEG ya da PDF olarak kaydedin. Yerel.',
+  'seo.landing.collage.description': '2–9 fotoğrafı ızgara, mozaik ya da serbest düzende yerleştirin, her birini taşıyıp yakınlaştırın, kenarlık ve altyazı ekleyin. PNG, JPEG, PDF olarak kaydedin.',
   'seo.landing.signature.title': 'Gmail ve Outlook için ücretsiz e-posta imzası oluşturucu | Slopographic',
   'seo.landing.signature.description': 'Slop Signature logonuz, iletişim bilgileriniz ve sosyal bağlantılarınızla profesyonel bir e-posta imzası yapar. Gmail, Outlook ya da Apple Mail’e kopyalayın.',
   'seo.landing.transcribe.title': 'Sesten metne: cihazınızda kaydedin ve metne çevirin | Slopographic',

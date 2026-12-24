@@ -1,8 +1,8 @@
 /* SEO copy, italiano: task-collage. Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('it', {
   'seo.task.collage.photo-collage-maker.crumb': 'Creatore di collage di foto',
-  'seo.task.collage.photo-collage-maker.title': 'Creatore di collage di foto online: gratis, senza filigrana, senza registrazione',
-  'seo.task.collage.photo-collage-maker.description': 'Crea un collage di foto nel browser: da 2 a 9 foto in una griglia, un mosaico o a forma libera, con spaziatura, bordi e didascalie. Salvalo come PNG, JPEG o PDF.',
+  'seo.task.collage.photo-collage-maker.title': 'Collage di foto online: gratis, senza filigrana, senza registrazione',
+  'seo.task.collage.photo-collage-maker.description': 'Crea un collage di foto nel browser: da 2 a 9 foto in griglia, a mosaico o a forma libera, con spaziatura, bordi e didascalie. Salvalo come PNG, JPEG o PDF.',
   'seo.task.collage.photo-collage-maker.h1': 'Crea un collage di foto',
   'seo.task.collage.photo-collage-maker.lead': 'Scegli le tue foto e Slop Collage le dispone per te. Sposta e ingrandisci ciascuna nella sua cella, scambiale, aggiungi bordi e didascalie e scarica il risultato. Le tue foto non lasciano mai il dispositivo.',
   'seo.task.collage.photo-collage-maker.cta': 'Crea un collage',
@@ -38,7 +38,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.task.collage.instagram-collage.faq.2.1': 'Vanno bene entrambi. Un JPEG è più leggero da inviare; Instagram in ogni caso converte ogni caricamento in un proprio JPEG.',
   'seo.task.collage.print-photo-collage.crumb': 'Collage di foto da stampare',
   'seo.task.collage.print-photo-collage.title': 'Stampa un collage di foto: A4, Letter o 10 × 15 cm a 300 dpi',
-  'seo.task.collage.print-photo-collage.description': 'Crea un collage di foto da stampare su carta A4, US Letter, 10 × 15 cm o 13 × 18 cm a 300 dpi, in verticale o in orizzontale, come PDF o immagine. Nulla viene caricato.',
+  'seo.task.collage.print-photo-collage.description': 'Crea un collage di foto da stampare su A4, US Letter, 10 × 15 cm o 13 × 18 cm a 300 dpi, verticale o orizzontale, come PDF o immagine. Nulla viene caricato.',
   'seo.task.collage.print-photo-collage.h1': 'Crea un collage di foto da stampare',
   'seo.task.collage.print-photo-collage.lead': 'Un collage per il frigo, un biglietto o una stampa fotografica ha bisogno della forma della carta e di abbastanza pixel. Slop Collage lo crea a 300 punti per pollice, come PDF della pagina o come immagine.',
   'seo.task.collage.print-photo-collage.cta': 'Crea un collage da stampare',

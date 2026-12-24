@@ -1,8 +1,8 @@
 /* SEO copy, français : task-collage. Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.collage.photo-collage-maker.crumb': 'Créateur de collage photo',
-  'seo.task.collage.photo-collage-maker.title': 'Créateur de collage photo en ligne : gratuit, sans filigrane, sans inscription',
-  'seo.task.collage.photo-collage-maker.description': 'Créez un collage photo dans votre navigateur : de 2 à 9 photos en grille, en mosaïque ou en forme libre, avec espacement, bordures et légendes. Enregistrez-le en PNG, JPEG ou PDF.',
+  'seo.task.collage.photo-collage-maker.title': 'Collage photo en ligne : gratuit, sans filigrane, sans inscription',
+  'seo.task.collage.photo-collage-maker.description': 'Créez un collage photo dans le navigateur : 2 à 9 photos en grille, mosaïque ou forme libre, avec espacement, bordures et légendes. En PNG, JPEG ou PDF.',
   'seo.task.collage.photo-collage-maker.h1': 'Créer un collage photo',
   'seo.task.collage.photo-collage-maker.lead': 'Choisissez vos photos et Slop Collage les dispose pour vous. Déplacez et zoomez chacune dans sa cellule, échangez-les, ajoutez des bordures et des légendes, puis téléchargez le résultat. Vos photos ne quittent jamais votre appareil.',
   'seo.task.collage.photo-collage-maker.cta': 'Créer un collage',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.collage.photo-collage-maker.faq.3.1': 'Oui. Les photos JPEG, PNG, WebP et HEIC fonctionnent ; HEIC est lu par Safari, ou par un décodeur que la page télécharge une fois.',
   'seo.task.collage.instagram-collage.crumb': 'Collage Instagram',
   'seo.task.collage.instagram-collage.title': 'Créateur de collage Instagram : carré, portrait 4:5 et story',
-  'seo.task.collage.instagram-collage.description': 'Créez un collage aux formats qu\'Instagram utilise : carré de 1080 × 1080, publication portrait de 1080 × 1350 ou story de 1080 × 1920. Gratuit, dans votre navigateur, rien n\'est envoyé.',
+  'seo.task.collage.instagram-collage.description': 'Créez un collage aux formats d\'Instagram : carré 1080 × 1080, portrait 1080 × 1350 ou story 1080 × 1920. Gratuit, dans votre navigateur, rien n\'est envoyé.',
   'seo.task.collage.instagram-collage.h1': 'Créer un collage pour Instagram',
   'seo.task.collage.instagram-collage.lead': 'Une publication ou une story rend mieux au format qu\'Instagram affiche. Slop Collage commence au format portrait 4:5 et dispose vos photos pour lui, prêtes à publier.',
   'seo.task.collage.instagram-collage.cta': 'Créer un collage Instagram',
@@ -38,7 +38,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.collage.instagram-collage.faq.2.1': 'Les deux conviennent. Un JPEG est plus léger à envoyer ; Instagram transforme de toute façon chaque envoi en son propre JPEG.',
   'seo.task.collage.print-photo-collage.crumb': 'Collage photo à imprimer',
   'seo.task.collage.print-photo-collage.title': 'Imprimer un collage photo : A4, Lettre ou 10 × 15 cm à 300 ppp',
-  'seo.task.collage.print-photo-collage.description': 'Créez un collage photo à imprimer sur papier A4, Lettre US, 10 × 15 cm ou 13 × 18 cm à 300 ppp, en portrait ou en paysage, en PDF ou en image. Rien n\'est envoyé.',
+  'seo.task.collage.print-photo-collage.description': 'Créez un collage photo à imprimer sur A4, Lettre US, 10 × 15 cm ou 13 × 18 cm à 300 ppp, en portrait ou en paysage, en PDF ou en image. Rien n\'est envoyé.',
   'seo.task.collage.print-photo-collage.h1': 'Créer un collage photo à imprimer',
   'seo.task.collage.print-photo-collage.lead': 'Un collage pour le frigo, une carte ou un tirage photo a besoin du format du papier et de assez de pixels. Slop Collage le fait à 300 points par pouce, en PDF de la page ou en image.',
   'seo.task.collage.print-photo-collage.cta': 'Créer un collage à imprimer',
