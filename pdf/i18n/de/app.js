@@ -124,4 +124,5 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'pdf.app.preview_step1': 'PDFs oder Bilder ablegen',
   'pdf.app.preview_step2': 'Seiten neu anordnen, zusammenführen, unterschreiben oder stempeln',
   'pdf.app.preview_step3': 'Die neue PDF herunterladen',
+  'pdf.app.wait_edit': 'Einen Moment: Eine Änderung an der Seite wird noch vorgenommen.',
 });

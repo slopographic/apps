@@ -272,4 +272,15 @@ window.SlopI18n && window.SlopI18n.add('ar', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'لا يمكن إزالة النص القديم من هذه الصفحة؛ إنه مخفي تحت غطاء.',
+  'pdf.ed.link_add': 'إضافة رابط',
+  'pdf.ed.link_edit': 'تحرير الرابط',
+  'pdf.ed.link_edit_dots': 'تحرير الرابط…',
+  'pdf.ed.link_target': 'عنوان ويب أو بريد إلكتروني أو رقم صفحة',
+  'pdf.ed.link_ph': 'https://example.com أو 3',
+  'pdf.ed.link_no_page': 'لا توجد صفحة {n}: المستند يحتوي على {total}.',
+  'pdf.ed.link_refused': 'يمكن أن تكون الروابط عناوين ويب (http وhttps) وبريدًا إلكترونيًا فقط.',
+  'pdf.ed.undo_add_link': 'إضافة رابط',
+  'pdf.ed.undo_edit_link': 'تحرير الرابط',
+  'pdf.ed.sb_link': 'رابط…',
+  'pdf.ed.an_link': 'رابط',
 });

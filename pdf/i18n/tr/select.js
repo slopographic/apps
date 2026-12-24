@@ -37,6 +37,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'pdf.se.undo_move_n': '{n} öğeyi taşı',
   'pdf.se.undo_move_para_page': 'Paragrafı sayfaya taşı',
   'pdf.se.undo_move_to_page': 'Sayfaya taşı',
+  "pdf.se.undo_move_n_to_page": "{n} öğeyi sayfaya taşı",
+  "pdf.se.undo_copy_n_to_page": "{n} öğeyi sayfaya kopyala",
   'pdf.se.undo_paste': '{n} öğeyi yapıştır',
   'pdf.se.undo_paste#one': '{n} öğeyi yapıştır',
   'pdf.se.undo_paste_pages': '{n} sayfaya yapıştır',

@@ -37,6 +37,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'pdf.se.undo_move_n': 'Sposta {n} elementi',
   'pdf.se.undo_move_para_page': 'Sposta paragrafo nella pagina',
   'pdf.se.undo_move_to_page': 'Sposta nella pagina',
+  "pdf.se.undo_move_n_to_page": "Sposta {n} elementi nella pagina",
+  "pdf.se.undo_copy_n_to_page": "Copia {n} elementi nella pagina",
   'pdf.se.undo_paste': 'Incolla {n} elementi',
   'pdf.se.undo_paste#one': 'Incolla {n} elemento',
   'pdf.se.undo_paste_pages': 'Incolla su {n} pagine',

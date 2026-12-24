@@ -116,4 +116,9 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'pdf.io.cover_made#many': '{n} stron jest teraz obrazami: stary tekst został usunięty na dobre.',
   'pdf.io.cover_undo': 'Zamień strony w obrazy',
   'pdf.io.cover_file_name': 'Strony jako obrazy.pdf',
+  'pdf.core.range_empty': 'Wpisz co najmniej jeden zakres stron, na przykład 1-3, 5, 8-',
+  'pdf.core.range_bad': '„{range}” nie jest zakresem stron',
+  'pdf.core.range_out': '„{range}” jest poza zakresem 1–{max}',
+  'pdf.io.check_pages': 'Sprawdzenie nie powiodło się: oczekiwano {want} stron, jest {got}.',
+  'pdf.core.layer_link': 'Link',
 });

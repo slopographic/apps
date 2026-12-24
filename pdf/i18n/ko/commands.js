@@ -81,4 +81,5 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'pdf.cmd.undo_add_image': '이미지 추가',
   'pdf.cmd.undo_fill_field': '“{name}” 채우기',
   'pdf.cmd.undo_document_info': '문서 정보',
+  'pdf.cmd.annot_link': '링크 추가 또는 편집',
 });

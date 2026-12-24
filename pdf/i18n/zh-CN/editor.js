@@ -216,4 +216,15 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': '无法从此页面去除旧文本；它被隐藏在遮盖层下。',
+  'pdf.ed.link_add': '添加链接',
+  'pdf.ed.link_edit': '编辑链接',
+  'pdf.ed.link_edit_dots': '编辑链接…',
+  'pdf.ed.link_target': '网址、电子邮件或页码',
+  'pdf.ed.link_ph': 'https://example.com 或 3',
+  'pdf.ed.link_no_page': '没有第 {n} 页：文档共有 {total} 页。',
+  'pdf.ed.link_refused': '只有网址（http、https）和电子邮件地址可以作为链接。',
+  'pdf.ed.undo_add_link': '添加链接',
+  'pdf.ed.undo_edit_link': '编辑链接',
+  'pdf.ed.sb_link': '链接…',
+  'pdf.ed.an_link': '链接',
 });

@@ -41,6 +41,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'pdf.se.undo_move_n': 'Переместить элементов: {n}',
   'pdf.se.undo_move_para_page': 'Переместить абзац на страницу',
   'pdf.se.undo_move_to_page': 'Переместить на страницу',
+  "pdf.se.undo_move_n_to_page": "Переместить элементы ({n}) на страницу",
+  "pdf.se.undo_copy_n_to_page": "Скопировать элементы ({n}) на страницу",
   'pdf.se.undo_paste#one': 'Вставить {n} элемент',
   'pdf.se.undo_paste#few': 'Вставить {n} элемента',
   'pdf.se.undo_paste#many': 'Вставить {n} элементов',

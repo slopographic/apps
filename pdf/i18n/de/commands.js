@@ -82,4 +82,5 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'pdf.cmd.undo_add_image': 'Bild hinzufügen',
   'pdf.cmd.undo_fill_field': '„{name}“ ausfüllen',
   'pdf.cmd.undo_document_info': 'Dokumentinfo',
+  'pdf.cmd.annot_link': 'Link hinzufügen oder bearbeiten',
 });

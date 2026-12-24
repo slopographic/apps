@@ -79,4 +79,5 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'pdf.cmd.undo_add_image': 'Aggiungi immagine',
   'pdf.cmd.undo_fill_field': 'Compila «{name}»',
   'pdf.cmd.undo_document_info': 'Informazioni sul documento',
+  'pdf.cmd.annot_link': 'Aggiungi o modifica un collegamento',
 });

@@ -83,4 +83,5 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'pdf.cmd.undo_add_image': 'Додати зображення',
   'pdf.cmd.undo_fill_field': 'Заповнити «{name}»',
   'pdf.cmd.undo_document_info': 'Відомості про документ',
+  'pdf.cmd.annot_link': 'Додати або змінити посилання',
 });

@@ -79,4 +79,5 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'pdf.cmd.undo_add_image': '添加图片',
   'pdf.cmd.undo_fill_field': '填写“{name}”',
   'pdf.cmd.undo_document_info': '文档信息',
+  'pdf.cmd.annot_link': '添加或编辑链接',
 });

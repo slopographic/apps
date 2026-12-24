@@ -79,4 +79,5 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'pdf.cmd.undo_add_image': 'Добавить изображение',
   'pdf.cmd.undo_fill_field': 'Заполнить «{name}»',
   'pdf.cmd.undo_document_info': 'Сведения о документе',
+  'pdf.cmd.annot_link': 'Добавить или изменить ссылку',
 });

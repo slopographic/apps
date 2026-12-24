@@ -135,4 +135,9 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'pdf.io.cover_made#many': '{n} صفحةً صارت صورةً الآن: زال النص القديم نهائياً.',
   'pdf.io.cover_undo': 'تحويل الصفحات إلى صور',
   'pdf.io.cover_file_name': 'صفحات الصور.pdf',
+  'pdf.core.range_empty': 'أدخل نطاق صفحات واحدًا على الأقل، مثل 1-3، 5، 8-',
+  'pdf.core.range_bad': '“{range}” ليس نطاق صفحات',
+  'pdf.core.range_out': '“{range}” خارج النطاق 1–{max}',
+  'pdf.io.check_pages': 'فشل التحقق: كان متوقعًا {want} صفحات، والموجود {got}.',
+  'pdf.core.layer_link': 'رابط',
 });

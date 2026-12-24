@@ -115,4 +115,9 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'pdf.io.cover_made': '{n} ページが画像になりました。元のテキストは完全に消えました。',
   'pdf.io.cover_undo': 'ページを画像にする',
   'pdf.io.cover_file_name': '画像ページ.pdf',
+  'pdf.core.range_empty': '1-3、5、8- のようにページ範囲を 1 つ以上入力してください',
+  'pdf.core.range_bad': '「{range}」はページ範囲ではありません',
+  'pdf.core.range_out': '「{range}」は 1〜{max} の範囲外です',
+  'pdf.io.check_pages': '検証に失敗しました: {want} ページを想定していましたが、{got} ページでした。',
+  'pdf.core.layer_link': 'リンク',
 });

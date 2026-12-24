@@ -114,4 +114,5 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'pdf.app.preview_step1': 'Trascina PDF o immagini',
   'pdf.app.preview_step2': 'Riordina, unisci, firma o timbra le pagine',
   'pdf.app.preview_step3': 'Scarica il nuovo PDF',
+  'pdf.app.wait_edit': 'Attendi un momento: una modifica alla pagina è ancora in corso.',
 });

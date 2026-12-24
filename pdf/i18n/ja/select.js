@@ -35,6 +35,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'pdf.se.undo_move_n': "{n} 個を移動",
   'pdf.se.undo_move_para_page': "段落をページに移動",
   'pdf.se.undo_move_to_page': "ページに移動",
+  "pdf.se.undo_move_n_to_page": "{n} 個の項目をページに移動",
+  "pdf.se.undo_copy_n_to_page": "{n} 個の項目をページにコピー",
   'pdf.se.undo_paste': "{n} 個を貼り付け",
   'pdf.se.undo_paste_pages': "{n} ページに貼り付け",
   'pdf.se.undo_paste_text': "テキストを貼り付け",

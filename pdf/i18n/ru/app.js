@@ -118,4 +118,5 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'pdf.app.preview_step1': 'Перетащите PDF или изображения',
   'pdf.app.preview_step2': 'Переставьте, объедините, подпишите или поставьте штамп на страницы',
   'pdf.app.preview_step3': 'Скачайте новый PDF',
+  'pdf.app.wait_edit': 'Подождите: изменение страницы ещё выполняется.',
 });

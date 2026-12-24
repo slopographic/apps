@@ -96,4 +96,9 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'pdf.io.cover_made#one': '{n} pagina is nu een afbeelding: de oude tekst is definitief weg.',
   'pdf.io.cover_undo': 'Pagina’s omzetten naar afbeeldingen',
   'pdf.io.cover_file_name': 'Afbeeldingspagina’s.pdf',
+  'pdf.core.range_empty': 'Voer minstens één paginabereik in, zoals 1-3, 5, 8-',
+  'pdf.core.range_bad': '“{range}” is geen paginabereik',
+  'pdf.core.range_out': '“{range}” valt buiten 1–{max}',
+  'pdf.io.check_pages': 'Controle mislukt: {want} pagina’s verwacht, {got} gevonden.',
+  'pdf.core.layer_link': 'Link',
 });

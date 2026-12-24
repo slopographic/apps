@@ -45,6 +45,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'pdf.se.undo_move_n': "نقل {n} عنصر",
   'pdf.se.undo_move_para_page': "نقل الفقرة إلى صفحة",
   'pdf.se.undo_move_to_page': "نقل إلى صفحة",
+  "pdf.se.undo_move_n_to_page": "نقل {n} عنصرًا إلى الصفحة",
+  "pdf.se.undo_copy_n_to_page": "نسخ {n} عنصرًا إلى الصفحة",
   'pdf.se.undo_paste': "لصق {n} عنصر",
   'pdf.se.undo_paste#zero': 'لا توجد عناصر للصقها',
   'pdf.se.undo_paste#one': 'لصق عنصر واحد',

@@ -115,4 +115,9 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'pdf.io.cover_made': '페이지 {n}개가 이제 이미지입니다. 원본 텍스트가 완전히 제거되었습니다.',
   'pdf.io.cover_undo': '페이지를 이미지로 만들기',
   'pdf.io.cover_file_name': '이미지 페이지.pdf',
+  'pdf.core.range_empty': '1-3, 5, 8- 같은 페이지 범위를 하나 이상 입력하세요',
+  'pdf.core.range_bad': '“{range}”은(는) 페이지 범위가 아닙니다',
+  'pdf.core.range_out': '“{range}”은(는) 1–{max} 범위를 벗어났습니다',
+  'pdf.io.check_pages': '검증 실패: {want}쪽을 예상했지만 {got}쪽입니다.',
+  'pdf.core.layer_link': '링크',
 });

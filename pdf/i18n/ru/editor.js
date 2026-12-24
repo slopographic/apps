@@ -222,4 +222,15 @@ window.SlopI18n && window.SlopI18n.add('ru', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'Старый текст нельзя убрать с этой страницы; он скрыт под накладкой.',
+  'pdf.ed.link_add': 'Добавить ссылку',
+  'pdf.ed.link_edit': 'Изменить ссылку',
+  'pdf.ed.link_edit_dots': 'Изменить ссылку…',
+  'pdf.ed.link_target': 'Веб-адрес, эл. почта или номер страницы',
+  'pdf.ed.link_ph': 'https://example.com или 3',
+  'pdf.ed.link_no_page': 'Страницы {n} нет: в документе {total}.',
+  'pdf.ed.link_refused': 'Ссылками могут быть только веб-адреса (http, https) и адреса эл. почты.',
+  'pdf.ed.undo_add_link': 'Добавить ссылку',
+  'pdf.ed.undo_edit_link': 'Изменить ссылку',
+  'pdf.ed.sb_link': 'Ссылка…',
+  'pdf.ed.an_link': 'ссылка',
 });
