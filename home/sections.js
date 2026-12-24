@@ -23,7 +23,8 @@
   /** The status words: on a card badge ('' = no badge) and in the status table. */
   const statusLabel = (status) => tr('status.' + status, STATUS_EN[status] || status);
   const badgeLabel = (status, always) => (STORE || (status === 'live' && (PLAIN || !always)) ? '' : statusLabel(status));
-  const def = (id, title, desc, extra) => Object.assign({ id, title: tr('home.sec_' + id, title), desc: tr('home.sec_' + id + '_d', desc) }, extra);
+  // The words are read when drawn (getters), so a language switch on the page shows the new ones.
+  const def = (id, title, desc, extra) => Object.assign({ id, get title() { return tr('home.sec_' + id, title); }, get desc() { return tr('home.sec_' + id + '_d', desc); } }, extra);
   const SECTION_DEFS = [
     def('documents', 'Documents and PDF', 'Write, sheet, slide, read and sign. Files open and save on this device.'),
     def('converters', 'Converters', 'Each tool takes one kind of file in and gives another out. Nothing is uploaded.'),
@@ -35,8 +36,9 @@
   /** Shown after the six, only when it has apps (an experiment no section names lands here). None in a plain build. */
   const EXPERIMENTS = def('experiments', 'Experiments', 'Playful extras. Try them, no promises.', { tiles: true });
   const SHELVES = PLAIN || STORE ? SECTION_DEFS : SECTION_DEFS.concat([EXPERIMENTS]);
-  const cv = (key, en) => tr('home.cv_' + key, en);
-  const TITLES = Object.fromEntries(SECTION_DEFS.concat([EXPERIMENTS]).map((d) => [d.id, d.title]));
+  /** A place on the Converters shelf, with its in-and-out line (read when drawn). */
+  const cv = (order, key, en) => ({ section: 'converters', order, get line() { return tr('home.cv_' + key, en); } });
+  const DEFS = Object.fromEntries(SECTION_DEFS.concat([EXPERIMENTS]).map((d) => [d.id, d]));
   const FALLBACK = { business: 'business', creative: 'creative' };
 
   const SECTIONS = {
@@ -44,17 +46,17 @@
     slides: { section: 'documents', order: 2 },
     tables: { section: 'documents', order: 3 },
     pdf: { section: 'documents', order: 4 },
-    ocr: [{ section: 'documents', order: 5 }, { section: 'converters', order: 3, line: cv('ocr', 'Scanned images or PDFs in; text, Word or a searchable PDF out.') }],
+    ocr: [{ section: 'documents', order: 5 }, cv(3, 'ocr', 'Scanned images or PDFs in; text, Word or a searchable PDF out.')],
     eml: { section: 'documents', order: 6 },
-    html2pdf: [{ section: 'documents', order: 7 }, { section: 'converters', order: 2, line: cv('html2pdf', 'HTML files or pasted HTML in; a PDF with header and QR out.') }],
+    html2pdf: [{ section: 'documents', order: 7 }, cv(2, 'html2pdf', 'HTML files or pasted HTML in; a PDF with header and QR out.')],
     notes: { section: 'documents', order: 8 },
-    sheetview: [{ section: 'documents', order: 9 }, { section: 'converters', order: 7, line: cv('sheetview', 'XLSX, CSV or TSV in; a browsable, sortable table out.') }],
+    sheetview: [{ section: 'documents', order: 9 }, cv(7, 'sheetview', 'XLSX, CSV or TSV in; a browsable, sortable table out.')],
     paste: { section: 'documents', order: 10 },
-    convert: { section: 'converters', order: 1, line: cv('convert', 'Images, PDFs, CSV, JSON or Markdown in; PNG, PDF, XLSX or JSON out.') },
-    img3d: [{ section: 'converters', order: 4, line: cv('img3d', 'A picture in; an OBJ or GLB 3D model out.') }, { section: 'creative', order: 10 }],
-    resize: { section: 'converters', order: 5, line: cv('resize', 'Pictures or videos in; resized files out, to a size or a file limit.') },
-    upscale: { section: 'converters', order: 6, line: cv('upscale', 'Pictures or short videos in; 2x or 4x files out.') },
-    contacts: [{ section: 'converters', order: 8, line: cv('contacts', 'vCard or CSV in; a cleaned address book out.') }, { section: 'business', order: 4 }],
+    convert: cv(1, 'convert', 'Images, PDFs, CSV, JSON or Markdown in; PNG, PDF, XLSX or JSON out.'),
+    img3d: [cv(4, 'img3d', 'A picture in; an OBJ or GLB 3D model out.'), { section: 'creative', order: 10 }],
+    resize: cv(5, 'resize', 'Pictures or videos in; resized files out, to a size or a file limit.'),
+    upscale: cv(6, 'upscale', 'Pictures or short videos in; 2x or 4x files out.'),
+    contacts: [cv(8, 'contacts', 'vCard or CSV in; a cleaned address book out.'), { section: 'business', order: 4 }],
     label: { section: 'labels', order: 1 },
     qr: { section: 'labels', order: 2 },
     orders: { section: 'business', order: 1 },
@@ -85,8 +87,8 @@
     // Not an app: the central print dialog, shown as a card that opens the first app that has it.
     print: { section: 'labels', order: 3 },
   };
-  const PRINT = { id: 'print', kind: 'app', group: 'business', name: tr('home.print', 'Print'), path: 'html2pdf/', status: 'live', icon: 'doc', features: [],
-    tagline: tr('home.print_d', 'The central print dialog: the same print look in every app. Try it in Slop HTML to PDF.') };
+  const PRINT = { id: 'print', kind: 'app', group: 'business', get name() { return tr('home.print', 'Print'); }, path: 'html2pdf/', status: 'live', icon: 'doc', features: [],
+    get tagline() { return tr('home.print_d', 'The central print dialog: the same print look in every app. Try it in Slop HTML to PDF.'); } };
 
   /** Where an app sits: its map entries, or (for an app the map does not name) its old group, so it never disappears. */
   function placements(app) {
@@ -96,7 +98,7 @@
     const section = app.kind === 'experiment' ? (PLAIN ? FALLBACK[app.group] || 'creative' : EXPERIMENTS.id) : FALLBACK[app.group] || 'business';
     return [{ section, order: 1000 }];
   }
-  const titleOf = (id) => TITLES[id] || id;
+  const titleOf = (id) => (DEFS[id] ? DEFS[id].title : id);
   /** The file-type groups an app's accepted MIME types fall in (the finder's "File types" facet). */
   const TYPES = { any: 'Any file', images: 'Images', video: 'Video', audio: 'Audio', pdf: 'PDF', models: '3D models', data: 'Spreadsheets and data',
     office: 'Word and slides', email: 'Email', web: 'Web pages', contacts: 'Contacts', design: 'Design files', text: 'Text', other: 'Other', none: 'No upload' };

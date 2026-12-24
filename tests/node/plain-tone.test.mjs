@@ -95,6 +95,25 @@ test('a Swedish plain build reads Swedish on the homepage: sections, statuses, f
   assert.ok(sv.typeKinds(['image/png']).every((k) => k !== 'Images'));
 });
 
+test('the section words are read when drawn, so a language switch on the page shows the new ones', () => {
+  const store = new Map(), localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+  const win = { SlopTheme: { tone: 'playful' }, localStorage };
+  const ctx = vm.createContext({ window: win, localStorage });
+  for (const f of ['shared/profile/profile.js', 'shared/i18n/i18n.js']) vm.runInContext(read(f), ctx);
+  for (const f of ['shared/i18n/strings.js', 'shared/i18n/sv.js', 'home/sections.js']) vm.runInContext(read(f), ctx);
+  const H = win.SlopHomeSections, I = win.SlopI18n;
+  I.set('en');
+  const en = { title: H.titleOf('documents'), line: [].concat(H.SECTIONS.ocr)[1].line, print: H.PRINT.name };
+  assert.equal(en.title, 'Documents and PDF');
+  I.set('sv');
+  assert.equal(H.titleOf('documents'), 'Dokument och PDF');
+  assert.equal(H.SECTION_DEFS[0].title, 'Dokument och PDF');
+  assert.notEqual([].concat(H.SECTIONS.ocr)[1].line, en.line);
+  assert.notEqual(H.PRINT.name, en.print);
+  I.set('en');
+  assert.equal(H.titleOf('documents'), en.title);
+});
+
 test('the globe turns slower in a plain build; the landing pages use the same status words', async () => {
   assert.match(read('home/globe/globe.js'), /IDLE = G\.TAU \/ \(CALM \? 150000 : 75000\)/);
   const mod = async (values) => {
