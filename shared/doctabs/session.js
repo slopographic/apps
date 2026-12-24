@@ -1,12 +1,13 @@
 /* SlopDocTabs.session: keeps an app's open tabs across reloads. Classic script, no network.
- *   const s = SlopDocTabs.session(appId, api, { notice(msg) })   // api from SlopDocTabs.mount
+ *   const s = SlopDocTabs.session(appId, api, { notice(msg), retry })   // api from SlopDocTabs.mount
  *   await s.restore()   // opens the stored tabs, active one last; with nothing stored, opens one blank tab. -> count restored
  *   await s.flush()     // writes now (also runs on a short delay after each change, and on pagehide)
  *   await s.clear()     // forgets the stored tabs (localStorage and IndexedDB)
  * localStorage 'slop.doctabs.<appId>.v1' = { v: 1, data: { tabs: [{ id, title }], active } } and nothing else.
  * IndexedDB 'slop-doctabs', store 'docs': key = tab id, value = adapter.serialize(doc); key '<tab id>:drive' = { id } for
  * a tab linked to a Slop Drive file. Every storage access is wrapped: a blocked storage only turns saving off. A write that
- * fails (a full disk: SlopStorage.handle; anything else: one notice) keeps its edits pending for the next flush. */
+ * fails (a full disk: SlopStorage.handle; anything else: one notice) keeps its edits pending for the next flush, and is
+ * tried again by itself after 3, 6, 12 and 24 s (opts.retry: the first wait in ms), so a passing failure heals unseen. */
 (function () {
   'use strict';
   /** A word from the shared tables (shared/i18n/ui/en.js), or the English given when SlopI18n or the key is absent. */
@@ -85,7 +86,8 @@
     const notice = opts.notice || ((msg) => api.toast(msg));
     const dirty = new Set(); // tab ids whose content must be written at the next flush
     const gone = new Set();  // tab ids closed since the last flush
-    let timer = 0, restoring = false, told = false;
+    let timer = 0, restoring = false, told = false, tries = 0;
+    const RETRY = opts.retry || 3000, TRIES = 4;
 
     function writeIndex() {
       const tabs = api.tabs();
@@ -109,11 +111,12 @@
         ops.push(t.driveId ? ['put', t.id + ':drive', { id: t.driveId }] : ['delete', t.id + ':drive']);
       }
       const out = ops.length ? await idbBatch(ops) : { ok: true };
-      if (out.ok) { writeIndex(); return true; } // the index names a tab only once its content is stored
+      if (out.ok) { tries = 0; writeIndex(); return true; } // the index names a tab only once its content is stored
       // Not stored: the edits stay pending for the next flush, and the person is told (once), so nothing is lost silently.
       for (const id of wrote) if (api.tabs().some((t) => t.id === id)) dirty.add(id);
       for (const id of closed) gone.add(id);
       if (out.blocked) return false;
+      if (tries < TRIES && !timer) timer = setTimeout(flush, RETRY * 2 ** tries++);   // again by itself, a little later each time
       const S = window.SlopStorage;
       const quota = !!(S && S.handle && S.handle(out.error, { what: 'ui.tabs.what', once: 'doctabs:' + appId, retry: () => flush() }));
       if (!quota && !told) { told = true; notice(tr('ui.tabs.save_failed', 'Your open tabs could not be kept on this device, so a reload may not bring back the latest changes.')); }

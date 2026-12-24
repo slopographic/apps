@@ -204,6 +204,19 @@
         expect(await sess.flush()).toBe(true);
         expect(listed()).toContain('Odd');
       });
+
+      it('a failed write is tried again by itself, a little later each time, with no new edit', async () => {
+        await sess.clear();
+        sess = SlopDocTabs.session(APP, api, { notice: (m) => notes.push(m), retry: 40 });
+        api.openDoc(doc('Later', true));
+        let puts = 0;
+        IDBObjectStore.prototype.put = function () { puts++; throw new DOMException('refused for the test', 'UnknownError'); };
+        expect(await sess.flush()).toBe(false);
+        await waitFor(() => puts >= 2, { timeout: 4000 });   // the first retry (after 40 ms) failed too
+        IDBObjectStore.prototype.put = realPut;
+        await waitFor(() => listed().includes('Later'), { timeout: 4000 });   // a later one (80, 160 or 320 ms) wrote it
+        expect(notes.length).toBe(1);
+      });
     });
   })();
   </script>
