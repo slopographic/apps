@@ -31,6 +31,8 @@ const EXTRA = ['offline.html', 'manifest.webmanifest', 'favicon.svg', 'assets/ic
   // the homepage's Authenticator view: home/view.js loads these the first time #detector opens
   'detector/rules.js', 'detector/samples.js', 'detector/detector.js', 'detector/detector.css',
   'vendor/lamejs/lame.min.js', 'vendor/lamejs/LICENSE',
+  // Slop Stems' worker and what it imports (importScripts, so no page names them): the tempo, key and karaoke work offline
+  ...['engine/worker.js', 'engine/ort.js', 'core/fft.js', 'core/stft.js', 'core/analysis.js', 'core/key.js', 'core/spleeter.js'].map((f) => `stems/js/${f}`), 'shared/cutout/memory.js',
   // the video engine's JavaScript (the ffmpeg core itself comes from the cdn on first use, shared/cdn/assets.js)
   'vendor/ffmpeg/index.js', 'vendor/ffmpeg/classes.js', 'vendor/ffmpeg/const.js', 'vendor/ffmpeg/errors.js', 'vendor/ffmpeg/types.js', 'vendor/ffmpeg/utils.js', 'vendor/ffmpeg/worker.js', 'vendor/ffmpeg/LICENSE']; // the MP3 encoder and the video engine, loaded on demand
 const CHECK = process.argv.includes('--check');

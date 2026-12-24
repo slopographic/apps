@@ -27,15 +27,21 @@
     $('st-progress-bar').setAttribute('aria-valuenow', String(pct));
     $('st-progress-text').textContent = t('stems.job.' + current.kind, { pct });
   }
-  /** Runs one job: its progress shown, the busy mark on the view (the mascot and the tests read aria-busy). */
+  /** Runs one job: its progress shown, the busy mark on the view (the mascot and the tests read aria-busy). One at a time:
+   *  a karaoke with newer settings ends the one in hand; any other job waits for the one in hand to end. */
   async function run(kind, work, quiet) {
-    current = { kind, progress: 0, quiet: !!quiet };
+    while (current) {
+      if (kind === 'karaoke' && current.kind === 'karaoke') { S.engine.cancel(); break; }
+      await current.done.catch(() => {});
+    }
+    const me = current = { kind, progress: 0, quiet: !!quiet, done: null };
     const view = $('st-view');
     if (view) view.setAttribute('aria-busy', 'true');
     show(); tell();
-    const progress = (p) => { if (current && current.kind === kind) { current.progress = Math.max(0, Math.min(1, p)); show(); tell(); } };
-    try { return await work(progress); }
-    finally { current = null; if (view) view.removeAttribute('aria-busy'); show(); tell(); }
+    const progress = (p) => { if (current === me) { me.progress = Math.max(0, Math.min(1, p)); show(); tell(); } };
+    me.done = Promise.resolve().then(() => work(progress));
+    try { return await me.done; }
+    finally { if (current === me) { current = null; if (view) view.removeAttribute('aria-busy'); show(); tell(); } }
   }
   const stems = (obj, ids) => ids.map((id) => ({ id, buffer: S.audio.toBuffer(obj[id]) }));
 
