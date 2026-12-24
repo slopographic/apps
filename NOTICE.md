@@ -12,3 +12,5 @@ The code in this repository is MIT-licensed (see [`LICENSE`](LICENSE)). These ar
 4. Third-party code under vendor/ keeps its own license (see each folder).
 5. shared/fmp/ is a JavaScript port of fmptools (FileMaker file reader), Copyright (c) 2020 Evan Miller, MIT license
    (shared/fmp/LICENSE-fmptools.txt).
+6. vendor/libarchive/ is libarchive (BSD 2-Clause) with liblzma (0BSD), zlib (zlib) and bzip2 (bzip2, BSD-style), built to
+   WebAssembly with Emscripten (MIT); each licence is in that folder (vendor/libarchive/README.md).
