@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.landing.transcribe.description': '录制你的声音，或添加音频和视频文件，Whisper 会在浏览器中把语音转为文字。编辑之后，可保存为 TXT、Word、SRT 或 VTT。',
   'seo.landing.recorder.title': '免费在线屏幕录制工具，支持摄像头，无需安装 | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder 在浏览器中录制屏幕、窗口或标签页、摄像头和麦克风，支持倒计时、暂停和剪辑。无需注册，没有水印。',
+  'seo.landing.shrink.title': '免费视频压缩工具，可压缩到目标大小，无需上传 | Slopographic',
+  'seo.landing.shrink.description': 'Slop Shrink 在浏览器中将视频压缩到 8、10、25 或 50 MB，或您自定义的大小，并通过两遍处理达到目标。无需注册，无水印。',
   'seo.landing.serials.title': '免费的照片序列号计数工具 | Slopographic',
   'seo.landing.serials.description': '序列号计数工具在这台设备上从一批照片中读取序列号，每个唯一序列号只列出一次，并汇总数量。不上传任何内容。',
   'seo.landing.qr.title': '免费二维码生成器，支持徽标、Wi-Fi 和 vCard | QR SLOP',

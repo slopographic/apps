@@ -386,6 +386,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "shrink": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "signature": {
   "create": true,
   "add": true,

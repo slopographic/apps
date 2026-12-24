@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.transcribe.description': '목소리를 녹음하거나 오디오와 영상 파일을 넣으면 Whisper가 브라우저에서 말을 텍스트로 바꿉니다. 고친 뒤 TXT, Word, SRT, VTT로 저장하세요.',
   'seo.landing.recorder.title': '웹캠을 갖춘 무료 온라인 화면 녹화기, 설치 없음 | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder는 브라우저에서 화면, 창이나 탭, 웹캠, 마이크를 녹화합니다. 카운트다운, 일시 정지, 자르기를 지원합니다. 가입도 워터마크도 없습니다.',
+  'seo.landing.shrink.title': '목표 크기로 압축하는 무료 동영상 압축기, 업로드 없음 | Slopographic',
+  'seo.landing.shrink.description': 'Slop Shrink는 브라우저 안에서 동영상을 8, 10, 25, 50 MB 또는 임의의 크기에 맞게 압축하며, 두 번의 처리로 목표에 맞춥니다. 가입 없이, 워터마크 없이 사용할 수 있습니다.',
   'seo.landing.serials.title': '사진에서 일련번호를 세는 무료 계수기 | Slopographic',
   'seo.landing.serials.description': '일련번호 계수기는 이 기기에서 사진 묶음의 일련번호를 읽고, 고유한 번호마다 한 번씩 목록을 만들며, 수량을 합산합니다. 아무것도 업로드되지 않습니다.',
   'seo.landing.qr.title': '로고, Wi-Fi, vCard를 갖춘 무료 QR 코드 생성기 | QR SLOP',

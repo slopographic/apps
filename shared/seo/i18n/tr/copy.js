@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.transcribe.description': 'Sesinizi kaydedin ya da MP3, WAV veya video dosyaları ekleyin; Whisper ile metni cihazınızda alın. Düzeltin, sonra metin, Word ya da altyazı olarak kaydedin.',
   'seo.app.recorder.title': 'Slop Recorder: tarayıcınızda ücretsiz ekran kaydedici | Slopographic',
   'seo.app.recorder.description': 'Ekranınızı, bir sekmeyi, web kameranızı ya da mikrofonunuzu kaydedin; ekranı köşede web kameranızla da. Kırpın, WebM, MP4 ya da GIF olarak kaydedin.',
+  'seo.app.shrink.title': 'Slop Shrink: videoyu 10 MB’a sıkıştırın, ücretsiz | Slopographic',
+  'seo.app.shrink.description': 'Bir videoyu boyut sınırına sıkıştırın: Discord için 10 MB, e-posta için 25 MB ya da kendi boyutunuz. Ücretsiz, yükleme yok, cihazınızda.',
   'seo.app.serials.title': 'Seri sayacı: fotoğraflardan benzersiz seri sayın | Slopographic',
   'seo.app.serials.description': 'Bir grup fotoğraftan seri numaralarını okuyun, her benzersiz seriyi bir kez sayın ve toplamların tablosunu alın. Tarayıcınızda çalışır; hiçbir şey yüklenmez.',
   'seo.app.qr.title': 'QR SLOP: bağlantılar, Wi-Fi ve kişiler için QR kodları | Slopographic',

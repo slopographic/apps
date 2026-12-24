@@ -34,7 +34,7 @@ const CATEGORY = {
   effects: 'MultimediaApplication', hex: 'DeveloperApplication', sheetview: 'BusinessApplication',
   eml: 'UtilitiesApplication', checksum: 'UtilitiesApplication', diff: 'UtilitiesApplication',
   nodes: 'BusinessApplication', sorter: 'MultimediaApplication', signature: 'BusinessApplication',
-  transcribe: 'BusinessApplication', recorder: 'MultimediaApplication', serials: 'BusinessApplication',
+  transcribe: 'BusinessApplication', recorder: 'MultimediaApplication', shrink: 'MultimediaApplication', serials: 'BusinessApplication',
   qr: 'UtilitiesApplication', colors: 'DesignApplication', fontcreator: 'DesignApplication', scan: 'BusinessApplication',
   workflows: 'UtilitiesApplication', convert: 'UtilitiesApplication', calculator: 'UtilitiesApplication',
   time: 'UtilitiesApplication', crm: 'BusinessApplication', calendar: 'BusinessApplication',

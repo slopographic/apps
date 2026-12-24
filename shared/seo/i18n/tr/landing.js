@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.transcribe.description': 'Sesinizi kaydedin ya da ses ve video dosyaları ekleyin; Whisper konuşmayı tarayıcınızda metne çevirir. Düzeltin, sonra TXT, Word, SRT ya da VTT olarak kaydedin.',
   'seo.landing.recorder.title': 'Web kameralı ücretsiz çevrimiçi ekran kaydedici, kurulumsuz | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder ekranınızı, bir pencereyi ya da sekmeyi, web kameranızı ve mikrofonunuzu tarayıcıda kaydeder; geri sayım, duraklatma ve kırpma. Kayıt yok.',
+  'seo.landing.shrink.title': 'Hedef boyuta ücretsiz video sıkıştırıcı, yükleme yok | Slopographic',
+  'seo.landing.shrink.description': 'Slop Shrink bir videoyu 8, 10, 25 ya da 50 MB’a ya da kendi boyutunuza tarayıcıda sığdırır; tutturmak için iki geçiş yapar. Kayıt yok, filigran yok.',
   'seo.landing.serials.title': 'Fotoğraflardan ücretsiz seri numarası sayacı | Slopographic',
   'seo.landing.serials.description': 'Seri sayacı, bu cihazdaki bir grup fotoğraftan seri numaralarını okur, her benzersiz seriyi bir kez listeler ve adedi toplar. Hiçbir şey yüklenmez.',
   'seo.landing.qr.title': 'Logolu, Wi-Fi ve vCard destekli ücretsiz QR kodu oluşturucu | QR SLOP',

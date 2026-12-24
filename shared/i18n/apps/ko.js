@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.serials.title': '일련번호 계수기: 사진에서 고유한 일련번호 세기', 'seo.reg.serials.tagline': '사진 묶음에서 고유한 일련번호를 셉니다. 업로드되지 않습니다.', 'seo.mq.serials': '일련번호 계수기',
   'seo.reg.transcribe.title': '음성과 오디오를 텍스트로', 'seo.reg.transcribe.tagline': '음성, MP3, 영상을 기기에서 텍스트로. 업로드되지 않습니다.', 'seo.mq.transcribe': '음성과 오디오를 텍스트로',
   'seo.reg.recorder.title': '화면 녹화기', 'seo.reg.recorder.tagline': '화면, 웹캠, 마이크를 녹화하세요. 업로드되지 않습니다.', 'seo.mq.recorder': '화면 녹화기',
+  'seo.reg.shrink.title': '목표 크기로 압축하는 동영상 압축기', 'seo.reg.shrink.tagline': 'Discord, 이메일 또는 임의의 크기 제한에 맞도록 동영상을 줄입니다. 업로드는 없습니다.', 'seo.mq.shrink': '목표 크기로 압축하는 동영상 압축기',
   'seo.reg.signature.title': '이메일 서명 생성기', 'seo.reg.signature.tagline': 'Gmail, Outlook, Apple Mail용 이메일 서명입니다. 업로드되지 않습니다.', 'seo.mq.signature': '이메일 서명 생성기',
   'seo.reg.qr.title': 'QR 코드 생성기', 'seo.reg.qr.tagline': '링크, Wi-Fi, 연락처 등을 위한 QR 코드. 업로드되지 않습니다.', 'seo.mq.qr': 'QR 코드 생성기',
   'seo.reg.colors.title': '색 추출기, 팔레트 생성기, 명도 대비 검사기', 'seo.reg.colors.tagline': '사진에서 색을 고르고, 팔레트를 만들고, 명도 대비를 검사하세요. 업로드되지 않습니다.', 'seo.mq.colors': '색 추출기',

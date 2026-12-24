@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.landing.transcribe.description': 'Запишите голос или добавьте аудио и видео, и Whisper превратит речь в текст в браузере. Исправьте его и сохраните TXT, Word, SRT или VTT.',
   'seo.landing.recorder.title': 'Бесплатная онлайн-запись экрана с веб-камерой, без установки | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder записывает экран, окно или вкладку, веб-камеру и микрофон в браузере, с отсчётом, паузой и обрезкой. Без регистрации и водяных знаков.',
+  'seo.landing.shrink.title': 'Бесплатное сжатие видео до заданного размера, без загрузки | Slopographic',
+  'seo.landing.shrink.description': 'Slop Shrink сжимает видео до 8, 10, 25 или 50 МБ или до вашего размера прямо в браузере, в два прохода. Без регистрации и водяных знаков.',
   'seo.landing.serials.title': 'Бесплатный счётчик серийных номеров по фото | Slopographic',
   'seo.landing.serials.description': 'Счётчик серийных номеров считывает номера с пачки фото на этом устройстве, учитывает каждый уникальный номер один раз и считает итоги. Ничего не отправляется.',
   'seo.landing.qr.title': 'Бесплатный генератор QR-кодов с логотипом, Wi-Fi и vCard | QR SLOP',

@@ -16,8 +16,7 @@
   const HIDE = /*profile:hideApps*/[], PARENT = /*profile:parent*/null;   // PARENT: { name, url } of a single-app site's suite (shared/parent)
   const MEDIA = /*profile:media*/true;
   const LEAD = ['pdf', 'html2pdf', 'ocr', 'watermark', 'convert'];   // the homepage leads with the PDF family, in this order: the globe opens on them side by side (PDF square in front), its keyboard list and the capability strip start with them (window.SLOP_LEAD: home/globe/globe.js, list.js, tools/seo/marquee.mjs)
-  const GROUP_LABELS = Object.freeze(NAMING === 'plain' ? { business: 'Business', creative: 'Creative' } : { business: 'Slop 365', creative: 'Creative Slop' });
-  window.SLOP_GROUP_LABELS = GROUP_LABELS;
+  const GROUP_LABELS = Object.freeze(NAMING === 'plain' ? { business: 'Business', creative: 'Creative' } : { business: 'Slop 365', creative: 'Creative Slop' }); window.SLOP_GROUP_LABELS = GROUP_LABELS;
   // extra.video: the app's YouTube tutorial { id, title, date (ISO upload time), duration (ISO 8601) }: the landing page
   // shows it (thumbnail kept in assets/video/yt-<id>.jpg) and the shell header links it as Tutorial.
   const A = (id, kind, name, path, tagline, extra = {}) => Object.assign({ id, kind, name, path, tagline, status: 'live', accepts: [], features: [], weight: 1 }, extra);
@@ -177,6 +176,7 @@
       accepts: ['video/webm', 'video/mp4', 'audio/webm'],
       features: ['Screen, window, tab, webcam, microphone, or screen with webcam in a corner', 'Countdown, pause and resume, and a live timer', 'Trim the start and end after recording', 'WebM, MP4 or GIF; save to Slop Drive or open in SlopCut'],
       icon: 'film', status: 'beta' }),
+    A('shrink', 'app', 'Slop Shrink', 'shrink/', 'Shrink a video to fit Discord, email or any size limit. Nothing uploaded.', { title: 'Video compressor to a target size', group: 'creative', tool: true, accepts: ['video/*'], icon: 'film', status: 'beta', features: ['Goals for Discord (10 MB) and email (25 MB), or any size', 'The bitrate worked out from the length, two passes to fit', 'Picture size and frame rate picked for the goal, or your own', 'Fast on this browser\'s own encoder, the video engine for the rest', 'MP4 or WebM; save to Slop Drive or open in SlopCut'] }),
     A('signature', 'app', 'Slop Signature', 'signature/', 'An email signature for Gmail, Outlook or Apple Mail. Nothing uploaded.', { title: 'Email signature generator', group: 'business', tool: true,
       features: ['Name, title, company, phone, email, website, address and social links', 'Four templates, your colour and font, a logo or photo', 'Copy into Gmail, Outlook or Apple Mail, or download the HTML'],
       accepts: ['image/*'], icon: 'doc' }),
@@ -267,7 +267,7 @@
     expenses: ['Expenses'], invoices: ['Invoices'], notes: ['Notes'], paste: ['Paste'], effects: ['Motion Graphics'],
     img3d: ['Image to 3D'], sheetview: ['Spreadsheet Viewer'], hex: ['Hex Editor'], eml: ['Email Viewer'], checksum: ['Checksum'],
     diff: ['Compare'], nodes: ['Node Calculator'], serials: ['Serial Counter'], transcribe: ['Transcription'],
-    recorder: ['Screen Recorder'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'],
+    recorder: ['Screen Recorder'], shrink: ['Video Compressor'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'],
     workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'],
     calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
     admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'],

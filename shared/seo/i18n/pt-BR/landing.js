@@ -92,6 +92,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.landing.transcribe.description': 'Grave a sua voz ou adicione arquivos de áudio e vídeo, e o Whisper transforma a fala em texto no navegador. Edite e salve em TXT, Word, SRT ou VTT.',
   'seo.landing.recorder.title': 'Gravador de tela online grátis com webcam, sem instalar | Slopographic',
   'seo.landing.recorder.description': 'O Slop Recorder grava a tela, uma janela ou aba, a webcam e o microfone no navegador, com contagem regressiva, pausa e corte. Sem cadastro e sem marca d’água.',
+  'seo.landing.shrink.title': 'Compressor de vídeo grátis para um tamanho-alvo, sem envio | Slopographic',
+  'seo.landing.shrink.description': 'O Slop Shrink comprime um vídeo para caber em 8, 10, 25 ou 50 MB, ou no seu tamanho, no navegador, em duas passagens. Sem cadastro e sem marca d’água.',
   'seo.landing.serials.title': 'Contador grátis de números de série a partir de fotos | Slopographic',
   'seo.landing.serials.description': 'O contador de séries lê números de série de um lote de fotos neste dispositivo, lista cada série única uma vez e totaliza a quantidade. Nada é enviado.',
   'seo.landing.qr.title': 'Gerador grátis de QR code com logotipo, Wi-Fi e vCard | QR SLOP',

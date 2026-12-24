@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.serials.title': 'Contador de séries: conte séries únicas em fotos', 'seo.reg.serials.tagline': 'Conte números de série únicos em um lote de fotos. Nada é enviado.', 'seo.mq.serials': 'Contador de séries',
   'seo.reg.transcribe.title': 'Voz e áudio em texto', 'seo.reg.transcribe.tagline': 'Voz, MP3 ou vídeo em texto, no seu dispositivo. Nada é enviado.', 'seo.mq.transcribe': 'Voz e áudio em texto',
   'seo.reg.recorder.title': 'Gravador de tela', 'seo.reg.recorder.tagline': 'Grave a sua tela, webcam ou microfone. Nada é enviado.', 'seo.mq.recorder': 'Gravador de tela',
+  'seo.reg.shrink.title': 'Compressor de vídeo para um tamanho desejado', 'seo.reg.shrink.tagline': 'Reduza um vídeo para caber no Discord, em e-mail ou em qualquer limite de tamanho. Nada é enviado.', 'seo.mq.shrink': 'Compressor de vídeo para um tamanho desejado',
   'seo.reg.signature.title': 'Gerador de assinatura de e-mail', 'seo.reg.signature.tagline': 'Uma assinatura de e-mail para Gmail, Outlook ou Apple Mail. Nada é enviado.', 'seo.mq.signature': 'Gerador de assinatura de e-mail',
   'seo.reg.qr.title': 'Gerador de QR code', 'seo.reg.qr.tagline': 'QR codes para links, Wi-Fi, contatos e mais. Nada é enviado.', 'seo.mq.qr': 'Gerador de QR code',
   'seo.reg.colors.title': 'Seletor de cores, gerador de paletas e verificador de contraste', 'seo.reg.colors.tagline': 'Pegue cores de imagens, crie paletas e confira o contraste. Nada é enviado.', 'seo.mq.colors': 'Seletor de cores',

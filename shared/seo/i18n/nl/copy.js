@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.transcribe.description': 'Neem je stem op of voeg MP3-, WAV- of videobestanden toe en krijg de tekst op je apparaat met Whisper. Corrigeer hem en sla op als tekst, Word of ondertitels.',
   'seo.app.recorder.title': 'Slop Recorder: gratis schermopname in je browser | Slopographic',
   'seo.app.recorder.description': 'Neem je scherm, een tabblad, je webcam of microfoon op, of je scherm met webcam in een hoek. Bijsnijden en opslaan als WebM, MP4 of GIF. Niets geüpload.',
+  'seo.app.shrink.title': 'Slop Shrink: een video comprimeren naar 10 MB, gratis | Slopographic',
+  'seo.app.shrink.description': 'Comprimeer een video naar een groottelimiet: 10 MB voor Discord, 25 MB voor e-mail of je eigen. Gratis, zonder upload, op je apparaat.',
   'seo.app.serials.title': 'Serienummerteller: unieke serienummers tellen uit foto’s | Slopographic',
   'seo.app.serials.description': 'Lees serienummers uit een reeks foto’s en tel elk uniek serienummer één keer, met een tabel met totalen. Draait in je browser; er wordt niets geüpload.',
   'seo.app.qr.title': 'QR SLOP: QR-codes voor links, wifi en contacten | Slopographic',

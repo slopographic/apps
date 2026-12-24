@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.app.transcribe.description': 'Enregistrez votre voix ou ajoutez MP3, WAV ou vidéo : Whisper transcrit sur votre appareil. Corrigez, puis enregistrez en texte, Word ou sous-titres.',
   'seo.app.recorder.title': 'Slop Recorder : enregistreur d’écran gratuit | Slopographic',
   'seo.app.recorder.description': 'Enregistrez votre écran, un onglet, votre webcam ou votre micro, ou l’écran avec la webcam dans un coin. Découpez, puis enregistrez en WebM, MP4 ou GIF.',
+  'seo.app.shrink.title': 'Slop Shrink : compresser une vidéo à 10 Mo, gratuit | Slopographic',
+  'seo.app.shrink.description': 'Compressez une vidéo sous une limite de taille : 10 Mo pour Discord, 25 Mo pour l’e-mail ou la vôtre. Gratuit, sans envoi, sur votre appareil.',
   'seo.app.serials.title': 'Compteur de numéros de série : compter les séries sur photos | Slopographic',
   'seo.app.serials.description': 'Lisez les numéros de série d’un lot de photos et comptez chaque numéro unique une seule fois, avec un tableau des totaux. Rien n’est envoyé.',
   'seo.app.qr.title': 'QR SLOP : codes QR pour liens, Wi-Fi et contacts | Slopographic',

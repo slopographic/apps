@@ -6,6 +6,11 @@
  * Used by File convert's video and audio conversions and by the watermark's video renderer (shared/watermark/apply-video.js).
  *   convertVideo(file, { name, args, output, fallback, inputs, progress, signal })   inputs: more files for ffmpeg
  *       ([{ name, data }], such as an overlay picture); progress(0..1); signal: an AbortSignal that stops the engine
+ *   runSteps(file, steps, { progress, signal, remove })   several runs on one file in one job (Slop Shrink's two passes,
+ *       its look at a file with ffmpeg -i): steps(inName) → [{ args, output?, weight?, anyExit? }]; the input is written
+ *       once and what a run leaves (the first pass's log) is there for the next; resolves { bytes (the last output), log }.
+ *       anyExit: a run whose exit code does not matter (ffmpeg -i ends with 1; its log is the answer). remove: more files
+ *       to delete after the job
  *   firstUseGate()   the engine's first-download notice (once per browser; cancelling asks again next time) */
 
 import '../../../shared/cdn/assets.js';   // window.SlopCdn: where the cdn files are served from, and the checked download
@@ -120,6 +125,51 @@ export async function convertVideo(file, { name, args, output, fallback, inputs,
   if (!r.ok && fallback) r = await job(inName, data, fallback(inName, outName), outName, o);
   if (!r.ok) throw new Error(tr('convert.ff.failed', { why: lastLine(r.log) }));
   return { name: name + '.' + output, blob: new Blob([r.bytes], { type: MIME[output] || 'application/octet-stream' }) };
+}
+
+/** One go of runSteps on a loaded engine: the input once, the runs in order (progress spread by their weights). */
+async function attemptSteps(inName, data, list, o) {
+  const ff = await loadFFmpeg();
+  await ff.writeFile(inName, data.slice());
+  const total = list.reduce((s, x) => s + (x.weight || 1), 0), made = new Set(o.remove || []);
+  let done = 0, bytes = null;
+  try {
+    for (const st of list) {
+      logTail = [];
+      const w = (st.weight || 1) / total;
+      const onProgress = ({ progress }) => { if (o.progress && progress >= 0 && progress <= 1) o.progress(done + progress * w); };
+      ff.on('progress', onProgress);
+      let code;
+      try { code = await ff.exec(st.args); } finally { ff.off('progress', onProgress); }
+      if (code !== 0 && !st.anyExit) return { ok: false, log: logTail.slice(-12).join('\n') };
+      if (st.output) { made.add(st.output); const out = await ff.readFile(st.output); bytes = out instanceof Uint8Array ? out : null; }
+      done += w;
+    }
+    return { ok: true, bytes, log: logTail.join('\n') };
+  } finally {
+    await ff.deleteFile(inName).catch(() => {});
+    for (const f of made) await ff.deleteFile(f).catch(() => {});
+  }
+}
+export async function runSteps(file, steps, { progress, signal, remove } = {}) {
+  if (file.size > MAX_INPUT_BYTES) throw new Error(tr('convert.ff.too_big'));
+  const inName = 'input' + extOf(file.name), list = steps(inName);
+  const data = new Uint8Array(await file.arrayBuffer()), o = { progress, signal, remove }, sig = signal, stop = () => resetEngine();
+  const run = queue.then(async () => {
+    if (sig && sig.aborted) throw cancelled();
+    if (sig) sig.addEventListener('abort', stop, { once: true });
+    try {
+      return await attemptSteps(inName, data, list, o);
+    } catch (e) {   // a runtime error inside ffmpeg.wasm: once more on a fresh engine
+      if (sig && sig.aborted) throw cancelled();
+      resetEngine();
+      return await attemptSteps(inName, data, list, o);
+    } finally { if (sig) sig.removeEventListener('abort', stop); }
+  });
+  queue = run.catch(() => {});
+  const r = await run;
+  if (!r.ok) throw new Error(tr('convert.ff.failed', { why: lastLine(r.log) }));
+  return { bytes: r.bytes, log: r.log };
 }
 
 const MIME = { mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', gif: 'image/gif', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', ogg: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', m4a: 'audio/mp4' };

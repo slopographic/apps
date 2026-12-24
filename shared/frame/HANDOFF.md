@@ -162,6 +162,7 @@ Kind: tool (open → settings → run → save), editor, records (list + form), 
 | Slop OCR | ocr/ | tool | settings row above the work area, Read in it | done | the model prompt shows before the tool, as before |
 | Slop Transcribe | transcribe/ | tool | controls above, list left, text right | done | the file list stays in the view, left of the transcript |
 | Slop Recorder | recorder/ | tool | new: stage centre, settings right, Record at the panel's foot | done | |
+| Slop Shrink | shrink/ | tool | new: SlopFrame from the start | done | the videos left (two or more), the video with Original and Shrunk, its progress and the result in the view; the panel holds the size goal, picture, sound and file settings and the Plan, Shrink at its foot (Cancel while it runs, Download and Save to Slop Drive once done) |
 | SlopClean | clean/ | tool | choices panel right, Copy and clean in the header | done | |
 | Slop HTML to PDF | html2pdf/ | tool | settings LEFT, Print in the header | done | |
 | Slop Image to 3D | img3d/ | tool | settings LEFT, Send in the header | done | |

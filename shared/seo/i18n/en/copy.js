@@ -88,6 +88,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.app.transcribe.description': 'Record your voice or add MP3, WAV or video files and get the text on your device with Whisper. Correct it, then save as text, Word or subtitles.',
   'seo.app.recorder.title': 'Slop Recorder: free screen recorder in your browser | Slopographic',
   'seo.app.recorder.description': 'Record your screen, a tab, your webcam or microphone, or the screen with your webcam in a corner. Trim it, save as WebM, MP4 or GIF. Nothing uploaded.',
+  'seo.app.shrink.title': 'Slop Shrink: compress a video to 10 MB for Discord, free | Slopographic',
+  'seo.app.shrink.description': 'Compress a video to a size limit: 10 MB for Discord, 25 MB for email or your own. The bitrate is worked out from the length. Free, nothing uploaded.',
   'seo.app.serials.title': 'Serial counter: count unique serials from photos | Slopographic',
   'seo.app.serials.description': 'Read serial numbers from a batch of photos and count each unique serial once, with a table of totals. Runs in your browser; nothing is uploaded.',
   'seo.app.qr.title': 'QR SLOP: QR codes for links, Wi-Fi and contacts | Slopographic',

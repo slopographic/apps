@@ -49,6 +49,7 @@
     ['serials', 'Serienummerräknare', 'Räkna unika serienummer i en mängd bilder.'],
     ['transcribe', 'Transkribering', 'Tal, MP3 eller video till text på din enhet.'],
     ['recorder', 'Skärminspelning', 'Spela in skärmen, webbkameran eller mikrofonen.'],
+    ['shrink', 'Videokomprimering', 'Krymp en video så att den ryms i Discord, e-post eller valfri storleksgräns.'],
     ['signature', 'E-postsignatur', 'En e-postsignatur för Gmail, Outlook eller Apple Mail.'],
     ['qr', 'QR-koder', 'QR-koder för länkar, wifi, kontakter och mer.'],
     ['colors', 'Färger', 'Plocka färger, skapa paletter och kontrollera kontrast.'],
