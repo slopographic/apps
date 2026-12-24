@@ -82,4 +82,9 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'photoslop.layer.shape_other': '図形 {n}',
   'photoslop.layer.auto_enhance': '自動補正 {n}',
   'photoslop.layer.remove_object': 'オブジェクト削除 {n}',
+  'photoslop.core.too_large': 'この画像はこのブラウザで扱うには大きすぎます：{w} × {h} px',
+  'photoslop.core.too_large_title': '画像が大きすぎます',
+  'photoslop.core.too_large_open': '「{name}」は {w} × {h} px で、このブラウザが1つの画像として扱える大きさを超えています。代わりに {sw} × {sh} px で開きますか？',
+  'photoslop.core.open_smaller': '小さく開く',
+  'photoslop.core.size_capped': '{w} × {h} px に縮小しました。このブラウザが扱える最大サイズです',
 });

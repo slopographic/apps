@@ -87,4 +87,9 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'photoslop.layer.shape_other': "شكل {n}",
   'photoslop.layer.auto_enhance': "تحسين تلقائي {n}",
   'photoslop.layer.remove_object': "إزالة كائن {n}",
+  'photoslop.core.too_large': "هذه الصورة كبيرة جدًا على هذا المتصفح: {w} × {h} بكسل",
+  'photoslop.core.too_large_title': "الصورة كبيرة جدًا",
+  'photoslop.core.too_large_open': "“{name}” بحجم {w} × {h} بكسل، أكبر مما يستطيع هذا المتصفح حمله في صورة واحدة. هل تريد فتحها بحجم {sw} × {sh} بكسل بدلًا من ذلك؟",
+  'photoslop.core.open_smaller': "فتح بحجم أصغر",
+  'photoslop.core.size_capped': "أُنشئت بحجم {w} × {h} بكسل، وهو أكبر ما يستطيع هذا المتصفح حمله",
 });

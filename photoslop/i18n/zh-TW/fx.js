@@ -56,4 +56,9 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'photoslop.layer.step_invert_mask': '反相遮罩',
   'photoslop.layer.step_create_clip': '建立剪裁遮罩',
   'photoslop.layer.step_release_clip': '釋放剪裁遮罩',
+  'photoslop.adj.step_new': '新增{name}圖層',
+  'photoslop.adj.step_edit': '編輯{name}',
+  'photoslop.adj.no_pixels': '調整圖層沒有像素：在其遮色片上繪製以選擇套用範圍',
+  'photoslop.adj.no_merge_into': '調整圖層沒有可合併的像素',
+  'photoslop.adj.no_settings': '{name}沒有可變更的設定',
 });

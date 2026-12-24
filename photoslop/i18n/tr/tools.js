@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'photoslop.tool.transparent_here': "Burada saydam: renk değişmedi",
   'photoslop.tool.step_edit_shape': 'Şekli düzenle',
   'photoslop.tool.rasterized_fill': 'Dolgu katmanı piksel tabanlı yapıldı',
+  'photoslop.tool.crop_hint': '{w} × {h} piksel · Kırpmak için Enter',
+  'photoslop.tool.tf_mode': 'Kip',
+  'photoslop.tool.tf_free': 'Serbest',
+  'photoslop.tool.tf_skew': 'Eğ',
+  'photoslop.tool.tf_distort': 'Bozult',
+  'photoslop.tool.tf_perspective': 'Perspektif',
 });

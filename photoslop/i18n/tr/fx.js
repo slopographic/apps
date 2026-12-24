@@ -57,4 +57,9 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'photoslop.layer.step_invert_mask': "Maskeyi ters çevir",
   'photoslop.layer.step_create_clip': "Kırpma maskesi oluştur",
   'photoslop.layer.step_release_clip': "Kırpma maskesini bırak",
+  'photoslop.adj.step_new': "Yeni {name} katmanı",
+  'photoslop.adj.step_edit': "{name} düzenle",
+  'photoslop.adj.no_pixels': "Bir ayarlama katmanında piksel yoktur: uygulanacağı yeri seçmek için maskesine boya",
+  'photoslop.adj.no_merge_into': "Bir ayarlama katmanının birleştirilecek pikseli yok",
+  'photoslop.adj.no_settings': "{name} değiştirilecek bir ayara sahip değil",
 });

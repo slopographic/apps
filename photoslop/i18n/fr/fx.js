@@ -57,4 +57,9 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'photoslop.layer.step_invert_mask': 'Inverser le masque',
   'photoslop.layer.step_create_clip': 'Créer un masque d’écrêtage',
   'photoslop.layer.step_release_clip': 'Libérer le masque d’écrêtage',
+  'photoslop.adj.step_new': 'Nouveau calque {name}',
+  'photoslop.adj.step_edit': 'Modifier {name}',
+  'photoslop.adj.no_pixels': 'Un calque de réglage n\'a pas de pixels : peignez sur son masque pour choisir où il s\'applique',
+  'photoslop.adj.no_merge_into': 'Un calque de réglage n\'a pas de pixels à fusionner',
+  'photoslop.adj.no_settings': '{name} n\'a aucun réglage à modifier',
 });

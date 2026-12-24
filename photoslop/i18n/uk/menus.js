@@ -178,4 +178,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'photoslop.menu.undo_load_selection': 'Завантажити виділення',
   'photoslop.menu.solid_color_dots': 'Суцільний колір…',
   'photoslop.menu.outline_dots': 'Обведення…',
+  'photoslop.menu.skew': 'Нахил',
+  'photoslop.menu.perspective': 'Перспектива',
+  'photoslop.menu.new_adjustment_layer': 'Новий коригувальний шар',
 });

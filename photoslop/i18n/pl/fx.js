@@ -59,4 +59,9 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'photoslop.layer.step_invert_mask': 'Odwróć maskę',
   'photoslop.layer.step_create_clip': 'Utwórz maskę przycinającą',
   'photoslop.layer.step_release_clip': 'Zwolnij maskę przycinającą',
+  'photoslop.adj.step_new': 'Nowa warstwa: {name}',
+  'photoslop.adj.step_edit': 'Edytuj {name}',
+  'photoslop.adj.no_pixels': 'Warstwa dopasowania nie ma pikseli: maluj na jej masce, aby wybrać, gdzie działa',
+  'photoslop.adj.no_merge_into': 'Warstwa dopasowania nie ma pikseli do scalenia',
+  'photoslop.adj.no_settings': '{name} nie ma ustawień do zmiany',
 });

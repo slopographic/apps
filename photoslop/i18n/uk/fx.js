@@ -60,4 +60,9 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'photoslop.layer.step_invert_mask': 'Інвертувати маску',
   'photoslop.layer.step_create_clip': 'Створити маску обтинання',
   'photoslop.layer.step_release_clip': 'Зняти маску обтинання',
+  'photoslop.adj.step_new': 'Новий шар «{name}»',
+  'photoslop.adj.step_edit': 'Редагувати: {name}',
+  'photoslop.adj.no_pixels': 'Коригувальний шар не має пікселів: малюйте на його масці, щоб вибрати, де він діє',
+  'photoslop.adj.no_merge_into': 'Коригувальний шар не має пікселів для об\'єднання',
+  'photoslop.adj.no_settings': '«{name}» не має налаштувань для зміни',
 });

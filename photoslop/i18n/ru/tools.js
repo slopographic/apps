@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'photoslop.tool.transparent_here': 'Здесь прозрачно: цвет не изменён',
   'photoslop.tool.step_edit_shape': 'Изменение фигуры',
   'photoslop.tool.rasterized_fill': 'Слой заливки растрирован',
+  'photoslop.tool.crop_hint': '{w} × {h} пикс. · Enter для кадрирования',
+  'photoslop.tool.tf_mode': 'Режим',
+  'photoslop.tool.tf_free': 'Свободно',
+  'photoslop.tool.tf_skew': 'Наклон',
+  'photoslop.tool.tf_distort': 'Искажение',
+  'photoslop.tool.tf_perspective': 'Перспектива',
 });
