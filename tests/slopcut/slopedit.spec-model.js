@@ -1,4 +1,6 @@
-/* SlopCut tests: the timeline model (split, trim, ripple, move/overwrite, snapping, links, undo). */
+/* SlopCut tests: the timeline model (split, trim, ripple, move/overwrite, snapping, links, undo; Undo of Remove media
+   brings the file back with its clips).
+   Covers: slopcut/js/core/history.js, slopcut/js/media/library.js */
 (function () {
   'use strict';
   const { describe, it, expect } = SlopTest;
@@ -145,6 +147,25 @@
       expect(SE.doc.clips.length).toBe(2);
       expect(Math.min(...SE.doc.clips.map((c) => c.start))).toBe(0);
       SE.doc.media = SE.doc.media.filter((m) => m.id !== 'keep');
+    });
+    it('Undo after Remove media brings the file back to the bin with its clips; Redo takes both out again', async () => {
+      await ST.reset();
+      const SE = ST.SE;
+      const png = await SE.synth.png(16, 16, (g) => { g.fillStyle = '#336699'; g.fillRect(0, 0, 16, 16); });
+      const [m] = await SE.media.importFiles([new ST.win.File([png], 'gone.png', { type: 'image/png' })]);
+      SE.change('add', (p) => ST.E.addMedia(p, m, ST.M.videoTracks(p)[0].id, 0));
+      SE.media.remove(m.id);
+      expect(SE.doc.clips.length).toBe(0);
+      expect(SE.doc.media.some((x) => x.id === m.id)).toBe(false);
+      expect(SE.history.undo()).toBe(true);
+      expect(SE.doc.clips.filter((c) => c.media === m.id).length).toBe(1);
+      expect(SE.doc.media.some((x) => x.id === m.id)).toBe(true);
+      expect(SE.media.ready(m.id)).toBe(true);
+      expect(!!(await SE.util.idb.getMedia(m.id))).toBe(true);           // stored again for a reload
+      expect(SE.history.redo()).toBe(true);
+      expect(SE.doc.clips.length).toBe(0);
+      expect(SE.doc.media.some((x) => x.id === m.id)).toBe(false);
+      expect(SE.media.ready(m.id)).toBe(false);
     });
     it('parses and formats timecode', () => {
       const U = ST.SE.util;

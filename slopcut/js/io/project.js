@@ -54,7 +54,7 @@
   SE.act.openProject = () => SE.intake.openProject(); // a source of the one intake (io/intake.js)
   SE.act.downloadProject = async function () {
     const dlg = SE.progress.open(U.t('slopedit.io.saving_project'), { cancel: false });
-    try { dlg.set(0.3, U.t('slopedit.io.packing_media')); SlopUI.download(await PJ.toBlob(), PJ.fileName()); SE.app.status(U.t('slopedit.io.saved', { name: PJ.fileName() })); }
+    try { dlg.set(0.3, U.t('slopedit.io.packing_media')); SlopUI.download(await PJ.toBlob(), PJ.fileName()); SE.session.kept(); SE.app.status(U.t('slopedit.io.saved', { name: PJ.fileName() })); }
     catch (e) { SlopUI.alert(U.t('slopedit.io.save_project'), U.t('slopedit.io.save_failed', { error: e.message })); }
     finally { dlg.close(); }
   };
@@ -65,15 +65,15 @@
     try {
       dlg.set(0.3, U.t('slopedit.io.packing_media'));
       const blob = await PJ.toBlob(), name = PJ.fileName();
-      if (!PJ.driveId) { const id = await SlopHub.saveToDrive(blob, name, { from: 'slopedit' }); if (id) PJ.driveId = id; return; }
+      if (!PJ.driveId) { const id = await SlopHub.saveToDrive(blob, name, { from: 'slopedit' }); if (id) { PJ.driveId = id; SE.session.kept(); } return; }
       if (!(await SlopHub.update(PJ.driveId, { blob, name, type: blob.type }))) await SlopHub.put(blob, { id: PJ.driveId, name, from: 'slopedit' });
-      SE.app.status(U.t('slopedit.io.saved_drive', { name }));
+      SE.session.kept(); SE.app.status(U.t('slopedit.io.saved_drive', { name }));
     } catch (e) { SlopUI.alert(U.t('slopedit.io.save_project'), U.t('slopedit.io.save_failed', { error: e.message })); }
     finally { dlg.close(); }
   };
   // File ▸ Save project to Slop Drive…: a new Drive file in a folder of your choice, which Save then keeps writing to.
   SE.act.saveProjectDrive = async function () {
     if (!window.SlopHub) return;
-    try { const id = await SlopHub.saveToDrive(await PJ.toBlob(), PJ.fileName(), { from: 'slopedit' }); if (id) PJ.driveId = id; } catch (e) { SlopUI.toast(U.t('slopedit.io.save_failed', { error: e.message })); }
+    try { const id = await SlopHub.saveToDrive(await PJ.toBlob(), PJ.fileName(), { from: 'slopedit' }); if (id) { PJ.driveId = id; SE.session.kept(); } } catch (e) { SlopUI.toast(U.t('slopedit.io.save_failed', { error: e.message })); }
   };
 })();
