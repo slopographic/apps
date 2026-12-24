@@ -48,13 +48,13 @@ const ENC = {
   mov: ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-f', 'mov'],
   webm: ['-c:v', 'libvpx', '-b:v', '1M', '-c:a', 'libvorbis', '-b:a', '128k'],
 };
-async function videoTrim(files, o = {}) {
+async function videoTrim(files, o = {}, ctx = {}) {
   const f = files[0], ext = VIDEO_IN.includes(f.kind) ? f.kind : 'mp4';
   const { from, to } = cutRange(o);
   const len = Number.isFinite(to) ? ['-t', String(n(to - from))] : [];
   const copy = (i, x) => ['-ss', String(from), '-i', i, ...len, '-map', '0', '-c', 'copy', '-avoid_negative_ts', 'make_zero', ...(ext === 'webm' ? [] : ['-movflags', '+faststart']), x];
   const exact = (i, x) => ['-i', i, '-ss', String(from), ...len, ...ENC[ext], x];
-  const r = await convertVideo(f.file, { name: `${base(f.name)}-cut`, output: ext, args: o.exact ? exact : copy, fallback: o.exact ? null : exact });
+  const r = await convertVideo(f.file, { name: `${base(f.name)}-cut`, output: ext, args: o.exact ? exact : copy, fallback: o.exact ? null : exact, progress: ctx.progress, signal: ctx.signal });
   return [{ ...r, kind: ext }];
 }
 

@@ -47,6 +47,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'convert.row.with': 'With {name}',
   'convert.tool.choose_format': 'Choose the format to make',
   'convert.tool.clear': 'Clear',
+  'convert.tool.clear_q': 'Clear the files and their results?',
+  'convert.tool.clear_body': 'The converted files that were not downloaded go too, and a conversion still running stops.',
   'convert.tool.convert': 'Convert',
   'convert.tool.converted': 'Converted',
   'convert.tool.converted_files': 'Converted files',

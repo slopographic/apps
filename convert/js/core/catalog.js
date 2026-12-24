@@ -75,28 +75,28 @@ const GIF_FPS = { key: 'fps', type: 'number', get label() { return tr('convert.o
 /** Video conversions with ffmpeg.wasm. Where the codecs already fit the new container, the streams are copied (no quality loss).
  *  Their catalog entries say engine: 'ffmpeg', so the page asks before the engine's first download, and only then. */
 function videoTo(to) {
-  return async (files, o) => {
+  return async (files, o, ctx = {}) => {   // ctx: { signal, progress } from the run (Cancel, the bar)
     const f = files[0];
     const base_ = base(f.name);
-    const q = Number(o.crf ?? 23);
+    const q = Number(o.crf ?? 23), live = { progress: ctx.progress, signal: ctx.signal };
     if (to === 'mp4') return [await convertVideo(f.file, {
-      name: base_, output: 'mp4',
+      ...live, name: base_, output: 'mp4',
       args: (i, out) => ['-i', i, '-c', 'copy', '-movflags', '+faststart', out],
       fallback: (i, out) => ['-i', i, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(q), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', out],
     })];
     if (to === 'mov') return [await convertVideo(f.file, {
-      name: base_, output: 'mov',
+      ...live, name: base_, output: 'mov',
       args: (i, out) => ['-i', i, '-c', 'copy', '-f', 'mov', out],
       fallback: (i, out) => ['-i', i, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', String(q), '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '128k', '-f', 'mov', out],
     })];
     if (to === 'webm') return [await convertVideo(f.file, {
-      name: base_, output: 'webm',
+      ...live, name: base_, output: 'webm',
       args: (i, out) => ['-i', i, '-c:v', 'libvpx', '-b:v', '1M', '-c:a', 'libvorbis', '-b:a', '96k', out],
     })];
     if (to === 'gif') {
       const w = Math.max(16, Math.round(Number(o.width) || 480)), fps = Math.max(1, Math.min(30, Math.round(Number(o.fps) || 10)));
       return [await convertVideo(f.file, {
-        name: base_, output: 'gif',
+        ...live, name: base_, output: 'gif',
         args: (i, out) => ['-i', i, '-vf', `fps=${fps},scale=${w}:-2:flags=lanczos`, '-loop', '0', out],
       })];
     }
@@ -104,7 +104,7 @@ function videoTo(to) {
     const t = Math.max(0, Number(o.time) || 0);
     const extra = to === 'webp' ? ['-quality', '85'] : to === 'jpg' ? ['-q:v', '3'] : [];
     return [await convertVideo(f.file, {
-      name: base_, output: to,
+      ...live, name: base_, output: to,
       args: (i, out) => ['-ss', String(t), '-i', i, '-frames:v', '1', ...extra, out],
     })];
   };

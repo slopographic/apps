@@ -56,8 +56,8 @@ export class ConvertTool {
     ui.input.setAttribute('accept', accept);
     // The flow picture's target tile (PDF → DOCX ▾) opens the menu of what the files can become.
     ui.flow.onTo(() => this.openMenu(), 'convert.tool.choose_format');
-    ui.form.addEventListener('submit', (e) => { e.preventDefault(); this.run(); });
-    ui.clear.addEventListener('click', () => this.clear());
+    ui.form.addEventListener('submit', (e) => { e.preventDefault(); if (this.busy) this.cancel(); else this.run(); });   // Convert is Cancel while it runs
+    ui.clear.addEventListener('click', () => this.askClear());   // asks first while results wait (outputs.js)
     wireOutputs(this);   // Download all, Download selected, Select all (outputs.js)
     ui.list.addEventListener('click', (e) => {
       const b = e.target.closest('button[data-remove]'), r = e.target.closest('button[data-run]');
@@ -134,6 +134,8 @@ export class ConvertTool {
   remove(id) { this.items = this.items.filter((i) => i.id !== id); this.render(); }
 
   clear() {
+    this.cancel();
+    this.runCtl = null;   // a run still going drops its results (tool-chain.js)
     this.ui.flow.state('idle');
     this.items = [];
     this.defaultTarget = this.linkTarget || null;   // a pick for every file lasts until Clear; the link's stays
@@ -224,11 +226,12 @@ export class ConvertTool {
     const msg = ui.drop.querySelector('.sd-msg');
     if (msg) msg.textContent = this.items.length ? tr('convert.tool.drop_more') : tr('convert.tool.drop');
     if (this.dropZone) this.dropZone.empty(!this.items.length);   // the preview in the drop zone is for an empty page
-    ui.run.disabled = this.busy || !this.groups().length;
+    ui.run.disabled = !this.busy && !this.groups().length;   // while it runs it is Cancel
     if (!this.side) ui.run.textContent = runLabel(this);   // "Convert all (10)" while rows are selected (frame.js)
     this.noteFor(cands);
     this.paintFlow();
     if (this.side) this.side.paint();
+    this.guardResults();
     this.emit();
   }
 
@@ -267,6 +270,8 @@ export class ConvertTool {
   /** Converts every file with its own target: one run per conversion or route in use (tool-chain.js). The results start
    *  again; runFiles(items) (a row's Convert, Convert selected) converts only those and adds to them (outputs.js). */
   run() { return runTool(this); }
+  /** Stops the running conversion: the files not done yet say Cancelled, the ones done keep their results. */
+  cancel() { if (this.runCtl) this.runCtl.abort(); }
   runFiles(items) { return items.length ? runTool(this, items) : Promise.resolve(); }
   runSelected() { return this.runFiles(this.selected()); }
 
