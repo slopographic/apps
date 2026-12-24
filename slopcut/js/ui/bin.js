@@ -21,7 +21,7 @@
     const used = SE.doc.clips.some((c) => c.media === meta.id);
     const el = h('div', {
       class: 'bi' + (used ? ' used' : '') + (B.picked.has(meta.id) ? ' on' : ''), role: 'option', tabindex: '0', draggable: it.status === 'ready' ? 'true' : 'false', dataset: { id: meta.id }, 'aria-selected': B.picked.has(meta.id) ? 'true' : 'false',
-      title: meta.name + (meta.w ? ' · ' + meta.w + '×' + meta.h : '') + (meta.kind !== 'image' ? ' · ' + U.dur(meta.dur) : '') + (meta.kind === 'video' ? (meta.hasAudio ? ' · with sound' : ' · no sound') : '')
+      title: meta.name + (meta.w ? ' · ' + meta.w + '×' + meta.h : '') + (meta.kind !== 'image' ? ' · ' + U.dur(meta.dur) : '') + (meta.kind === 'video' ? ' · ' + U.t(meta.hasAudio ? 'slopedit.bin.with_sound' : 'slopedit.bin.no_sound') : '')
     }, thumb, h('div', { class: 'bi-name' }, SE.icon(KIND_ICON[meta.kind] || 'film'), h('span', null, meta.name)));
     el.addEventListener('dragstart', (e) => { e.dataTransfer.setData('application/x-slopedit-media', meta.id); e.dataTransfer.effectAllowed = 'copy'; SE.timeline && SE.timeline.dragMedia(meta.id); });
     el.addEventListener('dragend', () => SE.timeline && SE.timeline.dragMedia(null));
@@ -50,7 +50,7 @@
   }
   async function removeItem(meta) {
     const n = SE.doc.clips.filter((c) => c.media === meta.id).length;
-    if (n && !(await SlopUI.confirm(U.t('slopedit.bin.remove_media'), `“${meta.name}” is used by ${n} clip${n > 1 ? 's' : ''} on the timeline. Remove it and those clips?`, U.t('slopedit.bin.remove'), { danger: true }))) return;
+    if (n && !(await SlopUI.confirm(U.t('slopedit.bin.remove_media'), U.t('slopedit.bin.remove_used', { name: meta.name, n }), U.t('slopedit.bin.remove'), { danger: true }))) return;
     SE.media.remove(meta.id);
   }
   async function rename(meta) {

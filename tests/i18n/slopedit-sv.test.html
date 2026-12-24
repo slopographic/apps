@@ -100,6 +100,32 @@
       for (const p of ['shared/i18n/ui/en.js', 'slopcut/i18n/en/ui1.js', 'slopcut/i18n/en/defs.js']) expect(html).toContain('data-src="' + p + '"');
     });
 
+    it('in Swedish the remove-media question, "+N more" in the Inspector and the Delete undo step are Swedish', async () => {
+      const f = await open('sv');
+      const doc = f.contentDocument, w = f.contentWindow, SE = w.SE;
+      await SE.session.newProject(false);
+      const c = doc.createElement('canvas'); c.width = 32; c.height = 18; c.getContext('2d').fillRect(0, 0, 32, 18);
+      const png = await new Promise((res) => c.toBlob(res, 'image/png'));
+      const [meta] = await SE.media.importFiles([new w.File([png], 'ruta.png', { type: 'image/png' })]);
+      SE.bin.show('media');
+      await waitFor(() => doc.querySelector('.bi[data-id="' + meta.id + '"]') && SE.media.ready(meta.id));
+      const V = SE.model.videoTracks(SE.doc);
+      let ids = [];
+      SE.change('clips', (p) => { ids = [SE.edit.addMedia(p, meta, V[0].id, 0)[0], SE.edit.addMedia(p, meta, V[1].id, 0)[0]]; });
+      SE.app.select(ids);
+      await waitFor(() => doc.querySelector('#insp .ins-title .ins-note'));
+      expect(doc.querySelector('#insp .ins-title .ins-note').textContent).toBe('+1 till');
+      const asked = [];
+      w.SlopUI.confirm = async (title, body) => { asked.push(body); return false; };
+      SE.app.select([]);                                                               // with clips selected Delete is the timeline's
+      doc.querySelector('.bi[data-id="' + meta.id + '"]').dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
+      await waitFor(() => asked.length === 1);
+      expect(asked[0]).toBe('”ruta.png” används av 2 klipp på tidslinjen. Ta bort den och de klippen?');
+      SE.app.select(ids);
+      await SE.cmd.run('edit.delete');
+      expect(SE.history.undoLabel()).toBe('Ta bort');
+    });
+
     it('at 390 px Swedish fits with no sideways scroll', async () => {
       const f = await open('sv', 390);
       const doc = f.contentDocument;

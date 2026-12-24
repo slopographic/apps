@@ -34,7 +34,7 @@
       } else {
         const r = await A.probeAudio(it.url).catch(() => ({ dur: NaN }));
         it.audio = await A.decodeAudio(it.blob);
-        if (!it.audio) throw new Error('This audio format is not supported by your browser');
+        if (!it.audio) throw new Error(U.t('slopedit.media.audio_unsupported'));
         m.dur = isFinite(r.dur) ? r.dur : it.audio.duration; m.hasAudio = true;
         it.peaks = A.peaks(it.audio);
         it.poster = A.waveThumb(it.peaks);

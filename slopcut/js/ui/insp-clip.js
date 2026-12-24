@@ -9,7 +9,7 @@
   I.visualSections = function (c) {
     const id = c.id, get = (k, d) => I.clipGet(id, k, d), set = (k, l) => I.clipSet(id, k, l), t = I.track;
     body().append(F.section(U.t('slopedit.insp.transform'), 'select',
-      t(F.pair(U.t('slopedit.insp.position'), { label: 'X offset (px)', get: get('x'), set: (v) => set('x', U.t('slopedit.insp.position'))(Math.round(v)) }, { label: 'Y offset (px)', get: get('y'), set: (v) => set('y', U.t('slopedit.insp.position'))(Math.round(v)) })),
+      t(F.pair(U.t('slopedit.insp.position'), { label: U.t('slopedit.insp.x_offset'), get: get('x'), set: (v) => set('x', U.t('slopedit.insp.position'))(Math.round(v)) }, { label: U.t('slopedit.insp.y_offset'), get: get('y'), set: (v) => set('y', U.t('slopedit.insp.position'))(Math.round(v)) })),
       t(F.slider(U.t('slopedit.insp.scale'), get('scale', 1), set('scale', U.t('slopedit.insp.scale')), { step: 1, scale: 100, unit: '%', reset: 1, hardMin: SE.fit.SCALE.min * 100, hardMax: SE.fit.SCALE.max * 100,
         curve: { steps: SE.fit.SCALE.steps, to: SE.fit.toSlider, from: SE.fit.fromSlider } })),
       h('div', { class: 'ins-actions' },

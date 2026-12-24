@@ -54,7 +54,7 @@
     const id = c.id, p = SE.doc;
     const KC = { video: '--clip-video', audio: '--clip-audio', image: '--clip-image', title: '--clip-title', color: '--clip-color' };
     const n = SE.app.selectedIds().length;
-    body.append(h('div', { class: 'ins-title' }, h('span', { class: 'ins-sw', style: { background: 'var(' + KC[c.kind] + ')' } }), h('b', null, M.label(p, c)), n > 1 ? h('span', { class: 'ins-note' }, '+' + (n - 1) + ' more') : null));
+    body.append(h('div', { class: 'ins-title' }, h('span', { class: 'ins-sw', style: { background: 'var(' + KC[c.kind] + ')' } }), h('b', null, M.label(p, c)), n > 1 ? h('span', { class: 'ins-note' }, U.t('slopedit.insp.n_more', { n: n - 1 })) : null));
     const fps = p.fps;
     body.append(F.section(U.t('slopedit.insp.timing'), 'film',
       track(F.number(U.t('slopedit.insp.start'), I.clipGet(id, 'start'), (v) => SE.change(U.t('slopedit.insp.move_clip'), (d) => SE.edit.move(d, [id], Math.max(0, v) - M.clip(d, id).start, 0)), { step: 1 / fps, unit: 's' })),

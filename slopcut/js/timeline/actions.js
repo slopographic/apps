@@ -18,7 +18,7 @@
   };
   act.remove = function (ripple) {
     const ids = A.selectedIds(); if (!ids.length) return;
-    SE.change(ripple ? U.t('slopedit.cmd.ripple_delete') : 'Delete', (p) => E.remove(p, ids, { ripple }));
+    SE.change(ripple ? U.t('slopedit.cmd.ripple_delete') : U.t('ui.delete'), (p) => E.remove(p, ids, { ripple }));
     A.select([]);
   };
   act.selectAll = () => A.select(SE.doc.clips.map((c) => c.id));
