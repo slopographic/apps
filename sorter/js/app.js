@@ -74,7 +74,7 @@ function draw() {
   $('soNone').hidden = list.length > 0;
   $('soStart').textContent = c.unsorted ? t('sorter.app.start_n', { n: c.unsorted }) : t('sorter.app.again');
   $('soStart').disabled = !items.length;
-  for (const id of ['soZip', 'soDrive']) $(id).disabled = !c.liked;
+  for (const id of ['soZip', 'soDrive']) $(id).disabled = !c.liked || !!$(id).dataset.busy;   // off while a save runs
   $('soCsv').disabled = $('soClear').disabled = !items.length;
 }
 
@@ -95,20 +95,52 @@ function names(list) {
     return n;
   });
 }
-async function zipLiked() {
-  const list = liked(), n = names(list);
-  say(t('sorter.app.packing', { n: list.length }));
-  const bytes = await writeZip(list.map((x, i) => ({ path: n[i], data: x.file })), { compress: false });   // photos are compressed already
-  UI.download(bytes, 'liked-photos.zip');   // writeZip gives a Blob already
-  say(t('sorter.app.zipped', { n: list.length }));
+/**
+ * Runs one save of the liked photos with the save buttons off, so a second click cannot save them twice. A failure (a full
+ * disk, for one) is said, not left to the console. Resolves to true when it finished.
+ */
+async function saving(fn) {
+  const btns = ['soZip', 'soDrive'].map($);
+  if (btns.some((b) => b.dataset.busy)) return false;
+  for (const b of btns) { b.dataset.busy = '1'; b.disabled = true; }
+  try { return await fn(); } finally {
+    for (const b of btns) { delete b.dataset.busy; b.disabled = !liked().length; }
+  }
 }
-async function driveLiked() {
+function zipLiked() {
+  return saving(async () => {
+    const list = liked(), n = names(list);
+    say(t('sorter.app.packing', { n: list.length }));
+    try {
+      const bytes = await writeZip(list.map((x, i) => ({ path: n[i], data: x.file })), { compress: false });   // photos are compressed already
+      UI.download(bytes, 'liked-photos.zip');   // writeZip gives a Blob already
+    } catch (e) { say(t('sorter.app.zip_failed', { why: (e && e.message) || String(e) })); return false; }
+    say(t('sorter.app.zipped', { n: list.length }));
+    return true;
+  });
+}
+/** Saves the liked photos into a new Slop Drive folder, saying how far it is; on a failure, how many were saved and why. */
+function driveLiked() {
   const H = window.SlopHub;
-  if (!H) { say(t('sorter.app.no_drive')); return; }
-  const list = liked(), n = names(list), stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
-  const folderId = await H.appSubfolderId('sorter', `Liked ${stamp}`);
-  for (let i = 0; i < list.length; i++) await H.put(list[i].file, { name: n[i], from: 'sorter', folderId, meta: { tags: list[i].tags } });
-  say(t('sorter.app.saved_drive', { n: list.length, folder: `Photo Sorter › Liked ${stamp}` }));   // the folder's name is the user's data: English
+  if (!H) { say(t('sorter.app.no_drive')); return Promise.resolve(false); }
+  return saving(async () => {
+    const list = liked(), n = names(list), stamp = new Date().toISOString().slice(0, 16).replace('T', ' ');
+    const folder = `Photo Sorter › Liked ${stamp}`;   // the folder's name is the user's data: English
+    let saved = 0;
+    try {
+      const folderId = await H.appSubfolderId('sorter', `Liked ${stamp}`);
+      for (let i = 0; i < list.length; i++) {
+        say(t('sorter.app.saving_drive', { i: i + 1, n: list.length }));
+        await H.put(list[i].file, { name: n[i], from: 'sorter', folderId, meta: { tags: list[i].tags } });
+        saved++;
+      }
+    } catch (e) {
+      say(t('sorter.app.drive_failed', { saved, n: list.length, folder, why: (e && e.message) || (e && e.name) || String(e) }));
+      return false;
+    }
+    say(t('sorter.app.saved_drive', { n: list.length, folder }));
+    return true;
+  });
 }
 /** Takes one photo out of the pile (the file on the device stays); the focus goes to the photo now in its place. */
 function removePhoto(id, i) {

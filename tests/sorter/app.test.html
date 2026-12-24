@@ -124,6 +124,34 @@
       expect(text.split(/\r?\n/).filter(Boolean).length).toBe(4);
       expect(text).toContain('beach');
     });
+    it('Save liked to Slop Drive: the buttons are off while it runs, and a full disk is said with how many were saved', async () => {
+      // Covers: sorter/js/ai-commands.js (driveLiked resolves false on a failure)
+      const H = W.SlopHub, put = H.put, sub = H.appSubfolderId, saved = [];
+      let release;
+      const gate = new Promise((r) => { release = r; });
+      H.appSubfolderId = async () => 'folder-test';
+      H.put = async (blob, o) => {
+        if (saved.length === 1) await gate;
+        if (saved.length === 2) { const e = new Error('The quota has been exceeded.'); e.name = 'QuotaExceededError'; throw e; }
+        saved.push(o.name);
+        return 'id' + saved.length;
+      };
+      try {
+        const liked = W.SlopSorter.model.filter(A.set.items, 'liked').length;
+        expect(liked >= 3).toBe(true);
+        const p = A.driveLiked();
+        await waitFor(() => $('soMsg').textContent.includes('Saving 2 of'));
+        expect($('soDrive').disabled).toBe(true);
+        expect($('soZip').disabled).toBe(true);
+        $('soDrive').click();   // a second click while it runs saves nothing more
+        release();
+        expect(await p).toBe(false);
+        expect(saved.length).toBe(2);
+        expect($('soMsg').textContent).toContain(`Saved 2 of ${liked} liked photos`);
+        expect($('soMsg').textContent).toContain('quota');
+        expect($('soDrive').disabled).toBe(false);
+      } finally { H.put = put; H.appSubfolderId = sub; }
+    });
     it('× takes one photo out of the pile, and the focus goes to the photo in its place', async () => {
       const first = A.set.items[0];
       $('soGrid').children[0].querySelector('.so-x').click();
