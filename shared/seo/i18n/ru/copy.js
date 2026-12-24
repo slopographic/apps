@@ -110,6 +110,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.app.wheel.description': 'Крутите колесо с именами, убирайте победителя, составляйте команды, бросайте монету, кидайте кубик или выбирайте число. Бесплатно, ничего не загружается.',
   'seo.app.colors.title': 'Slop Colors: пипетка, палитры и контраст | Slopographic',
   'seo.app.colors.description': 'Берите цвета с изображений, создавайте палитры на цветовом круге, проверяйте контраст WCAG и экспортируйте CSS, Tailwind, ASE или GPL. Ничего не отправляется.',
+  'seo.app.diagram.title': 'Slop Diagram: редактор блок-схем с текстом Mermaid | Slopographic',
+  'seo.app.diagram.description': 'Рисуйте блок-схемы и диаграммы в браузере: блоки, решения и связи, которые обходят блоки, или текст Mermaid. Экспорт в SVG и PNG. Ничего не загружается.',
   'seo.app.fontcreator.title': 'Slop Font: создайте свой шрифт в браузере | Slopographic',
   'seo.app.fontcreator.description': 'Нарисуйте шрифт, обведите почерк или правьте TTF, OTF или WOFF2. Перо, фигуры, кернинг и проверка текста; экспорт TTF, OTF, WOFF2 и CSS. Без загрузки.',
   'seo.app.workflows.title': 'Slop Workflows: пакетные сценарии для нескольких приложений | Slopographic',

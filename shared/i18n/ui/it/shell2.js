@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ui.appdesc.qr': 'Crea codici QR per link, Wi-Fi, contatti, eventi e altro, a colori, come SVG o PNG, o in serie.',
   'ui.appdesc.wheel': 'Fai girare una ruota di nomi o opzioni con pesi, rimuovi il vincitore per una lotteria, dividi un elenco in squadre, lancia monete, tira dadi e scegli numeri a caso.',
   'ui.appdesc.colors': 'Scegli i colori da un’immagine, trova i colori principali, crea tavolozze e armonie, verifica il contrasto WCAG e converti tra HEX, RGB, HSL, OKLCH e CMYK.',
+  'ui.appdesc.diagram': 'Disegna diagrammi di flusso e diagrammi con riquadri, decisioni e collegamenti che aggirano i riquadri, oppure scrivili come testo Mermaid; esporta SVG e PNG.',
   'ui.appdesc.fontcreator': 'Crea un tuo carattere nel browser: disegna i glifi con penna e forme, ricalca la tua calligrafia da un foglio stampabile, modifica un TTF, OTF, WOFF o WOFF2, regola le coppie di crenatura ed esporta TTF, OTF, WOFF2 e CSS.',
   'ui.appdesc.workflows': 'Concatena le app in un unico flusso di lavoro a lotti: rimuovi gli sfondi, applica filigrane, ridimensiona, converti, comprimi e archivia in ZIP molti file insieme.',
   'ui.appdesc.convert': 'Converti immagini, PDF, CSV, JSON, Markdown e Base64, in blocco, sul tuo dispositivo.',

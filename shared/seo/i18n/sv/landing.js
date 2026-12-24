@@ -116,6 +116,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.landing.wheel.description': 'Gratis lyckohjul och slumpväljare: namn med vikter, en rättvis snurr, ta bort vinnaren, laggenerator, singla slant, tärningar och slumptal. Inget laddas upp.',
   'seo.landing.colors.title': 'Gratis pipett, palettgenerator och kontrastkontroll | Slop Colors',
   'seo.landing.colors.description': 'Gratis pipett och palettgenerator: ett färghjul med harmonier, pipett för dina bilder, en skala från 50 till 950, WCAG-kontrastkontroll och export.',
+  'seo.landing.diagram.title': 'Gratis verktyg för flödesscheman och Mermaid i webbläsaren | Slop Diagram',
+  'seo.landing.diagram.description': 'Gratis verktyg för flödesscheman och diagram: dra rutor, koppla ihop dem så sitter de fast, eller skriv Mermaid-text och se den ritas. SVG, PNG, JSON.',
   'seo.landing.fontcreator.title': 'Gratis typsnittsskapare: gör ett typsnitt av din handstil | Slop Font',
   'seo.landing.fontcreator.description': 'Gratis typsnittsskapare i webbläsaren: rita bokstäver, spåra ett handstilsark, kerna par, ladda ned TTF, OTF och WOFF2 med CSS. Inget konto, inget laddas upp.',
   'seo.landing.workflows.title': 'Gratis bulkflöden för foton och PDF:er i webbläsaren | Slopographic',

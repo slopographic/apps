@@ -114,6 +114,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.wheel.description': '無料のルーレットとランダム選び: 重み付きの名前、公平な回転、当選者の除外、チーム作成、コイン投げ、サイコロ、ランダムな数字。アップロードはありません。',
   'seo.landing.colors.title': '無料のカラーピッカー、パレット作成、コントラスト確認 | Slop Colors',
   'seo.landing.colors.description': '無料のカラーピッカーとパレット作成ツールです。調和する色の色相環、写真からのスポイト、50から950までの階調、WCAGのコントラスト確認、書き出しに対応しています。',
+  'seo.landing.diagram.title': 'ブラウザで使える無料のフローチャート作成・Mermaid エディタ | Slop Diagram',
+  'seo.landing.diagram.description': '無料のフローチャート・図の作成ツール: 箱をドラッグして線で連結すれば線が付いてきます。Mermaid のテキストを入力すると描画されます。SVG、PNG、JSON に対応、アップロード不要。',
   'seo.landing.fontcreator.title': '無料のフォント作成：手書き文字からフォントを作る | Slop Font',
   'seo.landing.fontcreator.description': 'ブラウザーで使える無料のフォント作成ツールです。文字を描き、手書きのシートをトレースし、ペアのカーニングを設定して、TTF、OTF、WOFF2とCSSをダウンロードできます。アカウントもアップロードも不要です。',
   'seo.landing.workflows.title': 'ブラウザーで写真とPDFを一括処理、無料 | Slopographic',

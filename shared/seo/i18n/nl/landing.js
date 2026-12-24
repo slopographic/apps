@@ -114,6 +114,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.landing.wheel.description': 'Gratis radspinner en kiezer: namen met gewicht, winnaar verwijderen, teamgenerator, munt gooien, dobbelstenen en willekeurige getallen. Niets geüpload.',
   'seo.landing.colors.title': 'Gratis kleurkiezer, palettengenerator en contrastcontrole | Slop Colors',
   'seo.landing.colors.description': 'Gratis kleurkiezer en palettengenerator: een kleurenwiel met harmonieën, een pipet op je foto’s, een verloop van 50 tot 950 en een contrastcontrole.',
+  'seo.landing.diagram.title': 'Gratis maker van stroomschema’s en Mermaid-editor online | Slop Diagram',
+  'seo.landing.diagram.description': 'Gratis maker van stroomschema’s: sleep vakken, verbind ze, ze blijven vastzitten, of typ Mermaid-tekst en zie hem tekenen. SVG, PNG en JSON, zonder upload.',
   'seo.landing.fontcreator.title': 'Gratis lettertypemaker: maak een lettertype van je handschrift | Slop Font',
   'seo.landing.fontcreator.description': 'Gratis lettertypemaker in je browser: teken letters, overtrek een handschriftvel, stel kerning in en download TTF, OTF en WOFF2. Geen account.',
   'seo.landing.workflows.title': 'Batchwerkstromen voor foto’s en pdf’s in je browser, gratis | Slopographic',

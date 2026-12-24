@@ -35,7 +35,7 @@ const CATEGORY = {
   eml: 'UtilitiesApplication', checksum: 'UtilitiesApplication', unzip: 'UtilitiesApplication', diff: 'UtilitiesApplication', text: 'UtilitiesApplication',
   nodes: 'BusinessApplication', sorter: 'MultimediaApplication', signature: 'BusinessApplication',
   transcribe: 'BusinessApplication', speak: 'MultimediaApplication', translate: 'UtilitiesApplication', recorder: 'MultimediaApplication', shrink: 'MultimediaApplication', audio: 'MultimediaApplication', stems: 'MultimediaApplication', serials: 'BusinessApplication',
-  qr: 'UtilitiesApplication', wheel: 'UtilitiesApplication', colors: 'DesignApplication', fontcreator: 'DesignApplication', scan: 'BusinessApplication', trace: 'DesignApplication',
+  qr: 'UtilitiesApplication', wheel: 'UtilitiesApplication', colors: 'DesignApplication', fontcreator: 'DesignApplication', diagram: 'DesignApplication', scan: 'BusinessApplication', trace: 'DesignApplication',
   workflows: 'UtilitiesApplication', convert: 'UtilitiesApplication', calculator: 'UtilitiesApplication',
   time: 'UtilitiesApplication', crm: 'BusinessApplication', calendar: 'BusinessApplication',
   todo: 'BusinessApplication', projects: 'BusinessApplication', reminders: 'BusinessApplication',

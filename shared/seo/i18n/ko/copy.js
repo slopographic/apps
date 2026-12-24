@@ -110,6 +110,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.app.wheel.description': '가중치가 있는 이름으로 룰렛을 돌리고, 추첨의 당첨자를 빼고, 무작위 팀을 만들고, 동전을 던지고, 주사위를 굴리거나 숫자를 고르세요. 무료이며 아무것도 업로드되지 않습니다.',
   'seo.app.colors.title': 'Slop Colors: 색 추출, 팔레트, 명도 대비 | Slopographic',
   'seo.app.colors.description': '어떤 사진에서든 색을 고르고, 색상환(RGB, RYB, OKLCH)으로 팔레트를 만들고, WCAG 명도 대비를 확인해 CSS, Tailwind, ASE, GPL로 내보내세요. 업로드되지 않습니다.',
+  'seo.app.diagram.title': 'Slop Diagram: Mermaid 텍스트를 지원하는 순서도 제작기 | Slopographic',
+  'seo.app.diagram.description': '브라우저에서 순서도와 다이어그램을 그리세요: 상자, 판단, 상자를 돌아가는 연결선, 또는 Mermaid 텍스트. SVG와 PNG로 내보내기. 업로드 없음.',
   'seo.app.fontcreator.title': 'Slop Font: 브라우저에서 나만의 글꼴 만들기 | Slopographic',
   'seo.app.fontcreator.description': '글꼴을 그리거나, 손글씨를 본뜨거나, TTF, OTF, WOFF2를 편집하세요. 펜, 도형, 커닝과 글꼴 테스트를 지원하며 TTF, OTF, WOFF2, CSS로 내보냅니다. 업로드되지 않습니다.',
   'seo.app.workflows.title': 'Slop Workflows: 앱을 넘나드는 일괄 작업 흐름 | Slopographic',

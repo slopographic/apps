@@ -114,6 +114,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.landing.wheel.description': '免费的转盘与随机抽选工具：带权重的姓名、公平转动、移除中奖者、分组工具、抛硬币、骰子和随机数。不会上传任何内容。',
   'seo.landing.colors.title': '免费取色器、调色板生成器和对比度检查工具 | Slop Colors',
   'seo.landing.colors.description': '免费取色器和调色板生成器：带和谐配色的色轮、从图片中吸取颜色、50 到 950 的色阶、WCAG 对比度检查以及导出功能。',
+  'seo.landing.diagram.title': '浏览器中的免费流程图制作与 Mermaid 编辑器 | Slop Diagram',
+  'seo.landing.diagram.description': '免费流程图和图表制作工具：拖动方框并相连，连线会保持相连；或输入 Mermaid 文本，看它如何绘制。支持 SVG、PNG 和 JSON，无需上传。',
   'seo.landing.fontcreator.title': '免费字体制作工具：用你的手写字迹制作字体 | Slop Font',
   'seo.landing.fontcreator.description': '浏览器中的免费字体制作工具：绘制字母，描摹手写模板，调整字偶间距，并下载带 CSS 的 TTF、OTF 和 WOFF2。无需账户，无需上传。',
   'seo.landing.workflows.title': '浏览器中的免费批量照片和 PDF 工作流 | Slopographic',

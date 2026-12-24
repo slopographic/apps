@@ -114,6 +114,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.landing.wheel.description': 'Darmowe koło i losowanie: imiona z wagami, uczciwe kręcenie, usuwanie zwycięzcy, generator zespołów, rzut monetą, kostki i liczby losowe. Nic nie jest wysyłane.',
   'seo.landing.colors.title': 'Darmowa pipeta kolorów, palety i sprawdzacz kontrastu | Slop Colors',
   'seo.landing.colors.description': 'Darmowa pipeta i generator palet: koło barw z harmoniami, pipeta na Twoich zdjęciach, skala od 50 do 950, sprawdzacz kontrastu WCAG i eksport.',
+  'seo.landing.diagram.title': 'Darmowy kreator schematów blokowych i edytor Mermaid online | Slop Diagram',
+  'seo.landing.diagram.description': 'Darmowy kreator schematów blokowych: przeciągaj pola, łącz je, połączenia trzymają się, lub wpisz Mermaid i zobacz rysowanie. SVG, PNG, JSON, bez wysyłania.',
   'seo.landing.fontcreator.title': 'Darmowy kreator czcionek: zrób krój z własnego pisma | Slop Font',
   'seo.landing.fontcreator.description': 'Darmowy kreator czcionek w przeglądarce: rysuj litery, obrysuj arkusz z pismem odręcznym, kerninguj i pobierz TTF, OTF, WOFF2 lub CSS. Bez konta.',
   'seo.landing.workflows.title': 'Przepływy wsadowe dla zdjęć i PDF-ów, za darmo | Slopographic',

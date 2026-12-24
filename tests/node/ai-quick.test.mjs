@@ -8,7 +8,7 @@
 //    shared/ai/quick/apps/calculator.js, shared/ai/quick/apps/calendar.js, shared/ai/quick/apps/checksum.js
 //    shared/ai/quick/apps/clean.js, shared/ai/quick/apps/code.js, shared/ai/quick/apps/colors.js
 //    shared/ai/quick/apps/contacts.js, shared/ai/quick/apps/convert.js, shared/ai/quick/apps/crm.js
-//    shared/ai/quick/apps/cutout.js, shared/ai/quick/apps/diff.js, shared/ai/quick/apps/docs.js
+//    shared/ai/quick/apps/cutout.js, shared/ai/quick/apps/diagram.js, shared/ai/quick/apps/diff.js, shared/ai/quick/apps/docs.js
 //    shared/ai/quick/apps/drive.js, shared/ai/quick/apps/effects.js, shared/ai/quick/apps/eml.js
 //    shared/ai/quick/apps/expenses.js, shared/ai/quick/apps/fontcreator.js, shared/ai/quick/apps/gallery.js
 //    shared/ai/quick/apps/compress.js

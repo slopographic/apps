@@ -112,6 +112,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.app.wheel.description': 'Snurra ett hjul med namn och vikter, ta bort vinnaren vid en dragning, gör slumpade lag, singla slant, slå tärning eller slumpa tal. Gratis, inget laddas upp.',
   'seo.app.colors.title': 'Slop Colors: färgväljare, paletter och kontrast | Slopographic',
   'seo.app.colors.description': 'Hämta färger ur bilder, gör paletter på ett färghjul (RGB, RYB eller OKLCH), kolla WCAG-kontrast och exportera CSS, Tailwind, ASE eller GPL. Inget laddas upp.',
+  'seo.app.diagram.title': 'Slop Diagram: flödesscheman med Mermaid-text | Slopographic',
+  'seo.app.diagram.description': 'Rita flödesscheman och diagram i webbläsaren: rutor, beslut och kopplingar som går runt dem, eller Mermaid-text. Exportera SVG och PNG. Inget laddas upp.',
   'seo.app.fontcreator.title': 'Slop Font: gör ditt eget teckensnitt i webbläsaren | Slopographic',
   'seo.app.fontcreator.description': 'Rita ett teckensnitt, spåra din handstil eller redigera TTF, OTF, WOFF2. Penna, former, kerning och provtext; exportera TTF, OTF, WOFF2 och CSS. Helt lokalt.',
   'seo.app.workflows.title': 'Slop Workflows: arbetsflöden för många filer i flera appar | Slopographic',

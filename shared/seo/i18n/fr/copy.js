@@ -110,6 +110,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.app.wheel.description': 'Fais tourner une roue de noms pondérés, retire le gagnant, forme des équipes, lance une pièce, jette des dés ou tire un nombre. Gratuit, rien n’est envoyé.',
   'seo.app.colors.title': 'Slop Colors : pipette, palettes et contraste | Slopographic',
   'seo.app.colors.description': 'Prélevez des couleurs sur une image, créez des palettes sur une roue (RVB, RYB ou OKLCH), vérifiez le contraste WCAG, exportez CSS, Tailwind, ASE ou GPL.',
+  'seo.app.diagram.title': 'Slop Diagram : éditeur d’organigrammes avec texte Mermaid | Slopographic',
+  'seo.app.diagram.description': 'Dessinez organigrammes et diagrammes dans le navigateur : blocs, décisions et liens qui les contournent, ou texte Mermaid. Export SVG et PNG. Sans envoi.',
   'seo.app.fontcreator.title': 'Slop Font : créez votre police en ligne | Slopographic',
   'seo.app.fontcreator.description': 'Dessinez une police, tracez votre écriture ou modifiez un TTF, OTF ou WOFF2. Crénage, test de caractères, export TTF, OTF, WOFF2 et CSS. Rien n’est envoyé.',
   'seo.app.workflows.title': 'Slop Workflows : flux de travail par lots | Slopographic',

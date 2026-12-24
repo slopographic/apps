@@ -114,6 +114,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.wheel.description': '무료 룰렛과 무작위 뽑기: 가중치 이름, 공정한 회전, 당첨자 제거, 팀 생성기, 동전 던지기, 주사위, 무작위 숫자. 업로드되지 않습니다.',
   'seo.landing.colors.title': '무료 색 추출기, 팔레트 생성기, 명도 대비 검사기 | Slop Colors',
   'seo.landing.colors.description': '무료 색 추출기와 팔레트 생성기입니다. 조화를 갖춘 색상환, 사진에서 쓰는 스포이트, 50~950 단계 색, WCAG 명도 대비 검사, 내보내기를 지원합니다.',
+  'seo.landing.diagram.title': '브라우저에서 쓰는 무료 순서도 제작기 및 Mermaid 편집기 | Slop Diagram',
+  'seo.landing.diagram.description': '무료 순서도와 다이어그램 제작기: 상자를 끌어 연결하면 연결선이 붙어 있고, Mermaid 텍스트를 입력하면 그려지는 것을 볼 수 있습니다. SVG, PNG, JSON 지원, 업로드 없음.',
   'seo.landing.fontcreator.title': '무료 글꼴 제작기: 손글씨로 글꼴 만들기 | Slop Font',
   'seo.landing.fontcreator.description': '브라우저에서 쓰는 무료 글꼴 제작기입니다. 글자를 그리고, 손글씨 시트를 추적하고, 글자 쌍을 커닝하며, CSS와 함께 TTF, OTF, WOFF2를 내려받으세요. 계정도 업로드도 없습니다.',
   'seo.landing.workflows.title': '브라우저에서 무료로 쓰는 사진과 PDF 일괄 작업 흐름 | Slopographic',

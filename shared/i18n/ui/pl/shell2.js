@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ui.appdesc.qr': 'Twórz kody QR dla linków, Wi-Fi, kontaktów, wydarzeń i nie tylko, w kolorze, jako SVG lub PNG, albo w seriach.',
   'ui.appdesc.wheel': 'Zakręć kołem z imionami lub opcjami i wagami, zdejmij zwycięzcę z koła w losowaniu, podziel listę na zespoły, rzucaj monetami, kostkami i losuj liczby.',
   'ui.appdesc.colors': 'Pobieraj kolory ze zdjęcia, znajdź jego główne barwy, twórz palety i harmonie, sprawdzaj kontrast WCAG i przeliczaj HEX, RGB, HSL, OKLCH i CMYK.',
+  'ui.appdesc.diagram': 'Rysuj schematy blokowe i diagramy z polami, decyzjami i połączeniami, które omijają pola, albo pisz je jako tekst Mermaid; eksportuj SVG i PNG.',
   'ui.appdesc.fontcreator': 'Twórz własną czcionkę w przeglądarce: rysuj glify piórem i kształtami, odrysuj pismo ręczne z arkusza do wydruku, edytuj TTF, OTF, WOFF lub WOFF2, kerninguj pary i eksportuj TTF, OTF, WOFF2 i CSS.',
   'ui.appdesc.workflows': 'Łącz aplikacje w jeden przepływ wsadowy: usuwaj tła, dodawaj znaki wodne, zmieniaj rozmiar, konwertuj, kompresuj i pakuj wiele plików naraz.',
   'ui.appdesc.convert': 'Konwertuj obrazy, PDF, CSV, JSON, Markdown i Base64 hurtowo, na Twoim urządzeniu.',

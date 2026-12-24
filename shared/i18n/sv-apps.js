@@ -60,6 +60,7 @@
     ['wheel', 'Lyckohjul', 'Snurra ett hjul med namn, gör lag, singla slant eller slå tärning.'],
     ['colors', 'Färger', 'Plocka färger, skapa paletter och kontrollera kontrast.'],
     ['text', 'Ordräknare', 'Räkna ord och tecken, ändra skiftläge, sortera rader, sök och ersätt.'],
+    ['diagram', 'Diagram', 'Rita flödesscheman och diagram, eller skriv dem som Mermaid-text.'],
     ['fontcreator', 'Typsnittsverktyg', 'Skapa ett eget typsnitt: rita, spåra din handstil eller redigera ett typsnitt.'],
     ['trace', 'Bild till SVG', 'Gör logotyper, skanningar och ikoner till ren SVG.'],
     ['scan', 'Dokumentskanner', 'Foton av sidor till en ren PDF: kanterna hittas, skuggorna försvinner.'],

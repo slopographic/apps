@@ -114,6 +114,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.wheel.description': 'Roue et tirage au sort gratuits : noms pondérés, retrait du gagnant, générateur d’équipes, pile ou face, dés, nombres aléatoires. Rien n’est envoyé.',
   'seo.landing.colors.title': 'Pipette et générateur de palettes gratuits, contraste | Slop Colors',
   'seo.landing.colors.description': 'Pipette et générateur de palettes gratuits : roue chromatique avec harmonies, pipette sur vos images, gamme de 50 à 950, contrôle WCAG et exports.',
+  'seo.landing.diagram.title': 'Éditeur gratuit d’organigrammes et Mermaid en ligne | Slop Diagram',
+  'seo.landing.diagram.description': 'Éditeur gratuit d’organigrammes : glissez des blocs, reliez-les, ils restent liés, ou tapez du Mermaid et voyez-le se dessiner. SVG, PNG, JSON, sans envoi.',
   'seo.landing.fontcreator.title': 'Créateur de polices gratuit, à partir de votre écriture | Slop Font',
   'seo.landing.fontcreator.description': 'Créateur de polices gratuit dans le navigateur : dessinez des lettres, tracez une feuille d’écriture et téléchargez TTF, OTF ou WOFF2. Sans compte.',
   'seo.landing.workflows.title': 'Flux par lots pour photos et PDF dans le navigateur | Slopographic',

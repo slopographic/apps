@@ -114,6 +114,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.landing.wheel.description': 'Ruota gratuita e selezione casuale: nomi con peso, rimozione del vincitore, generatore di squadre, monete, dadi e numeri casuali. Non si carica nulla.',
   'seo.landing.colors.title': 'Contagocce e generatore di palette gratuiti | Slop Colors',
   'seo.landing.colors.description': 'Contagocce e generatore di palette gratuiti: ruota cromatica con armonie, contagocce sulle tue immagini, scala da 50 a 950, controllo WCAG ed esportazioni.',
+  'seo.landing.diagram.title': 'Creatore gratuito di diagrammi di flusso e editor Mermaid | Slop Diagram',
+  'seo.landing.diagram.description': 'Creatore gratuito di diagrammi di flusso: trascinali, collegali e restano agganciati, o digita Mermaid e guardalo disegnarsi. SVG, PNG e JSON, senza upload.',
   'seo.landing.fontcreator.title': 'Creatore di font gratuito dalla tua calligrafia | Slop Font',
   'seo.landing.fontcreator.description': 'Creatore di font gratuito nel browser: disegna lettere, traccia un foglio di scrittura a mano, crenatura, e scarica TTF, OTF o WOFF2 con CSS.',
   'seo.landing.workflows.title': 'Flussi di lavoro in batch per foto e PDF nel browser, gratis | Slopographic',
