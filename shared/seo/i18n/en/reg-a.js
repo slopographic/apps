@@ -195,4 +195,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.paste.features.2': 'Random link IDs and expiry labels',
   'seo.reg.paste.features.3': 'Copy, download and a local share link',
   'seo.reg.effects.title': 'Motion graphics editor',
+  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
+  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
+  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
 });

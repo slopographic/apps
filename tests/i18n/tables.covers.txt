@@ -6322,6 +6322,13 @@ Covers: todo/i18n/zh-CN/tour.js
 Covers: todo/i18n/zh-TW/app.js
 Covers: todo/i18n/zh-TW/editor.js
 Covers: todo/i18n/zh-TW/tour.js
+Covers: trace/i18n/en/app.js
+Covers: trace/i18n/en/panel.js
+Covers: trace/i18n/en/tour.js
+Covers: trace/i18n/index.js
+Covers: trace/i18n/sv/app.js
+Covers: trace/i18n/sv/panel.js
+Covers: trace/i18n/sv/tour.js
 Covers: transcribe/i18n/ar/app.js
 Covers: transcribe/i18n/ar/models.js
 Covers: transcribe/i18n/de/app.js
