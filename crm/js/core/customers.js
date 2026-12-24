@@ -48,6 +48,8 @@
 
   /** Soft-deletes a customer. Orders and invoices keep pointing at it. */
   function remove(id) { return S.store.remove('customers', id); }
+  /** Brings soft-deleted customers back as they were (the Undo after a delete), all or none. */
+  function restore(ids) { return S.undelete.restore('customers', ids); }
 
   /** Contact ids already linked to a customer, deleted ones included (a deleted customer is not re-imported). */
   async function linkedContactIds() {
@@ -61,7 +63,7 @@
     return [...new Set(list.flatMap((c) => c.categories || []))].sort((a, b) => a.localeCompare(b));
   }
 
-  NS.customers = { load, get, save, moveStage, addNote, setFollowUp, remove, linkedContactIds, categoriesOf };
+  NS.customers = { load, get, save, moveStage, addNote, setFollowUp, remove, restore, linkedContactIds, categoriesOf };
   NS.history = {
     /** Orders and invoices of one customer, read from the shared collections (not copied). */
     async of(id) {

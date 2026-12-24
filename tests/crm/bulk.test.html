@@ -75,6 +75,27 @@
       expect(win().SlopCrm.selection.size).toBe(2);
       expect(bulkSelect().value).toBe('');
     });
+
+    it('a bulk delete offers Undo in its message, and Undo brings every deleted customer back as it was', async () => {
+      // Covers: crm/js/ui/bulk.js, crm/js/ui/menu.js, crm/js/core/customers.js, shared/data/undelete.js
+      const UI = win().SlopUI, real = UI.confirm;
+      let asked = '';
+      UI.confirm = async (title, body) => { asked = body; return true; };
+      try {
+        doc().querySelector('#cBulk button.danger').click();
+        await waitFor(async () => !(await customerNamed('Ada Bulk')) && !(await customerNamed('Ben Bulk')), { timeout: 8000 });
+      } finally { UI.confirm = real; }
+      expect(asked).toContain('Undo');
+      expect(await customerNamed('Cy Bulk')).toBeTruthy();
+      const undo = await waitFor(() => doc().querySelector('.sui-toast.sui-show .sui-toast-act'), { timeout: 4000 });
+      expect(undo.textContent).toBe('Undo');
+      undo.click();
+      await waitFor(async () => (await customerNamed('Ada Bulk')) && (await customerNamed('Ben Bulk')), { timeout: 8000 });
+      expect(await stageOf('Ada Bulk')).toBe('customer');
+      await waitFor(() => doc().querySelector('.sui-toast').textContent.includes('Restored 2 customers'), { timeout: 4000 });
+      await waitFor(() => doc().querySelectorAll('#cRows .row').length === 3, { timeout: 8000 });
+      expect((await win().SlopData.undelete.restore('customers', [(await customerNamed('Cy Bulk')).id])).ok).toBe(false);   // only a deleted one comes back
+    });
   });
 
   describe('the two-pane view on a wide screen', () => {

@@ -142,8 +142,7 @@
   /** Delete the selected contacts after a confirm (the same dialog as the Delete key). */
   async function deleteSelected() {
     if (!S.sel.size) { UI.toast(tr('contacts.tl.select_first')); return; }
-    const n = S.sel.size;
-    if (await SC.select.remove(new Set(S.sel))) UI.toast(tr('contacts.tl.deleted', { n: String(n) }));
+    await SC.select.remove(new Set(S.sel));   // its toast says what was deleted, with Undo
   }
 
   /** The default country code for E.164 (per viewer, kept in the draft). */

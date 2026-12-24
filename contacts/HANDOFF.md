@@ -58,6 +58,7 @@ uploaded.
   - `records.js`: the link to SlopData. Loads the customers, writes each list change as one transaction (changed
     contacts are put over the stored record, removed ones are soft-deleted), runs writes one after another, and reloads
     when another tab or app changes a customer while nothing is pending.
+    A delete's toast offers Undo (select.js): once the delete is written, `SlopData.undelete` brings the records back.
   - `list.js` (the middle column), `select.js` (click, Shift and Cmd click, select mode, arrows, Enter, Space, drag, the
     bulk bar, `remove()` with the confirm dialog), `groups.js` (the left column, the sheet, drops that move or copy).
   - `table.js` (the table view and its inline edits), `layout.js` (the splitter and the Cards / Table switch),

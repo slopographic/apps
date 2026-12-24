@@ -56,8 +56,9 @@
     return { done, total: ids.length, why };
   }
 
-  function report(msg, res) {
-    UI.toast(res.why ? tr('crm.bk.partly', { msg, done: String(res.done), total: String(res.total), why: res.why }) : tr('crm.bk.done', { msg, what: plural(res.done) }));
+  /** Says how a bulk action went. action: a toast button ({ label, run }), such as Undo. */
+  function report(msg, res, action = null) {
+    UI.toast(res.why ? tr('crm.bk.partly', { msg, done: String(res.done), total: String(res.total), why: res.why }) : tr('crm.bk.done', { msg, what: plural(res.done) }), action ? 6000 : undefined, action);
   }
 
   /** Changes one customer from its current record. A customer that is gone is a refusal, not a crash. */
@@ -131,11 +132,13 @@
   async function removeSelected() {
     const n = NS.selection.size;
     if (!n) return;
-    const yes = await UI.confirm(tr('crm.bk.del_q', { what: plural(n) }), tr('crm.bk.del_keep'), tr('ui.delete'), { danger: true });
+    const yes = await UI.confirm(tr('crm.bk.del_q', { what: plural(n) }), tr('crm.bk.del_undo'), tr('ui.delete'), { danger: true });
     if (!yes) return;
     const openGone = !!NS.state.current && NS.selection.has(NS.state.current);
+    const ids = [...NS.selection];
     const res = await each((id) => NS.customers.remove(id), true);
-    report(tr('crm.bk.deleted'), res);
+    const gone = ids.filter((id) => !NS.selection.has(id));   // each() drops the deleted ones from the selection
+    report(tr('crm.bk.deleted'), res, gone.length ? { label: tr('ui.undo'), run: () => NS.menu.undoRemove(gone, tr('crm.bk.restored', { what: plural(gone.length) })) } : null);
     if (openGone) NS.app.close();
   }
 
