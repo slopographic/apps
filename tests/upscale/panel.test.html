@@ -53,8 +53,10 @@
       await W.SlopUpscale.controller.open(await picture(W, 'gen.png', 100, 80, '#c33'));
       expect(W.document.getElementById('up-model').value).toBe('fast');
       expect(run(W).disabled).toBe(false);
+      expect(W.SlopGuard.hasUnsaved()).toBe(false);
       run(W).click();
       await waitFor(() => done(W) && W.SlopUpscale.app.S.item.out, { timeout: 40000 });
+      expect(W.SlopGuard.hasUnsaved()).toBe(true);   // leaving now asks first: the result is only in this tab
       const out = W.SlopUpscale.app.S.item.out.canvas;
       expect([out.width, out.height]).toEqual([200, 160]);
       expect(W.document.getElementById('up-status').textContent).toContain('Fast (FSRCNN x2)');
@@ -102,6 +104,23 @@
       expect(D.getElementById('up-status').textContent).toBe('Cancelled.');
       expect(run(W)).toBeTruthy();
     }, { timeout: 90000 });
+
+    it('a video result shown on screen gets one object URL, revoked when another file shows or the list empties', async () => {
+      const W = await open(1280), S = W.SlopUpscale.app.S, made = [], gone = [];
+      await W.SlopUpscale.controller.open(await picture(W, 'p.png', 20, 20, '#c33'));
+      const vid = { id: 999, name: 'clip.mp4', kind: 'video', url: 'blob:none', out: { scale: 2, w: 40, h: 40 }, outBlob: new W.Blob(['v'], { type: 'video/mp4' }), outName: 'clip-2x.mp4' };
+      S.items.push(vid);
+      const mk = W.URL.createObjectURL, rv = W.URL.revokeObjectURL;
+      W.URL.createObjectURL = (b) => { const u = mk.call(W.URL, b); if (b === vid.outBlob) made.push(u); return u; };
+      W.URL.revokeObjectURL = (u) => { gone.push(u); return rv.call(W.URL, u); };
+      try {
+        W.SlopUpscale.app.select(vid);
+        W.SlopUpscale.app.select(vid);
+        W.SlopUpscale.app.select(S.items[0]);
+        expect(made.length).toBe(2);
+        expect(made.every((u) => gone.includes(u))).toBe(true);
+      } finally { W.URL.createObjectURL = mk; W.URL.revokeObjectURL = rv; S.items.pop(); }
+    }, { timeout: 60000 });
   });
 
   describe('Slop Upscale: the phone (390px)', () => {

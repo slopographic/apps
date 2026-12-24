@@ -53,9 +53,11 @@
       set(W, 'rs-scale', '50');
       await waitFor(() => $(W, 'rs-run') && !$(W, 'rs-run').disabled);
       expect($(W, 'rs-run').textContent).toBe('Resize 2 files');
+      expect(W.SlopGuard.hasUnsaved()).toBe(false);
       $(W, 'rs-run').click();
       await waitFor(() => allDone(W), { timeout: 30000 });
       expect(items(W).map((i) => [i.out.w, i.out.h])).toEqual([[200, 150], [100, 100]]);
+      expect(W.SlopGuard.hasUnsaved()).toBe(true);   // leaving now asks first: the results are only in this tab
       expect($(W, 'rs-zip').textContent).toBe('Download all (ZIP, 2)');
       expect($(W, 'rs-zip').disabled).toBe(false);
     }, { timeout: 60000 });
