@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -57,6 +54,12 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.transcribe.features.0': 'Record your voice, or add MP3, WAV, M4A, OGG, FLAC or video files, several at once',
   'seo.reg.transcribe.features.1': 'Whisper speech to text on this device, in 99 languages or detected',
   'seo.reg.transcribe.features.2': 'Correct the text, then save as Text, Word, SRT or WebVTT, or open it in Slop Docs',
+  'seo.reg.translate.title': 'Private translator for text and subtitles',
+  'seo.reg.translate.tagline': 'Translate text and subtitles on your device. Nothing uploaded.',
+  'seo.reg.translate.features.0': 'Text, Markdown and subtitles (.srt, .vtt) that keep their times',
+  'seo.reg.translate.features.1': 'The browser\'s own translator, or an AI model on this device',
+  'seo.reg.translate.features.2': 'Detects the language; a glossary of terms to keep',
+  'seo.reg.translate.features.3': 'Two boxes or line by line; copy, download, or both languages in one file',
   'seo.reg.recorder.title': 'Screen recorder',
   'seo.reg.recorder.tagline': 'Record your screen, webcam or microphone. Nothing uploaded.',
   'seo.reg.recorder.features.0': 'Screen, window, tab, webcam, microphone, or screen with webcam in a corner',

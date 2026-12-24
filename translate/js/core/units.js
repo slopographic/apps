@@ -104,9 +104,9 @@
     }));
   }
   function counts(text) {
-    const s = String(text || '');
-    const dense = (s.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/gu) || []).length;
-    const words = (s.replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/gu, ' ').match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu) || []).length;
+    const s = String(text || ''), bare = s.replace(/<[^<>]{1,200}>|\{\\[^{}]{1,80}\}/g, ' ');   // tags are not words
+    const dense = (bare.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/gu) || []).length;
+    const words = (bare.replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/gu, ' ').match(/[\p{L}\p{N}]+(?:['’.-][\p{L}\p{N}]+)*/gu) || []).length;
     return { chars: [...s].length, words: words + dense };
   }
   return { build, rebuild, pairs, counts };

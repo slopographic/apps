@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.app.signature.description': 'Gör en e-postsignatur med dina uppgifter, logotyp och sociala länkar i fyra mallar, och kopiera den sedan till Gmail, Outlook eller Apple Mail. Gratis.',
   'seo.app.transcribe.title': 'Slop Transcribe: röst, MP3 och video till text | Slopographic',
   'seo.app.transcribe.description': 'Spela in din röst eller lägg till MP3-, WAV- eller videofiler och få texten på din enhet med Whisper. Rätta den och spara som text, Word eller undertexter.',
+  'seo.app.translate.title': 'Slop Translate: privat översättare för text och undertexter | Slopographic',
+  'seo.app.translate.description': 'Översätt text, Markdown och undertexter i SRT eller VTT i webbläsaren, med tiderna kvar och en ordlista för dina termer. Inget laddas upp.',
   'seo.app.recorder.title': 'Slop Recorder: gratis skärminspelning i webbläsaren | Slopographic',
   'seo.app.recorder.description': 'Spela in skärmen, en flik, webbkameran eller mikrofonen, eller skärmen med webbkameran i ett hörn. Trimma och spara som WebM, MP4 eller GIF. Inget laddas upp.',
   'seo.app.serials.title': 'Serial counter: räkna unika serienummer i foton | Slopographic',

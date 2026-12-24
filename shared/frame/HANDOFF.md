@@ -162,6 +162,7 @@ Kind: tool (open → settings → run → save), editor, records (list + form), 
 | Slop OCR | ocr/ | tool | settings row above the work area, Read in it | done | the model prompt shows before the tool, as before |
 | Slop Transcribe | transcribe/ | tool | controls above, list left, text right | done | the file list stays in the view, left of the transcript |
 | Slop Recorder | recorder/ | tool | new: stage centre, settings right, Record at the panel's foot | done | |
+| Slop Translate | translate/ | tool | new: SlopFrame from the start | done | the language bar (From, ⇄, To) and the two boxes in the view, as Slop Compare's A and B; the panel holds the engine and its model, the glossary and the view, Translate at its foot with Copy, Download and More (both languages, Open in…, Save to Slop Drive); on a phone the boxes stack and the sheet's foot keeps Translate |
 | SlopClean | clean/ | tool | choices panel right, Copy and clean in the header | done | |
 | Slop HTML to PDF | html2pdf/ | tool | settings LEFT, Print in the header | done | |
 | Slop Image to 3D | img3d/ | tool | settings LEFT, Send in the header | done | |

@@ -4525,6 +4525,7 @@ Covers: shared/seo/i18n/en/task-fontcreator.js
 Covers: shared/seo/i18n/en/task-raw.js
 Covers: shared/seo/i18n/en/task-recorder.js
 Covers: shared/seo/i18n/en/task-threed.js
+Covers: shared/seo/i18n/en/task-translate.js
 Covers: shared/seo/i18n/en/ui.js
 Covers: shared/seo/i18n/es/about-a.js
 Covers: shared/seo/i18n/es/about-b.js
@@ -5266,6 +5267,7 @@ Covers: shared/seo/i18n/sv/task-fontcreator.js
 Covers: shared/seo/i18n/sv/task-raw.js
 Covers: shared/seo/i18n/sv/task-recorder.js
 Covers: shared/seo/i18n/sv/task-threed.js
+Covers: shared/seo/i18n/sv/task-translate.js
 Covers: shared/seo/i18n/sv/ui.js
 Covers: shared/seo/i18n/tr/about-a.js
 Covers: shared/seo/i18n/tr/about-b.js
@@ -6357,6 +6359,11 @@ Covers: transcribe/i18n/zh-CN/app.js
 Covers: transcribe/i18n/zh-CN/models.js
 Covers: transcribe/i18n/zh-TW/app.js
 Covers: transcribe/i18n/zh-TW/models.js
+Covers: translate/i18n/en/app.js
+Covers: translate/i18n/en/panel.js
+Covers: translate/i18n/index.js
+Covers: translate/i18n/sv/app.js
+Covers: translate/i18n/sv/panel.js
 Covers: upscale/i18n/ar/app.js
 Covers: upscale/i18n/ar/panel.js
 Covers: upscale/i18n/ar/tour.js

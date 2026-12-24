@@ -38,7 +38,7 @@
     if (cur.trim()) out.push(cur.trim());
     return out;
   }
-  const aborted = () => Object.assign(new Error('Stopped'), { name: 'AbortError' });
+  const aborted = () => Object.assign(new Error('Stopped'), { name: 'AbortError' });   // i18n-ignore: an error name
   async function run(model, o) {
     const { engine, from = '', to, glossary = [], cache = null, signal = null, onUnit = null, onProgress = null } = o;
     const units = model.units.filter((u) => !u.skip);
