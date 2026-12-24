@@ -7,6 +7,8 @@ body { margin: 0; background: var(--sl-background, #f4f2ec); color: var(--sl-tex
    at the end, in the look of the bar's own buttons (shared/ui/hbtn.css) */
 .ck-top { flex: none; padding: 0 16px; background: var(--sl-surface, #fff); border-bottom: 1px solid var(--sl-border, #ddd); min-width: 0;
   --slop-hbtn-h: 36px; --slop-hbtn-radius: 8px; --slop-hbtn-bg: var(--sl-surface); --slop-hbtn-line: var(--sl-border); --slop-hbtn-fs: 13px; }
+/* a slimmer bar than the shared one's 12px: one row under 60px with its border */
+.ck-top .sab { padding: 10px 0; }
 .ck-top .brand { display: grid; place-items: center; width: 36px; height: 36px; flex: none; color: var(--sl-accent, #2a6df4); text-decoration: none; }
 @media (max-width: 560px) { .ck-top { --slop-hbtn-h: 32px; } }
 .ck { padding: 20px 16px 48px; display: grid; gap: 16px; align-content: start; }
