@@ -230,7 +230,7 @@
     var objs = (g ? g.objs : C.objs).map(function (id) { return objOf(p, id); }).filter(Boolean), blocks = (g ? g.blocks : C.blocks).slice();
     var label = U.t(d ? 'pdf.se.undo_move_n' : 'pdf.se.undo_delete_n', { n: ids.length + objs.length + blocks.length });
     var cur = p, used = [], made = [], covers = [];
-    busy = true; SP.app.status(label + '…');
+    busy = true; SP.app.status(label + '…'); E.holdBegin();
     try {
       if (objs.length) {
         var A = O.toPage(p), T = d ? Ob.mul(Ob.mul(A, Mv.move(d[0], d[1])), Ob.inv(A)).map(function (v) { return +v.toFixed(6); }) : null;
@@ -279,7 +279,7 @@
       SlopUI.toast(U.t('pdf.ed.op_failed', { err: String((err && err.message) || '') }));
       return false;
     } finally {
-      busy = false; SP.app.status('');
+      busy = false; SP.app.status(''); E.holdEnd();
       if (gh) afterRaster(pid, function () { gh.remove(); });
     }
   };

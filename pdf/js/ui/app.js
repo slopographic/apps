@@ -206,7 +206,8 @@
   S.refreshAll = function () { O.render(); PN.refresh(); S.updateChrome(); }
 
   /* --------------------------------------------------------- undo/redo */
-  A.undo = function () { if (Ed.isEditingText()) { Ed.commitText(); } var l = E.undo(); if (l) A.announce(t('pdf.app.undid', { what: l })); return l; };
-  A.redo = function () { var l = E.redo(); if (l) A.announce(t('pdf.app.redid', { what: l })); };
+  function held() { if (E.held()) { SlopUI.toast(t('pdf.app.wait_edit')); return true; } return false; } // a page edit is still being made
+  A.undo = function () { if (held()) return null; if (Ed.isEditingText()) { Ed.commitText(); } var l = E.undo(); if (l) A.announce(t('pdf.app.undid', { what: l })); return l; };
+  A.redo = function () { if (held()) return; var l = E.redo(); if (l) A.announce(t('pdf.app.redid', { what: l })); };
 
 })();
