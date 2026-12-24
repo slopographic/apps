@@ -128,7 +128,13 @@
       else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
       else if (e.key === 'Enter') { e.preventDefault(); activate(active); }
       else if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
+    });
+    // Tab goes round the dialog's three stops (the search, the ×, All apps) and never leaves it
+    back.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const stops = [input, back.querySelector('.sh-close'), back.querySelector('.sh-all')], i = stops.indexOf(document.activeElement);
+      e.preventDefault();
+      stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
     });
     back.querySelector('.sh-all').addEventListener('click', () => { close(); S.drawer.open(); });
     back.querySelector('.sh-close').addEventListener('click', close);   // the × (Esc is the keyboard's way, its hint beside it)

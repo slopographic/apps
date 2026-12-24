@@ -112,6 +112,23 @@
         closeIfOpen();
       });
 
+      it('Tab goes round the search, the close button and All apps, so the drawer opens from the keyboard', async () => {
+        closeIfOpen();
+        key(' ', { code: 'Space', ctrl: true });
+        const q = document.getElementById('sh-q');
+        await waitFor(() => document.activeElement === q);
+        const tab = (shift) => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: !!shift, bubbles: true, cancelable: true }));
+        tab();
+        expect(document.activeElement.classList.contains('sh-close')).toBe(true);
+        tab();
+        expect(document.activeElement.classList.contains('sh-all')).toBe(true);
+        tab();
+        expect(document.activeElement).toBe(q);
+        tab(true);
+        expect(document.activeElement.classList.contains('sh-all')).toBe(true);
+        closeIfOpen();
+      });
+
       it('Enter opens the app that is highlighted', () => {
         closeIfOpen();
         navigated = null;
