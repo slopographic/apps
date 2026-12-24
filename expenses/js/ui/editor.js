@@ -12,6 +12,7 @@
     get tax() { return t('expenses.f.tax'); }, get account() { return t('expenses.f.category'); }, get currency() { return t('expenses.f.currency'); } };
   const METHOD = () => ({ bank: t('expenses.m.bank'), card: t('expenses.m.card'), cash: t('expenses.m.cash'), other: t('expenses.m.other') });
   let taxTouched = false, cur = null, dirty = false, here = 'new';   // here: the route of the open form, put back when leaving is cancelled
+  let shown = 0;   // counts the views drawn: one that started before the latest stops (a store change redrawing the old expense)
 
   /** Marks the new expense's form changed or not (SlopGuard then asks before the tab is closed or reloaded). */
   function setDirty(v) { dirty = !!v; if (g.SlopGuard) g.SlopGuard.setUnsaved('expenses-entry', dirty); }
@@ -63,9 +64,10 @@
 
   /** A new expense: today, the settings' currency and tax rate, or the details of the expense being copied. */
   async function showNew(copyOf) {
-    const s = await B.settings();
+    const n = ++shown, s = await B.settings();
     let src = null;
     if (copyOf) { const r = await S.store.get('expenses', copyOf); src = r.ok ? r.value : null; }
+    if (n !== shown) return;
     cur = null; taxTouched = !!src; setForm(true); say('');
     here = location.hash.slice(1) || 'new'; setDirty(false);
     if (NS.receiptScan) NS.receiptScan.clear();
@@ -86,7 +88,8 @@
 
   /** A recorded expense, read only. */
   async function showOne(id) {
-    const [r, s, accts] = await Promise.all([S.store.get('expenses', id), B.settings(), B.expenseAccounts()]);
+    const n = ++shown, [r, s, accts] = await Promise.all([S.store.get('expenses', id), B.settings(), B.expenseAccounts()]);
+    if (n !== shown) return;
     if (!r.ok || !r.value) { setForm(false); $('eView').replaceChildren(el('p', { class: 'note' }, t('expenses.ed.gone'))); return; }
     cur = r.value; setForm(false); say('');
     const e = cur, c = e.currency || s.currency, m = (v) => B.money(v, c, s.locale), acct = accts.find((a) => a.code === e.account);
@@ -148,7 +151,8 @@
 
   NS.editor = { record, current: () => cur, isDirty, clean: () => { setDirty(false); if (NS.receiptScan) NS.receiptScan.clear(); }, route: () => here };
   NS.views = NS.views || {};
-  // refresh: a recorded expense drawn again after a change from elsewhere (paid or voided from the list or the palette);
-  // a new expense's form is left as typed
-  NS.views.edit = { mount, show: (id, opts) => (id ? showOne(id) : showNew(opts && opts.copyOf)), refresh: () => (cur && $('eForm').hidden ? showOne(cur.id) : undefined) };
+  // refresh: the recorded expense in the address drawn again after a change from elsewhere (paid or voided from the list or
+  // the palette); a new expense's form is left as typed
+  const opened = () => { const h = location.hash.slice(1); return h.startsWith('e/') ? h.slice(2) : ''; };
+  NS.views.edit = { mount, show: (id, opts) => (id ? showOne(id) : showNew(opts && opts.copyOf)), refresh: () => (opened() ? showOne(opened()) : undefined) };
 })(typeof window !== 'undefined' ? window : globalThis);

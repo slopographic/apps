@@ -10,7 +10,7 @@
   <script src="../harness.js"></script>
   <script>
   // Covers: expenses/js/ui/commands.js, expenses/js/ui/pay.js, expenses/js/ui/editor.js, expenses/js/ui/list.js, expenses/js/core/expenses.js, expenses/index.html, shared/data/expenses.js
-  const { describe, it, expect, waitFor, run } = SlopTest;
+  const { describe, it, expect, waitFor, sleep, run } = SlopTest;
   let W, D;
   const $ = (id) => D.getElementById(id);
   const set = (id, v) => { const e = $(id); e.value = v; e.dispatchEvent(new W.Event('input', { bubbles: true })); e.dispatchEvent(new W.Event('change', { bubbles: true })); };
@@ -73,6 +73,16 @@
       [...D.querySelectorAll('.sui-dlg button')].find((b) => b.textContent === 'Mark as paid').click();
       await waitFor(() => $('ePay').hidden && $('eView').textContent.includes('Recorded in the books'));
       expect(cmd('expense.pay').when()).toBe(false);
+    });
+    it('a slow read of the expense opened before does not draw over the one opened after it (a store change redrawing the old one)', async () => {
+      const [a, b] = (await W.SlopData.store.list('expenses')).value, real = W.SlopData.store.get;
+      W.SlopData.store.get = async (c, id) => { if (id === a.id) await sleep(200); return real.call(W.SlopData.store, c, id); };
+      W.SlopExpenses.views.edit.show(a.id);
+      await W.SlopExpenses.views.edit.show(b.id);
+      await sleep(400);
+      W.SlopData.store.get = real;
+      expect($('eTitle').textContent).toBe(`${b.supplier} · ${b.date}`);
+      expect(W.SlopExpenses.editor.current().id).toBe(b.id);
     });
   });
   run();
