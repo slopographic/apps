@@ -103,8 +103,17 @@
     const it = items[i];
     if (!it) return;
     close();
-    if (it.kind === 'tab') window.SlopOpenTabs && window.SlopOpenTabs.focus(it.tab.tab);
+    if (it.kind === 'tab') focusTab(it.tab);
     else S.navigate(S.appUrl(it.app));
+  }
+  /** Brings the other tab forward; where the browser refuses (most do), a toast says so and offers to open it here. */
+  function focusTab(tab) {
+    if (!window.SlopOpenTabs) return;
+    window.SlopOpenTabs.focus(tab.tab).then((ok) => {
+      if (ok || !window.SlopUI) return;
+      window.SlopUI.toast(tr('switcher.tab_refused', 'The browser kept this tab in front. {name} is open in another tab.', { name: tab.name || tr('switcher.tab_name', 'Open tab') }), 2400,
+        tab.url ? { label: tr('switcher.open_here', 'Open here'), run: () => S.navigate(tab.url) } : null);
+    });
   }
 
   function build() {

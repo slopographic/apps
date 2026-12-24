@@ -56,6 +56,8 @@
     'switcher.no_match': 'Ingen app matchar ”{query}”.',
     'switcher.tab_name': 'Öppen flik',
     'switcher.tab_sub': 'Öppen i ett annat fönster',
+    'switcher.tab_refused': 'Webbläsaren behöll den här fliken framme. {name} är öppen i en annan flik.',
+    'switcher.open_here': 'Öppna här',
     'switcher.esc': 'Esc',
 
     'footer.office': 'Kontors- och kreativa program som körs i webbläsaren.',

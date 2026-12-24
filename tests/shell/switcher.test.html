@@ -129,6 +129,25 @@
         closeIfOpen();
       });
 
+      it('an Open tabs row the browser will not bring forward shows a toast whose Open here opens that page', async () => {
+        // the row did nothing: the other page's window.focus() is ignored by browsers, and no fallback was shown
+        closeIfOpen();
+        navigated = null;
+        const OT = window.SlopOpenTabs, keep = { list: OT.list, focus: OT.focus };
+        const url = S.appUrl(S.apps().find((a) => a.id === 'music'));
+        OT.list = () => [{ tab: 'peer-1', app: 'music', name: 'Slop Music', url, seen: Date.now() }];
+        OT.focus = async () => false;
+        try {
+          key(' ', { code: 'Space', ctrl: true });
+          const i = window.SlopSwitcher.items().findIndex((it) => it.kind === 'tab');
+          document.getElementById('sh-opt-' + i).click();
+          const act = await waitFor(() => document.querySelector('.sui-toast.sui-show .sui-toast-act'));
+          expect(act.closest('.sui-toast').textContent).toMatch(/Slop Music/);
+          act.click();
+          expect(navigated).toBe(url);
+        } finally { OT.list = keep.list; OT.focus = keep.focus; }
+      });
+
       it('Enter opens the app that is highlighted', () => {
         closeIfOpen();
         navigated = null;

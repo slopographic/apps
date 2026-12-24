@@ -61,6 +61,8 @@
     'switcher.no_match': 'No app matches “{query}”.',
     'switcher.tab_name': 'Open tab',
     'switcher.tab_sub': 'Open in another window',
+    'switcher.tab_refused': 'The browser kept this tab in front. {name} is open in another tab.',
+    'switcher.open_here': 'Open here',
     'switcher.esc': 'Esc',
 
     'footer.office': 'Office and creative software that runs in your browser.',
