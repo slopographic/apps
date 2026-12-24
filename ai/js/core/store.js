@@ -59,6 +59,9 @@
   AI.fromJSON = function (text) {
     const o = JSON.parse(text), c = o && o.format === 'slop-ai-conversation' ? o.conversation : o;
     if (!c || !Array.isArray(c.messages)) throw new Error(AI.t('ai.store.not_conv'));
-    return blank(c.kind || 'chat', Object.assign({}, c, { id: AI.uid() }));
+    const copy = Object.assign({}, c, { id: AI.uid() });
+    delete copy.driveId;   // a copy: Save must not write over the original's Slop Drive file (a Drive open links it again)
+    delete copy.deleted;
+    return blank(c.kind || 'chat', copy);
   };
 })(window.AI);

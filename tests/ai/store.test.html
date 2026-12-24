@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Slop AI: conversations</title></head>
+<!-- Covers: ai/js/core/store.js -->
 <body>
   <script src="../harness.js"></script>
   <script src="util.js"></script>
@@ -33,13 +34,14 @@
       expect(AI.systemFor(AI.db.blank('chat', { tools: true }))).toMatch(/open apps/);
     });
     it('exports Markdown and JSON, and imports JSON as a copy', () => {
-      const c = AI.db.blank('chat', { title: 'Export me' });
+      const c = AI.db.blank('chat', { title: 'Export me', driveId: 'drive-file-x' });
       c.messages.push({ role: 'user', content: 'Q with file', display: 'Q', attachments: [{ name: 'a.txt', size: 3 }] }, { role: 'assistant', content: 'A **bold**' }, { role: 'tool', name: 'open_app', content: 'Opened' });
       const md = AI.toMarkdown(c);
       expect(md).toMatch(/^# Export me/); expect(md).toContain('## You\n\nQ'); expect(md).toContain('## Slop AI\n\nA **bold**');
       expect(md).toContain('_Attached: a.txt_'); expect(md).toContain('🔧 **open_app**');
       const back = AI.fromJSON(AI.toJSON(c));
       expect(back.id).not.toBe(c.id); expect(back.title).toBe('Export me'); expect(back.messages.length).toBe(3);
+      expect(back.driveId).toBe(undefined);   // the copy is not linked to the original's Slop Drive file
       expect(() => AI.fromJSON('{"x":1}')).toThrow(/Not a Slop AI/);
     });
   });
