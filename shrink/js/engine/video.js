@@ -9,6 +9,7 @@
   'use strict';
   const S = (g.SlopShrink = g.SlopShrink || {});
   const tick = () => new Promise((r) => setTimeout(r, 0));
+  const EIGHT = /^(I420A?|I422|I444|NV12|RGBA|RGBX|BGRA|BGRX)$/;
   const fail = (code, msg) => Object.assign(new Error(msg || code), { code });
   const aborted = () => new DOMException('Cancelled', 'AbortError'); // i18n-ignore: an error for the code; the page shows its own words
 
@@ -54,7 +55,8 @@
         if (err || ts < next - slack) return;   // a frame between two kept ones: left out for the lower frame rate
         next = next === -Infinity ? ts + step : Math.max(next + step, ts + step / 2);
         const at = Math.max(0, Math.round(ts - base));
-        const same = !d.turn && frame.displayWidth === d.cw && frame.displayHeight === d.ch;
+        // as it is when the size holds and the pixels are 8-bit (a 10-bit HDR phone video goes through the canvas)
+        const same = !d.turn && frame.displayWidth === d.cw && frame.displayHeight === d.ch && (!frame.format || EIGHT.test(frame.format));
         let out;
         if (same) out = new g.VideoFrame(frame, { timestamp: at, duration: Math.round(step) });
         else { draw = draw || painter(d.cw, d.ch, d.turn); out = draw(frame, at, Math.round(step)); }

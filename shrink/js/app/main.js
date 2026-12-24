@@ -137,17 +137,21 @@
   function goalCards() {
     const box = document.createElement('div');
     box.className = 'sk-cards';
-    for (const [v, mb] of [['10', '10 MB'], ['25', '25 MB'], ['custom', '']]) {   // i18n-ignore: sizes
+    for (const v of ['10', '25', 'custom']) {
       const b = document.createElement('button'), n = document.createElement('span'), w = document.createElement('span');
       b.type = 'button'; b.className = 'sk-card'; b.dataset.v = v;
-      n.className = 'sk-card-n'; n.textContent = mb; if (!mb) { n.dataset.i18n = 'shrink.goal.custom_btn'; n.textContent = t('shrink.goal.custom_btn'); }
+      n.className = 'sk-card-n';
+      if (v === 'custom') { n.dataset.i18n = 'shrink.goal.custom_btn'; n.textContent = t('shrink.goal.custom_btn'); } else n.dataset.mb = v;
       w.className = 'sk-card-w'; w.dataset.i18n = 'shrink.goal.card_' + v; w.textContent = t('shrink.goal.card_' + v);
       b.append(n, w);
       b.addEventListener('click', () => { S.settings.edit({ target: v }); g.SlopIntake.pick({ to: 'shrink' }); });
       box.append(b);
     }
+    cardSizes(box);
     return box;
   }
+  /** The cards' sizes in the language's way of writing them ('10 MB', '10 Mo'). */
+  const cardSizes = (root) => { for (const n of root.querySelectorAll('.sk-card-n[data-mb]')) n.textContent = W.size(Number(n.dataset.mb) * 1e6); };
 
   function boot() {
     bar = g.SlopAppBar.mount($('sk-bar'), { home: '../', title: 'Slop Shrink', subtitle: t('shrink.app.subtitle'), actions: actions(), menu: [] });
@@ -161,7 +165,7 @@
       sample: { label: 'shrink.drop.sample', files: async () => [await S.sample.make()] } });
     const preset = new URLSearchParams(g.location.search).get('goal');   // a task page's link (?goal=25)
     if (preset && S.plan.PRESETS.some(([k]) => k === preset)) S.settings.set({ target: preset });
-    W.on(() => { bar.setSubtitle(t('shrink.app.subtitle')); bar.setActions(actions()); S.settings.redraw(); if (st.item) S.view.show(st.item); paint(); });
+    W.on(() => { bar.setSubtitle(t('shrink.app.subtitle')); bar.setActions(actions()); cardSizes(document); S.settings.redraw(); if (st.item) S.view.show(st.item); paint(); });
     paint();
     if (g.SlopHub) g.SlopHub.register('shrink');
     g.SlopIntake.launch({ to: 'shrink' });

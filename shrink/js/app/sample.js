@@ -1,7 +1,7 @@
 /* Slop Shrink: the sample video, made on this device: a night drive past a city of lights, painted on a canvas with film
- * grain (so it is as hard to squeeze as a real video), 12 seconds of 1280 × 720 at 30 fps with a tune for its sound
+ * grain (so it is as hard to squeeze as a real video), 10 seconds of 1280 × 720 at 30 fps with a tune for its sound
  * (shared/samples/media.js), encoded by this browser (WebCodecs: H.264, else VP9, in an MP4 at about 12 Mbps, so it comes
- * out near 18 MB, too big for Discord). Without WebCodecs it is the shared sample clip, recorded in real time as WebM.
+ * out near 15 MB, too big for Discord). Without WebCodecs it is the shared sample clip, recorded in real time as WebM.
  * Classic script: SlopShrink.sample.
  *   make({ seconds, width, height, fps, kbps }) → Promise<File> ('Sample night drive.mp4')
  *   paint(ctx, w, h, sec)                       one frame of the scene (without the grain) */
@@ -72,7 +72,7 @@
   }
 
   async function make(o = {}) {
-    const sec = o.seconds || 12, w = o.width || 1280, h = o.height || 720, fps = o.fps || 30, kbps = o.kbps || 12000, C = S.codecs;
+    const sec = o.seconds || 10, w = o.width || 1280, h = o.height || 720, fps = o.fps || 30, kbps = o.kbps || 12000, C = S.codecs;
     let vc = g.Mp4Muxer ? await C.videoOut('mp4', w, h, fps, kbps) : null;
     if (!vc && g.Mp4Muxer) { const v9 = await C.videoOut('webm', w, h, fps, kbps); if (v9 && v9.mux === 'V_VP9') vc = Object.assign(v9, { mux: 'vp9' }); }
     if (!vc) return g.SlopSamples.media.clip(Math.min(sec, 6), { scene: 'hills', width: 640, height: 360, sound: true });

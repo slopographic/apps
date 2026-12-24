@@ -11,7 +11,7 @@ the right the settings (Size goal, Picture, Sound, File), the Plan, the Result's
 (Cancel while it runs; Download and Save to Slop Drive once this video is done). Phones (≤900 px): the panel is a bottom
 sheet whose closed state shows the foot. The header is SlopAppBar with Open video… and From Slop Drive…. The empty page is
 the shared drop zone with three goal cards (Discord, Email, Any size: a click sets the goal and opens the picker) and a
-sample (`js/app/sample.js`: a night drive with film grain, made by WebCodecs, about 18 MB). `?goal=8|10|25|50` presets the
+sample (`js/app/sample.js`: a night drive with film grain, made by WebCodecs, about 15 MB). `?goal=8|10|25|50` presets the
 goal (the task pages use it).
 
 ## The plan (js/core/plan.js, pure)

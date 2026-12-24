@@ -18,9 +18,9 @@
     try { const r = await g[kind].isConfigSupported(cfg); return r && r.supported ? r.config || cfg : null; } catch (e) { return null; }
   }
   function avcCodecs(w, h, fps) {
-    const mbps = Math.ceil(w / 16) * Math.ceil(h / 16) * fps;
-    const levels = [[40500, '1e'], [108000, '1f'], [216000, '20'], [245760, '28'], [522240, '2a'], [589824, '32'], [983040, '33'], [2073600, '34']];
-    const lvl = (levels.find(([m]) => mbps <= m) || [0, '34'])[1];
+    const fs = Math.ceil(w / 16) * Math.ceil(h / 16), mbps = fs * fps;   // macroblocks a frame and a second, as the levels count them
+    const levels = [[40500, 1620, '1e'], [108000, 3600, '1f'], [216000, 5120, '20'], [245760, 8192, '28'], [522240, 8704, '2a'], [589824, 22080, '32'], [983040, 36864, '33'], [2073600, 36864, '34']];
+    const lvl = (levels.find(([m, f]) => mbps <= m && fs <= f) || [0, 0, '34'])[2];
     return ['avc1.6400' + lvl, 'avc1.4d00' + lvl, 'avc1.4200' + lvl];
   }
   async function videoIn(track) {
@@ -37,7 +37,7 @@
   }
   async function videoOut(format, w, h, fps, kbps) {
     if (!hasV()) return null;
-    const list = format === 'webm' ? [['vp09.00.40.08', 'V_VP9'], ['vp09.00.10.08', 'V_VP9'], ['vp8', 'V_VP8']] : avcCodecs(w, h, fps).map((c) => [c, 'avc']);
+    const list = format === 'webm' ? [['vp09.00.40.08', 'V_VP9'], ['vp09.00.50.08', 'V_VP9'], ['vp09.00.10.08', 'V_VP9'], ['vp8', 'V_VP8']] : avcCodecs(w, h, fps).map((c) => [c, 'avc']);
     for (const [codec, mux] of list) {
       const cfg = { codec, width: w, height: h, bitrate: Math.round(kbps * 1000), framerate: fps, bitrateMode: 'variable', latencyMode: 'quality' };
       if (mux === 'avc') cfg.avc = { format: 'avc' };

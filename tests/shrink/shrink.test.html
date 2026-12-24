@@ -81,6 +81,8 @@ describe('Slop Shrink: a video in, the plan', () => {
     expect(q('#sk-facts').textContent).toMatch(/320 × 240 · 15 fps/);
     expect(panelText()).toMatch(/Expected size\s*about/);
     expect(['browser', 'ffmpeg']).toContain(await engine());
+    expect(S().codecs.avcCodecs(1920, 1080, 30)[0]).toBe('avc1.640028');
+    expect(S().codecs.avcCodecs(2560, 1440, 30)[0]).toBe('avc1.640032');
     expect(q('#sk-run').disabled).toBe(false);
     it.info.duration = 3600; S().settings.set({ target: '8' });
     expect(panelText()).toMatch(/8 MB is too small for 1:00:00 of video: it needs at least/);
