@@ -31,11 +31,14 @@
     const src = await decode(file), photo = R().photoOf(src);
     if (src.close) src.close();
     const d = R().detect(photo);
+    await R().keep(photo);
     return { photo, info: { name: file.name || 'photo.jpg', quad: d.quad, found: d.found } };
   }
   async function take(file, ctx) {
     const { photo, info } = await read(file), L = list(), id = ctx && ctx.data && ctx.data.replace;
-    const p = id && L.get(id) ? L.replace(id, photo, info) : L.add(photo, info);
+    const old = id && L.get(id) ? L.get(id).photo : null;
+    const p = old ? L.replace(id, photo, info) : L.add(photo, info);
+    if (old) { R().free(old.small); old.data.clear(); }   // a retake: the old photo is not kept (no Undo)
     if (L.doc.autoTurn !== false && info.found) { const turn = R().autoTurn(p); if (turn) L.set(p.id, { turn, auto: true }); }
     return p.name;
   }
@@ -63,7 +66,7 @@
     const k = key();
     if (made && made.key === k) return made;
     const mod = await import(new URL('js/pdf.js', BASE).href);
-    const blob = await mod.build(list().all(), list().doc, { onProgress, render: (p) => R().render(p, R().FULL), ocr: list().doc.ocr ? S.ocr : null });
+    const blob = await mod.build(list().all(), list().doc, { onProgress, render: R().renderFull, ocr: list().doc.ocr ? S.ocr : null });
     made = { blob, name: pdfName(), key: k };
     return made;
   }
@@ -74,7 +77,7 @@
     const mod = await import(new URL('js/pdf.js', BASE).href), names = S.page.eachNames(pages.map((p) => p.name)), out = [];
     for (let i = 0; i < pages.length; i++) {
       const doc = Object.assign({}, list().doc, { name: names[i] });
-      const blob = await mod.build([pages[i]], doc, { onProgress: (j, n, step) => say(i, pages.length, step === 'save' ? 'page' : step), render: (p) => R().render(p, R().FULL), ocr: doc.ocr ? S.ocr : null });
+      const blob = await mod.build([pages[i]], doc, { onProgress: (j, n, step) => say(i, pages.length, step === 'save' ? 'page' : step), render: R().renderFull, ocr: doc.ocr ? S.ocr : null });
       out.push({ name: names[i], blob });
     }
     say(pages.length, pages.length, 'save');
@@ -104,7 +107,10 @@
   }
   const encode = (c, type, q) => new Promise((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error(t('scan.io.not_written')))), type, q));
   /** One page as a JPG or PNG blob, full size. */
-  function pageImage(p, type) { return encode(R().render(p, R().FULL), type, list().doc.quality); }
+  async function pageImage(p, type) {
+    const c = await R().renderFull(p);
+    try { return await encode(c, type, list().doc.quality); } finally { R().free(c); }
+  }
   /** The pages as pictures: one file, or a ZIP of all. type: 'image/jpeg' | 'image/png'. */
   async function downloadImages(type, only) {
     const pages = only ? [only] : list().all(), ext = type === 'image/png' ? 'png' : 'jpg', base = pdfName().replace(/\.pdf$/, '');

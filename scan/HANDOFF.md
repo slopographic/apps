@@ -27,7 +27,7 @@ whose foot always shows.
 | `js/core/filters.js` | Pure: integral images, the paper's light (block percentile, grown, smoothed) and dividing by it (shadows out), levels, Sauvola and Bradley, brightness and contrast, quarter turns, text orientation, the five looks |
 | `js/core/page.js` | Pure: page sizes and margins in points, where a scan sits, the size estimate, the file name, one unique PDF name per page from its photo (`eachNames`) |
 | `js/core/pages.js` | Pure: the pages and the PDF's settings, one list with listeners (a new page takes the look chosen last) |
-| `js/render.js` | A photo's canvases (≤ 2400 and ≤ 1200 px), detection on a ≤ 400 px copy, the page rendered at a size (cached per page version) |
+| `js/render.js` | A photo: a ≤ 1200 px canvas and the ≤ 2400 px picture as a JPEG blob, decoded only to export one page at a time (iPhone Safari's canvas memory); detection on a ≤ 400 px copy, the page rendered at a size (cached per page version, only the last three large ones over every page), `renderFull` for the exports |
 | `js/io.js` | In: the intake spec `scan` (HEIC through shared/heic when the browser cannot), camera (`SlopIntake.pick({ capture })`), retake; photos another app sends together (`?drive=<id>,<id>`) are one batch. Out: PDF, one PDF per page (`eachPdf`, `downloadEach`: a ZIP named like the PDF, each named after its photo; one page downloads as its PDF), Slop Drive, Slop PDF (SlopOuttake.send), JPG/PNG (a ZIP for several), the estimate |
 | `js/pdf.js` | ES module, imported on first use: pdf-lib (vendor/pdf-lib), JPEG pages (PNG for black and white), the OCR text layer |
 | `js/ocr.js` | The site's OCR (shared/ocr/engines.js and the scripts Slop PDF loads), loaded only when a searchable PDF is made |
@@ -65,5 +65,5 @@ the warp; paper light; Sauvola and Bradley; the looks; turns; orientation), `tes
 `tests/scan/scan.test.html` (camera with capture, corners found, B&W, corners by keys and pointer, turns, order, a PDF
 of N pages on A4, Slop PDF hand-over, pictures, retake, the assistant), `tests/scan/touch.test.html` (a phone, by touch),
 `tests/node/receipt-crop.test.mjs` (receipts on dark and light tables, no paper, crop.js, eachNames) and
-`tests/scan/receipts.test.html` (twelve drawn receipts at once, One PDF per page as a ZIP, the assistant's per_page,
+`tests/scan/receipts.test.html` (twelve drawn receipts at once, twenty-five pages each keeping only its small canvas, One PDF per page as a ZIP, the assistant's per_page,
 ?drive=<id>,<id>, 390 px; the photos: `tests/scan/receipt-photos.js`).
