@@ -29,6 +29,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'settings.updates.release': 'このブラウザーはリリース {version} です。',
   'settings.updates.no_copy': 'オフラインのコピーはまだありません。ページはネットワークから読み込まれます。',
   'settings.updates.loading': '最新バージョンを読み込んでいます…',
+  'settings.updates.offline': 'オフラインです。何も変更されていません。接続してから再度お試しください。',
   'settings.folder.needs_chromium': 'フォルダーには Chrome または Edge が必要です。Slopographic はファイルをこのブラウザーに保存し、お使いのコンピューターには何も書き込みません。',
   'settings.folder.none': 'フォルダーは接続されていません。',
   'settings.folder.connect': 'フォルダーに接続…',

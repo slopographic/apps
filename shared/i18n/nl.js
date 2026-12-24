@@ -5,6 +5,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('nl', {
+    'notfound.title': '404 · hier is alleen slop',
+    'notfound.text': 'Deze pagina bestaat niet (meer).',
+    'notfound.home': 'Naar de startpagina',
+    'offline.title': 'Je bent offline',
+    'offline.text': 'Deze pagina is niet op dit apparaat opgeslagen. Pagina’s die je eerder opende werken nog offline.',
+    'offline.drive': 'Slop Drive openen',
     'nav.home': 'Start',
     'nav.apps': 'Apps',
     'nav.status': 'Status',

@@ -6,6 +6,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('ar', {
+    'notfound.title': '404 · لا شيء هنا سوى الفوضى',
+    'notfound.text': 'هذه الصفحة غير موجودة (لم تعد موجودة).',
+    'notfound.home': 'الذهاب إلى الصفحة الرئيسية',
+    'offline.title': 'أنت غير متصل بالإنترنت',
+    'offline.text': 'لم يتم حفظ هذه الصفحة على هذا الجهاز. الصفحات التي فتحتها من قبل ما زالت تعمل دون اتصال.',
+    'offline.drive': 'فتح Slop Drive',
     'nav.home': 'الرئيسية',
     'nav.apps': 'التطبيقات',
     'nav.status': 'الحالة',

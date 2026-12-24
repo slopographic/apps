@@ -29,6 +29,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'settings.updates.release': '此浏览器使用的是版本 {version}。',
   'settings.updates.no_copy': '尚无离线副本：页面从网络加载。',
   'settings.updates.loading': '正在加载最新版本…',
+  'settings.updates.offline': '你当前处于离线状态：未做任何更改。连接后请重试。',
   'settings.folder.needs_chromium': '文件夹功能需要 Chrome 或 Edge。Slopographic 将你的文件保存在此浏览器中，不会写入你的电脑。',
   'settings.folder.none': '未连接任何文件夹。',
   'settings.folder.connect': '连接文件夹…',

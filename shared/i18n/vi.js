@@ -6,6 +6,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('vi', {
+    'notfound.title': '404 · chỉ có slop ở đây',
+    'notfound.text': 'Trang này không tồn tại (nữa).',
+    'notfound.home': 'Đi tới trang chủ',
+    'offline.title': 'Bạn đang ngoại tuyến',
+    'offline.text': 'Trang này không được lưu trên thiết bị này. Các trang bạn đã mở trước đó vẫn hoạt động khi ngoại tuyến.',
+    'offline.drive': 'Mở Slop Drive',
     'nav.home': 'Trang chủ',
     'nav.apps': 'Ứng dụng',
     'nav.status': 'Trạng thái',

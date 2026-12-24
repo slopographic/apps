@@ -31,6 +31,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'settings.updates.release': 'Deze browser heeft release {version}.',
   'settings.updates.no_copy': 'Nog geen offlinekopie: pagina’s worden via het netwerk geladen.',
   'settings.updates.loading': 'De nieuwste versie wordt geladen…',
+  'settings.updates.offline': 'Je bent offline: er is niets veranderd. Probeer het opnieuw als je verbonden bent.',
   'settings.folder.needs_chromium': 'Mappen vereisen Chrome of Edge. Slopographic bewaart je bestanden in deze browser, en er wordt niets op je computer geschreven.',
   'settings.folder.none': 'Er is geen map verbonden.',
   'settings.folder.connect': 'Map verbinden…',

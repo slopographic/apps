@@ -6,6 +6,12 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('ha', {
+    'notfound.title': '404 · slop kawai ne a nan',
+    'notfound.text': 'Wannan shafin ba ya wanzuwa (ba ya nan yanzu).',
+    'notfound.home': 'Je zuwa shafin gida',
+    'offline.title': 'Ba ka kan intanet',
+    'offline.text': 'Ba a adana wannan shafin a wannan na’urar ba. Shafukan da ka buɗe a baya har yanzu suna aiki ba tare da intanet ba.',
+    'offline.drive': 'Buɗe Slop Drive',
     'nav.home': 'Gida',
     'nav.apps': 'Manhajoji',
     'nav.status': 'Matsayi',
