@@ -122,23 +122,33 @@
     });
   }
 
-  /** Deletes this site's offline caches, asks the browser for the newest service worker, then reloads the page (without
-   * ?fresh). The worker fetches every file again (network first, no HTTP cache), so the reload shows the newest release. */
+  /** True when the site answers now. A failed check means offline (or the site is down): nothing should be changed. */
+  async function reachable() {
+    if (NAV && NAV.onLine === false) return false;
+    try { return (await win.fetch('/service-worker.js', { cache: 'no-store' })).ok; } catch (e) { return false; }
+  }
+
+  /** Asks the worker to fetch the offline copies again (over the old ones, so a file that fails keeps its copy), asks the
+   * browser for the newest service worker, then reloads the page (without ?fresh). Pages and files are read network
+   * first with no HTTP cache, so the reload shows the newest release. Resolves false, changing nothing, when the site
+   * cannot be reached: the offline copies are what the person has then. */
   const UPDATE_WAIT_MS = 3000;
   async function refresh() {
+    if (!(await reachable())) return false;
     try {
-      if (win.caches) for (const k of await win.caches.keys()) if (k.startsWith('slopographic-')) await win.caches.delete(k);
-    } catch (e) { /* caches blocked: the reload still revalidates with the server */ }
+      const c = NAV && NAV.serviceWorker && NAV.serviceWorker.controller;
+      if (c) c.postMessage({ type: 'refresh' });   // the worker keeps going after the reload (waitUntil)
+    } catch (e) { /* no worker: the reload still revalidates with the server */ }
     try {
       const reg = NAV && NAV.serviceWorker && (await NAV.serviceWorker.getRegistration('/'));
       // update() waits for a new worker to install, which precaches the whole site and can take far longer than anyone waits.
-      // Give it a moment, then reload anyway: the caches are gone, so the reload reads the newest files from the network and
-      // the new worker finishes installing in the background.
+      // Give it a moment, then reload anyway: the new worker finishes installing in the background.
       if (reg) await Promise.race([reg.update(), new Promise((r) => setTimeout(r, UPDATE_WAIT_MS))]);
-    } catch (e) { /* offline or no worker: reload anyway */ }
+    } catch (e) { /* no worker: reload anyway */ }
     const u = new URL(win.location.href);
     u.searchParams.delete('fresh');
     win.location.replace(u.href);
+    return true;
   }
 
   win.SlopPWA = {

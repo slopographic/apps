@@ -44,9 +44,11 @@ persistent storage to Slop Drive. It does not guarantee it: Chrome still decides
 
 ## Loading the newest release in a browser
 
-- `SlopPWA.refresh()` deletes this site's `slopographic-*` caches, asks the browser for the newest worker
-  (`registration.update()`) and reloads the page without `?fresh`. Files are fetched from the network (the worker uses
-  `cache: 'no-cache'`). IndexedDB and localStorage are not touched: Drive files, documents, settings and downloaded packs
+- `SlopPWA.refresh()` first checks that the site answers (`navigator.onLine` and a `no-store` fetch of the worker); if
+  not it resolves `false` and changes nothing, so the offline copies stay. Otherwise it posts `{ type: 'refresh' }` to the
+  worker, which fetches every precached file again over the old copies (a file that fails keeps its copy), asks the
+  browser for the newest worker (`registration.update()`) and reloads the page without `?fresh`. Files are fetched from
+  the network (the worker uses `cache: 'no-cache'`). IndexedDB and localStorage are not touched: Drive files, documents, settings and downloaded packs
   stay.
 - **`?fresh` on any page** does the same: `shared/theme/theme.js` (in every app page's head) loads `shared/pwa.js` when the
   address has `?fresh`, and `pwa.js` runs `refresh()` on load. Example: `https://slopographic.com/pdf/?fresh`.
