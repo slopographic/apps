@@ -73,7 +73,7 @@ export async function buildLang(code, codes, { apps, paths }) {
   const aboutApps = apps.filter((a) => isPage(a) && hasTemplate(aboutTemplate(a.id)));
   const entries = [['home', HOME], ...apps.filter(isPage).map((a) => { if (!APPS[a.id]) throw new Error(`${a.id}: no entry in shared/seo/copy.mjs`); return [a.id, APPS[a.id]]; })];
   for (const a of aboutApps) { if (!ABOUT[a.id]) throw new Error(`${a.id}: has about/ but no entry in shared/seo/copy.mjs ABOUT`); entries.push([`${a.id} about`, ABOUT[a.id]]); }
-  for (const p of landing) entries.push([`${p.key} landing`, LANDING[p.key]]);
+  for (const p of landing) if (!p.canonical) entries.push([`${p.key} landing`, LANDING[p.key]]);   // a copy says its page's words
   for (const p of tasks) entries.push([`${p.key} task`, p.task]);
   if (INDEX) entries.push(['all-tools landing', LANDING['all-tools']], ['best landing', LANDING.best]);
   for (const p of best) entries.push([`${p.key} roundup`, p.r]);
@@ -139,9 +139,9 @@ export async function buildLang(code, codes, { apps, paths }) {
 
   // the generated pages
   for (const p of landing) {
-    const c = LANDING[p.key], app = apps.find((a) => a.id === p.key), video = app && videoJsonLd(app, SITE, L);
-    const jsonld = [webPage(L, c.title, c.description, urlOf(p.dir)), crumbs([[L.t('seo.ui.crumb.home'), `${site(L)}/`], [p.crumb, urlOf(p.dir)]]), ...(video ? [video] : [])];
-    await put(fileOf(p.dir), local(injectHead(p.html, block(p.dir, c.title, c.description, DEFAULT_IMAGE, jsonld))), urlOf(p.dir));
+    const c = LANDING[p.key], app = apps.find((a) => a.id === p.key), video = app && videoJsonLd(app, SITE, L), home = p.canonical || p.dir;   // a copy's head is its page's
+    const jsonld = [webPage(L, c.title, c.description, urlOf(home)), crumbs([[L.t('seo.ui.crumb.home'), `${site(L)}/`], [p.crumb, urlOf(home)]]), ...(video ? [video] : [])];
+    await put(fileOf(p.dir), local(injectHead(p.html, block(home, c.title, c.description, DEFAULT_IMAGE, jsonld))), p.canonical ? null : urlOf(p.dir));
   }
   for (const p of tasks) await put(fileOf(p.dir), local(injectHead(p.html, block(p.dir, p.task.title, p.task.description, imageFor(p.app), taskJsonLd(p.task, p.app, urlOf(p.dir), site(L), L)))), urlOf(p.dir));
   if (hub) { const c = LANDING['all-tools'], jsonld = [webPage(L, c.title, c.description, urlOf(hub.dir), 'CollectionPage'), crumbs([[L.t('seo.ui.crumb.home'), `${site(L)}/`], [L.t('seo.ui.crumb.all_tools'), urlOf(hub.dir)]])];
