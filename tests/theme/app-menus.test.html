@@ -38,6 +38,25 @@
       expect(SlopTheme.has('pro')).toBe(BRAND_FACTS.themes.includes('dark'));
       expect(SlopTheme.has('mauve')).toBe(false);
     });
+    it('ai: More ▸ Theme paints the shared theme, so the text colour follows the background', async () => {
+      const f = document.createElement('iframe');
+      f.src = '../../ai/index.html';
+      document.body.appendChild(f);
+      const W = () => f.contentWindow;
+      let was = null;
+      try {
+        await waitFor(() => W().AI && W().AI.setTheme && W().SlopTheme, { timeout: 30000 });
+        was = W().SlopTheme.get();
+        const root = W().document.documentElement, css = () => W().getComputedStyle(root);
+        W().AI.setTheme('pro');
+        expect(root.getAttribute('data-slop-theme')).toBe('dark');
+        W().AI.setTheme('light');
+        expect(root.getAttribute('data-theme')).toBe('light');
+        expect(root.getAttribute('data-slop-theme')).toBe('light');
+        expect(css().getPropertyValue('--sl-text').trim()).toBe(W().SlopTheme.THEMES.find((x) => x.id === 'light').tokens.text);
+        expect(W().AI.prefs.theme).toBe('light');
+      } finally { if (was && W() && W().SlopTheme) W().SlopTheme.set(was); f.remove(); }
+    }, { timeout: 45000 });
     for (const [app, read] of APPS) it(`${app}: the menu offers the site's themes only`, async () => {
       const f = document.createElement('iframe');
       f.src = `../../${app}/index.html`;
