@@ -51,6 +51,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'nodes.menu.add_note': 'Lägg till en anteckning',
   'nodes.menu.delete_wire': 'Ta bort tråd',
   'nodes.menu.change_type': 'Ändra typ',
+  'nodes.menu.connect_to': 'Koppla utgången till',
+  'nodes.menu.disconnect_in': 'Koppla från ingången',
   'nodes.menu.disconnect': 'Koppla från alla trådar',
 
   'nodes.dlg.delete': 'Ta bort {name}',

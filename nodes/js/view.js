@@ -6,7 +6,8 @@
  *   zoom(z) / zoomNow()             the zoom (0.5 to 1.6)
  *   select(kind, id) / selection()  kind 'node' | 'link' | null
  * Handlers: move(id, x, y, done), formula(id, text), rename(id, text), connect(from, to), detach(linkId, to|null),
- *   context(clientX, clientY, kind, id), select(kind, id), changed(). */
+ *   context(clientX, clientY, kind, id) (the ⋯ button), menuFor(clientX, clientY, kind, id) → items (the context menu),
+ *   select(kind, id), changed(). */
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
@@ -28,12 +29,14 @@
     // pinch the zoom and pan the stage.
     stage.setAttribute('data-touch-surface', '');
     stage.touchSurface = { zoom: (f) => zoomBy(f), pan: (dx, dy) => { stage.scrollLeft -= dx; stage.scrollTop -= dy; } };
-    world.addEventListener('contextmenu', (e) => {
-      e.preventDefault();
-      const node = e.target.closest('.sn-node'), hit = e.target.closest('.sn-hit');
+    // The context menu (SlopCtx, shared/ctxmenu.js): a right-click or a long press at the pointer, and the Menu key or
+    // Shift+F10 for the focused node (its name, formula or ⋯), so the keyboard reaches every menu too.
+    if (window.SlopCtx) window.SlopCtx.bind(world, (target, e) => {
+      const node = target.closest('.sn-node'), hit = target.closest('.sn-hit');
       const kind = node ? 'node' : hit ? 'link' : 'canvas', id = node ? node.dataset.id : hit ? hit.dataset.id : null;
       if (kind !== 'canvas') select(kind, id);
-      if (H.context) H.context(e.clientX, e.clientY, kind, id);
+      const r = e ? null : target.getBoundingClientRect();
+      return H.menuFor ? H.menuFor(e ? e.clientX : r.left + 24, e ? e.clientY : r.bottom, kind, id) : null;
     });
     world.addEventListener('pointerdown', background);
     world.addEventListener('wheel', (e) => { if (e.ctrlKey || e.metaKey) { e.preventDefault(); zoomBy(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX, e.clientY); } }, { passive: false });

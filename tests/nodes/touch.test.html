@@ -49,13 +49,13 @@
       await waitFor(() => wires() === before + 1, { timeout: 3000 });
     });
     it('a long press on a node opens its menu, and it stays open when the finger lifts', async () => {
-      win().SlopNodesMenu.close();
+      win().SlopUI.closeMenu();
       await TouchKit.longPress(box('total').querySelector('.sn-kind'));
-      await waitFor(() => doc().querySelector('.snm'), { timeout: 3000 });
+      await waitFor(() => doc().querySelector('.sui-menu'), { timeout: 3000 });
       await sleep(200);
-      expect(!!doc().querySelector('.snm')).toBe(true);
+      expect(!!doc().querySelector('.sui-menu')).toBe(true);
       expect(box('total').classList.contains('is-sel')).toBe(true);
-      win().SlopNodesMenu.close();
+      win().SlopUI.closeMenu();
     });
     it('a pinch zooms the canvas, not the page; two fingers pan it', async () => {
       const V = win().SlopNodesView, z0 = V.zoomNow(), st = doc().getElementById('sn-stage'), r = st.getBoundingClientRect();
