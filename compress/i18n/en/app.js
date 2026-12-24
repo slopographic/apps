@@ -72,6 +72,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'compress.note.fallback': 'This browser cannot write {want}, so this is {got}.',
   'compress.note.filled': '{format} has no see-through parts: they are filled with the background colour.',
   'compress.note.avif_meta': 'AVIF files made here keep no metadata.',
+  'compress.note.first_frame': 'This is an animation: only its first frame is kept.',
   'compress.note.meta_unread': 'The metadata of this picture could not be copied.',
   'compress.note.no_fit': 'It could not get down to {target}: the smallest it got is {size}.',
   'compress.note.shrunk': 'Made {w} × {h} pixels to fit the file size.',

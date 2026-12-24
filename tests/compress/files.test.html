@@ -54,6 +54,21 @@
       expect($('cp-rows').textContent).toMatch(/Already small: kept as it was/);
     }, { timeout: 40000 });
 
+    it('an animated GIF keeps its first frame, as a PNG, and says so', async () => {
+      const gif = Uint8Array.from([0x47, 0x49, 0x46, 0x38, 0x39, 0x61, 1, 0, 1, 0, 0x80, 0, 0, 0xff, 0, 0, 0, 0, 0xff,
+        0x21, 0xf9, 4, 0, 10, 0, 0, 0, 0x2c, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x44, 1, 0,
+        0x21, 0xf9, 4, 0, 10, 0, 0, 0, 0x2c, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x4c, 1, 0, 0x3b]);
+      await add([new File([gif], 'blink.gif', { type: 'image/gif' })]);
+      await settle();
+      const x = byName('blink.gif');
+      expect(x.anim).toBe(true);
+      expect(x.out.fmt).toBe('png');
+      expect(x.out.notes.join(' ')).toMatch(/only its first frame/);
+      const p = await pixels(x.out.blob);
+      expect([p.data[0], p.data[2]]).toEqual([255, 0]);
+      S.app.remove([x.id]);
+    }, { timeout: 20000 });
+
     it('says in plain words what it cannot take', async () => {
       const r = await add([new File(['hello'], 'notes.txt', { type: 'text/plain' }), new File(['<svg xmlns="http://www.w3.org/2000/svg"/>'], 'logo.svg', { type: 'image/svg+xml' }),
         new File([new Uint8Array([0xff, 0xd8, 0xff, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11])], 'broken.jpg', { type: 'image/jpeg' })]);

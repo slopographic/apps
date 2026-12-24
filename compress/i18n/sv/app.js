@@ -72,6 +72,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'compress.note.fallback': 'Den här webbläsaren kan inte skriva {want}, så det här är {got}.',
   'compress.note.filled': '{format} saknar genomskinlighet: genomskinliga delar fylls med bakgrundsfärgen.',
   'compress.note.avif_meta': 'AVIF-filer som görs här behåller ingen metadata.',
+  'compress.note.first_frame': 'Det här är en animation: bara den första bildrutan behålls.',
   'compress.note.meta_unread': 'Bildens metadata kunde inte kopieras.',
   'compress.note.no_fit': 'Den kom inte ned till {target}: som minst blev den {size}.',
   'compress.note.shrunk': 'Gjordes {w} × {h} pixlar för att passa filstorleken.',

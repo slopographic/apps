@@ -109,7 +109,8 @@
       const can = S.queue.can();
       expect($('cp-format-webp').disabled).toBe(!can.webp);
       expect($('cp-format-avif').disabled).toBe(!can.avif);
-      console.log('[compress] this browser writes', JSON.stringify(can), 'AV1 alpha:', S.av1 && S.av1.alpha);
+      // Chromium has no canvas AVIF writer; its AV1 encoder (WebCodecs) makes AVIF here, alpha included (engine/av1.js)
+      if (can.av1) expect(S.av1.alpha).toBe(true);
       for (const fmt of ['webp', 'avif']) {
         if (!can[fmt]) continue;
         click($('cp-format-' + fmt));
@@ -125,13 +126,6 @@
       click($('cp-format-auto'));
       await settle();
     }, { timeout: 180000 });
-
-    it('(what this browser writes, for the record)', async () => {
-      const can = S.queue.can(), t0 = performance.now(), x = byName('Sample photo.png');
-      let avif = 'none';
-      if (can.avif) { const r = await S.run.compress(x, await W.SlopCompress.decode.load(x.file, x.type), W.SlopCompress.settings.normalize({ format: 'avif' })); avif = r.blob.type + ' ' + r.size + ' B in ' + Math.round(performance.now() - t0) + ' ms'; }
-      expect(JSON.stringify({ can, alpha: S.av1.alpha, avif, workers: typeof W.Worker })).toBe('see the value');
-    }, { timeout: 60000 });
 
     it('JPEG has no see-through parts: they are filled, and the note says so', async () => {
       click($('cp-format-jpeg'));

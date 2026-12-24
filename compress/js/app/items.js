@@ -22,7 +22,7 @@
     const src = await S.decode.load(file, type);
     try {
       const alpha = /^image\/(jpeg|heic)$/.test(type) ? false : S.decode.hasAlpha(src);
-      const item = { id: 'c' + ++seq, file, name: file.name || S.t('compress.list.untitled'), type, size: file.size, w: src.w, h: src.h, alpha,
+      const item = { id: 'c' + ++seq, file, name: file.name || S.t('compress.list.untitled'), type, size: file.size, w: src.w, h: src.h, alpha, anim: await S.decode.animated(file, type),
         thumb: await S.decode.thumb(src, 160, alpha), before: await S.decode.shown(file, src, type), status: 'waiting', step: '', err: '', out: null, cache: new Map(), sig: '' };
       list.push(item);
       if (!sel) sel = item.id;
@@ -56,11 +56,13 @@
     }
     return sig;
   }
-  /** The result for a signature; the cache keeps the last few (their pictures' addresses are let go). */
+  /** The result for a signature; the cache keeps the last few (their pictures' addresses are let go). In a big batch
+   *  only the picture on show keeps older results, so memory stays at about one result a picture. */
   function setOut(item, sig, out) {
     item.cache.delete(sig);
     item.cache.set(sig, out);
-    while (item.cache.size > KEEP) {
+    const keep = list.length <= 20 || item === S.items.selected() ? KEEP : 1;
+    while (item.cache.size > keep) {
       const [old, o] = item.cache.entries().next().value;
       item.cache.delete(old);
       if (o.url) URL.revokeObjectURL(o.url);

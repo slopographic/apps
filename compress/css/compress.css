@@ -67,7 +67,7 @@ h1, p { margin: 0; }
 .cp-panel select#cp-meta { width: 100%; }
 .cp-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .cp-chip { min-height: 30px; padding: 2px 9px; font-size: 12.5px; }
-.cp-chip[aria-pressed="true"] { border-color: var(--cp-accent); color: var(--cp-accent); }
+.cp-chip[aria-pressed="true"] { border-color: var(--cp-accent); box-shadow: 0 0 0 1px var(--cp-accent) inset; font-weight: 600; }
 .cp-group { display: grid; gap: 8px; padding-top: 6px; border-top: 1px dashed var(--cp-line); margin-top: 4px; }
 .cp-check { display: flex; align-items: center; gap: 10px; min-height: 36px; cursor: pointer; }
 .cp-check input[type=checkbox] { width: 18px; height: 18px; flex: none; accent-color: var(--cp-accent); }

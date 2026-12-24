@@ -41,7 +41,7 @@
       const file = new File([await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.95))], 'bild.jpg', { type: 'image/jpeg' });
       await W.SlopIntake.take([file], { to: 'compress' });
       await waitFor(() => W.SlopCompress.items.all().every((x) => x.status === 'done') && doc.getElementById('cp-go').textContent === 'Ladda ned', { timeout: 20000 });
-      expect(doc.getElementById('cp-facts').textContent).toMatch(/Original .* Komprimerad/);
+      expect(doc.getElementById('cp-facts').textContent).toMatch(/Original .*Komprimerad/);
       expect(doc.getElementById('cp-format-auto').textContent).toBe('Auto');
       expect(doc.getElementById('cp-meta').options[0].textContent).toBe('Ta bort allt');
       const titles = W.SlopCmd.list().filter((x) => x.id.startsWith('cp.') && !x.hidden).map((x) => x.title);

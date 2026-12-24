@@ -4,7 +4,7 @@
  * decoder File convert uses (shared/heic/engine.js, libheif in WebAssembly, downloaded once after its notice). Shrinking
  * halves in steps (each step averages 2×2 pixels) and then draws once with high smoothing, so a big reduction stays
  * sharp without shimmer. Classic script; sets SlopCompress.decode:
- *   sniff(u8) -> 'image/jpeg' | 'image/png' | … | ''   load(file) -> { node, w, h, close() }
+ *   sniff(u8) -> 'image/jpeg' | 'image/png' | … | ''   animated(file, type) -> Promise<bool>   load(file) -> { node, w, h, close() }
  *   hasAlpha(src) -> bool    draw(src, w, h, bg) -> canvas    thumb(src, edge) -> Promise<url>    shown(file, src) -> Promise<url> */
 (function (g) {
   'use strict';
@@ -28,6 +28,20 @@
     }
     if (u8[0] === 0 && u8[1] === 0 && u8[2] === 1 && u8[3] === 0) return 'image/x-icon';
     return '';
+  }
+
+  /** Whether a picture is an animation (GIF with more than one frame, APNG, animated WebP): only its first frame is kept. */
+  async function animated(file, type) {
+    if (type === 'image/gif' && file.size < 64e6) {
+      const u8 = new Uint8Array(await file.arrayBuffer());
+      let n = 0;
+      for (let i = 13; i < u8.length - 2 && n < 2; i++) if (u8[i] === 0x21 && u8[i + 1] === 0xf9 && u8[i + 2] === 4) n++;
+      return n > 1;
+    }
+    const head = new Uint8Array(await file.slice(0, 4096).arrayBuffer());
+    if (type === 'image/png') { for (let i = 8; i < head.length - 8; i++) { if (ascii(head, i, i + 4) === 'acTL') return true; if (ascii(head, i, i + 4) === 'IDAT') return false; } }
+    if (type === 'image/webp') return ascii(head, 12, 16) === 'VP8X' && (head[20] & 0x02) !== 0;
+    return false;
   }
 
   let heicP = null;
@@ -120,5 +134,5 @@
     return b ? URL.createObjectURL(b) : '';
   }
 
-  S.decode = { sniff, load, hasAlpha, draw, thumb, shown, canvas };
+  S.decode = { sniff, animated, load, hasAlpha, draw, thumb, shown, canvas };
 })(window);

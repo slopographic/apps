@@ -62,6 +62,7 @@
     const bg = flat && item.alpha ? s.bg : flat ? '#ffffff' : null;
     if (s.format !== 'auto' && fmt !== s.format) notes.push(t('compress.note.fallback', { want: LABEL[s.format], got: LABEL[fmt] }));
     if (flat && item.alpha) notes.push(t('compress.note.filled', { format: LABEL[fmt] }));
+    if (item.anim) notes.push(t('compress.note.first_frame'));
     o.step(t('compress.step.compressing'));
     const r = fmt === 'png' ? await pngOut(src, d, s, o) : await canvasOut(src, d, s, fmt, bg, can, item.alpha, o);
     stopIf(o.signal);
