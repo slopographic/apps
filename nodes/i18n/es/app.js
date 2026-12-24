@@ -104,4 +104,12 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'nodes.err.already': 'Ya está conectado',
   'nodes.err.loop': 'Ese cable crearía un bucle',
   'nodes.err.no_wire': 'No existe ese cable',
+  'nodes.st.copied_n': 'Se copiaron {n} nodos. Haz clic derecho en el lienzo para pegar.',
+  'nodes.st.duplicated_n': 'Se duplicaron {n} nodos.',
+  'nodes.st.deleted_n': 'Se eliminaron {n} nodos.',
+  'nodes.st.selected_n': '{n} nodos seleccionados.',
+  'nodes.st.selected_n#one': '{n} nodo seleccionado.',
+  'nodes.dlg.delete_n': 'Eliminar {n} nodos',
+  'nodes.dlg.delete_n_body': '¿Quitar estos nodos y sus cables? Deshacer los devuelve.',
+  'nodes.dlg.keys_select': 'Mayús+clic o Ctrl+clic añade un nodo a la selección o lo quita · Mayús+arrastrar en el lienzo selecciona los nodos dentro de un recuadro · Ctrl+A selecciona todo. Arrastrar, copiar, duplicar y eliminar afectan a todos los nodos seleccionados.',
 });

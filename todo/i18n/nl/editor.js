@@ -41,4 +41,5 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'todo.ed.del_final': 'Dit kan niet ongedaan worden gemaakt.',
   'todo.ed.edit_task': 'Taak bewerken',
   'todo.ed.new_task': 'Nieuwe taak',
+  'todo.ed.del_undo': 'Ongedaan maken in het volgende bericht haalt het terug.',
 });

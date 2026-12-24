@@ -50,4 +50,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'sorter.drop.step2': '滑动：↑ 喜欢，↓ 不喜欢，输入即可添加标签',
   'sorter.drop.step3': '将留下的照片下载为 ZIP',
   'sorter.drop.sample': '试用 8 张示例照片',
+  'sorter.app.saving_drive': '正在保存第 {i} 个（共 {n} 个）到 Slop Drive…',
+  'sorter.app.drive_failed': '已将 {n} 张喜欢的照片中的 {saved} 张保存到 Slop Drive（{folder}），之后中断：{why}',
+  'sorter.app.zip_failed': '无法制作 ZIP：{why}',
 });

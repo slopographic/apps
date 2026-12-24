@@ -60,4 +60,6 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'workflows.cmd.ai_run_workflow': 'Flux de travail : lancer le flux de travail',
   'workflows.cmd.ai_save_workflow': 'Flux de travail : enregistrer dans ce navigateur',
   'workflows.cmd.ai_export_workflow': 'Flux de travail : exporter en fichier .slopflow',
+  'workflows.run.saving_drive': 'Enregistrement de {i} sur {n} dans Slop Drive…',
+  'workflows.run.drive_failed': '{saved} fichiers sur {n} enregistrés dans Slop Drive, puis arrêt : {why}',
 });

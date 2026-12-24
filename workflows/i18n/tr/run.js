@@ -61,4 +61,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'workflows.cmd.ai_run_workflow': 'İş akışları: iş akışını çalıştır',
   'workflows.cmd.ai_save_workflow': 'İş akışları: bu tarayıcıya kaydet',
   'workflows.cmd.ai_export_workflow': 'İş akışları: .slopflow dosyası olarak dışa aktar',
+  'workflows.run.saving_drive': '{i}/{n} Slop Drive’a kaydediliyor…',
+  'workflows.run.drive_failed': '{n} dosyadan {saved} tanesi Slop Drive’a kaydedildi, sonra durdu: {why}',
 });

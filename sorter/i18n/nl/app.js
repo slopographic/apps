@@ -55,4 +55,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'sorter.drop.step2': 'Vegen: ↑ leuk, ↓ niet leuk, typ om te taggen',
   'sorter.drop.step3': 'Download de bewaarde foto’s als ZIP',
   'sorter.drop.sample': 'Probeer het met 8 voorbeeldfoto’s',
+  'sorter.app.saving_drive': '{i} van {n} opslaan in Slop Drive…',
+  'sorter.app.drive_failed': '{saved} van {n} gelikete foto’s opgeslagen in Slop Drive, in {folder}, daarna gestopt: {why}',
+  'sorter.app.zip_failed': 'De ZIP kon niet worden gemaakt: {why}',
 });

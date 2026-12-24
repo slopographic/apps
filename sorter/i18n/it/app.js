@@ -55,4 +55,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'sorter.drop.step2': 'Scorri: ↑ mi piace, ↓ non mi piace, scrivi per etichettare',
   'sorter.drop.step3': 'Scarica quelle da tenere come ZIP',
   'sorter.drop.sample': 'Provalo con 8 foto di esempio',
+  'sorter.app.saving_drive': 'Salvataggio di {i} di {n} in Slop Drive…',
+  'sorter.app.drive_failed': 'Salvate {saved} di {n} foto preferite in Slop Drive, in {folder}, poi si è interrotto: {why}',
+  'sorter.app.zip_failed': 'Impossibile creare lo ZIP: {why}',
 });

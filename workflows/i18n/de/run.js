@@ -60,4 +60,6 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'workflows.cmd.ai_run_workflow': 'Workflows: Workflow ausführen',
   'workflows.cmd.ai_save_workflow': 'Workflows: in diesem Browser speichern',
   'workflows.cmd.ai_export_workflow': 'Workflows: als .slopflow-Datei exportieren',
+  'workflows.run.saving_drive': 'Speichere {i} von {n} in Slop Drive…',
+  'workflows.run.drive_failed': '{saved} von {n} Dateien in Slop Drive gespeichert, dann brach es ab: {why}',
 });

@@ -101,4 +101,12 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'nodes.err.already': '已經連接',
   'nodes.err.loop': '這條連線會形成迴圈',
   'nodes.err.no_wire': '沒有這條連線',
+  'nodes.st.copied_n': '已複製 {n} 個節點。在畫布上按右鍵即可貼上。',
+  'nodes.st.duplicated_n': '已建立 {n} 個節點的副本。',
+  'nodes.st.deleted_n': '已刪除 {n} 個節點。',
+  'nodes.st.selected_n': '已選取 {n} 個節點。',
+  'nodes.st.selected_n#one': '已選取 {n} 個節點。',
+  'nodes.dlg.delete_n': '刪除 {n} 個節點',
+  'nodes.dlg.delete_n_body': '移除這些節點及其連線？復原可以救回。',
+  'nodes.dlg.keys_select': 'Shift+點擊或 Ctrl+點擊可將節點加入選取或取消 · 在畫布上按住 Shift 拖曳可框選節點 · Ctrl+A 全選。拖曳、複製、建立副本和刪除都會作用於所有選取的節點。',
 });

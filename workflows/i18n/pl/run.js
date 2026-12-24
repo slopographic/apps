@@ -68,4 +68,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'workflows.cmd.ai_run_workflow': 'Przepływy pracy: uruchom przepływ',
   'workflows.cmd.ai_save_workflow': 'Przepływy pracy: zapisz w tej przeglądarce',
   'workflows.cmd.ai_export_workflow': 'Przepływy pracy: wyeksportuj jako plik .slopflow',
+  'workflows.run.saving_drive': 'Zapisywanie {i} z {n} na Slop Drive…',
+  'workflows.run.drive_failed': 'Zapisano {saved} z {n} plików na Slop Drive, potem przerwano: {why}',
 });

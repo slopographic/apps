@@ -41,4 +41,5 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'todo.ed.del_final': 'Cette action est irréversible.',
   'todo.ed.edit_task': 'Modifier la tâche',
   'todo.ed.new_task': 'Nouvelle tâche',
+  'todo.ed.del_undo': 'Annuler dans le message qui suit la rétablit.',
 });

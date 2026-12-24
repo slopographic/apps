@@ -49,4 +49,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'sorter.drop.step2': '滑動：↑ 喜歡，↓ 不喜歡，輸入即可加標籤',
   'sorter.drop.step3': '將留下的照片下載為 ZIP',
   'sorter.drop.sample': '試用 8 張範例照片',
+  'sorter.app.saving_drive': '正在儲存第 {i} 個（共 {n} 個）到 Slop Drive…',
+  'sorter.app.drive_failed': '已將 {n} 張喜歡的照片中的 {saved} 張儲存到 Slop Drive（{folder}），之後中斷：{why}',
+  'sorter.app.zip_failed': '無法製作 ZIP：{why}',
 });
