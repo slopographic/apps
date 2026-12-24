@@ -4,7 +4,7 @@
 <body>
   <script src="../harness.js"></script>
   <script>
-  // Covers: html2pdf/js/source.js, html2pdf/js/print-path.js, html2pdf/index.html, shared/sanitize/sanitize.js
+  // Covers: html2pdf/js/source.js, html2pdf/js/print-path.js, html2pdf/js/sheet.js, html2pdf/js/app.js, html2pdf/index.html, shared/sanitize/sanitize.js, shared/print/print.js
   const { describe, it, beforeEach, expect, waitFor } = SlopTest;
   const FIXTURE = '<!doctype html><html><head><title>Fixture</title><style>h1{color:#222}</style></head><body>' +
     '<h1>Fixture heading</h1><p>Paragraph text.</p><img src="pic.png" alt="local"><img src="https://example.invalid/remote.png" alt="remote"></body></html>';
@@ -81,7 +81,8 @@
       expect(calls[0].title).toBe('fixture.html');
       expect(calls[0].html).toContain('h2p-hdr');
       expect(calls[0].html).toContain('fixture.html');
-      expect(calls[0].html).toContain('@page{margin:15mm !important}');
+      expect(calls[0].margin).toBe('normal');
+      expect(calls[0].scale).toBe('fit');
       expect(calls[0].html.toLowerCase()).not.toContain('<script');
     });
 
@@ -92,8 +93,7 @@
       choose('h2p-margin', 'none');
       $('h2p-print').click();
       const f = await waitFor(() => W.document.querySelector('iframe[aria-hidden="true"]'));
-      expect(f.srcdoc).toContain('@page{size:A4 portrait}');
-      expect(f.srcdoc).toContain('@page{margin:0mm !important}');
+      expect(f.srcdoc).toContain('@page{size:A4 portrait;margin:0mm}');
       expect(f.srcdoc).toContain('h2p-hdr');
     });
 
@@ -142,12 +142,31 @@
       expect(remote.naturalWidth).toBe(0);
     });
 
-    it('the print markup sets the page margin from the option, and the header repeats with its own gap', async () => {
+    it('the real print dialog keeps the document CSS and the header CSS, with the panel margins and scale', async () => {
+      $('h2p-paste').value = '<style>h1{color:rgb(255,0,0)} .big{font-size:40px}</style><h1 class="big">Red</h1>';
+      $('h2p-use-paste').click();
+      await waitFor(() => hdr());
+      choose('h2p-margin', 'none');
+      choose('h2p-scale', '100');
+      $('h2p-print').click();
+      const dlg = await waitFor(() => W.document.querySelector('.sp-dlg'));
+      const field = (label) => [...dlg.querySelectorAll('.sui-field')].find((f) => f.querySelector('.sui-label').textContent === label).querySelector('select');
+      expect(field('Margins').value).toBe('none');
+      expect(field('Scale').value).toBe('100');
+      const d = await waitFor(() => { const x = dlg.querySelector('.sp-frame').contentDocument; return x && x.querySelector('.sp-root h1') && x; });
+      expect(d.defaultView.getComputedStyle(d.querySelector('h1')).color).toBe('rgb(255, 0, 0)');
+      expect(d.defaultView.getComputedStyle(d.querySelector('h1')).fontSize).toBe('40px');
+      expect(d.defaultView.getComputedStyle(d.querySelector('.h2p-hdr')).position).toBe('fixed');
+      dlg.querySelector('.sui-x').click();
+      await waitFor(() => !W.SlopUI.openDialogs);
+    });
+
+    it('the print markup keeps its styles inside a wrapper, and the header repeats with its own gap', async () => {
       openFile('fixture.html', FIXTURE);
       await waitFor(() => hdr());
-      choose('h2p-margin', 'narrow');
       const html = W.H2P.sheet.printHtml({ paper: 'A4', orientation: 'portrait', margin: 'narrow', scale: 'fit', background: true, header: true, fileName: 'a.html', date: '2026-01-01', url: '', qrSvg: '' }, { styles: '', body: '<p>x</p>' });
-      expect(html).toContain('@page{margin:6mm !important}');
+      expect(html.startsWith('<div class="h2p-print"><style>')).toBe(true);
+      expect(W.SlopSanitize.html(html, { urls: 'local', links: false })).toContain('.h2p-hdr{position:fixed');
       expect(html).toContain('h2p-bg-on');
       expect(html).toContain('<thead>');
     });
