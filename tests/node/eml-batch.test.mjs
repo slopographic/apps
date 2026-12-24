@@ -32,6 +32,20 @@ test('split: one message per separator, the separator dropped, >From unquoted, a
   assert.ok(parts[1].endsWith('Bye\r\n'));
 });
 
+test('split: a large mailbox is split without copying each message, in time that grows with its size', () => {
+  const body = 'Line of body text here, about seventy characters long, ABCDEFGH\n'.repeat(400);
+  const box = (n) => enc(Array.from({ length: n }, (_, i) => `From a@x Mon Mar 16 10:00:00 2026\nSubject: ${i}\n\n${body}\n`).join(''));
+  const big = box(800), parts = X.split(big);
+  assert.equal(parts.length, 800);
+  assert.ok(parts.every((p) => p.buffer === big.buffer), 'a message with no >From line is a view of the mailbox bytes');
+  assert.ok(dec(parts[799]).startsWith('Subject: 799\n'));
+  const quoted = X.split(enc('From a@x\nSubject: q\n\n>From me\n'));
+  assert.equal(dec(quoted[0]), 'Subject: q\n\nFrom me\n');
+  const small = box(100), time = (b) => { const t0 = performance.now(); for (let k = 0; k < 3; k++) X.split(b); return performance.now() - t0; };
+  time(small);
+  assert.ok(time(big) < Math.max(50, time(small) * 8 * 4), 'eight times the size stays within a small multiple of eight times the time');
+});
+
 test('split: a file with no separator is one message; an empty one is none', () => {
   assert.equal(X.split(enc('From: a@x\n\nhi')).length, 1);
   assert.equal(X.split(new Uint8Array(0)).length, 0);

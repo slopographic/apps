@@ -79,6 +79,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
 
   'eml.err.already_open': 'is already open',
   'eml.err.no_messages': 'holds no messages',
+  'eml.app.reading': 'Reading message {n} of {total}…',
   'eml.err.unreadable': 'could not be read',
   'eml.err.unknown': 'unknown error',
   'eml.err.start': 'Slop EML could not start: {error}',
