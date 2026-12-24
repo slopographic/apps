@@ -227,6 +227,9 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.tabs.blank#one': 'En flik hade inget sparat innehåll på den här enheten, så den öppnades tom.',
   'ui.tabs.what': 'dina öppna flikar',
   'ui.tabs.save_failed': 'Dina öppna flikar kunde inte sparas på den här enheten, så de senaste ändringarna kanske inte kommer tillbaka när sidan laddas om.',
+  'ui.pwa.persist_granted': 'Sparas av webbläsaren. Den har lovat att behålla Slop Drive, så det rensas inte för att frigöra utrymme. Om du rensar webbplatsens data raderas dina filer ändå.',
+  'ui.pwa.persist_denied': 'Webbläsaren har inte lovat att behålla Slop Drive. Den kan fortfarande rensa det när utrymmet tar slut. Exportera en kopia med Säkerhetskopiera och återställ för säkerhets skull.',
+  'ui.pwa.persist_unsupported': 'Den här webbläsaren kan inte lova att behålla lagringen. Exportera en kopia med Säkerhetskopiera och återställ då och då.',
   // view modes (shared/viewmode/viewmode.js)
   'ui.viewmode.full': 'Fullständig',
   'ui.viewmode.focus': 'Fokus',
