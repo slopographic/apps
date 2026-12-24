@@ -36,10 +36,16 @@
     fill(loc, LOCALES, locale);
     cur.disabled = loc.disabled = !rec;
   }
-  /** Saves one field of the settings record. On a refusal (for example, base currency locked) the select goes back. */
+  /** Saves one field of the settings record. On a refusal (for example, base currency locked) the select goes back.
+   * It merges into the record as stored now, not into this page's copy, so a save elsewhere (Exchange rates, Admin in
+   * another tab, Load from folder) is kept. */
   function save(patch, okKey) {
     if (!rec) return;
-    D.store.put('settings', Object.assign({}, rec, patch)).then(function (r) {
+    D.store.transact(function (tx) {
+      return tx.get('settings', 'main').then(function (c) {
+        return c.ok ? tx.put('settings', Object.assign({}, c.value || rec, patch)) : c;
+      });
+    }).then(function (r) {
       if (!r.ok) {
         Say.text(note, r.message);
         render();
@@ -73,5 +79,9 @@
   });
 
   load().catch(function () { Say.key(note, 'settings.defaults.unreadable'); });
+  // a save from another section, another tab or a loaded folder config: read the record again
+  D.store.subscribe(function (e) {
+    if (e.changes.some(function (c) { return c.collection === 'settings'; })) load().catch(function () {});
+  });
   window.SlopDefaults = { load: load, get: function () { return rec; } };
 })();
