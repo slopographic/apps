@@ -5,6 +5,13 @@
   'use strict';
   if (!g.SlopI18n) return;
   g.SlopI18n.add('sv', {
+    'notfound.title': '404 · bara slask här',
+    'notfound.text': 'Den här sidan finns inte (längre).',
+    'notfound.home': 'Gå till startsidan',
+    'offline.title': 'Du är offline',
+    'offline.text': 'Den här sidan sparades inte på enheten. Sidor du har öppnat tidigare fungerar fortfarande offline.',
+    'offline.drive': 'Öppna Slop Drive',
+
     'nav.home': 'Start',
     'nav.apps': 'Appar',
     'nav.status': 'Status',
