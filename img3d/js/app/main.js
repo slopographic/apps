@@ -8,7 +8,7 @@
   const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
   const LIB = ['manifest.js', 'store.js', 'install.js', 'get-more.js'];
   const S = { img: null, depth: null, depthFailed: false, depthInstalled: false, mask: null, prep: null, item: null,
-    viewer: null, viewerP: null, busy: false, again: false };
+    prepKey: null, shown: null, viewer: null, viewerP: null, busy: false, again: false };
   let libP = null;
 
   let said = null;   // the last status as a function of the language (sayT), so a language change says it again
@@ -86,13 +86,27 @@
     return S.depth;
   }
 
+  /** The Quality matting model's download size (shared/cutout/models.js), for the subject note. */
+  const subjectBytes = () => { const M = window.SlopCutoutModels; return M ? M.get('quality').bytes : 0; };
+  function subjectNote() {
+    const b = subjectBytes(), size = window.SlopFirstRun && b ? window.SlopFirstRun.size(b) : '';
+    $('subjectNote').textContent = size ? t('img3d.subject.note_size', { size }) : t('img3d.subject.note');
+  }
+  /** The status for one of SlopCutout's progress steps, in words (a download shows how much has come). */
+  function phaseText(p) {
+    const size = (b) => (window.SlopFirstRun ? window.SlopFirstRun.size(b) : String(b));
+    if (p.phase === 'model' && p.total > 0 && !p.cached) return t('img3d.status.sep_model', { done: size(p.loaded || 0), total: size(p.total) });
+    if (p.phase === 'infer') return t('img3d.status.sep_infer');
+    if (p.phase === 'refine') return t('img3d.status.sep_refine');
+    return t('img3d.status.sep_start');
+  }
   /** The subject mask from SlopCutout (the Quality matting model), once per picture. */
   async function ensureMask(img) {
     if (S.mask) return S.mask;
     sayT(() => t('img3d.status.separating'));
     const input = new ImageData(new Uint8ClampedArray(img.rgba), img.W, img.H);
     const r = await window.SlopCutout.removeBackground(input, { model: 'quality',
-      onProgress: (p) => { if (p && p.phase) sayT(() => t('img3d.status.separating_phase', { phase: p.phase })); } });
+      onProgress: (p) => { if (p && p.phase) { const step = Object.assign({}, p); sayT(() => phaseText(step)); } } });
     if (S.img !== img) return null;
     const data = Float32Array.from(r.mask, (v) => v / 255);
     S.mask = { data, w: r.width, h: r.height };
@@ -110,10 +124,19 @@
       if (subject) await ensureMask(img);
       const depth = img === S.img ? await ensureDepth(img) : null;
       if (img !== S.img) return;   // another picture opened meanwhile: the build queued for it (S.again) runs next
-      S.prep = ns.prepare(img.rgba, img.W, img.H, { grid: +$('grid').value, depth, mask: subject ? S.mask : null, invert: $('invert').checked });
-      S.item = itemFor(S.prep, $('mode').value);
+      // The grids are made again only when what they come from changed (not for Depth scale, Smoothing or Point size)
+      const grid = +$('grid').value, mask = subject ? S.mask : null, invert = $('invert').checked, mode = $('mode').value;
+      const key = [img, grid, depth, mask, invert];
+      if (!S.prep || !S.prepKey || key.some((k, i) => k !== S.prepKey[i])) {
+        S.prep = ns.prepare(img.rgba, img.W, img.H, { grid, depth, mask, invert });
+        S.prepKey = key;
+      }
+      S.item = itemFor(S.prep, mode);
       const v = await viewer();
-      v.show(S.item);
+      // the camera is framed again for a new picture, mode or resolution; a slider keeps the user's orbit and zoom
+      const shown = [img, mode, grid], keep = !!S.shown && shown.every((k, i) => k === S.shown[i]);
+      v.show(S.item, { keep });
+      S.shown = shown;
       $('hint').hidden = true;
       const prep = S.prep, kind = S.item.kind, map = S.depth && S.depth.name;
       sayT(() => {
@@ -157,7 +180,7 @@
     try {
       sayT(() => t('img3d.status.reading'));
       const img = await ns.image.decode(blob, name);
-      Object.assign(S, { img: null, depth: null, depthFailed: false, mask: null, prep: null, item: null });
+      Object.assign(S, { img: null, depth: null, depthFailed: false, mask: null, prep: null, prepKey: null, item: null });
       $('picName').textContent = `${img.name} · ${img.W}×${img.H} px`;
       await loadLib();
       const got = await ns.jit.ensure({ consent, onStatus: say });
@@ -206,7 +229,7 @@
   }
 
   /** For the assistant's commands (ai-commands.js, loaded when the AI panel first asks): the page's own steps. */
-  ns.app = { state: () => S, openBlob, useDepthMap, build, opts, meshNow, idle: () => !S.busy && !S.again };
+  ns.app = { state: () => S, openBlob, useDepthMap, build, opts, meshNow, phaseText, idle: () => !S.busy && !S.again };
   function commands() {
     const C = window.SlopCmd;
     if (!C || !C.init) return;
@@ -223,10 +246,12 @@
     $('scaleVal').textContent = (+$('scale').value).toFixed(2);
     sayT(() => t('img3d.status.start'));
     $('picName').textContent = t('img3d.pic.none');
-    // a language change: the status line, the depth note and the empty picture line again, in the new language
+    subjectNote();
+    // a language change: the status line, the notes and the empty picture line again, in the new language
     if (window.SlopI18n && window.SlopI18n.on) window.SlopI18n.on(() => {
       if (said) sayT(said[0], said[1]);
       depthNote();
+      subjectNote();
       if (!S.img) $('picName').textContent = t('img3d.pic.none');
     });
     refreshDepthNote();

@@ -12,10 +12,11 @@
     panelLabel: 'img3d.app.settings',   // a key: the frame reads it again on a language change
     storageKey: 'img3d', button: document.querySelector('.topbar .actions'), phoneButton: false, width: 280, min: 240,
   });
-  const panel = g.SlopFrame.panel($('panel'), { title: 'Image to 3D' });
+  const panel = g.SlopFrame.panel($('panel'), { title: t('img3d.app.panel_title') });
   const groups = [...$('panel').querySelectorAll('.i3-group')];
   // built again on a language change: the section titles and the phone's Settings button read the current language
   function draw() {
+    panel.setTitle(t('img3d.app.panel_title'));
     panel.render([
       ...groups.map((gr) => ({ title: t(gr.dataset.key), key: gr.dataset.title, settings: gr })),
       { title: t('img3d.group.result'), key: 'result', actions: [{ el: $('btnObj') }, { el: $('btnGlb') }] },
