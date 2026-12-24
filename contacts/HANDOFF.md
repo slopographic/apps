@@ -9,7 +9,7 @@ uploaded.
 - **Wide (960 px and up): three columns.** Left: Library (All Contacts, Recent), Groups (the categories, with counts;
   drag contacts onto one to move them, or hold Alt or Ctrl to copy), Pipeline (Lead, Contacted, Customer, Lost, with
   counts), then Filter (six facets, see "Filters"). Middle: a Cards / Table switch, a search field, the filter chips,
-  the count, then the list under letter headers (A to Z, # last). Each row has an avatar (photo or initials), the name,
+  the count, then the list under letter headers in the page's language (any script; Å, Ä, Ö after Z in Swedish; # last). Each row has an avatar (photo or initials), the name,
   and one line: the company, or the stage when there is no company. Right: the card.
 - **Splitter:** a draggable bar between the list and the card. Its width is kept in localStorage
   (`slop-contacts.list-width`, read and written in a try/catch). Arrow keys move it, a double-click resets it.
@@ -47,7 +47,8 @@ uploaded.
   - `text.js`, `model.js` (the contact shape the codecs use; `stage`, `followUp` and `tagIds` pass through),
     `photo.js`, `phone.js`, `vcard-read.js`, `vcard-write.js` (3.0 or 4.0), `csv-read.js`, `csv-write.js` (Google,
     Outlook, the plain layout and the XLSX rows), `csv-map.js` (the column guess and the mapping), `import-plan.js`
-    (reading a file, matching duplicates, skip, merge or add), `filters.js` (the facets, chips and the URL form),
+    (reading a file, matching duplicates, skip, merge or add), `filters.js` (the facets, chips and the URL form), `letters.js`
+    (the letter headers, with Intl.Segmenter and Intl.Collator),
     `table-model.js` (the table columns, sorting and cell edits), `dedupe.js`, `bulk.js`, `zip.js`, `format.js` (the
     `.scontacts` JSON and the export table).
   - `customer-map.js`: a customer record to a contact and back. See "The shared record" below.
