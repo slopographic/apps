@@ -53,6 +53,23 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'tables.toast.bad_formula': 'Ogiltig formel: {error}',
   'tables.toast.copy_too_large': 'Markeringen är för stor att kopiera. Markera färre celler.',
 
+  // formula syntax errors (FormulaError codes, tables/js/engine/lexer.js and parser.js), shown in the bad_formula toast
+  'tables.formula.expected': '{tok} förväntades',
+  'tables.formula.missing_paren': ') saknas',
+  'tables.formula.expected_arg': ', eller ) förväntades',
+  'tables.formula.unexpected_end': 'Formeln tar slut för tidigt',
+  'tables.formula.too_deep': 'Formeln är för djupt nästlad',
+  'tables.formula.array_values': 'Matriskonstanter får bara innehålla värden',
+  'tables.formula.missing_brace': '} saknas',
+  'tables.formula.expected_array': ', ; eller } förväntades',
+  'tables.formula.array_rows': 'Matrisens rader måste vara lika långa',
+  'tables.formula.missing_value': 'Ett värde saknas',
+  'tables.formula.unexpected': 'Oväntat {tok}',
+  'tables.formula.empty': 'Tom formel',
+  'tables.formula.unterminated': 'Texten avslutas aldrig (citattecken saknas)',
+  'tables.formula.bad_sheet_ref': 'Ogiltig referens efter bladnamnet',
+  'tables.formula.bad_char': 'Oväntat tecken {ch}',
+
   'tables.menu.sheets': 'Blad',
   'tables.menu.config': 'Konfiguration',
   'tables.menu.download_stab': 'Ladda ned .stab (Slop Tables-fil)',
