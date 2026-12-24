@@ -69,6 +69,18 @@ test('JSON and GIMP palettes round trip: names and colours come back', () => {
   assert.throws(() => F.fromJson('[]'), /No colours/);
 });
 
+test('a file that cannot be read throws a plain reason with its i18n key, never a TypeError', () => {
+  const key = (fn) => { try { fn(); } catch (e) { assert.ok(!(e instanceof TypeError), e.message); return e.key; } assert.fail('no error'); };
+  assert.equal(key(() => F.fromJson('null')), 'colors.io.no_colours');
+  assert.equal(key(() => F.fromJson('42')), 'colors.io.no_colours');
+  assert.equal(key(() => F.fromJson('{')), 'colors.io.bad_json');
+  assert.equal(key(() => F.fromGpl('hello')), 'colors.io.not_gpl');
+  assert.equal(key(() => F.fromCss('body { color: red; }')), 'colors.io.no_colours');
+  assert.equal(key(() => A.read(new Uint8Array(12))), 'colors.io.not_ase');
+  const cut = new Uint8Array([65, 83, 69, 70, 0, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0]);
+  assert.equal(key(() => A.read(cut)), 'colors.io.cut_short');
+});
+
 test('ASE: written as Adobe lays it out, and read back exactly', () => {
   const bytes = A.write(P), dv = new DataView(bytes.buffer);
   assert.equal(String.fromCharCode(...bytes.slice(0, 4)), 'ASEF');

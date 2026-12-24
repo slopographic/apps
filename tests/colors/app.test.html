@@ -161,6 +161,16 @@ describe('Slop Colors: the palette out and back in', () => {
     key('z'); key('z');
     expect(JSON.stringify(S().palette)).toBe(brand);
   });
+  it('a palette file that cannot be read says why in the page\'s words (a JSON null too, not a TypeError)', async () => {
+    const why = async (text, name) => { try { await W.CO.io.readPalette(new W.File([text], name, { type: 'text/plain' })); } catch (e) { return e; } return null; };
+    const nul = await why('null', 'palette.json');
+    expect(nul.key).toBe('colors.io.no_colours');
+    expect(nul.message).toBe(W.SlopI18n.t('colors.io.no_colours'));
+    expect(nul.message).not.toContain('Cannot read');
+    const gpl = await why('hello', 'x.gpl');
+    expect(gpl.key).toBe('colors.io.not_gpl');
+    expect(gpl.message).toBe(W.SlopI18n.t('colors.io.not_gpl'));
+  });
   it('Save to Slop Drive keeps the file; Open in… lists apps and Save to Slop Drive', async () => {
     const r = await W.CO.io.saveToDrive('gpl');
     const rec = await W.SlopHub.get(r.id);

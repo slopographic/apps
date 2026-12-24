@@ -72,4 +72,6 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'vector.hub.send_site': 'Open SlopVector on slopographic.com to send files',
   'vector.hub.no_apps': 'No other apps accept this',
   'vector.io.noun': 'an SVG or a picture',
+  'vector.io.not_opened': 'could not be opened',
+  'vector.io.not_placed': 'could not be placed',
 });

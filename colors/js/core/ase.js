@@ -6,12 +6,14 @@
  * floats, and a type (0 global, 1 spot, 2 normal). Lab is L 0-1 (×100) with a and b as they are, D50, as Adobe writes it.
  *   write(palette) → Uint8Array   one group named after the palette, RGB colours, type global
  *   read(bytes) → palette         RGB, CMYK, Lab and Gray colours; groups are flattened in order; the first group's name
- *                                 is the palette's */
+ *                                 is the palette's; a file it cannot read throws an Error with a .key (the page's i18n
+ *                                 key for the reason, as formats.js does) */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory;
   else (root.SlopColors = root.SlopColors || {}).ase = factory(root.SlopColors.convert);
 })(typeof window !== 'undefined' ? window : globalThis, function (C) {
   'use strict';
+  const fail = (key, en) => Object.assign(new Error(en), { key });
   const units = (s) => [...String(s)].flatMap((ch) => { const c = ch.codePointAt(0); if (c < 0x10000) return [c]; const v = c - 0x10000; return [0xd800 + (v >> 10), 0xdc00 + (v & 1023)]; });
   function nameBytes(s) {
     const u = units(s).concat([0]), b = new Uint8Array(2 + u.length * 2), dv = new DataView(b.buffer);
@@ -51,13 +53,13 @@
   }
   function read(bytes) {
     const b = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes), dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
-    if (b.length < 12 || String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'ASEF') throw new Error('This is not an Adobe Swatch Exchange file (no "ASEF" at its start)');
+    if (b.length < 12 || String.fromCharCode(b[0], b[1], b[2], b[3]) !== 'ASEF') throw fail('colors.io.not_ase', 'This is not an Adobe Swatch Exchange file (no "ASEF" at its start)');
     const count = dv.getUint32(8), colors = [];
     let at = 12, name = '';
     const readName = (o) => { const n = dv.getUint16(o), u = []; for (let i = 0; i < n; i++) u.push(dv.getUint16(o + 2 + i * 2)); return { text: String.fromCharCode(...u).replace(/\0+$/, ''), end: o + 2 + n * 2 }; };
     for (let i = 0; i < count && at + 6 <= b.length; i++) {
       const type = dv.getUint16(at), len = dv.getUint32(at + 2), body = at + 6;
-      if (body + len > b.length) throw new Error('The file is cut short');
+      if (body + len > b.length) throw fail('colors.io.cut_short', 'The file is cut short');
       if (type === 0xc001 && !name && len) name = readName(body).text;
       if (type === 0x0001) {
         const nm = readName(body), model = String.fromCharCode(...b.slice(nm.end, nm.end + 4)), f = (k) => dv.getFloat32(nm.end + 4 + k * 4);
@@ -70,7 +72,7 @@
       }
       at = body + len;
     }
-    if (!colors.length) throw new Error('No colours were found in the file');
+    if (!colors.length) throw fail('colors.io.no_colours', 'No colours were found in the file');
     return { name: name || 'Palette', colors };
   }
   return { write, read, labToRgb };

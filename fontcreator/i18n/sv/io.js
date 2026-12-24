@@ -91,4 +91,5 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'fontcreator.sheet.empty_n': '({n} rutor var tomma)',
   'fontcreator.sheet.empty_n#one': '({n} ruta var tom)',
   'fontcreator.sheet.all_empty': 'Alla rutor var tomma: skriv med en mörkare penna',
+  'fontcreator.io.unreadable': '{name} kunde inte läsas som ett typsnitt: filen kan vara skadad',
 });

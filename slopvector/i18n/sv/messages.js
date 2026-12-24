@@ -72,4 +72,6 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'vector.hub.send_site': 'Öppna SlopVector på slopographic.com för att skicka filer',
   'vector.hub.no_apps': 'Inga andra appar tar emot det här',
   'vector.io.noun': 'en SVG eller en bild',
+  'vector.io.not_opened': 'kunde inte öppnas',
+  'vector.io.not_placed': 'kunde inte placeras',
 });
