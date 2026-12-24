@@ -37,6 +37,17 @@ function registerIntake() {
   window.SlopIntake.dropTarget(document.getElementById('cd-tree-list'), { to: 'code', data: (e) => ({ folderId: folderAt(e.target) }) });
   // a drop anywhere else on the page (the toolbar, the Explorer's headings) is taken by the shared page-wide handler (shared/intake/sources.js)
 }
+/** After a Delete in the Explorer: the tabs of files now in the Trash (the file, or a folder above it) close. A tab with
+ *  unsaved changes stays open and says so; Save refuses there (drive.js writeBlob), Save as keeps the text. */
+async function closeTrashed() {
+  const map = new Map((await SlopHub.listFolders()).map((f) => [f.id, f]));
+  for (const d of docs.list()) {
+    const rec = d.id ? await SlopHub.get(d.id).catch(() => null) : null;
+    if (!rec || !SlopHub.inTrash(rec, map)) continue;
+    if (d.dirty) toast(t('code.toast.in_trash_unsaved', { name: d.name }));
+    else await closeDoc(d);
+  }
+}
 const openPicker = () => window.SlopIntake.fromDrive({ to: 'code', title: t('code.app.drive_title') });
 async function runCurrent() {
   const d = docs.current();
@@ -131,7 +142,7 @@ async function boot() {
     onNew: (folderId) => newFile(folderId),
     onRenamed: (rec) => { docs.rename(rec.id, rec.name); renderChrome(); },
     onMoved: (rec) => { docs.rename(rec.id, rec.name); const d = docs.find(rec.id); if (d) d.folderId = rec.folderId ?? null; renderChrome(); },
-    onTrashed: () => {},
+    onTrashed: () => closeTrashed(),
   });
   renderExtensions($('cd-ext-list'));
   wireButtons();
