@@ -55,6 +55,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.dlg.reset_form_plain': 'Reset this form? Your edits will be lost.',
   'ui.undo.nothing': 'Nothing to undo.',
   'ui.undo.failed': 'Could not undo that.',
+  'ui.undo.nothing_redo': 'Nothing to redo.',
+  'ui.undo.redo_failed': 'Could not redo that.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Panel',
   'ui.frame.list': 'List',

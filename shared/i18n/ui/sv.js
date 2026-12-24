@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.dlg.reset_form_plain': 'Återställa formuläret? Dina ändringar går förlorade.',
   'ui.undo.nothing': 'Det finns inget att ångra.',
   'ui.undo.failed': 'Det gick inte att ångra.',
+  'ui.undo.nothing_redo': 'Det finns inget att göra om.',
+  'ui.undo.redo_failed': 'Det gick inte att göra om.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Panel',
   'ui.frame.list': 'Lista',
