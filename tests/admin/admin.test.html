@@ -125,13 +125,18 @@
       doc().activeElement.blur();
       await win().SlopAdmin.views.company.render();   // what the router runs on any store change
       expect($('cName').value).toBe('Acme Typed Ltd');
-      $('cName').value = 'Acme Test Ltd';
+      // a name the store does not have yet, so the wait below sees this save land (not the one from an earlier test)
+      $('cSave').click();
+      await waitFor(async () => (await S().store.get('settings', 'main')).value.companyName === 'Acme Typed Ltd', { timeout: 8000 });
+      doc().activeElement.blur();
+      await waitFor(async () => {   // saved: the next redraw shows the stored profile again
+        $('cName').value = 'not stored';
+        await win().SlopAdmin.views.company.render();
+        return $('cName').value === 'Acme Typed Ltd';
+      }, { timeout: 8000 });
+      $('cName').value = 'Acme Test Ltd';   // back to the name the later tests expect
       $('cSave').click();
       await waitFor(async () => (await S().store.get('settings', 'main')).value.companyName === 'Acme Test Ltd', { timeout: 8000 });
-      $('cName').value = 'not stored';   // saved: the next redraw shows the stored profile again
-      doc().activeElement.blur();
-      await win().SlopAdmin.views.company.render();
-      expect($('cName').value).toBe('Acme Test Ltd');
     });
 
     it('a redraw keeps a numbering card with unsaved typing, and redraws the others', async () => {
