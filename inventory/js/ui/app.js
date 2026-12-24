@@ -39,6 +39,7 @@
   const app = g.SlopBiz.router.start({
     ns: NS, app: 'inventory', parse: (h) => ({ view: VIEWS.includes(h) ? h : 'products' }),
     start, refresh, ready: () => NS.viewState.restoreScroll(place),
+    after: (t) => { if (t.view !== 'scan') NS.views.scan.hide(); },   // the camera stops when you leave Scan
   });
   NS.app = Object.assign(app, { refresh, refreshSoon: () => refresh() });
 })(typeof window !== 'undefined' ? window : globalThis);

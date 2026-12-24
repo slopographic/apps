@@ -124,6 +124,30 @@
       expect($('scanInput').isConnected).toBe(true);
     });
 
+    it('the camera stops when you leave the Scan tab or the page is hidden, and starts again on return', async () => {
+      // Covers: inventory/js/ui/scan-view.js, inventory/js/ui/app.js
+      const streams = [];
+      win().BarcodeDetector = class { static async getSupportedFormats() { return ['ean_13']; } async detect() { return []; } };
+      Object.defineProperty(win().navigator, 'mediaDevices', { configurable: true,
+        value: { getUserMedia: async () => { const s = doc().createElement('canvas').captureStream(); streams.push(s); return s; } } });
+      const live = () => streams.length && streams[streams.length - 1].getTracks()[0].readyState === 'live';
+      $('modeCamera').click();
+      await waitFor(() => live());
+      $('tab-products').click();
+      await waitFor(() => !$('view-products').hidden);
+      await waitFor(() => !live());
+      $('tab-scan').click();
+      await waitFor(() => streams.length === 2 && live());
+      Object.defineProperty(doc(), 'hidden', { configurable: true, get: () => true });
+      doc().dispatchEvent(new (win().Event)('visibilitychange'));
+      await waitFor(() => !live());
+      delete doc().hidden;
+      doc().dispatchEvent(new (win().Event)('visibilitychange'));
+      await waitFor(() => streams.length === 3 && live());
+      $('modeKeyboard').click();
+      expect(live()).toBe(false);
+    });
+
     it('the stock tab shows the levels and the movement history of a product', async () => {
       $('tab-stock').click();
       await waitFor(() => !$('view-stock').hidden);
