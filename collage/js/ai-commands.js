@@ -15,6 +15,7 @@
   const K = g.SlopCmd, CL = g.CL, C = g.SlopCollage;
   if (!K || !CL || K.get('collage.ai.new-collage')) return;
   const S = CL.state, A = CL.act, T = C.templates;
+  const t = (k) => (g.SlopI18n ? g.SlopI18n.t(k) : k);   // the undo steps' names, as the person's own changes have them
   const add = (tool, title, args, run, extra) => Object.assign({ id: 'collage.ai.' + tool.replace(/_/g, '-'), tool, title, group: 'AI', hidden: true, destructive: false, args,
     run: (a) => run(a || g.SlopCmdArgs.defaults(args)) }, extra);
   const CELL = { name: 'cell', type: 'number', integer: true, min: 1, max: 9, required: true, description: '1 is the first cell' };
@@ -52,7 +53,7 @@
       description: 'square, portrait (4:5), story (9:16), wide (16:9), banner (3:1), a4, letter, p10x15 (4×6 in), p13x18 (5×7 in) or custom' },
     { name: 'landscape', type: 'boolean', description: 'print sizes only: turned sideways' }, { name: 'width', type: 'number', integer: true, min: 200, max: 8000 },
     { name: 'height', type: 'number', integer: true, min: 200, max: 8000 }], (a) => {
-      A.look('Page size', { size: { id: a.size, land: !!a.landscape, w: a.width, h: a.height } });
+      A.look(t('collage.undo.size_page'), { size: { id: a.size, land: !!a.landscape, w: a.width, h: a.height } });
       const px = C.sizes.pixels(S.get().size);
       return `The page is ${px.w} × ${px.h} px.`;
     }),
@@ -66,7 +67,7 @@
       if (a.photo_border != null) p.border = a.photo_border;
       if (a.border_color) p.borderColor = a.border_color;
       if (a.background) p.bg = a.background;
-      A.look('Look', p);
+      A.look(t('collage.panel.look'), p);
       const d = S.get();
       return `Spacing ${d.gap}, outer border ${d.margin}, corners ${d.radius}, photo border ${d.border} ${d.borderColor}, background ${d.bg}.`;
     }),
@@ -75,7 +76,7 @@
       COLOR('color'), { name: 'shade', type: 'boolean', description: 'a dark shade behind the text' }], (a) => {
       const cap = {};
       for (const k of ['size', 'font', 'color', 'shade']) if (a[k] != null) cap[k] = a[k];
-      A.look('Captions', { cap });
+      A.look(t('collage.panel.captions'), { cap });
       return JSON.stringify(S.get().cap);
     }),
     add('edit_photo', 'Zoom, move or turn a photo', [CELL, { name: 'zoom', type: 'number', min: 1, max: 5 }, { name: 'x', type: 'number', min: 0, max: 1, description: 'the photo\'s point at the cell\'s centre, across' },
@@ -85,7 +86,7 @@
       if (a.x != null) p.cx = a.x;
       if (a.y != null) p.cy = a.y;
       if (a.turn != null) p.turn = Number(a.turn) / 90;
-      S.change('Photo', (d) => C.doc.set(d, i, p));
+      S.change(t('collage.undo.move'), (d) => C.doc.set(d, i, p));
       const c = S.get().cells[i];
       return `Cell ${a.cell}: zoom ${c.zoom}, centre ${c.cx.toFixed(2)}, ${c.cy.toFixed(2)}, turned ${c.turn * 90}°.`;
     }),
