@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="../shared/slopui.css">
   <link rel="stylesheet" href="../shared/commands/commands.css">
   <link rel="stylesheet" href="../shared/sheets/table.css">
+  <link rel="stylesheet" href="../shared/doctabs/doctabs.css" data-src="shared/doctabs/doctabs.css">
   <link rel="stylesheet" href="../brand/brand.css"><!-- the brand tile; this page has no shell -->
   <link rel="stylesheet" href="../shared/frame/frame.css">
   <link rel="stylesheet" href="css/sheetview.css">
@@ -67,6 +68,10 @@
   <script src="../shared/ui/resize-panel.js" data-src="shared/ui/resize-panel.js"></script>
   <script src="../shared/frame/frame.js" data-src="shared/frame/frame.js"></script>
   <script src="../shared/frame/panel.js" data-src="shared/frame/panel.js"></script>
+  <script src="../shared/ui/tabs.js" data-src="shared/ui/tabs.js"></script>
+  <script src="../shared/doctabs/tabs.js" data-src="shared/doctabs/tabs.js"></script> <script src="../shared/doctabs/menu.js" data-src="shared/doctabs/menu.js"></script>
+  <script src="../shared/doctabs/drive.js" data-src="shared/doctabs/drive.js"></script>
+  <script src="../shared/doctabs/session.js" data-src="shared/doctabs/session.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -89,7 +94,7 @@
       </div>
     </header>
 
-    <div class="sv-tabs sv-docs" id="sv-docs" role="tablist" aria-label="Open files" data-i18n-attr="aria-label:sheetview.app.open_files" hidden></div>
+    <div class="sv-docs doctabs-host" id="sv-docs" aria-label="Open files" data-i18n-attr="aria-label:sheetview.app.open_files" hidden></div>
     <div class="sv-tabs sv-sheets" id="sv-sheets" role="tablist" aria-label="Sheets" data-i18n-attr="aria-label:sheetview.app.sheets" hidden></div>
     <div id="sv-drop" class="sv-dropstrip"></div>
 
