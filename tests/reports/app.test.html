@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <title>Slop Reports · the page: empty note, the built-in list and the profit report, at 390 px</title>
-  <!-- Covers: reports/js/app.js, reports/index.html, reports/css/reports.css, shared/finder/finder.js, reports/js/layout.js -->
+  <!-- Covers: reports/js/saved.js, reports/js/app.js, reports/index.html, reports/css/reports.css, shared/finder/finder.js, reports/js/layout.js -->
   <style>body { margin: 0; background: #111; color: #eee; font: 13px system-ui; }</style>
 </head>
 <body>
@@ -111,6 +111,42 @@
       $('new').click();   // New report opens the sheet with the definition
       await waitFor(() => $('rpPanel').classList.contains('ssh-on'));
       expect($('json').getClientRects().length > 0).toBe(true);
+      $('cancel').click();
+    });
+    it('Copy and edit twice keeps both copies; Delete asks in the page\'s own dialog, and Undo brings the report back', async () => {
+      const W = frame.contentWindow, R = W.SlopReports;
+      try { W.localStorage.removeItem('slop-reports'); } catch (e) { /* blocked */ }
+      const copy = (title) => {
+        R.app.choose('profit-by-month');
+        $('edit').click();
+        const def = JSON.parse($('json').value);
+        $('json').value = JSON.stringify({ ...def, title });
+        $('save').click();
+      };
+      copy('Mine A');
+      await waitFor(() => R.saved.list().length === 1);
+      copy('Mine B');
+      await waitFor(() => R.saved.list().length === 2);
+      expect(R.saved.list().map((r) => [r.id, r.title])).toEqual([['profit-by-month-copy', 'Mine A'], ['profit-by-month-copy-2', 'Mine B']]);
+      let asked = 0, answer = false;
+      W.SlopUI.confirm = async () => { asked++; return answer; };
+      // typing another saved report's id into the JSON asks before replacing it
+      $('json').value = JSON.stringify({ ...R.saved.list()[1], id: 'profit-by-month-copy', title: 'Mine C' });
+      $('save').click();
+      await waitFor(() => asked === 1);
+      expect(R.saved.list().find((r) => r.id === 'profit-by-month-copy').title).toBe('Mine A');
+      $('cancel').click();
+      R.app.choose('profit-by-month-copy');
+      W.confirm = () => { throw new Error('the browser\'s own confirm box'); };
+      $('delete').click();
+      await waitFor(() => asked === 2);
+      expect(R.saved.list().length).toBe(2);
+      answer = true;
+      $('delete').click();
+      await waitFor(() => R.saved.list().length === 1);
+      const undo = await waitFor(() => doc().querySelector('.sui-toast .sui-toast-act'));
+      undo.click();
+      await waitFor(() => R.saved.list().length === 2 && R.app.current().def.id === 'profit-by-month-copy');
     });
   });
   run();
