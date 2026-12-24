@@ -61,7 +61,7 @@ Right-click or the Menu key on a stem's row: Solo, Mute, the volume back to 100 
 Never committed: downloaded from Hugging Face only after the person presses Download in Get more (which shows the licence,
 source and size), checked (length and SHA-256), kept in IndexedDB `slop-aitools`, and checked again when read. Kept on the
 model list with `SlopAIModels.add` (not in the AI Tools hub's list). The sample song's lead is a synthesiser: the model hears
-it as "other" (the page says so). Songs longer than 12 minutes are refused for the AI split (memory for four stems); 30
+it as "other" (the page says so). Songs longer than 10 minutes are refused for the AI split (memory for four stems); 20
 minutes for the rest.
 
 Not used: Demucs / HTDemucs ONNX exports (165–320 MB, slow on WebAssembly), Open-Unmix (umxl weights are non-commercial),

@@ -12,7 +12,7 @@
 importScripts('../core/fft.js', '../core/stft.js', '../core/karaoke.js', '../core/tempo.js', '../core/key.js', '../core/analysis.js',
   '../core/spleeter.js', '../core/wav.js', '../../../shared/cutout/memory.js', 'ort.js');
 
-let song = null, model = null, lame = null;
+let song = null, model = null, modelFiles = null, lame = null;
 const S = self.SlopStems;
 const stereo = (pair) => [pair[0], pair[1]];
 const buffers = (obj) => Object.values(obj).flatMap((v) => (Array.isArray(v) ? v.map((a) => a.buffer) : []));
@@ -31,6 +31,7 @@ const jobs = {
   },
   load: async (d) => {
     model = await SlopStemsOrt.open(d.files, { gpu: d.gpu });
+    modelFiles = d.files;   // kept: a GPU that fails while it runs hands over to WebAssembly (separate)
     return { backend: model.backend };
   },
   separate: async (d, progress) => {
@@ -38,7 +39,15 @@ const jobs = {
     if (!model) throw new Error('The stem model is not loaded');
     if (song.rate !== S.spleeter.RATE) throw new Error('The stem model needs the song at 44.1 kHz');
     const dims = [2, 1, S.spleeter.T, S.spleeter.F];
-    const out = await S.spleeter.separate(song.left, song.right, (stem, x) => model.run(stem, x, dims), { progress });
+    const infer = async (stem, x) => {
+      try { return await model.run(stem, x, dims); } catch (e) {
+        if (model.backend !== 'webgpu') throw e;
+        console.warn('Slop Stems: the GPU failed while running the model, going on with WebAssembly', e);
+        model = await SlopStemsOrt.open(modelFiles, { gpu: false });
+        return model.run(stem, x, dims);
+      }
+    };
+    const out = await S.spleeter.separate(song.left, song.right, infer, { progress });
     return Object.assign(out, { backend: model.backend });
   },
   encode: (d, progress) => {
