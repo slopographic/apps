@@ -13,7 +13,7 @@ finds in its code (`node tools/i18n/i18n.mjs extract <app>` lists them). The rat
 | Shared components (shared/i18n/ui) | 223 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
 | Shared components, more (shared/i18n/ui/<code>/) | 3233 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared ai (shared/ai/i18n/) | 1181 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| Shared biz (shared/biz/i18n/) | 349 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| Shared biz (shared/biz/i18n/) | 351 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared cutout (shared/cutout/i18n/) | 5 | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared native (shared/native/i18n/) | 49 | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared ocr (shared/ocr/i18n/) | 11 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
@@ -47,7 +47,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 | 17 | Slop Gallery | gallery | 364 | 323 | 41 | 0 of 29 |
 | 18 | SlopIsolate | cutout | 362 | 300 | 62 | 0 of 29 |
 | 19 | SlopClean | clean | 360 | 178 | 182 | 0 of 29 |
-| 20 | Slop CRM | crm | 336 | 335 | 1 | 0 of 29 |
+| 20 | Slop CRM | crm | 339 | 338 | 1 | 0 of 29 |
 | 21 | Reel Remix | remix | 335 | 220 | 115 | 0 of 29 |
 | 22 | Slop Code | code | 334 | 276 | 58 | 0 of 29 |
 | 23 | Slop Inventory | inventory | 299 | 294 | 5 | 0 of 29 |
@@ -95,7 +95,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 | 65 | Checksum | checksum | 42 | 24 | 18 | 0 of 29 |
 | 66 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 22663 strings in 66 apps.
+Total: 22666 strings in 66 apps.
 
 ## Apps with tables, per language
 
