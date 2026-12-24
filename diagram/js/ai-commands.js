@@ -12,7 +12,7 @@
   'use strict';
   const C = g.SlopCmd, DG = g.DG, D = g.SlopDiagram, M = D.model;
   if (!C || C.get('diagram.ai.new-diagram')) return;
-  const S = DG.state, O = DG.ops;
+  const S = DG.state, O = DG.ops, t = (k) => (g.SlopI18n ? g.SlopI18n.t(k) : k);   // the undo steps' names, in the page's language
   const add = C.aiAdder ? C.aiAdder('diagram') : (tool, title, args, run, extra) => Object.assign({ id: 'diagram.ai.' + tool.replace(/_/g, '-'), tool, title, group: 'AI', hidden: true, destructive: false, args,
     run: (a) => run(a || g.SlopCmdArgs.defaults(args)) }, extra);
   const SHAPE = { name: 'shape', type: 'enum', values: M.SHAPES, default: 'box', description: 'box, rounded (start/end), diamond (a decision), circle, cylinder (a database), note' };   // i18n-ignore: for the assistant (English: API)
@@ -37,26 +37,26 @@
       { name: 'title', type: 'string', maxLength: 120 }], (a) => {
       const doc = a.mermaid ? fromText(a.mermaid) : M.empty();
       if (a.title) doc.title = a.title;
-      S.replace(doc, 'New diagram');
+      S.replace(doc, t('diagram.undo.new'));
       DG.view.fit();
       return said();
     }, { destructive: true, description: 'Start a new diagram (the open one is replaced), drawn and laid out from Mermaid flowchart text when given.' }),   // i18n-ignore: for the assistant (English: API)
     add('add_box', 'Add a box', [{ name: 'text', type: 'string', maxLength: 400, default: '' }, SHAPE, { name: 'after', type: 'string', maxLength: 400, description: 'link from this box (key or text) and place the new one beside it' },   // i18n-ignore: for the assistant (English: API)
       { name: 'label', type: 'string', maxLength: 400, description: 'the text of that link' }], (a) => {   // i18n-ignore: for the assistant (English: API)
       const from = a.after ? find(a.after) : null, id = O.add(a.shape || 'box', { from, text: a.text || '' });
-      if (from && a.label) { const e = S.doc().edges.find((k) => k.from === from.id && k.to === id); if (e) S.commit('Link text', (d) => { M.edgeById(d, e.id).text = a.label; }); }
+      if (from && a.label) { const e = S.doc().edges.find((k) => k.from === from.id && k.to === id); if (e) S.commit(t('diagram.undo.text'), (d) => { M.edgeById(d, e.id).text = a.label; }); }
       return `Added box ${M.nodeById(S.doc(), id).key}. ` + said();
     }),
     add('add_link', 'Link two boxes', [BOX('from'), BOX('to'), { name: 'text', type: 'string', maxLength: 400 }, LINE, ARROWS], (a) => {
       const x = find(a.from), y = find(a.to);
-      S.commit('Link', (d) => M.addEdge(d, x.id, y.id, { text: a.text || '', line: a.line || 'solid', head: a.arrows || 'end' }));
+      S.commit(t('diagram.undo.connect'), (d) => M.addEdge(d, x.id, y.id, { text: a.text || '', line: a.line || 'solid', head: a.arrows || 'end' }));
       return `Linked ${x.key} to ${y.key}. ` + said();
     }),
     add('set_mermaid', 'Set the diagram from Mermaid text', [{ name: 'mermaid', type: 'string', maxLength: 40000, required: true }], (a) => {
       const r = D.sync.fromText(String(a.mermaid), S.doc());
       if (r.errors.length) throw new Error(r.errors.map((p) => `Line ${p.line}: ${p.message}`).join(' '));
       r.doc.title = S.doc().title;
-      S.replace(r.doc, 'Text');
+      S.replace(r.doc, t('diagram.undo.text_mode'));
       return said();
     }, { description: 'Replace the boxes and links with the ones in Mermaid flowchart text; boxes with the same key keep their place.' }),   // i18n-ignore: for the assistant (English: API)
     add('update_box', 'Change a box', [BOX('box'), { name: 'text', type: 'string', maxLength: 400 }, Object.assign({}, SHAPE, { default: undefined }),

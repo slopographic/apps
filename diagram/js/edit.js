@@ -35,6 +35,12 @@
     const doc = S().doc(), x = M.nodeById(doc, id) || M.edgeById(doc, id);
     if (!x) return false;
     if (!S().isSel(id) || S().selected().length !== 1) S().select(id);
+    const nd = M.nodeById(doc, id);
+    if (nd && V().zoom() < 0.6) {   // too small to type in: zoom to 100 % on the box first
+      const c = V().toClient(nd.x + nd.w / 2, nd.y + nd.h / 2);
+      V().zoomAt(1 / V().zoom(), c.x, c.y);
+      V().reveal(nd);
+    }
     S().history.cut();
     cur = { id, orig: x.text };
     area.value = first != null ? first : x.text;
