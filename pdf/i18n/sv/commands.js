@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'pdf.cmd.edit_objects': 'Redigera sidobjekt (bilder, grafik)',
   'pdf.cmd.edit_find': 'Sök i dokumentet…',
   'pdf.cmd.edit_select_all': 'Markera alla sidor',
+  'pdf.cmd.edit_select_all_page': 'Markera allt på sidan',
   'pdf.cmd.edit_copy': 'Kopiera anteckning',
   'pdf.cmd.edit_paste': 'Klistra in anteckning',
   'pdf.cmd.edit_escape': 'Tillbaka/avmarkera',

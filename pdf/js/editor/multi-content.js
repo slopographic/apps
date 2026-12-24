@@ -22,7 +22,7 @@
   Ed.groupSize = function () { return S.selectedIds().length + C.count(); };
   function quiet(fn) { setting = true; try { return fn(); } finally { setting = false; } }
   function changed() { Ed.paint(); if (SP.app) SP.app.editorSelectionChanged(); if (window.SlopSelBar) SlopSelBar.update(); }
-  C.clear = function () { if (!C.objs.length && !C.blocks.length) return; C.objs = []; C.blocks = []; C.pid = null; changed(); };
+  C.clear = function () { flush(true); if (!C.objs.length && !C.blocks.length) return; C.objs = []; C.blocks = []; C.pid = null; changed(); };
   // another selection made the usual way lets the content go
   var select = Ed.select;
   Ed.select = function () { if (!setting && !S.groupSetting) C.clear(); return select.apply(this, arguments); };
@@ -165,7 +165,8 @@
   function preview(p) {
     var orig = {};
     S.selectedIds().forEach(function (id) { var a = S.findAnnot(id); if (a && !a.locked) orig[id] = JSON.parse(JSON.stringify(a)); });
-    return { p: p, orig: orig, gh: ghosts(p), d: [0, 0] };
+    // g: what moves is what is selected now (C.apply may run after the selection or the active page changed)
+    return { p: p, orig: orig, gh: ghosts(p), d: [0, 0], g: { pid: p.id, ids: Object.keys(orig), objs: C.objs.slice(), blocks: C.blocks.slice() } };
   }
   function show(st, d) {
     var c = S.ctx(), dv = delta(c, d, true), z = Ed.zoom;
@@ -180,6 +181,7 @@
     C.off = null;
   }
   function drag(e, p) {
+    flush(false);
     var st = preview(p), p0 = S.pagePt(e), moved = false;
     S.pageEl.setPointerCapture(e.pointerId); // touch-ok: the page view is a touch surface (view-zoom.js)
     function mv(ev) {
@@ -204,8 +206,13 @@
     var d = delta(S.ctx(), [dx, dy], false);
     show(nudge, [nudge.d[0] + d[0], nudge.d[1] + d[1]]);
     clearTimeout(nudge.t);
-    nudge.t = setTimeout(function () { var n = nudge; nudge = null; putBack(n); C.apply(n.d, n.gh); }, 500); // a run of presses: one step
+    nudge.t = setTimeout(function () { flush(false); }, 500); // a run of presses: one step
   };
+  /** Commits a run of arrow presses now: its time is up, or the group or the active page is about to change (leave: the
+   * group is let go, so the moved things are not selected again). */
+  function flush(leave) { var n = nudge; if (!n) return; nudge = null; clearTimeout(n.t); putBack(n); n.g.leave = leave; C.apply(n.d, n.gh, n.g); }
+  var activate = S.activate;
+  S.activate = function () { flush(true); return activate.apply(this, arguments); };
   var delOne = Ed.deleteSelected;
   Ed.deleteSelected = function () { if (!C.count()) return delOne.apply(this, arguments); if (!busy) C.apply(null, null); };
 
@@ -214,12 +221,13 @@
     var t0 = Date.now();
     (function tick() { var s = S.slots.get(pid); if (!s || (s.key && s.key === S.keyOf(s)) || Date.now() - t0 > 5000) done(); else requestAnimationFrame(tick); })();
   }
-  /** Moves the group by d (page points) or deletes it (d null): one undo step. gh: the ghosts, kept until the page shows. */
-  C.apply = async function (d, gh) {
-    var p = Ed.page(); if (!p || busy) { if (gh) gh.remove(); return false; }
+  /** Moves the group by d (page points) or deletes it (d null): one undo step. gh: the ghosts, kept until the page shows.
+   * g: the group as it was when the move started ({ pid, ids, objs, blocks, leave }), else the one selected now. */
+  C.apply = async function (d, gh, g) {
+    var p = g ? E.pageById(g.pid) : Ed.page(); if (!p || busy || (g && g.pid !== Ed.pid)) { if (gh) gh.remove(); return false; }
     var c = S.ctx(), dv = d ? delta(c, d, true) : null, pid = p.id, X = S.strip;
-    var ids = S.selectedIds().filter(function (id) { var a = S.findAnnot(id); return a && !SP.layers.isLocked(a); });
-    var objs = C.objs.map(function (id) { return objOf(p, id); }).filter(Boolean), blocks = C.blocks.slice();
+    var ids = (g ? g.ids : S.selectedIds()).filter(function (id) { var a = S.findAnnot(id); return a && !SP.layers.isLocked(a); });
+    var objs = (g ? g.objs : C.objs).map(function (id) { return objOf(p, id); }).filter(Boolean), blocks = (g ? g.blocks : C.blocks).slice();
     var label = U.t(d ? 'pdf.se.undo_move_n' : 'pdf.se.undo_delete_n', { n: ids.length + objs.length + blocks.length });
     var cur = p, used = [], made = [], covers = [];
     busy = true; SP.app.status(label + '…');
@@ -259,6 +267,7 @@
         left.forEach(function (x) { if (x.kind !== o.kind || x.name !== o.name) return; var e = Math.abs(x.box[0] - want[0]) + Math.abs(x.box[1] - want[1]) + Math.abs(x.box[2] - want[2]) + Math.abs(x.box[3] - want[3]); if (e < bd) { bd = e; best = x; } });
         if (best) { pick.push(best.id); left.splice(left.indexOf(best), 1); }
       });
+      if (g && g.leave) { Ed.paint(); return true; } // the group was let go while the change was made
       quiet(function () {
         C.objs = d ? pick : []; C.blocks = []; C.pid = pid;
         S.groupSet(d ? ids.concat(made.map(function (a) { return a.id; })) : []);
