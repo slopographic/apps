@@ -136,7 +136,7 @@ function cropTo(r, deletePixels = true) {
     D.layers = D.layers.map((L) => {
       const c = mkCanvas(r.w, r.h); cx(c).drawImage(L.canvas, L.x - r.x, L.y - r.y);
       let mask = L.mask;
-      if (mask) { const m = mkCanvas(r.w, r.h), g = cx(m); if (mask.def) { g.fillStyle = '#000'; g.fillRect(0, 0, r.w, r.h); g.clearRect(mask.x - r.x, mask.y - r.y, mask.canvas.width, mask.canvas.height); } g.drawImage(mask.canvas, mask.x - r.x, mask.y - r.y); mask = Object.assign({}, mask, { canvas: m, x: 0, y: 0 }); }
+      if (mask) mask = Object.assign({}, mask, { canvas: SlopMask.align(mask, r.w, r.h, r.x, r.y), x: 0, y: 0 });   // the outside keeps its default
       return Object.assign({}, L, { canvas: c, x: 0, y: 0, mask, text: L.text && Object.assign({}, L.text, { x: L.text.x - r.x, y: L.text.y - r.y }), shape: null });
     });
     D.w = r.w; D.h = r.h; D.sel = null; remapGuides((g) => ({ o: g.o, pos: g.pos - (g.o === 'v' ? r.x : r.y) }));

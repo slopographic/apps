@@ -138,6 +138,29 @@
       W.UI.editMask = false;
     }, { timeout: 30000 });
   });
+  describe('A bounded mask keeps its outside on crop and Free Transform', () => {
+    /** The Ink layer gets a 40×40 opaque mask at (100, 60); outside it the default applies (def true hides). */
+    async function bounded(def) {
+      const L = await makeDoc('#000000'), c = W.mkCanvas(40, 40), g = W.cx(c); g.fillStyle = '#000'; g.fillRect(0, 0, 40, 40);
+      W.setLayerProps(L.id, { mask: { canvas: c, x: 100, y: 60, def, enabled: true } }, 'Paint Mask');
+      expect(maskAt(W.activeLayer(), 10, 10)).toBe(def ? 0 : 255);
+    }
+    for (const def of [false, true]) {
+      it(`crop keeps the ${def ? 'hidden' : 'revealed'} outside (def ${def})`, async () => {
+        await bounded(def);
+        W.cropTo({ x: 5, y: 5, w: 250, h: 180 });
+        expect(maskAt(W.activeLayer(), 5, 5)).toBe(def ? 0 : 255);
+        expect(maskAt(W.activeLayer(), 100, 60)).toBe(255);
+      });
+      it(`Free Transform keeps the ${def ? 'hidden' : 'revealed'} outside (def ${def})`, async () => {
+        await bounded(def);
+        W.startTransform(); W.TRANSFORM.sx = 0.5; W.TRANSFORM.sy = 0.5; W.commitTransform();
+        expect(W.Hist.states[W.Hist.idx].label).toBe('Free Transform');
+        expect(maskAt(W.activeLayer(), 100, 70)).toBe(def ? 0 : 255);
+        expect(maskAt(W.activeLayer(), 140, 90)).toBe(255);
+      });
+    }
+  });
   describe('Menu bar submenus', () => {
     it('a menu-bar submenu opens beside its row, to the right of the menu, and Escape closes it first', async () => {
       await makeDoc();

@@ -72,9 +72,9 @@ function commitTransform(label) {
     let mask = L.mask;
     if (mask && !part.rest) {
       const mc = mkCanvas(s.w, s.h), mg = cx(mc);
-      if (mask.def) { mg.fillStyle = '#000'; mg.fillRect(0, 0, s.w, s.h); }
+      if (!mask.def) { mg.fillStyle = '#000'; mg.fillRect(0, 0, s.w, s.h); }   // def false reveals outside the mask (SlopMask)
       mg.setTransform(new DOMMatrix([1, 0, 0, 1, -s.x, -s.y]).multiply(m));
-      if (mask.def) { mg.globalCompositeOperation = 'destination-out'; mg.fillRect(mask.x, mask.y, mask.canvas.width, mask.canvas.height); mg.globalCompositeOperation = 'source-over'; }
+      if (!mask.def) { mg.globalCompositeOperation = 'destination-out'; mg.fillRect(mask.x, mask.y, mask.canvas.width, mask.canvas.height); mg.globalCompositeOperation = 'source-over'; }
       mg.drawImage(mask.canvas, mask.x, mask.y);
       mask = Object.assign({}, mask, { canvas: mc, x: s.x, y: s.y });
     }
