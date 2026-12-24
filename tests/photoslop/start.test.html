@@ -68,7 +68,7 @@
       try { W.mkCanvas(20000, 20000); } catch (e) { err = e; }
       expect(!!err).toBe(true);
       expect(err.code).toBe('too_large');
-      expect(err.message).toBe('This picture is too large for this browser: 20000 × 20000 px');
+      expect(err.message).toBe('This picture is too large for this browser: 20,000 × 20,000 px'); // numbers in the reader's format
       expect(W.fitCanvasArea(100, 50)).toEqual({ w: 100, h: 50 });
     }, { timeout: 40000 });
 
