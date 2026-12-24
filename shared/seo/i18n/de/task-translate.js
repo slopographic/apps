@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.task.translate.translate-subtitles.faq.3.1': 'Ja. Tragen Sie jeden Namen in einer eigenen Zeile im Glossar ein, dann bleibt er in jedem Block so geschrieben, wie er ist.',
   'seo.task.translate.translate-text-offline.crumb': 'Offline übersetzen',
   'seo.task.translate.translate-text-offline.title': 'Text offline und privat übersetzen, direkt im Browser',
-  'seo.task.translate.translate-text-offline.description': 'Übersetzen Sie Briefe, Notizen und Dokumente auf Ihrem Gerät, ohne Konto und ohne Upload. Sobald das Sprachpaket oder das Modell da ist, funktioniert es offline.',
+  'seo.task.translate.translate-text-offline.description': 'Übersetzen Sie Briefe, Notizen und Dokumente auf Ihrem Gerät, ohne Konto und ohne Upload. Sobald Sprachpaket oder Modell da sind, funktioniert es offline.',
   'seo.task.translate.translate-text-offline.h1': 'Text übersetzen, ohne ihn irgendwohin zu senden',
   'seo.task.translate.translate-text-offline.lead': 'Die meisten Übersetzungsseiten schicken, was Sie einfügen, an einen Server. Slop Translate nutzt den eigenen Übersetzer des Browsers oder ein KI-Modell, das einmal auf Ihr Gerät geladen wird, daher verlässt der Text Ihren Computer nie.',
   'seo.task.translate.translate-text-offline.cta': 'Einen Text übersetzen',

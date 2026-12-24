@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.nodes.title': 'Slopnodes: آلة حاسبة بالعقد', 'seo.reg.nodes.tagline': 'آلة حاسبة بالعقد: معادلات مسمّاة مربوطة ببعضها وتتحدث فوراً. لا يُرفع أي شيء.', 'seo.mq.nodes': 'آلة حاسبة بالعقد',
   'seo.reg.serials.title': 'عدّاد الأرقام التسلسلية: عدّ الأرقام الفريدة من الصور', 'seo.reg.serials.tagline': 'عدّ الأرقام التسلسلية الفريدة في دفعة من الصور. لا يُرفع أي شيء.', 'seo.mq.serials': 'عدّاد الأرقام التسلسلية',
   'seo.reg.transcribe.title': 'من الصوت إلى نص', 'seo.reg.transcribe.tagline': 'من الصوت أو MP3 أو الفيديو إلى نص، على جهازك. لا يُرفع أي شيء.', 'seo.mq.transcribe': 'من الصوت إلى نص',
+  'seo.reg.translate.title': 'مترجم خاص للنصوص والترجمات', 'seo.reg.translate.tagline': 'ترجم النصوص والترجمات على جهازك. لا يُرفع أي شيء.', 'seo.mq.translate': 'مترجم خاص للنصوص والترجمات',
   'seo.reg.recorder.title': 'مسجّل الشاشة', 'seo.reg.recorder.tagline': 'سجّل شاشتك أو كاميرتك أو ميكروفونك. لا يُرفع أي شيء.', 'seo.mq.recorder': 'مسجّل الشاشة',
   'seo.reg.signature.title': 'منشئ توقيع البريد الإلكتروني', 'seo.reg.signature.tagline': 'توقيع بريد لـ Gmail أو Outlook أو Apple Mail. لا يُرفع أي شيء.', 'seo.mq.signature': 'منشئ توقيع البريد الإلكتروني',
   'seo.reg.qr.title': 'مولّد رموز QR', 'seo.reg.qr.tagline': 'رموز QR للروابط وWi-Fi وجهات الاتصال وغيرها. لا يُرفع أي شيء.', 'seo.mq.qr': 'مولّد رموز QR',

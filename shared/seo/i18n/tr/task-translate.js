@@ -2,7 +2,7 @@
 window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.task.translate.translate-subtitles.crumb': 'Altyazı çevir',
   'seo.task.translate.translate-subtitles.title': 'SRT ve VTT altyazılarını her zamanı koruyarak tarayıcınızda çevirin',
-  'seo.task.translate.translate-subtitles.description': 'Bir SRT ya da WebVTT altyazı dosyasını tarayıcınızda çevirin: sayılar, zamanlar ve etiketler olduğu gibi kalır, yalnızca sözcükler değişir. Hiçbir şey yüklenmez.',
+  'seo.task.translate.translate-subtitles.description': 'SRT ya da WebVTT altyazı dosyasını tarayıcınızda çevirin: sayılar, zamanlar ve etiketler olduğu gibi kalır, yalnızca sözcükler değişir. Hiçbir şey yüklenmez.',
   'seo.task.translate.translate-subtitles.h1': 'Altyazıları çevirin ve zamanlarını koruyun',
   'seo.task.translate.translate-subtitles.lead': 'Bir altyazı dosyası çoğunlukla yerinden oynamaması gereken sayılardan ve zamanlardan oluşur. Slop Translate satırları okur, yalnızca sözcüklerini kendi cihazınızda çevirir ve aynı dosyayı yeni dilde yazar.',
   'seo.task.translate.translate-subtitles.cta': 'Bir altyazı dosyası çevir',
@@ -38,7 +38,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.task.translate.translate-text-offline.faq.2.1': 'Yalnızca sayfa açık olduğu sürece sayfada. Diller, sözlük ve görünüm bu tarayıcıda hatırlanır; metinler, siz indirmediğiniz sürece saklanmaz.',
   'seo.task.translate.translate-markdown.crumb': 'Markdown çevir',
   'seo.task.translate.translate-markdown.title': 'Bir Markdown dosyasını çevirin ve biçimini ile kodunu koruyun',
-  'seo.task.translate.translate-markdown.description': 'Markdown’ı tarayıcınızda çevirin: başlıklar, listeler, bağlantılar, satır içi kod ve kod blokları olduğu gibi kalır, yalnızca sözcükler değişir. Hiçbir şey yüklenmez.',
+  'seo.task.translate.translate-markdown.description': 'Markdown’ı tarayıcınızda çevirin: başlıklar, listeler, bağlantılar, satır içi kod ve kod blokları korunur, yalnızca sözcükler değişir. Hiçbir şey yüklenmez.',
   'seo.task.translate.translate-markdown.h1': 'Markdown’ı bozmadan çevirin',
   'seo.task.translate.translate-markdown.lead': 'README dosyaları, sürüm notları ve belgeler sözcükleri kod, bağlantı ve biçimlendirmeyle karıştırır. Slop Translate satır satır çevirir; kod bloklarına, satır içi koda, bağlantılara ve işaretçilere dokunmaz.',
   'seo.task.translate.translate-markdown.cta': 'Bir Markdown dosyası çevir',

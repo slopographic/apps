@@ -2,7 +2,7 @@
 window.SlopI18n && window.SlopI18n.add('es', {
   'seo.task.translate.translate-subtitles.crumb': 'Traducir subtítulos',
   'seo.task.translate.translate-subtitles.title': 'Traduzca subtítulos SRT y VTT conservando cada tiempo, en su navegador',
-  'seo.task.translate.translate-subtitles.description': 'Traduzca un archivo de subtítulos SRT o WebVTT en su navegador: los números, los tiempos y las etiquetas se mantienen, y solo cambian las palabras. No se sube nada.',
+  'seo.task.translate.translate-subtitles.description': 'Traduzca un archivo de subtítulos SRT o WebVTT en su navegador: números, tiempos y etiquetas se mantienen, y solo cambian las palabras. No se sube nada.',
   'seo.task.translate.translate-subtitles.h1': 'Traducir subtítulos y conservar sus tiempos',
   'seo.task.translate.translate-subtitles.lead': 'Un archivo de subtítulos está hecho sobre todo de números y tiempos que no deben moverse. Slop Translate lee las réplicas, traduce solo sus palabras en su propio dispositivo y guarda el mismo archivo en el nuevo idioma.',
   'seo.task.translate.translate-subtitles.cta': 'Traducir un archivo de subtítulos',
@@ -38,7 +38,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.task.translate.translate-text-offline.faq.2.1': 'Solo en la página, mientras está abierta. Los idiomas, el glosario y la vista se recuerdan en este navegador; los textos no se guardan salvo que los descargue.',
   'seo.task.translate.translate-markdown.crumb': 'Traducir Markdown',
   'seo.task.translate.translate-markdown.title': 'Traduzca un archivo Markdown y conserve el formato y el código',
-  'seo.task.translate.translate-markdown.description': 'Traduzca Markdown en su navegador: los títulos, las listas, los enlaces, el código en línea y los bloques de código se mantienen, y solo cambian las palabras. No se sube nada.',
+  'seo.task.translate.translate-markdown.description': 'Traduzca Markdown en su navegador: títulos, listas, enlaces, código en línea y bloques de código se mantienen; solo cambian las palabras. No se sube nada.',
   'seo.task.translate.translate-markdown.h1': 'Traducir Markdown sin estropearlo',
   'seo.task.translate.translate-markdown.lead': 'Los archivos README, las notas de versión y la documentación mezclan palabras con código, enlaces y formato. Slop Translate traduce línea a línea y deja en paz los bloques de código, el código en línea, los enlaces y los marcadores.',
   'seo.task.translate.translate-markdown.cta': 'Traducir un archivo Markdown',

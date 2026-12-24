@@ -2,7 +2,7 @@
 window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.task.translate.translate-subtitles.crumb': 'ترجمة الترجمات',
   'seo.task.translate.translate-subtitles.title': 'ترجمة ترجمات SRT وVTT مع الحفاظ على كل التوقيتات، داخل المتصفح',
-  'seo.task.translate.translate-subtitles.description': 'ترجم ملف ترجمات SRT أو WebVTT داخل متصفحك: تبقى الأرقام والتوقيتات والوسوم كما هي، وتتغير الكلمات فقط. لا يُرفع أي شيء.',
+  'seo.task.translate.translate-subtitles.description': 'ترجم ملف ترجمات SRT أو WebVTT داخل متصفحك: تبقى الأرقام والتوقيتات والوسوم كما هي، وتتغير الكلمات فقط. لا يُرفع أي ملف إلى أي خادم.',
   'seo.task.translate.translate-subtitles.h1': 'ترجمة الترجمات والحفاظ على توقيتها',
   'seo.task.translate.translate-subtitles.lead': 'ملف الترجمات يتكون في معظمه من أرقام وتوقيتات يجب ألا تتحرك. يقرأ Slop Translate المقاطع، ويترجم كلماتها فقط على جهازك، ويكتب الملف نفسه باللغة الجديدة.',
   'seo.task.translate.translate-subtitles.cta': 'ترجمة ملف ترجمات',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.task.translate.translate-subtitles.faq.3.1': 'نعم. أضف كل اسم في سطر مستقل إلى المسرد، فيبقى مكتوبًا كما هو في كل مقطع.',
   'seo.task.translate.translate-text-offline.crumb': 'ترجمة دون اتصال',
   'seo.task.translate.translate-text-offline.title': 'ترجمة النص دون اتصال وبخصوصية، مباشرة في المتصفح',
-  'seo.task.translate.translate-text-offline.description': 'ترجم الرسائل والملاحظات والمستندات على جهازك، دون حساب ودون رفع. بعد تثبيت حزمة اللغة أو النموذج، يعمل دون اتصال.',
+  'seo.task.translate.translate-text-offline.description': 'ترجم الرسائل والملاحظات والمستندات على جهازك، دون حساب ودون رفع أي ملف. بعد تثبيت حزمة اللغة أو النموذج، يعمل دون اتصال بالإنترنت.',
   'seo.task.translate.translate-text-offline.h1': 'ترجمة النص دون إرساله إلى أي مكان',
   'seo.task.translate.translate-text-offline.lead': 'معظم مواقع الترجمة ترسل ما تلصقه إلى خادم. يستخدم Slop Translate مترجم المتصفح نفسه، أو نموذج ذكاء اصطناعي يُنزَّل مرة واحدة إلى جهازك، فلا يغادر النص حاسوبك أبدًا.',
   'seo.task.translate.translate-text-offline.cta': 'ترجمة نص',

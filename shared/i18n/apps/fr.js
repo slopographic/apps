@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.reg.nodes.title': 'Slopnodes : calculatrice à nœuds', 'seo.reg.nodes.tagline': 'Une calculatrice à nœuds : des formules nommées, reliées, qui se mettent à jour en direct. Rien n’est envoyé.', 'seo.mq.nodes': 'Slopnodes',
   'seo.reg.serials.title': 'Compteur de séries : compter les numéros uniques sur photos', 'seo.reg.serials.tagline': 'Comptez les numéros de série uniques d’un lot de photos. Rien n’est envoyé.', 'seo.mq.serials': 'Compteur de séries',
   'seo.reg.transcribe.title': 'Voix et audio en texte', 'seo.reg.transcribe.tagline': 'Voix, MP3 ou vidéo en texte, sur votre appareil. Rien n’est envoyé.', 'seo.mq.transcribe': 'Voix et audio en texte',
+  'seo.reg.translate.title': 'Traducteur privé de texte et de sous-titres', 'seo.reg.translate.tagline': 'Traduisez texte et sous-titres sur votre appareil. Rien n’est envoyé.', 'seo.mq.translate': 'Traducteur privé de texte et de sous-titres',
   'seo.reg.recorder.title': 'Enregistreur d’écran', 'seo.reg.recorder.tagline': 'Enregistrez votre écran, votre webcam ou votre micro. Rien n’est envoyé.', 'seo.mq.recorder': 'Enregistreur d’écran',
   'seo.reg.signature.title': 'Générateur de signature e-mail', 'seo.reg.signature.tagline': 'Une signature d’e-mail pour Gmail, Outlook ou Apple Mail. Rien n’est envoyé.', 'seo.mq.signature': 'Générateur de signature e-mail',
   'seo.reg.qr.title': 'Générateur de QR code', 'seo.reg.qr.tagline': 'Codes QR pour liens, Wi-Fi, contacts et plus. Rien n’est envoyé.', 'seo.mq.qr': 'Générateur de QR code',

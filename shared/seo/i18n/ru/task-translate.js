@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.task.translate.translate-subtitles.faq.3.1': 'Да. Добавьте каждое имя отдельной строкой в глоссарий, и оно останется написанным так же во всех репликах.',
   'seo.task.translate.translate-text-offline.crumb': 'Перевод без интернета',
   'seo.task.translate.translate-text-offline.title': 'Перевод текста без интернета и приватно, прямо в браузере',
-  'seo.task.translate.translate-text-offline.description': 'Переводите письма, заметки и документы на своём устройстве, без аккаунта и без загрузки. Когда языковой пакет или модель установлены, всё работает без интернета.',
+  'seo.task.translate.translate-text-offline.description': 'Переводите письма, заметки и документы на устройстве, без аккаунта и без загрузки. Когда языковой пакет или модель установлены, всё работает без интернета.',
   'seo.task.translate.translate-text-offline.h1': 'Перевод текста без отправки его куда-либо',
   'seo.task.translate.translate-text-offline.lead': 'Большинство сайтов для перевода отправляют вставленный текст на сервер. Slop Translate использует собственный переводчик браузера или модель ИИ, которая загружается один раз на устройство, поэтому текст никогда не покидает ваш компьютер.',
   'seo.task.translate.translate-text-offline.cta': 'Перевести текст',

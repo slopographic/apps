@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.task.translate.translate-subtitles.faq.3.1': 'Sì. Aggiungi ogni nome su una riga a parte nel Glossario, e resterà scritto così in ogni battuta.',
   'seo.task.translate.translate-text-offline.crumb': 'Traduci offline',
   'seo.task.translate.translate-text-offline.title': 'Traduci un testo offline e in privato, direttamente nel browser',
-  'seo.task.translate.translate-text-offline.description': 'Traduci lettere, note e documenti sul tuo dispositivo, senza account e senza caricamenti. Una volta presenti il pacchetto linguistico o il modello, funziona offline.',
+  'seo.task.translate.translate-text-offline.description': 'Traduci lettere, note e documenti sul tuo dispositivo, senza account né caricamenti. Con il pacchetto linguistico o il modello installato, funziona offline.',
   'seo.task.translate.translate-text-offline.h1': 'Traduci un testo senza inviarlo da nessuna parte',
   'seo.task.translate.translate-text-offline.lead': 'La maggior parte dei siti di traduzione invia a un server quello che incolli. Slop Translate usa il traduttore del browser, o un modello IA scaricato una volta sul tuo dispositivo, quindi il testo non lascia mai il computer.',
   'seo.task.translate.translate-text-offline.cta': 'Traduci un testo',

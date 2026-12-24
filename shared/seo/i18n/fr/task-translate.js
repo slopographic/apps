@@ -1,8 +1,8 @@
 /* SEO copy, français : task-translate. Traduit de shared/seo/i18n/en/task-translate.js. Lu par tools/seo (shared/seo/i18n.mjs), jamais par une page. Règles : shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.translate.translate-subtitles.crumb': 'Traduire des sous-titres',
-  'seo.task.translate.translate-subtitles.title': 'Traduire des sous-titres SRT et VTT en gardant chaque temps, dans votre navigateur',
-  'seo.task.translate.translate-subtitles.description': 'Traduisez un fichier de sous-titres SRT ou WebVTT dans votre navigateur : les numéros, les temps et les balises restent en place, seuls les mots changent. Rien n’est envoyé.',
+  'seo.task.translate.translate-subtitles.title': 'Traduire des sous-titres SRT et VTT, temps conservés, dans le navigateur',
+  'seo.task.translate.translate-subtitles.description': 'Traduisez un fichier de sous-titres SRT ou WebVTT dans le navigateur : numéros, temps et balises restent en place, seuls les mots changent. Rien n’est envoyé.',
   'seo.task.translate.translate-subtitles.h1': 'Traduire des sous-titres et garder leurs temps',
   'seo.task.translate.translate-subtitles.lead': 'Un fichier de sous-titres est surtout fait de numéros et de temps qui ne doivent pas bouger. Slop Translate lit les répliques, traduit seulement leurs mots sur votre appareil et réécrit le même fichier dans la nouvelle langue.',
   'seo.task.translate.translate-subtitles.cta': 'Traduire un fichier de sous-titres',
@@ -21,7 +21,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.translate.translate-subtitles.faq.3.1': 'Oui. Ajoutez chaque nom sur sa propre ligne dans le Glossaire, et il reste écrit ainsi dans chaque réplique.',
   'seo.task.translate.translate-text-offline.crumb': 'Traduire hors ligne',
   'seo.task.translate.translate-text-offline.title': 'Traduire un texte hors ligne et en privé, directement dans votre navigateur',
-  'seo.task.translate.translate-text-offline.description': 'Traduisez lettres, notes et documents sur votre appareil, sans compte et sans envoi. Une fois le pack de langue ou le modèle installé, cela fonctionne hors ligne.',
+  'seo.task.translate.translate-text-offline.description': 'Traduisez lettres, notes et documents sur votre appareil, sans compte ni envoi. Une fois le pack de langue ou le modèle installé, cela fonctionne hors ligne.',
   'seo.task.translate.translate-text-offline.h1': 'Traduire un texte sans l’envoyer ailleurs',
   'seo.task.translate.translate-text-offline.lead': 'La plupart des sites de traduction envoient ce que vous collez vers un serveur. Slop Translate utilise le traducteur propre au navigateur, ou un modèle d’IA téléchargé une fois sur votre appareil, si bien que le texte ne quitte jamais votre ordinateur.',
   'seo.task.translate.translate-text-offline.cta': 'Traduire un texte',
@@ -38,7 +38,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.task.translate.translate-text-offline.faq.2.1': 'Seulement dans la page, tant qu’elle est ouverte. Les langues, le glossaire et l’affichage sont mémorisés dans ce navigateur ; les textes ne sont pas gardés, sauf si vous les téléchargez.',
   'seo.task.translate.translate-markdown.crumb': 'Traduire du Markdown',
   'seo.task.translate.translate-markdown.title': 'Traduire un fichier Markdown en gardant sa mise en forme et son code',
-  'seo.task.translate.translate-markdown.description': 'Traduisez du Markdown dans votre navigateur : titres, listes, liens, code en ligne et blocs de code restent tels quels, seuls les mots changent. Rien n’est envoyé.',
+  'seo.task.translate.translate-markdown.description': 'Traduisez du Markdown dans le navigateur : titres, listes, liens, code en ligne et blocs de code restent intacts, seuls les mots changent. Rien n’est envoyé.',
   'seo.task.translate.translate-markdown.h1': 'Traduire du Markdown sans le casser',
   'seo.task.translate.translate-markdown.lead': 'Les fichiers README, les notes de version et la documentation mêlent des mots, du code, des liens et une mise en forme. Slop Translate traduit ligne par ligne et laisse les blocs de code, le code en ligne, les liens et les marqueurs intacts.',
   'seo.task.translate.translate-markdown.cta': 'Traduire un fichier Markdown',

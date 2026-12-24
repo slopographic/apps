@@ -42,6 +42,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.nodes.title': 'Slopnodes: calculadora de nós', 'seo.reg.nodes.tagline': 'Uma calculadora de nós: fórmulas com nome, ligadas entre si, que se atualizam ao vivo. Nada é enviado.', 'seo.mq.nodes': 'calculadora de nós',
   'seo.reg.serials.title': 'Contador de séries: conte séries únicas em fotos', 'seo.reg.serials.tagline': 'Conte números de série únicos em um lote de fotos. Nada é enviado.', 'seo.mq.serials': 'Contador de séries',
   'seo.reg.transcribe.title': 'Voz e áudio em texto', 'seo.reg.transcribe.tagline': 'Voz, MP3 ou vídeo em texto, no seu dispositivo. Nada é enviado.', 'seo.mq.transcribe': 'Voz e áudio em texto',
+  'seo.reg.translate.title': 'Tradutor privado de texto e legendas', 'seo.reg.translate.tagline': 'Traduza texto e legendas no seu dispositivo. Nada é enviado.', 'seo.mq.translate': 'Tradutor privado de texto e legendas',
   'seo.reg.recorder.title': 'Gravador de tela', 'seo.reg.recorder.tagline': 'Grave a sua tela, webcam ou microfone. Nada é enviado.', 'seo.mq.recorder': 'Gravador de tela',
   'seo.reg.signature.title': 'Gerador de assinatura de e-mail', 'seo.reg.signature.tagline': 'Uma assinatura de e-mail para Gmail, Outlook ou Apple Mail. Nada é enviado.', 'seo.mq.signature': 'Gerador de assinatura de e-mail',
   'seo.reg.qr.title': 'Gerador de QR code', 'seo.reg.qr.tagline': 'QR codes para links, Wi-Fi, contatos e mais. Nada é enviado.', 'seo.mq.qr': 'Gerador de QR code',
