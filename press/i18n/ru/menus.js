@@ -16,6 +16,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'press.menu.composer': 'Компоновщик',
   'press.menu.arrange': 'Порядок',
   'press.menu.fitting': 'Вписывание',
+  'press.menu.align': 'Выровнять',
+  'press.menu.distribute': 'Распределить',
   'press.menu.text_wrap': 'Обтекание текстом',
   'press.menu.theme': 'Тема',
   'press.menu.hub_unavailable': 'Slop Hub недоступен',

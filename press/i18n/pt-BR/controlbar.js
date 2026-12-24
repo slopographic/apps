@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'press.ctl.fit.center_tip': 'Centralizar o conteúdo',
   'press.ctl.fit.stretch': 'Esticar',
   'press.ctl.fit.stretch_tip': 'Ajustar o conteúdo ao quadro',
+  'press.ctl.group': 'Agrupar',
   'press.ctl.wrap': 'Quebra',
   'press.ctl.wrap.none_tip': 'Sem quebra de texto',
   'press.ctl.wrap.box_tip': 'Quebrar em torno da caixa delimitadora',

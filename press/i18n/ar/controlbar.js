@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'press.ctl.fit.center_tip': 'توسيط المحتوى',
   'press.ctl.fit.stretch': 'تمديد',
   'press.ctl.fit.stretch_tip': 'ملاءمة المحتوى للإطار',
+  'press.ctl.group': 'تجميع',
   'press.ctl.wrap': 'التفاف',
   'press.ctl.wrap.none_tip': 'بلا التفاف للنص',
   'press.ctl.wrap.box_tip': 'التفاف حول الإطار المحيط',

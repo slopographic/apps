@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'docs.ol.last': 'Deze sectie staat al onderaan op dit niveau',
   'docs.ol.lowest': 'Kop 3 is het laagste niveau in het overzicht',
   'docs.ol.top': 'Kop 1 is al het hoogste niveau',
+  'docs.ol.new_section': 'Nieuwe sectie',
   'docs.ol.rename_title': 'Sectie hernoemen',
   'docs.ol.rename_label': 'Kop',
   'docs.ol.delete': 'Sectie verwijderen',

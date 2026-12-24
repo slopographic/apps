@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'press.ctl.fit.center_tip': '内容居中',
   'press.ctl.fit.stretch': '拉伸',
   'press.ctl.fit.stretch_tip': '将内容适应框架',
+  'press.ctl.group': '组合',
   'press.ctl.wrap': '绕排',
   'press.ctl.wrap.none_tip': '无文本绕排',
   'press.ctl.wrap.box_tip': '沿边界框绕排',

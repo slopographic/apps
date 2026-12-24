@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'docs.ol.last': 'Esta seção já é a última do seu nível',
   'docs.ol.lowest': 'O Título 3 é o nível mais baixo da estrutura',
   'docs.ol.top': 'O Título 1 já é o nível mais alto',
+  'docs.ol.new_section': 'Nova seção',
   'docs.ol.rename_title': 'Renomear seção',
   'docs.ol.rename_label': 'Título',
   'docs.ol.delete': 'Excluir seção',

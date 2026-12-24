@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'docs.ol.last': "هذا القسم هو الأخير في مستواه بالفعل",
   'docs.ol.lowest': "عنوان 3 هو أدنى مستوى في المخطط",
   'docs.ol.top': "عنوان 1 هو المستوى الأعلى بالفعل",
+  'docs.ol.new_section': 'قسم جديد',
   'docs.ol.rename_title': "إعادة تسمية القسم",
   'docs.ol.rename_label': "العنوان",
   'docs.ol.delete': "حذف القسم",

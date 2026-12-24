@@ -1,5 +1,6 @@
 /* Slop Press, français : la barre supérieure, le canevas et les règles (index.html), et les messages de l’application. Mêmes clés que press/i18n/en/app.js. Termes : shared/i18n/glossary-fr.md. */
 window.SlopI18n && window.SlopI18n.add('fr', {
+  'press.app.distribute_three': 'Sélectionnez au moins trois cadres pour les répartir',
   'press.app.main_menu': 'Menu principal',
   'press.app.toggle_panels': 'Afficher ou masquer les panneaux',
   'press.app.control_bar': 'Barre de contrôle',

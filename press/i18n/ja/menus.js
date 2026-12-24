@@ -15,6 +15,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'press.menu.composer': 'コンポーザー',
   'press.menu.arrange': '重ね順',
   'press.menu.fitting': '合わせ方',
+  'press.menu.align': '配置',
+  'press.menu.distribute': '整列間隔',
   'press.menu.text_wrap': 'テキストの回り込み',
   'press.menu.theme': 'テーマ',
   'press.menu.hub_unavailable': 'Slop Hub は利用できません',

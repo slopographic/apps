@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'docs.ol.last': 'このセクションは、このレベルですでに末尾です',
   'docs.ol.lowest': '見出し 3 はアウトラインの最下位レベルです',
   'docs.ol.top': '見出し 1 はすでに最上位レベルです',
+  'docs.ol.new_section': '新しいセクション',
   'docs.ol.rename_title': 'セクション名の変更',
   'docs.ol.rename_label': '見出し',
   'docs.ol.delete': 'セクションを削除',

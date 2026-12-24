@@ -16,6 +16,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'press.menu.composer': '排版器',
   'press.menu.arrange': '排列',
   'press.menu.fitting': '适应',
+  'press.menu.align': '对齐',
+  'press.menu.distribute': '分布',
   'press.menu.text_wrap': '文本绕排',
   'press.menu.theme': '主题',
   'press.menu.hub_unavailable': 'Slop Hub 不可用',
