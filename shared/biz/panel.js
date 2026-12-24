@@ -94,16 +94,23 @@
     rp.footer(foot);
     for (const h of homes) if (h && !h.childElementCount) h.hidden = true;   // the bar the buttons came from, now empty
     const redraw = () => { const v = NS.views && NS.views[o.listView || 'list'], fn = v && (v.refresh || v.render); if (fn) fn.call(v); };
-    let was = null, timer = 0;
+    let was = null, hash = null, timer = 0;
     function sync() {
-      const v = app.dataset.view, on = v === o.view;
+      const v = app.dataset.view, on = v === o.view, h = location.hash;
       wrap.classList.toggle('biz-lr-on', on || v === (o.listView || 'list'));
       wrap.classList.toggle('biz-lr-rec', on);
       document.body.classList.toggle('biz-lr-open', on);
-      if (on && was !== v) { redraw(); if (rp.frame.isPhone()) rp.frame.openSheet(); }
+      // every record opened (not only the first after the list): a phone's sheet closed on the last one opens again
+      if (on && (was !== v || hash !== h)) { redraw(); if (rp.frame.isPhone()) rp.frame.openSheet(); }
       if (!on && was === o.view) rp.frame.closeSheet();
-      was = v;
+      was = v; hash = h;
     }
+    // a tap on the row already open changes no hash (so no route): its closed sheet opens again
+    list.addEventListener('click', (e) => {
+      if (!wrap.classList.contains('biz-lr-rec') || !rp.frame.isPhone() || !e.target.closest('.sl-row')) return;
+      const h = location.hash;
+      setTimeout(() => { if (location.hash === h && wrap.classList.contains('biz-lr-rec')) rp.frame.openSheet(); }, 0);
+    });
     new g.MutationObserver(sync).observe(app, { attributes: true, attributeFilter: ['data-view'] });
     sync();
     // the list beside an open record follows every change (a record saved, voided or paid)

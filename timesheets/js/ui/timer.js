@@ -46,7 +46,8 @@
     mem = null;
     write(null);
     paint();
-    NS.app.go('new');
+    // the Log time form already open: no hashchange would run, so it reads the measured time now
+    if (location.hash === '#new') NS.views.edit.show(null, {}); else NS.app.go('new');
   }
 
   function mount() {
