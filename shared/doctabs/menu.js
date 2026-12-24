@@ -20,7 +20,7 @@
       { label: tr('ui.tabs.m_rename', 'Rename'), key: 'F2', act: () => api.rename(doc) },
       drive ? { label: tr('ui.tabs.m_save', 'Save to Slop Drive'), act: () => { api.activate(doc); return api.saveToDrive(doc); } } : null,
       '-',
-      { label: tr('menu.close', 'Close'), key: 'Ctrl+W', act: () => api.close(doc) },
+      { label: tr('menu.close', 'Close'), key: NS.keyOf ? NS.keyOf('W') : 'Alt+W', act: () => api.close(doc) },
       { label: tr('ui.tabs.m_close_others', 'Close other tabs'), disabled: !others.length, act: () => closeEach(api, others) },
       { label: tr('ui.tabs.m_close_right', 'Close tabs to the right'), disabled: !right.length, act: () => closeEach(api, right) },
     ];

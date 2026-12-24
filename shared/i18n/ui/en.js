@@ -212,6 +212,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.tabs.new_tip': 'New document (Ctrl+T)',
   'ui.tabs.all': 'All open documents',
   'ui.tabs.close_tip': 'Close (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'New document ({key})',
+  'ui.tabs.close_tip_key': 'Close ({key})',
   'ui.tabs.orig_name': 'Original name: {name}',
   'ui.tabs.unsaved': 'unsaved changes',
   'ui.tabs.doc_name': 'Document name',

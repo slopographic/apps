@@ -1,13 +1,15 @@
 # shared/doctabs: the document tab strip
 
 One tab strip for every document app: open documents as tabs, a + for a blank one, close with an unsaved-changes check,
-drag to reorder, middle-click to close, Ctrl+Tab / Ctrl+Shift+Tab to switch, Ctrl+W to close, Ctrl+T for a blank document,
-an overflow menu when the strip is full. The open tabs and their content survive a reload (per app, in this browser), and
+drag to reorder, middle-click to close, Alt+PageDown / Alt+PageUp to switch, Alt+W to close, Alt+T for a blank document,
+an overflow menu when the strip is full. A browser keeps Ctrl+Tab, Ctrl+W and Ctrl+T (Cmd on a Mac) for its own tabs, so
+the strip shows the Alt keys in a browser tab and the Ctrl ones in an installed app (`SlopDocTabs.keyOf('W')`); both sets
+work wherever the browser lets them through. The open tabs and their content survive a reload (per app, in this browser), and
 any tab can be saved to or opened from Slop Drive. Classic scripts, no network, no build step.
 
 ## Files
 
-- `tabs.js`: `SlopDocTabs.mount(hostEl, adapter, opts)`. The strip, the keys, the overflow menu (a `SlopUI.menu` under the ⋯ button, so the page needs `shared/slopui.js`). While a modal SlopUI dialog is open the strip's shortcuts (Ctrl+W, Ctrl+T, Ctrl+Tab) wait; a second Close of a tab that is asking gets the same answer.
+- `tabs.js`: `SlopDocTabs.mount(hostEl, adapter, opts)`. The strip, the keys, the overflow menu (a `SlopUI.menu` under the ⋯ button, so the page needs `shared/slopui.js`). While a modal SlopUI dialog is open the strip's shortcuts (Alt+W, Alt+T, Alt+PageDown, and their Ctrl twins) wait; a second Close of a tab that is asking gets the same answer.
 - `drive.js`: `SlopDocTabs.drive`. Save to Slop Drive and Open from Slop Drive (through `window.SlopHub`).
 - `session.js`: `SlopDocTabs.session(appId, api, opts)`. Remembers the tabs across reloads.
 - `menu.js`: `SlopDocTabs.menu`. A tab's own menu: right-click, the Menu key or Shift+F10, or a long press on a touch screen.
@@ -23,7 +25,7 @@ Each document is a plain object owned by the app. The strip keeps it in its tab 
 
 ```js
 const adapter = {
-  newDoc(),                  // -> a new blank doc (Ctrl+T, the + button, and when the last tab closes)
+  newDoc(),                  // -> a new blank doc (Alt+T, the + button, and when the last tab closes)
   serialize(doc),            // -> JSON-safe object: everything needed to rebuild the doc (see below)
   restore(state),            // state (the serialize output) -> doc. Throw if the state is bad.
   title(doc),               // -> the tab title and the file name stem

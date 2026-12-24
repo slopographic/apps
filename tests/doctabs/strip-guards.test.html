@@ -55,6 +55,32 @@
     const dialogs = () => [...document.querySelectorAll('.sui-back:not(.sui-out) .sui-dlg')];
     const closeDialogs = async () => { document.querySelectorAll('.sui-back:not(.sui-out) .sui-x').forEach((b) => b.click()); await waitFor(() => !dialogs().length); };
 
+    describe('the strip keys a browser tab lets through', () => {
+      beforeEach(() => { APP = 'keys-' + Math.random().toString(36).slice(2, 8); });
+      afterEach(() => { if (api) api.destroy(); api = null; });
+      const tick = () => sleep(0);
+      it('in a browser tab the strip says and takes Alt+W, Alt+T and Alt+PageDown/PageUp (the browser keeps Ctrl+W, Ctrl+T, Ctrl+Tab)', async () => {
+        strip(); api.openDoc(doc('A')); api.openDoc(doc('B'));
+        const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+        expect(host.querySelector('.sl-doctabs-new').title).toBe('New document (' + (mac ? '⌥T' : 'Alt+T') + ')');
+        expect(host.querySelector('.sl-doctab.active .sl-doctab-x').title).toBe('Close (' + (mac ? '⌥W' : 'Alt+W') + ')');
+        expect(SlopDocTabs.keyOf('W')).toBe('Alt+W');
+        press('PageUp', { altKey: true });
+        expect(api.current().title).toBe('A');
+        press('PageDown', { altKey: true });
+        expect(api.current().title).toBe('B');
+        press('†', { altKey: true, code: 'KeyT' });   // Option+T on a Mac: the key's place counts, not the character
+        expect(api.tabs().length).toBe(3);
+        press('w', { altKey: true, code: 'KeyW' });
+        await tick();
+        expect(api.tabs().length).toBe(2);
+        press('w', { altKey: true, ctrlKey: true, code: 'KeyW' });   // AltGr (Ctrl+Alt) types a character: never a tab key
+        await tick();
+        expect(api.tabs().length).toBe(2);
+      });
+
+    });
+
     describe('closing a tab that asks first', () => {
       beforeEach(() => { APP = 'close-' + Math.random().toString(36).slice(2, 8); });
       afterEach(async () => { await closeDialogs(); if (api) api.destroy(); api = null; });

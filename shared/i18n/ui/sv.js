@@ -210,6 +210,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.tabs.new_tip': 'Nytt dokument (Ctrl+T)',
   'ui.tabs.all': 'Alla öppna dokument',
   'ui.tabs.close_tip': 'Stäng (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Nytt dokument ({key})',
+  'ui.tabs.close_tip_key': 'Stäng ({key})',
   'ui.tabs.orig_name': 'Ursprungligt namn: {name}',
   'ui.tabs.unsaved': 'osparade ändringar',
   'ui.tabs.doc_name': 'Dokumentnamn',
