@@ -144,7 +144,7 @@
       inp.addEventListener('keydown', (e) => {
         const all = rows();
         if (e.key === 'ArrowDown') { e.preventDefault(); e.stopPropagation(); if (all[0]) all[0].focus(); }
-        else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); if (all[0]) all[0].click(); }
+        else if (e.key === 'Enter' && !(e.isComposing || e.keyCode === 229)) { e.preventDefault(); e.stopPropagation(); if (all[0]) all[0].click(); }   // not the Enter that picks a word in an input method
         else if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); e.stopPropagation(); close(true); }
         else e.stopPropagation();   // letters are for the box, not the menu's type-ahead
       });

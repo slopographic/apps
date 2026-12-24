@@ -77,6 +77,19 @@
       await sleep(20); btn('Cancel').click();
       expect(await p).toBe(null);
     });
+    it('prompt: the Enter that picks a word in an input method does not submit; the next Enter does', async () => {
+      const p = U.prompt('Name', 'Your name');
+      await sleep(20);
+      const input = dlg().querySelector('input');
+      input.value = 'しんしい';
+      let done = false; p.then(() => { done = true; });
+      for (const init of [{ isComposing: true }, { keyCode: 229 }]) input.dispatchEvent(new KeyboardEvent('keydown', Object.assign({ key: 'Enter', bubbles: true, cancelable: true }, init)));
+      await sleep(20);
+      expect(done).toBe(false);
+      input.value = '新しい';
+      key(input, 'Enter');
+      expect(await p).toBe('新しい');
+    });
     it('alert resolves when dismissed; form helpers build fields', async () => {
       const p = U.alert('Note', 'Hi');
       await sleep(20); btn('OK').click();
