@@ -34,13 +34,19 @@
     draw();
   }
 
+  /** Asks first, as the editor does: a cancelled purchase order is read only. */
+  async function cancel(x) {
+    const yes = await UI.confirm(t('purchases.ed.cancel_q'), t('purchases.ed.cancel_body', { number: x.number }), t('purchases.ed.cancel_q'), { danger: true });
+    if (yes) run(NS.purchases.setStatus(x.id, 'cancelled'), t('purchases.li.cancelled', { number: x.number }));
+  }
+
   function menuFor(x) {
     const items = [{ label: t('purchases.li.open'), act: () => NS.app.go(`po/${x.id}`) }];
     if (x.status === 'draft') items.push({ label: t('purchases.ed.place'), act: () => run(NS.purchases.setStatus(x.id, 'ordered'), t('purchases.li.ordered', { number: x.number })) });
     if (x.status === 'ordered') items.push({ label: t('purchases.ed.receive'), act: async () => { if (await UI.confirm(t('purchases.ed.receive_q'), t('purchases.li.receive_body', { number: x.number }), t('purchases.ed.receive_ok'))) run(NS.purchases.receive(x.id), t('purchases.li.received_t', { number: x.number })); } });
     if (x.unbilled) items.push({ label: t('purchases.ed.record_bill'), act: () => NS.app.go(`po/${x.id}`) });
     if (x.expenseId) items.push({ label: t('purchases.li.open_bill'), act: () => { location.href = `../expenses/#e/${x.expenseId}`; } });
-    if (x.status === 'draft' || x.status === 'ordered') items.push({ label: t('purchases.li.cancel'), act: () => run(NS.purchases.setStatus(x.id, 'cancelled'), t('purchases.li.cancelled', { number: x.number })) });
+    if (x.status === 'draft' || x.status === 'ordered') items.push({ label: t('purchases.li.cancel'), act: () => cancel(x) });
     return items;
   }
 

@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'biz.err.immutable': 'لا يمكن تغيير هذا السجل',
   'biz.err.posting_required': 'يمر هذا عبر قواعده الخاصة فقط',
   'biz.err.deleted': 'تم حذف هذا السجل',
+  'biz.li.deleted_party': '{name} (محذوف)',
+  'biz.li.no_supplier': '(بدون مورد)',
   'biz.err.in_use': 'ما زال قيد الاستخدام',
   'biz.err.insufficient_stock': 'المخزون غير كافٍ',
   'biz.err.overpayment': 'أكثر مما هو مستحق',

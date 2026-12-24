@@ -74,5 +74,21 @@
       const byDate = (a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0);
       return { ok: true, value: { orders: o.value.sort(byDate), invoices: i.value.sort(byDate) } };
     },
+    /** What one customer still owes on issued invoices, per currency: [{ currency, due, count }] (none: []). */
+    async owed(id) {
+      const i = await S.store.list('invoices', { index: 'customerId', value: id });
+      if (!i.ok) return i;
+      const by = new Map();
+      for (const inv of i.value.filter((x) => x.status === 'issued')) {
+        const p = await S.store.list('payments', { index: 'invoiceId', value: inv.id });
+        if (!p.ok) return p;
+        const due = S.billing.balanceDue(inv, p.value);
+        if (due <= 0) continue;
+        const row = by.get(inv.currency || '') || { currency: inv.currency || '', due: 0, count: 0 };
+        row.due += due; row.count += 1;
+        by.set(row.currency, row);
+      }
+      return { ok: true, value: [...by.values()] };
+    },
   };
 })(typeof window !== 'undefined' ? window : globalThis);

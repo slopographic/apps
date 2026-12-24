@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'crm.mn.moved': 'Spostato in {stage}',
   'crm.mn.del_q': 'Eliminare {name}?',
   'crm.mn.del_body': 'Il cliente passa nell’elenco degli eliminati. Ordini e fatture vengono conservati.',
+  'crm.mn.del_keep': 'Preventivi, ordini e fatture vengono conservati e continuano a mostrare il suo nome. Non si può annullare.',
+  'crm.mn.del_owed': '{name} deve ancora {amount} su fatture non pagate. Preventivi, ordini e fatture vengono conservati e continuano a mostrare il suo nome. Non si può annullare.',
   'crm.mn.deleted': '{name} eliminato',
   'crm.mn.open': 'Apri',
   'crm.mn.edit': 'Modifica…',

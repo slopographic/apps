@@ -83,6 +83,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'crm.bk.exported': 'Exporterade {what}',
   'crm.bk.del_q': 'Ta bort {what}?',
   'crm.bk.del_body': 'De flyttas till listan över borttagna. Deras order och fakturor behålls.',
+  'crm.bk.del_keep': 'Deras offerter, order och fakturor behålls och visar fortfarande namnen. Det går inte att ångra.',
   'crm.bk.deleted': 'Borttagna',
   'crm.bk.stage_aria': 'Ändra steg för markerade kunder',
   'crm.bk.stage': 'Ändra steg…',

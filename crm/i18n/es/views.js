@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'crm.mn.moved': 'Movido a {stage}',
   'crm.mn.del_q': '¿Eliminar a {name}?',
   'crm.mn.del_body': 'El cliente pasa a la lista de eliminados. Sus pedidos y facturas se conservan.',
+  'crm.mn.del_keep': 'Sus presupuestos, pedidos y facturas se conservan y siguen mostrando su nombre. Esto no se puede deshacer.',
+  'crm.mn.del_owed': '{name} aún debe {amount} en facturas impagadas. Sus presupuestos, pedidos y facturas se conservan y siguen mostrando su nombre. Esto no se puede deshacer.',
   'crm.mn.deleted': '{name} eliminado',
   'crm.mn.open': 'Abrir',
   'crm.mn.edit': 'Editar…',

@@ -130,6 +130,14 @@
           await waitOr(() => D.querySelector('#iOutstanding .sl-row') && D.querySelector('#iOutstanding .sl-row').textContent.includes('Ada Ltd'), () => `the outstanding list (${D.querySelector('#iOutstanding') ? D.querySelector('#iOutstanding').textContent.trim().slice(0, 160) : 'no #iOutstanding'})`);
         }
       });
+      it('a record whose customer was deleted keeps the name, marked deleted', async () => {
+        // Covers: invoices/js/core/invoices.js, orders/js/core/orders.js, quotes/js/core/quotes.js, purchases/js/core/purchases.js
+        const c = (await W.SlopData.store.list('customers')).value.find((x) => x.name === 'Ada Ltd');
+        expect((await W.SlopData.store.remove('customers', c.id)).ok).toBe(true);
+        const rows = (await W[a.ns][a.core].list({})).value.filter((r) => r.customerId === c.id);
+        expect(rows.length > 0).toBe(true);
+        expect(rows.map((r) => r.customerName || r.supplierName)).toEqual(rows.map(() => 'Ada Ltd (deleted)'));
+      });
     });
   }
   run();

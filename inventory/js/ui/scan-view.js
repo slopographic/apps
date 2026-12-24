@@ -196,9 +196,25 @@
     if (entry && NS.scan.UNDOABLE.includes(entry.status)) undoEntry(entry);
   }
 
+  /** Leaving the Scan view (or the page going to the background) turns the camera off, so nothing is scanned unseen
+   *  and the camera light goes out; coming back turns it on again when camera mode is still chosen. */
+  function hide() {
+    if (st.camera) st.camera.stop();
+  }
+
+  function onShow() {
+    if (st.mode === 'camera' && st.camera) st.camera.start();
+    focusInput();
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) hide();
+    else if (NS.state && NS.state.view === 'scan') onShow();
+  });
+
   NS.scanView = {
     handle, setMode, undoLast, mode: () => st.mode, log: () => st.log,
   };
   NS.views = NS.views || {};
-  NS.views.scan = { mount, refresh: () => renderLog(), onShow: () => focusInput() };
+  NS.views.scan = { mount, refresh: () => renderLog(), onShow, hide };
 })(typeof window !== 'undefined' ? window : globalThis);

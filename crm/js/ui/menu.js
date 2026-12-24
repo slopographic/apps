@@ -13,9 +13,13 @@
     return r;
   }
 
-  /** Soft-deletes after a confirmation in a SlopUI dialog. */
-  function removeCustomer(c) {
-    UI.confirm(tr('crm.mn.del_q', { name: c.name }), tr('crm.mn.del_body'), tr('ui.delete'), { danger: true })
+  /** Soft-deletes after a confirmation in a SlopUI dialog that names what the customer still owes. The documents keep
+   *  the customer's name (marked deleted); there is no restore, so the dialog says so. */
+  async function removeCustomer(c) {
+    const owed = await NS.history.owed(c.id), cur = await NS.util.settings();
+    const due = owed.ok ? owed.value.map((x) => NS.util.money(x.due, x.currency || cur.currency, cur.locale)).join(' + ') : '';
+    const body = due ? tr('crm.mn.del_owed', { name: c.name, amount: due }) : tr('crm.mn.del_keep');
+    return UI.confirm(tr('crm.mn.del_q', { name: c.name }), body, tr('ui.delete'), { danger: true })
       .then(async (yes) => {
         if (!yes) return;
         const r = await NS.customers.remove(c.id);

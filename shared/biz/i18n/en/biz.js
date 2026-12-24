@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'biz.err.immutable': 'This record cannot be changed',
   'biz.err.posting_required': 'This goes through its own rules only',
   'biz.err.deleted': 'That record was deleted',
+  'biz.li.deleted_party': '{name} (deleted)',
+  'biz.li.no_supplier': '(no supplier)',
   'biz.err.in_use': 'Still in use',
   'biz.err.insufficient_stock': 'Not enough stock',
   'biz.err.overpayment': 'More than is due',

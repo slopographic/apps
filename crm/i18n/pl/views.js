@@ -55,6 +55,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'crm.mn.moved': 'Przeniesiono do: {stage}',
   'crm.mn.del_q': 'Usuń: {name}?',
   'crm.mn.del_body': 'Klient trafi na listę usuniętych. Jego zamówienia i faktury zostaną zachowane.',
+  'crm.mn.del_keep': 'Jego oferty, zamówienia i faktury zostaną zachowane i nadal będą pokazywać jego nazwę. Tej operacji nie można cofnąć.',
+  'crm.mn.del_owed': '{name} wciąż jest winien {amount} za nieopłacone faktury. Jego oferty, zamówienia i faktury zostaną zachowane i nadal będą pokazywać jego nazwę. Tej operacji nie można cofnąć.',
   'crm.mn.deleted': 'Usunięto: {name}',
   'crm.mn.open': 'Otwórz',
   'crm.mn.edit': 'Edytuj…',

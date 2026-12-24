@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'crm.mn.moved': 'Moved to {stage}',
   'crm.mn.del_q': 'Delete {name}?',
   'crm.mn.del_body': 'The customer moves to the deleted list. Their orders and invoices are kept.',
+  'crm.mn.del_keep': 'Their quotes, orders and invoices are kept and still show their name. This cannot be undone.',
+  'crm.mn.del_owed': '{name} still owes {amount} on unpaid invoices. Their quotes, orders and invoices are kept and still show their name. This cannot be undone.',
   'crm.mn.deleted': '{name} deleted',
   'crm.mn.open': 'Open',
   'crm.mn.edit': 'Edit…',

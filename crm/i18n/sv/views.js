@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'crm.mn.moved': 'Flyttade till {stage}',
   'crm.mn.del_q': 'Ta bort {name}?',
   'crm.mn.del_body': 'Kunden flyttas till listan över borttagna. Kundens order och fakturor behålls.',
+  'crm.mn.del_keep': 'Kundens offerter, order och fakturor behålls och visar fortfarande namnet. Det går inte att ångra.',
+  'crm.mn.del_owed': '{name} är fortfarande skyldig {amount} på obetalda fakturor. Kundens offerter, order och fakturor behålls och visar fortfarande namnet. Det går inte att ångra.',
   'crm.mn.deleted': 'Tog bort {name}',
   'crm.mn.open': 'Öppna',
   'crm.mn.edit': 'Redigera…',

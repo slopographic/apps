@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'crm.mn.moved': 'Nach {stage} verschoben',
   'crm.mn.del_q': '{name} löschen?',
   'crm.mn.del_body': 'Der Kunde wandert in die Liste der gelöschten Kunden. Aufträge und Rechnungen bleiben erhalten.',
+  'crm.mn.del_keep': 'Angebote, Aufträge und Rechnungen bleiben erhalten und zeigen weiterhin seinen Namen. Dies kann nicht rückgängig gemacht werden.',
+  'crm.mn.del_owed': '{name} schuldet noch {amount} aus offenen Rechnungen. Angebote, Aufträge und Rechnungen bleiben erhalten und zeigen weiterhin seinen Namen. Dies kann nicht rückgängig gemacht werden.',
   'crm.mn.deleted': '{name} gelöscht',
   'crm.mn.open': 'Öffnen',
   'crm.mn.edit': 'Bearbeiten…',

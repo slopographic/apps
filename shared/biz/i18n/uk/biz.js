@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'biz.err.immutable': 'Цей запис не можна змінити',
   'biz.err.posting_required': 'Це проходить лише через власні правила',
   'biz.err.deleted': 'Цей запис видалено',
+  'biz.li.deleted_party': '{name} (видалено)',
+  'biz.li.no_supplier': '(без постачальника)',
   'biz.err.in_use': 'Ще використовується',
   'biz.err.insufficient_stock': 'Недостатньо запасу',
   'biz.err.overpayment': 'Більше, ніж до сплати',

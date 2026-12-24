@@ -5,6 +5,7 @@
   const S = g.SlopData;
   const NS = (g.SlopPurchases = g.SlopPurchases || {});
   const { ok, fail } = S.result;
+  const tr = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
 
   /** Purchase orders with a status filter ('late' = ordered and past the expected date; 'unbilled' = ordered or received
    *  without a recorded bill) and a search over number, supplier and notes. Rows carry supplierName, late and unbilled. */
@@ -12,11 +13,12 @@
     return S.store.readAll(async (tx) => {
       const o = await tx.list('purchases');
       if (!o.ok) return o;
-      const c = await tx.list('customers');
+      const c = await tx.list('customers', { includeDeleted: true });
       if (!c.ok) return c;
-      const names = new Map(c.value.map((x) => [x.id, x.name]));
+      // a deleted customer still names its documents, marked as deleted
+      const names = new Map(c.value.map((x) => [x.id, x.deletedAt ? tr('biz.li.deleted_party', { name: x.name }) : x.name]));
       const day = S.ledger.today(), q = String(search).trim().toLowerCase();
-      const rows = o.value.map((r) => ({ ...r, supplierName: names.get(r.customerId) || '(no supplier)',
+      const rows = o.value.map((r) => ({ ...r, supplierName: names.get(r.customerId) || tr('biz.li.no_supplier'),
         late: r.status === 'ordered' && !!r.expectedDate && r.expectedDate < day,
         unbilled: (r.status === 'ordered' || r.status === 'received') && !r.expenseId }))
         .filter((r) => status === 'all' || (status === 'late' ? r.late : status === 'unbilled' ? r.unbilled : r.status === status))

@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'crm.mn.moved': "{stage} aşamasına taşındı",
   'crm.mn.del_q': "{name} silinsin mi?",
   'crm.mn.del_body': "Müşteri silinenler listesine taşınır. Siparişleri ve faturaları korunur.",
+  'crm.mn.del_keep': "Teklifleri, siparişleri ve faturaları korunur ve adı görünmeye devam eder. Bu işlem geri alınamaz.",
+  'crm.mn.del_owed': "{name} için ödenmemiş faturalarda hâlâ {amount} borç var. Teklifleri, siparişleri ve faturaları korunur ve adı görünmeye devam eder. Bu işlem geri alınamaz.",
   'crm.mn.deleted': "{name} silindi",
   'crm.mn.open': "Aç",
   'crm.mn.edit': "Düzenle…",

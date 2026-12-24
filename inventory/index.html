@@ -44,6 +44,7 @@
   <link rel="stylesheet" href="../shared/commands/commands.css">
   <link rel="stylesheet" href="../shared/biz/app.css">
   <link rel="stylesheet" href="../shared/biz/sheet.css">
+  <link rel="stylesheet" href="../shared/ui/list.css">
   <link rel="stylesheet" href="../shared/frame/frame.css"><link rel="stylesheet" href="css/inventory.css">
   <script src="../shared/guard.js" defer></script>
   <link rel="manifest" href="/manifest.webmanifest">
@@ -76,10 +77,7 @@
           <button type="button" class="btn primary" id="pAdd" data-i18n="inventory.page.add">Add product</button>
         </div>
         <p class="note" id="pSummary" role="status"></p>
-        <div class="table" role="table" aria-label="Products" data-i18n-attr="aria-label:inventory.page.products">
-          <div class="row head" role="row"><span role="columnheader" data-i18n="inventory.page.product_col">Product (name and SKU)</span></div>
-          <div id="pRows" role="rowgroup"></div>
-        </div>
+        <div id="pRows"></div>
         <p class="empty" id="pEmpty" hidden data-i18n="inventory.page.p_empty">No products match. Add one, or import a CSV in the Data tab.</p>
         <form class="card pform" id="pForm" novalidate aria-labelledby="pFormTitle">
           <h2 class="h2" id="pFormTitle">New product</h2> <!-- i18n-ignore -->
@@ -262,6 +260,7 @@
   <script src="../shared/slopui.js"></script>
   <script src="../shared/ui/form-reset.js"></script>
   <script src="../shared/ctxmenu.js"></script>
+  <script src="../shared/ui/list.js"></script>
   <script src="../shared/commands/commands.js"></script>
   <script src="../shared/biz/biz.js"></script>
   <script src="../shared/intake/rules.js"></script>

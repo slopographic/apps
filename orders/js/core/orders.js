@@ -5,18 +5,20 @@
   const S = g.SlopData;
   const NS = (g.SlopOrders = g.SlopOrders || {});
   const { ok, fail } = S.result;
+  const tr = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
 
   /** Orders with a status filter and a search over number, customer name and notes. Newest number first. */
   function list({ status = 'all', search = '' } = {}) {
     return S.store.readAll(async (tx) => {
       const o = await tx.list('orders');
       if (!o.ok) return o;
-      const c = await tx.list('customers');
+      const c = await tx.list('customers', { includeDeleted: true });
       if (!c.ok) return c;
-      const names = new Map(c.value.map((x) => [x.id, x.name]));
+      // a deleted customer still names its documents, marked as deleted
+      const names = new Map(c.value.map((x) => [x.id, x.deletedAt ? tr('biz.li.deleted_party', { name: x.name }) : x.name]));
       const q = String(search).trim().toLowerCase();
       const rows = o.value
-        .map((r) => ({ ...r, customerName: names.get(r.customerId) || '(no customer)' }))
+        .map((r) => ({ ...r, customerName: names.get(r.customerId) || tr('biz.pr.no_customer') }))
         .filter((r) => status === 'all' || r.status === status)
         .filter((r) => !q || [r.number, r.customerName, r.notes].some((t) => String(t || '').toLowerCase().includes(q)))
         .sort((a, b) => String(b.number).localeCompare(String(a.number)));

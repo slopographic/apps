@@ -20,6 +20,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'biz.err.immutable': 'Questo record non si può modificare',
   'biz.err.posting_required': 'Questo passa solo attraverso le sue regole',
   'biz.err.deleted': 'Quel record è stato eliminato',
+  'biz.li.deleted_party': '{name} (eliminato)',
+  'biz.li.no_supplier': '(nessun fornitore)',
   'biz.err.in_use': 'Ancora in uso',
   'biz.err.insufficient_stock': 'Scorta insufficiente',
   'biz.err.overpayment': 'Più di quanto è dovuto',

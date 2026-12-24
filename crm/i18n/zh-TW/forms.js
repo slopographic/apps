@@ -82,6 +82,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'crm.bk.exported': '已匯出{what}',
   'crm.bk.del_q': '要刪除{what}嗎？',
   'crm.bk.del_body': '他們會移至已刪除清單。其訂單和發票會保留。',
+  'crm.bk.del_keep': '其報價、訂單和發票會保留，並繼續顯示其名稱。此操作無法復原。',
   'crm.bk.deleted': '已刪除',
   'crm.bk.stage_aria': '變更所選客戶的階段',
   'crm.bk.stage': '變更階段…',

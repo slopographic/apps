@@ -87,6 +87,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'crm.bk.exported': "صُدّر {what}",
   'crm.bk.del_q': "حذف {what}؟",
   'crm.bk.del_body': "ينتقلون إلى قائمة المحذوفين. تبقى طلباتهم وفواتيرهم محفوظة.",
+  'crm.bk.del_keep': "تبقى عروضهم وطلباتهم وفواتيرهم محفوظة وما زالت تُظهر أسماءهم. لا يمكن التراجع عن هذا.",
   'crm.bk.deleted': "حُذف",
   'crm.bk.stage_aria': "تغيير مرحلة العملاء المحددين",
   'crm.bk.stage': "تغيير المرحلة…",

@@ -83,6 +83,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'crm.bk.exported': '{what} exportado(s)',
   'crm.bk.del_q': 'Excluir {what}?',
   'crm.bk.del_body': 'Eles vão para a lista de excluídos. Os pedidos e as faturas deles são mantidos.',
+  'crm.bk.del_keep': 'Os orçamentos, pedidos e faturas deles são mantidos e continuam mostrando os nomes. Isso não pode ser desfeito.',
   'crm.bk.deleted': 'Excluídos',
   'crm.bk.stage_aria': 'Mudar a etapa dos clientes selecionados',
   'crm.bk.stage': 'Mudar etapa…',
