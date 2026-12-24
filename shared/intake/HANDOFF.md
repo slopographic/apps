@@ -187,6 +187,10 @@ pasted into a field) says why with an `// intake-ok: …` comment. When an app b
 
 ## Migrated (every entry point through take; duplicates deleted)
 
+- **Slop Trace** (`trace/js/io.js`, spec `trace`, on the shared intake from the start): Open picture…, the drop zone and
+  its sample, the empty page's second sample (`SlopIntake.sample`), a drop anywhere, a paste, Open from Slop Drive, ?drive=
+  launch. Out: Open in SlopVector is `SlopOuttake.send('vector')`; More ▸ Open in… is `SlopOuttake.items` (with Save to
+  Slop Drive…). `tests/trace/trace.test.html`.
 - **Slop PDF** (`pdf/js/ui/drop.js` spec `pdf`; parts `pdf.image` (paste-image.js), `pdf.logo` (watermark-panel.js),
   `pdf.images-to-pdf` (exports.js), `pdf.macro-test` (macro/ui.js)): drop on the stage / tab strip / a split pane (mode
   and data from the drop's place), the zone and Choose files, File ▸ Open, Insert pages from file (mode add, data.at),

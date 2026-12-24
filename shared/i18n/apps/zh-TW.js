@@ -52,6 +52,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.wheel.title': '轉動轉盤：隨機姓名抽選', 'seo.reg.wheel.tagline': '轉動姓名轉盤，分組，擲硬幣或擲骰子。不會上傳任何內容。', 'seo.mq.wheel': '轉動轉盤：隨機姓名抽選',
   'seo.reg.colors.title': '顏色選取器、調色盤產生器與對比檢查工具', 'seo.reg.colors.tagline': '從圖片取色、製作調色盤並檢查對比。不會上傳任何內容。', 'seo.mq.colors': '顏色選取器、調色盤產生器與對比檢查工具',
   'seo.reg.fontcreator.title': '字型製作工具', 'seo.reg.fontcreator.tagline': '製作您自己的字型：繪製、描摹手寫字或編輯字型。不會上傳任何內容。', 'seo.mq.fontcreator': '字型製作工具',
+  'seo.reg.trace.title': '圖片轉 SVG 工具', 'seo.reg.trace.tagline': '將標誌、掃描件與圖示轉為乾淨的 SVG。不會上傳任何內容。', 'seo.mq.trace': '圖片轉 SVG 工具',
   'seo.reg.workflows.title': '跨應用程式的批次工作流程', 'seo.reg.workflows.tagline': '將多款應用程式串成一條工作流程，處理一批檔案。不會上傳任何內容。', 'seo.mq.workflows': '跨應用程式的批次工作流程',
   'seo.reg.convert.title': '檔案轉換器', 'seo.reg.convert.tagline': '圖片、PDF、資料與文字，在您的裝置上轉換。', 'seo.mq.convert': '檔案轉換器',
   'seo.reg.calculator.title': '附紙帶的計算機', 'seo.reg.calculator.tagline': '附紙帶、單位、貨幣、日期與時間的計算機。不會上傳任何內容。', 'seo.mq.calculator': '附紙帶的計算機',

@@ -458,6 +458,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "trace": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "workflows": {
   "create": true,
   "add": true,

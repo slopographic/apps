@@ -26,6 +26,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.ocr.description': 'Slop OCR은 기기에서 이미지와 스캔한 PDF를 200 dpi로 페이지마다 읽습니다. 텍스트를 편집한 뒤 복사하거나 .txt, .md, 검색 가능한 PDF로 저장하세요.',
   'seo.landing.scan.title': 'Free document scanner in your browser: photo to PDF | Slop Scan',   // English until translated (Slop Scan)
   'seo.landing.scan.description': 'Free document scanner in your browser: photos of pages to one PDF, cropped for you. No upload.',   // English until translated (Slop Scan)
+  'seo.landing.trace.title': '무료 이미지→SVG 변환기: PNG와 JPG를 벡터로 | Slop Trace',
+  'seo.landing.trace.description': '브라우저에서 쓰는 무료 이미지→SVG 변환기: 로고, 스캔, 아이콘을 흑백 또는 컬러의 편집 가능한 벡터 경로로 추적하세요. 업로드도 가입도 필요 없습니다.',
   'seo.landing.html2pdf.title': 'Slop HTML to PDF: 머리글과 QR이 있는 HTML 인쇄 | Slopographic',
   'seo.landing.html2pdf.description': 'Slop HTML to PDF는 브라우저에서 HTML 파일을 PDF로 인쇄합니다. 모든 페이지에 이름, 날짜, QR 코드가 담긴 머리글이 들어갑니다. 업로드되지 않습니다.',
   'seo.landing.clean.title': 'SlopClean: GPS 같은 사진 메타데이터 확인과 제거 | Slopographic',

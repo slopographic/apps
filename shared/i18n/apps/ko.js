@@ -52,6 +52,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.wheel.title': '룰렛 돌리기: 무작위 이름 뽑기', 'seo.reg.wheel.tagline': '이름 룰렛을 돌리고, 팀을 만들고, 동전을 던지거나 주사위를 굴리세요. 업로드되지 않습니다.', 'seo.mq.wheel': '룰렛 돌리기',
   'seo.reg.colors.title': '색 추출기, 팔레트 생성기, 명도 대비 검사기', 'seo.reg.colors.tagline': '사진에서 색을 고르고, 팔레트를 만들고, 명도 대비를 검사하세요. 업로드되지 않습니다.', 'seo.mq.colors': '색 추출기',
   'seo.reg.fontcreator.title': '글꼴 제작기', 'seo.reg.fontcreator.tagline': '나만의 글꼴을 만드세요. 그리거나, 손글씨를 본뜨거나, 글꼴을 편집합니다. 업로드되지 않습니다.', 'seo.mq.fontcreator': '글꼴 제작기',
+  'seo.reg.trace.title': '이미지→SVG 변환기', 'seo.reg.trace.tagline': '로고, 스캔, 아이콘을 깔끔한 SVG로. 업로드되지 않습니다.', 'seo.mq.trace': '이미지→SVG 변환기',
   'seo.reg.workflows.title': '앱을 넘나드는 일괄 작업 흐름', 'seo.reg.workflows.tagline': '여러 앱을 하나의 작업 흐름으로 이어 파일 묶음을 처리하세요. 업로드되지 않습니다.', 'seo.mq.workflows': '앱을 넘나드는 일괄 작업 흐름',
   'seo.reg.convert.title': '파일 변환기', 'seo.reg.convert.tagline': '이미지, PDF, 데이터, 텍스트를 기기에서 변환합니다.', 'seo.mq.convert': '파일 변환기',
   'seo.reg.calculator.title': '계산 기록 테이프가 있는 계산기', 'seo.reg.calculator.tagline': '계산 기록 테이프, 단위, 통화, 날짜와 시간을 갖춘 계산기입니다. 업로드되지 않습니다.', 'seo.mq.calculator': '계산 기록 테이프가 있는 계산기',

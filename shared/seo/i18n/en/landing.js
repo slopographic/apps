@@ -26,6 +26,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.landing.ocr.description': 'Slop OCR reads text from images and scanned PDFs on your device, page by page at 200 dpi. Edit the text, then copy it or save .txt, .md or a searchable PDF.',
   'seo.landing.scan.title': 'Free document scanner in your browser: photo to PDF | Slop Scan',
   'seo.landing.scan.description': 'Free document scanner in your browser: take photos of pages, crop them automatically and download one PDF in black & white or colour. No app, no upload.',
+  'seo.landing.trace.title': 'Free image to SVG converter: PNG and JPG to vector | Slop Trace',
+  'seo.landing.trace.description': 'Free image to SVG converter in your browser: trace a logo, scan or icon into editable vector paths in black and white or colour. No upload, no sign-up.',
   'seo.landing.html2pdf.title': 'Slop HTML to PDF: print HTML files with a header and QR | Slopographic',
   'seo.landing.html2pdf.description': 'Slop HTML to PDF prints an HTML file to PDF in your browser, with a header on every page showing a name, date and QR code. Nothing is uploaded.',
   'seo.landing.clean.title': 'SlopClean: see and remove photo metadata like GPS | Slopographic',

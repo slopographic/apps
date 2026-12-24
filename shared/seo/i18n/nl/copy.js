@@ -18,6 +18,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.ocr.description': 'Lees tekst uit foto’s en gescande PDF’s op je apparaat. Bewerk hem en sla op als TXT, Markdown, Word of doorzoekbare PDF. Er wordt niets geüpload.',
   'seo.app.scan.title': 'Slop Scan: turn photos of pages into a clean PDF | Slopographic',   // English until translated (Slop Scan)
   'seo.app.scan.description': 'Photograph pages with your phone and get one clean PDF: edges found, pages made flat, shadows removed, in black & white or colour. Nothing is uploaded.',   // English until translated (Slop Scan)
+  'seo.app.trace.title': 'Slop Trace: afbeeldingen naar SVG-vectoren in de browser | Slopographic',
+  'seo.app.trace.description': 'Zet logo’s, scans en pictogrammen om in strak SVG: zwart-wit of één laag per kleur, gladde curven en scherpe hoeken. Gratis, en er wordt niets geüpload.',
   'seo.app.reports.title': 'Slop Reports: winst per maand, openstaande facturen en CRM | Slopographic',
   'seo.app.reports.description': 'Zakelijke rapporten uit je eigen boeken: winst en kasstroom per maand, btw per kwartaal, openstaande facturen en uitgaven per leverancier. Alleen lezen, CSV.',
   'seo.app.html2pdf.title': 'Slop HTML to PDF: HTML printen met koptekst en QR-code | Slopographic',

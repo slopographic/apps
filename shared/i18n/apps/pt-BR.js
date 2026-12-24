@@ -52,6 +52,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.wheel.title': 'Gire a roleta: sorteador aleatório de nomes', 'seo.reg.wheel.tagline': 'Gire uma roleta de nomes, forme equipes, jogue uma moeda ou role dados. Nada é enviado.', 'seo.mq.wheel': 'Gire a roleta',
   'seo.reg.colors.title': 'Seletor de cores, gerador de paletas e verificador de contraste', 'seo.reg.colors.tagline': 'Pegue cores de imagens, crie paletas e confira o contraste. Nada é enviado.', 'seo.mq.colors': 'Seletor de cores',
   'seo.reg.fontcreator.title': 'Criador de fontes', 'seo.reg.fontcreator.tagline': 'Crie a sua fonte: desenhe, trace a sua letra de mão ou edite uma fonte. Nada é enviado.', 'seo.mq.fontcreator': 'Criador de fontes',
+  'seo.reg.trace.title': 'Conversor de imagem para SVG', 'seo.reg.trace.tagline': 'Transforme logotipos, digitalizações e ícones em SVG limpo. Nada é enviado.', 'seo.mq.trace': 'Conversor de imagem para SVG',
   'seo.reg.workflows.title': 'Fluxos em lote entre apps', 'seo.reg.workflows.tagline': 'Encadeie apps num fluxo para um lote de arquivos. Nada é enviado.', 'seo.mq.workflows': 'Fluxos em lote entre apps',
   'seo.reg.convert.title': 'Conversor de arquivos', 'seo.reg.convert.tagline': 'Imagens, PDFs, dados e texto, convertidos no seu dispositivo.', 'seo.mq.convert': 'Conversor de arquivos',
   'seo.reg.calculator.title': 'Calculadora com fita de papel', 'seo.reg.calculator.tagline': 'Uma calculadora com fita de papel, unidades, moedas, datas e horas. Nada é enviado.', 'seo.mq.calculator': 'Calculadora com fita de papel',

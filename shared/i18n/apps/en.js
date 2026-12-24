@@ -52,6 +52,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.mq.wheel': 'Spin the wheel',
   'seo.mq.colors': 'Colour picker',
   'seo.mq.fontcreator': 'Font creator',
+  'seo.mq.trace': 'Image to SVG converter',
   'seo.mq.workflows': 'Batch workflows',
   'seo.mq.convert': '127 conversions',
   'seo.mq.calculator': 'Calculator',

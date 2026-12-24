@@ -52,6 +52,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.wheel.title': 'Snurra hjulet: slumpa fram ett namn', 'seo.reg.wheel.tagline': 'Snurra ett hjul med namn, gör lag, singla slant eller slå tärning. Inget laddas upp.', 'seo.mq.wheel': 'Snurra hjulet',
   'seo.reg.colors.title': 'Färgväljare, palettgenerator och kontrastkontroll', 'seo.reg.colors.tagline': 'Hämta färger från bilder, skapa paletter och kontrollera kontrast. Inget laddas upp.', 'seo.mq.colors': 'Färgväljare',
   'seo.reg.fontcreator.title': 'Skapa teckensnitt', 'seo.reg.fontcreator.tagline': 'Gör ditt eget teckensnitt: rita det, spåra din handstil eller redigera ett teckensnitt. Inget laddas upp.', 'seo.mq.fontcreator': 'Skapa teckensnitt',
+  'seo.reg.trace.title': 'Bild till SVG', 'seo.reg.trace.tagline': 'Gör logotyper, skanningar och ikoner till ren SVG. Inget laddas upp.', 'seo.mq.trace': 'Bild till SVG',
   'seo.reg.workflows.title': 'Arbetsflöden för många filer över flera appar', 'seo.reg.workflows.tagline': 'Koppla ihop appar till ett arbetsflöde för många filer. Inget laddas upp.', 'seo.mq.workflows': 'Arbetsflöden för många filer över flera appar',
   'seo.reg.convert.title': 'Filkonverterare', 'seo.reg.convert.tagline': 'Bilder, PDF:er, data och text, konverterade på din enhet.', 'seo.mq.convert': 'Filkonverterare',
   'seo.reg.calculator.title': 'Miniräknare med pappersremsa', 'seo.reg.calculator.tagline': 'En miniräknare med pappersremsa, enheter, valuta, datum och tider. Inget laddas upp.', 'seo.mq.calculator': 'Miniräknare med pappersremsa',
