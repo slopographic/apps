@@ -38,7 +38,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.reg.hex.title': 'Шестнадцатеричный редактор', 'seo.reg.hex.tagline': 'Просмотр и правка любого файла как байтов. Сохраняется в Slop Drive.', 'seo.mq.hex': 'Шестнадцатеричный редактор',
   'seo.reg.eml.title': 'Просмотр и преобразование EML', 'seo.reg.eml.tagline': 'Просмотр, печать и преобразование писем (.eml). Ничего не отправляется.', 'seo.mq.eml': 'Просмотр и преобразование EML',
   'seo.reg.checksum.title': 'Checksum: проверка хеша файла', 'seo.reg.checksum.tagline': 'SHA-256 и другие хеши любого файла. Ничего не отправляется.', 'seo.mq.checksum': 'проверка хеша файла',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR', 'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.', 'seo.mq.unzip': 'Archive extractor',
+  'seo.reg.unzip.title': 'Распаковщик архивов: ZIP, RAR, 7z и TAR', 'seo.reg.unzip.tagline': 'Открывайте и извлекайте файлы ZIP, RAR, 7z и TAR. Ничего не загружается.', 'seo.mq.unzip': 'Распаковщик архивов',
   'seo.reg.diff.title': 'Slop Compare: сравнение двух текстов, файлов, PDF или изображений', 'seo.reg.diff.tagline': 'Сравните два текста, файла, PDF или изображения и увидьте каждое изменение. Ничего не отправляется.', 'seo.mq.diff': 'сравнение двух текстов',
   'seo.reg.nodes.title': 'Slopnodes: калькулятор узлов', 'seo.reg.nodes.tagline': 'Калькулятор узлов: именованные связанные формулы, которые обновляются на лету. Ничего не отправляется.', 'seo.mq.nodes': 'калькулятор узлов',
   'seo.reg.serials.title': 'Счётчик серийных номеров по фото', 'seo.reg.serials.tagline': 'Подсчитывайте уникальные серийные номера в пачке фото. Ничего не отправляется.', 'seo.mq.serials': 'Счётчик серийных номеров по фото',

@@ -38,7 +38,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.hex.title': 'ヘックスエディター', 'seo.reg.hex.tagline': 'どんなファイルもバイト単位で表示・編集します。Slop Driveに保存されます。', 'seo.mq.hex': 'ヘックスエディター',
   'seo.reg.eml.title': 'EMLのプレビューと変換', 'seo.reg.eml.tagline': 'メールファイル（.eml）をプレビュー、印刷、変換します。アップロードはありません。', 'seo.mq.eml': 'EMLのプレビューと変換',
   'seo.reg.checksum.title': 'Checksum：ファイルのハッシュ確認ツール', 'seo.reg.checksum.tagline': '任意のファイルのSHA-256などのハッシュ。アップロードはありません。', 'seo.mq.checksum': 'Checksum：ファイルのハッシュ確認ツール',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR', 'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.', 'seo.mq.unzip': 'Archive extractor',
+  'seo.reg.unzip.title': 'アーカイブ展開ツール: ZIP、RAR、7z、TAR', 'seo.reg.unzip.tagline': 'ZIP、RAR、7z、TAR ファイルを開いて展開します。アップロードはされません。', 'seo.mq.unzip': 'アーカイブ展開ツール',
   'seo.reg.diff.title': 'Slop Compare：2つのテキスト、ファイル、PDF、画像の差分', 'seo.reg.diff.tagline': '2つのテキスト、ファイル、PDF、画像を比較し、すべての変更点を表示します。アップロードはありません。', 'seo.mq.diff': 'Slop Compare：2つのテキスト、ファイル、PDF、画像の差分',
   'seo.reg.nodes.title': 'Slopnodes：ノード計算機', 'seo.reg.nodes.tagline': '名前を付けた数式をつないで、リアルタイムに更新するノード計算機です。アップロードはありません。', 'seo.mq.nodes': 'Slopnodes：ノード計算機',
   'seo.reg.serials.title': 'シリアル番号カウンター：写真から一意のシリアルを数える', 'seo.reg.serials.tagline': '一連の写真の中から一意のシリアル番号を数えます。アップロードはありません。', 'seo.mq.serials': 'シリアル番号カウンター：写真から一意のシリアルを数える',
