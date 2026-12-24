@@ -11,6 +11,7 @@ import * as cmd from './commands.js';
 import * as F from './storage.js';
 import { tabs } from './tabs.js';
 import * as A from './actions.js';
+import * as FMT from './format.js';
 import * as ctxmenu from './ctxmenu.js';
 import * as TPL from './templates.js';
 import * as sidebar from './sidebar.js';
@@ -31,6 +32,8 @@ function bindToolbar() {
   $('btnRedo').addEventListener('click', redo);
   $('btnBold').addEventListener('click', () => A.toggleStyle('b'));
   $('btnItalic').addEventListener('click', () => A.toggleStyle('i'));
+  $('btnTextColor').addEventListener('click', () => FMT.colorDialog('fg'));
+  $('btnFillColor').addEventListener('click', () => FMT.colorDialog('bg'));
   $('nf').addEventListener('change', (e) => A.setFormat(e.target.value));
   $('btnSave').addEventListener('click', () => F.save());
   const bar = $('menus');

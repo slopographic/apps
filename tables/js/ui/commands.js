@@ -3,6 +3,8 @@
 import { S, $, toast } from './state.js';
 import { undo, redo, canUndo, canRedo } from './history.js';
 import * as A from './actions.js';
+import * as FMT from './format.js';
+import * as DATA from './data.js';
 import * as F from './storage.js';
 import * as Sh from './sheets.js';
 import * as TPL from './templates.js';
@@ -42,8 +44,17 @@ export const COMMANDS = [
   { id: 'cols.delete', tk: 'cols_delete', group: 'edit', run: () => A.deleteLines('c'), when: idle },
   { id: 'format.bold', tk: 'format_bold', group: 'format', keys: ['Mod+B'], run: () => A.toggleStyle('b'), when: idle },
   { id: 'format.italic', tk: 'format_italic', group: 'format', keys: ['Mod+I'], run: () => A.toggleStyle('i'), when: idle },
+  { id: 'format.alignLeft', tk: 'format_align_left', group: 'format', run: () => FMT.setAlign('l'), when: idle },
+  { id: 'format.alignCenter', tk: 'format_align_center', group: 'format', run: () => FMT.setAlign('c'), when: idle },
+  { id: 'format.alignRight', tk: 'format_align_right', group: 'format', run: () => FMT.setAlign('r'), when: idle },
+  { id: 'format.textColor', tk: 'format_text_color', group: 'format', run: () => FMT.colorDialog('fg'), when: idle },
+  { id: 'format.fillColor', tk: 'format_fill_color', group: 'format', run: () => FMT.colorDialog('bg'), when: idle },
+  { id: 'format.bordersAll', tk: 'format_borders_all', group: 'format', run: () => FMT.setBorders('all'), when: idle },
+  { id: 'format.bordersOuter', tk: 'format_borders_outer', group: 'format', run: () => FMT.setBorders('outer'), when: idle },
+  { id: 'format.bordersNone', tk: 'format_borders_none', group: 'format', run: () => FMT.setBorders('none'), when: idle },
   ...NUMBER_FORMATS.map(([label, code], i) => ({ id: 'format.nf' + i, tk: 'number_format', vars: () => ({ name: nfLabel(label) }), group: 'format', run: () => A.setFormat(code) })),
   ...OBJ.commands(),
+  ...DATA.commands(idle),
   { id: 'view.freeze', tk: 'view_freeze', group: 'view', run: () => A.freezeAt() },
   { id: 'view.unfreeze', tk: 'view_unfreeze', group: 'view', run: () => A.unfreeze() },
   { id: 'sheet.add', tk: 'sheet_add', group: 'sheets', run: () => Sh.add() },
@@ -100,7 +111,7 @@ const keyText = (c) => (window.SlopCmd ? window.SlopCmd.keyFor(c.id) : (c.keys |
 const item = (id, label) => { const c = byId[id]; return { id, label: label || titleOf(c), key: keyText(c), disabled: !!(c.when && !c.when()), act: () => c.run() }; };
 
 /** The names on the menu bar, by the menus() keys. */
-const MENU_KEYS = { File: 'menu.file', Edit: 'menu.edit', Format: 'ui.mb.format', Insert: 'ui.mb.insert', View: 'menu.view', Sheets: 'tables.menu.sheets', Help: 'menu.help' };
+const MENU_KEYS = { File: 'menu.file', Edit: 'menu.edit', Format: 'ui.mb.format', Insert: 'ui.mb.insert', Data: 'tables.menu.data', View: 'menu.view', Sheets: 'tables.menu.sheets', Help: 'menu.help' };
 export const menuLabel = (name) => t(MENU_KEYS[name] || name);
 
 /** The menus in the top bar. */
@@ -117,8 +128,12 @@ export function menus() {
       item('edit.selectAll'), item('edit.clear'), item('edit.clearAll'), '-',
       item('rows.insertAbove'), item('rows.insertBelow'), item('cols.insertLeft'), item('cols.insertRight'), item('rows.delete'), item('cols.delete')],
     Format: [item('format.bold'), item('format.italic'), '-',
+      { id: 'format.align', label: t('tables.menu.align'), sub: [item('format.alignLeft'), item('format.alignCenter'), item('format.alignRight')] },
+      item('format.textColor'), item('format.fillColor'),
+      { id: 'format.borders', label: t('tables.menu.borders'), sub: [item('format.bordersAll'), item('format.bordersOuter'), item('format.bordersNone')] }, '-',
       { id: 'format.nf', label: t('tables.app.number_format'), sub: NUMBER_FORMATS.map((_, i) => item('format.nf' + i)) }],
     Insert: [item('insert.chart'), item('insert.pivot'), '-', item('data.refreshPivots')],
+    Data: [item('data.sortAsc'), item('data.sortDesc'), item('data.sortRange'), '-', item('data.filter'), item('data.clearFilter')],
     View: [item('view.freeze'), item('view.unfreeze')],
     Sheets: [item('sheet.add'), item('sheet.rename'), item('sheet.delete')],
     Help: [window.SlopCmd ? { label: t('ui.cmd.palette_dots'), key: keyText({ id: 'cmd.palette' }), act: () => window.SlopCmd.open() } : null,

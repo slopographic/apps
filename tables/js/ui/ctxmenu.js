@@ -9,6 +9,7 @@ import * as cmd from './commands.js';
 import { startEdit } from './editor.js';
 import { cellAt } from './pointer.js';
 import * as OBJ from './objects.js';
+import * as DATA from './data.js';
 import { MAX_ROWS, MAX_COLS, colName } from '../engine/refs.js';
 import { t } from '../i18n.js';
 
@@ -48,6 +49,10 @@ function colItems() {
   return [
     { label: t('tables.ctx.select_col'), act: () => A.selectLine('col', c1) },
     { label: t('tables.cmd.edit_clear'), act: () => A.clearRange('contents') },
+    '-',
+    { label: t('tables.cmd.data_sort_asc'), act: () => DATA.sortBy(false, c1) },
+    { label: t('tables.cmd.data_sort_desc'), act: () => DATA.sortBy(true, c1) },
+    { label: t('tables.cmd.data_filter'), act: () => DATA.filterDialog(c1) },
     '-',
     ...pick(cmd.menus().Edit, ['cols.insertLeft', 'cols.insertRight', 'cols.delete']),
     '-',
