@@ -12,7 +12,7 @@
   const C = () => g.SlopText.count;
   const TILES = ['words', 'chars', 'nospace', 'sentences', 'paragraphs', 'lines', 'read', 'speak'];
   const fns = new Set();
-  let last = { text: null, stats: null, list: [] }, timer = 0, raf = 0;
+  let last = { text: null, stats: null, list: [] }, timer = 0, raf = 0, rafSel = 0;
 
   /** A duration in the page's language: 45 s, 2 min 5 s, 1 h 4 min. */
   function time(sec) {
@@ -52,7 +52,7 @@
   }
   /** Again soon: at once for a short text, later for a long one. */
   function soon(why) {
-    if (why === 'select') { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paintSel(); if (TX.panel) TX.panel.scope(); }); return; }
+    if (why === 'select') { if (!rafSel) rafSel = requestAnimationFrame(() => { rafSel = 0; paintSel(); if (TX.panel) TX.panel.scope(); }); return; }
     const n = TX.editor.get().length, wait = n < 20000 ? 0 : n < 200000 ? 150 : 450;
     clearTimeout(timer);
     if (!wait) { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); return; }

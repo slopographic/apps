@@ -231,7 +231,8 @@ describe('Slop Text: keywords, Compare, files', () => {
     expect(r.skipped.length).toBe(1);
     expect(r.skipped[0].reason).toContain('binary data');
     r = await W.SlopIntake.take([file(['%PDF'], 'doc.pdf', 'application/pdf')], { to: 'text', mode: 'add' });
-    expect(r.refused.length + r.skipped.length).toBe(1);
+    expect(r.added.length).toBe(0);
+    expect(r.refused[0].reason).toBe('doc.pdf is not a text file');   // a refused file is listed in skipped too
     await W.SlopIntake.take([file(['More.'], 'more.md', 'text/markdown')], { to: 'text', mode: 'add' });
     expect($('tx-text').value).toBe('Hej på dig\n\nMore.');
   });
