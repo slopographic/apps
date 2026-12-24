@@ -15,7 +15,7 @@
     { id: 'orders.sample', title: t('orders.cmd.sample'), group: OS, keywords: ['test', 'demo', 'fake'], run: () => NS.sampleActions.quick() },
     { id: 'orders.samples', title: t('orders.cmd.samples'), group: OS, keywords: ['test', 'demo', 'batch'], run: () => NS.sampleActions.options() },
     { id: 'orders.deleteSamples', title: t('orders.cmd.del_samples'), group: OS, keywords: ['test', 'demo', 'clear'], run: () => NS.sampleActions.deleteAll() },
-    { id: 'orders.save', title: t('orders.cmd.save'), group: O, when: () => editing() && E().status !== 'fulfilled' && E().status !== 'cancelled',
+    { id: 'orders.save', title: t('orders.cmd.save'), group: O, keys: ['Mod+S'], when: () => editing() && E().status !== 'fulfilled' && E().status !== 'cancelled',
       run: () => NS.editor.save() },
     { id: 'orders.confirm', title: t('orders.cmd.confirm'), group: O, when: () => editing() && E().status === 'draft',
       run: () => NS.editor.confirm() },
@@ -25,6 +25,7 @@
       run: () => NS.editor.cancel() },
     { id: 'orders.convert', title: t('orders.cmd.convert'), group: O,
       when: () => editing() && ['open', 'fulfilled'].includes(E().status) && !E().invoiceId, run: () => NS.editor.convert() },
+    { id: 'orders.pdf', title: t('orders.cmd.pdf'), group: O, when: () => editing() && !E().isNew, run: () => NS.editor.exportPdf() },
     { id: 'data.backup', title: t('orders.cmd.backup'), group: t('orders.cmd.g_data'), run: () => NS.dataActions.backup() },
   ];
   let runner = null;

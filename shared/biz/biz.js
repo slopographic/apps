@@ -80,7 +80,7 @@
   }
 
   /** An app's commands: registered with SlopCmd (the palette, remappable keys) when the page loads it, and [data-cmd]
-   *  elements run them on click. list: [{ id, title, group, keywords, when, run }]. Returns run(id) (true when it ran). */
+   *  elements run them on click. list: [{ id, title, group, keywords, keys, when, run }]. Returns run(id) (true when it ran). */
   function commands(app, own) {
     // every app that keeps records has "Fill with a sample…" (shared/biz/sample.js, loaded when it is first used)
     const list = own.concat([{ id: 'biz.sample', title: () => t('biz.cmd.sample'), group: () => t('biz.cmd.g_data'), keywords: ['random', 'example', 'demo', 'seed', 'test data'],   // i18n-ignore: a palette keyword (API)
@@ -88,7 +88,7 @@
     const byId = Object.fromEntries(list.map((c) => [c.id, c]));
     const C = g.SlopCmd;
     // title, group and description may be functions (the words in the chosen language): read again on a language change
-    const reg = () => C.register(list.map((c) => ({ id: c.id, title: val(c.title), group: val(c.group), description: val(c.description), keywords: c.keywords || [], keys: [], when: c.when, run: () => c.run() })));
+    const reg = () => C.register(list.map((c) => ({ id: c.id, title: val(c.title), group: val(c.group), description: val(c.description), keywords: c.keywords || [], keys: c.keys || [], when: c.when, run: () => c.run() })));
     if (C) {
       C.init({ app });
       reg();

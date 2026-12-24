@@ -108,7 +108,12 @@
         if (ps.ok) st.products = ps.value;
         lineOpts().onProduct(i, rec);
       }, { currency: st.currency }),
-      onRemove: (i) => { st.lines.splice(i, 1); setDirty(true); paint(); },
+      // a removed line comes back from the toast's Undo, in its place (while the same lines are open: not after a reload)
+      onRemove: (i) => {
+        const lines = st.lines, [gone] = lines.splice(i, 1);
+        setDirty(true); paint();
+        if (UI && UI.toast) UI.toast(tr('biz.ln.removed'), 6000, { label: tr('ui.undo'), run: () => { if (st.lines === lines) { lines.splice(Math.min(i, lines.length), 0, gone); setDirty(true); paint(); } } });
+      },
     });
 
     function paintCustomers() {
@@ -256,6 +261,8 @@
       live: () => st, repaint: () => paint(), note: (msg) => setMsg(msg, true), edited,
       isDirty: () => st.dirty, id: () => st.id, clean: () => setDirty(false),
       route: () => (st.id ? `${cfg.route}/${st.id}` : 'new'),
+      // the record is on screen: the edit view is the current one (back() leaves the record loaded, for the edit tab)
+      shown: () => !!(NS.state && NS.state.view === 'edit'),
     };
     return api;
   }

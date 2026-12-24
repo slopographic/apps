@@ -110,7 +110,7 @@
 
   NS.editor = Object.assign(ed, {
     issue, voidInvoice, removeDraft, preview,
-    state: () => { const st = ed.live(); return { open: !!st.id || st.lines.length > 0, status: st.status, payments: st.payments.length, dirty: st.dirty, isNew: ed.isNew() }; },
+    state: () => { const st = ed.live(); return { open: ed.shown() && (!!st.id || st.lines.length > 0), status: st.status, payments: st.payments.length, dirty: st.dirty, isNew: ed.isNew() }; },
   });
   NS.views = NS.views || {};
   NS.views.edit = { mount: ed.mount, refresh: () => {}, onShow: (id) => ed.open(id || null) };

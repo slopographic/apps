@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'orders.cmd.samples': 'Order: slumpade exempel… (alternativ)',
   'orders.cmd.del_samples': 'Order: ta bort alla exempel…',
   'orders.cmd.save': 'Order: spara',
+  'orders.cmd.pdf': 'Order: exportera PDF',
   'orders.cmd.confirm': 'Order: bekräfta (utkast till bekräftad)',
   'orders.cmd.fulfil': 'Order: leverera och ta ut ur lager…',
   'orders.cmd.cancel': 'Order: avbryt…',
