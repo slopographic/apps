@@ -88,4 +88,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'convert.tool.zip_ready': 'Zip ready.',
   'convert.tool.zip_sel': 'Download selected ({n}) as zip',
   'convert.tool.zipping': 'Packing the zip…',
+  'convert.ctx.convert_to': 'Convert to…',
+  'convert.cmd.remove_sel': 'Remove the selected files',
+  'convert.cmd.select_all': 'Select all files',
+  'convert.cmd.run': 'Convert the files',
 });
