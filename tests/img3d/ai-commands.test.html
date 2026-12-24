@@ -74,6 +74,29 @@
       expect(C.state().open).toMatch(/depth map/);
       expect((await C.exec('img3d.ai.import-depth-map', {})).ok).toBe(false);
     }, { timeout: 40000 });
+
+    it('a picture opened while Subject only still works on the last one gets its own mask, not the old one', async () => {
+      const A = W.SlopImg3D.app, D = W.document, real = W.SlopCutout, waits = [];
+      W.SlopCutout = { removeBackground: (input) => new Promise((res) => waits.push(() => res({ mask: new Uint8Array(input.width * input.height).fill(255), width: input.width, height: input.height }))) };
+      const box = D.getElementById('subject');
+      try {
+        box.checked = true; box.dispatchEvent(new W.Event('change'));
+        await waitFor(() => waits.length === 1);
+        const c = document.createElement('canvas'); c.width = 32; c.height = 32;
+        c.getContext('2d').fillRect(0, 0, 16, 16);
+        const opening = A.openBlob(await new Promise((res) => c.toBlob(res, 'image/png')), 'small.png');
+        await waitFor(() => A.state().img && A.state().img.W === 32, { timeout: 20000 });
+        waits[0]();                                  // the first picture's mask arrives after the second picture opened
+        await waitFor(() => waits.length === 2, { timeout: 20000 });
+        waits[1]();
+        await opening;
+        await waitFor(() => A.idle(), { timeout: 20000 });
+        expect(A.state().mask.w).toBe(32);
+      } finally {
+        W.SlopCutout = real; box.checked = false; box.dispatchEvent(new W.Event('change'));
+        await waitFor(() => A.idle(), { timeout: 20000 });
+      }
+    }, { timeout: 60000 });
   });
   SlopTest.run({ name: 'Slop Image to 3D assistant commands' });
   </script>
