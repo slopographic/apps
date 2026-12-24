@@ -7,7 +7,7 @@
   <script src="../harness.js"></script>
   <script src="fresh-app.js"></script>
   <script>
-  const { describe, it, expect } = SlopTest;
+  const { describe, it, expect, waitFor } = SlopTest;
   let win, D, S;
   const esc = () => D.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
   describe('390 × 844: the panels are a SlopSheet drawer from the right', () => {
@@ -34,6 +34,28 @@
       expect(S.isOpen()).toBe(false);
       btn.click();
       D.getElementById('viewport').dispatchEvent(new win.PointerEvent('pointerdown', { bubbles: true }));
+      expect(S.isOpen()).toBe(false);
+    });
+    it('with the drawer closed, Export stays on screen along the bottom, above nothing of the app, and opens Export As', async () => {
+      if (S.isOpen()) S.close();
+      const ex = D.getElementById('exportBtn'), r = ex.getBoundingClientRect();
+      expect([r.width > 0, r.left >= 0, r.right <= 390, r.top >= 0, r.bottom <= 844]).toEqual([true, true, true, true, true]);
+      expect(D.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2).closest('#exportBtn')).toBe(ex);
+      // The app (the tool strip and the status bar) ends where the footer begins.
+      const foot = D.querySelector('#panels .sf-p-foot').getBoundingClientRect();
+      expect(D.getElementById('app').getBoundingClientRect().bottom <= foot.top + 1).toBe(true);
+      ex.click();
+      const dlg = await waitFor(() => D.querySelector('.sui-dlg'));
+      expect(dlg.textContent).toContain('Export');
+      dlg.querySelector('.sui-x').click();
+    });
+    it('the footer\'s Layers button opens the whole drawer', async () => {
+      await waitFor(() => !D.querySelector('.sui-back'));
+      const more = D.querySelector('#panels .sf-foot-more');
+      expect(more.textContent).toBe('Layers');
+      more.click();
+      expect(S.isOpen()).toBe(true);
+      esc();
       expect(S.isOpen()).toBe(false);
     });
   });

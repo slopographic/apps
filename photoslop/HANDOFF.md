@@ -188,9 +188,12 @@ Desktop 1440×900 and phone 390×844 in Chromium, zero console errors: guide pan
 Under 900 px the panels column (`#panels`: Layers, History…) is a drawer from the right, under the top bar:
 `window.PS_SHEET = SlopSheet.attach({ side: 'end', toggles: [#panelToggle] })` in `wireMobile()` (`js/app/main.js`;
 `shared/ui/sheet.js`, see `shared/ui/HANDOFF.md`). The Layers button opens and closes it; the shared ×, Escape, a tap outside
-(on the picture too) and a swipe right close it. `css/extras.css` only sets `--ssh-top` (38 px, 66 px under 640 px) and
+(on the picture too) and a swipe right close it. `css/extras.css` sets `--ssh-top` (38 px, 66 px under 640 px) and
 `--ssh-z`; the old `panels-open` class and viewport listener are gone. A tool that uses Escape (a transform, a lasso) still
-gets it first. Test: `tests/photoslop/phone-panels.test.html`.
+gets it first. While the drawer is closed its footer stays along the bottom of the screen (Export, and Layers, the footer's
+`more` button, which opens the drawer), and the app above it is `--sf-foot-h` shorter: `css/extras.css` does for this end
+drawer what `shared/frame/frame.css` does for bottom sheets (rule 4 of `shared/frame/HANDOFF.md`).
+Test: `tests/photoslop/phone-panels.test.html`.
 
 ## Drawing and every tool for the assistant (`js/app/ai-draw.js`, `ai-tool-use.js`, `ai-draw-cmds.js`)
 Loaded on demand with the other `ai-*.js` (`SlopCmd.prepare()`); all `ps.ai.*`, hidden, one history step each, recordable as
