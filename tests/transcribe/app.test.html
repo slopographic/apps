@@ -99,6 +99,29 @@
       D.querySelectorAll('#trFiles li')[1].click();
       expect($('trPaneTitle').textContent).toBe('Voice note.m4a');
     });
+    it('Clear and × ask before a transcript that is only in this tab goes; a downloaded one or a waiting file goes at once', async () => {
+      const T = W.SlopTranscribe, ui = W.SlopUI, confirm = ui.confirm, asked = [];
+      ui.confirm = async (title) => { asked.push(title); return false; };   // Cancel
+      try {
+        expect(T.unsaved()).toBe(1);                                         // Board call was downloaded, Voice note not
+        await waitFor(() => W.SlopGuard);
+        T.select(T.selected);
+        expect(W.SlopGuard.hasUnsaved()).toBe(true);                         // leaving the page asks
+        $('trClear').click();
+        await waitFor(() => asked.length === 1);
+        await sleep(50);
+        expect(T.queue.items.length).toBe(2);
+        expect(asked[0]).toBe('Remove transcripts you have not saved?');
+        D.querySelectorAll('#trFiles .tr-x')[1].click();                     // Voice note
+        await waitFor(() => asked.length === 2);
+        await sleep(50);
+        expect(T.queue.items.length).toBe(2);
+        T.add([mp3('Extra.mp3')]);
+        D.querySelectorAll('#trFiles .tr-x')[2].click();                     // waiting, nothing read yet
+        await waitFor(() => T.queue.items.length === 2);
+        expect(asked.length).toBe(2);
+      } finally { ui.confirm = confirm; }
+    });
     it('a language chosen in the dialog reaches the engine as its Whisper code and is named in English', async () => {
       seen.length = 0;
       W.SlopTranscribe.add([mp3('Hula.mp3')]);

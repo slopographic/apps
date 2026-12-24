@@ -4,7 +4,9 @@
  *     engine: { prepare(onStatus, model), samples(file) -> Float32Array (16 kHz mono), detect(samples) -> [{ code, p }],
  *               transcribe(samples, language, onProgress, model) -> { segments, language } }
  *   q.add(files) -> the new items; q.remove(id); q.clear(); q.get(id); q.items (a copy); q.busy
- *   q.run({ language, choose }) reads every waiting (or failed) item in turn; q.stop() stops after the current one.
+ *   q.run({ language, choose }) reads every waiting (or failed) item in turn, also one put back in line (redo) or added
+ *     while it runs; false when it is already running (that run reads it) or there is nothing to read. q.stop() stops
+ *     after the current one.
  *     language 'auto': the quick model finds the language of the first 30 s (engine.detect, once per file, kept on the
  *     item); choose(language, item) -> model id (or a Promise of one) picks the model for that language (default: the
  *     engine's own choice, undefined).
@@ -71,16 +73,19 @@ export function createQueue({ engine, onChange = () => {} }) {
     changed();
   }
 
+  /** Reads in list order every waiting item, also those that wait only since the run began (a redo, a new file), and
+   *  once each item that had failed before it began. */
   async function run({ language = 'auto', onStatus, choose } = {}) {
     if (busy) return false;
-    const todo = items.filter((x) => x.status === 'waiting' || x.status === 'error');
-    if (!todo.length) return false;
+    const retry = new Set(items.filter((x) => x.status === 'error'));
+    const next = () => items.find((x) => x.status === 'waiting' || (x.status === 'error' && retry.has(x)));
+    if (!next()) return false;
     busy = true; stopping = false; changed();
     try {
       await engine.prepare(onStatus);
-      for (const it of todo) {
-        if (stopping) break;
-        if (find(it.id)) await one(it, language, choose, onStatus);
+      for (let it = next(); it && !stopping; it = next()) {
+        retry.delete(it);
+        await one(it, language, choose, onStatus);
       }
     } finally { busy = false; stopping = false; changed(); }
     return true;
