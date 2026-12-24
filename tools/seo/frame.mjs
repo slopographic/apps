@@ -47,6 +47,7 @@ const TYPE = {
   'audio/mpeg': 'MP3', 'audio/wav': 'WAV', 'audio/ogg': 'Ogg', 'audio/flac': 'FLAC', 'audio/mp4': 'M4A',
   'audio/aac': 'AAC', 'audio/opus': 'Opus', 'text/css': 'CSS', 'text/javascript': 'JavaScript',
   'application/javascript': 'JavaScript', 'text/x-python': 'Python', 'text/typescript': 'TypeScript',
+  'text/vnd.mermaid': 'Mermaid', 'application/x-slop-diagram': 'JSON',
 };
 const typeName = (t, L) => { const v = TYPE[t] || t; return v.startsWith('k:') ? L.t('seo.ui.type.' + v.slice(2)) : v; };
 export const fileTypeList = (app, L = ROOT_L) => [...new Set((app.accepts || []).map((t) => typeName(t, L)))];
