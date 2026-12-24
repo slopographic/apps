@@ -6,9 +6,11 @@ read-only layer (toggle on the calendar page), and completing a task in either a
 ## Files
 - `index.html`, `css/todo.css`: the page. Views on the left, the list on the right. At 390 px the views become a row of buttons.
 - `js/ui/app.js` (`SlopTodo.app`): views (Today, Upcoming, All, one per list), quick add (Enter), show done, search, New list,
-  and `?task=id` (the Calendar's link) that opens that task's editor.
+  and `?task=id` (the Calendar's link) that opens that task's editor. Quick add in Upcoming makes the task due tomorrow.
+  A redraw gives the keyboard focus back to the same view button or row (the next row when the task left the view).
 - `js/ui/list.js`: rows, subtasks indented under their parent, due text ("Overdue", "Today · 15:00"), facts line.
-- `js/ui/editor.js`: the task dialog. Subtasks are added and ticked inside it and saved at once.
+- `js/ui/editor.js`: the task dialog. Subtasks are added (the Add button or Enter in their field) and ticked inside it and
+  saved at once. A tap beside the dialog does not close it, so typed text is not lost (Cancel, × or Escape do).
 - `js/ui/commands.js` (SlopCmd), `js/config.js` (config kind `todo`).
 - Shared: `shared/tasks/logic.js` (SlopTasks: due moment, buckets, complete, sort, lists; no storage) and
   `shared/tasks/store.js` (SlopTaskStore: form to record, save, patch, complete, reopen, remove with subtasks).
@@ -42,7 +44,8 @@ read-only layer (toggle on the calendar page), and completing a task in either a
 ## Tests
 - `node tests/run.mjs todo`: `tests/node/todo-logic.test.mjs` (due moments, buckets, repeating completion, views, sort,
   progress, lists, and reminder due times with snooze and dismiss on fixed dates), and `tests/todo/todo.test.html` (a task with
-  a due time shows in the Calendar's week view, completing it in To-do removes the block, reopening it brings it back).
+  a due time shows in the Calendar's week view, completing it in To-do removes the block, reopening it brings it back), and `tests/todo/editor.test.html` (Enter adds a subtask, a tap beside the editor keeps it
+  open, quick add in Upcoming, focus kept after a redraw).
 
 ## Not done or not checked
 - No drag to reschedule a task (use the editor). Tags are not filtered in the sidebar.
