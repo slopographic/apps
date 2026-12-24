@@ -9,7 +9,7 @@ finds in its code (`node tools/i18n/i18n.mjs extract <app>` lists them). The rat
 
 | Table | Keys | en | es | fr | de | pt-BR | it | ar | sv | zh-CN | zh-TW | ja | ko | hi | ru | uk | pl | nl | tr | id | vi | he | sw | am | ha | yo | ig | zu | xh | af |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Shared chrome (header, switcher, footer, Settings) | 252 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
+| Shared chrome (header, switcher, footer, Settings) | 258 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
 | Shared components (shared/i18n/ui) | 223 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
 | Shared components, more (shared/i18n/ui/<code>/) | 3233 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared ai (shared/ai/i18n/) | 1181 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
@@ -73,7 +73,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 | 43 | Slop Transcribe | transcribe | 150 | 96 | 54 | 0 of 29 |
 | 44 | Slop Scan | scan | 147 | 119 | 28 | 0 of 29 |
 | 45 | Slopnodes | nodes | 146 | 99 | 47 | 0 of 29 |
-| 46 | Settings page | settings | 145 | 139 | 6 | 0 of 29 |
+| 46 | Settings page | settings | 146 | 140 | 6 | 0 of 29 |
 | 47 | Slop Watermark | watermark | 138 | 104 | 34 | 0 of 29 |
 | 48 | Slop Signature | signature | 136 | 135 | 1 | 0 of 29 |
 | 49 | Slop Sheets | sheetview | 122 | 78 | 44 | 0 of 29 |
@@ -95,7 +95,7 @@ Shared code (shell/, shared/) still has 3075 hard-coded strings; most belong to 
 | 65 | Checksum | checksum | 42 | 24 | 18 | 0 of 29 |
 | 66 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 22663 strings in 66 apps.
+Total: 22664 strings in 66 apps.
 
 ## Apps with tables, per language
 
