@@ -52,6 +52,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'clean.err.unsupported': '不支持 {format} 文件。请先将图片导出为 JPEG、PNG、WebP 或 TIFF。',
   'clean.err.not_picture': '这不是 JPEG、PNG、WebP 或 TIFF 图片。',
   'clean.err.unreadable': '无法读取此文件。',
+  'clean.err.damaged': '此图片已损坏，无法读取（{reason}）。',
   'clean.err.clean_failed': '无法清理此图片：{reason}。原件未被改动。',
   'clean.err.cannot_write': '无法清理此图片：不支持 {format} 文件。请先将其导出为 JPEG、PNG、WebP 或 TIFF。原件未被改动。',
 });

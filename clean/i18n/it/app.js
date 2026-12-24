@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'clean.err.unsupported': 'I file {format} non sono supportati. Esporta prima l’immagine in JPEG, PNG, WebP o TIFF.',
   'clean.err.not_picture': 'Non è un’immagine JPEG, PNG, WebP o TIFF.',
   'clean.err.unreadable': 'Questo file non può essere letto.',
+  'clean.err.damaged': 'Questa immagine è danneggiata e non può essere letta ({reason}).',
   'clean.err.clean_failed': 'Impossibile pulire questa immagine: {reason}. L’originale è intatto.',
   'clean.err.cannot_write': 'Impossibile pulire questa immagine: i file {format} non sono supportati. Esportarli prima in JPEG, PNG, WebP o TIFF. L’originale è intatto.',
 });

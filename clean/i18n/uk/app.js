@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'clean.err.unsupported': 'Файли {format} не підтримуються. Спершу експортуйте зображення як JPEG, PNG, WebP або TIFF.',
   'clean.err.not_picture': 'Це не зображення JPEG, PNG, WebP або TIFF.',
   'clean.err.unreadable': 'Цей файл не вдалося прочитати.',
+  'clean.err.damaged': 'Це зображення пошкоджене і не може бути прочитане ({reason}).',
   'clean.err.clean_failed': 'Не вдалося очистити це зображення: {reason}. Оригінал не змінено.',
   'clean.err.cannot_write': 'Не вдалося очистити це зображення: файли {format} не підтримуються. Спершу експортуйте їх як JPEG, PNG, WebP або TIFF. Оригінал не змінено.',
 });

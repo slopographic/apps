@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'clean.err.unsupported': '{format}-bestanden worden niet ondersteund. Exporteer de foto eerst als JPEG, PNG, WebP of TIFF.',
   'clean.err.not_picture': 'Dit is geen JPEG-, PNG-, WebP- of TIFF-foto.',
   'clean.err.unreadable': 'Dit bestand kon niet worden gelezen.',
+  'clean.err.damaged': 'Deze foto is beschadigd en kon niet worden gelezen ({reason}).',
   'clean.err.clean_failed': 'Deze foto kon niet worden opgeschoond: {reason}. Het origineel is ongewijzigd.',
   'clean.err.cannot_write': 'Deze foto kon niet worden opgeschoond: {format}-bestanden worden niet ondersteund. Exporteer ze eerst als JPEG, PNG, WebP of TIFF. Het origineel is ongewijzigd.',
 });

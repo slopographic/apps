@@ -61,6 +61,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'clean.err.unsupported': 'Pliki {format} nie są obsługiwane. Najpierw wyeksportuj obraz jako JPEG, PNG, WebP lub TIFF.',
   'clean.err.not_picture': 'To nie jest obraz JPEG, PNG, WebP ani TIFF.',
   'clean.err.unreadable': 'Nie udało się odczytać tego pliku.',
+  'clean.err.damaged': 'Ten obraz jest uszkodzony i nie udało się go odczytać ({reason}).',
   'clean.err.clean_failed': 'Nie udało się wyczyścić tego obrazu: {reason}. Oryginał pozostał nietknięty.',
   'clean.err.cannot_write': 'Nie udało się wyczyścić tego obrazu: pliki {format} nie są obsługiwane. Najpierw wyeksportuj je jako JPEG, PNG, WebP lub TIFF. Oryginał pozostał nietknięty.',
 });

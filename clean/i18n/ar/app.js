@@ -67,6 +67,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'clean.err.unsupported': "ملفات {format} غير مدعومة. صدّر الصورة أولًا كـ JPEG أو PNG أو WebP أو TIFF.",
   'clean.err.not_picture': "هذه ليست صورة JPEG أو PNG أو WebP أو TIFF.",
   'clean.err.unreadable': "تعذّرت قراءة هذا الملف.",
+  "clean.err.damaged": "هذه الصورة تالفة ولا يمكن قراءتها ({reason}).",
   'clean.err.clean_failed': "تعذّر تنظيف هذه الصورة: {reason}. الأصل لم يُمس.",
   'clean.err.cannot_write': "تعذّر تنظيف هذه الصورة: ملفات {format} غير مدعومة. صدّرها أولًا كـ JPEG أو PNG أو WebP أو TIFF. الأصل لم يُمس.",
 });

@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'clean.err.unsupported': 'Arquivos {format} não são compatíveis. Exporte a imagem como JPEG, PNG, WebP ou TIFF primeiro.',
   'clean.err.not_picture': 'Esta não é uma imagem JPEG, PNG, WebP ou TIFF.',
   'clean.err.unreadable': 'Não foi possível ler este arquivo.',
+  'clean.err.damaged': 'Esta imagem está danificada e não pôde ser lida ({reason}).',
   'clean.err.clean_failed': 'Não foi possível limpar esta imagem: {reason}. O original não foi alterado.',
   'clean.err.cannot_write': 'Não foi possível limpar esta imagem: arquivos {format} não são compatíveis. Exporte-os primeiro como JPEG, PNG, WebP ou TIFF. O original não foi alterado.',
 });
