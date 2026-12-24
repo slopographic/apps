@@ -96,6 +96,22 @@ export function adjustForStructure(ast, sheetName, curSheet, axis, at, count) {
     if (n[lo] >= max) return { t: 'err', v: '#REF!' };
   });
 }
+/** Re-point references to a block that was cut and pasted: a reference lying wholly inside rect {r1,c1,r2,c2} of sheet
+    `from` moves by (dr, dc) to sheet `to`, its absolute parts too. curSheet = name of the formula's sheet. */
+export function moveAst(ast, from, to, curSheet, rect, dr, dc) {
+  const same = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
+  return mapAst(ast, (n) => {
+    if (n.t !== 'ref' || n.kind === 'cols' || n.kind === 'rows' || !same(n.sheet || curSheet, from)) return;
+    if (n.r1 < rect.r1 || n.r2 > rect.r2 || n.c1 < rect.c1 || n.c2 > rect.c2) return;
+    n.r1 += dr; n.r2 += dr; n.c1 += dc; n.c2 += dc;
+    if (n.sheet || !same(to, curSheet)) n.sheet = to;
+    if (n.r1 < 0 || n.c1 < 0 || n.r2 >= MAX_ROWS || n.c2 >= MAX_COLS) return { t: 'err', v: '#REF!' };
+  });
+}
+/** Name the sheet on every reference that has none (a formula moved to another sheet keeps pointing at its own). */
+export function qualifyAst(ast, sheetName) {
+  return mapAst(ast, (n) => { if (n.t === 'ref' && !n.sheet) n.sheet = sheetName; });
+}
 /** Rename sheet references. */
 export function renameSheetAst(ast, from, to) {
   return mapAst(ast, (n) => { if (n.t === 'ref' && n.sheet && n.sheet.toLowerCase() === from.toLowerCase()) n.sheet = to; });
