@@ -16,6 +16,7 @@
   <script src="../../shared/intake/outtake.js"></script>
   <script src="../../shared/ops/entry.js"></script>
   <script>
+  /* Covers: notes/js/tabs.js */
   const { describe, it, expect, waitFor, sleep, run } = SlopTest;
   const f = document.getElementById('app');
   const W = () => f.contentWindow;
@@ -65,6 +66,24 @@
       tabEls()[0].click();
       expect(q('#nt-title').value).toBe('Alpha');
     }, { timeout: 90000 });
+
+    it('renaming the tab renames the note, and the title field renames the tab after that', async () => {
+      await open();
+      q('#nt-new').click();
+      await waitFor(() => !q('#nt-note').hidden && W().SlopDocTabs, { timeout: 8000 });
+      await waitFor(() => tabEls().length >= 1);
+      type('#nt-title', 'Old');
+      await saved();
+      await W().SlopDocTabs.rename(null, 'New');   // File > Rename…, F2 and a double-click on the tab end here
+      const active = () => W().document.querySelector('#nt-tabs .sl-doctab[aria-selected="true"]');
+      expect(q('#nt-title').value).toBe('New');
+      expect(active().textContent).toContain('New');
+      await saved();
+      const rec = (await W().SlopHub.list({ accept: ['text/markdown'] })).find((r) => r.meta && r.meta.title === 'New');   // intake-ok: reading the test's note back
+      expect(!!rec && rec.name).toBe('New.md');
+      type('#nt-title', 'Third');
+      expect(active().textContent).toContain('Third');
+    }, { timeout: 60000 });
   });
   run({ name: 'Slop Notes tabs' });
   </script>

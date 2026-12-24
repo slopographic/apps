@@ -9,6 +9,7 @@
   <iframe id="app" src="about:blank"></iframe>
   <script src="../harness.js"></script>
   <script>
+  /* Covers: docs/js/ui/tabs.js */
   const { describe, it, expect, waitFor, sleep, run } = SlopTest;
   const f = document.getElementById('app');
 
@@ -55,6 +56,22 @@
       tabEls(W)[0].click();
       expect(text(W)).toBe('First tab');
     }, { timeout: 90000 });
+
+    it('renaming the tab renames the file: the name field and downloads follow, and the name field still renames the tab', async () => {
+      const W = f.contentWindow && f.contentWindow.SlopDocs && f.contentWindow.SlopDocs.ready ? f.contentWindow : await open();   // the page the test above left
+      W.document.querySelector('.sl-doctabs-new').click();
+      typeText(W, 'Body');
+      await W.SlopDocTabs.rename(null, 'Report');   // File > Rename, F2 and a double-click on the tab end here
+      const active = () => W.document.querySelector('#tabs .sl-doctab[aria-selected="true"]');
+      expect(W.SlopDocs.displayName()).toBe('Report');
+      expect(W.document.getElementById('docName').value).toBe('Report');
+      expect(active().textContent).toContain('Report');
+      const name = W.document.getElementById('docName');
+      name.value = 'Final';
+      name.dispatchEvent(new W.Event('change'));
+      expect(active().textContent).toContain('Final');
+      expect(W.SlopDocs.saveName()).toBe('Final.sdoc');
+    }, { timeout: 60000 });
   });
   run({ name: 'Slop Docs tabs' });
   </script>

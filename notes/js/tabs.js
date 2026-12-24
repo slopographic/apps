@@ -80,11 +80,24 @@ const adapter = {
   },
 };
 
+/** A rename on the strip (double-click, F2, its menu, File > Rename…) renames the note: its title takes the name and the
+ * tab goes back to following the title, so the title field, the list, the tab and the Drive file keep one name. */
+function takeTabName(why, tab) {
+  if (why !== 'content' || !tab) return;
+  const row = api.tabs().find((r) => r.doc === tab.doc);
+  if (!row || !row.name) return;
+  const n = noteOf(tab.doc);
+  if (n) { n.title = row.name; store.touch(n); }
+  api.setName(tab.doc, null);
+  redraw();
+}
+
 /** Mounts the strip. Call restore() once the notes are loaded from Slop Drive. */
 export function init(opts = {}) {
   redraw = opts.redraw || redraw;
   api = SlopDocTabs.mount(document.getElementById('nt-tabs'), adapter, { appId: 'notes' });
   api.on(() => { if (window.SlopGuard) SlopGuard.setUnsaved('notes', store.hasPending()); });
+  api.on(takeTabName);
   session = SlopDocTabs.session('notes', api, { notice: toast });
   return session;
 }

@@ -95,6 +95,19 @@
   S.syncTab = () => { if (current()) copyOut(current()); };
   S.tabsApi = () => tabs;
 
+  /** A rename on the strip (File > Rename, F2, a double-click) becomes the file name, which the name field, the downloads,
+   * Send to and the Drive file all read; the tab then follows the file name again, so a later edit of the name field shows. */
+  function takeTabName(why, tab) {
+    if (why !== 'content' || !tab) return;
+    const row = tabs.tabs().find((r) => r.doc === tab.doc);
+    if (!row || !row.name) return;
+    const T = tab.doc;
+    T.file.name = baseName(row.name) + '.sdoc';
+    T.file.dirty = true;
+    tabs.setName(T, null);
+    if (T === current()) S.emit('view');
+  }
+
   /** Mount the strip and its session. Returns the session: call session.restore() once, after the engine is ready. */
   S.mountTabs = function () {
     const host = document.getElementById('tabs');
@@ -104,6 +117,7 @@
     S.on('doc', sync);
     const guard = () => { if (window.SlopGuard) SlopGuard.setUnsaved('docs', tabs.tabs().some((t) => t.dirty)); };
     tabs.on(guard);
+    tabs.on(takeTabName);
     return SlopDocTabs.session('docs', tabs, { notice: (msg) => { if (window.SlopUI) SlopUI.toast(msg, 4200); } });
   };
 })();
