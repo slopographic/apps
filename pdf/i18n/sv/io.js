@@ -119,4 +119,10 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'pdf.io.cover_made#one': '{n} sida är nu en bild: den gamla texten är borta för gott.',
   'pdf.io.cover_undo': 'Gör om sidor till bilder',
   'pdf.io.cover_file_name': 'Bildsidor.pdf',
+  // core/util.js (sidintervall)
+  'pdf.core.range_empty': 'Ange minst ett sidintervall, till exempel 1-3, 5, 8-',
+  'pdf.core.range_bad': '”{range}” är inget sidintervall',
+  'pdf.core.range_out': '”{range}” ligger utanför 1–{max}',
+  // io/export.js
+  'pdf.io.check_pages': 'Kontrollen misslyckades: {want} sidor väntades, {got} blev det.',
 });

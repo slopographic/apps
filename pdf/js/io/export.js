@@ -269,7 +269,7 @@
   /** Re-opens output with pdf.js; resolves the pdf.js doc (caller destroys) after checking the page count. */
   E.openOutput = async function (bytes, expected) { await E.libs();
     var r = await E.openPdfjs(bytes, 'output', null);
-    if (expected != null && r.doc.numPages !== expected) { await r.doc.destroy(); throw new Error('Validation failed: expected ' + expected + ' pages, got ' + r.doc.numPages + '.'); }
+    if (expected != null && r.doc.numPages !== expected) { await r.doc.destroy(); throw new Error(U.t('pdf.io.check_pages', { want: expected, got: r.doc.numPages })); }
     return r.doc;
   };
   E.validate = async function (bytes, expected) { var d = await E.openOutput(bytes, expected); var n = d.numPages; await d.destroy(); return n; };
