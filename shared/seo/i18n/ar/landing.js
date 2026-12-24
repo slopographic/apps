@@ -156,4 +156,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.landing.creative-slop-pro.description': 'بدائل مجانية في متصفحك لتحرير الصور على طراز Photoshop، ورسم المتجهات على طراز Illustrator، ومونتاج الفيديو. ليست منتجات Adobe؛ دون حساب أو تثبيت.',
   'seo.landing.compare.title': 'كل تطبيقات Slopographic وكيف تقارن كل منها بالأدوات الأخرى | Slopographic',
   'seo.landing.compare.description': 'كل تطبيقات Slopographic في جدول واحد، مع رابط لمقارنتها جنباً إلى جنب بأدوات مثل Photopea وAcrobat وQuickBooks، وميزاتها وأنواع ملفاتها.',
+  'seo.landing.translate.title': 'مترجم خاص داخل متصفحك: نصوص وترجمات | Slop Translate',
+  'seo.landing.translate.description': 'ترجم النصوص وترجمات SRT أو VTT على جهازك بمترجم المتصفح أو بنموذج ذكاء اصطناعي. مع الاحتفاظ بالتوقيت والمصطلحات، دون رفع أي شيء.',
 });

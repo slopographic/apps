@@ -646,5 +646,14 @@
   "state": "app",
   "snapshot": "page",
   "driven": true
+ },
+ "translate": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
  }
 }

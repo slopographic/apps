@@ -156,4 +156,6 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.landing.creative-slop-pro.description': '類似 Photoshop 照片編輯、類似 Illustrator 向量繪圖與影片剪輯的免費瀏覽器替代方案。非 Adobe 產品，無需帳戶或安裝。',
   'seo.landing.compare.title': '所有 Slopographic 應用程式，以及各自與其他工具的比較 | Slopographic',
   'seo.landing.compare.description': '所有 Slopographic 應用程式集中於一張表格，並附上各自與 Photopea、Acrobat、QuickBooks 等工具的並排比較連結，以及其功能與檔案類型。',
+  'seo.landing.translate.title': '瀏覽器中的私密翻譯：文字與字幕 | Slop Translate',
+  'seo.landing.translate.description': '在您的裝置上，借助瀏覽器翻譯器或 AI 模型翻譯文字和 SRT 或 VTT 字幕。保留時間碼和術語，不會上傳任何內容。',
 });

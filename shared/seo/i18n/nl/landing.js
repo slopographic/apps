@@ -156,4 +156,6 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.landing.creative-slop-pro.description': 'Gratis alternatieven in de browser voor fotobewerking, vectortekenen en videobewerking. Geen Adobe-producten; geen account en geen installatie.',
   'seo.landing.compare.title': 'Alle Slopographic-apps vergeleken met andere tools | Slopographic',
   'seo.landing.compare.description': 'Elke Slopographic-app in één tabel, met een link naar de vergelijking naast elkaar met tools als Photopea, Acrobat en QuickBooks, en de bestandstypen.',
+  'seo.landing.translate.title': 'Privévertaler in je browser: tekst en ondertitels | Slop Translate',
+  'seo.landing.translate.description': 'Vertaal tekst en SRT- of VTT-ondertitels op je apparaat met de vertaler van de browser of een AI-model. Tijden en termen behouden, niets geüpload.',
 });

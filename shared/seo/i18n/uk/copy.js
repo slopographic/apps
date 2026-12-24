@@ -188,4 +188,6 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.page.how-it-works.title': 'Як працює Slopographic: локальні файли, сховище, мережа | Slopographic',
   'seo.page.how-it-works.crumb': 'Як це працює',
   'seo.page.how-it-works.description': 'Як працюють застосунки Slopographic: файли лишаються на вашому пристрої, які API браузера вони використовують, кожен запит до мережі та як перевірити.',
+  'seo.app.translate.title': 'Slop Translate: приватний перекладач тексту й субтитрів | Slopographic',
+  'seo.app.translate.description': 'Перекладайте текст, Markdown і субтитри SRT чи VTT у браузері зі збереженням таймінгів і глосарієм для ваших термінів. Нічого не завантажується.',
 });

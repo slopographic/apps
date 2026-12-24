@@ -73,6 +73,7 @@
     nodes: '<circle cx="12" cy="14" r="3"/><circle cx="36" cy="14" r="3"/><circle cx="24" cy="34" r="3"/><path d="M15 14h18M13 17l9 14M35 17l-9 14"/>',
     signature: '<rect x="6" y="10" width="36" height="28" rx="3"/><path d="M6 13l18 13 18-13"/><path d="M14 33c3-5 5-5 6-2s3 3 5-1 4-3 5 0 3 2 6-1"/>',
     speak: '<path d="M8 18v12h7l10 8V10l-10 8z"/><path d="M31 18a8 8 0 0 1 0 12M35 13a14 14 0 0 1 0 22"/>',
+    translate: '<rect x="6" y="7" width="21" height="19" rx="3"/><path d="M11 21l5.5-10 5.5 10M13 17.5h7"/><path d="M27 18h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-3v5l-6-5h-5a3 3 0 0 1-3-3v-7"/><path d="M28 24h10M33 22v2M36 24c-1 4-3 6.5-6 8M31 28c1.5 1.5 3 2.6 5 3.4"/>',
     transcribe: '<rect x="18" y="6" width="12" height="22" rx="6"/><path d="M12 22a12 12 0 0 0 24 0M24 34v6M17 40h14"/>',
     audio: '<path d="M5 24h3M12 18v12M18 12v24M24 20v8M30 9v30M36 16v16M42 22v4"/><path d="M15 4h-4v40h4M33 4h4v40h-4"/>',
     recorder: '<rect x="5" y="9" width="38" height="26" rx="3"/><path d="M17 41h14M24 35v6"/><circle cx="24" cy="22" r="6"/>',

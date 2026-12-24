@@ -242,4 +242,10 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.reg.authenticator.tagline': 'Ist Ihr Text heimlich Slop? Lassen Sie ihn zertifizieren.',
   'seo.reg.paint-classic.title': 'Paint Classic: das Malprogramm von 1998',
   'seo.reg.paint-classic.tagline': 'Das Erlebnis von 1998. Jedes MS-Paint-Werkzeug.',
+  'seo.reg.translate.title': 'Privater Übersetzer für Text und Untertitel',
+  'seo.reg.translate.tagline': 'Übersetzen Sie Text und Untertitel auf Ihrem Gerät. Nichts wird hochgeladen.',
+  'seo.reg.translate.features.0': 'Text, Markdown und Untertitel (.srt, .vtt), die ihre Zeiten behalten',
+  'seo.reg.translate.features.1': 'Der Übersetzer des Browsers oder ein KI-Modell auf diesem Gerät',
+  'seo.reg.translate.features.2': 'Erkennt die Sprache; ein Glossar für Begriffe, die bleiben sollen',
+  'seo.reg.translate.features.3': 'Zwei Felder oder Zeile für Zeile; kopieren, herunterladen oder beide Sprachen in einer Datei',
 });

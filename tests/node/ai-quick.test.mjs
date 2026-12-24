@@ -25,7 +25,7 @@
 //    shared/ai/quick/apps/slopedit.js, shared/ai/quick/apps/sorter.js, shared/ai/quick/apps/speak.js, shared/ai/quick/apps/stems.js
 //    shared/ai/quick/apps/tables.js, shared/ai/quick/apps/text.js
 //    shared/ai/quick/apps/time.js, shared/ai/quick/apps/timesheets.js, shared/ai/quick/apps/todo.js, shared/ai/quick/apps/trace.js
-//    shared/ai/quick/apps/transcribe.js, shared/ai/quick/apps/upscale.js, shared/ai/quick/apps/vector.js
+//    shared/ai/quick/apps/transcribe.js, shared/ai/quick/apps/translate.js, shared/ai/quick/apps/upscale.js, shared/ai/quick/apps/vector.js
 //    shared/ai/quick/apps/unzip.js, shared/ai/quick/apps/watermark.js, shared/ai/quick/apps/wheel.js, shared/ai/quick/apps/workflows.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

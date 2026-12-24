@@ -242,4 +242,10 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.authenticator.tagline': '내 글이 몰래 엉터리 AI 글은 아닌가요? 인증받으세요.',
   'seo.reg.paint-classic.title': 'Paint Classic: 1998년 그림판',
   'seo.reg.paint-classic.tagline': '1998년의 경험. MS 그림판의 모든 도구.',
+  'seo.reg.translate.title': '텍스트와 자막을 위한 개인 번역기',
+  'seo.reg.translate.tagline': '텍스트와 자막을 기기에서 번역합니다. 아무것도 업로드되지 않습니다.',
+  'seo.reg.translate.features.0': '시간을 유지하는 텍스트, Markdown, 자막(.srt, .vtt)',
+  'seo.reg.translate.features.1': '브라우저 자체 번역기 또는 이 기기의 AI 모델',
+  'seo.reg.translate.features.2': '언어를 자동 감지하며, 유지할 용어를 담는 용어집',
+  'seo.reg.translate.features.3': '두 칸 또는 줄별 보기. 복사, 내려받기, 또는 한 파일에 두 언어',
 });

@@ -98,6 +98,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.landing.transcribe.description': 'Spela in din röst eller lägg till ljud- och videofiler, så gör Whisper om talet till text i din webbläsare. Redigera och spara sedan TXT, Word, SRT eller VTT.',
   'seo.landing.speak.title': 'Text till tal, gratis och privat: läs upp eller spara MP3 | Slop Speak',
   'seo.landing.speak.description': 'Gratis text till tal i webbläsaren: hör text, PDF- eller Word-filer läsas upp med meningen markerad och spara som MP3 eller WAV. Inget laddas upp.',
+  'seo.landing.translate.title': 'Privat översättare i webbläsaren: text och undertexter | Slop Translate',
+  'seo.landing.translate.description': 'Översätt text och undertexter i SRT eller VTT på din enhet med webbläsarens översättare eller en AI-modell. Tider och termer behålls, inget laddas upp.',
   'seo.landing.recorder.title': 'Gratis skärminspelare med webbkamera, ingen installation | Slopographic',
   'seo.landing.recorder.description': 'Slop Recorder spelar in skärm, fönster eller flik, webbkamera och mikrofon i webbläsaren, med nedräkning, paus och trimning. Inget konto, ingen vattenstämpel.',
   'seo.landing.shrink.title': 'Gratis videokomprimering till exakt storlek | Slopographic',

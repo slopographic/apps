@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.appdesc.transcribe': 'Gör en röstinspelning, en MP3 eller ljudet i en video till text på den här enheten, och spara som text, Word eller undertexter.',
   'ui.appdesc.speak': 'Hör valfri text läsas upp med webbläsarens röster, med varje mening markerad medan den läses, eller spara den som en WAV- eller MP3-fil som görs på den här enheten.',
   'ui.appdesc.stems': 'Ta bort sången ur en låt för karaoke på en gång, eller dela upp den i sång, trummor, bas och övrigt med AI på din enhet. Hittar även BPM och tonart.',
+  'ui.appdesc.translate': 'Översätt text, Markdown och undertexter på den här enheten med webbläsarens egen översättare eller en AI-modell; undertexterna behåller sina tider, och en ordlista behåller dina termer.',
   'ui.appdesc.recorder': 'Spela in skärmen, ett fönster eller en flik, webbkameran eller mikrofonen, eller skärmen med webbkameran i ett hörn. Trimma och spara som WebM, MP4 eller GIF.',
   'ui.appdesc.shrink': 'Krymp en video så att den ryms inom en storleksgräns: 10 MB för Discord, 25 MB för e-post eller valfri storlek. Bithastigheten räknas fram ur längden, med två omgångar för att träffa rätt, på den här enheten.',
   'ui.appdesc.audio': 'Klipp, trimma och sätt ihop ljudfiler på den här enheten: toningar, volym, hastighet och tonhöjd, equalizer och brusreducering, som MP3, WAV eller ringsignal.',

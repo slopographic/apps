@@ -76,4 +76,5 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.appdesc.paint_classic': 'De ervaring van 1998: elk gereedschap van MS Paint, in een venster dat er net zo aanvoelt.',
   'ui.theme.not_listed': 'Dat thema staat niet in de lijst.',
   'ui.theme.no_storage': 'Kan niet opslaan: de opslag van de browser is geblokkeerd.',
+  'ui.appdesc.translate': 'Vertaalt tekst, Markdown en ondertitels op dit apparaat, met de vertaler van de browser of een AI-model; de ondertitels behouden hun tijden en een glossarium bewaart je termen.',
 });

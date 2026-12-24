@@ -76,4 +76,5 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.appdesc.paint_classic': '1998 年的體驗：每一項 MS Paint 工具，在一個感覺很像的視窗中。',
   'ui.theme.not_listed': '清單中沒有此佈景主題。',
   'ui.theme.no_storage': '無法儲存：瀏覽器儲存空間已被封鎖。',
+  'ui.appdesc.translate': '在這台裝置上翻譯文字、Markdown 和字幕，使用瀏覽器翻譯器或 AI 模型；字幕保留時間碼，術語表會保存您的術語。',
 });

@@ -188,4 +188,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.page.how-it-works.title': 'Jak działa Slopographic: pliki lokalnie, pamięć i sieć | Slopographic',
   'seo.page.how-it-works.crumb': 'Jak to działa',
   'seo.page.how-it-works.description': 'Jak działają aplikacje Slopographic: pliki zostają na Twoim urządzeniu, jakich interfejsów przeglądarki używają, każde żądanie sieciowe i jak to sprawdzić.',
+  'seo.app.translate.title': 'Slop Translate: prywatny tłumacz tekstu i napisów | Slopographic',
+  'seo.app.translate.description': 'Tłumacz tekst, Markdown oraz napisy SRT lub VTT w przeglądarce, z zachowanymi czasami i słownikiem dla twoich terminów. Nic nie jest wysyłane.',
 });

@@ -242,4 +242,10 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.reg.authenticator.tagline': 'Il tuo testo è segretamente slop? Fattelo certificare.',
   'seo.reg.paint-classic.title': 'Paint Classic: il programma di disegno del 1998',
   'seo.reg.paint-classic.tagline': 'L’esperienza del 1998. Tutti gli strumenti di MS Paint.',
+  'seo.reg.translate.title': 'Traduttore privato di testo e sottotitoli',
+  'seo.reg.translate.tagline': 'Traduci testo e sottotitoli sul tuo dispositivo. Nulla viene caricato.',
+  'seo.reg.translate.features.0': 'Testo, Markdown e sottotitoli (.srt, .vtt) che mantengono i tempi',
+  'seo.reg.translate.features.1': 'Il traduttore del browser, o un modello IA su questo dispositivo',
+  'seo.reg.translate.features.2': 'Rileva la lingua; un glossario dei termini da conservare',
+  'seo.reg.translate.features.3': 'Due riquadri o riga per riga; copia, scarica, o entrambe le lingue in un solo file',
 });

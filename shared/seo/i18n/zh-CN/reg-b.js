@@ -242,4 +242,10 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.reg.authenticator.tagline': '你的文字是不是偷偷变成了 slop？来认证一下吧。',
   'seo.reg.paint-classic.title': 'Paint Classic：1998 年的绘图程序',
   'seo.reg.paint-classic.tagline': '1998 年的体验，每一种 MS 画图工具都在。',
+  'seo.reg.translate.title': '文本与字幕的私密翻译工具',
+  'seo.reg.translate.tagline': '在你的设备上翻译文本和字幕。不会上传任何内容。',
+  'seo.reg.translate.features.0': '文本、Markdown 以及保留时间码的字幕（.srt、.vtt）',
+  'seo.reg.translate.features.1': '浏览器自带的翻译器，或本设备上的 AI 模型',
+  'seo.reg.translate.features.2': '自动检测语言；可保留术语的术语表',
+  'seo.reg.translate.features.3': '双文本框或逐行；复制、下载，或将两种语言放在一个文件中',
 });

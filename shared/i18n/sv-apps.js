@@ -50,6 +50,7 @@
     ['serials', 'Serienummerräknare', 'Räkna unika serienummer i en mängd bilder.'],
     ['transcribe', 'Transkribering', 'Tal, MP3 eller video till text på din enhet.'],
     ['speak', 'Text till tal', 'Hör valfri text läsas upp eller spara den som ljud.'],
+    ['translate', 'Översättare', 'Översätt text och undertexter på din enhet.'],
     ['recorder', 'Skärminspelning', 'Spela in skärmen, webbkameran eller mikrofonen.'],
     ['shrink', 'Videokomprimering', 'Krymp en video så att den ryms i Discord, e-post eller valfri storleksgräns.'],
     ['audio', 'Ljudredigerare', 'Klipp, sätt ihop och snygga till ljud, och spara som MP3 eller WAV.'],

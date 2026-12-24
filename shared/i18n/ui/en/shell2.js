@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.appdesc.transcribe': 'Turn a voice recording, an MP3 or the sound of a video into text on this device, then save it as text, Word or subtitles.',
   'ui.appdesc.speak': 'Hear any text read aloud with your browser\'s voices, each sentence highlighted as it is read, or save it as a WAV or MP3 file made on this device.',
   'ui.appdesc.stems': 'Take the vocals out of a song for karaoke at once, or split it into vocals, drums, bass and other with AI on your device. Finds the BPM and key too.',
+  'ui.appdesc.translate': 'Translate text, Markdown and subtitles on this device with the browser\'s own translator or an AI model; the subtitles keep their times, and a glossary keeps your terms.',
   'ui.appdesc.recorder': 'Record your screen, a window or tab, your webcam or microphone, or the screen with the webcam in a corner. Trim it and save as WebM, MP4 or GIF.',
   'ui.appdesc.shrink': 'Shrink a video to fit a size limit: 10 MB for Discord, 25 MB for email, or any size. The bitrate is worked out from the length, with two passes to fit, on this device.',
   'ui.appdesc.audio': 'Cut, trim and join audio files on this device: fades, volume, speed and pitch, an equaliser and noise reduction, saved as MP3, WAV or a ringtone.',
