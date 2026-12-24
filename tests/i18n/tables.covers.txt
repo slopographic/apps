@@ -6357,6 +6357,9 @@ Covers: transcribe/i18n/zh-CN/app.js
 Covers: transcribe/i18n/zh-CN/models.js
 Covers: transcribe/i18n/zh-TW/app.js
 Covers: transcribe/i18n/zh-TW/models.js
+Covers: typeface/i18n/en/page.js
+Covers: typeface/i18n/index.js
+Covers: typeface/i18n/sv/page.js
 Covers: upscale/i18n/ar/app.js
 Covers: upscale/i18n/ar/panel.js
 Covers: upscale/i18n/ar/tour.js
