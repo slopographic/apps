@@ -70,7 +70,7 @@
     }));
     e.tab = h('div', { class: 'ws-tab', role: 'tab' },
       h('button', { type: 'button', class: 'ws-tab-name', onclick: () => show(app.id) }, app.name),
-      h('button', { type: 'button', class: 'ws-tab-x', 'aria-label': tr('ui.close_name', 'Close {name}', { name: app.name }), title: tr('ui.close_name', 'Close {name}', { name: app.name }), onclick: () => close(app.id) }, '×'));
+      h('button', { type: 'button', class: 'ws-tab-x', 'aria-label': tr('ui.close_name', 'Close {name}', { name: app.name }), title: tr('ui.close_name', 'Close {name}', { name: app.name }), onclick: () => closeAsking(app.id) }, '×'));
     frames.set(app.id, e);
     tabBox.append(e.tab); framesBox.append(frame);
     return e;
@@ -95,6 +95,22 @@
       const next = [...frames.keys()].pop();
       if (next) show(next); else hide();
     }
+  }
+
+  /** The tab's ×: asks first when the framed app has unsaved work (its SlopGuard), since removing a frame never warns. */
+  async function closeAsking(id) {
+    const e = frames.get(id);
+    if (!e) return false;
+    let g = null;
+    try { g = e.frame.contentWindow && e.frame.contentWindow.SlopGuard; } catch (err) { /* not readable: nothing to ask */ }
+    if (g && g.hasUnsaved && g.hasUnsaved() && window.SlopUI) {
+      const name = e.app.name;
+      const ok = await SlopUI.confirm(tr('ai.ws.close_unsaved_title', 'Close {name}?', { name }),
+        tr('ai.ws.close_unsaved_body', '{name} has unsaved changes. Closing its tab here loses them.', { name }), tr('ai.ws.close_anyway', 'Close anyway'), { danger: true });
+      if (!ok) return false;
+    }
+    close(id);
+    return true;
   }
 
   /** The panel goes into `el` (the chat's views container). Frames stay loaded while the panel is hidden. */
@@ -189,7 +205,7 @@
   }
 
   window.SlopWorkspace = {
-    mount, open, openUrl, close, hide, show: (id) => show(id),
+    mount, open, openUrl, close, closeAsking, hide, show: (id) => show(id),
     isOpen: (id) => { const app = findApp(id); return !!app && frames.has(app.id); },
     openIds: () => [...frames.keys()],
     ready, commands, run, search, state, snapshot, findCommand, findApp, framable,

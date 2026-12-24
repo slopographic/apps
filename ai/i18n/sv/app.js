@@ -61,6 +61,9 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ai.ws.open_tab_tip': 'Öppna appen i en ny flik',
   'ai.ws.hide': 'Dölj arbetsytan',
   'ai.ws.hide_tip': 'Dölj arbetsytan (apparna förblir öppna)',
+  'ai.ws.close_unsaved_title': 'Stäng {name}?',
+  'ai.ws.close_unsaved_body': '{name} har ändringar som inte är sparade. Om du stänger fliken här går de förlorade.',
+  'ai.ws.close_anyway': 'Stäng ändå',
 
   'ai.launch.section': 'Öppna en app',
   'ai.launch.apps': 'Appar',

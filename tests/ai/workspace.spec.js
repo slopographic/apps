@@ -1,5 +1,6 @@
 /* Slop AI workspace: registry apps open in frames, websites open in a new tab only, and the assistant's tools reach a
- * framed app only through its SlopCmd registry (ids, guarded by permission and destructive confirmations). */
+ * framed app only through its SlopCmd registry (ids, guarded by permission and destructive confirmations).
+ * Covers: ai/js/ui/workspace.js */
 (function () {
   'use strict';
   const { describe, it, expect, afterEach } = SlopTest;
@@ -24,6 +25,26 @@
       expect(W.isOpen('drive')).toBe(true);
       expect((await W.open('drive')).drivable).toBe(true); // a second open focuses the same frame
       expect(document.querySelectorAll('iframe.ws-frame').length).toBe(1);
+    }, LONG);
+
+    it('the tab × asks before closing an app with unsaved work, and No keeps the frame', async () => {
+      await W.open('drive');
+      const win = frameOf('drive').contentWindow;
+      await SlopTest.waitFor(() => win.SlopGuard, { timeout: 10000 });
+      win.SlopGuard.setUnsaved('test', true);
+      const asked = [], had = window.SlopUI;
+      let answer = false;
+      window.SlopUI = { confirm: async (title) => { asked.push(title); return answer; } };
+      try {
+        const x = () => [...document.querySelectorAll('.ws-tab')].find((tb) => tb.textContent.includes(W.findApp('drive').name)).querySelector('.ws-tab-x');
+        expect(await W.closeAsking('drive')).toBe(false);
+        expect(W.isOpen('drive')).toBe(true);
+        expect(asked.length).toBe(1);
+        answer = true;
+        x().click();
+        await SlopTest.waitFor(() => !W.isOpen('drive'));
+        expect(asked.length).toBe(2);
+      } finally { window.SlopUI = had; }
     }, LONG);
 
     it('an external website opens in a new tab and is never framed', async () => {
