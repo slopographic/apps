@@ -52,6 +52,7 @@
     const focusMotion = () => { showTab('motion'); if (sheet) sheet.open(); };
     if (g.SlopCmd && g.SlopCmd.init) g.SlopCmd.init({ app: 'effects' });
     ns.cmd.init({ S, act, ka, io, tr, preview, toast, renderDialog, compDialog, focusMotion });
+    ns.timelineMenu.mount({ S, act, ka, io, timeline: $('fx-timeline'), view: $('fx-view') });
     // a language change: the panels, the timeline and the readouts draw again with the new words (data-i18n does the rest)
     ns.defs.onLang(() => { S.emit('doc'); S.emit('sel'); });
 
