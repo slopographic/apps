@@ -25,6 +25,8 @@
   const dlg = () => W.document.querySelector('.pr-find-dlg');
   const button = (label) => [...dlg().querySelectorAll('.sui-btn')].find((x) => x.textContent === label);
   const status = () => dlg().querySelector('.pr-find-status').textContent;
+  /** Clicks a dialog button and waits until it takes clicks again (SlopUI disables it while its action runs). */
+  async function press(label) { button(label).click(); await waitFor(() => !button(label).disabled); }
 
   describe('Find/Change', () => {
     it('Mod+F opens Find/Change from the Edit menu, beside the layout', async () => {
@@ -43,9 +45,9 @@
       expect(status()).toBe('1 of 8');
       const r = PR.textEdit.range();
       expect(story.text.slice(r[0], r[1])).toBe('harbour');
-      for (let k = 0; k < 6; k++) button('Find Next').click();
+      for (let k = 0; k < 6; k++) await press('Find Next');
       expect(status()).toBe('7 of 8');
-      button('Find Next').click();
+      await press('Find Next');
       expect(status()).toBe('8 of 8');
       expect(PR.state.text.story).not.toBe(story.id);
       expect(PR.state.page).toBe(1);

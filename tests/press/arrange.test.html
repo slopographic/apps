@@ -44,7 +44,7 @@
       ids.forEach((id) => expect(Math.round(item(id).x + item(id).w / 2)).toBe(Math.round(w / 2)));
       PR.select([ids[0]]);
       PR.arrange.align('left', 'selection');
-      expect(item(ids[0]).x).toBe(PR.pages.margins(PR.state.doc, 0).left);
+      expect(item(ids[0]).x).toBeCloseTo(PR.pages.margins(PR.state.doc, 0).left);   // x + (margin - x): the last bit of a double may differ
     });
     it('Distribute Horizontal Space leaves equal gaps; the outer frames stay', () => {
       const ids = three();
