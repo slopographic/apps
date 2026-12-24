@@ -12,6 +12,7 @@ const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
 const MAX_SECONDS = 2 * 3600;
 const prefs = createPrefs('speech');
 let file = null, segments = [], baseName = 'transcript', language = prefs.pinned() || 'auto', model = null, big = null;
+let job = 0;   // the running transcription's number: a new file bumps it, and a job whose number is gone drops its result
 
 const X = window.SlopTranscript;   // the transcript formats (aitools/transcript.js), shared with Slop Transcribe
 const clock = X.clock;
@@ -28,11 +29,12 @@ async function modelFor(lang) {
 }
 
 async function run() {
+  const my = ++job, src = file, mine = () => my === job;
   $('run').disabled = true; $('srt').disabled = $('txt').disabled = true;
   const prog = $('prog'); prog.hidden = false; prog.value = 0; $('msg').textContent = '';
   try {
     $('msg').textContent = t('aitools.speech.decoding');
-    const samples = await T.audioSamples(file);
+    const samples = await T.audioSamples(src);
     if (samples.length / 16000 > MAX_SECONDS) throw new Error(t('aitools.speech.too_long'));
     if (samples.length < 16000 / 2) throw new Error(t('aitools.speech.too_short'));
     await T.ensure(C.QUICK, (s) => ($('msg').textContent = s));
@@ -46,18 +48,20 @@ async function run() {
       transfer: [samples.buffer],
       onProgress: (p) => { prog.value = p.total ? p.done / p.total : 0; $('msg').textContent = t('aitools.speech.progress', { done: clock(p.done), total: clock(p.total) }); },
     });
+    if (!mine()) return;   // another file came in meanwhile: this transcript is not its
     segments = r.segments;
     $('out').value = X.txt(segments, { times: true });
     const any = segments.length > 0;
     $('srt').disabled = $('txt').disabled = !any;
     $('msg').textContent = any ? t('aitools.speech.done', { n: segments.length, language: languageName(r.language), model: C.byId(use).name }) : t('aitools.speech.none');
   } catch (e) {
-    $('msg').textContent = t('aitools.speech.failed', { error: e.message });
-  } finally { $('run').disabled = false; prog.hidden = true; }
+    if (mine()) $('msg').textContent = t('aitools.speech.failed', { error: e.message });
+  } finally { if (mine()) { $('run').disabled = false; prog.hidden = true; } }
 }
 function pick(f) {
   if (!f) return;
   if (!/^(audio|video)\//.test(f.type)) { $('msg').textContent = t('aitools.speech.choose'); return; }
+  job++; $('prog').hidden = true; $('srt').disabled = $('txt').disabled = true;
   file = f; segments = []; baseName = f.name.replace(/\.[^.]+$/, '') || 'transcript';
   if (!prefs.pinned()) { language = 'auto'; label(); }   // each new file is detected afresh unless a language is pinned
   $('fileName').textContent = f.name + ' · ' + window.SlopAIModels.formatSize(f.size);

@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'aitools.hub.from': "من {source} · يستخدمه {tools}",
   'aitools.hub.stored': "تُحفظ النماذج على هذا الجهاز في IndexedDB. امسح بيانات الموقع لإزالتها كلها.",
   'aitools.hub.no_storage': "التخزين غير متاح هنا، لذا لا يمكن حفظ النماذج المنزّلة.",
+  'aitools.hub.remove_title': "إزالة {name}؟",
   'aitools.hub.remove_q': "هل تريد إزالة {name} من هذا الجهاز؟ يمكنك تنزيله مرة أخرى لاحقًا.",
   'aitools.hub.remove_failed': "تعذّرت إزالة {name}: {error}",
   'aitools.tool.ocr_name': "OCR",

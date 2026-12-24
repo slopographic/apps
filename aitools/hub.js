@@ -75,7 +75,9 @@
   }
 
   async function removeModel(m) {
-    if (!window.confirm(tr('aitools.hub.remove_q', 'Remove {name} from this device? You can download it again later.', { name: m.name }))) return;
+    const q = tr('aitools.hub.remove_q', 'Remove {name} from this device? You can download it again later.', { name: m.name });
+    const ok = window.SlopUI ? await SlopUI.confirm(tr('aitools.hub.remove_title', 'Remove {name}?', { name: m.name }), q, tr('aitools.hub.remove', 'Remove'), { danger: true }) : window.confirm(q);
+    if (!ok) return;
     try { await M.remove(m.id); } catch (e) { $('status').textContent = tr('aitools.hub.remove_failed', 'Could not remove {name}: {error}', { name: m.name, error: e.message }); return; }
     refresh();
   }

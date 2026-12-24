@@ -11,7 +11,7 @@
   /** Makes doc the current document (in history, with the selection kept to nodes that still exist). */
   function commit(doc, key = null) {
     if (!doc) return false;
-    if (JSON.stringify(doc) === JSON.stringify(s.doc)) return false;
+    if (M.same(doc, s.doc)) return false;
     s.doc = doc;
     s.sel = s.sel.filter((id) => doc.nodes[id]);
     s.history.record(doc, key);

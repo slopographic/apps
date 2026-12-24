@@ -13,7 +13,23 @@
   const FORMAT = 'slop-3d', VERSION = 1;
   const TYPES = ['mesh', 'group', 'light'];
   const LIGHT_KINDS = ['directional', 'ambient'];
-  const clone = (v) => JSON.parse(JSON.stringify(v));
+  /* A deep copy with JSON's rules (no undefined, functions or non-finite numbers) that shares the strings: a picture
+     stored as a data URL stays one string however many scenes and undo steps hold it. */
+  function clone(v) {
+    if (v === null || typeof v !== 'object') return typeof v === 'number' && !isFinite(v) ? null : v;
+    if (Array.isArray(v)) return v.map((x) => { const c = clone(x); return c === undefined || typeof c === 'function' ? null : c; });
+    const o = {};
+    for (const k of Object.keys(v)) { const c = clone(v[k]); if (c !== undefined && typeof c !== 'function') o[k] = c; }
+    return o;
+  }
+  /** True when two scenes (or any JSON values) hold the same data, without stringifying them (a shared string compares at once). */
+  function same(a, b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+    if (Array.isArray(a)) return a.length === b.length && a.every((x, i) => same(x, b[i]));
+    const ka = Object.keys(a).filter((k) => a[k] !== undefined), kb = Object.keys(b).filter((k) => b[k] !== undefined);
+    return ka.length === kb.length && ka.every((k) => same(a[k], b[k]));
+  }
 
   const transform = (p = [0, 0, 0], r = [0, 0, 0], s = [1, 1, 1]) => ({ p: p.slice(), r: r.slice(), s: s.slice() });
   const material = (o = {}) => Object.assign({ color: o.color || '#c9c3b6', roughness: o.roughness ?? 0.55, metallic: o.metallic ?? 0, opacity: o.opacity ?? 1 }, o.map ? { map: String(o.map) } : {});
@@ -145,6 +161,6 @@
     return p ? { type: 'mesh', name: p.name, geom: S.geometry.normalize(p.geom) } : null;
   }
 
-  S.model = { FORMAT, VERSION, TYPES, LIGHT_KINDS, clone, transform, material, local, emptyScene, defaultScene, makeNode, addNode, siblingsOf, nextId,
+  S.model = { FORMAT, VERSION, TYPES, LIGHT_KINDS, clone, same, transform, material, local, emptyScene, defaultScene, makeNode, addNode, siblingsOf, nextId,
     flatten, subtree, isWithin, removeNodes, detach, attach, localMatrix, worldMatrix, typeLabel, presetSpec, PRESETS };
 })();

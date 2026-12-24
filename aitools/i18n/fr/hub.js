@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'aitools.hub.from': 'Source : {source} · utilisé par {tools}',
   'aitools.hub.stored': 'Les modèles sont stockés sur cet appareil dans IndexedDB. Videz les données du site pour tous les supprimer.',
   'aitools.hub.no_storage': 'Le stockage est indisponible ici, les modèles téléchargés ne peuvent donc pas être conservés.',
+  'aitools.hub.remove_title': 'Retirer {name} ?',
   'aitools.hub.remove_q': 'Retirer {name} de cet appareil ? Vous pourrez le télécharger à nouveau plus tard.',
   'aitools.hub.remove_failed': 'Impossible de retirer {name} : {error}',
   'aitools.tool.ocr_name': 'OCR',

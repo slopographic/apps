@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'aitools.hub.from': '来源：{source} · 使用者：{tools}',
   'aitools.hub.stored': '模型保存在此设备的 IndexedDB 中。清除网站数据即可全部删除。',
   'aitools.hub.no_storage': '此处无法使用存储空间，因此无法保留已下载的模型。',
+  'aitools.hub.remove_title': '移除 {name}？',
   'aitools.hub.remove_q': '要从此设备移除 {name} 吗？之后可以再次下载。',
   'aitools.hub.remove_failed': '无法移除 {name}：{error}',
   'aitools.tool.ocr_name': 'OCR',

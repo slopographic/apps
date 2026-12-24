@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'aitools.hub.from': 'Из {source} · используют: {tools}',
   'aitools.hub.stored': 'Модели хранятся на этом устройстве в IndexedDB. Очистите данные сайта, чтобы удалить их все.',
   'aitools.hub.no_storage': 'Хранилище здесь недоступно, поэтому загруженные модели нельзя сохранить.',
+  'aitools.hub.remove_title': 'Удалить {name}?',
   'aitools.hub.remove_q': 'Удалить {name} с этого устройства? Позже её можно будет загрузить снова.',
   'aitools.hub.remove_failed': 'Не удалось удалить {name}: {error}',
   'aitools.tool.ocr_name': 'OCR',

@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'aitools.hub.from': "Kaynak: {source} · kullanan araçlar: {tools}",
   'aitools.hub.stored': "Modeller bu cihazda IndexedDB’de saklanır. Hepsini kaldırmak için site verilerini temizleyin.",
   'aitools.hub.no_storage': "Burada depolama alanı yok, bu yüzden indirilen modeller saklanamaz.",
+  'aitools.hub.remove_title': "{name} kaldırılsın mı?",
   'aitools.hub.remove_q': "{name} bu cihazdan kaldırılsın mı? Daha sonra yeniden indirebilirsiniz.",
   'aitools.hub.remove_failed': "{name} kaldırılamadı: {error}",
   'aitools.tool.ocr_name': "OCR",

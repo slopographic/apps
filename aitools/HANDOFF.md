@@ -14,7 +14,7 @@ pages are not precached for offline use yet (`service-worker.js` lists its files
 | `index.html`, `hub.js`, `aitools.css` | The hub: tool cards with status, and the model list with Get more and Remove |
 | `model-registry.js` | The model index: licence, upstream, source, files, SHA-256, sizes; the tool list. Node-testable |
 | `models.js` | The model manager (`window.SlopAIManager`): status, install, remove, read. IndexedDB `slop-aitools` |
-| `get-more.js` | The licence dialog (`window.SlopAIGetMore`). Opening it fetches nothing |
+| `get-more.js` | The licence dialog (`window.SlopAIGetMore`). Opening it fetches nothing; Cancel, Close or Escape during a download stops it |
 | `support.js` | Device checks with plain reasons (`window.SlopAISupport`) |
 | `common.js` | Worker client, model loading, gating, file helpers, Slop Drive and Slop Docs hand-off |
 | `workers/infer.worker.js` | The inference worker. Every model runs here |
@@ -23,7 +23,7 @@ pages are not precached for offline use yet (`service-worker.js` lists its files
 | `speech-models.js` | The speech models (a family of the shared chooser, `shared/models/`), files on slopographic/cdn |
 | `download.js` | One model file, or its parts joined, with every hash checked; progress and cancel |
 | `ocr/`, `speech/`, `denoise/`, `tags/`, `portrait/` | The five tool pages |
-| `denoise/filters.js` | Median and bilateral filters (classic, no model) |
+| `denoise/filters.js`, `denoise/filters.worker.js` | Median and bilateral filters (classic, no model), run in a worker per Apply (Stop terminates it) |
 | `tests/node/aitools-models.test.mjs` | Node test of the model index (licence, hash format, URLs, tools) |
 | `tests/aitools/hub.test.html` | Browser test: five tools with status, no download on open, licence before download, a download needs a click, a bad file stores nothing |
 

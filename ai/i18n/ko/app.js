@@ -61,6 +61,9 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ai.ws.open_tab_tip': '이 앱을 새 탭에서 열기',
   'ai.ws.hide': '작업 공간 숨기기',
   'ai.ws.hide_tip': '작업 공간 숨기기(앱은 계속 열려 있습니다)',
+  'ai.ws.close_unsaved_title': '{name}을(를) 닫을까요?',
+  'ai.ws.close_unsaved_body': '{name}에 저장되지 않은 변경 사항이 있습니다. 여기서 탭을 닫으면 변경 사항이 사라집니다.',
+  'ai.ws.close_anyway': '그래도 닫기',
 
   'ai.launch.section': '앱 열기',
   'ai.launch.apps': '앱',

@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'aitools.hub.from': '{source} 제공 · 사용하는 도구: {tools}',
   'aitools.hub.stored': '모델은 이 기기의 IndexedDB에 저장됩니다. 모두 제거하려면 사이트 데이터를 지우세요.',
   'aitools.hub.no_storage': '여기에서는 저장공간을 사용할 수 없어 다운로드한 모델을 보관할 수 없습니다.',
+  'aitools.hub.remove_title': '이 기기에서 {name}을(를) 제거할까요?',
   'aitools.hub.remove_q': '이 기기에서 {name}을(를) 제거할까요? 나중에 다시 다운로드할 수 있습니다.',
   'aitools.hub.remove_failed': '{name}을(를) 제거할 수 없습니다: {error}',
   'aitools.tool.ocr_name': 'OCR',

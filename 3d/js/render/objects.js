@@ -56,9 +56,14 @@
       mat.opacity = m.opacity;
       mat.transparent = m.opacity < 1;
       if (m.map && mat.userData.map !== m.map) {
-        mat.userData.map = m.map;
-        new THREE.TextureLoader().load(m.map, (t) => { t.colorSpace = THREE.SRGBColorSpace; mat.map = t; mat.needsUpdate = true; requestRender(); });
-      } else if (!m.map && mat.map) { mat.map = null; mat.userData.map = null; mat.needsUpdate = true; }
+        const url = (mat.userData.map = m.map);
+        new THREE.TextureLoader().load(url, (t) => {
+          if (mat.userData.map !== url) { t.dispose(); return; }   // the picture changed again while this one loaded
+          t.colorSpace = THREE.SRGBColorSpace;
+          if (mat.map) mat.map.dispose();
+          mat.map = t; mat.needsUpdate = true; requestRender();
+        });
+      } else if (!m.map && mat.map) { mat.map.dispose(); mat.map = null; mat.userData.map = null; mat.needsUpdate = true; }
     }
     function lightFor(node, it) {
       const L = node.light;
@@ -83,8 +88,13 @@
       if (!it) return;
       if (it.light && it.light.isDirectionalLight) world.remove(it.light.target);
       it.obj.removeFromParent();
-      if (it.mesh) { it.mesh.geometry.dispose(); it.mesh.material.dispose(); }
+      if (it.mesh) { it.mesh.geometry.dispose(); if (it.mesh.material.map) it.mesh.material.map.dispose(); it.mesh.material.dispose(); }
       items.delete(id);
+    }
+    // The selection outlines are rebuilt on every sync: free the old ones' GPU buffers (Group.clear() does not).
+    function clearOutlines() {
+      for (const c of ui.children) { c.geometry.dispose(); c.material.dispose(); }
+      ui.clear();
     }
     const objOf = (id, doc) => (doc.nodes[id] && doc.nodes[id].parent && items.get(doc.nodes[id].parent) ? items.get(doc.nodes[id].parent).obj : world);
 
@@ -115,7 +125,7 @@
         const it = items.get(id), parentObj = objOf(id, doc);
         if (it.obj.parent !== parentObj) parentObj.add(it.obj);
       }
-      ui.clear();
+      clearOutlines();
       for (const id of opts.selected || []) {
         const it = items.get(id);
         if (it && alive.has(id)) ui.add(new THREE.BoxHelper(it.obj, 0xffb020));
@@ -131,7 +141,7 @@
       }
       return out.filter((o) => { for (let c = o; c; c = c.parent) if (c.visible === false) return false; return true; });
     }
-    function dispose() { for (const id of [...items.keys()]) removeItem(id); ui.clear(); }
+    function dispose() { for (const id of [...items.keys()]) removeItem(id); clearOutlines(); }
     return { sync, pickables, items, dispose };
   }
 

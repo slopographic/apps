@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"><title>Slop AI: UI smoke (fake engine)</title></head>
+<!-- Covers: ai/js/ui/chat.js, ai/js/ui/chatlist.js -->
 <body>
     <script>try { localStorage.setItem('slop-firstrun:aitools', '1'); } catch (e) { /* private window */ }</script>
 <script src="../harness.js"></script>
@@ -79,6 +80,28 @@
       $('.chat-main [data-act="regen"]').click();
       await waitFor(() => !AI.chat.busy && AI.chat.conv.messages[AI.chat.conv.messages.length - 1].content === 'Regenerated answer.');
       expect(AI.chat.conv.messages.filter((m) => m.role === 'assistant').length).toBe(2);
+    });
+    it('regenerate with no model loaded keeps the last reply', async () => {
+      const n = AI.chat.conv.messages.length, active = AI.E.active;
+      AI.E.active = () => null;
+      try { $('.chat-main [data-act="regen"]').click(); await sleep(50); } finally { AI.E.active = active; }
+      expect(AI.chat.conv.messages.length).toBe(n);
+      expect(AI.chat.conv.messages[n - 1].content).toBe('Regenerated answer.');
+      AI.setTab('chat');
+    });
+    it('deleting the open chat while a reply streams does not bring it back', async () => {
+      AI.newChat();
+      AI.E.engine.delay = 20;
+      const p = AI.chat.send('A long answer please');
+      const id = AI.chat.conv.id;
+      await waitFor(() => $('.chat-main .msg.bot.live') && $('.chat-main .msg.bot.live').textContent.length > 5);
+      await AI.deleteConv();
+      await p;
+      AI.E.engine.delay = 0;
+      await sleep(50);
+      expect(await AI.db.get(id)).toBe(undefined);
+      expect((await AI.db.list()).some((c) => c.id === id)).toBe(false);
+      expect(AI.chat.conv.id).not.toBe(id);
     });
     it('attached text files reach the model as context', async () => {
       await AI.chat.addFiles([new W.File(['alpha beta'], 'notes.txt', { type: 'text/plain' }), new W.File([new Uint8Array(3)], 'pic.png', { type: 'image/png' })]);

@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'aitools.hub.from': 'Źródło: {source} · używany przez: {tools}',
   'aitools.hub.stored': 'Modele są zapisane na tym urządzeniu w IndexedDB. Wyczyść dane strony, aby usuń je wszystkie.',
   'aitools.hub.no_storage': 'Pamięć nie jest tu dostępna, więc pobranych modeli nie można zachować.',
+  'aitools.hub.remove_title': 'Usunąć {name}?',
   'aitools.hub.remove_q': 'Usuń {name} z tego urządzenia? Później możesz pobierz go ponownie.',
   'aitools.hub.remove_failed': 'Nie udało się usunąć {name}: {error}',
   'aitools.tool.ocr_name': 'OCR',
