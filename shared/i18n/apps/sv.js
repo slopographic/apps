@@ -47,6 +47,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.qr.title': 'Skapa QR-koder', 'seo.reg.qr.tagline': 'QR-koder för länkar, Wi-Fi, kontakter med mera. Inget laddas upp.', 'seo.mq.qr': 'Skapa QR-koder',
   'seo.reg.colors.title': 'Färgväljare, palettgenerator och kontrastkontroll', 'seo.reg.colors.tagline': 'Hämta färger från bilder, skapa paletter och kontrollera kontrast. Inget laddas upp.', 'seo.mq.colors': 'Färgväljare',
   'seo.reg.fontcreator.title': 'Skapa teckensnitt', 'seo.reg.fontcreator.tagline': 'Gör ditt eget teckensnitt: rita det, spåra din handstil eller redigera ett teckensnitt. Inget laddas upp.', 'seo.mq.fontcreator': 'Skapa teckensnitt',
+  'seo.reg.diagram.title': 'Diagram och flödesscheman', 'seo.reg.diagram.tagline': 'Flödesscheman och diagram, ritade eller skrivna som Mermaid-text. Inget laddas upp.', 'seo.mq.diagram': 'Diagram och flödesscheman',
   'seo.reg.workflows.title': 'Arbetsflöden för många filer över flera appar', 'seo.reg.workflows.tagline': 'Koppla ihop appar till ett arbetsflöde för många filer. Inget laddas upp.', 'seo.mq.workflows': 'Arbetsflöden för många filer över flera appar',
   'seo.reg.convert.title': 'Filkonverterare', 'seo.reg.convert.tagline': 'Bilder, PDF:er, data och text, konverterade på din enhet.', 'seo.mq.convert': 'Filkonverterare',
   'seo.reg.calculator.title': 'Miniräknare med pappersremsa', 'seo.reg.calculator.tagline': 'En miniräknare med pappersremsa, enheter, valuta, datum och tider. Inget laddas upp.', 'seo.mq.calculator': 'Miniräknare med pappersremsa',

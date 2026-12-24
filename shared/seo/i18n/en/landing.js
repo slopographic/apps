@@ -96,6 +96,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.landing.qr.description': 'Free QR code generator: links, Wi-Fi, vCard, SMS and events, with your logo, colours, batch mode and SVG or PNG download. No account, nothing uploaded.',
   'seo.landing.colors.title': 'Free colour picker, palette generator and contrast checker | Slop Colors',
   'seo.landing.colors.description': 'Free colour picker and palette generator: a colour wheel with harmonies, an eyedropper on your pictures, a 50 to 950 ramp, a WCAG contrast checker and exports.',
+  'seo.landing.diagram.title': 'Free flowchart maker and Mermaid editor in your browser | Slop Diagram',
+  'seo.landing.diagram.description': 'Free flowchart and diagram maker: drag boxes, link them and they stay attached, or type Mermaid text and watch it draw. SVG, PNG and JSON, no upload.',
   'seo.landing.fontcreator.title': 'Free font maker: make a font from your handwriting | Slop Font',
   'seo.landing.fontcreator.description': 'Free font maker in your browser: draw letters, trace a handwriting sheet, kern pairs and download TTF, OTF and WOFF2 with CSS. No account, no upload.',
   'seo.landing.workflows.title': 'Batch photo and PDF workflows in your browser, free | Slopographic',

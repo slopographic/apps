@@ -829,6 +829,13 @@ Covers: crm/i18n/zh-CN/views.js
 Covers: crm/i18n/zh-TW/forms.js
 Covers: crm/i18n/zh-TW/page.js
 Covers: crm/i18n/zh-TW/views.js
+Covers: diagram/i18n/en/app.js
+Covers: diagram/i18n/en/cmd.js
+Covers: diagram/i18n/en/panel.js
+Covers: diagram/i18n/index.js
+Covers: diagram/i18n/sv/app.js
+Covers: diagram/i18n/sv/cmd.js
+Covers: diagram/i18n/sv/panel.js
 Covers: diff/i18n/ar/app.js
 Covers: diff/i18n/ar/result.js
 Covers: diff/i18n/de/app.js
@@ -4510,6 +4517,7 @@ Covers: shared/seo/i18n/en/task-creative-2.js
 Covers: shared/seo/i18n/en/task-creative-3.js
 Covers: shared/seo/i18n/en/task-creative.js
 Covers: shared/seo/i18n/en/task-cutout.js
+Covers: shared/seo/i18n/en/task-diagram.js
 Covers: shared/seo/i18n/en/task-documents-2.js
 Covers: shared/seo/i18n/en/task-documents-3-a.js
 Covers: shared/seo/i18n/en/task-documents-3-b.js
@@ -5251,6 +5259,7 @@ Covers: shared/seo/i18n/sv/task-creative-2.js
 Covers: shared/seo/i18n/sv/task-creative-3.js
 Covers: shared/seo/i18n/sv/task-creative.js
 Covers: shared/seo/i18n/sv/task-cutout.js
+Covers: shared/seo/i18n/sv/task-diagram.js
 Covers: shared/seo/i18n/sv/task-documents-2.js
 Covers: shared/seo/i18n/sv/task-documents-3-a.js
 Covers: shared/seo/i18n/sv/task-documents-3-b.js

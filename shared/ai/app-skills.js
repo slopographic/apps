@@ -51,6 +51,7 @@
     "qr": {"create":["new_qr"],"add":["add_logo"],"ops":[]},
     "colors": {"create":["new_palette"],"add":["add_colors","add_from_picture"],"ops":["colors.palette"]},
     "fontcreator": {"create":["new_font"],"add":["add_characters","add_kerning","add_shape","draw_glyph","draw_glyphs","draw_strokes"],"ops":[]},
+    "diagram": {"create":["new_diagram"],"add":["add_box","add_link"],"ops":[]},
     "workflows": {"create":["new_workflow"],"add":["add_step"],"ops":[]},
     "convert": {"create":["new_conversion"],"add":["add_files"],"ops":[]},
     "calculator": {"create":["new_sheet"],"add":["add_calculation"],"ops":[]},

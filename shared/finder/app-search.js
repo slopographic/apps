@@ -57,6 +57,7 @@
     serials: ['serial', 'serial number', 'cisco', 'inventory', 'count', 'photos', 'ocr', 'asset', 'label', 'quantity'],
     qr: ['qr', 'qr code', 'barcode', 'wifi', 'wi-fi', 'vcard', 'link code', 'generate'],
     colors: ['color picker', 'colour picker', 'palette', 'eyedropper', 'contrast checker', 'wcag', 'hex to rgb', 'oklch', 'swatches', 'tailwind colors'],
+    diagram: ['diagram', 'flowchart', 'flow chart', 'mermaid', 'drawio', 'draw.io', 'visio', 'lucidchart', 'process map', 'org chart'],
     fontcreator: ['font maker', 'font creator', 'make a font', 'handwriting font', 'typeface', 'glyph editor', 'ttf', 'woff2', 'fontforge', 'kerning'],
     scan: ['scanner', 'document scanner', 'scan to pdf', 'photo to pdf', 'camera scanner', 'scan document', 'receipt scan', 'heic to pdf', 'crop document', 'black and white'],
     workflows: ['workflow', 'batch', 'automation', 'pipeline', 'macro', 'chain', 'bulk edit', 'actions'],

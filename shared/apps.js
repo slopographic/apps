@@ -1,6 +1,5 @@
-/* The Slopographic app registry: the single source of truth for every app, game and experiment.
- * Used by the homepage, the cross-app "Send to…" menus (hub.js) and the status board.
- * Classic script: sets window.SLOP_APPS. Paths are relative to the site root.
+/* The Slopographic app registry: the single source of truth for every app, game and experiment, read by the homepage,
+ * the cross-app "Send to…" menus (hub.js) and the status board. Classic script: sets window.SLOP_APPS (paths from the site root).
  *   kind:    app | game | experiment
  *   group:   business | creative (how the homepage groups apps; headings from GROUP_LABELS)
  *   status:  live | beta | building
@@ -192,6 +191,7 @@
       creates: [{ label: 'Font', ext: 'sfont', mime: 'application/x-slop-font' }],
       features: ['Glyph grid for Latin, Latin-1 and Latin Extended-A (å ä ö included)', 'Pen, shapes, strokes, union and subtract, snapping to the metric lines', 'Trace handwriting from a printable sheet or a photo; draw from SVG', 'Open TTF, OTF, WOFF and WOFF2 to edit; kerning pairs; type test', 'Export TTF, OTF, WOFF2 and WOFF with a CSS @font-face rule'],
       icon: 'pen', status: 'beta' }),
+    A('diagram', 'app', 'Slop Diagram', 'diagram/', 'Flowcharts and diagrams, drawn or written as Mermaid text. Nothing uploaded.', { title: 'Diagram and flowchart editor', group: 'creative', accepts: ['text/vnd.mermaid', 'application/x-slop-diagram'], icon: 'grid', status: 'beta', features: ['Boxes, rounded boxes, diamonds, circles, cylinders and notes', 'Links that stay attached and go around the boxes', 'Mermaid flowchart text, both ways, as you type', 'Align, spread out, snap to the grid, undo and redo', 'Export SVG and PNG; save and open its own .json'] }),
     A('workflows', 'app', 'Slop Workflows', 'workflows/', 'Chain apps into one workflow for a batch of files. Nothing uploaded.', { weight: 2, title: 'Batch workflows across apps', group: 'creative', tool: true,
       accepts: ['image/*', 'application/pdf'],
       features: ['Remove background, watermark, resize, upscale and clean in one run', 'Every File convert conversion as a step', 'PDF merge, compress, password and OCR', 'Templates, saved workflows, .slopflow files and links', 'Progress per file per step; results as a ZIP or to Slop Drive'],
@@ -267,7 +267,7 @@
     expenses: ['Expenses'], invoices: ['Invoices'], notes: ['Notes'], paste: ['Paste'], effects: ['Motion Graphics'],
     img3d: ['Image to 3D'], sheetview: ['Spreadsheet Viewer'], hex: ['Hex Editor'], eml: ['Email Viewer'], checksum: ['Checksum'],
     diff: ['Compare'], nodes: ['Node Calculator'], serials: ['Serial Counter'], transcribe: ['Transcription'],
-    recorder: ['Screen Recorder'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'],
+    recorder: ['Screen Recorder'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'], diagram: ['Diagram Editor'],
     workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'],
     calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
     admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'],

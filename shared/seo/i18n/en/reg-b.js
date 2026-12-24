@@ -1,9 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.effects.tagline': 'Motion design in the browser. Nothing uploaded.',
-  'seo.reg.effects.features.0': 'Layers, keyframes and easing',
-  'seo.reg.effects.features.1': 'Graph editor and seeded random motion',
   'seo.reg.effects.features.2': 'Blur, glow, shadow, colour, grain, vignette, glitch',
   'seo.reg.effects.features.3': 'WebM, MP4 and PNG sequence',
   'seo.reg.img3d.title': 'Image to 3D',
@@ -88,6 +85,13 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.fontcreator.features.2': 'Trace handwriting from a printable sheet or a photo; draw from SVG',
   'seo.reg.fontcreator.features.3': 'Open TTF, OTF, WOFF and WOFF2 to edit; kerning pairs; type test',
   'seo.reg.fontcreator.features.4': 'Export TTF, OTF, WOFF2 and WOFF with a CSS @font-face rule',
+  'seo.reg.diagram.title': 'Diagram and flowchart editor',
+  'seo.reg.diagram.tagline': 'Flowcharts and diagrams, drawn or written as Mermaid text. Nothing uploaded.',
+  'seo.reg.diagram.features.0': 'Boxes, rounded boxes, diamonds, circles, cylinders and notes',
+  'seo.reg.diagram.features.1': 'Links that stay attached and go around the boxes',
+  'seo.reg.diagram.features.2': 'Mermaid flowchart text, both ways, as you type',
+  'seo.reg.diagram.features.3': 'Align, spread out, snap to the grid, undo and redo',
+  'seo.reg.diagram.features.4': 'Export SVG and PNG; save and open its own .json',
   'seo.reg.workflows.title': 'Batch workflows across apps',
   'seo.reg.workflows.tagline': 'Chain apps into one workflow for a batch of files. Nothing uploaded.',
   'seo.reg.workflows.features.0': 'Remove background, watermark, resize, upscale and clean in one run',
