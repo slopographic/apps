@@ -91,7 +91,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.app.qr.title': 'QR SLOP: QR-Codes für Links, WLAN und Kontakte | Slopographic',
   'seo.app.qr.description': 'QR-Codes für Text, Links, E-Mail, WLAN, Kontakte, Orte und Termine. Als SVG oder PNG laden, bei Bedarf mit Transparenz. Nichts wird hochgeladen.',
   'seo.app.wheel.title': 'Slop Wheel: Glücksrad drehen, Zufallsnamen-Auswahl | Slopographic',
-  'seo.app.wheel.description': 'Drehe ein Rad mit gewichteten Namen, entferne den Gewinner für eine Verlosung, bilde zufällige Teams, wirf eine Münze, würfle oder wähle eine Zahl. Kostenlos, nichts wird hochgeladen.',
+  'seo.app.wheel.description': 'Drehe ein Namensrad, entferne den Gewinner für eine Verlosung, bilde Teams, wirf eine Münze, würfle oder wähle eine Zahl. Gratis, nichts wird hochgeladen.',
   'seo.app.colors.title': 'Slop Colors: Farbwähler, Paletten und Kontrast | Slopographic',
   'seo.app.colors.description': 'Farben aus jedem Bild aufnehmen, Paletten auf einem Farbkreis bauen (RGB, RYB oder OKLCH), WCAG-Kontrast prüfen, als CSS, Tailwind, ASE oder GPL exportieren.',
   'seo.app.fontcreator.title': 'Slop Font: Schriften im Browser zeichnen | Slopographic',

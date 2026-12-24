@@ -45,6 +45,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.recorder.title': 'مسجّل الشاشة', 'seo.reg.recorder.tagline': 'سجّل شاشتك أو كاميرتك أو ميكروفونك. لا يُرفع أي شيء.', 'seo.mq.recorder': 'مسجّل الشاشة',
   'seo.reg.signature.title': 'منشئ توقيع البريد الإلكتروني', 'seo.reg.signature.tagline': 'توقيع بريد لـ Gmail أو Outlook أو Apple Mail. لا يُرفع أي شيء.', 'seo.mq.signature': 'منشئ توقيع البريد الإلكتروني',
   'seo.reg.qr.title': 'مولّد رموز QR', 'seo.reg.qr.tagline': 'رموز QR للروابط وWi-Fi وجهات الاتصال وغيرها. لا يُرفع أي شيء.', 'seo.mq.qr': 'مولّد رموز QR',
+  'seo.reg.wheel.title': 'أدر العجلة: منتقي الأسماء العشوائي', 'seo.reg.wheel.tagline': 'أدر عجلة بالأسماء، وكوّن فرقًا، وارمِ عملة أو ألقِ نردًا. لا يُرفع أي شيء.', 'seo.mq.wheel': 'أدر العجلة',
   'seo.reg.colors.title': 'منتقي ألوان ومولّد لوحات وفاحص تباين', 'seo.reg.colors.tagline': 'التقط ألواناً من الصور، وأنشئ لوحات، وافحص التباين. لا يُرفع أي شيء.', 'seo.mq.colors': 'منتقي ألوان ومولّد لوحات وفاحص تباين',
   'seo.reg.fontcreator.title': 'صانع الخطوط', 'seo.reg.fontcreator.tagline': 'أنشئ خطك الخاص: ارسمه، أو تتبّع خطك اليدوي، أو حرّر خطاً. لا يُرفع أي شيء.', 'seo.mq.fontcreator': 'صانع الخطوط',
   'seo.reg.workflows.title': 'سير عمل دفعي عبر التطبيقات', 'seo.reg.workflows.tagline': 'اربط التطبيقات في سير عمل واحد لدفعة من الملفات. لا يُرفع أي شيء.', 'seo.mq.workflows': 'سير عمل دفعي عبر التطبيقات',

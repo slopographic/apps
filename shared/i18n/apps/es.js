@@ -45,6 +45,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.reg.recorder.title': 'Grabador de pantalla', 'seo.reg.recorder.tagline': 'Graba tu pantalla, cámara web o micrófono. No se sube nada.', 'seo.mq.recorder': 'Grabador de pantalla',
   'seo.reg.signature.title': 'Generador de firmas de correo', 'seo.reg.signature.tagline': 'Una firma de correo para Gmail, Outlook o Apple Mail. No se sube nada.', 'seo.mq.signature': 'Generador de firmas de correo',
   'seo.reg.qr.title': 'Generador de códigos QR', 'seo.reg.qr.tagline': 'Códigos QR para enlaces, Wi-Fi, contactos y más. No se sube nada.', 'seo.mq.qr': 'Generador de códigos QR',
+  'seo.reg.wheel.title': 'Gira la ruleta: selector aleatorio de nombres', 'seo.reg.wheel.tagline': 'Gira una ruleta de nombres, forma equipos, lanza una moneda o tira dados. No se sube nada.', 'seo.mq.wheel': 'Gira la ruleta',
   'seo.reg.colors.title': 'Cuentagotas, generador de paletas y comprobador de contraste', 'seo.reg.colors.tagline': 'Toma colores de imágenes, crea paletas y comprueba el contraste. No se sube nada.', 'seo.mq.colors': 'Cuentagotas',
   'seo.reg.fontcreator.title': 'Creador de fuentes', 'seo.reg.fontcreator.tagline': 'Crea tu propia fuente: dibújala, calca tu letra o edita una fuente. No se sube nada.', 'seo.mq.fontcreator': 'Creador de fuentes',
   'seo.reg.workflows.title': 'Flujos de trabajo por lotes entre apps', 'seo.reg.workflows.tagline': 'Encadena apps en un flujo de trabajo para un lote de archivos. No se sube nada.', 'seo.mq.workflows': 'Flujos de trabajo por lotes entre apps',

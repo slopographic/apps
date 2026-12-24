@@ -91,7 +91,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.qr.title': 'QR SLOP: QR-codes voor links, wifi en contacten | Slopographic',
   'seo.app.qr.description': 'QR-codes voor tekst, links, e-mail, wifi, contacten, locaties en evenementen. Download SVG of PNG, indien nodig met transparantie. Er wordt niets geüpload.',
   'seo.app.wheel.title': 'Slop Wheel: draai het rad, willekeurige naamkiezer | Slopographic',
-  'seo.app.wheel.description': 'Draai een rad met namen en gewichten, verwijder de winnaar voor een loting, maak willekeurige teams, gooi een munt, rol dobbelstenen of kies een getal. Gratis, er wordt niets geüpload.',
+  'seo.app.wheel.description': 'Draai een rad met namen, verwijder de winnaar voor een loting, maak teams, gooi een munt, rol dobbelstenen of kies een getal. Gratis, niets geüpload.',
   'seo.app.colors.title': 'Slop Colors: kleurkiezer, paletten en contrast | Slopographic',
   'seo.app.colors.description': 'Kies kleuren uit elke afbeelding, maak paletten op een kleurenwiel (RGB, RYB of OKLCH), controleer WCAG-contrast en exporteer CSS, Tailwind, ASE of GPL.',
   'seo.app.fontcreator.title': 'Slop Font: eigen lettertype maken online | Slopographic',

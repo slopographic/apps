@@ -45,6 +45,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.recorder.title': 'Gravador de tela', 'seo.reg.recorder.tagline': 'Grave a sua tela, webcam ou microfone. Nada é enviado.', 'seo.mq.recorder': 'Gravador de tela',
   'seo.reg.signature.title': 'Gerador de assinatura de e-mail', 'seo.reg.signature.tagline': 'Uma assinatura de e-mail para Gmail, Outlook ou Apple Mail. Nada é enviado.', 'seo.mq.signature': 'Gerador de assinatura de e-mail',
   'seo.reg.qr.title': 'Gerador de QR code', 'seo.reg.qr.tagline': 'QR codes para links, Wi-Fi, contatos e mais. Nada é enviado.', 'seo.mq.qr': 'Gerador de QR code',
+  'seo.reg.wheel.title': 'Gire a roleta: sorteador aleatório de nomes', 'seo.reg.wheel.tagline': 'Gire uma roleta de nomes, forme equipes, jogue uma moeda ou role dados. Nada é enviado.', 'seo.mq.wheel': 'Gire a roleta',
   'seo.reg.colors.title': 'Seletor de cores, gerador de paletas e verificador de contraste', 'seo.reg.colors.tagline': 'Pegue cores de imagens, crie paletas e confira o contraste. Nada é enviado.', 'seo.mq.colors': 'Seletor de cores',
   'seo.reg.fontcreator.title': 'Criador de fontes', 'seo.reg.fontcreator.tagline': 'Crie a sua fonte: desenhe, trace a sua letra de mão ou edite uma fonte. Nada é enviado.', 'seo.mq.fontcreator': 'Criador de fontes',
   'seo.reg.workflows.title': 'Fluxos em lote entre apps', 'seo.reg.workflows.tagline': 'Encadeie apps num fluxo para um lote de arquivos. Nada é enviado.', 'seo.mq.workflows': 'Fluxos em lote entre apps',

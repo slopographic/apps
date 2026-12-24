@@ -45,6 +45,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.recorder.title': '画面録画', 'seo.reg.recorder.tagline': '画面、ウェブカメラ、マイクを録画します。アップロードはありません。', 'seo.mq.recorder': '画面録画',
   'seo.reg.signature.title': 'メール署名の作成ツール', 'seo.reg.signature.tagline': 'Gmail、Outlook、Apple Mail向けのメール署名。アップロードはありません。', 'seo.mq.signature': 'メール署名の作成ツール',
   'seo.reg.qr.title': 'QRコード作成ツール', 'seo.reg.qr.tagline': 'リンク、Wi-Fi、連絡先などのQRコード。アップロードはありません。', 'seo.mq.qr': 'QRコード作成ツール',
+  'seo.reg.wheel.title': 'ルーレットを回す: ランダムな名前選び', 'seo.reg.wheel.tagline': '名前のルーレットを回し、チームを作り、コインを投げたりサイコロを振ったりできます。アップロードはありません。', 'seo.mq.wheel': 'ルーレットを回す',
   'seo.reg.colors.title': 'カラーピッカー、パレット作成、コントラスト確認', 'seo.reg.colors.tagline': '写真から色を選び、パレットを作り、コントラストを確認します。アップロードはありません。', 'seo.mq.colors': 'カラーピッカー、パレット作成、コントラスト確認',
   'seo.reg.fontcreator.title': 'フォント作成ツール', 'seo.reg.fontcreator.tagline': '自分のフォントを作ります。描く、手書きをトレースする、フォントを編集するに対応。アップロードはありません。', 'seo.mq.fontcreator': 'フォント作成ツール',
   'seo.reg.workflows.title': 'アプリをまたぐ一括処理ワークフロー', 'seo.reg.workflows.tagline': 'アプリをつなげて、大量のファイルを1つのワークフローで処理します。アップロードはありません。', 'seo.mq.workflows': 'アプリをまたぐ一括処理ワークフロー',

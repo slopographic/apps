@@ -95,7 +95,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.qr.title': 'Générateur gratuit de QR code avec logo et Wi-Fi | QR SLOP',
   'seo.landing.qr.description': 'Générateur gratuit de QR code : liens, Wi-Fi, vCard, SMS et événements, avec logo, couleurs, mode par lot et téléchargement SVG ou PNG. Sans compte.',
   'seo.landing.wheel.title': 'Faire tourner la roue gratuitement et tirage au sort de noms | Slop Wheel',
-  'seo.landing.wheel.description': 'Roue gratuite et tirage au sort : noms pondérés, rotation équitable, retrait du gagnant, générateur d’équipes, pile ou face, dés et nombres aléatoires. Rien n’est envoyé.',
+  'seo.landing.wheel.description': 'Roue et tirage au sort gratuits : noms pondérés, retrait du gagnant, générateur d’équipes, pile ou face, dés, nombres aléatoires. Rien n’est envoyé.',
   'seo.landing.colors.title': 'Pipette et générateur de palettes gratuits, contraste | Slop Colors',
   'seo.landing.colors.description': 'Pipette et générateur de palettes gratuits : roue chromatique avec harmonies, pipette sur vos images, gamme de 50 à 950, contrôle WCAG et exports.',
   'seo.landing.fontcreator.title': 'Créateur de polices gratuit, à partir de votre écriture | Slop Font',

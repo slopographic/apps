@@ -45,6 +45,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.recorder.title': 'Schermopnemer', 'seo.reg.recorder.tagline': 'Neem je scherm, webcam of microfoon op. Niets geüpload.', 'seo.mq.recorder': 'Schermopnemer',
   'seo.reg.signature.title': 'Generator voor e-mailhandtekeningen', 'seo.reg.signature.tagline': 'Een e-mailhandtekening voor Gmail, Outlook of Apple Mail. Niets geüpload.', 'seo.mq.signature': 'Generator voor e-mailhandtekeningen',
   'seo.reg.qr.title': 'QR-codegenerator', 'seo.reg.qr.tagline': 'QR-codes voor links, wifi, contacten en meer. Niets geüpload.', 'seo.mq.qr': 'QR-codegenerator',
+  'seo.reg.wheel.title': 'Draai het rad: willekeurige naamkiezer', 'seo.reg.wheel.tagline': 'Draai een rad met namen, maak teams, gooi een munt of rol dobbelstenen. Er wordt niets geüpload.', 'seo.mq.wheel': 'Draai het rad',
   'seo.reg.colors.title': 'Kleurkiezer, palettengenerator en contrastcontrole', 'seo.reg.colors.tagline': 'Kleuren kiezen uit foto’s, paletten maken en contrast controleren. Niets geüpload.', 'seo.mq.colors': 'Kleurkiezer',
   'seo.reg.fontcreator.title': 'Lettertypemaker', 'seo.reg.fontcreator.tagline': 'Maak je eigen lettertype: teken het, overtrek je handschrift of bewerk een lettertype. Niets geüpload.', 'seo.mq.fontcreator': 'Lettertypemaker',
   'seo.reg.workflows.title': 'Batchwerkstromen over apps heen', 'seo.reg.workflows.tagline': 'Koppel apps tot één werkstroom voor een reeks bestanden. Niets geüpload.', 'seo.mq.workflows': 'Batchwerkstromen over apps heen',

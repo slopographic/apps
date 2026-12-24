@@ -2,7 +2,7 @@
 window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.task.wheel.random-name-picker.crumb': 'منتقي الأسماء العشوائي',
   'seo.task.wheel.random-name-picker.title': 'منتقي الأسماء العشوائي: أدر عجلة الأسماء online مجانًا',
-  'seo.task.wheel.random-name-picker.description': 'الصق قائمة أسماء وأدر العجلة لاختيار واحد عشوائيًا. بأوزان، وإزالة الفائز للسحب، وسجل ورابط مشاركة. لا يُرفع أي شيء.',
+  'seo.task.wheel.random-name-picker.description': 'الصق قائمة أسماء وأدر العجلة لاختيار واحد عشوائيًا. بأوزان، وإزالة الفائز للسحب، وسجل ورابط مشاركة. تبقى بياناتك في متصفحك، ولا يُرفع أي شيء.',
   'seo.task.wheel.random-name-picker.h1': 'اختر اسمًا عشوائيًا بعجلة دوارة',
   'seo.task.wheel.random-name-picker.lead': 'من يعرض أولًا، ومن يفوز بالسحب، ومن يدفع ثمن القهوة: الصق الأسماء، وأدر العجلة، فتختار واحدًا بإنصاف بأرقام عشوائية آمنة من متصفحك.',
   'seo.task.wheel.random-name-picker.cta': 'أدِر العجلة',
