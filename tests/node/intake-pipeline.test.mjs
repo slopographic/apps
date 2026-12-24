@@ -237,4 +237,33 @@ describe('events, specs and queueing', () => {
     await p.take([txt('n.txt'), png('a.png')]);
     eq(calls, ['begin', 'refuse:n.txt', 'row:a.png', 'p:1', 'ready', 'end:1/1']);
   });
+  test('an app hook that throws refuses its files with the reason, and the view still ends', async () => {
+    for (const hook of ['route', 'gate', 'before']) {
+      const calls = [];
+      const view = { begin: () => calls.push('begin'), refuse: (r) => calls.push('refuse:' + r.reason), end: (s) => calls.push('end:' + s.added.length + '/' + s.skipped.length) };
+      const { p } = make({ view: () => view, warn: () => calls.push('warn') });
+      let ran = 0;
+      p.register({ id: 'h', [hook]: () => { throw new Error('is not a scan this app reads'); }, process: async () => ++ran });
+      const s = await p.take([png('odd.png')], { source: 'drop' });
+      eq([hook, calls], [hook, ['begin', 'warn', 'refuse:odd.png is not a scan this app reads', 'end:0/1']]);
+      assert.equal(s.cancelled, false);
+      assert.equal(ran, 0);
+      eq(s.skipped, [{ name: 'odd.png', reason: 'odd.png is not a scan this app reads' }]);
+    }
+  });
+  test('without a view, a failing hook still reaches the report', async () => {
+    const reports = [];
+    const { p } = make({ report: (s) => reports.push(s.skipped.map((x) => x.reason)), warn() {} });
+    p.register({ id: 'r', notice: () => { throw new Error('broke'); }, process: async () => 1 });
+    await p.take([png('a.png')]);
+    eq(reports, [['a.png broke']]);
+  });
+  test('a batch that fails outside the hooks says so in a toast', async () => {
+    const toasts = [];
+    const { p } = make({ view: () => ({ begin() { throw new Error('view broke'); } }), toast: (m) => toasts.push(m), warn() {} });
+    p.register({ id: 't', process: async () => 1 });
+    const s = await p.take([png()]);
+    assert.equal(s.cancelled, true);
+    eq(toasts, ['Could not read the files']);
+  });
 });
