@@ -17,6 +17,7 @@
   const dlgs = () => [...W.document.querySelectorAll('.sui-dlg')];
   const btn = (dlg, label) => [...dlg.querySelectorAll('.sui-btn')].find((b) => b.textContent === label);
   const closed = () => waitFor(() => !W.document.querySelector('.sui-back'));
+  const dlgsOpen = () => dlgs().filter((d) => !d.closest('.sui-out'));
   /** A document with one committed edit: unsaved, one undo step. */
   function dirtyDoc() {
     const { doc, page } = freshDoc();
@@ -25,7 +26,8 @@
     expect(PR.state.dirty).toBe(true);
     return doc;
   }
-  const askDialog = () => waitFor(() => dlgs().find((d) => /Discard unsaved changes/.test(d.textContent)));
+  // the newest such dialog (one that is closing may still be in the page)
+  const askDialog = () => waitFor(() => dlgs().reverse().find((d) => /Discard unsaved changes/.test(d.textContent) && !d.closest('.sui-out')));
 
   describe('replacing the open document', () => {
     it('New asks first when there are unsaved changes; Cancel keeps the document and its undo', async () => {
@@ -36,10 +38,10 @@
       btn(nd, 'Create').click();
       const ask = await askDialog();
       btn(ask, 'Cancel').click();
-      await waitFor(() => dlgs().length === 1);
+      await waitFor(() => dlgsOpen().length === 1);
       expect(PR.state.doc).toBe(doc);
       expect(PR.history.canUndo()).toBe(true);
-      btn(dlgs()[0], 'Create').click();
+      btn(dlgsOpen()[0], 'Create').click();
       btn(await askDialog(), 'Discard and open').click();
       await closed();
       expect(PR.state.doc).not.toBe(doc);
@@ -60,6 +62,7 @@
       const done = read(file);
       btn(await askDialog(), 'Cancel').click();
       expect(await done).toBe(null);
+      await closed();
       expect(PR.state.doc).toBe(doc);
       const again = read(file);
       btn(await askDialog(), 'Discard and open').click();
@@ -67,6 +70,7 @@
       await waitFor(() => PR.state.doc !== doc && PR.state.doc.pages.length === 3);
     });
     it('a template asks too', async () => {
+      await closed();
       const doc = dirtyDoc();
       PR.ui.templates();
       const grid = await waitFor(() => W.document.querySelector('.pr-tpl button'));
