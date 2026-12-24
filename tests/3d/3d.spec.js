@@ -82,6 +82,19 @@
       expect(meshNode().geom.kind).toBe('cube');
     }, { timeout: 60000 }));
 
+    it('nudging a selected cube frees the old selection outlines (GPU geometries stay level)', skipIfNoGL(async () => {
+      await openApp();
+      cmd('3d.add.cube');
+      await waitFor(() => rowNamed('Cube'));
+      const A = app().Slop3D.actions, info = app().Slop3D.app.stage.renderer.info.memory;
+      const frame = () => new Promise((res) => app().requestAnimationFrame(() => app().requestAnimationFrame(res)));
+      A.nudge(0, 1);
+      await frame();
+      const before = info.geometries;
+      for (let i = 0; i < 30; i++) { A.nudge(0, i % 2 ? 1 : -1); await frame(); }
+      expect(info.geometries).toBe(before);
+    }, { timeout: 60000 }));
+
     it('the Position X field moves the cube, and undo and redo follow', skipIfNoGL(async () => {
       await openApp();
       cmd('3d.add.cube');
