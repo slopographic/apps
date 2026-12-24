@@ -14,7 +14,7 @@ import { createOcrChoice } from '../../shared/ocr/choose.js';
 const T = window.SlopAITools, E = window.SlopOcrEngines;
 const $ = (id) => document.getElementById(id);
 const EXPORT_IDS = ['dlTxt', 'dlMd', 'dlDocx', 'dlPdf', 'copy'];
-const state = { pages: [], cur: 0, busy: false, shown: null };
+const state = { pages: [], cur: 0, busy: false, shown: null, kept: false };   // kept: the text was saved since it was last read or edited
 const choice = createOcrChoice({ ui: window.SlopUI, storageHref: '../settings/#storage' });
 let dropZone = null;   // the SlopDrop zone (its preview shows while no page is open)
 
@@ -32,7 +32,11 @@ const stem = () => {
 };
 
 /** Enables the Read and export buttons that the current state allows. */
+/** Leaving the page asks first (shared/guard.js) while read text is here that was not saved since it was read or edited. */
+const guard = () => { if (window.SlopGuard) window.SlopGuard.setUnsaved('ocr', !state.kept && state.pages.some((p) => p.done)); };
+const keep = (name, blob) => { saveBlob(name, blob); state.kept = true; guard(); };
 function refresh() {
+  guard();
   const n = state.pages.length;
   $('work').hidden = n === 0;
   if (dropZone) dropZone.empty(!n); // the preview in the zone is for an empty page only
@@ -97,7 +101,7 @@ async function readPage(p, i, model, onProgress) {
 async function readAll() {
   if (state.busy || allRead()) return;
   const todo = state.pages.map((p, i) => ({ p, i })).filter((x) => !x.p.done);
-  state.busy = true;
+  state.busy = true; state.kept = false;
   const prog = $('prog');
   prog.hidden = false; prog.value = 0;
   $('read').disabled = true;
@@ -171,7 +175,7 @@ async function exportPdf() {
   setExporting(true, t('ocr.app.making_pdf'));
   try {
     const blob = await pdfBlob((f) => { prog.value = f; });
-    saveBlob(stem() + '.pdf', blob);
+    keep(stem() + '.pdf', blob);
     say(t('ocr.app.pdf_saved'));
   } catch (e) {
     say(t('ocr.app.pdf_failed', { error: e.message }));
@@ -208,15 +212,15 @@ function wire() {
   $('next').addEventListener('click', () => show(state.cur + 1));
   $('pages').addEventListener('change', (e) => show(parseInt(e.target.value, 10)));
   $('boxes').addEventListener('change', () => paint());
-  $('text').addEventListener('input', () => { const p = state.pages[state.cur]; if (p) { p.text = $('text').value; p.edited = true; } });
+  $('text').addEventListener('input', () => { const p = state.pages[state.cur]; if (p) { p.text = $('text').value; p.edited = true; state.kept = false; guard(); } });
   choice.button($('lang'), () => { if (state.pages.some((p) => p.done)) again(); });
   $('lang').before(choice.engineSelect(() => { if (state.pages.some((p) => p.done)) again(); }));   // Text recognition engine
-  $('dlTxt').addEventListener('click', () => saveBlob(stem() + '.txt', new Blob([plainText(outPages())], { type: 'text/plain' })));
-  $('dlMd').addEventListener('click', () => saveBlob(stem() + '.md', new Blob([markdownText(outPages())], { type: 'text/markdown' })));
+  $('dlTxt').addEventListener('click', () => keep(stem() + '.txt', new Blob([plainText(outPages())], { type: 'text/plain' })));
+  $('dlMd').addEventListener('click', () => keep(stem() + '.md', new Blob([markdownText(outPages())], { type: 'text/markdown' })));
   $('dlDocx').addEventListener('click', async () => {
     say(t('ocr.app.making_docx'));
     try {
-      saveBlob(stem() + '.docx', await docxFile(outPages(), { title: stem() }));
+      keep(stem() + '.docx', await docxFile(outPages(), { title: stem() }));
       say(t('ocr.app.docx_saved'));
     } catch (e) { say(t('ocr.app.docx_failed', { error: e.message })); }
   });
@@ -224,7 +228,13 @@ function wire() {
   $('copy').addEventListener('click', async () => {
     say((await copyText(plainText(outPages()))) ? t('ocr.app.copied') : t('ocr.app.copy_blocked'));
   });
-  $('clear').addEventListener('click', clearAll);
+  $('clear').addEventListener('click', askClear);
+}
+/** Clear (the button and the Edit menu): asks first when there is text read, which the person may have corrected. */
+async function askClear() {
+  if (state.busy) return;
+  if (state.pages.some((p) => p.done) && !(await window.SlopUI.confirm(t('ocr.app.clear_q'), t('ocr.app.clear_body'), t('ocr.app.clear'), { danger: true }))) return;
+  clearAll();
 }
 function clearAll() {
   if (state.busy) return;
