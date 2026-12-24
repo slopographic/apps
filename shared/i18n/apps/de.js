@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.reg.resize.title': 'Bild- und Videoskalierer', 'seo.reg.resize.tagline': 'Bilder und Videos auf eine Größe, einen Prozentwert oder eine Dateigrenze skalieren. Nichts wird hochgeladen.', 'seo.mq.resize': 'Bild- und Videoskalierer',
   'seo.reg.upscale.title': 'Bild- und Videovergrößerung', 'seo.reg.upscale.tagline': 'Größere Bilder und kurze Videos, mit KI, die auf Ihrem Gerät läuft.', 'seo.mq.upscale': 'Bild- und Videovergrößerung',
   'seo.reg.watermark.title': 'Wasserzeichen im Stapel für Fotos, Videos und PDFs', 'seo.reg.watermark.tagline': 'Fotos, Videos und PDFs auf einmal mit Logo oder Text kennzeichnen. Nichts wird hochgeladen.', 'seo.mq.watermark': 'Wasserzeichen im Stapel für Fotos',
+  'seo.reg.compress.title': 'Bildkomprimierung', 'seo.reg.compress.tagline': 'Bilder verkleinern: JPEG, PNG, WebP und AVIF, viele auf einmal. Nichts wird hochgeladen.', 'seo.mq.compress': 'Bildkomprimierung',
   'seo.reg.contacts.title': 'Kontakte (Adressbuch)', 'seo.reg.contacts.tagline': 'Adressbuch: vCard und CSV hinein und heraus, Dubletten zusammengeführt.', 'seo.mq.contacts': 'Kontakte',
   'seo.reg.inventory.title': 'Bestand und Barcode-Scan', 'seo.reg.inventory.tagline': 'Produkte, Bestand und Barcode-Scan. Nichts wird hochgeladen.', 'seo.mq.inventory': 'Bestand und Barcode-Scan',
   'seo.reg.orders.title': 'Aufträge', 'seo.reg.orders.tagline': 'Kunden, Produkte und Aufträge. Nichts wird hochgeladen.', 'seo.mq.orders': 'Aufträge',

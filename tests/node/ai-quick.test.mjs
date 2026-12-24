@@ -11,6 +11,7 @@
 //    shared/ai/quick/apps/cutout.js, shared/ai/quick/apps/diff.js, shared/ai/quick/apps/docs.js
 //    shared/ai/quick/apps/drive.js, shared/ai/quick/apps/effects.js, shared/ai/quick/apps/eml.js
 //    shared/ai/quick/apps/expenses.js, shared/ai/quick/apps/fontcreator.js, shared/ai/quick/apps/gallery.js
+//    shared/ai/quick/apps/compress.js
 //    shared/ai/quick/apps/hex.js, shared/ai/quick/apps/html2pdf.js, shared/ai/quick/apps/img3d.js
 //    shared/ai/quick/apps/inventory.js, shared/ai/quick/apps/invoices.js, shared/ai/quick/apps/label.js
 //    shared/ai/quick/apps/ledger.js, shared/ai/quick/apps/music.js, shared/ai/quick/apps/nodes.js

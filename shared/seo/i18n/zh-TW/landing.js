@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.landing.all-tools.description': 'Slopographic 所有免費工具一覽：PDF、圖片、影片、音訊、文件與商務工作，全部在瀏覽器中執行，無需上傳，也無需帳戶。',
   'seo.landing.watermark.title': '免費一次為照片、影片與 PDF 加上浮水印 | Slop Watermark',
   'seo.landing.watermark.description': '一次為數百張照片、影片與 PDF 加上您的標誌或文字：九種位置、重複排列、即時預覽與 ZIP 下載。免費，不會上傳任何內容。',
+  'seo.landing.compress.title': '圖片壓縮器：免費縮小 JPEG、PNG 和 WebP | Slop Compress',
+  'seo.landing.compress.description': '免費的瀏覽器圖片壓縮器：批次縮小 JPEG、PNG、WebP 和 AVIF，可依品質或檔案大小壓縮。無需上傳或註冊。',
   'seo.landing.photoslop.title': '免費線上照片編輯器：圖層、遮罩與 PSD | PhotoSlop',
   'seo.landing.photoslop.description': '瀏覽器中的免費線上照片編輯器：圖層、遮罩、17 種混合模式、PSD 開啟與儲存、濾鏡與修復工具。無需安裝、無需帳戶，也不會上傳。',
   'seo.landing.vector.title': '免費線上向量編輯器：SVG、鋼筆工具與圖層 | SlopVector',

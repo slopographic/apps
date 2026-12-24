@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.resize.title': '画像と動画のリサイズツール', 'seo.reg.resize.tagline': '画像と動画を、サイズ、パーセント、ファイルの上限に合わせてリサイズします。アップロードはありません。', 'seo.mq.resize': '画像と動画のリサイズツール',
   'seo.reg.upscale.title': '画像と動画のアップスケーラー', 'seo.reg.upscale.tagline': '端末上で動くAIで、画像と短い動画を大きくします。', 'seo.mq.upscale': '画像と動画のアップスケーラー',
   'seo.reg.watermark.title': '写真、動画、PDFの一括透かし', 'seo.reg.watermark.tagline': 'ロゴやテキストの透かしを、写真、動画、PDFに一度に入れます。アップロードはありません。', 'seo.mq.watermark': '写真、動画、PDFの一括透かし',
+  'seo.reg.compress.title': '画像圧縮', 'seo.reg.compress.tagline': '画像を小さくします: JPEG、PNG、WebP、AVIF をまとめて。アップロードはされません。', 'seo.mq.compress': '画像圧縮',
   'seo.reg.contacts.title': '連絡先（住所録）', 'seo.reg.contacts.tagline': '住所録：vCardとCSVの入出力、重複の統合。', 'seo.mq.contacts': '連絡先（住所録）',
   'seo.reg.inventory.title': '在庫管理とバーコード読み取り', 'seo.reg.inventory.tagline': '商品、在庫、バーコードの読み取り。アップロードはありません。', 'seo.mq.inventory': '在庫管理とバーコード読み取り',
   'seo.reg.orders.title': '注文', 'seo.reg.orders.tagline': '顧客、商品、注文。アップロードはありません。', 'seo.mq.orders': '注文',

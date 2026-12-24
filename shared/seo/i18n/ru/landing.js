@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.landing.all-tools.description': 'Все бесплатные инструменты Slopographic: PDF, изображения, видео, аудио, документы и бизнес-задачи. Работают в браузере, без загрузки и регистрации.',
   'seo.landing.watermark.title': 'Водяные знаки на фото, видео и PDF сразу, бесплатно | Slop Watermark',
   'seo.landing.watermark.description': 'Ставьте водяные знаки на сотни фото, видео и PDF сразу: логотип или текст, девять позиций, мозаика, живой предпросмотр и ZIP. Бесплатно, ничего не загружается.',
+  'seo.landing.compress.title': 'Сжатие изображений: уменьшить JPEG, PNG и WebP бесплатно | Slop Compress',
+  'seo.landing.compress.description': 'Бесплатное сжатие изображений в браузере: пакетно уменьшайте JPEG, PNG, WebP и AVIF по качеству или размеру файла. Без загрузки и регистрации.',
   'seo.landing.photoslop.title': 'Бесплатный онлайн-редактор фото со слоями, масками и PSD | PhotoSlop',
   'seo.landing.photoslop.description': 'Бесплатный онлайн-редактор фото в браузере: слои, маски, 17 режимов наложения, PSD на открытие и сохранение, фильтры и лечение. Без установки и учётной записи.',
   'seo.landing.vector.title': 'Бесплатный онлайн-векторный редактор: SVG, перо и слои | SlopVector',

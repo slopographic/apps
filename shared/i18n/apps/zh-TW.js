@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.resize.title': '圖片與影片縮放工具', 'seo.reg.resize.tagline': '將圖片與影片調整為指定尺寸、百分比或檔案大小上限。不會上傳任何內容。', 'seo.mq.resize': '圖片與影片縮放工具',
   'seo.reg.upscale.title': '圖片與影片放大工具', 'seo.reg.upscale.tagline': '以在您裝置上執行的 AI，放大圖片與短片。', 'seo.mq.upscale': '圖片與影片放大工具',
   'seo.reg.watermark.title': '照片、影片與 PDF 批次浮水印', 'seo.reg.watermark.tagline': '一次為照片、影片與 PDF 加上您的標誌或文字。不會上傳任何內容。', 'seo.mq.watermark': '照片、影片與 PDF 批次浮水印',
+  'seo.reg.compress.title': '圖片壓縮', 'seo.reg.compress.tagline': '縮小圖片：JPEG、PNG、WebP 和 AVIF，可一次處理多張。不會上傳任何內容。', 'seo.mq.compress': '圖片壓縮',
   'seo.reg.contacts.title': '聯絡人（通訊錄）', 'seo.reg.contacts.tagline': '通訊錄：匯入與匯出 vCard 與 CSV，並合併重複項目。', 'seo.mq.contacts': '聯絡人（通訊錄）',
   'seo.reg.inventory.title': '庫存與條碼掃描', 'seo.reg.inventory.tagline': '商品、庫存與條碼掃描。不會上傳任何內容。', 'seo.mq.inventory': '庫存與條碼掃描',
   'seo.reg.orders.title': '訂單', 'seo.reg.orders.tagline': '客戶、商品與訂單。不會上傳任何內容。', 'seo.mq.orders': '訂單',

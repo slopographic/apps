@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.resize.title': 'Ändra storlek på bilder och video', 'seo.reg.resize.tagline': 'Ändra storlek på bilder och videor till en storlek, en procentsats eller en filgräns. Inget laddas upp.', 'seo.mq.resize': 'Ändra storlek på bilder och video',
   'seo.reg.upscale.title': 'Uppskalning av bilder och video', 'seo.reg.upscale.tagline': 'Större bilder och korta videor, med AI som körs på din enhet.', 'seo.mq.upscale': 'Uppskalning av bilder och video',
   'seo.reg.watermark.title': 'Vattenstämpla många foton, videor och PDF:er', 'seo.reg.watermark.tagline': 'Vattenstämpla foton, videor och PDF:er på en gång med din logotyp eller text. Inget laddas upp.', 'seo.mq.watermark': 'Vattenstämpla många foton',
+  'seo.reg.compress.title': 'Bildkomprimering', 'seo.reg.compress.tagline': 'Gör bilder mindre: JPEG, PNG, WebP och AVIF, många på en gång. Inget laddas upp.', 'seo.mq.compress': 'Bildkomprimering',
   'seo.reg.contacts.title': 'Kontakter (adressbok)', 'seo.reg.contacts.tagline': 'Adressbok: vCard och CSV in och ut, dubbletter sammanfogade.', 'seo.mq.contacts': 'Kontakter',
   'seo.reg.inventory.title': 'Lager och streckkodsskanning', 'seo.reg.inventory.tagline': 'Produkter, lagersaldo och streckkodsskanning. Inget laddas upp.', 'seo.mq.inventory': 'Lager och streckkodsskanning',
   'seo.reg.orders.title': 'Ordrar', 'seo.reg.orders.tagline': 'Kunder, produkter och ordrar. Inget laddas upp.', 'seo.mq.orders': 'Ordrar',

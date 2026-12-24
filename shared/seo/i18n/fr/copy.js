@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.app.upscale.description': 'Agrandissez images et courtes vidéos 2x ou 4x avec une IA qui tourne sur votre appareil. Mode Rapide ou Qualité, par tuiles, avec curseur avant-après.',
   'seo.app.watermark.title': 'Slop Watermark : filigraner photos, vidéos et PDF | Slopographic',
   'seo.app.watermark.description': 'Filigranez photos, vidéos et PDF d’un coup avec logo ou texte : neuf positions, répétition, rotation. Téléchargez un ZIP. Rien n’est envoyé.',
+  'seo.app.compress.title': 'Slop Compress : compresser des images, JPEG, PNG, WebP, AVIF | Slopographic',
+  'seo.app.compress.description': 'Compressez beaucoup d’images à la fois dans votre navigateur : JPEG, WebP, AVIF et PNG, selon une qualité ou une taille de fichier. Rien n’est envoyé.',
   'seo.app.contacts.title': 'Gestionnaire de contacts gratuit : vCard, CSV et doublons | Slopographic',
   'seo.app.contacts.description': 'Un carnet d’adresses pour le navigateur. Importez vCard 2.1, 3.0 et 4.0 ou CSV, fusionnez les doublons et exportez vers iOS, Android, Google et Outlook.',
   'seo.app.inventory.title': 'Slop Inventory : stock et codes-barres gratuits | Slopographic',

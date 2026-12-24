@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.app.upscale.description': 'Збільшуйте зображення й короткі відео у 2 або 4 рази за допомогою ШІ на вашому пристрої. Режими «Швидкий» і «Якість», з повзунком «до і після».',
   'seo.app.watermark.title': 'Slop Watermark: водяні знаки для фото, відео та PDF | Slopographic',
   'seo.app.watermark.description': 'Накладайте водяні знаки на фото, відео та PDF одразу, з вашим логотипом або текстом: шари, дев’ять положень, повторення й поворот. Завантажте ZIP.',
+  'seo.app.compress.title': 'Slop Compress: стиснення JPEG, PNG, WebP і AVIF | Slopographic',
+  'seo.app.compress.description': 'Стискайте одразу багато зображень у браузері: JPEG, WebP, AVIF і PNG з меншою кількістю кольорів, за якістю або розміром файлу. Нічого не завантажується.',
   'seo.app.contacts.title': 'Безкоштовний менеджер контактів: vCard, CSV, дублікати | Slopographic',
   'seo.app.contacts.description': 'Адресна книга для браузера. Імпортуйте vCard 2.1, 3.0 і 4.0 або CSV, об’єднуйте дублікати та експортуйте для iOS, Android, Google і Outlook.',
   'seo.app.inventory.title': 'Безкоштовний облік запасів і штрихкодів: Slop Inventory | Slopographic',

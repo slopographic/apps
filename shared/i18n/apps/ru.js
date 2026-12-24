@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.reg.resize.title': 'Изменение размера изображений и видео', 'seo.reg.resize.tagline': 'Меняйте размер фото и видео до размера, процента или предела файла. Ничего не отправляется.', 'seo.mq.resize': 'Изменение размера изображений и видео',
   'seo.reg.upscale.title': 'Увеличение изображений и видео', 'seo.reg.upscale.tagline': 'Большие изображения и короткие видео с ИИ, который работает на вашем устройстве.', 'seo.mq.upscale': 'Увеличение изображений и видео',
   'seo.reg.watermark.title': 'Пакетные водяные знаки для фото, видео и PDF', 'seo.reg.watermark.tagline': 'Ставьте водяные знаки на фото, видео и PDF сразу: логотип или текст. Ничего не отправляется.', 'seo.mq.watermark': 'Пакетные водяные знаки для фото',
+  'seo.reg.compress.title': 'Сжатие изображений', 'seo.reg.compress.tagline': 'Уменьшайте изображения: JPEG, PNG, WebP и AVIF, сразу много. Ничего не загружается.', 'seo.mq.compress': 'Сжатие изображений',
   'seo.reg.contacts.title': 'Контакты (адресная книга)', 'seo.reg.contacts.tagline': 'Адресная книга: vCard и CSV на вход и выход, дубликаты объединяются.', 'seo.mq.contacts': 'Контакты',
   'seo.reg.inventory.title': 'Учёт запасов и сканирование штрихкодов', 'seo.reg.inventory.tagline': 'Товары, остатки и сканирование штрихкодов. Ничего не отправляется.', 'seo.mq.inventory': 'Учёт запасов и сканирование штрихкодов',
   'seo.reg.orders.title': 'Заказы', 'seo.reg.orders.tagline': 'Клиенты, товары и заказы. Ничего не отправляется.', 'seo.mq.orders': 'Заказы',

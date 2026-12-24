@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.app.upscale.description': 'Maak foto’s en korte video’s 2x of 4x groter met AI die op je apparaat draait. Met de modus Snel of Kwaliteit, in tegels, en een schuif voor voor en na.',
   'seo.app.watermark.title': 'Slop Watermark: watermerk op foto’s, video’s en PDF’s | Slopographic',
   'seo.app.watermark.description': 'Zet in één keer een watermerk op foto’s, video’s en PDF’s met logo of tekst: lagen, negen posities, tegels en draaiing. Losse downloads of ZIP. Niets geüpload.',
+  'seo.app.compress.title': 'Slop Compress: JPEG, PNG, WebP en AVIF comprimeren | Slopographic',
+  'seo.app.compress.description': 'Comprimeer veel afbeeldingen tegelijk in je browser: JPEG, WebP, AVIF en PNG, op kwaliteit of bestandsgrootte. Er wordt niets geüpload.',
   'seo.app.contacts.title': 'Gratis contactenbeheer: vCard, CSV en dubbele contacten | Slopographic',
   'seo.app.contacts.description': 'Een adresboek voor je browser. Importeer vCard 2.1, 3.0 en 4.0 of CSV, voeg dubbele contacten samen en exporteer naar iOS, Android, Google en Outlook.',
   'seo.app.inventory.title': 'Gratis voorraad- en barcodebeheer: Slop Inventory | Slopographic',

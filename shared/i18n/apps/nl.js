@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.resize.title': 'Verkleiner voor afbeeldingen en video’s', 'seo.reg.resize.tagline': 'Verklein foto’s en video’s naar een formaat, een percentage of een bestandslimiet. Niets geüpload.', 'seo.mq.resize': 'Verkleiner voor afbeeldingen en video’s',
   'seo.reg.upscale.title': 'Vergroter voor afbeeldingen en video’s', 'seo.reg.upscale.tagline': 'Grotere foto’s en korte video’s, met AI die op je apparaat draait.', 'seo.mq.upscale': 'Vergroter voor afbeeldingen en video’s',
   'seo.reg.watermark.title': 'Watermerk in bulk voor foto’s, video’s en pdf’s', 'seo.reg.watermark.tagline': 'Foto’s, video’s en pdf’s in één keer voorzien van je logo of tekst. Niets geüpload.', 'seo.mq.watermark': 'Watermerk in bulk voor foto’s',
+  'seo.reg.compress.title': 'Afbeeldingen comprimeren', 'seo.reg.compress.tagline': 'Maak afbeeldingen kleiner: JPEG, PNG, WebP en AVIF, veel tegelijk. Er wordt niets geüpload.', 'seo.mq.compress': 'Afbeeldingen comprimeren',
   'seo.reg.contacts.title': 'Contacten (adresboek)', 'seo.reg.contacts.tagline': 'Adresboek: vCard en CSV erin en eruit, dubbele contacten samengevoegd.', 'seo.mq.contacts': 'Contacten',
   'seo.reg.inventory.title': 'Voorraad en barcodescans', 'seo.reg.inventory.tagline': 'Producten, voorraad en barcodescans. Niets geüpload.', 'seo.mq.inventory': 'Voorraad en barcodescans',
   'seo.reg.orders.title': 'Bestellingen', 'seo.reg.orders.tagline': 'Klanten, producten en bestellingen. Niets geüpload.', 'seo.mq.orders': 'Bestellingen',

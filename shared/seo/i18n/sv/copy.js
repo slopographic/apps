@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.app.upscale.description': 'Gör bilder och korta videor 2x eller 4x större med AI som körs på din enhet. Läget Snabb eller Kvalitet, i rutor, med ett före/efter-reglage.',
   'seo.app.watermark.title': 'Slop Watermark: vattenstämpla foton, videor och PDF:er | Slopographic',
   'seo.app.watermark.description': 'Vattenstämpla foton, videor och PDF:er med logotyp eller text: lager, nio lägen, upprepning och rotation. Ladda ned varje fil eller en ZIP. Inget laddas upp.',
+  'seo.app.compress.title': 'Slop Compress: komprimera bilder i JPEG, PNG, WebP och AVIF | Slopographic',
+  'seo.app.compress.description': 'Komprimera många bilder på en gång i webbläsaren: JPEG, WebP, AVIF och PNG med färre färger, till en kvalitet eller filstorlek. Inget laddas upp.',
   'seo.app.contacts.title': 'Gratis kontakthanterare: vCard, CSV och dubbletter | Slopographic',
   'seo.app.contacts.description': 'En adressbok för webbläsaren. Importera vCard 2.1, 3.0 och 4.0 eller CSV, slå ihop dubbletter och exportera för iOS, Android, Google och Outlook.',
   'seo.app.inventory.title': 'Gratis lager- och streckkodsspårning: Slop Inventory | Slopographic',

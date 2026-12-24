@@ -66,6 +66,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ui.appdesc.music': 'Slop Drive の音声を、プレイリスト、波形でのシーク、シャッフル、リピートとともに再生します。',
   'ui.appdesc.authenticator': 'テキストを貼り付けると、本物の人間の文章か、安物の人間による偽物かを判定します。',
   'ui.appdesc.watermark': 'ロゴやテキストの透かしを多数の画像に一度に入れて、すべてを ZIP でダウンロードできます。アップロードは行われません。',
+  'ui.appdesc.compress': '多くの画像をまとめて小さくします: JPEG、WebP、AVIF、PNG（色数を減らす）に対応し、品質またはファイルサイズを指定できます。前後比較スライダー、サイズ変更、メタデータ機能付き。アップロードはされません。',
   'ui.appdesc.paint_classic': '1998年の体験：あの感覚のウィンドウの中で、MS ペイントのすべてのツールが使えます。',
   'ui.theme.not_listed': 'そのテーマは一覧にありません。',
   'ui.theme.no_storage': '保存できませんでした：ブラウザーのストレージがブロックされています。',

@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.app.upscale.description': '端末上で動くAIで、写真や短い動画を2倍または4倍に拡大できます。高速モードと高品質モードを選べ、タイル処理と比較スライダーに対応しています。',
   'seo.app.watermark.title': 'Slop Watermark：写真、動画、PDFに透かしを追加 | Slopographic',
   'seo.app.watermark.description': 'ロゴやテキストの透かしを、写真、動画、PDFにまとめて追加できます。レイヤー、9つの位置、タイル配置、回転に対応しています。ファイルごと、またはZIPでダウンロードできます。アップロードはありません。',
+  'seo.app.compress.title': 'Slop Compress: JPEG、PNG、WebP、AVIF の画像を圧縮 | Slopographic',
+  'seo.app.compress.description': 'ブラウザで多くの画像をまとめて圧縮: JPEG、WebP、AVIF、PNG（色数を減らす）に対応し、品質またはファイルサイズを指定できます。アップロードはされません。',
   'seo.app.contacts.title': '無料の連絡先管理：vCard、CSV、重複の整理 | Slopographic',
   'seo.app.contacts.description': 'ブラウザーで使える住所録です。vCard 2.1、3.0、4.0またはCSVを読み込み、重複を統合して、iOS、Android、Google、Outlook向けに書き出せます。',
   'seo.app.inventory.title': '無料の在庫管理とバーコード在庫追跡：Slop Inventory | Slopographic',

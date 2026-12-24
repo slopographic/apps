@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.app.upscale.description': 'Powiększ zdjęcia i krótkie wideo 2x lub 4x dzięki AI działającemu na Twoim urządzeniu. Tryb Szybki lub Jakość, kafelkowanie i suwak przed i po.',
   'seo.app.watermark.title': 'Slop Watermark: znaki wodne na zdjęciach, wideo i PDF-ach | Slopographic',
   'seo.app.watermark.description': 'Znaki wodne na zdjęciach, wideo i PDF-ach naraz: logo lub tekst, dziewięć pozycji, powtarzanie i obrót. Pobierz pliki lub ZIP. Nic nie jest przesyłane.',
+  'seo.app.compress.title': 'Slop Compress: kompresja obrazów JPEG, PNG, WebP i AVIF | Slopographic',
+  'seo.app.compress.description': 'Kompresuj wiele obrazów naraz w przeglądarce: JPEG, WebP, AVIF i PNG z mniejszą liczbą kolorów, według jakości lub rozmiaru pliku. Nic nie jest wysyłane.',
   'seo.app.contacts.title': 'Darmowy menedżer kontaktów: vCard, CSV i duplikaty | Slopographic',
   'seo.app.contacts.description': 'Książka adresowa w przeglądarce. Importuj vCard 2.1, 3.0 i 4.0 lub CSV, scalaj duplikaty i eksportuj do iOS, Androida, Google i Outlooka.',
   'seo.app.inventory.title': 'Darmowy magazyn z kodami kreskowymi: Slop Inventory | Slopographic',

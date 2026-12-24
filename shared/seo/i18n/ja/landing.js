@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.all-tools.description': 'Slopographicの無料ツールを1つの一覧にまとめました。PDF、画像、動画、音声、文書、ビジネスの作業を、ブラウザーで、アップロードもアカウントも不要で行えます。',
   'seo.landing.watermark.title': '写真、動画、PDFに一度に透かし、無料 | Slop Watermark',
   'seo.landing.watermark.description': 'ロゴやテキストの透かしを、数百枚の写真、動画、PDFに一度に入れられます。9つの位置、タイル配置、ライブプレビュー、ZIP保存に対応。無料で、アップロードはありません。',
+  'seo.landing.compress.title': '画像圧縮ツール: JPEG、PNG、WebP を無料で小さく | Slop Compress',
+  'seo.landing.compress.description': 'ブラウザで使える無料の画像圧縮ツール。JPEG、PNG、WebP、AVIF をまとめて、品質またはファイルサイズを指定して圧縮できます。アップロード不要。',
   'seo.landing.photoslop.title': '無料のオンライン写真編集、レイヤー、マスク、PSD対応 | PhotoSlop',
   'seo.landing.photoslop.description': 'ブラウザーで使える無料のオンライン写真編集ソフトです。レイヤー、マスク、17種類の合成モード、PSDの読み込みと保存、フィルター、修復ツールに対応。インストールもアカウントも不要で、アップロードはありません。',
   'seo.landing.vector.title': '無料のオンラインベクター編集：SVG、ペンツール、レイヤー | SlopVector',

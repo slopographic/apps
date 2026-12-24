@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.resize.title': '이미지와 영상 크기 조정기', 'seo.reg.resize.tagline': '사진과 영상을 크기, 비율, 파일 제한에 맞춰 조정하세요. 업로드되지 않습니다.', 'seo.mq.resize': '이미지와 영상 크기 조정기',
   'seo.reg.upscale.title': '이미지와 영상 업스케일러', 'seo.reg.upscale.tagline': '기기에서 실행되는 AI로 사진과 짧은 영상을 키우세요.', 'seo.mq.upscale': '이미지와 영상 업스케일러',
   'seo.reg.watermark.title': '사진, 영상, PDF 일괄 워터마크', 'seo.reg.watermark.tagline': '로고나 텍스트로 사진, 영상, PDF에 한꺼번에 워터마크를 넣으세요. 업로드되지 않습니다.', 'seo.mq.watermark': '사진',
+  'seo.reg.compress.title': '이미지 압축', 'seo.reg.compress.tagline': '이미지를 작게: JPEG, PNG, WebP, AVIF를 여러 개씩 한꺼번에. 업로드는 없습니다.', 'seo.mq.compress': '이미지 압축',
   'seo.reg.contacts.title': '연락처(주소록)', 'seo.reg.contacts.tagline': '주소록: vCard와 CSV를 가져오고 내보내며, 중복을 합칩니다.', 'seo.mq.contacts': '연락처',
   'seo.reg.inventory.title': '재고와 바코드 스캔', 'seo.reg.inventory.tagline': '제품, 재고, 바코드 스캔. 업로드되지 않습니다.', 'seo.mq.inventory': '재고와 바코드 스캔',
   'seo.reg.orders.title': '주문', 'seo.reg.orders.tagline': '고객, 제품, 주문. 업로드되지 않습니다.', 'seo.mq.orders': '주문',

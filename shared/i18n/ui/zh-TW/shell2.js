@@ -64,6 +64,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.appdesc.music': '播放 Slop Drive 中的聲音，支援播放清單、波形定位、隨機播放與重複播放。',
   'ui.appdesc.authenticator': '貼上任何文字，即可判斷它讀起來是真正的 slop，還是廉價的人工仿冒品。',
   'ui.appdesc.watermark': '一次為許多圖片加上您的標誌或文字，然後全部下載為 ZIP。不會上傳任何內容。',
+  'ui.appdesc.compress': '一次縮小多張圖片：JPEG、WebP、AVIF，以及減少顏色的 PNG，可依品質或檔案大小壓縮，並提供前後比較滑桿、調整尺寸和中繼資料選項。不會上傳任何內容。',
   'ui.appdesc.paint_classic': '1998 年的體驗：每一項 MS Paint 工具，在一個感覺很像的視窗中。',
   'ui.theme.not_listed': '清單中沒有此佈景主題。',
   'ui.theme.no_storage': '無法儲存：瀏覽器儲存空間已被封鎖。',

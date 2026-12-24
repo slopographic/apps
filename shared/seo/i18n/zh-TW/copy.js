@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.app.upscale.description': '以在您裝置上執行的 AI 將圖片與短片放大 2 倍或 4 倍。提供快速與品質模式，採分塊處理，並附前後對照滑桿。',
   'seo.app.watermark.title': 'Slop Watermark：為照片、影片與 PDF 加上浮水印 | Slopographic',
   'seo.app.watermark.description': '一次為照片、影片與 PDF 加上您的標誌或文字浮水印：支援圖層、九種位置、重複排列與旋轉。可逐一下載或下載 ZIP。檔案不會上傳。',
+  'seo.app.compress.title': 'Slop Compress：壓縮 JPEG、PNG、WebP 和 AVIF 圖片 | Slopographic',
+  'seo.app.compress.description': '在瀏覽器中一次壓縮多張圖片：JPEG、WebP、AVIF，以及減少顏色的 PNG，可依品質或檔案大小壓縮。不會上傳任何內容。',
   'seo.app.contacts.title': '免費聯絡人管理：vCard、CSV 與重複項目 | Slopographic',
   'seo.app.contacts.description': '瀏覽器中的通訊錄。可匯入 vCard 2.1、3.0、4.0 或 CSV，合併重複的聯絡人，並匯出給 iOS、Android、Google 與 Outlook。',
   'seo.app.inventory.title': '免費庫存與條碼盤點工具：Slop Inventory | Slopographic',

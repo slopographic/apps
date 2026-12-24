@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.app.upscale.description': 'Make pictures and short videos 2x or 4x bigger with AI that runs on your device. Fast or Quality mode, tiled, with a before and after slider.',
   'seo.app.watermark.title': 'Slop Watermark: watermark photos, videos and PDFs | Slopographic',
   'seo.app.watermark.description': 'Watermark photos, videos and PDFs at once with your logo or text: layers, nine positions, tiling and rotation. Download each file or a ZIP. Nothing is uploaded.',
+  'seo.app.compress.title': 'Slop Compress: compress JPEG, PNG, WebP and AVIF pictures | Slopographic',
+  'seo.app.compress.description': 'Compress many pictures at once in your browser: JPEG, WebP, AVIF and PNG with fewer colours, to a quality or a file size. Nothing is uploaded.',
   'seo.app.contacts.title': 'Free contacts manager: vCard, CSV and duplicates | Slopographic',
   'seo.app.contacts.description': 'An address book for your browser. Import vCard 2.1, 3.0 and 4.0 or CSV, merge duplicates, and export for iOS, Android, Google and Outlook.',
   'seo.app.inventory.title': 'Free inventory and barcode stock tracker: Slop Inventory | Slopographic',

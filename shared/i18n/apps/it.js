@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.reg.resize.title': 'Ridimensionatore di immagini e video', 'seo.reg.resize.tagline': 'Ridimensiona foto e video a una dimensione, una percentuale o un limite di file. Nulla viene caricato.', 'seo.mq.resize': 'Ridimensionatore di immagini e video',
   'seo.reg.upscale.title': 'Ingranditore di immagini e video', 'seo.reg.upscale.tagline': 'Immagini più grandi e brevi video, con un’AI che gira sul tuo dispositivo.', 'seo.mq.upscale': 'Ingranditore di immagini e video',
   'seo.reg.watermark.title': 'Filigrana in blocco per foto, video e PDF', 'seo.reg.watermark.tagline': 'Applica filigrane a foto, video e PDF in una volta sola, con logo o testo. Nulla viene caricato.', 'seo.mq.watermark': 'Filigrana in blocco per foto',
+  'seo.reg.compress.title': 'Compressione immagini', 'seo.reg.compress.tagline': 'Rendi più leggere le immagini: JPEG, PNG, WebP e AVIF, molte insieme. Nessun caricamento.', 'seo.mq.compress': 'Compressione immagini',
   'seo.reg.contacts.title': 'Contatti (rubrica)', 'seo.reg.contacts.tagline': 'Rubrica: vCard e CSV in entrata e in uscita, duplicati uniti.', 'seo.mq.contacts': 'Contatti',
   'seo.reg.inventory.title': 'Inventario e scansione di codici a barre', 'seo.reg.inventory.tagline': 'Prodotti, scorte e scansione di codici a barre. Nulla viene caricato.', 'seo.mq.inventory': 'Inventario e scansione di codici a barre',
   'seo.reg.orders.title': 'Ordini', 'seo.reg.orders.tagline': 'Clienti, prodotti e ordini. Nulla viene caricato.', 'seo.mq.orders': 'Ordini',

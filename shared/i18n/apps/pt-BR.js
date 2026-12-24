@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.resize.title': 'Redimensionador de imagens e vídeos', 'seo.reg.resize.tagline': 'Redimensione fotos e vídeos para um tamanho, uma porcentagem ou um limite de arquivo. Nada é enviado.', 'seo.mq.resize': 'Redimensionador de imagens e vídeos',
   'seo.reg.upscale.title': 'Ampliador de imagens e vídeos', 'seo.reg.upscale.tagline': 'Imagens maiores e vídeos curtos, com IA que roda no seu dispositivo.', 'seo.mq.upscale': 'Ampliador de imagens e vídeos',
   'seo.reg.watermark.title': 'Marca d’água em lote para fotos, vídeos e PDFs', 'seo.reg.watermark.tagline': 'Marque fotos, vídeos e PDFs de uma vez com o seu logotipo ou texto. Nada é enviado.', 'seo.mq.watermark': 'Marca d’água em lote para fotos',
+  'seo.reg.compress.title': 'Compressão de imagens', 'seo.reg.compress.tagline': 'Deixe as imagens menores: JPEG, PNG, WebP e AVIF, muitas de uma vez. Nada é enviado.', 'seo.mq.compress': 'Compressão de imagens',
   'seo.reg.contacts.title': 'Contatos (agenda de endereços)', 'seo.reg.contacts.tagline': 'Agenda de endereços: vCard e CSV de entrada e saída, duplicatas mescladas.', 'seo.mq.contacts': 'Contatos',
   'seo.reg.inventory.title': 'Estoque e leitura de código de barras', 'seo.reg.inventory.tagline': 'Produtos, estoque e leitura de código de barras. Nada é enviado.', 'seo.mq.inventory': 'Estoque e leitura de código de barras',
   'seo.reg.orders.title': 'Pedidos', 'seo.reg.orders.tagline': 'Clientes, produtos e pedidos. Nada é enviado.', 'seo.mq.orders': 'Pedidos',

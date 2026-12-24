@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.reg.resize.title': 'Resim ve video boyutlandırıcı', 'seo.reg.resize.tagline': 'Resim ve videoları bir boyuta, yüzdeye ya da dosya sınırına göre boyutlandırın. Hiçbir şey yüklenmez.', 'seo.mq.resize': 'Resim ve video boyutlandırıcı',
   'seo.reg.upscale.title': 'Resim ve video büyütücü', 'seo.reg.upscale.tagline': 'Cihazınızda çalışan YZ ile daha büyük resimler ve kısa videolar.', 'seo.mq.upscale': 'Resim ve video büyütücü',
   'seo.reg.watermark.title': 'Fotoğraf, video ve PDF\'ler için toplu filigran', 'seo.reg.watermark.tagline': 'Fotoğraf, video ve PDF\'lere logonuzla ya da metninizle aynı anda filigran. Yükleme yok.', 'seo.mq.watermark': 'Fotoğraf',
+  'seo.reg.compress.title': 'Resim sıkıştırma', 'seo.reg.compress.tagline': 'Resimleri küçültün: JPEG, PNG, WebP ve AVIF, birçoğunu bir arada. Hiçbir şey yüklenmez.', 'seo.mq.compress': 'Resim sıkıştırma',
   'seo.reg.contacts.title': 'Kişiler (adres defteri)', 'seo.reg.contacts.tagline': 'Adres defteri: vCard ve CSV girişi ve çıkışı, yinelenenler birleştirilir.', 'seo.mq.contacts': 'Kişiler',
   'seo.reg.inventory.title': 'Envanter ve barkod okutma', 'seo.reg.inventory.tagline': 'Ürünler, stok ve barkod okutma. Hiçbir şey yüklenmez.', 'seo.mq.inventory': 'Envanter ve barkod okutma',
   'seo.reg.orders.title': 'Siparişler', 'seo.reg.orders.tagline': 'Müşteriler, ürünler ve siparişler. Hiçbir şey yüklenmez.', 'seo.mq.orders': 'Siparişler',

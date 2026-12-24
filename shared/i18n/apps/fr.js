@@ -22,6 +22,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.reg.resize.title': 'Redimensionneur d’images et de vidéos', 'seo.reg.resize.tagline': 'Redimensionnez images et vidéos selon une taille, un pourcentage ou une limite de poids. Rien n’est envoyé.', 'seo.mq.resize': 'Redimensionneur d’images et de vidéos',
   'seo.reg.upscale.title': 'Agrandisseur d’images et de vidéos', 'seo.reg.upscale.tagline': 'Images et courtes vidéos plus grandes, avec une IA qui tourne sur votre appareil.', 'seo.mq.upscale': 'Agrandisseur d’images et de vidéos',
   'seo.reg.watermark.title': 'Filigrane par lots pour photos, vidéos et PDF', 'seo.reg.watermark.tagline': 'Filigranez photos, vidéos et PDF d’un coup avec votre logo ou un texte. Rien n’est envoyé.', 'seo.mq.watermark': 'Filigrane par lots pour photos',
+  'seo.reg.compress.title': 'Compression d’images', 'seo.reg.compress.tagline': 'Alléger des images : JPEG, PNG, WebP et AVIF, beaucoup à la fois. Rien n’est envoyé.', 'seo.mq.compress': 'Compression d’images',
   'seo.reg.contacts.title': 'Contacts (carnet d’adresses)', 'seo.reg.contacts.tagline': 'Carnet d’adresses : vCard et CSV en entrée et en sortie, doublons fusionnés.', 'seo.mq.contacts': 'Contacts',
   'seo.reg.inventory.title': 'Stock et scan de codes-barres', 'seo.reg.inventory.tagline': 'Produits, stock et scan de codes-barres. Rien n’est envoyé.', 'seo.mq.inventory': 'Stock et scan de codes-barres',
   'seo.reg.orders.title': 'Commandes', 'seo.reg.orders.tagline': 'Clients, produits et commandes. Rien n’est envoyé.', 'seo.mq.orders': 'Commandes',

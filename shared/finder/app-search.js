@@ -77,6 +77,7 @@
     music: ['music', 'audio', 'player', 'mp3', 'playlist', 'songs', 'listen', 'itunes'],
     authenticator: ['authenticator', 'ai detector', 'detector', 'certificate', 'slop', 'text check', 'fun', 'verify'],
     watermark: ['watermark', 'logo', 'bulk', 'batch', 'stamp', 'copyright', 'images', 'zip'],
+    compress: ['compress image', 'image compressor', 'tinypng', 'squoosh', 'optimize images', 'reduce file size', 'jpeg', 'webp', 'avif', 'smaller'],
     'paint-classic': ['paint', 'ms paint', 'classic', 'retro', '1998', 'drawing', 'pixels', 'nostalgia'],
   };
   const out = {};

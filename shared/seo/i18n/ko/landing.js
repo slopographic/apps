@@ -6,6 +6,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.all-tools.description': 'Slopographic의 모든 무료 도구를 한 목록에 담았습니다. PDF, 이미지, 영상, 오디오, 문서, 업무 작업을 브라우저에서 실행하며, 업로드도 계정도 필요 없습니다.',
   'seo.landing.watermark.title': '사진, 영상, PDF에 한꺼번에 워터마크, 무료 | Slop Watermark',
   'seo.landing.watermark.description': '로고나 텍스트로 사진, 영상, PDF 수백 개에 한꺼번에 워터마크를 넣으세요. 9개 위치, 타일 배치, 실시간 미리 보기, ZIP을 지원합니다. 무료이며 업로드되지 않습니다.',
+  'seo.landing.compress.title': '이미지 압축기: JPEG, PNG, WebP를 무료로 줄이기 | Slop Compress',
+  'seo.landing.compress.description': '브라우저에서 쓰는 무료 이미지 압축기: JPEG, PNG, WebP, AVIF를 한꺼번에 품질이나 파일 크기로 줄이세요. 업로드 없음.',
   'seo.landing.photoslop.title': '레이어, 마스크, PSD를 갖춘 무료 온라인 사진 편집기 | PhotoSlop',
   'seo.landing.photoslop.description': '브라우저에서 쓰는 무료 온라인 사진 편집기입니다. 레이어, 마스크, 17가지 블렌드 모드, PSD 열기와 저장, 필터와 복구 도구를 갖췄습니다. 설치도 계정도 필요 없고 업로드되지 않습니다.',
   'seo.landing.vector.title': '무료 온라인 벡터 편집기: SVG, 펜 도구, 레이어 | SlopVector',
