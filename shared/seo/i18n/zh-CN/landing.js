@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.landing.serials.description': '序列号计数工具在这台设备上从一批照片中读取序列号，每个唯一序列号只列出一次，并汇总数量。不上传任何内容。',
   'seo.landing.qr.title': '免费二维码生成器，支持徽标、Wi-Fi 和 vCard | QR SLOP',
   'seo.landing.qr.description': '免费二维码生成器：支持链接、Wi-Fi、vCard、短信和活动，可添加徽标和颜色，支持批量模式，并可下载 SVG 或 PNG。无需账户，不上传任何内容。',
+  'seo.landing.wheel.title': '免费转动轮盘与随机姓名抽选 | Slop Wheel',
+  'seo.landing.wheel.description': '免费的转盘与随机抽选工具：带权重的姓名、公平转动、移除中奖者、分组工具、抛硬币、骰子和随机数。不会上传任何内容。',
   'seo.landing.colors.title': '免费取色器、调色板生成器和对比度检查工具 | Slop Colors',
   'seo.landing.colors.description': '免费取色器和调色板生成器：带和谐配色的色轮、从图片中吸取颜色、50 到 950 的色阶、WCAG 对比度检查以及导出功能。',
   'seo.landing.fontcreator.title': '免费字体制作工具：用你的手写字迹制作字体 | Slop Font',

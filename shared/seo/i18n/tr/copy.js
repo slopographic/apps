@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.app.serials.description': 'Bir grup fotoğraftan seri numaralarını okuyun, her benzersiz seriyi bir kez sayın ve toplamların tablosunu alın. Tarayıcınızda çalışır; hiçbir şey yüklenmez.',
   'seo.app.qr.title': 'QR SLOP: bağlantılar, Wi-Fi ve kişiler için QR kodları | Slopographic',
   'seo.app.qr.description': 'Metin, bağlantılar, e-posta, Wi-Fi, kişiler, konumlar ve etkinlikler için QR kodları. SVG ya da PNG indirin; gerekirse şeffaf. Hiçbir şey yüklenmez.',
+  'seo.app.wheel.title': 'Slop Wheel: çarkı çevir, rastgele isim seçici | Slopographic',
+  'seo.app.wheel.description': 'Ağırlıklı isimlerden oluşan bir çarkı çevirin, bir çekiliş için kazananı çıkarın, rastgele takımlar oluşturun, para atın, zar atın ya da bir sayı seçin. Ücretsiz, hiçbir şey yüklenmez.',
   'seo.app.colors.title': 'Slop Colors: renk seçici, paletler ve kontrast | Slopographic',
   'seo.app.colors.description': 'Herhangi bir resimden renk seçin, renk çemberinde paletler oluşturun (RGB, RYB, OKLCH), WCAG kontrastını denetleyin; CSS, Tailwind, ASE, GPL dışa aktarın.',
   'seo.app.fontcreator.title': 'Slop Font: tarayıcınızda kendi yazı tipinizi yapın | Slopographic',

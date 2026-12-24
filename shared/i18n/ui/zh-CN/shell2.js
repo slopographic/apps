@@ -44,6 +44,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.appdesc.sorter': '逐张浏览一堆照片：对每张喜欢、不喜欢或添加标签，然后将最好的照片保存为 ZIP 或放入 Slop Drive。',
   'ui.appdesc.serials': '从一批照片中统计不重复的序列号：生成不重复序列号表、汇总表和 CSV 导出，全部在此设备上完成。',
   'ui.appdesc.qr': '为链接、Wi-Fi、联系人、日程等制作彩色二维码，可导出为 SVG 或 PNG，也可批量生成。',
+  'ui.appdesc.wheel': '转动带有姓名或选项及权重的轮盘，抽奖时将中奖者移出轮盘，把列表分成小组，抛硬币，掷骰子，并选择随机数字。',
   'ui.appdesc.colors': '从图片中取色，找出主要颜色，制作调色板和配色方案，检查 WCAG 对比度，并在 HEX、RGB、HSL、OKLCH 和 CMYK 之间转换。',
   'ui.appdesc.fontcreator': '在浏览器中制作你自己的字体：用钢笔和形状绘制字形，从可打印的表格中描摹手写字，编辑 TTF、OTF、WOFF 或 WOFF2，调整字距对，并导出 TTF、OTF、WOFF2 和 CSS。',
   'ui.appdesc.workflows': '将多个应用串联为一个批处理工作流：去除背景、添加水印、调整大小、转换、压缩，并一次性将许多文件打包为 ZIP。',

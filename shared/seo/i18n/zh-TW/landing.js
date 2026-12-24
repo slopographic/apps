@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.landing.serials.description': '序號計數器可在此裝置上從一批照片讀取序號，將每個不重複的序號列出一次，並統計數量。不會上傳任何內容。',
   'seo.landing.qr.title': '免費 QR Code 產生器，附標誌、Wi-Fi 與 vCard | QR SLOP',
   'seo.landing.qr.description': '免費 QR Code 產生器：連結、Wi-Fi、vCard、簡訊與活動，可加入標誌與顏色，支援批次模式，並可下載 SVG 或 PNG。無需帳戶，不會上傳。',
+  'seo.landing.wheel.title': '免費轉動轉盤與隨機姓名抽選 | Slop Wheel',
+  'seo.landing.wheel.description': '免費的轉盤與隨機抽選工具：帶權重的姓名、公平轉動、移除中獎者、分組工具、擲硬幣、骰子與隨機數字。不會上傳任何內容。',
   'seo.landing.colors.title': '免費顏色選取器、調色盤產生器與對比檢查工具 | Slop Colors',
   'seo.landing.colors.description': '免費的顏色選取器與調色盤產生器：附和諧配色的色輪、可在圖片上取色的滴管、50 至 950 色階、WCAG 對比檢查與匯出功能。',
   'seo.landing.fontcreator.title': '免費字型製作工具：以您的手寫字製作字型 | Slop Font',

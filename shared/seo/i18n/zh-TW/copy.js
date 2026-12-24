@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.app.serials.description': '從一批照片讀取序號，並將每個不重複的序號只計算一次，附總數表格。在瀏覽器中執行，不會上傳任何檔案。',
   'seo.app.qr.title': 'QR SLOP：連結、Wi-Fi 與聯絡人的 QR Code | Slopographic',
   'seo.app.qr.description': '為文字、連結、電子郵件、Wi-Fi、聯絡人、地點與活動製作 QR Code。可下載 SVG 或 PNG，需要時可保留透明背景。檔案不會上傳。',
+  'seo.app.wheel.title': 'Slop Wheel：轉動轉盤，隨機姓名抽選 | Slopographic',
+  'seo.app.wheel.description': '轉動帶權重姓名的轉盤，抽獎時移除中獎者，隨機分組，擲硬幣，擲骰子或選一個數字。免費，不上傳任何內容。',
   'seo.app.colors.title': 'Slop Colors：顏色選取器、調色盤與對比 | Slopographic',
   'seo.app.colors.description': '從任何圖片取色，在色輪上建立調色盤（RGB、RYB 或 OKLCH），檢查 WCAG 對比，並匯出 CSS、Tailwind、ASE 或 GPL。檔案不會上傳。',
   'seo.app.fontcreator.title': 'Slop Font：在瀏覽器中製作您自己的字型 | Slopographic',

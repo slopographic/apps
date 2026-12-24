@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.serials.description': '일련번호 계수기는 이 기기에서 사진 묶음의 일련번호를 읽고, 고유한 번호마다 한 번씩 목록을 만들며, 수량을 합산합니다. 아무것도 업로드되지 않습니다.',
   'seo.landing.qr.title': '로고, Wi-Fi, vCard를 갖춘 무료 QR 코드 생성기 | QR SLOP',
   'seo.landing.qr.description': '무료 QR 코드 생성기입니다. 링크, Wi-Fi, vCard, SMS, 일정을 지원하며 로고, 색, 일괄 모드, SVG 또는 PNG 다운로드를 제공합니다. 계정도 업로드도 필요 없습니다.',
+  'seo.landing.wheel.title': '무료 룰렛 돌리기와 무작위 이름 뽑기 | Slop Wheel',
+  'seo.landing.wheel.description': '무료 룰렛과 무작위 뽑기: 가중치 이름, 공정한 회전, 당첨자 제거, 팀 생성기, 동전 던지기, 주사위, 무작위 숫자. 업로드되지 않습니다.',
   'seo.landing.colors.title': '무료 색 추출기, 팔레트 생성기, 명도 대비 검사기 | Slop Colors',
   'seo.landing.colors.description': '무료 색 추출기와 팔레트 생성기입니다. 조화를 갖춘 색상환, 사진에서 쓰는 스포이트, 50~950 단계 색, WCAG 명도 대비 검사, 내보내기를 지원합니다.',
   'seo.landing.fontcreator.title': '무료 글꼴 제작기: 손글씨로 글꼴 만들기 | Slop Font',

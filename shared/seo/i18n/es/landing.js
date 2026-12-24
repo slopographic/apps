@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.landing.serials.description': 'Lee números de serie de un lote de fotos en este dispositivo, cuenta cada número único una vez y totaliza. No se sube nada.',
   'seo.landing.qr.title': 'Generador gratis de códigos QR con logotipo, Wi-Fi y vCard | QR SLOP',
   'seo.landing.qr.description': 'Generador gratis de códigos QR: enlaces, Wi-Fi, vCard, SMS y eventos, con tu logotipo, colores, modo por lotes y descarga en SVG o PNG. Sin cuenta ni subidas.',
+  'seo.landing.wheel.title': 'Gira la ruleta gratis y selector aleatorio de nombres | Slop Wheel',
+  'seo.landing.wheel.description': 'Ruleta gratuita y selector aleatorio: nombres con peso, giro justo, quitar al ganador, generador de equipos, lanzar moneda, dados y números aleatorios. No se sube nada.',
   'seo.landing.colors.title': 'Cuentagotas, paletas y contraste gratis | Slop Colors',
   'seo.landing.colors.description': 'Cuentagotas y generador de paletas gratis: rueda de color con armonías, cuentagotas en tus imágenes, escala de 50 a 950 y comprobador WCAG.',
   'seo.landing.fontcreator.title': 'Creador gratis de fuentes: crea una fuente con tu letra | Slop Font',

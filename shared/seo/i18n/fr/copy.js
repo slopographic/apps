@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.app.serials.description': 'Lisez les numéros de série d’un lot de photos et comptez chaque numéro unique une seule fois, avec un tableau des totaux. Rien n’est envoyé.',
   'seo.app.qr.title': 'QR SLOP : codes QR pour liens, Wi-Fi et contacts | Slopographic',
   'seo.app.qr.description': 'Codes QR pour texte, liens, e-mails, Wi-Fi, contacts, lieux et événements. Téléchargez en SVG ou PNG, avec transparence si besoin. Rien n’est envoyé.',
+  'seo.app.wheel.title': 'Slop Wheel : faire tourner la roue, tirage au sort de noms | Slopographic',
+  'seo.app.wheel.description': 'Fais tourner une roue de noms pondérés, retire le gagnant pour un tirage, forme des équipes au hasard, lance une pièce, jette des dés ou tire un nombre. Gratuit, rien n’est envoyé.',
   'seo.app.colors.title': 'Slop Colors : pipette, palettes et contraste | Slopographic',
   'seo.app.colors.description': 'Prélevez des couleurs sur une image, créez des palettes sur une roue (RVB, RYB ou OKLCH), vérifiez le contraste WCAG, exportez CSS, Tailwind, ASE ou GPL.',
   'seo.app.fontcreator.title': 'Slop Font : créez votre police en ligne | Slopographic',

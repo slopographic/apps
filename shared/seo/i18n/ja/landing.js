@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.serials.description': 'シリアル番号カウンターは、この端末で一連の写真からシリアル番号を読み取り、一意のシリアルを1回ずつ数えて数量を合計します。アップロードはありません。',
   'seo.landing.qr.title': 'ロゴ、Wi-Fi、vCard付きの無料QRコード作成 | QR SLOP',
   'seo.landing.qr.description': '無料のQRコード作成ツールです。リンク、Wi-Fi、vCard、SMS、イベントに対応し、ロゴや色を付けられます。一括作成モードと、SVGやPNGのダウンロードがあります。アカウントも、アップロードも不要です。',
+  'seo.landing.wheel.title': '無料のルーレットとランダムな名前選び | Slop Wheel',
+  'seo.landing.wheel.description': '無料のルーレットとランダム選び: 重み付きの名前、公平な回転、当選者の除外、チーム作成、コイン投げ、サイコロ、ランダムな数字。アップロードはありません。',
   'seo.landing.colors.title': '無料のカラーピッカー、パレット作成、コントラスト確認 | Slop Colors',
   'seo.landing.colors.description': '無料のカラーピッカーとパレット作成ツールです。調和する色の色相環、写真からのスポイト、50から950までの階調、WCAGのコントラスト確認、書き出しに対応しています。',
   'seo.landing.fontcreator.title': '無料のフォント作成：手書き文字からフォントを作る | Slop Font',

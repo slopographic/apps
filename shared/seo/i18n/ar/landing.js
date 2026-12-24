@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.landing.serials.description': 'يقرأ عدّاد الأرقام التسلسلية الأرقام من دفعة صور على هذا الجهاز، ويسرد كل رقم فريد مرة واحدة، ويجمع الكميات. ولا يُرفع أي شيء.',
   'seo.landing.qr.title': 'مولّد رموز QR مجاني مع شعار وWi-Fi وvCard | QR SLOP',
   'seo.landing.qr.description': 'مولّد رموز QR مجاني: روابط وWi-Fi وvCard ورسائل ومناسبات، مع شعارك وألوانك ووضع الدفعات وتنزيل SVG أو PNG. دون حساب، ولا يُرفع أي شيء.',
+  'seo.landing.wheel.title': 'أدر العجلة مجانًا ومنتقي الأسماء العشوائي | Slop Wheel',
+  'seo.landing.wheel.description': 'عجلة مجانية ومنتقٍ عشوائي: أسماء بأوزان، ودوران منصف، وإزالة الفائز، ومولّد فرق، ورمي عملة، ونرد وأرقام عشوائية. لا يُرفع أي شيء.',
   'seo.landing.colors.title': 'منتقي ألوان ومولّد لوحات وفاحص تباين مجاني | Slop Colors',
   'seo.landing.colors.description': 'منتقي ألوان ومولّد لوحات مجاني: عجلة ألوان بتناسقات، وقطارة على صورك، وتدرج من 50 إلى 950، وفاحص تباين WCAG، وتصدير لكل الصيغ.',
   'seo.landing.fontcreator.title': 'صانع خطوط مجاني: أنشئ خطاً من خطك اليدوي | Slop Font',

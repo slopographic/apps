@@ -90,6 +90,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.app.serials.description': '사진 묶음에서 일련번호를 읽고, 고유한 번호마다 한 번씩 세어 합계표를 만듭니다. 브라우저에서 실행되며 업로드되지 않습니다.',
   'seo.app.qr.title': 'QR SLOP: 링크, Wi-Fi, 연락처용 QR 코드 | Slopographic',
   'seo.app.qr.description': '텍스트, 링크, 이메일, Wi-Fi, 연락처, 위치, 일정용 QR 코드입니다. SVG 또는 PNG로 받고, 필요하면 투명 배경으로 만들 수 있습니다. 업로드되지 않습니다.',
+  'seo.app.wheel.title': 'Slop Wheel: 룰렛 돌리기, 무작위 이름 뽑기 | Slopographic',
+  'seo.app.wheel.description': '가중치가 있는 이름으로 룰렛을 돌리고, 추첨의 당첨자를 빼고, 무작위 팀을 만들고, 동전을 던지고, 주사위를 굴리거나 숫자를 고르세요. 무료이며 아무것도 업로드되지 않습니다.',
   'seo.app.colors.title': 'Slop Colors: 색 추출, 팔레트, 명도 대비 | Slopographic',
   'seo.app.colors.description': '어떤 사진에서든 색을 고르고, 색상환(RGB, RYB, OKLCH)으로 팔레트를 만들고, WCAG 명도 대비를 확인해 CSS, Tailwind, ASE, GPL로 내보내세요. 업로드되지 않습니다.',
   'seo.app.fontcreator.title': 'Slop Font: 브라우저에서 나만의 글꼴 만들기 | Slopographic',

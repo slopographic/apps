@@ -94,6 +94,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.landing.serials.description': 'Der Seriennummern-Zähler liest Seriennummern aus Fotos auf diesem Gerät, listet jede eindeutige Nummer einmal und summiert die Menge. Kein Upload.',
   'seo.landing.qr.title': 'QR-Code-Generator mit Logo, WLAN, vCard | QR SLOP',
   'seo.landing.qr.description': 'Kostenloser QR-Code-Generator: Links, WLAN, vCard, SMS und Termine, mit Ihrem Logo, Farben, Stapelmodus und Download als SVG oder PNG. Kein Konto, kein Upload.',
+  'seo.landing.wheel.title': 'Glücksrad kostenlos drehen und Zufallsnamen-Auswahl | Slop Wheel',
+  'seo.landing.wheel.description': 'Kostenloses Glücksrad und Zufallsauswahl: gewichtete Namen, faires Drehen, Gewinner entfernen, Teamgenerator, Münzwurf, Würfel und Zufallszahlen. Nichts wird hochgeladen.',
   'seo.landing.colors.title': 'Kostenloser Farbwähler, Palettengenerator und Kontrastprüfung | Slop Colors',
   'seo.landing.colors.description': 'Kostenloser Farbwähler und Palettengenerator: Farbkreis mit Harmonien, Pipette für Bilder, Abstufung 50 bis 950, WCAG-Kontrast und Exporte.',
   'seo.landing.fontcreator.title': 'Kostenloser Schriftgestalter aus Ihrer Handschrift | Slop Font',
