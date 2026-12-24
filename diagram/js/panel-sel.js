@@ -110,10 +110,13 @@
       if (a !== P.h) P.h.value = n.h;
     }
     press(P.fill, same(ns, 'fill')); press(P.stroke, same(ns, 'stroke'));
+    // the picker for any other colour shows the colour there is (white for the theme's own)
+    const pick = (row, v) => { const i = row.querySelector('.dg-sw-other'); if (i && a !== i) i.value = /^#[0-9a-f]{6}$/.test(v || '') ? v : '#ffffff'; };
+    pick(P.fill, same(ns, 'fill')); pick(P.stroke, same(ns, 'stroke'));
     if (es.length === 1) {
       const e = es[0];
       if (a !== P.etext) P.etext.value = e.text;
-      press(P.line, e.line); press(P.head, e.head); press(P.route, e.route); press(P.ecolor, e.color);
+      press(P.line, e.line); press(P.head, e.head); press(P.route, e.route); press(P.ecolor, e.color); pick(P.ecolor, e.color);
     }
   }
   g.DG.panelSel = { section, paint, kind, FILLS, LINES, parts: () => P };

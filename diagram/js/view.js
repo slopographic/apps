@@ -35,6 +35,7 @@
   /** The whole diagram in view, at most 100 % (an empty one: the origin at the top left). */
   function fit() {
     const b = g.SlopDiagram.model.bounds(g.DG.state.doc().nodes), r = rect();
+    size = { w: r.width, h: r.height };   // fitted to this size: a resize that is already measured moves nothing
     if (!b || !r.width || !r.height) { v.zoom = 1; v.x = 24; v.y = 24; apply(); return; }
     const pad = 48, z = clamp(Math.min(1, (r.width - 2 * pad) / Math.max(1, b.w), (r.height - 2 * pad) / Math.max(1, b.h)));
     v.zoom = z; v.x = (r.width - b.w * z) / 2 - b.x * z; v.y = (r.height - b.h * z) / 2 - b.y * z;

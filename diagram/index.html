@@ -56,6 +56,15 @@
             <span class="dg-text-hint" data-i18n="diagram.text.hint">The drawing follows as you type. Ctrl+Enter draws it at once.</span></label>
           <textarea id="dg-text" class="dg-text" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off" aria-describedby="dg-text-errors"></textarea>
           <ul class="dg-text-errors" id="dg-text-errors" aria-live="polite"></ul>
+          <details class="dg-text-help" id="dg-text-help"><summary data-i18n="diagram.text.help">How to write it</summary>
+            <dl>
+              <dt><code>A[Box] --> B{Decision}</code></dt><dd data-i18n="diagram.text.help_link">a box, an arrow, a decision</dd>
+              <dt><code>C(Rounded) D((Circle)) E[(Data)] F>Note]</code></dt><dd data-i18n="diagram.text.help_shapes">the other shapes</dd>
+              <dt><code>B -->|Yes| C</code></dt><dd data-i18n="diagram.text.help_label">a link with text</dd>
+              <dt><code>A --- B &nbsp; A -.-> B &nbsp; A ==> B</code></dt><dd data-i18n="diagram.text.help_lines">no arrow, dashed, thick</dd>
+              <dt><code>style A fill:#fef08a</code></dt><dd data-i18n="diagram.text.help_style">a colour</dd>
+            </dl>
+          </details>
         </div>
         <div class="dg-stage" id="dg-stage" tabindex="0" role="application" data-touch-surface aria-describedby="dg-status" aria-label="Diagram canvas. Arrow keys select and move boxes, Alt and an arrow key adds a linked box, Enter edits the text." data-i18n-attr="aria-label:diagram.app.canvas_label">
           <svg class="dg-svg" id="dg-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"></svg>

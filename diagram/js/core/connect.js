@@ -3,7 +3,7 @@
  *   geometry(doc, { cache, only, prev }) → Map(edge id → { pts, d, label, arrows, sides, ports })
  *     pts     the polyline from the first box to the second (a curve is sampled into one)
  *     d       the SVG path (corners rounded; a curve as a cubic Bézier)
- *     label   { x, y } the middle of the line, where its text sits
+ *     label   { x, y } where its text sits: the middle of its longest run
  *     arrows  [{ x, y, angle }] the arrow heads (the tip and the direction it points)
  *     sides   [from side, to side]
  *   Links leaving one side of a box share it: their ports are spread along the side in the order of the boxes they go
@@ -111,9 +111,16 @@
       }
       const arrows = arrowsOf(e, pts);
       d = pathD(trim(pts, e.head === 'both', e.head !== 'none'), e.route === 'straight' ? 0 : 10);
-      out.set(e.id, { pts, d, label: G.pointAt(pts, G.lengthOf(pts) / 2), arrows, sides: [sa, sb], ports: [pts[0], pts[pts.length - 1]] });
+      out.set(e.id, { pts, d, label: labelAt(pts), arrows, sides: [sa, sb], ports: [pts[0], pts[pts.length - 1]] });
     }
     return out;
+  }
+  /** Where a link's text sits: the middle of its longest run (not on a corner), the middle of a short link's length. */
+  function labelAt(pts) {
+    let best = 1, len = -1;
+    for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); if (l > len + 0.5) { len = l; best = i; } }
+    const a = pts[best - 1], b = pts[best];
+    return a && b ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, angle: Math.atan2(b.y - a.y, b.x - a.x) } : G.pointAt(pts, 0);
   }
   function arrowsOf(e, pts) {
     const out = [];
