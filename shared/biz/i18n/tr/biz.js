@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'biz.err.immutable': 'Bu kayıt değiştirilemez',
   'biz.err.posting_required': 'Bu yalnızca kendi kuralları üzerinden geçer',
   'biz.err.deleted': 'Bu kayıt silindi',
+  'biz.li.deleted_party': '{name} (silindi)',
+  'biz.li.no_supplier': '(tedarikçi yok)',
   'biz.err.in_use': 'Hâlâ kullanımda',
   'biz.err.insufficient_stock': 'Yeterli stok yok',
   'biz.err.overpayment': 'Borçtan fazla',

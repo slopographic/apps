@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'biz.err.immutable': '此记录无法更改',
   'biz.err.posting_required': '只能通过其专用规则处理',
   'biz.err.deleted': '该记录已被删除',
+  'biz.li.deleted_party': '{name}（已删除）',
+  'biz.li.no_supplier': '（无供应商）',
   'biz.err.in_use': '仍在使用中',
   'biz.err.insufficient_stock': '库存不足',
   'biz.err.overpayment': '超过应付金额',

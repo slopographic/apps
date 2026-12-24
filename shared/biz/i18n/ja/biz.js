@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'biz.err.immutable': 'このレコードは変更できません',
   'biz.err.posting_required': 'これは専用のルールからのみ処理できます',
   'biz.err.deleted': 'そのレコードは削除されました',
+  'biz.li.deleted_party': '{name}（削除済み）',
+  'biz.li.no_supplier': '（仕入先なし）',
   'biz.err.in_use': 'まだ使用中です',
   'biz.err.insufficient_stock': '在庫が足りません',
   'biz.err.overpayment': '支払額が請求額を超えています',

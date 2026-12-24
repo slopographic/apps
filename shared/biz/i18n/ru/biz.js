@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'biz.err.immutable': 'Эту запись нельзя изменить',
   'biz.err.posting_required': 'Это меняется только по особым правилам',
   'biz.err.deleted': 'Запись была удалена',
+  'biz.li.deleted_party': '{name} (удалён)',
+  'biz.li.no_supplier': '(без поставщика)',
   'biz.err.in_use': 'Всё ещё используется',
   'biz.err.insufficient_stock': 'Недостаточно на складе',
   'biz.err.overpayment': 'Больше, чем нужно оплатить',

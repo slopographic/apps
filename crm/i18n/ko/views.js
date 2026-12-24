@@ -52,6 +52,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'crm.mn.moved': '{stage}(으)로 옮겼습니다',
   'crm.mn.del_q': '{name}을(를) 삭제할까요?',
   'crm.mn.del_body': '고객은 삭제된 목록으로 옮겨집니다. 주문과 청구서는 그대로 보관됩니다.',
+  'crm.mn.del_keep': '견적, 주문, 청구서는 그대로 보관되며 이름도 계속 표시됩니다. 이 작업은 되돌릴 수 없습니다.',
+  'crm.mn.del_owed': '{name}님은 미결제 청구서로 아직 {amount}을(를) 갚지 않았습니다. 견적, 주문, 청구서는 그대로 보관되며 이름도 계속 표시됩니다. 이 작업은 되돌릴 수 없습니다.',
   'crm.mn.deleted': '{name} 삭제됨',
   'crm.mn.open': '열기',
   'crm.mn.edit': '편집…',

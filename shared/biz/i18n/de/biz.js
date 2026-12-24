@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'biz.err.immutable': 'Dieser Datensatz kann nicht geändert werden',
   'biz.err.posting_required': 'Dies läuft nur über seine eigenen Regeln',
   'biz.err.deleted': 'Dieser Datensatz wurde gelöscht',
+  'biz.li.deleted_party': '{name} (gelöscht)',
+  'biz.li.no_supplier': '(kein Lieferant)',
   'biz.err.in_use': 'Wird noch verwendet',
   'biz.err.insufficient_stock': 'Nicht genug Bestand',
   'biz.err.overpayment': 'Mehr als fällig ist',

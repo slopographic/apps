@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'biz.err.immutable': 'Deze post kan niet worden gewijzigd',
   'biz.err.posting_required': 'Dit loopt alleen via de eigen regels',
   'biz.err.deleted': 'Die post is verwijderd',
+  'biz.li.deleted_party': '{name} (verwijderd)',
+  'biz.li.no_supplier': '(geen leverancier)',
   'biz.err.in_use': 'Wordt nog gebruikt',
   'biz.err.insufficient_stock': 'Niet genoeg voorraad',
   'biz.err.overpayment': 'Meer dan verschuldigd',

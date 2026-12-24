@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'biz.err.immutable': '이 기록은 변경할 수 없습니다',
   'biz.err.posting_required': '이 기록은 자체 규칙을 통해서만 처리됩니다',
   'biz.err.deleted': '그 기록은 삭제되었습니다',
+  'biz.li.deleted_party': '{name} (삭제됨)',
+  'biz.li.no_supplier': '(공급업체 없음)',
   'biz.err.in_use': '아직 사용 중입니다',
   'biz.err.insufficient_stock': '재고가 부족합니다',
   'biz.err.overpayment': '청구된 금액보다 많습니다',

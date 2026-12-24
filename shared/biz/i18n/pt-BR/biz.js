@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'biz.err.immutable': 'Este registro não pode ser alterado',
   'biz.err.posting_required': 'Isto só passa pelas próprias regras',
   'biz.err.deleted': 'Esse registro foi excluído',
+  'biz.li.deleted_party': '{name} (excluído)',
+  'biz.li.no_supplier': '(sem fornecedor)',
   'biz.err.in_use': 'Ainda em uso',
   'biz.err.insufficient_stock': 'Estoque insuficiente',
   'biz.err.overpayment': 'Mais do que está em aberto',

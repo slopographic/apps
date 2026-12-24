@@ -85,6 +85,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'crm.bk.exported': 'Wyeksportowano: {what}',
   'crm.bk.del_q': 'Usuń: {what}?',
   'crm.bk.del_body': 'Trafią na listę usuniętych. Ich zamówienia i faktury zostaną zachowane.',
+  'crm.bk.del_keep': 'Ich oferty, zamówienia i faktury zostaną zachowane i nadal będą pokazywać ich nazwy. Tej operacji nie można cofnąć.',
   'crm.bk.deleted': 'Usunięto',
   'crm.bk.stage_aria': 'Zmień etap zaznaczonych klientów',
   'crm.bk.stage': 'Zmień etap…',

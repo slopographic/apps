@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'crm.mn.moved': 'Verplaatst naar {stage}',
   'crm.mn.del_q': '{name} verwijderen?',
   'crm.mn.del_body': 'De klant gaat naar de lijst met verwijderde items. Hun bestellingen en facturen blijven bewaard.',
+  'crm.mn.del_keep': 'Hun offertes, bestellingen en facturen blijven bewaard en tonen nog steeds hun naam. Dit kan niet ongedaan worden gemaakt.',
+  'crm.mn.del_owed': '{name} heeft nog {amount} openstaand op onbetaalde facturen. Hun offertes, bestellingen en facturen blijven bewaard en tonen nog steeds hun naam. Dit kan niet ongedaan worden gemaakt.',
   'crm.mn.deleted': '{name} verwijderd',
   'crm.mn.open': 'Openen',
   'crm.mn.edit': 'Bewerken…',

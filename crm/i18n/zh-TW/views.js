@@ -52,6 +52,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'crm.mn.moved': '已移至{stage}',
   'crm.mn.del_q': '要刪除 {name} 嗎？',
   'crm.mn.del_body': '該客戶會移至已刪除清單。其訂單和發票會保留。',
+  'crm.mn.del_keep': '其報價、訂單和發票會保留，並繼續顯示其名稱。此操作無法復原。',
+  'crm.mn.del_owed': '{name} 仍有未付發票，欠款 {amount}。其報價、訂單和發票會保留，並繼續顯示其名稱。此操作無法復原。',
   'crm.mn.deleted': '已刪除 {name}',
   'crm.mn.open': '開啟',
   'crm.mn.edit': '編輯…',

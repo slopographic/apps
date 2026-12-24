@@ -19,6 +19,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'biz.err.immutable': '此記錄無法變更',
   'biz.err.posting_required': '此項目只能依其專屬規則處理',
   'biz.err.deleted': '此記錄已刪除',
+  'biz.li.deleted_party': '{name}（已刪除）',
+  'biz.li.no_supplier': '（無供應商）',
   'biz.err.in_use': '仍在使用中',
   'biz.err.insufficient_stock': '庫存不足',
   'biz.err.overpayment': '超過應付金額',
