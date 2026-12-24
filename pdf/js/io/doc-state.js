@@ -42,7 +42,7 @@
     var live = doc.live, files = live ? E.files : doc.files, assets = live ? E.assets : doc.assets, state = live ? E.state : doc.state;
     return {
       v: 1,
-      files: Array.from(files.values()).filter(function (f) { return !f.locked; }).map(function (f) { return { id: f.id, name: f.name, bytes: f.bytes, color: f.color, fp: f.fp || null, security: f.security || null, derived: f.derived || null }; }),
+      files: E.keptFiles(files, state).map(function (f) { return { id: f.id, name: f.name, bytes: f.bytes, color: f.color, fp: f.fp || null, security: f.security || null, derived: f.derived || null }; }),
       assets: Array.from(assets.values()),
       state: JSON.parse(JSON.stringify(state)),
       fileName: live ? SP.app._.els.fileName.value : doc.fileName,
