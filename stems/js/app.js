@@ -41,13 +41,13 @@
     const [l, r] = S.audio.channels(song.buffer);
     S.engine.setSong(l, r, S.audio.RATE);
     changed('song');
+    auto();   // the karaoke first (it is what most people came for), the tempo and key right after it
     try {
       const f = await S.split.analyse();
       if (my !== seq) return file.name;
       st.facts = f; changed('facts');
       if (f.sameness > 0.97) note(t('stems.app.mono_note'));
     } catch (e) { quiet(e); }
-    if (my === seq) auto();
     return file.name;
   }
   /** The instant split runs by itself (it needs no download); the AI split waits for its button. */
