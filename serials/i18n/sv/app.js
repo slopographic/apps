@@ -52,4 +52,10 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'serials.app.cleared': 'Rensat.',
   'serials.app.a_photo': 'ett foto',
   'serials.app.notice': 'Varje foto läses här, på den här enheten, med samma textläsare som OCR-sidan. Serienummer hittas med ett mönster som du kan ändra.',
+  'serials.app.remove_photo': 'Ta bort {name}',
+  'serials.app.removed': '{name} togs bort.',
+  'serials.app.clear_q': 'Rensa alla foton?',
+  'serials.app.clear_body': '{n} foton är lästa eller rättade för hand. Rensa tar bort alla, med sina serienummer.',
+  'serials.app.clear_body#one': '{n} foto är läst eller rättat för hand. Rensa tar bort alla foton, med sina serienummer.',
+  'serials.app.clear_ok': 'Rensa allt',
 });
