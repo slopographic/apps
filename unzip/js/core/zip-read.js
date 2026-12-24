@@ -3,13 +3,13 @@
  * DecompressionStream('deflate-raw') and checked against its CRC-32. ZIP64 (more than 65 535 entries, files or archives
  * over 4 GB), data descriptors, a self-extracting or other prefix before the archive, Info-ZIP's Unicode names,
  * Unix modes and symbolic links, and the extended and NTFS times. Store and Deflate are read here; the old PKWARE
- * password (ZipCrypto) is undone by zip-crypt.js. Other methods (bzip2, LZMA, XZ, Deflate64) and WinZip AES are reported
- * in the entry (method, aes) for the page to hand to the engine. UMD factory: needs bytes.js.
+ * password (ZipCrypto) is undone by zip-crypt.js, WinZip AES by zip-aes.js. Other methods (bzip2, LZMA, XZ, Deflate64)
+ * are reported in the entry (method) for the page to hand to the engine. UMD factory: needs bytes.js.
  *   list(blob, { encoding }) → { entries, comment, zip64, prefix, guessed }
  *       entry: { name, raw (name bytes), dir, link, size, csize, crc, method, flags, encrypted, aes, time, mode, offset }
  *       encoding: 'auto' (UTF-8 when the flag or the bytes say so, else code page 437) or a TextDecoder label;
  *       guessed: some names had no UTF-8 flag and letters beyond ASCII (the page offers a choice of encoding)
- *   open(blob, entry, { password, crypt }) → Promise<ReadableStream> of the entry's bytes; the stream errors with code
+ *   open(blob, entry, { password, crypt, aes }) → Promise<ReadableStream> of the entry's bytes; the stream errors with code
  *       'crc' when they do not match. Codes thrown: notzip, split, damaged, method, aes, password, badpass. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory;
@@ -117,18 +117,21 @@
       },
     });
   }
-  async function open(blob, e, { password = '', crypt = null } = {}) {
+  async function open(blob, e, { password = '', crypt = null, aes = null } = {}) {
     if (e.dir) return new Blob([]).stream();
-    if (e.aes) throw fail('aes', 'AES-encrypted entry', { file: e.name });
-    const method = e.method;
+    if (e.aes && !aes) throw fail('aes', 'AES-encrypted entry', { file: e.name });
+    const method = e.aes ? e.aes.method : e.method;
     if (method !== 0 && method !== 8) throw fail('method', 'Compression method ' + e.methodName, { method: e.methodName, file: e.name });
     const { start, time } = await dataStart(blob, e);
     let s = blob.slice(start, start + e.csize).stream();
     if (e.encrypted) {
       if (!password) throw fail('password', 'Password needed', { file: e.name });
-      if (!crypt) throw fail('password', 'No decrypter');
-      const check8 = e.flags & 8 ? (time >> 8) & 255 : e.crc >>> 24;
-      s = s.pipeThrough(crypt.decrypt(password, check8));
+      if (e.aes) s = s.pipeThrough(aes.decrypt(password, e.aes.strength));
+      else {
+        if (!crypt) throw fail('password', 'No decrypter');
+        const check8 = e.flags & 8 ? (time >> 8) & 255 : e.crc >>> 24;
+        s = s.pipeThrough(crypt.decrypt(password, check8));
+      }
     }
     if (method === 8) s = s.pipeThrough(new DecompressionStream('deflate-raw'));
     return s.pipeThrough(check(e));

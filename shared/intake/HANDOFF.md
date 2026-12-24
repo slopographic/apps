@@ -320,6 +320,10 @@ pasted into a field) says why with an `// intake-ok: …` comment. When an app b
   launchQueue. Every source now takes the same files (vCard, CSV, TSV, text, .scontacts; a drop used to refuse .tsv and
   .scontacts). Choose photo… is the part. The drag of contacts onto a group stays (`intake-ok`).
   `tests/intake/contacts.test.html`.
+- **Slop Unzip** (`unzip/js/main.js`, spec `unzip`): Open… and From Slop Drive… (the header, Ctrl+O; `data.open`: an
+  archive opens even over the new ZIP), New ZIP from files… and Add a folder… (`data.pack`), a drop on the zone, the tree or
+  the view (folders through `SlopDrop.folders`), the sample, a paste, ?drive= launch and launchQueue. An archive opens as
+  a tab; other files go into the new ZIP. Out: a file's Open in… is `SlopOuttake.items`. `tests/unzip/unzip.test.html`.
 - **Slop Checksum** (`checksum/js/checksum.js`, spec `checksum`, one file): the box is a button (the intake's picker; was
   a label with a file input) and a drop target (`dropTarget`), and a paste (new). The page now loads shared/intake.
   `tests/intake/checksum.test.html`.

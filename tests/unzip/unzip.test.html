@@ -16,7 +16,7 @@
   // Covers: unzip/js/main.js, unzip/js/actions.js, unzip/js/docs.js, unzip/js/tabs.js, unzip/js/tree-view.js, unzip/js/tree-keys.js
   // Covers: unzip/js/preview.js, unzip/js/panel.js, unzip/js/extract.js, unzip/js/save.js, unzip/js/menu.js, unzip/js/sample.js
   // Covers: unzip/js/pack.js, unzip/js/util.js, unzip/js/archive.js, unzip/js/commands.js, unzip/js/ai-commands.js
-  // Covers: unzip/js/engine/client.js, unzip/js/engine/worker.js
+  // Covers: unzip/js/engine/client.js, unzip/js/engine/worker.js, unzip/js/core/zip-aes.js
   const { describe, it, expect, waitFor, sleep, topDialog } = SlopTest;
   const H = UZTest;
 
@@ -153,7 +153,7 @@
       expect(H.q('.uz-err').textContent).toContain('encrypted');
     }, { timeout: 30000 });
 
-    it('a ZIP with a password asks for it, says when it is wrong, and opens with the right one', async () => {
+    it('a ZIP with a password (ZipCrypto, then AES-256) asks for it, says when it is wrong, and opens with the right one', async () => {
       await H.take('tradEnc', 'secret.zip');
       await waitFor(() => H.names().includes('bar.txt'));
       expect(H.q('#uz-panel').textContent).toContain('protected with a password');
@@ -167,6 +167,13 @@
       H.typeIn(dlg.querySelector('input[type=password]'), '12345678');
       H.button(dlg, 'Open').click();
       await waitFor(() => H.q('.uz-text') && H.q('.uz-text').textContent.length === 495, { timeout: 20000 });
+      await H.take('aes256', 'aes.zip');   // WinZip AES-256: the keys by PBKDF2 (Web Crypto), the data by AES in counter mode
+      await waitFor(() => H.names().includes('README'));
+      H.row('README').click();
+      dlg = await waitFor(() => topDialog(H.doc()));
+      H.typeIn(dlg.querySelector('input[type=password]'), 'password');
+      H.button(dlg, 'Open').click();
+      await waitFor(() => H.q('.uz-text') && H.q('.uz-text').textContent.length === 6818, { timeout: 20000 });
     }, { timeout: 40000 });
 
     it('errors in plain words: a cut-short ZIP, a Zstandard file', async () => {

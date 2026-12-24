@@ -7,6 +7,7 @@ const require = createRequire(import.meta.url);
 export const B = require('../../unzip/js/core/bytes.js');
 export const ZIP = require('../../unzip/js/core/zip-read.js')(B);
 export const CRYPT = require('../../unzip/js/core/zip-crypt.js')(B);
+export const AES = require('../../unzip/js/core/zip-aes.js')(B);
 export const ZW = require('../../unzip/js/core/zip-write.js')(B);
 export const TAR = require('../../unzip/js/core/tar.js')(B);
 export const GZ = require('../../unzip/js/core/gz.js')(B);

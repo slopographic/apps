@@ -34,7 +34,7 @@
     const entries = r.entries.map((e, i) => ({ i, name: e.name, dir: e.dir, link: e.link, linkName: '', size: e.size, csize: e.csize, time: e.time,
       encrypted: e.encrypted, method: e.methodName, aes: !!e.aes, z: e }));
     const a = base(file, 'zip', 'zip', { entries, comment: r.comment, guessed: r.guessed, zip64: r.zip64 });
-    a.read = (e) => U.zip.open(file, e.z, { password: a.pass, crypt: U.zipCrypt });
+    a.read = (e) => U.zip.open(file, e.z, { password: a.pass, crypt: U.zipCrypt, aes: U.zipAes });
     a.each = (list, fn, o = {}) => eachOne(a, list, fn, o.signal);
     a.raw = async (e) => {
       if (e.dir || e.encrypted || (e.z.method !== 0 && e.z.method !== 8)) return null;

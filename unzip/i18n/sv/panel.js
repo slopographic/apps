@@ -40,7 +40,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'unzip.panel.start': 'Kom igång',
   'unzip.panel.start_note': 'Öppna ett arkiv för att titta i det och extrahera det, eller släpp filer för att packa dem i en ny ZIP. Allt sker på den här enheten.',
   'unzip.panel.formats': 'Öppnar',
-  'unzip.panel.formats_note': 'ZIP (med ZIP64 och vanliga ZIP-lösenord), RAR 4 och 5, 7z, TAR, TAR.GZ, GZ, BZ2, XZ, CAB, ISO, CPIO, AR och LHA.',
+  'unzip.panel.formats_note': 'ZIP (med ZIP64 och lösenord, även AES), RAR 4 och 5, 7z, TAR, TAR.GZ, GZ, BZ2, XZ, CAB, ISO, CPIO, AR och LHA.',
   'unzip.panel.open_note': 'Ctrl+O öppnar',
   'unzip.pass.title': 'Lösenord krävs',
   'unzip.pass.body': '{name} är skyddad med ett lösenord.',

@@ -34,7 +34,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.checksum.features.2': 'Reads the file on this device',
   'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',
   'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',
-  'seo.reg.unzip.features.0': 'ZIP (ZIP64, classic passwords), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',
   'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',
   'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',
   'seo.reg.unzip.features.3': 'Make a new ZIP from dropped files and folders',

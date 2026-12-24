@@ -39,7 +39,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'unzip.panel.start': 'Start',
   'unzip.panel.start_note': 'Open an archive to look inside and extract it, or drop files to pack them into a new ZIP. Everything happens on this device.',
   'unzip.panel.formats': 'Opens',
-  'unzip.panel.formats_note': 'ZIP (with ZIP64 and classic ZIP passwords), RAR 4 and 5, 7z, TAR, TAR.GZ, GZ, BZ2, XZ, CAB, ISO, CPIO, AR and LHA.',
+  'unzip.panel.formats_note': 'ZIP (with ZIP64 and passwords, AES too), RAR 4 and 5, 7z, TAR, TAR.GZ, GZ, BZ2, XZ, CAB, ISO, CPIO, AR and LHA.',
   'unzip.panel.open_note': 'Ctrl+O opens',
   'unzip.pass.title': 'Password needed',
   'unzip.pass.body': '{name} is protected with a password.',

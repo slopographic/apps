@@ -33,7 +33,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.checksum.features.2': 'Läser filen på den här enheten',
   'seo.reg.unzip.title': 'Packa upp arkiv: ZIP, RAR, 7z och TAR',
   'seo.reg.unzip.tagline': 'Öppna ZIP-, RAR-, 7z- och TAR-filer och extrahera dem. Inget laddas upp.',
-  'seo.reg.unzip.features.0': 'ZIP (ZIP64, vanliga lösenord), RAR 4 och 5, 7z, TAR, GZ, BZ2, XZ, CAB och ISO',
+  'seo.reg.unzip.features.0': 'ZIP (ZIP64, lösenord och AES), RAR 4 och 5, 7z, TAR, GZ, BZ2, XZ, CAB och ISO',
   'seo.reg.unzip.features.1': 'Bläddra i mappträdet; förhandsgranska bilder, text, ljud, video och PDF',
   'seo.reg.unzip.features.2': 'Extrahera en fil, de markerade eller alla, till en mapp eller Slop Drive',
   'seo.reg.unzip.features.3': 'Skapa en ny ZIP av filer och mappar som du släpper',
