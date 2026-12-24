@@ -12,6 +12,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'convert.app.what_h': '変換できるもの',
   'convert.app.what_p1': '画像から PNG、JPG、WebP、BMP、ICO、そして PDF へ。メールを HTML、テキスト、添付ファイルの ZIP へ。カレンダー ファイルを CSV と JSON へ。XML を JSON へ。ZIP ファイルの展開、任意のファイルの圧縮。PDF のページを画像へ、PDF の結合と分割。CSV から JSON へ、JSON から CSV へ、CSV から Excel へ。Markdown から HTML へ、HTML からテキストへ、Base64 と URL のエンコード、改行コードの変換。各変換機能には専用ページもあります。',
   'convert.app.what_p2': '一括変換にも対応しています。ファイルはいくつでもドロップできます。変換されたファイルは 1 つずつダウンロードするか、1 つの ZIP にまとめてダウンロードできます。',
+  'convert.frame.cancel': 'キャンセル',
+  'convert.frame.cancel_tip': '変換を停止します（それまでに完了したファイルは残ります）',
   'convert.frame.convert_n': '{n} 件のファイルを変換',
   'convert.frame.convert_tip': 'ファイルを変換（Enter）',
   'convert.frame.converted_n': '変換済み（{n}）',

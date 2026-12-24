@@ -12,6 +12,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'convert.app.what_h': 'Что он преобразует',
   'convert.app.what_p1': 'Изображения в PNG, JPG, WebP, BMP и ICO, а также в PDF. Письма электронной почты в HTML, текст и ZIP с вложениями. Файлы календаря в CSV и JSON. XML в JSON. Распаковка ZIP-архивов и упаковка любых файлов. Страницы PDF в изображения, объединение и разделение PDF. CSV в JSON, JSON в CSV, CSV в Excel. Markdown в HTML, HTML в текст, кодирование Base64 и URL, окончания строк. У каждого конвертера есть и собственная страница.',
   'convert.app.what_p2': 'Пакетная обработка: перетащите сколько угодно файлов. Преобразованные файлы скачиваются по одному или одним архивом ZIP.',
+  'convert.frame.cancel': 'Отмена',
+  'convert.frame.cancel_tip': 'Остановить преобразование (уже готовые файлы сохранятся)',
   'convert.frame.convert_n': 'Преобразовать файлов: {n}',
   'convert.frame.convert_tip': 'Преобразовать файлы (Enter)',
   'convert.frame.converted_n': 'Преобразовано ({n})',

@@ -18,6 +18,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'checksum.app.settings': 'Réglages',
   'checksum.app.a_file': 'un fichier',
   'checksum.app.reading': 'Lecture de {name} ({mb} Mo)…',
+  'checksum.app.read_failed': 'Impossible de lire {name}. Choisissez-le à nouveau, ou une copie.',
   'checksum.app.hash_of': '{alg} de {name}',
   'checksum.app.choose_first': 'Choisissez d’abord un fichier.',
   'checksum.app.not_hash': 'Cela ne ressemble pas à une empreinte (lettres de a à f et chiffres uniquement).',

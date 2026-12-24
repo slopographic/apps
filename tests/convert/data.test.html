@@ -117,6 +117,11 @@ describe('Markdown and HTML', () => {
     expect(markdownToHtml('[x](javascript:alert(1)) [y](https://a.b/c)')).toContain('href="#"');
     expect(markdownToHtml('[y](https://a.b/c)')).toContain('href="https://a.b/c"');
   });
+  it('keeps * and _ in link and image addresses, and emphasis outside them still works', () => {
+    expect(markdownToHtml('A [link](https://x.com/a*b) and *this* text')).toBe('<p>A <a href="https://x.com/a*b">link</a> and <em>this</em> text</p>\n');
+    expect(markdownToHtml('See [the build](https://example.com/_build_/) and *notes*.')).toContain('href="https://example.com/_build_/">the build</a> and <em>notes</em>.');
+    expect(markdownToHtml('![a_b_](p_x_.png) <https://x.com/_a_> [*em*](u)')).toBe('<p><img src="p_x_.png" alt="a_b_"> <a href="https://x.com/_a_">https://x.com/_a_</a> <a href="u"><em>em</em></a></p>\n');
+  });
   it('writes a full page when asked', () => {
     expect(markdownToHtml('hi', { standalone: true, title: 'T' })).toContain('<!doctype html>');
   });

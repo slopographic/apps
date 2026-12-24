@@ -4,7 +4,24 @@
 <body>
 <script src="../harness.js"></script>
 <script>
+// Covers: checksum/js/checksum.js, checksum/i18n/en/app.js
 const { describe, it, expect } = SlopTest;
+/** A fresh copy of the page in a frame. */
+async function openPage() {
+  const page = document.createElement('iframe');
+  page.src = '../../checksum/index.html';
+  page.style.cssText = 'width:900px;height:700px';
+  document.body.append(page);
+  await new Promise((r) => (page.onload = r));
+  return page;
+}
+/** A file whose read takes ms, or fails when ms is 'fail'. */
+function slowFile(w, text, name, ms) {
+  const f = new w.File([text], name);
+  f.arrayBuffer = () => (ms === 'fail' ? Promise.reject(new w.DOMException('The requested file could not be read', 'NotReadableError'))
+    : new Promise((r) => setTimeout(() => r(new w.TextEncoder().encode(text).buffer), ms)));
+  return f;
+}
 describe('Checksum: hashes a file on this device', () => {
   it('SHA-256 of "abc" is the published test vector', async () => {
     const page = document.createElement('iframe');
@@ -31,6 +48,43 @@ describe('Checksum: hashes a file on this device', () => {
     document.body.append(page);
     await new Promise((r) => (page.onload = r));
     expect(page.contentWindow.SlopChecksum.clean('SHA256: BA78 16BF')).toBe('ba7816bf');
+    page.remove();
+  });
+  it('a slower earlier hash does not overwrite the newer file\'s hash', async () => {
+    const page = await openPage(), w = page.contentWindow, K = w.SlopChecksum, d = w.document;
+    const first = K.use(slowFile(w, 'big', 'big.iso', 300), 'SHA-256', '');
+    await K.use(new w.File(['hello'], 'small.txt'), 'SHA-256', '');
+    await first;
+    const hello = '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824';
+    expect(K.current().file).toBe('small.txt');
+    expect(K.current().hash).toBe(hello);
+    expect(d.getElementById('ck-hash').textContent).toBe(hello);
+    expect(d.getElementById('ck-status').textContent).toContain('small.txt');
+    page.remove();
+  });
+  it('changing the algorithm while a hash runs shows the hash of the algorithm chosen last', async () => {
+    const page = await openPage(), w = page.contentWindow, K = w.SlopChecksum, d = w.document;
+    const f = slowFile(w, 'abc', 'abc.txt', 300), slow = f.arrayBuffer;
+    let reads = 0;
+    f.arrayBuffer = () => (reads++ ? Promise.resolve(new w.TextEncoder().encode('abc').buffer) : slow()); // the first read is the slow one
+    const first = K.use(f, 'SHA-512', '');
+    const sel = d.getElementById('ck-alg');
+    sel.value = 'SHA-1';
+    sel.dispatchEvent(new w.Event('change'));
+    await first;
+    expect(d.getElementById('ck-hash').textContent).toBe('a9993e364706816aba3e25717850c26c9cd0d89d');
+    expect(K.current().hash.length).toBe(40);
+    page.remove();
+  });
+  it('a file that cannot be read says so and clears the previous hash', async () => {
+    const page = await openPage(), w = page.contentWindow, K = w.SlopChecksum, d = w.document;
+    await K.use(new w.File(['abc'], 'abc.txt'), 'SHA-256', '');
+    expect(d.getElementById('ck-hash').textContent.length).toBe(64);
+    await K.use(slowFile(w, 'x', 'disk.iso', 'fail'), 'SHA-256', '');
+    expect(d.getElementById('ck-status').textContent).toContain('Could not read disk.iso');
+    expect(d.getElementById('ck-hash').textContent).toBe('');
+    expect(d.getElementById('ck-copy').disabled).toBe(true);
+    expect(K.current().hash).toBe(null);
     page.remove();
   });
 });

@@ -18,6 +18,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'checksum.app.settings': 'Ajustes',
   'checksum.app.a_file': 'un archivo',
   'checksum.app.reading': 'Leyendo {name} ({mb} MB)…',
+  'checksum.app.read_failed': 'No se pudo leer {name}. Vuelve a elegirlo o elige una copia.',
   'checksum.app.hash_of': '{alg} de {name}',
   'checksum.app.choose_first': 'Elige primero un archivo.',
   'checksum.app.not_hash': 'Eso no parece un hash (solo letras de la a a la f y dígitos).',

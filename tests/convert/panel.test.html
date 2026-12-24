@@ -10,6 +10,7 @@
   <script src="../harness.js"></script>
   <script type="module">
   // Covers: convert/js/ui/frame.js, convert/js/ui/tool.js, convert/css/tool.css, convert/css/convert.css, convert/index.html
+  // Covers: convert/js/ui/tool-chain.js, convert/js/ui/run.js, convert/js/ui/outputs.js, convert/js/core/catalog.js, convert/js/core/media-more.js, convert/js/core/media-geo.js
   const { describe, it, expect, waitFor, sleep } = SlopTest;
   let F, W, D, T;
   const $ = (s) => D.querySelector(s);
@@ -56,6 +57,59 @@
       run.click();
       await waitFor(() => T.outputs.length === 2, { timeout: 30000 });
       await waitFor(() => $('.cv-side').classList.contains('ssh-on'));   // the results come up in the sheet
+    }, { timeout: 60000 });
+  });
+  /** Each file of the run takes ms longer (the conversion itself is unchanged); returns the undo. */
+  function slow(ms) {
+    const c = T.groups()[0].conv, own = c.run;
+    c.run = async (files, o, ctx) => { await sleep(ms); return own(files, o, ctx); };
+    return () => { c.run = own; };
+  }
+
+  describe('File convert: Cancel, Clear and leaving with results', () => {
+    it('while it runs Convert is Cancel: the file done keeps its result, the other says Cancelled', async () => {
+      await open(1280);
+      const undo = slow(400), run = $('#cv-run');
+      run.click();
+      await waitFor(() => T.busy);
+      expect(run.textContent).toBe('Cancel');
+      expect(run.disabled).toBe(false);
+      run.click();
+      await waitFor(() => !T.busy, { timeout: 10000 });
+      undo();
+      expect(T.outputs.length).toBe(1);
+      expect(T.items[1].error).toBe('Cancelled');
+      expect(run.textContent).toBe('Convert 2 files');
+    }, { timeout: 60000 });
+
+    it('Clear while it runs stops it, and the cleared files\' results do not come back', async () => {
+      await open(1280);
+      const undo = slow(300);
+      const done = T.run();
+      await waitFor(() => T.busy);
+      T.clear();
+      await done;
+      undo();
+      expect([T.items.length, T.outputs.length, T.ui.results.hidden]).toEqual([0, 0, true]);
+    }, { timeout: 60000 });
+
+    it('results not yet downloaded: leaving asks (SlopGuard) and Clear asks first', async () => {
+      await open(1280);
+      await T.run();
+      expect(T.outputs.length).toBe(2);
+      expect(W.SlopGuard.hasUnsaved()).toBe(true);
+      await waitFor(() => W.SlopUI && W.SlopUI.confirm);
+      $('#cv-clear').click();
+      const dlg = await waitFor(() => D.querySelector('.sui-back:not(.sui-out) .sui-dlg'));
+      expect(dlg.textContent).toContain('Clear the files and their results?');
+      dlg.querySelector('.sui-x').click();
+      await sleep(250);
+      expect(T.items.length).toBe(2);
+      D.addEventListener('click', (e) => { if (e.target.closest('a[download]')) e.preventDefault(); }, true);   // no real download
+      for (const a of D.querySelectorAll('.cv-out-item a[download]')) a.click();
+      expect(W.SlopGuard.hasUnsaved()).toBe(false);
+      $('#cv-clear').click();   // everything was downloaded: no question
+      expect(T.items.length).toBe(0);
     }, { timeout: 60000 });
   });
   SlopTest.run({ name: 'File convert: the right panel' });

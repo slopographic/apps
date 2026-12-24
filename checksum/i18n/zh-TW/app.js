@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'checksum.app.settings': '設定',
   'checksum.app.a_file': '一個檔案',
   'checksum.app.reading': '正在讀取 {name}（{mb} MB）…',
+  'checksum.app.read_failed': '無法讀取 {name}。請重新選擇，或選擇它的副本。',
   'checksum.app.hash_of': '{name} 的 {alg}',
   'checksum.app.choose_first': '請先選擇檔案。',
   'checksum.app.not_hash': '這看起來不像雜湊值（只能包含 a 到 f 的字母與數字）。',

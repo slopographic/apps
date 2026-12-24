@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'convert.row.with': '{name} と',
   'convert.tool.choose_format': '作成する形式を選択',
   'convert.tool.clear': 'クリア',
+  'convert.tool.clear_q': 'ファイルと結果を消去しますか？',
+  'convert.tool.clear_body': 'ダウンロードしていない変換済みファイルも消去され、実行中の変換は停止します。',
   'convert.tool.convert': '変換',
   'convert.tool.converted': '変換済み',
   'convert.tool.converted_files': '変換されたファイル',

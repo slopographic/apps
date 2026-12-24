@@ -47,14 +47,15 @@
     return `<div class="${cls}">${hdr}<table class="h2p-table"><thead><tr><td><div class="h2p-gap"></div></td></tr></thead><tbody><tr><td><div class="h2p-content">${src.body}</div></td></tr></tbody></table></div>`;
   }
 
-  /** The markup for the print dialog: a fragment with its own styles and the page margin (!important beats the dialog's rule). */
+  /** The markup for the print dialog: a fragment with its own styles. They sit inside a wrapper, because the cleaner
+   *  drops style elements that lead a fragment (the parser moves them to the head). The dialog sets the margin. */
   function printHtml(o, src) {
-    return `<style>${SHEET_CSS}@page{margin:${marginMm(o)}mm !important}</style>${src.styles}${sheetHtml(o, src)}`;
+    return `<div class="h2p-print"><style>${SHEET_CSS}</style>${src.styles}${sheetHtml(o, src)}</div>`;
   }
 
   /** A full document for the built-in print path: the same markup as the dialog. */
   function printDocument(o, src, title) {
-    const size = `@page{size:${CSS_PAPER[o.paper] || 'A4'} ${o.orientation === 'landscape' ? 'landscape' : 'portrait'}}`; // the dialog sets its own size; this is the built-in path's
+    const size = `@page{size:${CSS_PAPER[o.paper] || 'A4'} ${o.orientation === 'landscape' ? 'landscape' : 'portrait'};margin:${marginMm(o)}mm}`; // the dialog sets its own size and margin; this is the built-in path's
     return `<!doctype html><html lang="en"><head><meta charset="utf-8">${CSP}<title>${esc(title)}</title><style>${size}</style></head><body>${printHtml(o, src)}</body></html>`;
   }
 

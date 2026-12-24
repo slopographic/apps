@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'checksum.app.settings': 'Ayarlar',
   'checksum.app.a_file': 'bir dosya',
   'checksum.app.reading': '{name} okunuyor ({mb} MB)…',
+  'checksum.app.read_failed': '{name} okunamadı. Yeniden seçin ya da bir kopyasını seçin.',
   'checksum.app.hash_of': '{name} dosyasının {alg} değeri',
   'checksum.app.choose_first': 'Önce bir dosya seçin.',
   'checksum.app.not_hash': 'Bu bir karma değere benzemiyor (yalnızca a ile f arasındaki harfler ve rakamlar).',

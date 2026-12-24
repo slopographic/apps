@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'checksum.app.settings': 'Inställningar',
   'checksum.app.a_file': 'en fil',
   'checksum.app.reading': 'Läser {name} ({mb} MB)…',
+  'checksum.app.read_failed': 'Kunde inte läsa {name}. Välj den igen, eller en kopia av den.',
   'checksum.app.hash_of': '{alg} för {name}',
   'checksum.app.choose_first': 'Välj en fil först.',
   'checksum.app.not_hash': 'Det ser inte ut som en hash (bara bokstäverna a–f och siffror).',

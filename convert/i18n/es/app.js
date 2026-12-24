@@ -12,6 +12,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'convert.app.what_h': 'Qué convierte',
   'convert.app.what_p1': 'Imágenes a PNG, JPG, WebP, BMP e ICO, y a PDF. Mensajes de correo a HTML, texto y un ZIP de adjuntos. Archivos de calendario a CSV y JSON. XML a JSON. Archivos ZIP descomprimidos, y cualquier archivo comprimido en ZIP. Páginas de PDF a imágenes, y unir y dividir PDF. CSV a JSON, JSON a CSV, CSV a Excel. Markdown a HTML, HTML a texto, codificación Base64 y URL, y finales de línea. Cada convertidor también tiene su propia página.',
   'convert.app.what_p2': 'Las conversiones por lotes funcionan: suelta todos los archivos que quieras. Los archivos convertidos se descargan uno a uno, o en un solo ZIP.',
+  'convert.frame.cancel': 'Cancelar',
+  'convert.frame.cancel_tip': 'Detener la conversión (se conservan los archivos ya hechos)',
   'convert.frame.convert_n': 'Convertir {n} archivos',
   'convert.frame.convert_tip': 'Convertir los archivos (Intro)',
   'convert.frame.converted_n': 'Convertidos ({n})',

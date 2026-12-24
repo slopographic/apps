@@ -19,6 +19,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'checksum.app.settings': 'Ustawienia',
   'checksum.app.a_file': 'plik',
   'checksum.app.reading': 'Odczytywanie: {name} ({mb} MB)…',
+  'checksum.app.read_failed': 'Nie udało się odczytać: {name}. Wybierz go ponownie lub jego kopię.',
   'checksum.app.hash_of': '{alg} pliku {name}',
   'checksum.app.choose_first': 'Najpierw wybierz plik.',
   'checksum.app.not_hash': 'To nie wygląda na hash (dozwolone są tylko litery od a do f i cyfry).',

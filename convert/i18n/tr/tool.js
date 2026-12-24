@@ -46,6 +46,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'convert.row.with': '{name} ile',
   'convert.tool.choose_format': 'Oluşturulacak biçimi seçin',
   'convert.tool.clear': 'Temizle',
+  'convert.tool.clear_q': 'Dosyalar ve sonuçları temizlensin mi?',
+  'convert.tool.clear_body': 'İndirilmemiş dönüştürülmüş dosyalar da silinir ve devam eden bir dönüştürme durdurulur.',
   'convert.tool.convert': 'Dönüştür',
   'convert.tool.converted': 'Dönüştürüldü',
   'convert.tool.converted_files': 'Dönüştürülen dosyalar',

@@ -1,5 +1,5 @@
-/* Keeps a preview block in step with a ConvertTool. Updates are debounced (150 ms) and a stale result is
- * dropped. Copy, Swap and Download run the whole conversion, so the preview's first-part limits never reach
+/* Keeps a preview block in step with a ConvertTool. Updates are debounced (150 ms), a change that leaves the conversion,
+ * its files and its options as they were (a checkbox tick) does not run it again, and a stale result is dropped. Copy, Swap and Download run the whole conversion, so the preview's first-part limits never reach
  * the file. Browser only. */
 import { tr, onLang } from '../core/i18n.js';
 import { conversionById } from '../core/catalog.js';
@@ -31,6 +31,7 @@ export class PreviewPanel {
     this.model = null;
     this.dirty = true;
     this.conv = null;
+    this.key = null;   // what the shown (or running) preview is of: the conversion, its files and its option values
     const textOk = !tool.preset || acceptsText(conversionById(String(tool.preset.conv).split(/[>@]/)[0]));   // a route: its first step
     this.view = createView(block, { input: textOk });
     const v = this.view;
@@ -40,7 +41,7 @@ export class PreviewPanel {
     v.swap.addEventListener('click', () => this.swap());
     v.download.addEventListener('click', () => this.download());
     this.update();
-    onLang(() => { this.dirty = true; this.update(); });   // a language change: the notes and labels again in the new language
+    onLang(() => { this.dirty = true; this.update(true); });   // a language change: the notes and labels again in the new language
   }
 
   schedule() {
@@ -61,11 +62,15 @@ export class PreviewPanel {
     this.view.taHint.textContent = fileInput ? tr('convert.pv.file_is_input') : tr('convert.pv.type_hint');
   }
 
-  async update() {
-    const id = ++this.seq;
+  /** force: run it again even when nothing it shows has changed (a language change). */
+  async update(force = false) {
     this.dirty = false;
     this.syncInput();
-    const { conv, items, opts, steps } = this.tool.previewState();
+    const { conv, items, opts, steps, key: route } = this.tool.previewState();
+    const key = conv && items.length ? JSON.stringify([conv.id, route, items.map((i) => i.id), opts, steps && steps.map((x) => x.opts)]) : null;
+    if (!force && key && key === this.key) { if (this.model) this.setActions(this.model); return; }   // the same preview is shown, or on its way
+    const id = ++this.seq;
+    this.key = key;
     this.conv = conv;
     this.route = !!steps;
     if (!conv || !items.length) {
@@ -88,7 +93,8 @@ export class PreviewPanel {
     const text = !!after && after.kind === 'text';
     const picture = !!after && after.kind === 'image';
     v.copy.disabled = !(text || picture);
-    v.swap.hidden = !(text && !this.route && REVERSE[this.conv && this.conv.id]);
+    const typed = this.tool.items.length > 0 && this.tool.items.every((i) => i.pasted);   // Swap replaces the input: only typed text, never files
+    v.swap.hidden = !(text && typed && !this.route && REVERSE[this.conv && this.conv.id]);
     v.download.disabled = !model || !!model.secret;   // a password conversion downloads from Convert, which then forgets the password
   }
 
