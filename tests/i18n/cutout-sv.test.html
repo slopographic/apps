@@ -62,7 +62,7 @@
       expect(sections(doc)).toContain('Bakgrund');
       expect(sections(doc)).not.toContain('Edges');
       expect(doc.querySelector('[data-i18n="cutout.app.drop_title"]').textContent).toBe('Släpp bilder här');
-      expect(doc.querySelector('#emptyOpen').textContent.trim()).toBe('Välj bilder');
+      expect(doc.querySelector('#emptyOpen').textContent.trim()).toBe('Välj bilder eller videor');
       expect(doc.querySelector('#statusLeft').textContent).toBe('Ingen bild');
       expect(W.SlopCmd.get('co.file-open').title).toBe('Öppna bilder…');
       expect(W.SlopCmd.get('co.tool-keep').title).toBe('Verktyg: Behåll-pensel');
@@ -79,7 +79,7 @@
       await waitFor(() => menuNames(doc)[0] === 'File' && tools(doc)[0] === 'Pan' && sections(doc).includes('Edges'), { timeout: 20000 });
       expect(doc.documentElement.getAttribute('lang')).toBe('en');
       expect(doc.querySelector('[data-i18n="cutout.app.drop_title"]').textContent).toBe('Drop images here');
-      expect(doc.querySelector('#emptyOpen').textContent.trim()).toBe('Choose images');
+      expect(doc.querySelector('#emptyOpen').textContent.trim()).toBe('Choose images or videos');
       expect(doc.querySelector('#statusLeft').textContent).toBe('No image');
       expect(W.SlopCmd.get('co.file-open').title).toBe('Open images…');
       expect((await fileMenu(f)).join(' | ')).toContain('Sample image');

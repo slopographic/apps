@@ -19,7 +19,7 @@
       await waitFor(() => W() && W().SlopEffects && W().SlopEffects.app && W().SlopIntake, { timeout: 20000 });
       W().SlopI18n.set('sv');
       await waitFor(() => W().SlopEffects.defs.t('effects.io.open_reason_plain') === 'kan inte öppnas', { timeout: 8000 });
-      const sum = await W().SlopIntake.take([new W().File(['{"x":1}'], 'anteckning.json', { type: 'application/json' })], { to: 'effects' });
+      const sum = await W().SlopIntake.take([new (W().File)(['{"x":1}'], 'anteckning.json', { type: 'application/json' })], { to: 'effects' });
       expect(sum.skipped.map((x) => x.reason)).toEqual(['anteckning.json kan inte öppnas: det är inte ett Slop Effects-projekt']);
     }, { timeout: 30000 });
 
@@ -27,7 +27,7 @@
       const ns = W().SlopEffects, R = ns.render, real = { renderPng: R.renderPng, download: R.download, formats: R.formats };
       let seen = '';
       R.formats = () => [{ id: 'png' }];
-      R.renderPng = async (doc, r) => { r.onProgress(0.5); seen = W().document.getElementById('fx-status').textContent; return new W().Blob(['x']); };
+      R.renderPng = async (doc, r) => { r.onProgress(0.5); seen = W().document.getElementById('fx-status').textContent; return new (W().Blob)(['x']); };
       R.download = () => {};
       try {
         const ops = ns.aiOps.create(ns.app);
