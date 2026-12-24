@@ -180,7 +180,6 @@ Desktop 1440×900 and phone 390×844 in Chromium, zero console errors: guide pan
 - `readAnyFile` sends a RAW file (by content and extension, `SlopRaw.isRaw`) to `readRawFile`, so File ▸ Open, drop and Slop Drive (files stored with an `image/*` type) reach it; `OPENABLE` and the drop zone take the RAW extensions.
 - The Develop dialog shows the embedded preview at once, then a half-size develop that follows White balance (as shot, auto, daylight), Exposure (−3 to +3 EV) and Highlights (clip, blend, rebuild). Open develops full size (8-bit sRGB, upright) as one Background layer; Use embedded preview opens the camera JPEG with no engine; Cancel opens nothing (`err.code 'cancelled'`, no toast).
 - Tests: `tests/photoslop/raw.test.html` (5).
-- Seen while testing (not changed): the welcome card stays over a file opened with File ▸ Open (a PNG too), because `D` is the same object after `openDocTab`.
 
 ## Phone layout (SlopSheet)
 Under 900 px the panels column (`#panels`: Layers, History…) is a drawer from the right, under the top bar:
