@@ -94,6 +94,29 @@
       E.pause();
       E.setRepeat('off');
     });
+
+    it('the queue is a SlopSheet: Queue opens it, Escape closes it and gives focus back to Queue, a tap outside closes it', async () => {
+      // Covers: music/js/ui/now.js
+      const D = W.document, $ = (id) => D.getElementById(id), btn = $('now-queue'), sheet = $('queue-sheet');
+      W.SlopMusic.setView('now');
+      btn.focus();
+      btn.click();
+      expect(sheet.hidden).toBe(false);
+      expect(btn.getAttribute('aria-expanded')).toBe('true');
+      expect(sheet.querySelectorAll('#queue-list li').length).toBe(6);
+      W.dispatchEvent(new W.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+      expect(sheet.hidden).toBe(true);
+      expect(btn.getAttribute('aria-expanded')).toBe('false');
+      expect(D.activeElement).toBe(btn);
+      btn.click();
+      expect(sheet.hidden).toBe(false);
+      sheet.querySelector('.ssh-x').click();                         // the shared ×
+      expect(sheet.hidden).toBe(true);
+      expect(D.activeElement).toBe(btn);
+      btn.click();
+      $('now-play').dispatchEvent(new W.PointerEvent('pointerdown', { bubbles: true, pointerId: 3 }));
+      expect(sheet.hidden).toBe(true);
+    });
   });
   SlopTest.run({ name: 'Slop Music: player' });
   </script>

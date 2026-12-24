@@ -81,12 +81,10 @@
     input.value = '';
     M.lib.setTags(t.id, window.SlopTags.withAdded(t.tags, add));
   }
-  function openQueue(open) {
-    $('queue-sheet').hidden = !open;
-    $('now-queue').setAttribute('aria-expanded', String(open));
-    queueKey = '';
-    if (open) paint();
-  }
+  // The queue is a SlopSheet (shared/ui/sheet.js) at every width: Queue opens and closes it, and its ×, Escape, a tap
+  // outside and a swipe down close it, focus going back to Queue.
+  let queue = null;
+  function openQueue(open) { if (!queue) return; if (open) queue.open(); else queue.close(); }
   function bind() {
     const e = M.engine;
     $('now-play').addEventListener('click', () => e.toggle());
@@ -97,9 +95,9 @@
     $('now-mute').addEventListener('click', () => e.toggleMute());
     $('now-vol').addEventListener('input', (ev) => e.setVolume(Number(ev.target.value)));
     $('now-rate').addEventListener('change', (ev) => e.setRate(Number(ev.target.value)));
-    $('now-queue').addEventListener('click', () => openQueue($('queue-sheet').hidden));
-    $('queue-close').addEventListener('click', () => openQueue(false));
-    $('queue-sheet').addEventListener('keydown', (ev) => { if (ev.key === 'Escape') openQueue(false); });
+    queue = window.SlopSheet.attach({ root: document.body, panel: $('queue-sheet'), phone: '(min-width: 0px)', openClass: 'mu-queue-open',
+      toggles: [$('now-queue')], label: 'music.now.queue',
+      onChange: (open) => { $('queue-sheet').hidden = !open; queueKey = ''; if (open) paint(); } });
     $('now-tag-add').addEventListener('click', addTag);
     $('now-tag-input').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); addTag(); } });
     M.wave.attach($('now-wave'), (f) => { const d = e.state().duration; if (d) e.seek(f * d); });
