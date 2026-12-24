@@ -41,4 +41,5 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'todo.ed.del_final': 'This cannot be undone.',
   'todo.ed.edit_task': 'Edit task',
   'todo.ed.new_task': 'New task',
+  'todo.ed.del_undo': 'Undo in the message that follows brings it back.',
 });

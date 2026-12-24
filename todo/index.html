@@ -59,6 +59,7 @@
           <div class="head-tools">
             <label class="check"><input type="checkbox" id="tDone"> <span data-i18n="todo.app.show_done">Show done</span></label>
             <label class="search"><span class="sr" data-i18n="todo.app.find_task">Find a task</span><input id="tSearch" type="search" placeholder="Find" data-i18n-attr="placeholder:todo.app.find" autocomplete="off"></label>
+            <button type="button" class="btn" id="tSelect" aria-pressed="false" data-i18n="todo.sel.select">Select</button>
             <button type="button" class="btn" id="tConfig" aria-haspopup="menu" data-i18n="todo.app.config">Config</button>
           </div>
         </div>
@@ -70,6 +71,7 @@
         </form>
         <p class="note" id="tNote" role="status"></p>
         <div id="tBoot" class="empty" role="status" data-i18n="todo.app.opening">Opening your tasks…</div>
+        <div id="tBulk" class="bulk" role="toolbar" aria-label="Selected tasks" data-i18n-attr="aria-label:todo.sel.bar" hidden></div>
         <div id="tList"></div>
       </main>
     </div>
@@ -97,6 +99,7 @@
   <script src="../shared/ops/entry.js"></script>
   <script src="../shared/slopui.js"></script>
   <script src="../shared/ctxmenu.js"></script>
+  <script src="../shared/ui/undo.js"></script>
   <script src="../shared/commands/commands.js"></script>
   <script src="../shared/config/schema.js"></script>
   <script src="../shared/config/validate.js"></script>
@@ -121,6 +124,8 @@
   <script src="../shared/reminders/engine.js"></script>
   <script src="js/config.js"></script>
   <script src="js/ui/editor.js"></script>
+  <script src="js/ui/actions.js"></script>
+  <script src="js/ui/select.js"></script>
   <script src="js/ui/list.js"></script>
   <script src="js/ui/commands.js"></script>
   <script src="js/ui/app.js"></script>
