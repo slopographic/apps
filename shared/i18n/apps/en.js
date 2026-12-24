@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.mq.hex': 'Hex editor',
   'seo.mq.eml': 'EML previewer and converter',
   'seo.mq.checksum': 'file hash checker',
+  'seo.mq.unzip': 'Archive extractor',
   'seo.mq.diff': 'diff two texts',
   'seo.mq.text': 'Word counter and text tools',
   'seo.mq.nodes': 'node calculator',

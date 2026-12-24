@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ui.appdesc.hex': 'Un editor hexadecimal: mira y cambia cualquier archivo como bytes, con búsqueda, desplazamientos y paginación de archivos grandes.',
   'ui.appdesc.eml': 'Previsualiza archivos de correo (.eml), imprímelos o guárdalos en PDF. Las imágenes remotas se bloquean.',
   'ui.appdesc.checksum': 'Calcula hashes SHA-256, SHA-1, SHA-384 o SHA-512 de cualquier archivo de este dispositivo, y comprueba un archivo contra un hash publicado.',
+  'ui.appdesc.unzip': 'Abre archivos ZIP, RAR, 7z, TAR y GZ en este dispositivo, mira dentro, previsualiza archivos y extrae uno, varios o todos, o empaqueta archivos en un ZIP nuevo.',
   'ui.appdesc.diff': 'Compara dos textos, archivos de código, JSON, CSV, PDF o imágenes, mira cada cambio palabra por palabra y descarga un informe o un .patch.',
   'ui.appdesc.text': 'Cuenta palabras, caracteres, oraciones y tiempo de lectura mientras escribes, mira la densidad de palabras clave, cambia mayúsculas, ordena y limpia líneas, y busca y reemplaza con expresiones regulares.',
   'ui.appdesc.nodes': 'Una calculadora de nodos: cada nodo es un nombre y una fórmula; un nombre usado en otra fórmula es un cable, y un cambio actualiza todos los nodos posteriores. Unidades, moneda y fechas como en Slopculator.',

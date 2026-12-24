@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.app.eml.description': '在瀏覽器中開啟 .eml 郵件與 .mbox 信箱。可閱讀、搜尋與列印，將多封郵件合併為一份 PDF，或匯出文字與 CSV。檔案不會上傳。',
   'seo.app.checksum.title': 'Checksum：線上 SHA-256 檔案雜湊檢查工具，免費 | Slopographic',
   'seo.app.checksum.description': '在瀏覽器中為任何檔案計算 SHA-256、SHA-384、SHA-512 或 SHA-1，並與公布的雜湊值比對。檔案不會上傳。',
+  'seo.app.unzip.title': 'Slop Unzip：在瀏覽器中開啟 ZIP、RAR 與 7z 檔案 | Slopographic',
+  'seo.app.unzip.description': '在瀏覽器中開啟 ZIP、RAR、7z、TAR 與 GZ 壓縮檔，查看內容、預覽檔案，並解壓縮一個或全部檔案。也可以建立 ZIP 檔案。不會上傳任何內容。',
   'seo.app.diff.title': 'Slop Compare：比較兩段文字、檔案、PDF 或圖片 | Slopographic',
   'seo.app.diff.description': '在瀏覽器中比較兩段文字、程式碼檔、JSON、CSV、PDF 或圖片：逐字顯示每一處變更，並產生報告與 .patch。檔案不會上傳。',
   'seo.app.text.title': 'Slop Text：免費字數統計與文字工具 | Slopographic',

@@ -44,6 +44,7 @@
     ['hex', 'Hexredigerare', 'Visa och redigera valfri fil som byte.'],
     ['eml', 'E-postvisare', 'Förhandsgranska, skriv ut och konvertera e-postfiler (.eml).'],
     ['checksum', 'Kontrollsumma', 'SHA-256 och andra kontrollsummor för valfri fil.'],
+    ['unzip', 'Packa upp arkiv', 'Öppna ZIP, RAR, 7z och TAR och extrahera filerna.'],
     ['diff', 'Jämför', 'Jämför två texter, filer, PDF:er eller bilder och se varje ändring.'],
     ['nodes', 'Nodkalkylator', 'Namngivna formler, sammankopplade, som uppdateras direkt.'],
     ['serials', 'Serienummerräknare', 'Räkna unika serienummer i en mängd bilder.'],

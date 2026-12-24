@@ -341,6 +341,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "unzip": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "diff": {
   "create": true,
   "add": true,

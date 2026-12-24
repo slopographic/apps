@@ -48,6 +48,7 @@
     hex: ['hex', 'hex editor', 'bytes', 'binary', 'ascii', 'debug file', 'raw file', 'offset'],
     eml: ['eml', 'email', 'mail', 'message', 'outlook', 'pdf', 'print email', 'attachments'],
     checksum: ['checksum', 'hash', 'sha256', 'sha-256', 'sha1', 'verify', 'integrity', 'file hash'],
+    unzip: ['unzip', 'zip', 'rar', '7z', 'tar', 'extract', 'archive', 'unpack', 'unrar', 'zip file'],
     diff: ['diff', 'compare', 'difference', 'text compare', 'file compare', 'pdf compare', 'image compare', 'json diff', 'csv diff', 'patch'],
     text: ['word counter', 'character counter', 'case converter', 'uppercase', 'sort lines', 'remove duplicate lines', 'find and replace', 'regex', 'keyword density', 'reading time'],
     nodes: ['node', 'graph', 'calculator', 'formula', 'spreadsheet', 'variables', 'wire', 'flow', 'live'],

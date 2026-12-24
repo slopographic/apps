@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.hex.title': 'Hexeditor', 'seo.reg.hex.tagline': 'Elk bestand bekijken en bewerken als bytes. Opgeslagen in Slop Drive.', 'seo.mq.hex': 'Hexeditor',
   'seo.reg.eml.title': 'EML-voorbeeld en -converter', 'seo.reg.eml.tagline': 'E-mailbestanden (.eml) bekijken, afdrukken en converteren. Niets geüpload.', 'seo.mq.eml': 'EML-voorbeeld en -converter',
   'seo.reg.checksum.title': 'Checksum: controle van bestandshashes', 'seo.reg.checksum.tagline': 'SHA-256 en andere hashes voor elk bestand. Niets geüpload.', 'seo.mq.checksum': 'controle van bestandshashes',
+  'seo.reg.unzip.title': 'Archiefuitpakker: ZIP, RAR, 7z en TAR', 'seo.reg.unzip.tagline': 'Open ZIP-, RAR-, 7z- en TAR-bestanden en pak ze uit. Er wordt niets geüpload.', 'seo.mq.unzip': 'Archiefuitpakker',
   'seo.reg.diff.title': 'Slop Compare: twee teksten, bestanden, pdf’s of afbeeldingen vergelijken', 'seo.reg.diff.tagline': 'Vergelijk twee teksten, bestanden, pdf’s of afbeeldingen en zie elke wijziging. Niets geüpload.', 'seo.mq.diff': 'twee teksten',
   'seo.reg.text.title': 'Woordenteller en teksthulpmiddelen', 'seo.reg.text.tagline': 'Tel woorden en tekens, wijzig hoofdletters, sorteer regels, zoek en vervang. Er wordt niets geüpload.', 'seo.mq.text': 'Woordenteller en teksthulpmiddelen',
   'seo.reg.nodes.title': 'Slopnodes: knooppuntrekenmachine', 'seo.reg.nodes.tagline': 'Een knooppuntrekenmachine: benoemde formules, met elkaar verbonden, die live bijwerken. Niets geüpload.', 'seo.mq.nodes': 'knooppuntrekenmachine',

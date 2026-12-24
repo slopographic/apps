@@ -10,6 +10,7 @@
 // Covers: shared/seo/tasks/colors.mjs
 // Covers: shared/seo/tasks/fontcreator.mjs
 // Covers: shared/seo/tasks/trace.mjs
+// Covers: shared/seo/tasks/unzip.mjs
 // Covers: shared/seo/tasks/filemaker.mjs
 // Covers: shared/seo/tasks/compress.mjs
 // Covers: shared/seo/tasks/wheel.mjs

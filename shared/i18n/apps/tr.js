@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.reg.hex.title': 'Hex düzenleyici', 'seo.reg.hex.tagline': 'Her dosyayı bayt olarak görün ve düzenleyin. Slop Drive’a kaydedilir.', 'seo.mq.hex': 'Hex düzenleyici',
   'seo.reg.eml.title': 'EML önizleyici ve dönüştürücü', 'seo.reg.eml.tagline': 'E-posta dosyalarını (.eml) önizleyin, yazdırın ve dönüştürün. Hiçbir şey yüklenmez.', 'seo.mq.eml': 'EML önizleyici ve dönüştürücü',
   'seo.reg.checksum.title': 'Checksum: dosya özeti denetleyicisi', 'seo.reg.checksum.tagline': 'Herhangi bir dosya için SHA-256 ve diğer özetler. Hiçbir şey yüklenmez.', 'seo.mq.checksum': 'dosya özeti denetleyicisi',
+  'seo.reg.unzip.title': 'Arşiv açıcı: ZIP, RAR, 7z ve TAR', 'seo.reg.unzip.tagline': 'ZIP, RAR, 7z ve TAR dosyalarını açın ve çıkarın. Hiçbir şey yüklenmez.', 'seo.mq.unzip': 'Arşiv açıcı',
   'seo.reg.diff.title': 'Slop Compare: iki metni, dosyayı, PDF\'yi ya da resmi karşılaştırın', 'seo.reg.diff.tagline': 'İki metni, dosyayı, PDF\'yi ya da resmi karşılaştırın ve her değişikliği görün. Yükleme yok.', 'seo.mq.diff': 'iki metni',
   'seo.reg.text.title': 'Kelime sayacı ve metin araçları', 'seo.reg.text.tagline': 'Kelime ve karakterleri say, büyük-küçük harfi değiştir, satırları sırala, bul ve değiştir. Hiçbir şey yüklenmez.', 'seo.mq.text': 'Kelime sayacı ve metin araçları',
   'seo.reg.nodes.title': 'Slopnodes: düğüm hesap makinesi', 'seo.reg.nodes.tagline': 'Adlandırılmış formüllerin birbirine bağlandığı, canlı güncellenen bir düğüm hesap makinesi. Hiçbir şey yüklenmez.', 'seo.mq.nodes': 'düğüm hesap makinesi',

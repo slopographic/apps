@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.hex.title': 'ヘックスエディター', 'seo.reg.hex.tagline': 'どんなファイルもバイト単位で表示・編集します。Slop Driveに保存されます。', 'seo.mq.hex': 'ヘックスエディター',
   'seo.reg.eml.title': 'EMLのプレビューと変換', 'seo.reg.eml.tagline': 'メールファイル（.eml）をプレビュー、印刷、変換します。アップロードはありません。', 'seo.mq.eml': 'EMLのプレビューと変換',
   'seo.reg.checksum.title': 'Checksum：ファイルのハッシュ確認ツール', 'seo.reg.checksum.tagline': '任意のファイルのSHA-256などのハッシュ。アップロードはありません。', 'seo.mq.checksum': 'Checksum：ファイルのハッシュ確認ツール',
+  'seo.reg.unzip.title': 'アーカイブ展開ツール: ZIP、RAR、7z、TAR', 'seo.reg.unzip.tagline': 'ZIP、RAR、7z、TAR ファイルを開いて展開します。アップロードはされません。', 'seo.mq.unzip': 'アーカイブ展開ツール',
   'seo.reg.diff.title': 'Slop Compare：2つのテキスト、ファイル、PDF、画像の差分', 'seo.reg.diff.tagline': '2つのテキスト、ファイル、PDF、画像を比較し、すべての変更点を表示します。アップロードはありません。', 'seo.mq.diff': 'Slop Compare：2つのテキスト、ファイル、PDF、画像の差分',
   'seo.reg.text.title': '文字数カウントとテキストツール', 'seo.reg.text.tagline': '単語と文字を数え、大文字小文字を変え、行を並べ替え、検索と置換ができます。アップロードはされません。', 'seo.mq.text': '文字数カウントとテキストツール',
   'seo.reg.nodes.title': 'Slopnodes：ノード計算機', 'seo.reg.nodes.tagline': '名前を付けた数式をつないで、リアルタイムに更新するノード計算機です。アップロードはありません。', 'seo.mq.nodes': 'Slopnodes：ノード計算機',

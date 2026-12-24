@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.landing.eml.description': 'Muestra e imprime correos .eml y buzones .mbox: cabeceras, HTML, texto y adjuntos, con búsqueda, y exporta a PDF, texto o CSV.',
   'seo.landing.checksum.title': 'Herramienta gratis de sumas de comprobación SHA-256 | Slopographic',
   'seo.landing.checksum.description': 'Calcula hashes SHA-256, SHA-384, SHA-512 y SHA-1 de cualquier archivo en tu navegador y compruébalo con un hash publicado. Sin subidas.',
+  'seo.landing.unzip.title': 'Descomprimir gratis en línea: extraer archivos ZIP, RAR y 7z | Slopographic',
+  'seo.landing.unzip.description': 'Slop Unzip abre archivos ZIP, RAR, 7z, TAR, GZ, XZ e ISO en tu dispositivo, los previsualiza y extrae archivos a una carpeta o a Slop Drive. No se sube nada.',
   'seo.landing.diff.title': 'Comparador gratis de textos, archivos, PDF e imágenes | Slopographic',
   'seo.landing.diff.description': 'Slop Compare muestra lo que cambió entre dos textos, archivos de código, JSON o CSV, PDF o imágenes, lado a lado y palabra por palabra, gratis. No se sube nada.',
   'seo.landing.text.title': 'Contador de palabras y de caracteres gratis en línea | Slop Text',

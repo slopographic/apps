@@ -67,6 +67,7 @@
     hex: '<path d="M16 8h-6v32h6M32 8h6v32h-6"/><path d="M18 24h2M23 24h2M28 24h2"/>',
     eml: '<rect x="6" y="11" width="36" height="26" rx="3"/><path d="M7 14l17 13 17-13"/><path d="M10 33h8M30 33h8"/>',
     checksum: '<path d="M17 7 13 41M35 7 31 41M7 18h34M6 30h34"/>',
+    unzip: '<rect x="9" y="6" width="30" height="36" rx="4"/><path d="M24 6v4M24 13v3M24 19v3"/><rect x="20" y="25" width="8" height="11" rx="2"/><path d="M22 31h4"/>',
     diff: '<rect x="6" y="8" width="15" height="32" rx="2"/><rect x="27" y="8" width="15" height="32" rx="2"/><path d="M10 15h7M10 21h4M10 27h7M31 15h7M31 21h7M31 27h3"/><path d="M21 24h6"/>',
     text: '<path d="M7 11h21M17.5 11v27"/><path d="M31 19h10M31 26h10M31 33h6"/><path d="M13 38h9"/>',
     nodes: '<circle cx="12" cy="14" r="3"/><circle cx="36" cy="14" r="3"/><circle cx="24" cy="34" r="3"/><path d="M15 14h18M13 17l9 14M35 17l-9 14"/>',

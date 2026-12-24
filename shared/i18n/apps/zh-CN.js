@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.reg.hex.title': '十六进制编辑器', 'seo.reg.hex.tagline': '以字节形式查看和编辑任意文件。保存到 Slop Drive。', 'seo.mq.hex': '十六进制编辑器',
   'seo.reg.eml.title': 'EML 预览和转换器', 'seo.reg.eml.tagline': '预览、打印和转换电子邮件文件（.eml）。不上传任何内容。', 'seo.mq.eml': 'EML 预览和转换器',
   'seo.reg.checksum.title': 'Checksum：文件哈希校验工具', 'seo.reg.checksum.tagline': '任意文件的 SHA-256 等哈希值。不上传任何内容。', 'seo.mq.checksum': 'Checksum：文件哈希校验工具',
+  'seo.reg.unzip.title': '压缩包解压工具：ZIP、RAR、7z 和 TAR', 'seo.reg.unzip.tagline': '打开 ZIP、RAR、7z 和 TAR 文件并解压。不会上传任何内容。', 'seo.mq.unzip': '压缩包解压工具：ZIP、RAR、7z 和 TAR',
   'seo.reg.diff.title': 'Slop Compare：比较两段文本、文件、PDF 或图片', 'seo.reg.diff.tagline': '比较两段文本、文件、PDF 或图片，查看每一处变化。不上传任何内容。', 'seo.mq.diff': 'Slop Compare：比较两段文本、文件、PDF 或图片',
   'seo.reg.text.title': '字数统计和文本工具', 'seo.reg.text.tagline': '统计字数和字符数，切换大小写，排序行，查找和替换。内容不会上传。', 'seo.mq.text': '字数统计和文本工具',
   'seo.reg.nodes.title': 'Slopnodes：节点计算器', 'seo.reg.nodes.tagline': '节点计算器：用名称相互连接的命名公式，实时更新。不上传任何内容。', 'seo.mq.nodes': 'Slopnodes：节点计算器',

@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.reg.hex.title': 'Editor hexadecimal', 'seo.reg.hex.tagline': 'Veja e edite qualquer arquivo como bytes. Salvo no Slop Drive.', 'seo.mq.hex': 'Editor hexadecimal',
   'seo.reg.eml.title': 'Visualizador e conversor de EML', 'seo.reg.eml.tagline': 'Visualize, imprima e converta arquivos de e-mail (.eml). Nada é enviado.', 'seo.mq.eml': 'Visualizador e conversor de EML',
   'seo.reg.checksum.title': 'Checksum: verificador de hash de arquivos', 'seo.reg.checksum.tagline': 'SHA-256 e outros hashes de qualquer arquivo. Nada é enviado.', 'seo.mq.checksum': 'verificador de hash de arquivos',
+  'seo.reg.unzip.title': 'Extrator de arquivos: ZIP, RAR, 7z e TAR', 'seo.reg.unzip.tagline': 'Abra e extraia arquivos ZIP, RAR, 7z e TAR. Nada é enviado.', 'seo.mq.unzip': 'Extrator de arquivos',
   'seo.reg.diff.title': 'Slop Compare: compare dois textos, arquivos, PDFs ou imagens', 'seo.reg.diff.tagline': 'Compare dois textos, arquivos, PDFs ou imagens e veja cada mudança. Nada é enviado.', 'seo.mq.diff': 'compare dois textos',
   'seo.reg.text.title': 'Contador de palavras e ferramentas de texto', 'seo.reg.text.tagline': 'Conte palavras e caracteres, mude maiúsculas, ordene linhas, busque e substitua. Nada é enviado.', 'seo.mq.text': 'Contador de palavras e ferramentas de texto',
   'seo.reg.nodes.title': 'Slopnodes: calculadora de nós', 'seo.reg.nodes.tagline': 'Uma calculadora de nós: fórmulas com nome, ligadas entre si, que se atualizam ao vivo. Nada é enviado.', 'seo.mq.nodes': 'calculadora de nós',

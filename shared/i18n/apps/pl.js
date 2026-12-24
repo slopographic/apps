@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.hex.title': 'Edytor heksadecymalny', 'seo.reg.hex.tagline': 'Podglądaj i edytuj dowolny plik jako bajty. Zapisywane w Slop Drive.', 'seo.mq.hex': 'Edytor heksadecymalny',
   'seo.reg.eml.title': 'Podgląd i konwerter EML', 'seo.reg.eml.tagline': 'Podglądaj, drukuj i konwertuj pliki e-mail (.eml). Nic nie jest przesyłane.', 'seo.mq.eml': 'Podgląd i konwerter EML',
   'seo.reg.checksum.title': 'Checksum: sprawdzacz skrótów plików', 'seo.reg.checksum.tagline': 'SHA-256 i inne skróty dowolnego pliku. Nic nie jest przesyłane.', 'seo.mq.checksum': 'sprawdzacz skrótów plików',
+  'seo.reg.unzip.title': 'Rozpakowywarka archiwów: ZIP, RAR, 7z i TAR', 'seo.reg.unzip.tagline': 'Otwieraj i wypakowuj pliki ZIP, RAR, 7z i TAR. Nic nie jest wysyłane.', 'seo.mq.unzip': 'Rozpakowywarka archiwów',
   'seo.reg.diff.title': 'Slop Compare: porównaj teksty, pliki, PDF-y lub obrazy', 'seo.reg.diff.tagline': 'Porównuj dwa teksty, pliki, PDF-y lub obrazy i zobacz każdą zmianę. Nic nie jest przesyłane.', 'seo.mq.diff': 'porównaj teksty',
   'seo.reg.text.title': 'Licznik słów i narzędzia tekstowe', 'seo.reg.text.tagline': 'Licz słowa i znaki, zmieniaj wielkość liter, sortuj wiersze, szukaj i zamieniaj. Nic nie jest wysyłane.', 'seo.mq.text': 'Licznik słów i narzędzia tekstowe',
   'seo.reg.nodes.title': 'Slopnodes: kalkulator węzłów', 'seo.reg.nodes.tagline': 'Kalkulator węzłów: nazwane formuły połączone ze sobą, aktualizowane na żywo. Nic nie jest przesyłane.', 'seo.mq.nodes': 'kalkulator węzłów',

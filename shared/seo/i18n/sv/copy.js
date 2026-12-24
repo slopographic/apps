@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.app.eml.description': 'Öppna .eml-filer och .mbox-brevlådor i webbläsaren. Läs, sök och skriv ut, slå ihop många till en PDF eller exportera text och CSV. Inget laddas upp.',
   'seo.app.checksum.title': 'Checksum: kontrollera SHA-256-hash för filer gratis | Slopographic',
   'seo.app.checksum.description': 'Beräkna SHA-256, SHA-384, SHA-512 eller SHA-1 för valfri fil i webbläsaren och jämför med en publicerad hash. Inget laddas upp, allt sker lokalt.',
+  'seo.app.unzip.title': 'Slop Unzip: öppna ZIP-, RAR- och 7z-filer i webbläsaren | Slopographic',
+  'seo.app.unzip.description': 'Öppna ZIP-, RAR-, 7z-, TAR- och GZ-arkiv i webbläsaren, titta i dem, förhandsgranska filer och extrahera en eller alla. Skapa ZIP-filer också.',
   'seo.app.diff.title': 'Slop Compare: jämför två texter, filer, PDF:er eller bilder | Slopographic',
   'seo.app.diff.description': 'Jämför två texter, kodfiler, JSON, CSV, PDF:er eller bilder i webbläsaren: varje ändring ord för ord, en rapport och en .patch. Inget laddas upp.',
   'seo.app.text.title': 'Slop Text: gratis ordräknare och textverktyg | Slopographic',

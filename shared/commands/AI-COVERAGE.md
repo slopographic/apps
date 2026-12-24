@@ -51,6 +51,7 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 | Slop Hex (`hex`) | ✓ 1 | ✓ 2 | ✓ 4 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop EML (`eml`) | ✓ 1 | ✓ 2 | ✓ 6 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Checksum (`checksum`) | ✓ 1 | ✓ 2 | ✓ 1 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Unzip (`unzip`) | ✓ 1 | ✓ 2 | ✓ 3 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Compare (`diff`) | ✓ 1 | ✓ 2 | ✓ 2 | ✓ 1 | 1 | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Text (`text`) | ✓ 1 | ✓ 1 | ✓ 4 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slopnodes (`nodes`) | ✓ 2 | ✓ 1 | ✓ 4 | ✓ 2 |  | ✓ own | ✓ page | ✓ | yes | yes |
@@ -361,6 +362,13 @@ Covered: 64 of 64 apps. Full suite: 64 of 64 apps.
 - add: `add_text`, `paste_hash`
 - edit: `hash_file`
 - export: `save_hash`
+
+### Slop Unzip
+
+- create: `new_zip`
+- add: `add_files`, `add_text_file`
+- edit: `open_archive`, `remove_files`, `tick_files`
+- export: `download_zip`, `save_to_drive`
 
 ### Slop Compare
 

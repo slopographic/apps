@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.landing.eml.description': 'Slop EML visar och skriver ut e-postfiler (.eml) och brevlådor (.mbox): huvuden, HTML, text och bilagor, en sökbar lista och export till PDF, text och CSV.',
   'seo.landing.checksum.title': 'Gratis kontrollsummor för filer: SHA-256 och verifiering | Slopographic',
   'seo.landing.checksum.description': 'Checksum beräknar SHA-256, SHA-384, SHA-512 och SHA-1 för valfri fil i webbläsaren och jämför en fil med en publicerad hash. Inget laddas upp.',
+  'seo.landing.unzip.title': 'Packa upp gratis online: extrahera ZIP, RAR och 7z | Slopographic',
+  'seo.landing.unzip.description': 'Slop Unzip öppnar ZIP-, RAR-, 7z-, TAR-, GZ-, XZ- och ISO-filer på din enhet, visar vad de innehåller och extraherar filerna till en mapp eller Slop Drive.',
   'seo.landing.diff.title': 'Gratis jämförelseverktyg: texter, filer, PDF:er och bilder | Slopographic',
   'seo.landing.diff.description': 'Slop Compare visar vad som ändrats mellan två texter, kodfiler, JSON- eller CSV-filer, PDF:er eller bilder, sida vid sida och ord för ord. Inget laddas upp.',
   'seo.landing.text.title': 'Gratis ordräknare och teckenräknare på nätet | Slop Text',

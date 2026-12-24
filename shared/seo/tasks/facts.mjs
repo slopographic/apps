@@ -25,5 +25,6 @@ import { TASKS as filemaker } from './filemaker.mjs';
 import { TASKS as compress } from './compress.mjs';
 import { TASKS as wheel } from './wheel.mjs';
 import { TASKS as trace } from './trace.mjs';
+import { TASKS as unzip } from './unzip.mjs';
 
-export const FACTS = [...cutout, ...creative, ...creative2, ...creative3, ...documents, ...documents2, ...documents3, ...documents4, ...business, ...business2, ...business3, ...everyday, ...everyday2, ...threed, ...finance, ...raw, ...compare, ...recorder, ...shrink, ...colors, ...fontcreator, ...trace, ...filemaker, ...compress, ...wheel];
+export const FACTS = [...cutout, ...creative, ...creative2, ...creative3, ...documents, ...documents2, ...documents3, ...documents4, ...business, ...business2, ...business3, ...everyday, ...everyday2, ...threed, ...finance, ...raw, ...compare, ...recorder, ...shrink, ...colors, ...fontcreator, ...trace, ...filemaker, ...compress, ...wheel, ...unzip];

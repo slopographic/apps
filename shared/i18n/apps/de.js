@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.reg.hex.title': 'Hex-Editor', 'seo.reg.hex.tagline': 'Jede Datei als Bytes ansehen und bearbeiten. In Slop Drive gespeichert.', 'seo.mq.hex': 'Hex-Editor',
   'seo.reg.eml.title': 'EML-Vorschau und -Konverter', 'seo.reg.eml.tagline': 'E-Mail-Dateien (.eml) ansehen, drucken und umwandeln. Nichts wird hochgeladen.', 'seo.mq.eml': 'EML-Vorschau und -Konverter',
   'seo.reg.checksum.title': 'Checksum: Prüfer für Datei-Hashes', 'seo.reg.checksum.tagline': 'SHA-256 und weitere Hashes für jede Datei. Nichts wird hochgeladen.', 'seo.mq.checksum': 'Prüfer für Datei-Hashes',
+  'seo.reg.unzip.title': 'Archiv-Entpacker: ZIP, RAR, 7z und TAR', 'seo.reg.unzip.tagline': 'ZIP-, RAR-, 7z- und TAR-Dateien öffnen und entpacken. Nichts wird hochgeladen.', 'seo.mq.unzip': 'Archiv-Entpacker',
   'seo.reg.diff.title': 'Slop Compare: zwei Texte, Dateien oder Bilder vergleichen', 'seo.reg.diff.tagline': 'Zwei Texte, Dateien, PDFs oder Bilder vergleichen und jede Änderung sehen. Nichts wird hochgeladen.', 'seo.mq.diff': 'zwei Texte',
   'seo.reg.text.title': 'Wortzähler und Textwerkzeuge', 'seo.reg.text.tagline': 'Wörter und Zeichen zählen, Groß- und Kleinschreibung ändern, Zeilen sortieren, suchen und ersetzen. Nichts wird hochgeladen.', 'seo.mq.text': 'Wortzähler und Textwerkzeuge',
   'seo.reg.nodes.title': 'Slopnodes: Knotenrechner', 'seo.reg.nodes.tagline': 'Ein Knotenrechner: benannte Formeln, miteinander verbunden, die sich live aktualisieren. Nichts wird hochgeladen.', 'seo.mq.nodes': 'Knotenrechner',

@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.hex.title': 'محرر Hex', 'seo.reg.hex.tagline': 'اعرض أي ملف وعدّله بايتاً بايتاً. يُحفظ في Slop Drive.', 'seo.mq.hex': 'محرر Hex',
   'seo.reg.eml.title': 'معاينة EML والتحويل', 'seo.reg.eml.tagline': 'عاين رسائل البريد (.eml) واطبعها وحوّلها. لا يُرفع أي شيء.', 'seo.mq.eml': 'معاينة EML والتحويل',
   'seo.reg.checksum.title': 'Checksum: فاحص بصمة الملفات', 'seo.reg.checksum.tagline': 'بصمات SHA-256 وغيرها لأي ملف. لا يُرفع أي شيء.', 'seo.mq.checksum': 'فاحص بصمة الملفات',
+  'seo.reg.unzip.title': 'مستخرج الأرشيفات: ZIP وRAR و7z وTAR', 'seo.reg.unzip.tagline': 'افتح ملفات ZIP وRAR و7z وTAR واستخرجها. لا يُرفع أي شيء.', 'seo.mq.unzip': 'مستخرج الأرشيفات',
   'seo.reg.diff.title': 'Slop Compare: قارن نصين أو ملفين أو PDF أو صورتين', 'seo.reg.diff.tagline': 'قارن نصين أو ملفين أو PDF أو صورتين، وشاهد كل تغيير. لا يُرفع أي شيء.', 'seo.mq.diff': 'قارن نصين أو ملفين أو PDF أو صورتين',
   'seo.reg.text.title': 'عداد الكلمات وأدوات النص', 'seo.reg.text.tagline': 'عدّ الكلمات والأحرف، وغيّر حالة الأحرف، ورتّب الأسطر، وابحث واستبدل. لا يتم رفع أي شيء.', 'seo.mq.text': 'عداد الكلمات وأدوات النص',
   'seo.reg.nodes.title': 'Slopnodes: آلة حاسبة بالعقد', 'seo.reg.nodes.tagline': 'آلة حاسبة بالعقد: معادلات مسمّاة مربوطة ببعضها وتتحدث فوراً. لا يُرفع أي شيء.', 'seo.mq.nodes': 'آلة حاسبة بالعقد',

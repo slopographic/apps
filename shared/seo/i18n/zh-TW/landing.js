@@ -82,6 +82,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.landing.eml.description': 'Slop EML 可預覽並列印電子郵件檔（.eml）與信箱（.mbox），包括標頭、HTML、文字與附件，提供可搜尋的清單，並可匯出為 PDF、文字與 CSV。',
   'seo.landing.checksum.title': '免費檔案校驗工具：SHA-256 雜湊值與核對 | Slopographic',
   'seo.landing.checksum.description': 'Checksum 可在瀏覽器中為任何檔案計算 SHA-256、SHA-384、SHA-512 與 SHA-1 雜湊值，並與公布的雜湊值核對。不會上傳任何內容。',
+  'seo.landing.unzip.title': '免費線上解壓縮：擷取 ZIP、RAR 與 7z 檔案 | Slopographic',
+  'seo.landing.unzip.description': 'Slop Unzip 在您的裝置上開啟 ZIP、RAR、7z、TAR、GZ、XZ 與 ISO 檔案，預覽內容，並將檔案解壓縮到資料夾或 Slop Drive。不會上傳任何內容。',
   'seo.landing.diff.title': '免費比對工具：比較文字、檔案、PDF 與圖片 | Slopographic',
   'seo.landing.diff.description': 'Slop Compare 以並排與逐字的方式，顯示兩段文字、程式碼檔、JSON 或 CSV 檔、PDF 或圖片之間的變更。免費，不會上傳任何內容。',
   'seo.landing.text.title': '線上免費字數統計與字元統計 | Slop Text',

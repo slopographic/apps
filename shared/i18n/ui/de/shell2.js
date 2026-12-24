@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.appdesc.hex': 'Ein Hex-Editor: Jede Datei als Bytes anzeigen und ändern, mit Suche, Offsets und seitenweiser Ansicht großer Dateien.',
   'ui.appdesc.eml': 'E-Mail-Dateien (.eml) in der Vorschau anzeigen, drucken oder als PDF speichern. Externe Bilder werden blockiert.',
   'ui.appdesc.checksum': 'SHA-256-, SHA-1-, SHA-384- oder SHA-512-Hashes für jede Datei auf diesem Gerät berechnen und eine Datei gegen einen veröffentlichten Hash prüfen.',
+  'ui.appdesc.unzip': 'Öffne ZIP-, RAR-, 7z-, TAR- und GZ-Archive auf diesem Gerät, schau hinein, zeige Dateien als Vorschau und entpacke eine, mehrere oder alle, oder packe Dateien in eine neue ZIP.',
   'ui.appdesc.diff': 'Zwei Texte, Codedateien, JSON, CSV, PDFs oder Bilder vergleichen und jede Änderung Wort für Wort sehen, dann einen Bericht oder eine .patch-Datei herunterladen.',
   'ui.appdesc.text': 'Zählt Wörter, Zeichen, Sätze und Lesezeit beim Tippen, zeigt die Schlüsselwortdichte, ändert die Groß- und Kleinschreibung, sortiert und bereinigt Zeilen und sucht und ersetzt mit regulären Ausdrücken.',
   'ui.appdesc.nodes': 'Ein Knoten-Rechner: Jeder Knoten ist ein Name mit einer Formel; ein Name, der in einer anderen Formel vorkommt, ist ein Draht, und eine Änderung aktualisiert jeden nachgelagerten Knoten. Einheiten, Währung und Datum wie in Slopculator.',

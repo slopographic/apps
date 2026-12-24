@@ -37,6 +37,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.appdesc.hex': 'Bir hex düzenleyici: her dosyayı bayt olarak görüntüleyin ve değiştirin; bulma, ofsetler ve büyük dosyalar için sayfalama.',
   'ui.appdesc.eml': 'E-posta dosyalarını (.eml) önizleyin, yazdırın ya da PDF olarak kaydedin. Uzak resimler engellenir.',
   'ui.appdesc.checksum': 'Bu cihazdaki herhangi bir dosya için SHA-256, SHA-1, SHA-384 ya da SHA-512 karmaları hesaplayın ve bir dosyayı yayımlanmış bir karmayla denetleyin.',
+  'ui.appdesc.unzip': 'Bu cihazda ZIP, RAR, 7z, TAR ve GZ arşivlerini açın, içlerine bakın, dosyaları önizleyin ve birini, birkaçını ya da hepsini çıkarın ya da dosyaları yeni bir ZIP\'e paketleyin.',
   'ui.appdesc.diff': 'İki metni, kod dosyasını, JSON, CSV, PDF ya da resmi karşılaştırın; her değişikliği kelime kelime görün, sonra bir rapor ya da .patch indirin.',
   'ui.appdesc.text': 'Yazarken kelime, karakter, cümle ve okuma süresini sayar, anahtar sözcük yoğunluğunu gösterir, büyük-küçük harfi değiştirir, satırları sıralayıp temizler ve düzenli ifadelerle bul ve değiştirir.',
   'ui.appdesc.nodes': 'Bir düğüm hesap makinesi: her düğüm bir ad ve bir formüldür; başka bir formülde kullanılan ad bir bağlantıdır ve bir değişiklik altındaki tüm düğümleri günceller. Birimler, para birimi ve tarihler Slopculator’daki gibi.',

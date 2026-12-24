@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ui.appdesc.hex': 'Edytor heksadecymalny: oglądaj i zmieniaj dowolny plik jako bajty, z wyszukiwaniem, przesunięciami i stronicowaniem dużych plików.',
   'ui.appdesc.eml': 'Podglądaj pliki e-mail (.eml), drukuj je albo zapisuj do PDF. Zdalne obrazy są blokowane.',
   'ui.appdesc.checksum': 'Oblicz skróty SHA-256, SHA-1, SHA-384 lub SHA-512 dowolnego pliku na tym urządzeniu i sprawdź plik względem opublikowanego skrótu.',
+  'ui.appdesc.unzip': 'Otwieraj archiwa ZIP, RAR, 7z, TAR i GZ na tym urządzeniu, zaglądaj do środka, podglądaj pliki i wypakowuj jeden, kilka lub wszystkie albo pakuj pliki w nowy ZIP.',
   'ui.appdesc.diff': 'Porównuj dwa teksty, pliki kodu, JSON, CSV, PDF lub obrazy i zobacz każdą zmianę, słowo po słowie, potem pobierz raport lub plik .patch.',
   'ui.appdesc.text': 'Podczas pisania liczy słowa, znaki, zdania i czas czytania, pokazuje gęstość słów kluczowych, zmienia wielkość liter, sortuje i porządkuje wiersze oraz szuka i zamienia za pomocą wyrażeń regularnych.',
   'ui.appdesc.nodes': 'Kalkulator węzłów: każdy węzeł to nazwa i formuła, nazwa użyta w innej formule to przewód, a zmiana aktualizuje wszystkie węzły poniżej. Jednostki, waluty i daty jak w Slopculator.',

@@ -43,6 +43,7 @@
     "hex": {"create":["new_file"],"add":["append_bytes","insert_bytes"],"ops":[]},
     "eml": {"create":["new_message"],"add":["add_attachment","add_recipient"],"ops":[]},
     "checksum": {"create":["new_check"],"add":["add_text","paste_hash"],"ops":[]},
+    "unzip": {"create":["new_zip"],"add":["add_files","add_text_file"],"ops":[]},
     "diff": {"create":["new_comparison"],"add":["add_file","add_text"],"ops":["diff.report"]},
     "text": {"create":["new_text"],"add":["add_text"],"ops":[]},
     "nodes": {"create":["build_graph","new_graph"],"add":["add_node"],"ops":[]},

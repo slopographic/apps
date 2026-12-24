@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'seo.reg.hex.title': 'Editor hexadecimal', 'seo.reg.hex.tagline': 'Mira y edita cualquier archivo como bytes. Se guarda en Slop Drive.', 'seo.mq.hex': 'Editor hexadecimal',
   'seo.reg.eml.title': 'Visor y conversor de EML', 'seo.reg.eml.tagline': 'Muestra, imprime y convierte archivos de correo (.eml). No se sube nada.', 'seo.mq.eml': 'Visor y conversor de EML',
   'seo.reg.checksum.title': 'Checksum: comprobador de hash de archivos', 'seo.reg.checksum.tagline': 'SHA-256 y otros hashes de cualquier archivo. No se sube nada.', 'seo.mq.checksum': 'comprobador de hash de archivos',
+  'seo.reg.unzip.title': 'Extractor de archivos: ZIP, RAR, 7z y TAR', 'seo.reg.unzip.tagline': 'Abre y extrae archivos ZIP, RAR, 7z y TAR. No se sube nada.', 'seo.mq.unzip': 'Extractor de archivos',
   'seo.reg.diff.title': 'Slop Compare: compara dos textos, archivos, PDF o imágenes', 'seo.reg.diff.tagline': 'Compara dos textos, archivos, PDF o imágenes y ve cada cambio. No se sube nada.', 'seo.mq.diff': 'compara dos textos',
   'seo.reg.text.title': 'Contador de palabras y herramientas de texto', 'seo.reg.text.tagline': 'Cuenta palabras y caracteres, cambia mayúsculas, ordena líneas y busca y reemplaza. No se sube nada.', 'seo.mq.text': 'Contador de palabras y herramientas de texto',
   'seo.reg.nodes.title': 'Slopnodes: calculadora de nodos', 'seo.reg.nodes.tagline': 'Una calculadora de nodos: fórmulas con nombre, enlazadas, que se actualizan en directo. No se sube nada.', 'seo.mq.nodes': 'calculadora de nodos',

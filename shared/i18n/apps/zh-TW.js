@@ -39,6 +39,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.hex.title': '十六進位編輯器', 'seo.reg.hex.tagline': '以位元組檢視與編輯任何檔案。儲存到 Slop Drive。', 'seo.mq.hex': '十六進位編輯器',
   'seo.reg.eml.title': 'EML 預覽與轉換工具', 'seo.reg.eml.tagline': '預覽、列印與轉換電子郵件檔（.eml）。不會上傳任何內容。', 'seo.mq.eml': 'EML 預覽與轉換工具',
   'seo.reg.checksum.title': 'Checksum：檔案雜湊值檢查工具', 'seo.reg.checksum.tagline': '任何檔案的 SHA-256 與其他雜湊值。不會上傳任何內容。', 'seo.mq.checksum': 'Checksum：檔案雜湊值檢查工具',
+  'seo.reg.unzip.title': '壓縮檔解壓縮工具：ZIP、RAR、7z 與 TAR', 'seo.reg.unzip.tagline': '開啟 ZIP、RAR、7z 與 TAR 檔案並解壓縮。不會上傳任何內容。', 'seo.mq.unzip': '壓縮檔解壓縮工具：ZIP、RAR、7z 與 TAR',
   'seo.reg.diff.title': 'Slop Compare：比對兩段文字、檔案、PDF 或圖片', 'seo.reg.diff.tagline': '比較兩段文字、檔案、PDF 或圖片，查看每一項變更。不會上傳任何內容。', 'seo.mq.diff': 'Slop Compare：比對兩段文字、檔案、PDF 或圖片',
   'seo.reg.text.title': '字數統計與文字工具', 'seo.reg.text.tagline': '計算字數與字元數，切換大小寫，排序行，搜尋與取代。內容不會上傳。', 'seo.mq.text': '字數統計與文字工具',
   'seo.reg.nodes.title': 'Slopnodes：節點計算機', 'seo.reg.nodes.tagline': '節點計算機：以名稱串連的命名公式，即時更新。不會上傳任何內容。', 'seo.mq.nodes': 'Slopnodes：節點計算機',

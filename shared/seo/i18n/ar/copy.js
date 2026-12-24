@@ -78,6 +78,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.app.eml.description': 'افتح ملفات .eml وصناديق بريد .mbox في متصفحك. اقرأها وابحث فيها واطبعها، أو ادمج عدة رسائل في PDF واحد، أو صدّر النص وCSV. ولا يُرفع شيء.',
   'seo.app.checksum.title': 'Checksum: فاحص بصمة ملفات SHA-256 على الإنترنت مجاناً | Slopographic',
   'seo.app.checksum.description': 'احسب SHA-256 أو SHA-384 أو SHA-512 أو SHA-1 لأي ملف في متصفحك، وقارنها بالبصمة التي نشرها الناشر لتعرف هل الملف سليم. ولا يُرفع أي شيء.',
+  'seo.app.unzip.title': 'Slop Unzip: افتح ملفات ZIP وRAR و7z في متصفحك | Slopographic',
+  'seo.app.unzip.description': 'افتح أرشيفات ZIP وRAR و7z وTAR وGZ في متصفحك، وانظر داخلها، وعاين الملفات، واستخرج واحدًا أو الكل. وأنشئ ملفات ZIP أيضًا. لا يُرفع أي شيء.',
   'seo.app.diff.title': 'Slop Compare: قارن نصين أو ملفين أو PDF أو صورتين | Slopographic',
   'seo.app.diff.description': 'قارن نصين أو ملفات شيفرة أو JSON أو CSV أو PDF أو صوراً في متصفحك: كل تغيير كلمةً بكلمة، وتقرير وملف .patch. ولا يُرفع أي شيء.',
   'seo.app.text.title': 'Slop Text: عداد كلمات مجاني وأدوات نصية | Slopographic',
