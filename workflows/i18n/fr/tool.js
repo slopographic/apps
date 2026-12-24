@@ -20,6 +20,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'workflows.lib.delete_q': 'Supprimer « {name} » ?',
   'workflows.lib.gone': 'Ce flux de travail n’est plus ici.',
   'workflows.lib.import_file': 'Importer un fichier .slopflow…',
+  'workflows.lib.link_picture': 'Une image provenant d\'un lien a été omise : les images d\'un flux de travail viennent de cet appareil.',
   'workflows.lib.no_step': 'Cette page n’a pas d’étape {id}.',
   'workflows.lib.none': 'Rien n’est encore enregistré. Enregistrer conserve le flux de travail dans ce navigateur.',
   'workflows.lib.not_imported': 'n’a pas été importé',

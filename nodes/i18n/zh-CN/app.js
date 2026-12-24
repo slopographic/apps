@@ -47,6 +47,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'nodes.menu.add_note': '添加备注',
   'nodes.menu.delete_wire': '删除连线',
   'nodes.menu.change_type': '更改类型',
+  'nodes.menu.connect_to': '将输出连接到',
+  'nodes.menu.disconnect_in': '断开输入连接',
   'nodes.menu.disconnect': '断开所有连线',
   'nodes.dlg.delete': '删除 {name}',
   'nodes.dlg.delete_this': '删除此节点',

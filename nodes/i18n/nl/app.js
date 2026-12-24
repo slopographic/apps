@@ -51,6 +51,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'nodes.menu.add_note': 'Een notitie toevoegen',
   'nodes.menu.delete_wire': 'Verbinding verwijderen',
   'nodes.menu.change_type': 'Type wijzigen',
+  'nodes.menu.connect_to': 'Uitvoer verbinden met',
+  'nodes.menu.disconnect_in': 'Invoer loskoppelen',
   'nodes.menu.disconnect': 'Alle verbindingen verbreken',
 
   'nodes.dlg.delete': '{name} verwijderen',

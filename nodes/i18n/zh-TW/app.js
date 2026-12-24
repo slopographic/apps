@@ -46,6 +46,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'nodes.menu.add_note': '新增註解',
   'nodes.menu.delete_wire': '刪除連線',
   'nodes.menu.change_type': '變更類型',
+  'nodes.menu.connect_to': '將輸出連接到',
+  'nodes.menu.disconnect_in': '中斷輸入連接',
   'nodes.menu.disconnect': '中斷所有連線',
   'nodes.dlg.delete': '刪除 {name}',
   'nodes.dlg.delete_this': '刪除這個節點',

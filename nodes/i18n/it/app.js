@@ -51,6 +51,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'nodes.menu.add_note': 'Aggiungi una nota',
   'nodes.menu.delete_wire': 'Elimina filo',
   'nodes.menu.change_type': 'Cambia tipo',
+  'nodes.menu.connect_to': 'Collega l\'uscita a',
+  'nodes.menu.disconnect_in': 'Scollega l\'ingresso',
   'nodes.menu.disconnect': 'Scollega tutti i fili',
 
   'nodes.dlg.delete': 'Elimina {name}',

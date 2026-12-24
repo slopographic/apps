@@ -49,6 +49,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'nodes.menu.add_note': '메모 추가',
   'nodes.menu.delete_wire': '선 삭제',
   'nodes.menu.change_type': '종류 바꾸기',
+  'nodes.menu.connect_to': '출력을 다음에 연결',
+  'nodes.menu.disconnect_in': '입력 연결 끊기',
   'nodes.menu.disconnect': '모든 선 연결 해제',
 
   'nodes.dlg.delete': '{name} 삭제',
