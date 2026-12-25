@@ -83,6 +83,27 @@
         SlopNotify.clear();
       });
 
+      it('counts the stored unread notices on load, and follows another tab\'s notices', async () => {
+        // unread was set to 0 on every page load: a notice raised just before going to another app had no badge
+        SlopNotify.clear();
+        const rec = (id, read) => ({ id, title: 'T ' + id, body: '', time: Date.now(), read, action: '' });
+        localStorage.setItem('slop.notify.v1', JSON.stringify({ v: 1, data: [rec('a', false), rec('b', false), rec('c', true)] }));
+        const f = document.createElement('iframe');
+        document.body.append(f);
+        const w = f.contentWindow;
+        w.SlopShell = { esc: (s) => String(s) };
+        await new Promise((ok) => { const s = w.document.createElement('script'); s.src = new URL('../../shell/notify.js', location.href).href; s.onload = ok; w.document.head.append(s); });
+        expect(w.SlopNotify.unread()).toBe(2);
+        f.remove();
+        // the storage event: another tab wrote the list; this page's count and bell follow
+        window.dispatchEvent(new StorageEvent('storage', { key: 'slop.notify.v1' }));
+        expect(SlopNotify.unread()).toBe(2);
+        expect(SlopNotify.history().length).toBe(3);
+        if (bell()) expect(bell().querySelector('.sn-count').textContent).toBe('2');
+        SlopNotify.clear();
+        expect(SlopNotify.unread()).toBe(0);
+      });
+
       it('does not ask for desktop permission when a notice is shown', () => {
         SlopNotify.clear();
         let asked = 0;

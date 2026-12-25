@@ -1,6 +1,7 @@
 /* SlopDrawer: the full-screen app drawer. Opened from the switcher ("All apps") or SlopShell.drawer.open().
  *   Click or Enter opens an app. Drag an app onto another app to make a folder (or onto a folder to add
- *   it). Drag to the edge of a tile to reorder. Right-click (or long-press) for Rename, Ungroup, Move out.
+ *   it). Drag to the edge of a tile to reorder. Right-click (or long-press) for Rename, Ungroup, Move out, and the
+ *   same moves without a drag (New folder with, Add to folder, Move earlier, Move later); Alt+arrow keys reorder too.
  * The layout is saved per browser through shell/layout.js (localStorage 'slop.drawer.v1').
  * Only top-level tiles take drag and drop; folders open into a panel of their own. */
 (function () {
@@ -109,6 +110,32 @@
   }
   function onCancel(e) { if (drag && e.pointerId === drag.id) { drag = null; finish(); } }
 
+  /* ---------- moves without a drag: the menu rows and Alt+arrow keys (touch and keyboard) ---------- */
+  /** Moves a top-level tile one place earlier (-1) or later (1), keeping the focus on it. */
+  function step(key, dir) {
+    const i = items.findIndex((it) => L.keyOf(it) === key), next = items[i + dir];
+    if (i < 0 || !next) return;
+    commit(L.reorder(items, key, L.keyOf(next), dir > 0));
+    const t = grid.querySelector(`.sh-tile[data-key="${key}"]`);
+    if (t) t.focus({ preventScroll: true });
+  }
+  function join(srcKey, dstKey) {
+    const next = L.combine(items, srcKey, dstKey);
+    commit(next, next.length < items.length && dstKey.startsWith('app:') ? tx('ui.shell.folder_made') : '');
+  }
+  /** The rows that arrange a top-level tile: for an app, a folder with another app or into a folder; for both, a move. */
+  function arrangeRows(key) {
+    const i = items.findIndex((it) => L.keyOf(it) === key), rows = [];
+    if (key.startsWith('app:')) {
+      const others = items.filter((it) => it.k === 'app' && L.keyOf(it) !== key).map((it) => appById(it.id)).filter(Boolean);
+      const folders = items.filter((it) => it.k === 'folder');
+      if (others.length) rows.push({ label: tx('ui.shell.new_folder_with'), sub: others.map((a) => ({ label: nameOf(a), act: () => join('app:' + a.id, key) })) });
+      if (folders.length) rows.push({ label: tx('ui.shell.add_to_folder'), sub: folders.map((f) => ({ label: f.name, act: () => join(key, 'folder:' + f.id) })) });
+    }
+    rows.push({ label: tx('ui.shell.move_earlier'), key: 'Alt+←', disabled: i <= 0, act: () => step(key, -1) }, { label: tx('ui.shell.move_later'), key: 'Alt+→', disabled: i >= items.length - 1, act: () => step(key, 1) });
+    return rows;
+  }
+
   /* ---------- menus and rename ---------- */
   async function renameFolder(id) {
     const f = folderOf(id);
@@ -123,10 +150,12 @@
     const list = [];
     if (tile.dataset.folder) {
       list.push({ label: tx('ui.shell.open_folder'), act: () => openFolder(tile.dataset.folder) }, { label: tx('ui.shell.rename_folder'), act: () => renameFolder(tile.dataset.folder) }, { label: tx('ui.shell.ungroup'), act: () => commit(L.ungroup(items, tile.dataset.folder), tx('ui.shell.ungrouped')) });
+      list.push('-', ...arrangeRows(tile.dataset.key));
     } else {
       const app = appById(tile.dataset.app);
       if (app) list.push({ label: tx('ui.shell.open_app', { app: nameOf(app) }), act: () => S.navigate(S.appUrl(app)) });
       if (inFolder) list.push('-', { label: tx('ui.shell.move_out'), act: () => { commit(L.moveOut(items, folderId, app.id)); if (!folderOf(folderId)) closeFolder(); } });
+      else list.push('-', ...arrangeRows(tile.dataset.key));
     }
     ui().menu(list, x, y);
   }
@@ -186,8 +215,9 @@
       g.addEventListener('keydown', (e) => {
         const tiles = [...g.querySelectorAll('.sh-tile')], i = tiles.indexOf(document.activeElement);
         if (i < 0) return;
-        const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (step) { e.preventDefault(); tiles[(i + step + tiles.length) % tiles.length].focus(); }
+        const dir = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (dir && e.altKey && g === grid) { e.preventDefault(); step(tiles[i].dataset.key, dir); }
+        else if (dir) { e.preventDefault(); tiles[(i + dir + tiles.length) % tiles.length].focus(); }
         else if (e.key === 'F2' && tiles[i].dataset.folder) { e.preventDefault(); renameFolder(tiles[i].dataset.folder); }
         else if (e.key === 'ContextMenu') { e.preventDefault(); const r = tiles[i].getBoundingClientRect(); menuFor(tiles[i], r.left, r.bottom); }
       });

@@ -19,9 +19,7 @@
     'nav.settings': 'الإعدادات',
 
     'shell.switch_app': 'تبديل التطبيق',
-
     'shell.convert': 'تحويل…',
-
     'shell.ai': 'ذكاء',
     'shell.switch_title': 'تبديل التطبيق ({shortcut})',
     'shell.language': 'اللغة',
@@ -51,7 +49,6 @@
     'shell.notifications_new#many': 'الإشعارات، {n} إشعارًا جديدًا',
     'shell.clear_all': 'مسح الكل',
     'shell.beta': 'تجريبي',
-
     'switcher.search': 'البحث في التطبيقات',
     'switcher.recent': 'الأخيرة',
     'switcher.open_tabs': 'علامات التبويب المفتوحة',
@@ -60,8 +57,9 @@
     'switcher.no_match': 'لا يوجد تطبيق يطابق “{query}”.',
     'switcher.tab_name': 'علامة تبويب مفتوحة',
     'switcher.tab_sub': 'في نافذة أخرى',
+    'switcher.tab_refused': 'أبقى المتصفح هذا التبويب في المقدمة. {name} مفتوح في تبويب آخر.',
+    'switcher.open_here': 'فتح هنا',
     'switcher.esc': 'Esc',
-
     'footer.office': 'برامج المكتب والإبداع التي تعمل في متصفحك.',
     'footer.creative': 'برامج الإبداع التي تعمل في متصفحك.',
     'footer.offline': 'كل شيء يعمل بلا اتصال أولاً. ملفاتك لا تغادر جهازك أبداً.',
@@ -191,6 +189,12 @@
     'home.why_offline_d': 'بعد الزيارة الأولى، يواصل التطبيق العمل دون اتصال.',
     'home.why_backup': 'ملف نسخ احتياطي واحد',
     'home.why_backup_d': 'يحفظ مدير الملفات كل ما تخزنه تطبيقاتك في هذا المتصفح في ملف نسخ احتياطي واحد.',
+    'home.video_watch': 'شاهد الفيديو',
+    'home.video_on_yt': 'على YouTube.',
+    'home.names_switch': 'إظهار أسماء العلامات (SlopCut، PhotoSlop…)',
+    'home.sections_nav': 'الأقسام',
+    'home.jump_nav': 'الانتقال إلى قسم',
+    'home.detector_view': 'The Authenticator',
     'home.sec_documents': 'المستندات وPDF',
     'home.sec_documents_d': 'اكتب واحسب واعرض واقرأ ووقّع. تُفتح الملفات وتُحفظ على هذا الجهاز.',
     'home.sec_converters': 'المحوّلات',

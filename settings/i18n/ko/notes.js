@@ -30,6 +30,9 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'settings.rates.same_pair': '서로 다른 두 통화를 고르세요.',
   'settings.rates.saved': '{date} 기준 {pair} {rate}을(를) 저장했습니다.',
   'settings.rates.unreadable': '이 브라우저에서 환율을 읽을 수 없습니다.',
+  'settings.rates.source_manual': '직접 입력',
+  'settings.rates.source_ecb': 'ECB',
+  'settings.rates.ecb_ref': '{date} ECB 기준환율',
 
   'settings.updates.release': '이 브라우저는 릴리스 {version}을(를) 사용 중입니다.',
   'settings.updates.no_copy': '아직 오프라인 사본이 없습니다. 페이지는 네트워크에서 불러옵니다.',

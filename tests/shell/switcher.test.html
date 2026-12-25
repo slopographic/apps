@@ -93,6 +93,61 @@
         closeIfOpen();
       });
 
+      it('finds an app by what it does, as the homepage finder does: keywords, title, description, accents ignored', async () => {
+        // it matched only the name, id and tagline: "background remover" or "exif" found nothing
+        closeIfOpen();
+        key(' ', { code: 'Space', ctrl: true });
+        await window.SlopSwitcher.searchReady();
+        expect(!!window.SlopFinderModel && !!window.SLOP_APP_SEARCH).toBe(true);
+        typeQuery('background remover');
+        expect(names().includes(nm('cutout'))).toBe(true);
+        typeQuery('EXIF');
+        expect(names().includes(nm('clean'))).toBe(true);
+        typeQuery('merge pdf');
+        expect(names().includes(nm('pdf'))).toBe(true);
+        typeQuery('screen recorder');
+        expect(names().includes(nm('recorder'))).toBe(true);
+        typeQuery('mùsïc');   // accents and case do not matter
+        expect(names()).toEqual([nm('music')]);
+        closeIfOpen();
+      });
+
+      it('Tab goes round the search, the close button and All apps, so the drawer opens from the keyboard', async () => {
+        closeIfOpen();
+        key(' ', { code: 'Space', ctrl: true });
+        const q = document.getElementById('sh-q');
+        await waitFor(() => document.activeElement === q);
+        const tab = (shift) => document.activeElement.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: !!shift, bubbles: true, cancelable: true }));
+        tab();
+        expect(document.activeElement.classList.contains('sh-close')).toBe(true);
+        tab();
+        expect(document.activeElement.classList.contains('sh-all')).toBe(true);
+        tab();
+        expect(document.activeElement).toBe(q);
+        tab(true);
+        expect(document.activeElement.classList.contains('sh-all')).toBe(true);
+        closeIfOpen();
+      });
+
+      it('an Open tabs row the browser will not bring forward shows a toast whose Open here opens that page', async () => {
+        // the row did nothing: the other page's window.focus() is ignored by browsers, and no fallback was shown
+        closeIfOpen();
+        navigated = null;
+        const OT = window.SlopOpenTabs, keep = { list: OT.list, focus: OT.focus };
+        const url = S.appUrl(S.apps().find((a) => a.id === 'music'));
+        OT.list = () => [{ tab: 'peer-1', app: 'music', name: 'Slop Music', url, seen: Date.now() }];
+        OT.focus = async () => false;
+        try {
+          key(' ', { code: 'Space', ctrl: true });
+          const i = window.SlopSwitcher.items().findIndex((it) => it.kind === 'tab');
+          document.getElementById('sh-opt-' + i).click();
+          const act = await waitFor(() => document.querySelector('.sui-toast.sui-show .sui-toast-act'));
+          expect(act.closest('.sui-toast').textContent).toMatch(/Slop Music/);
+          act.click();
+          expect(navigated).toBe(url);
+        } finally { OT.list = keep.list; OT.focus = keep.focus; }
+      });
+
       it('Enter opens the app that is highlighted', () => {
         closeIfOpen();
         navigated = null;

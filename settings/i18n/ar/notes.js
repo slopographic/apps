@@ -30,6 +30,9 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'settings.rates.same_pair': 'اختر عملتين مختلفتين.',
   'settings.rates.saved': 'حُفظ {pair} {rate} لتاريخ {date}.',
   'settings.rates.unreadable': 'تعذّرت قراءة أسعار الصرف في هذا المتصفح.',
+  'settings.rates.source_manual': 'أدخلتَه أنت',
+  'settings.rates.source_ecb': 'ECB',
+  'settings.rates.ecb_ref': 'مرجع ECB بتاريخ {date}',
 
   'settings.updates.release': 'يملك هذا المتصفح الإصدار {version}.',
   'settings.updates.no_copy': 'لا توجد نسخة غير متصلة بعد: تُحمَّل الصفحات من الشبكة.',

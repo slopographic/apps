@@ -80,6 +80,27 @@
       expect($(f, '#rate-msg').textContent).toContain('Ange kursen som ett vanligt positivt tal');
     }, { timeout: 40000 });
 
+    it('a switch to Swedish in the Language picker: its note and the rates table read Swedish', async () => {
+      // the note was English (t() ran before the Swedish tables were in, and it was not marked), and the Source column
+      // showed the stored ids "manual" and "ecb", with the ECB rows' English note
+      const f = await open('en');
+      const W = f.contentWindow, D = W.SlopData;
+      await D.fx.addRate({ base: 'EUR', quote: 'SEK', date: '2026-01-05', rate: 11 * D.fx.ONE, source: 'manual', note: 'my own note' });
+      await D.store.put('exchangeRates', { base: 'EUR', quote: 'NOK', date: '2026-01-06', rate: 12 * D.fx.ONE, source: 'ecb', note: 'ECB reference 2026-01-05' });
+      const sel = $(f, '#lang-select');
+      sel.value = 'sv';
+      sel.dispatchEvent(new W.Event('change'));
+      await waitFor(() => $(f, '#storage-title').textContent === 'Lagring', { timeout: 15000 });
+      await waitFor(() => $(f, '#lang-note').textContent.startsWith('Sparat.'));
+      expect($(f, '#lang-note').textContent).toBe('Sparat. Svenska är språket för apparnas text.');
+      const row = (pair) => [...f.contentDocument.querySelectorAll('#rate-list tr')].find((r) => r.cells[0] && r.cells[0].textContent === pair);
+      await waitFor(() => row('EUR/SEK') && row('EUR/SEK').cells[3].textContent === 'Inmatad av dig');
+      expect(row('EUR/SEK').cells[4].textContent).toBe('my own note');
+      expect(row('EUR/NOK').cells[3].textContent).toBe('ECB');
+      expect(row('EUR/NOK').cells[4].textContent).toMatch(/^ECB:s referenskurs för /);
+      expect(f.contentDocument.getElementById('rate-list').textContent).not.toMatch(/manual|ECB reference/);
+    }, { timeout: 40000 });
+
     it('switching to English switches the page back live', async () => {
       const f = await open('sv');
       expect(f.contentWindow.SlopI18n.set('en').ok).toBe(true);

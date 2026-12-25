@@ -1,6 +1,6 @@
 // The Data tab: record counts per collection, the full backup download, a validated restore (the whole file is
-// checked before anything is written; a bad file changes nothing), and the reset (typed word RESET; the backup is
-// offered as a download before anything is erased).
+// checked before anything is written; a bad file changes nothing; the data it replaces downloads as a backup first),
+// and the reset (typed word RESET; the backup is offered as a download before anything is erased).
 (function (g) {
   'use strict';
   const NS = (g.SlopAdmin = g.SlopAdmin || {});
@@ -23,7 +23,8 @@
     UI.toast(t('admin.da.downloaded'));
   }
 
-  /** Reads the chosen file, checks it whole, then asks before replacing everything. */
+  /** Reads the chosen file, checks it whole, then asks before replacing everything. The records there now download as
+   *  a backup first (as the reset does): a restore that fails to save them replaces nothing. */
   async function restoreFrom(file) {
     const msg = $('dRestoreMsg');
     msg.textContent = '';
@@ -32,9 +33,14 @@
     const c = NS.restore.check(text);
     if (!c.ok) { msg.textContent = c.message; return; }
     const total = Object.values(c.value.counts).reduce((a, b) => a + b, 0);
-    UI.confirm(t('admin.da.replace_q'), c.value.exportedAt ? t('admin.da.replace_body_at', { n: String(total), date: c.value.exportedAt.slice(0, 10) }) : t('admin.da.replace_body', { n: String(total) }),
-      t('admin.da.restore'), { danger: true }).then(async (yes) => {
+    const here = await NS.overview.counts();
+    const now = here.ok ? Object.values(here.value).reduce((a, x) => a + x.live, 0) : 0;
+    const body = c.value.exportedAt ? t('admin.da.replace_body_at', { n: String(total), date: c.value.exportedAt.slice(0, 10) }) : t('admin.da.replace_body', { n: String(total) });
+    UI.confirm(t('admin.da.replace_q'), body + ' ' + t('admin.da.replace_safety', { n: now }), t('admin.da.restore'), { danger: true }).then(async (yes) => {
       if (!yes) return;
+      const f = await NS.restore.exportFile();
+      if (!f.ok) { msg.textContent = t('admin.da.not_replaced', { why: NS.util.refusal(f) }); return; }
+      UI.download(f.value.blob, f.value.name);
       const r = await NS.restore.restore(text);
       msg.textContent = r.ok ? t('admin.da.restored_n', { n: String(total) }) : r.message;
       if (r.ok) UI.toast(t('admin.da.restored'));

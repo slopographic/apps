@@ -1,5 +1,6 @@
 /* The homepage's two views: home and the Authenticator (#detector). A click on a [data-view] link or a hash change
- * switches them; the Authenticator's files (detector/) load the first time it opens, so the home view never fetches them.
+ * switches them. A switch is a history entry (Back returns to the other view), and a Ctrl, Cmd, Shift or middle click
+ * is left to the browser (a new tab). The Authenticator's files (detector/) load the first time it opens, so the home view never fetches them.
  *   window.slopShowView(name)   'home' or 'detector' (home/catalog.js's jump links call it; the mascot follows the change)
  *   window.SlopHomeView         { show, current(), detector() -> Promise of the mounted Authenticator { input, run } }
  * Also keeps --top (the sticky header's height, read by home/home.css and home/hero.css) up to date. */
@@ -58,10 +59,10 @@
 
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-view]');
-    if (!t) return;
+    if (!t || e.button > 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     const v = t.dataset.view;
-    history.replaceState(null, '', v === 'detector' ? '#detector' : location.pathname + location.search);
+    if (location.hash !== (v === 'detector' ? '#detector' : '')) history.pushState(null, '', v === 'detector' ? '#detector' : location.pathname + location.search);
     window.scrollTo({ top: 0 });
     const p = show(v);
     if (v === 'detector' && p) p.then(() => detector()).then((d) => d.input.focus({ preventScroll: true }), () => {});
@@ -69,6 +70,7 @@
 
   const route = () => show(location.hash === '#detector' ? 'detector' : 'home');
   window.addEventListener('hashchange', route);
+  window.addEventListener('popstate', route);   // Back and Forward between the entries the clicks pushed
 
   const setTopOffset = () => document.documentElement.style.setProperty('--top', $('.nav').offsetHeight + 'px');
   window.addEventListener('resize', setTopOffset);

@@ -60,7 +60,7 @@
       <img alt="" class="mark" aria-hidden="true" src="brand/logo-128.webp" width="22" height="21" data-brand-logo="">
       <span class="brand-name" data-brand-name>Slopographic</span>
     </a>
-    <nav class="tabs" aria-label="Sections">
+    <nav class="tabs" aria-label="Sections" data-i18n-attr="aria-label:home.sections_nav">
       <a class="tab" href="#apps" data-jump data-i18n="nav.apps">Apps</a>
       <a class="tab" href="#status" data-jump data-i18n="nav.status" data-web-only>Status</a>
       <a class="tab" href="settings/" data-i18n="nav.profile">Profile</a>
@@ -98,7 +98,7 @@
         <div id="app-finder" class="finder-host"></div>
       </section>
 
-      <nav class="jump-links" id="jump-links" aria-label="Jump to a section"></nav>
+      <nav class="jump-links" id="jump-links" aria-label="Jump to a section" data-i18n-attr="aria-label:home.jump_nav"></nav>
 
       <section class="workspaces" aria-labelledby="ws-title">
         <h2 id="ws-title" class="ws-title sec-num" data-num="01" data-i18n="home.ws_title">Choose a workspace</h2>
@@ -119,14 +119,14 @@
           <li><h3 data-i18n="home.why_offline">Works offline</h3><p data-i18n="home.why_offline_d">After an app’s first visit, it keeps working without a connection.</p></li>
           <li><h3 data-i18n="home.why_backup">One backup file</h3><p data-i18n="home.why_backup_d">Slop Drive saves everything your apps store in this browser as a single .slop file.</p></li>
         </ul>
-        <a class="hero-video" href="https://www.youtube.com/watch?v=Zy6FbqdNzo8" rel="noopener">
+        <a class="hero-video" href="https://www.youtube.com/watch?v=Zy6FbqdNzo8" rel="noopener" data-slop-video="Zy6FbqdNzo8">
           <img src="assets/video/yt-Zy6FbqdNzo8.jpg" alt="" width="480" height="360" loading="lazy">
-          <span><b>Watch the video</b><br>On YouTube.</span>
+          <span><b data-i18n="home.video_watch">Watch the video</b><br><span data-i18n="home.video_on_yt">On YouTube.</span></span>
         </a>
       </section>
 
-      <section id="apps" class="apps-wrap" aria-label="Apps">
-        <label class="names-switch"><input type="checkbox" id="slop-names"> Show the brand names (SlopCut, PhotoSlop…)</label>
+      <section id="apps" class="apps-wrap" aria-label="Apps" data-i18n-attr="aria-label:nav.apps">
+        <label class="names-switch"><input type="checkbox" id="slop-names"> <span data-i18n="home.names_switch">Show the brand names (SlopCut, PhotoSlop…)</span></label>
         <div id="app-sections"></div>
       </section>
       <div class="promo-slot" data-promo-slot="home" hidden></div><!-- the brand profile's promo line, if any (shared/promo/promo.js) -->
@@ -141,7 +141,7 @@
       <!--profile:savings--><section id="savings" class="shelf savings" aria-labelledby="savings-title"><header class="shelf-head"><h2 id="savings-title" class="sec-num" data-num="04" data-i18n="savings.list.title">Where the number comes from</h2><p data-i18n="savings.list.lede">An estimate for one user at US list prices, excluding taxes and discounts: the paid subscriptions you would otherwise buy for the same work. A subscription that covers several apps here is counted once, apps with a free equivalent are left out, and the homepage rounds the sum down.</p></header><details class="savings-how" id="savings-how"><summary data-i18n="savings.list.open">Every subscription, its price and its source</summary><div class="savings-list" id="savings-list"></div></details></section><!--/profile:savings-->
     </section>
 
-    <section id="view-detector" class="view" aria-label="The Authenticator" hidden></section><!-- filled by detector/detector.js (home/view.js loads it) -->
+    <section id="view-detector" class="view" aria-label="The Authenticator" data-i18n-attr="aria-label:home.detector_view" hidden></section><!-- filled by detector/detector.js (home/view.js loads it) -->
   </main>
 
   <footer class="footer">

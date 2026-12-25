@@ -29,6 +29,9 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'settings.rates.same_pair': 'Välj två olika valutor.',
   'settings.rates.saved': 'Sparade {pair} {rate} för {date}.',
   'settings.rates.unreadable': 'Växelkurserna gick inte att läsa i den här webbläsaren.',
+  'settings.rates.source_manual': 'Inmatad av dig',
+  'settings.rates.source_ecb': 'ECB',
+  'settings.rates.ecb_ref': 'ECB:s referenskurs för {date}',
 
   'settings.updates.release': 'Den här webbläsaren har version {version}.',
   'settings.updates.no_copy': 'Ingen offlinekopia än: sidorna läses in från nätverket.',
