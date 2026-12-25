@@ -1,7 +1,7 @@
 // Slop Tables: sort and filter of a range for the Data menu (no browser). Several keys, the header row kept on top,
 // formulas that move with their row, blanks last, the header guess, a column's distinct texts and the value filter.
 // Run: node --test tests/node/tables-data-ops.test.mjs
-// Covers: tables/js/ui/data-ops.js, tables/js/ui/ai-ops.js, tables/js/ui/data.js
+// Covers: tables/js/ui/data-ops.js, tables/js/ui/ai-ops.js, tables/js/ui/data.js, tables/js/ui/state.js
 import './tables-dom-shim.mjs';
 import './tables-i18n-en.mjs';
 import { test } from 'node:test';
@@ -10,7 +10,7 @@ import { Workbook } from '../../tables/js/engine/index.js';
 import { sortRange, guessHeader, distinct, filterRange } from '../../tables/js/ui/data-ops.js';
 import { sortRows } from '../../tables/js/ui/ai-ops.js';
 import { hasFilter } from '../../tables/js/ui/data.js';
-import { S } from '../../tables/js/ui/state.js';
+import { S, setPainter, redraw } from '../../tables/js/ui/state.js';
 
 function people() {
   const wb = new Workbook(), sh = wb.sheets[0];
@@ -72,4 +72,19 @@ test('Clear filter can be asked about before the first workbook opens (the menu 
     filterRange(wb, sh, g, 1, { values: new Set(['Red']), op: '', value: '' }, true);
     assert.equal(hasFilter(), true);
   } finally { S.wb = was.wb; S.si = was.si; }
+});
+
+test('a repaint asked for before the first workbook opens waits for one (the panel asks at start-up)', () => {
+  const frames = [], was = { wb: S.wb, raf: globalThis.requestAnimationFrame };
+  globalThis.requestAnimationFrame = (fn) => { frames.push(fn); return frames.length; };
+  let painted = 0;
+  try {
+    setPainter(() => { painted++; });
+    S.wb = null;
+    redraw(); frames.splice(0).forEach((fn) => fn());
+    assert.equal(painted, 0);
+    S.wb = people().wb;
+    redraw(); frames.splice(0).forEach((fn) => fn());
+    assert.equal(painted, 1);
+  } finally { setPainter(null); S.wb = was.wb; globalThis.requestAnimationFrame = was.raf; }
 });

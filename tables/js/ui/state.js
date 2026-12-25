@@ -25,11 +25,11 @@ export function emit(ev, data) { for (const fn of subs[ev] || []) fn(data); }
 let painter = null, queued = false;
 /** Set by main.js: the function that repaints every part of the UI. */
 export function setPainter(fn) { painter = fn; }
-/** Repaint on the next frame (coalesced). */
+/** Repaint on the next frame (coalesced); nothing is painted before the first workbook opens (the panel's resize asks early). */
 export function redraw() {
   if (queued) return;
   queued = true;
-  requestAnimationFrame(() => { queued = false; painter && painter(); });
+  requestAnimationFrame(() => { queued = false; if (painter && S.wb) painter(); });
 }
 /** The workbook changed: mark the file dirty, tell listeners (autosave, guard), repaint. */
 export function changed() {
