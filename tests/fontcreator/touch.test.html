@@ -37,7 +37,12 @@
       await TouchKit.tap(D.getElementById('fc-tool-rect'));
       expect(S().settings().tool).toBe('rect');
       await sleep(300);
-      const c = D.getElementById('fc-canvas'), r = c.getBoundingClientRect(), a = FC.editor.toScreen(100, 0);
+      // The editor sizes its canvas to the stage and fits the glyph in at the first frame the stage is shown (editor/
+      // view.js: the paint, or the stage's ResizeObserver). A busy machine draws that frame well after the tap opened
+      // the glyph: until then the canvas is 50 px and toScreen still the old view, and the finger would land beside it.
+      const c = D.getElementById('fc-canvas');
+      await waitFor(() => { const h = c.parentElement.getBoundingClientRect(), b = c.getBoundingClientRect(); return h.height > 50 && b.width === Math.floor(h.width) && b.height === Math.floor(h.height); }, { timeout: 5000 });
+      const r = c.getBoundingClientRect(), a = FC.editor.toScreen(100, 0);
       await TouchKit.drag({ el: c, x: a.x, y: a.y }, 80, -160, 10);
       await waitFor(() => S().view().contours.length === 1, { timeout: 5000 });
       expect(r.height).toBeGreaterThan(200);

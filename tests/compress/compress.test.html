@@ -20,6 +20,9 @@
   const { describe, it, expect, waitFor, sleep } = SlopTest;
   let W, D, S;
   const $ = (id) => CP.$(id), shown = CP.shown, add = CP.add, settle = CP.settle, byName = CP.byName, pixels = CP.pixels, click = CP.click, picture = CP.picture;
+  // The app paints once a frame (main.js, a requestAnimationFrame each change asks for): a frame asked for after the
+  // change comes right after that paint, however late a busy machine draws it.
+  const painted = () => new Promise((r) => W.requestAnimationFrame(() => r()));
   const boot = async (width) => { await CP.boot(width); W = CP.W; D = CP.D; S = CP.S; };
 
   describe('Slop Compress', () => {
@@ -55,7 +58,7 @@
       expect(p.data[3]).toBe(0);
       expect(p.data[(380 * 1200 + 600) * 4 + 3]).toBe(255);
       S.items.select(x.id); S.items.emit('select');
-      await sleep(80);
+      await painted();
       const im = S.view.slider().images();
       expect(im.after.getAttribute('src')).toMatch(/^blob:/);
       expect($('cp-facts').textContent).toMatch(/Compressed .*PNG/);
@@ -78,7 +81,7 @@
       const x = byName('Sample chart.png');
       expect(x.status).toBe('done');
       expect(x.out).not.toBe(before);
-      await sleep(60);   // the panel follows on the next frame
+      await painted();   // the panel follows on the next frame
       expect($('cp-png-lossy').getAttribute('aria-pressed')).toBe('true');
     });
 
