@@ -139,9 +139,11 @@
     bar.setAttribute('aria-label', t('pdf.ed.sb_selected', { what: N.name(a) }));
   }
 
-  /** Tab from a selection moves into the bar; Escape anywhere with the bar up dismisses it. */
+  /** Tab from a selection moves into the bar; Escape anywhere with the bar up dismisses it. A menu the bar opened
+      (Arrange, shared/ui/menubutton.js) sits outside it in the body and handles its own keys: Escape closes only it. */
   function onDocKey(e) {
     if (!bar || bar.hidden || bar.contains(e.target) || editable(e.target)) return;
+    if (e.target.closest && e.target.closest('.smb-menu')) return;
     if (e.key === 'Tab' && !e.shiftKey) {
       var first = (shown ? prow[shown.id] : mode === 'annot' ? arow : row).querySelector('button:not([hidden])');
       if (first) { e.preventDefault(); first.focus(); }
