@@ -201,18 +201,21 @@
     };
     const onUp = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      const d = dirX ? (e.clientX - drag.x) * dirX : e.clientY - drag.y, was = drag;
+      const d = dirX ? (e.clientX - drag.x) * dirX : e.clientY - drag.y;
+      if (drag.grip) gripMoved = Math.abs(e.clientX - drag.x) >= 10 || Math.abs(d) >= 10;
       drag = null; panel.style.transform = '';
       if (e.type === 'pointerup' && d > 80) close(false);
-      else if (e.type === 'pointerup' && was.grip && Math.abs(e.clientX - was.x) < 10 && Math.abs(d) < 10) tapUnder(e.clientX, e.clientY);
     };
-    /** A tap on the grip is for what it lies over (the middle of the sheet's first row: a title, a status button). */
-    function tapUnder(x, y) {
+    /* A tap on the grip is for what it lies over (the middle of the sheet's first row: a title, a status button). Only a
+     * click the browser gives the grip is passed on: WebKit already sends a tap's click to the button under it. */
+    let gripMoved = false;
+    if (grip) grip.addEventListener('click', (e) => {
+      if (gripMoved) { gripMoved = false; return; }   // the end of a drag, not a tap
       grip.style.pointerEvents = 'none';
-      const el = doc.elementFromPoint(x, y);
+      const el = doc.elementFromPoint(e.clientX, e.clientY);
       grip.style.pointerEvents = '';
       if (el && el !== panel && panel.contains(el) && el.click) el.click();
-    }
+    });
     panel.addEventListener('pointerdown', onDown);
     win.addEventListener('pointermove', onMove);
     win.addEventListener('pointerup', onUp);

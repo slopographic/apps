@@ -118,9 +118,11 @@ describe('SlopSheet on a phone', () => {
     const g = grip.getBoundingClientRect(), x = g.left + g.width / 2, y = g.top + g.height / 2;
     expect(D.elementFromPoint(x, y)).toBe(grip);   // the grip covers the middle of the button's top
     const ev = (type) => new w.PointerEvent(type, { bubbles: true, pointerId: 11, pointerType: 'touch', clientX: x, clientY: y });
-    grip.dispatchEvent(ev('pointerdown'));
-    w.dispatchEvent(ev('pointerup'));
+    const click = (el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y }));
+    grip.dispatchEvent(ev('pointerdown')); grip.dispatchEvent(ev('pointerup')); click(grip);   // Chromium: the click is the grip's
     expect([clicks, w.sheet.isOpen()]).toEqual([1, true]);
+    grip.dispatchEvent(ev('pointerdown')); grip.dispatchEvent(ev('pointerup')); click(b);   // WebKit: the click goes to the button
+    expect(clicks).toBe(2);   // once, not twice
     f.remove();
   });
   it('the shared look: without openClass the panel slides up from the bottom and the × stays when the app redraws it', async () => {
