@@ -15,7 +15,7 @@
         var type = ws[0].type;
         if (type === 'button' || type === 'signature') return;
         var fld = { name: name, type: type, widgets: ws.map(function (w) { return { id: w.id, exportValue: w.exportValues, value: w.value, page: w.page, rect: w.rect || null }; }), readOnly: ws[0].editable === false, page: ws[0].page };
-        fld.label = String(ws[0].userName || '').trim() || name.split('.').pop(); // its tooltip (/TU), else the last part of its name
+        fld.label = name.split('.').pop(); // the last part of its name, until tooltips() finds its /TU
         if (type === 'radiobutton') {
           fld.options = ws.map(function (w) { return w.exportValues; });
           var on = ws.filter(function (w) { return w.value && w.value !== 'Off' && w.value === w.exportValues; })[0]; // i18n-ignore: PDF names / font names / producer, not UI
@@ -35,18 +35,38 @@
         list.push(fld);
       });
     } catch (e) { console.warn('Slop PDF: could not read form fields', e); }
-    await radioLabels(f, list);
+    await tooltips(f, list);
+    await fromWriter(f, list);
     f.fields = list;
     return list;
   };
-  /* Radio groups with an /Opt array (pdf-lib, Acrobat) name their widgets' on-states "0", "1", …;
-     pdf-lib's getOptions() gives the real labels in widget order, which is also what fillForm selects. */
-  async function radioLabels(f, list) {
-    var radios = list.filter(function (x) { return x.type === 'radiobutton'; });
+  /* A field's tooltip (/TU) is its name for people. pdf.js leaves it out of getFieldObjects; a widget's annotation data
+     has it as alternativeText when the widget's own dictionary holds it, so the pages that hold fields are asked once. */
+  async function tooltips(f, list) {
+    var pages = {}; list.forEach(function (fld) { if (fld.page >= 0) pages[fld.page] = 1; });
+    var tips = {};
+    for (var n in pages) {
+      try {
+        (await (await f.doc.getPage(+n + 1)).getAnnotations()).forEach(function (a) { if (a.alternativeText) tips[a.id] = String(a.alternativeText).trim(); });
+      } catch (e) { console.warn('Slop PDF: could not read field tooltips', e); }
+    }
+    list.forEach(function (fld) { var w = fld.widgets.filter(function (x) { return tips[x.id]; })[0]; if (w) { fld.label = tips[w.id]; fld.tip = true; } });
+  }
+  /* What pdf.js does not give, from one pdf-lib read of the file: the tooltip of a field whose widgets are its kids (the
+     /TU is on the field, which pdf.js does not look at), and the labels of radio groups with an /Opt array (pdf-lib,
+     Acrobat), whose widgets' on-states are "0", "1", …: getOptions() gives them in widget order, which fillForm selects. */
+  async function fromWriter(f, list) {
+    var radios = list.filter(function (x) { return x.type === 'radiobutton'; }), untipped = list.filter(function (x) { return !x.tip; });
     radios.forEach(function (fld) { fld.widgets.forEach(function (w) { w.option = w.exportValue; }); });
-    if (!radios.length || !window.PDFLib) return;
+    if (!radios.length && !untipped.length) return;
     try {
-      var form = (await PDFLib.PDFDocument.load(f.bytes, { ignoreEncryption: true, updateMetadata: false, throwOnInvalidObject: false })).getForm();
+      var L = window.PDFLib || (E.pdflib ? await E.pdflib() : null); if (!L) return;
+      var form = (await L.PDFDocument.load(f.bytes, { ignoreEncryption: true, updateMetadata: false, throwOnInvalidObject: false })).getForm();
+      untipped.forEach(function (fld) {
+        var tu; try { tu = form.getField(fld.name).acroField.dict.lookup(L.PDFName.of('TU')); } catch (e) { return; }
+        var s = tu && tu.decodeText ? String(tu.decodeText()).trim() : '';
+        if (s) fld.label = s;
+      });
       radios.forEach(function (fld) {
         var opts; try { opts = form.getRadioGroup(fld.name).getOptions(); } catch (e) { return; }
         if (!opts || opts.length !== fld.widgets.length) return;
@@ -55,7 +75,7 @@
         fld.options = opts.slice();
         fld.value = cur ? cur.option : '';
       });
-    } catch (e) { console.warn('Slop PDF: could not read radio labels', e); }
+    } catch (e) { console.warn('Slop PDF: could not read form field names', e); }
   }
   /** The opened file a file id was derived from (an edit of a page's text, a picture or a layer makes a derived copy,
    * editor/text-strip.js): the answers of a form are kept under it, so the copy's fields show the same answers. */
