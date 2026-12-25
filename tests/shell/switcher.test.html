@@ -81,8 +81,9 @@
       it('filters the registry by name', () => {
         closeIfOpen();
         key(' ', { code: 'Space', ctrl: true });
-        typeQuery('music');
-        expect(names()).toEqual([nm('music')]);
+        typeQuery('music');   // the app named so leads; one that does something with music (Slop Stems: the musical key) may follow
+        expect(names()[0]).toBe(nm('music'));
+        expect(names().includes(nm('pdf'))).toBe(false);
         typeQuery('PDF');
         expect(names()[0]).toBe(nm('pdf'));
         expect(names().includes(nm('music'))).toBe(false);
@@ -108,7 +109,7 @@
         typeQuery('screen recorder');
         expect(names().includes(nm('recorder'))).toBe(true);
         typeQuery('mùsïc');   // accents and case do not matter
-        expect(names()).toEqual([nm('music')]);
+        expect(names()[0]).toBe(nm('music'));
         closeIfOpen();
       });
 

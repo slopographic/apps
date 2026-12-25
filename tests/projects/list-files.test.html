@@ -141,7 +141,7 @@
       answer = true;
       await P().app.open(first);
       expect(P().taskPanel.isOpen()).toBe(false);
-      expect(P().state.project.id).toBe(first);
+      await waitFor(() => P().state.project.id === first);   // another reload started meanwhile can finish after open() returns
       const kept = (await W.SlopData.store.get('projectTasks', brief.id)).value;
       expect([kept.projectId, kept.title]).toEqual([second, 'Write the brief']);
       W.SlopUI.confirm = real;
