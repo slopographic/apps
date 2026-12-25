@@ -13,9 +13,10 @@ import { EMPTY, tokenValues, withBlock } from '../fonts/css.mjs';
 import { specProblems } from '../fonts/spec-rules.mjs';
 
 /** Where a family lands in a build, and the source files a renamed build never copies (this site's family, the font
- * specs, the typeface page when the profile has no family). */
+ * specs, the typeface page and its own test pages when the profile has no family). */
 export const DEST = 'shared/fonts/brand';
 export const PAGE = 'typeface/';
+export const PAGE_TESTS = /^tests\/(typeface\/|i18n\/typeface-)/;
 export const BRAND_FILES = /^(shared\/fonts\/brand|tools\/fonts\/specs)\//;
 
 export const hasFont = (p) => !!(p.font && typeof p.font === 'object');
@@ -73,9 +74,9 @@ export function fontMarkers(m) {
   });
 }
 
-/** True for a source file a renamed build of p leaves out: this site's family and specs always, the typeface page when p
- * has no family. */
-export const fontExcluded = (file, p) => BRAND_FILES.test(file) || (!hasFont(p) && file.startsWith(PAGE));
+/** True for a source file a renamed build of p leaves out: this site's family and specs always, the typeface page and
+ * its tests when p has no family. */
+export const fontExcluded = (file, p) => BRAND_FILES.test(file) || (!hasFont(p) && (file.startsWith(PAGE) || PAGE_TESTS.test(file)));
 
 /** Writes p's family into a build (out: the build folder; dir: the profile's built folder or null): its files in
  * shared/fonts/brand/ (an empty faces.json without one) and its @font-face rules in shared/fonts/fonts.css. */
