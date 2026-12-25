@@ -95,7 +95,7 @@
       expect(G.menus.photoItems(sea.id).some((x) => x && x.label === 'Remove tag')).toBe(false);
       G.state.setQuery({ tag: '' });
     });
-
+    it('right-click on an album opens album actions', async () => {
       await boot();
       const a = await G.library.createAlbum('Menu album');
       G.sidebar.renderFacets();
