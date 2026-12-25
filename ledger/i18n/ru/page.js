@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'ledger.cmd.bank': 'Перейти к банку',
   'ledger.cmd.fin': 'Перейти к отчётности (прибыль и убытки, баланс)',
   'ledger.cmd.bank_import': 'Банк: импорт выписки…',
+  'ledger.page.j_search': 'Поиск по описанию, источнику или счёту',
+  'ledger.page.all_dates': 'Все даты',
+  'ledger.page.j_none': 'Ни одна проводка не подходит под поиск и период.',
 });

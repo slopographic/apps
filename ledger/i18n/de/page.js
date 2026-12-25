@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ledger.cmd.bank': 'Zur Bank wechseln',
   'ledger.cmd.fin': 'Zu Auswertungen wechseln (GuV, Bilanz)',
   'ledger.cmd.bank_import': 'Bank: Kontoauszug importieren…',
+  'ledger.page.j_search': 'Buchungstext, Beleg oder Konto suchen',
+  'ledger.page.all_dates': 'Alle Daten',
+  'ledger.page.j_none': 'Kein Eintrag passt zur Suche und zum Zeitraum.',
 });

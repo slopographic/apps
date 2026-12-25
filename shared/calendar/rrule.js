@@ -59,6 +59,7 @@
   function occurrences(ev, fromMs, toMs, viewerTz) {
     const out = [];
     const freq = FREQS.includes(ev.freq) ? ev.freq : null;
+    const skip = new Set(freq && Array.isArray(ev.exdates) ? ev.exdates : []);   // days taken out of the repeat
     if (ev.allDay) {
       const base = ev.startDay, span = T.dayDiff(ev.startDay, ev.endDay || ev.startDay);
       const fromDay = T.parts(fromMs, viewerTz).day, toDay = T.parts(toMs - 1, viewerTz).day;
@@ -68,7 +69,7 @@
         if (d === null && freq) continue;
         if (!d || (ev.until && d > ev.until) || d > toDay) break;
         const endDay = T.addDays(d, span);
-        if (endDay >= fromDay) out.push({ allDay: true, startDay: d, endDay, seq: i, key: `${ev.id}:${d}` });
+        if (endDay >= fromDay && !skip.has(d)) out.push({ allDay: true, startDay: d, endDay, seq: i, key: `${ev.id}:${d}` });
         if (!freq) break;
       }
       return out;
@@ -84,7 +85,7 @@
       const dp = T.parseDay(d);
       const start = T.wallToUtc(dp.y, dp.mo, dp.d, p.h, p.mi, ev.tz, p.s);
       if (start >= toMs) break;
-      if (start + dur > fromMs) out.push({ allDay: false, start, end: start + dur, startDay: d, seq: i, key: `${ev.id}:${start}` });
+      if (start + dur > fromMs && !skip.has(d)) out.push({ allDay: false, start, end: start + dur, startDay: d, seq: i, key: `${ev.id}:${start}` });
       if (!freq) break;
     }
     return out;

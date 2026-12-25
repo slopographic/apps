@@ -1,6 +1,6 @@
 /* Slop 3D commands: every menu item, toolbar button and shortcut is a SlopCmd command with the id 3d.<group>.<name>.
  * Shortcuts: F frame, 1-4 views, W wireframe, G grid, H hide, Delete, Mod+D duplicate, Mod+G group, arrows nudge
- * (Shift+Up/Down for Y). Nudging is off while the outliner has focus, so its arrow keys move the tree.
+ * (Shift+Up/Down for Y). Nudging is off while the outliner has focus, so its arrow keys move the tree (Delete still works there).
  * Sets window.Slop3D.commands: register(ui) → the command list. */
 (function () {
   'use strict';
@@ -41,7 +41,7 @@
       C('3d.edit.undo', t('ui.undo'), 'Edit', ['Mod+Z'], () => A.undo()),
       C('3d.edit.redo', t('ui.redo'), 'Edit', ['Mod+Shift+Z', 'Mod+Y'], () => A.redo()),
       C('3d.edit.duplicate', t('3d.cmd.duplicate'), 'Edit', ['Mod+D'], () => A.duplicate(), { when: solid }),
-      C('3d.edit.delete', t('3d.cmd.delete'), 'Edit', ['Delete', 'Backspace'], () => A.remove(), { when: () => nudgeOk() && solid() }),
+      C('3d.edit.delete', t('3d.cmd.delete'), 'Edit', ['Delete', 'Backspace'], () => A.remove(), { when: solid }),   // in the outliner too
       C('3d.edit.group', t('3d.cmd.group'), 'Edit', ['Mod+G'], () => A.group(), { when: solid }),
       C('3d.edit.ungroup', t('3d.cmd.ungroup'), 'Edit', ['Mod+Shift+G'], () => A.ungroup(), { when: solid }),
       C('3d.edit.selectall', t('3d.cmd.select_all'), 'Edit', ['Mod+A'], () => selectAll(), { when: solid }),

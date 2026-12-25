@@ -96,6 +96,24 @@
       expect(KEY.test(visible(doc))).toBe(false);
     });
 
+    it('a file that cannot be opened is explained in Swedish, and so is the crop hint on the canvas', async () => {
+      const f = await open('sv');
+      const win = f.contentWindow;
+      // A large-document .psb and a planar TIFF (three IFD entries: width 1, height 1, PlanarConfiguration 2).
+      const psb = new Uint8Array(32); psb.set([0x38, 0x42, 0x50, 0x53, 0, 2]);
+      const tif = new DataView(new ArrayBuffer(64)); tif.setUint16(0, 0x4949); tif.setUint16(2, 42, true); tif.setUint32(4, 8, true); tif.setUint16(8, 3, true);
+      [[256, 1], [257, 1], [284, 2]].forEach(([tag, v], i) => { const e = 10 + i * 12; tif.setUint16(e, tag, true); tif.setUint16(e + 2, 3, true); tif.setUint32(e + 4, 1, true); tif.setUint16(e + 8, v, true); });
+      const failed = await win.handleFiles([new win.File([psb], 'big.psb'), new win.File([tif.buffer], 'planes.tif')]);
+      expect(failed.length).toBe(2);
+      expect(failed[0]).toContain('Stora .psb-dokument stöds inte');
+      expect(failed[1]).toContain('TIFF-filer med separata färgplan stöds inte');
+      expect(failed.join(' ')).not.toContain('not supported');
+      const said = [], fill = win.CanvasRenderingContext2D.prototype.fillText;
+      win.CanvasRenderingContext2D.prototype.fillText = function (s, ...a) { said.push(String(s)); return fill.call(this, s, ...a); };
+      try { win.selectTool('crop'); win.draw(); } finally { win.CanvasRenderingContext2D.prototype.fillText = fill; }
+      expect(said.some((s) => s.includes('Enter för att beskära'))).toBe(true);
+    }, { timeout: 40000 });
+
     it('at 390 px the top bar fits in Swedish, with no sideways scroll', async () => {
       const f = await open('sv', 390);
       const doc = f.contentDocument;

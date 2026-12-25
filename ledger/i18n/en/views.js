@@ -189,4 +189,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ledger.sie.y_two': 'it has fewer than two lines with an amount',
   'ledger.sie.y_no_code': 'one of its accounts has no free code here',
   'ledger.sie.y_v_off': 'it does not balance (off by {n})',
+  'ledger.j.count_of': '{n} of {total} entries',
+  'ledger.j.more': 'Show {n} more',
+  'ledger.sie.posting': 'Posting entries: {i} of {n}…',
 });

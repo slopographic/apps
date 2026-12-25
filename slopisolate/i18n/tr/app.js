@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'cutout.app.no_image': "Resim yok",
   'cutout.app.local_only': "Yalnızca yerel",
   'cutout.app.choose_images': "Resim seçin",
+  'cutout.app.choose_files': 'Resim veya video seçin',
   'cutout.app.try_sample': "Örnek deneyin",
   'cutout.app.download_fmt': "{fmt} indir",
   'cutout.app.export_n_zip': "{n} resmi dışa aktar (ZIP)",

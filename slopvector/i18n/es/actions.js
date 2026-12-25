@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'vector.act.help_shortcuts': 'Atajos de teclado',
   'vector.act.help_about': 'Acerca de SlopVector',
   'vector.act.help_commands': 'Buscar comandos…',
+  'vector.act.type_on_path': 'Poner en trazado',
+  'vector.act.type_release_path': 'Quitar del trazado',
+  'vector.act.type_path_start': 'Empezar en el trazado…',
+  'vector.act.object_trace': 'Trazado de imagen…',
 });

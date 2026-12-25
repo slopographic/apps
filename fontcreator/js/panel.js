@@ -38,21 +38,11 @@
     const from = el('div', { class: 'fc-btns' },
       button('fc-from-svg', 'fontcreator.panel.from_svg', () => g.FC.svgUi.open()),
       button('fc-from-picture', 'fontcreator.panel.from_picture', () => g.FC.traceUi.pick()),
-      button('fc-copy-from', 'fontcreator.panel.copy_from', async () => {
-        const k = await g.SlopUI.prompt(t('fontcreator.panel.copy_from_title'), t('fontcreator.panel.copy_from_msg'), '');
-        if (k) g.SlopUI.toast(t('fontcreator.panel.copied', { name: g.FC.ops.copyFrom(k.trim()) }));
-      }),
-      button('fc-add-from', 'fontcreator.panel.add_from', async () => {
-        const k = await g.SlopUI.prompt(t('fontcreator.panel.add_from_title'), t('fontcreator.panel.add_from_msg'), '');
-        if (k) g.SlopUI.toast(t('fontcreator.panel.added', { name: g.FC.ops.copyFrom(k.trim(), { add: true }) }));
-      }),
+      // over the glyphs picked in the grid (js/grid-pick.js), or the one being drawn
+      button('fc-copy-from', 'fontcreator.panel.copy_from', () => g.FC.pick.askCopyFrom(g.FC.pick.targets(), false)),
+      button('fc-add-from', 'fontcreator.panel.add_from', () => g.FC.pick.askCopyFrom(g.FC.pick.targets(), true)),
       button('fc-merge', 'fontcreator.cmd.merge', () => g.FC.ops.merge()),
-      button('fc-delete-glyph', 'fontcreator.panel.delete_glyph', async () => {
-        const v = S().view();
-        if (v.virtual) throw new Error(t('fontcreator.panel.not_in_font'));
-        if (!(await g.SlopUI.confirm(t('fontcreator.panel.delete_title'), t('fontcreator.panel.delete_msg', { name: v.name }), t('ui.delete'), { danger: true }))) return;
-        S().edit(t('fontcreator.panel.undo_delete', { name: v.name }), 'project', (p) => F().model.remove(p, v.id));
-      }));
+      button('fc-delete-glyph', 'fontcreator.panel.delete_glyph', () => g.FC.pick.askDelete(g.FC.pick.targets())));
     return { title: t('fontcreator.panel.glyph'), key: 'glyph', settings: [
       el('div', { class: 'fc-trio' }, field('fontcreator.panel.width', adv), field('fontcreator.panel.lsb', lsb), field('fontcreator.panel.rsb', rsb)),
       from, el('div', { class: 'fc-duo' }, field('fontcreator.panel.stroke_width', sw), field('fontcreator.panel.stroke_ends', cap)),

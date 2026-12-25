@@ -66,8 +66,8 @@
     });
   };
   const takeVia = (source, input, data) => SlopIntake.take(input, { to: 'cutout', source, data }).then((s) => s.added.map((a) => a.value && S().get(a.value)).filter(Boolean));
-  /** Open the system file picker (several images at once): the intake's picker. */
-  F.open = () => SlopIntake.pick({ to: 'cutout', accept: 'image/*' });
+  /** Open the system file picker (several images or videos at once): the intake's picker, with the spec's accept. */
+  F.open = () => SlopIntake.pick({ to: 'cutout' });
   /** The built-in sample image (a generated Sloppo goo on a busy background). */
   F.sample = () => SlopIntake.sample(() => CO.sample.make().then((f) => [f]), { to: 'cutout' });
   /** A file from Slop Drive (File ▸ Open from Slop Drive, or one another app sent here). rec: a Slop Hub record. */

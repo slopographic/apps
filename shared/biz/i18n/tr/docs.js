@@ -54,6 +54,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'biz.ln.custom': 'Özel satır (ürünsüz)',
   'biz.ln.new_product': '+ Yeni ürün…',
   'biz.ln.desc': 'Açıklama',
+  'biz.ln.removed': 'Satır kaldırıldı',
   'biz.ln.qty': 'Adet',
   'biz.ln.unit_price': 'Birim fiyat ({currency})',
   'biz.ln.tax': 'KDV %',

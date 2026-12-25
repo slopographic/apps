@@ -18,9 +18,9 @@ const pick = (id, v) => { const e = $(id); if (e.type === 'checkbox') e.checked 
 const files = async (list) => { const out = []; for (const q of list || []) { const r = await window.SlopCmdSources.driveFile(q); out.push(new File([r.blob], r.name, { type: r.type || r.blob.type || '' })); } return out; };
 
 async function addImages(a) {
-  const pics = (await files(a.files)).filter((f) => /^image\//.test(f.type) || /\.(png|jpe?g|gif|webp|svg|bmp|avif)$/i.test(f.name));
-  if (!pics.length) throw new Error('Give pictures from Slop Drive (the HTML names them by file name)');
-  A.attachImages(pics);
+  const pics = (await files(a.files)).filter((f) => /^image\/|^text\/css$/.test(f.type) || /\.(png|jpe?g|gif|webp|svg|bmp|avif|css)$/i.test(f.name));
+  if (!pics.length) throw new Error('Give pictures or .css files from Slop Drive (the HTML names them by file name)');
+  await A.attachImages(pics);
   return `Attached ${pics.map((f) => f.name).join(', ')}.`;
 }
 async function newDocument(a) {

@@ -18,7 +18,7 @@
   .sf-root #eModes { display: none; }
   .ws-panel.ssh-panel { padding: 0 14px; }
   .ws-panel.ssh-panel .card, .ws-panel.ssh-panel .totals { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: 0 0 12px; margin: 0 0 12px; }
-  .ws-panel.ssh-panel > .ssh-x + * { margin-top: 46px; }   /* under the sheet's × */
+  .ws-panel.ssh-panel > .ssh-x + :not(.ssh-grip), .ws-panel.ssh-panel > .ssh-x + .ssh-grip + * { margin-top: 46px; }   /* under the sheet's × (and a bottom sheet's grip) */
 }
 
 @media (min-width: 721px) {

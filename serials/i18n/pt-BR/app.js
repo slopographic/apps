@@ -51,4 +51,10 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'serials.app.cleared': 'Limpo.',
   'serials.app.a_photo': 'uma foto',
   'serials.app.notice': 'Cada foto é lida aqui, neste dispositivo, com o mesmo leitor de texto da página OCR. Os números de série são encontrados com um padrão que você pode alterar.',
+  'serials.app.remove_photo': 'Remover {name}',
+  'serials.app.removed': '{name} removida.',
+  'serials.app.clear_q': 'Limpar todas as fotos?',
+  'serials.app.clear_body': '{n} fotos foram lidas ou corrigidas à mão. Limpar remove todas, com os números de série.',
+  'serials.app.clear_body#one': '{n} foto foi lida ou corrigida à mão. Limpar a remove, com os números de série.',
+  'serials.app.clear_ok': 'Limpar tudo',
 });

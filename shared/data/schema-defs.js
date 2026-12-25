@@ -159,11 +159,12 @@
     // Bank statement lines imported into Slop Ledger to reconcile: each one is matched to the journal entry that moved the
     // same account by the same amount, recorded as a payment or an expense, or set aside. key is unique per line of a
     // statement (date, amount, text and its place among identical lines), so importing a statement twice adds nothing.
+    // rejected: the journal entries the person unmatched from this line, never matched to it again.
     bankLines: { key: 'id', unique: ['key'],
       indexes: [{ name: 'key', key: 'key', unique: true }, { name: 'status', key: 'status' }, { name: 'date', key: 'date' }], fields: {
       id: F.id({ req: true }), key: F.str({ req: true, max: 400 }), account: F.str({ req: true, max: 4, pattern: /^\d{4}$/ }), date: F.date({ req: true }),
       description: F.str({ max: 300 }), amount: F.int({ req: true, min: -1e12, max: 1e12 }), currency: F.cur({}),
-      status: F.en(ENUM.bankLineStatus, { def: 'open' }), journalId: F.id({}), source: F.str({ max: 200 }), importedAt: F.ts({}) } },
+      status: F.en(ENUM.bankLineStatus, { def: 'open' }), journalId: F.id({}), rejected: { t: 'strings', max: 50, itemMax: 80 }, source: F.str({ max: 200 }), importedAt: F.ts({}) } },
     accounts: { key: 'code', noRemove: 'ui.data.rm.accounts', indexes: [{ name: 'type', key: 'type' }], fields: {
       code: F.str({ req: true, max: 4, pattern: /^\d{4}$/ }), name: F.str({ req: true }), type: F.en(ENUM.accountType, { req: true }) } },
     journal: { key: 'id', immutable: true, postingOnly: true, unique: ['source'], check: (r) => [...journalErrors(r.lines), ...fxErrors(r)],
@@ -186,12 +187,13 @@
       id: F.id({ req: true }), prefix: F.str({ max: 20 }), pad: F.int({ min: 1, max: 12, def: 4 }), next: F.int({ req: true, min: 1, max: 1e12 }) } },
     // Calendar events. Timed events keep epoch ms in start and end; all-day events keep startDay and endDay (inclusive).
     // tz is the zone the event was made in. freq, until and remind (minutes before start) describe repeats and reminders.
+    // exdates are the days (YYYY-MM-DD, in tz) taken out of a repeating event (an .ics EXDATE, or a day moved on its own).
     events: { key: 'id', check: eventCheck, indexes: [{ name: 'customerId', key: 'customerId' }, { name: 'start', key: 'start' }], fields: {
       id: F.id({ req: true }), title: F.str({ req: true, max: 200 }), allDay: F.bool({ def: false }),
       startDay: F.date({}), endDay: F.date({}), start: F.ts({}), end: F.ts({}), tz: F.str({ req: true, max: 64 }),
       location: F.str({ max: 200 }), notes: F.text({}), color: F.en(ENUM.tagColor, { def: 'blue' }), kind: F.en(ENUM.eventKind, { def: 'event' }),
-      freq: F.en(ENUM.repeatFreq, { def: 'none' }), until: F.date({}), remind: F.int({ min: 0, max: 525600 }),
-      customerId: F.id({}), uid: F.str({ max: 120 }) } },
+      freq: F.en(ENUM.repeatFreq, { def: 'none' }), until: F.date({}), exdates: { t: 'strings', max: 1000, itemMax: 10 },
+      remind: F.int({ min: 0, max: 525600 }), customerId: F.id({}), uid: F.str({ max: 120 }) } },
     // To-do tasks. due (YYYY-MM-DD) and dueTime (HH:MM, in tz) are the due moment. parentId makes a subtask.
     tasks: { key: 'id', check: taskCheck, indexes: [{ name: 'list', key: 'list' }, { name: 'customerId', key: 'customerId' }, { name: 'parentId', key: 'parentId' }], fields: {
       id: F.id({ req: true }), title: F.str({ req: true, max: 200 }), notes: F.text({}), due: F.date({}),

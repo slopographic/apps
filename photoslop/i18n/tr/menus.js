@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'photoslop.menu.undo_load_selection': "Seçimi yükle",
   'photoslop.menu.solid_color_dots': 'Düz renk…',
   'photoslop.menu.outline_dots': 'Kontur…',
+  'photoslop.menu.skew': 'Eğ',
+  'photoslop.menu.perspective': 'Perspektif',
+  'photoslop.menu.new_adjustment_layer': 'Yeni Ayarlama Katmanı',
 });

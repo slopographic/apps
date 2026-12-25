@@ -98,6 +98,7 @@
       }, { hidden: true }),
       cmd('view.grid', t('pdf.cmd.view_grid'), G.view, [], function () { A.showGrid(); }, has, { checked: function () { return A.mode !== 'page'; } }),
       cmd('view.page', t('pdf.cmd.view_page'), G.view, ['Enter'], function () { A.ensurePage(); }, function () { var a = document.activeElement; return grid() && idle() && !(a && a.closest && a.closest('.thumb, button, a')); }, { checked: function () { return A.mode === 'page'; } }),
+      cmd('annot.link', t('pdf.cmd.annot_link'), G.annot, [], function () { var a = Ed.getSelected(); if (a && a.type === 'link') Ed.editLink(); else Ed._.selAct.link(); }, function () { var a = Ed.getSelected(); return pg() && (!!(a && a.type === 'link') || !!(Ed._.sel && Ed._.sel.snap)); }, { keywords: ['link', 'url', 'hyperlink', 'web', 'address', 'mailto'] }),
       cmd('annot.editText', t('pdf.cmd.annot_edit_text'), G.annot, ['Enter'], function () { Ed.editSelectedText(); }, function () { var a = Ed.getSelected(); return pg() && idle() && !!a && a.type === 'text'; }),
       cmd('view.next', t('pdf.cmd.view_next'), G.view, ['PageDown', 'ArrowRight'], function () { A.gotoPage(1); }, function () { return pg() && idle() && !sel() && !objSel(); }),
       cmd('view.prev', t('pdf.cmd.view_prev'), G.view, ['PageUp', 'ArrowLeft'], function () { A.gotoPage(-1); }, function () { return pg() && idle() && !sel() && !objSel(); }),

@@ -189,4 +189,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ledger.sie.y_two': 'il compte moins de deux lignes avec un montant',
   'ledger.sie.y_no_code': 'l’un de ses comptes n’a pas de code libre ici',
   'ledger.sie.y_v_off': 'il ne s’équilibre pas (écart de {n})',
+  'ledger.j.count_of': '{n} sur {total} écritures',
+  'ledger.j.more': 'Afficher {n} de plus',
+  'ledger.sie.posting': 'Comptabilisation des écritures : {i} sur {n}…',
 });

@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'photoslop.tool.transparent_here': '여기는 투명합니다: 색은 바뀌지 않습니다',
   'photoslop.tool.step_edit_shape': '도형 편집',
   'photoslop.tool.rasterized_fill': '채우기 레이어를 래스터화했습니다',
+  'photoslop.tool.crop_hint': '{w} × {h} px · Enter로 자르기',
+  'photoslop.tool.tf_mode': '모드',
+  'photoslop.tool.tf_free': '자유',
+  'photoslop.tool.tf_skew': '기울이기',
+  'photoslop.tool.tf_distort': '왜곡',
+  'photoslop.tool.tf_perspective': '원근',
 });

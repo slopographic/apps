@@ -76,11 +76,26 @@ export function createRun(ctx, panelEl, { frame = null, drop: dropOpts = {}, onR
     return writeZip(await Promise.all(list.map(async (o) => ({ path: o.name, data: new Uint8Array(await o.blob.arrayBuffer()) }))));
   }
   const zipName = () => `${(S.doc.name || 'workflow').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'workflow'}.zip`;
+  let saving = false;   // Save all to Slop Drive is running: its button is off, so a second click cannot save twice
+  /** Saves every result to Slop Drive, saying how far it is; a failure (a full disk) says how many were saved and why. */
   async function saveAll() {
     const H = g.SlopHub;
-    if (!H) return;
-    for (const o of results()) await H.put(o.blob, { name: o.name, from: 'workflows', app: 'workflows' });
-    toast(tr('workflows.run.saved_drive', ['Saved {n} files to Slop Drive', 'Saved {n} file to Slop Drive'], { n: results().length }));
+    if (!H || saving) return false;
+    const list = results();
+    let saved = 0;
+    saving = true; render();
+    try {
+      for (const o of list) {
+        toast(tr('workflows.run.saving_drive', 'Saving {i} of {n} to Slop Drive…', { i: String(saved + 1), n: String(list.length) }));
+        await H.put(o.blob, { name: o.name, from: 'workflows', app: 'workflows' });
+        saved++;
+      }
+    } catch (e) {
+      toast(tr('workflows.run.drive_failed', 'Saved {saved} of {n} files to Slop Drive, then it stopped: {why}', { saved: String(saved), n: String(list.length), why: (e && e.message) || (e && e.name) || String(e) }));
+      return false;
+    } finally { saving = false; render(); }
+    toast(tr('workflows.run.saved_drive', ['Saved {n} files to Slop Drive', 'Saved {n} file to Slop Drive'], { n: list.length }));
+    return true;
   }
 
   function render() {
@@ -105,7 +120,7 @@ export function createRun(ctx, panelEl, { frame = null, drop: dropOpts = {}, onR
       })) });
       if (list.length) sections.push({ title: tr('workflows.run.all', 'All results'), key: 'all', actions: [
         { label: tr('workflows.run.zip', 'Download all (ZIP)'), id: `${ns}-zip`, primary: true, run: async () => saveBlob(await resultsZip(), zipName()) },
-        g.SlopHub ? { label: tr('workflows.run.save_drive', 'Save all to Slop Drive'), id: `${ns}-drive`, run: saveAll } : null] });
+        g.SlopHub ? { label: tr('workflows.run.save_drive', 'Save all to Slop Drive'), id: `${ns}-drive`, run: saveAll, disabled: saving } : null] });
     }
     panel.render(sections);
     drawGrid();
@@ -175,5 +190,5 @@ export function createRun(ctx, panelEl, { frame = null, drop: dropOpts = {}, onR
   const destroy = () => { offSpec(); if (drop && drop.destroy) drop.destroy(); };
   on('files', render);
   on('doc', render);
-  return { render, run, stop, addFiles: take, clearFiles, results, resultsZip, drop, intakeId, destroy };
+  return { render, run, stop, addFiles: take, clearFiles, results, resultsZip, saveAll, drop, intakeId, destroy };
 }

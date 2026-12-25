@@ -200,7 +200,7 @@
       const bmp = await createImageBitmap(png); expect([bmp.width, bmp.height]).toEqual([2400, 1600]);
     });
     it('sends the artwork through Slop Drive and opens the target app', async () => {
-      let opened = null; const realOpen = W.open; W.open = (u) => { opened = u; return {}; };
+      let opened = null; const realOpen = W.open; W.open = (u) => { if (u) opened = u; return { close() {}, location: { set href(v) { opened = v; } } }; };   // a blank tab, then the app
       try { await HUB.sendItems().find((i) => i.label === 'Send PNG to PhotoSlop').act(); } finally { W.open = realOpen; }
       expect(opened).toMatch(/\/photoslop\/\?drive=/);
       const rec = await W.SlopHub.get(new URL(opened).searchParams.get('drive'));

@@ -1,6 +1,7 @@
 // Slop To-do boot: opens the shared store, draws the views (Today, Upcoming, All and each list) from the task rules, and
 // redraws when the store changes, including changes from the Calendar. A link from the Calendar (?task=id) opens that
-// task. Exposes window.SlopTodo.app.
+// task. Ticks, moves and deletes go through actions.js (Undo in the toast and Ctrl+Z); select.js picks several rows and
+// holds the row menu. Exposes window.SlopTodo.app.
 (function (g) {
   'use strict';
   const S = g.SlopData, T = g.SlopTime, TK = g.SlopTasks, TS = g.SlopTaskStore, UI = g.SlopUI, el = UI.el;
@@ -38,7 +39,8 @@
     $('tTitle').textContent = titleOf();
     const visible = TK.forView(all, viewArg(), today, { showDone: state.showDone, text: state.text });
     NS.list.render($('tList'), visible, all, { view: viewArg(), today, locale: loc(), customers, showDone: state.showDone,
-      toggle, edit });
+      toggle, edit, select: NS.select });
+    NS.select.sync(all);
     $('tDone').checked = state.showDone;
     $('tSearch').value = state.text;
     $('tNote').textContent = tr('todo.app.note', { n: visible.length });
@@ -52,7 +54,8 @@
     if (a.closest('#tSide')) return a.dataset.view ? { view: a.dataset.view } : null;
     const rowEl = a.closest('#tList .t-row');
     if (!rowEl) return null;
-    return { id: rowEl.dataset.id, part: a.classList.contains('t-check') ? '.t-check' : '.t-main', index: [...$('tList').querySelectorAll('.t-row')].indexOf(rowEl) };
+    const part = ['t-pick', 't-check'].find((c) => a.classList.contains(c));
+    return { id: rowEl.dataset.id, part: part ? '.' + part : '.t-main', index: [...$('tList').querySelectorAll('.t-row')].indexOf(rowEl) };
   }
 
   /** Focuses the same control after a redraw; a task that left the view hands the focus to the row now in its place. */
@@ -79,10 +82,8 @@
     render();
   }
 
-  async function toggle(t) {
-    const r = t.done ? await TS.reopen(t.id) : await TS.complete(t.id);
-    if (!r.ok) UI.toast(r.message || tr('todo.toast.update_failed'));
-  }
+  /** The row's checkbox: completes or reopens the task, with Undo in the toast (actions.js). */
+  function toggle(t) { return NS.actions.toggle([t]); }
 
   function edit(t) { NS.editor.open({ task: t, onDone: () => render() }); }
 
@@ -119,6 +120,8 @@
     $('tNew').addEventListener('click', () => NS.editor.open({ list: state.view.startsWith('list:') ? state.view.slice(5) : 'Inbox', due: state.view === 'today' ? T.todayIn(state.zone) : undefined, onDone: () => render() }));   // i18n-ignore: the stored name of the default list
     $('tDone').addEventListener('change', (e) => { state.showDone = e.target.checked; render(); });
     $('tSearch').addEventListener('input', (e) => { state.text = e.target.value; render(); });
+    NS.select.mount();
+    g.SlopUndo.keys(NS.actions.history, () => NS.actions.undo());   // Ctrl+Z (Cmd+Z), unless a text field or a dialog has the focus
     $('tConfig').addEventListener('click', (e) => {
       const items = g.SlopConfigDialog ? g.SlopConfigDialog.menuItems({ app: 'todo' }) : [];
       const r = e.currentTarget.getBoundingClientRect();

@@ -110,4 +110,12 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'nodes.err.already': 'Redan ihopkopplade',
   'nodes.err.loop': 'Tråden skulle skapa en slinga',
   'nodes.err.no_wire': 'Tråden finns inte',
+  'nodes.st.copied_n': 'Kopierade {n} noder. Högerklicka på arbetsytan för att klistra in.',
+  'nodes.st.duplicated_n': 'Duplicerade {n} noder.',
+  'nodes.st.deleted_n': 'Tog bort {n} noder.',
+  'nodes.st.selected_n': '{n} noder markerade.',
+  'nodes.st.selected_n#one': '{n} nod markerad.',
+  'nodes.dlg.delete_n': 'Ta bort {n} noder',
+  'nodes.dlg.delete_n_body': 'Ta bort de här noderna och deras trådar? Ångra tar tillbaka dem.',
+  'nodes.dlg.keys_select': 'Skift+klick eller Ctrl+klick lägger till en nod i markeringen eller tar bort den · Skift+dra på arbetsytan markerar noderna i en ruta · Ctrl+A markera alla. Att dra, kopiera, duplicera och ta bort gäller alla markerade noder.',
 });

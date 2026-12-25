@@ -29,8 +29,8 @@
   function fieldRow(f, fld) {
     function now() { var vals = E.state.forms[f.id] || {}; return Object.prototype.hasOwnProperty.call(vals, fld.name) ? vals[fld.name] : fld.value; }
     var v = now();
-    function set(val) { E.commit(t('pdf.tool.forms.undo_fill', { name: fld.name }), function (st) { st.forms[f.id] = Object.assign({}, st.forms[f.id] || {}); st.forms[f.id][fld.name] = val; }, 'form:' + f.id + ':' + fld.name); }
-    var ctrl, label = fld.name.split('.').pop();
+    function set(val) { E.setFormValue(f, fld, val); }
+    var ctrl, label = fld.label || fld.name.split('.').pop(); // its tooltip (/TU) when it has one (io/forms.js)
     if (fld.type === 'checkbox') ctrl = check(label, !!v, set);
     else if (fld.type === 'radiobutton') ctrl = row(label, select([['', '—']].concat(fld.options.map(function (o) { return [o, o]; })), v || '', set));
     else if (fld.type === 'combobox' || fld.type === 'listbox') ctrl = row(label, select([['', '—']].concat(fld.options.map(function (o) { return [o[0], o[1] || o[0]]; })), v || '', set));
@@ -41,7 +41,9 @@
       inp.addEventListener('input', function () { set(inp.value); });
       ctrl = row(label, inp);
     }
-    var wrap = h('div', { class: 'form-field' + (fld.readOnly ? ' ro' : '') }, ctrl, h('span', { class: 'ff-page' }, t('pdf.tool.forms.field_page', { page: String((fld.page || 0) + 1) })));
+    var go = h('button', { type: 'button', class: 'ff-page', title: t('pdf.tool.forms.show_on_page'), 'aria-label': t('pdf.tool.forms.show_on_page_one', { name: label }), onclick: function () { SP.app.showField(f, fld); } },
+      t('pdf.tool.forms.field_page', { page: String((fld.page || 0) + 1) }));
+    var wrap = h('div', { class: 'form-field' + (fld.readOnly ? ' ro' : '') }, ctrl, SP.app.showField ? go : h('span', { class: 'ff-page' }, go.textContent));
     wrap.title = fld.name;
     // undo, redo or a History step: the control shows the answer now (the one being typed in keeps its text)
     var el = wrap.querySelector('input, select, textarea');

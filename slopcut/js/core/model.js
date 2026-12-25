@@ -5,6 +5,7 @@
    Clip    { id, track, kind: 'video'|'audio'|'image'|'title'|'color'|'effect'|'graphic', media, start, dur, in, speed, link, anim, fx, gfx, … }
    gfx: { id, color, size, anim, value } for graphics (shared/graphics); text.out: how a title leaves ('same' when missing).
    anim: keyframes { x|y|scale|rot|opacity: [{ t, value, ease }] } (see core/anim.js); fx: random effect settings (core/fx-random.js).
+   key: the green screen { color, threshold, softness, spill } (core/chroma.js), null when off.
    Times are seconds on the timeline (start, dur) or in the source (in). Video tracks draw V1 first (bottom). */
 (function () {
   'use strict';
@@ -16,7 +17,7 @@
     x: 0, y: 0, scale: 1, rot: 0, opacity: 1, cropL: 0, cropT: 0, cropR: 0, cropB: 0,
     bright: 0, contrast: 0, sat: 0, temp: 0, fadeIn: 0, fadeOut: 0, trIn: null,
     vol: 1, keys: null, afIn: 0, afOut: 0, color: '#1b1b22', text: null,
-    anim: null, fx: null, mask: null
+    anim: null, fx: null, mask: null, key: null
   };
   /** Random effect layer defaults (kind 'effect'). Reset restores these; a new layer gets a random seed. */
   M.FX_DEFAULT = { seed: 1, every: 1, intensity: 0.6, types: ['grain', 'colour', 'glitch', 'zoom', 'vignette'] };
@@ -48,6 +49,7 @@
     if (c.kind === 'effect' && !c.fx) c.fx = M.fxDefault();
     if (c.kind === 'graphic') c.gfx = Object.assign({}, M.GFX_DEFAULT, c.gfx || {});
     c.mask = SE.mask ? SE.mask.clean(c.mask) : c.mask; // clip mask (core/mask.js), sanitised on load
+    c.key = SE.chroma ? SE.chroma.clean(c.key) : c.key || null; // green screen (core/chroma.js)
     return c;
   };
 

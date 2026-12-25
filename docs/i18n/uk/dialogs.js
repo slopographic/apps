@@ -64,6 +64,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'docs.ol.last': 'Цей розділ уже останній на своєму рівні',
   'docs.ol.lowest': 'Заголовок 3 — найнижчий рівень у структурі',
   'docs.ol.top': 'Заголовок 1 — уже найвищий рівень',
+  'docs.ol.new_section': 'Новий розділ',
   'docs.ol.rename_title': 'Перейменувати розділ',
   'docs.ol.rename_label': 'Заголовок',
   'docs.ol.delete': 'Видалити розділ',

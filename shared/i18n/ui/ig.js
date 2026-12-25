@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('ig', {
   'ui.dlg.reset_form_plain': 'Tọgharịa fọm a? Mgbanwe gị ga-efu.',
   'ui.undo.nothing': 'Ọ dịghị ihe a ga-agbaghaa.',
   'ui.undo.failed': 'Enweghị ike ịgbaghaa nke ahụ.',
+  'ui.undo.nothing_redo': 'Enweghị ihe a ga-emegharị.',
+  'ui.undo.redo_failed': 'Enweghị ike ime ya ọzọ.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Pane',
   'ui.frame.list': 'Ndepụta',
@@ -180,6 +182,8 @@ window.SlopI18n && window.SlopI18n.add('ig', {
   'ui.intake.refused': '{label} (a ga-ajụ {n})',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Emepere na {app}',
+  'ui.outtake.blocked': 'Browser ahụ jigidere tab ọhụrụ ka ọ mechiri. Faịlụ ahụ dị na Slop Drive.',
+  'ui.outtake.open': 'Mepee {app}',
   'ui.outtake.open_in': 'Mepee na {app}',
   'ui.outtake.open_in_dots': 'Mepee na…',
   'ui.outtake.save_drive': 'Chekwaa na Slop Drive…',
@@ -206,6 +210,8 @@ window.SlopI18n && window.SlopI18n.add('ig', {
   'ui.tabs.new_tip': 'Akwụkwọ ọhụrụ (Ctrl+T)',
   'ui.tabs.all': 'Akwụkwọ niile mepere emepe',
   'ui.tabs.close_tip': 'Mechie (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Akwụkwọ ọhụrụ ({key})',
+  'ui.tabs.close_tip_key': 'Mechie ({key})',
   'ui.tabs.orig_name': 'Aha mbụ: {name}',
   'ui.tabs.unsaved': 'mgbanwe a na-echekwabeghị',
   'ui.tabs.doc_name': 'Aha akwụkwọ',

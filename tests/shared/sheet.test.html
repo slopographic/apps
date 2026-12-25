@@ -89,6 +89,42 @@ describe('SlopSheet on a phone', () => {
     expect(w.changes.slice(-1)).toEqual(['false:close']);
     f.remove();
   });
+  it('a finger can swipe it down: the grip and the × take the drag from the browser (touch-action: none), the rest still scrolls', async () => {
+    // A real finger's drag on a pannable top is taken by the browser, which sends pointercancel: the grip is the sheet's own.
+    const f = await app(390), w = f.contentWindow, D = f.contentDocument, panel = D.getElementById('panel');
+    w.sheet.open(); await sleep(30);
+    const grip = panel.querySelector(':scope > .ssh-x + .ssh-grip');
+    expect(!!grip).toBe(true);
+    expect([w.getComputedStyle(grip).touchAction, w.getComputedStyle(panel.querySelector('.ssh-x')).touchAction, w.getComputedStyle(panel.querySelector('p')).touchAction])
+      .toEqual(['none', 'none', 'auto']);
+    const g = grip.getBoundingClientRect();
+    expect([Math.round(g.height), Math.round(g.width), Math.round(g.top - panel.getBoundingClientRect().top)]).toEqual([22, 120, 1]);
+    panel.style.maxHeight = '80px'; panel.append(Object.assign(D.createElement('div'), { style: 'height: 600px' })); panel.scrollTop = 200;
+    expect([panel.scrollTop, Math.round(grip.getBoundingClientRect().top - panel.getBoundingClientRect().top)]).toEqual([200, 1]);   // sticky: there when scrolled
+    const ev = (type, y) => new w.PointerEvent(type, { bubbles: true, pointerId: 9, pointerType: 'touch', clientX: g.left + 50, clientY: y });
+    grip.dispatchEvent(ev('pointerdown', g.top + 10));   // from the grip even though the panel is scrolled
+    w.dispatchEvent(ev('pointermove', g.top + 60));
+    w.dispatchEvent(ev('pointerup', g.top + 120));
+    expect(w.sheet.isOpen()).toBe(false);
+    f.remove();
+  });
+  it('a tap on the grip reaches the button it lies over (the first row of the sheet), and the sheet stays open', async () => {
+    const f = await app(390), w = f.contentWindow, D = f.contentDocument, panel = D.getElementById('panel');
+    const b = Object.assign(D.createElement('button'), { type: 'button', textContent: 'status', style: 'display: block; width: 100%; height: 30px' });
+    let clicks = 0; b.addEventListener('click', () => clicks++);
+    w.sheet.open(); await sleep(30);
+    const grip = panel.querySelector(':scope > .ssh-grip');
+    grip.after(b);   // the sheet's first row, under the × and the grip
+    const g = grip.getBoundingClientRect(), x = g.left + g.width / 2, y = g.top + g.height / 2;
+    expect(D.elementFromPoint(x, y)).toBe(grip);   // the grip covers the middle of the button's top
+    const ev = (type) => new w.PointerEvent(type, { bubbles: true, pointerId: 11, pointerType: 'touch', clientX: x, clientY: y });
+    const click = (el) => el.dispatchEvent(new w.MouseEvent('click', { bubbles: true, cancelable: true, clientX: x, clientY: y }));
+    grip.dispatchEvent(ev('pointerdown')); grip.dispatchEvent(ev('pointerup')); click(grip);   // Chromium: the click is the grip's
+    expect([clicks, w.sheet.isOpen()]).toEqual([1, true]);
+    grip.dispatchEvent(ev('pointerdown')); grip.dispatchEvent(ev('pointerup')); click(b);   // WebKit: the click goes to the button
+    expect(clicks).toBe(2);   // once, not twice
+    f.remove();
+  });
   it('the shared look: without openClass the panel slides up from the bottom and the × stays when the app redraws it', async () => {
     const f = await app(390), w = f.contentWindow, D = f.contentDocument, panel = D.getElementById('panel');
     expect(panel.classList.contains('ssh-panel')).toBe(true);
@@ -170,6 +206,7 @@ describe('SlopSheet: more than one, redraws, menus', () => {
     panel.replaceChildren(D.createElement('p'));
     await sleep(0);
     expect(panel.firstElementChild.classList.contains('ssh-x')).toBe(true);
+    expect(panel.firstElementChild.nextElementSibling.classList.contains('ssh-grip')).toBe(true);
     const menu = D.createElement('div'); menu.className = 'sui-menu'; D.body.append(menu);
     D.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
     expect(w.sheet.isOpen()).toBe(true);

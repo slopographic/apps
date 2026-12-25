@@ -218,4 +218,15 @@ window.SlopI18n && window.SlopI18n.add('es', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'El texto anterior no se puede quitar de esta página; está oculto bajo una cubierta.',
+  'pdf.ed.link_add': 'Añadir enlace',
+  'pdf.ed.link_edit': 'Editar enlace',
+  'pdf.ed.link_edit_dots': 'Editar enlace…',
+  'pdf.ed.link_target': 'Dirección web, correo electrónico o número de página',
+  'pdf.ed.link_ph': 'https://example.com o 3',
+  'pdf.ed.link_no_page': 'No hay una página {n}: el documento tiene {total}.',
+  'pdf.ed.link_refused': 'Solo las direcciones web (http, https) y de correo electrónico pueden ser enlaces.',
+  'pdf.ed.undo_add_link': 'Añadir enlace',
+  'pdf.ed.undo_edit_link': 'Editar enlace',
+  'pdf.ed.sb_link': 'Enlace…',
+  'pdf.ed.an_link': 'enlace',
 });

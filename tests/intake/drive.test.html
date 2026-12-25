@@ -60,7 +60,7 @@
   describe('Slop Drive: one way out', () => {
     it('Open with is SlopOuttake.send with the record id (no copy)', async () => {
       const a = [...DR.S.files.values()].find((f) => f.name === 'a.txt'), n = (await H.list({ trashed: 'any' })).length;
-      const opened = []; W.open = (u) => { opened.push(u); return {}; };
+      const opened = []; W.open = (u) => { if (u) opened.push(u); return { close() {}, location: { set href(v) { opened.push(v); } } }; };   // a blank tab, then the app
       let sent = null; const real = W.SlopOuttake.send;
       W.SlopOuttake.send = (to, o) => { sent = [to, o.id]; return real(to, o); };
       await DR.openWith(a, 'code');

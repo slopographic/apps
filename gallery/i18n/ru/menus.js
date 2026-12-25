@@ -9,6 +9,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
 'gallery.menu.disliked': 'Не нравится',
 'gallery.menu.clear_like': 'Убрать отметку «нравится» или «не нравится»',
 'gallery.menu.add_tag': 'Добавить метку…',
+'gallery.menu.remove_tag': 'Удалить тег',
 'gallery.menu.add_to_album': 'Добавить в альбом',
 'gallery.menu.new_album': 'Новый альбом…',
 'gallery.menu.remove_from_album': 'Убрать из этого альбома',

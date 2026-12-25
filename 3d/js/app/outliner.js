@@ -129,11 +129,19 @@
       if (id !== target) A.reparent(id, parent, at);
     });
 
-    /** Redraws the rows. Cheap for normal scene sizes. */
+    /** Redraws the rows. Cheap for normal scene sizes. Focus in the list stays on the same row or eye button (an edit
+     *  made from the outliner redraws it), or on the row now in its place when that one was deleted. */
     function render() {
+      const a = document.activeElement, had = a && list.contains(a) ? a.closest('.outl-row') : null;
+      const at = had ? [...list.querySelectorAll('.outl-row')].indexOf(had) : -1, eye = had && a.classList.contains('outl-eye');
       const fragment = document.createDocumentFragment();
       for (const entry of M.flatten(s.doc)) fragment.append(row(entry));
       list.replaceChildren(fragment);
+      if (had) {
+        const rows = [...list.querySelectorAll('.outl-row')];
+        const back = rows.find((r) => r.dataset.id === had.dataset.id) || rows[Math.min(at, rows.length - 1)];
+        if (back) (eye && back.dataset.id === had.dataset.id ? back.querySelector('.outl-eye') : back).focus({ preventScroll: true });
+      }
       if (!s.doc.roots.length) {
         const empty = document.createElement('li');
         empty.className = 'outl-empty';

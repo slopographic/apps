@@ -85,6 +85,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'crm.bk.del_body': "Silinenler listesine taşınırlar. Siparişleri ve faturaları korunur.",
   'crm.bk.del_keep': "Teklifleri, siparişleri ve faturaları korunur ve adları görünmeye devam eder. Bu işlem geri alınamaz.",
   'crm.bk.deleted': "Silindi",
+  'crm.bk.del_undo': 'Teklifleri, siparişleri ve faturaları saklanır ve hâlâ adlarını gösterir. Ardından gelen mesajdaki Geri al onları geri getirir.',
+  'crm.bk.restored': '{what} geri yüklendi',
   'crm.bk.stage_aria': "Seçili müşterilerin aşamasını değiştir",
   'crm.bk.stage': "Aşamayı değiştir…",
   'crm.bk.date_aria': "Seçili müşteriler için takip tarihi",

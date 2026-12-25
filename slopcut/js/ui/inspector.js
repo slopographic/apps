@@ -1,5 +1,5 @@
 /* SlopCut: the Inspector. With nothing selected it shows the sequence settings; with a clip it shows
-   timing, transform (position, scale, rotation, opacity, crop), colour, fades, transition, speed,
+   timing, transform (position, scale, rotation, opacity, crop), colour, green screen (insp-key.js), fades, transition, speed,
    text (titles) and audio (volume, fades, keyframes). Builders for clip sections: insp-clip.js; keyframes and the
    random effect layer: insp-anim.js. */
 (function () {
@@ -9,8 +9,19 @@
   const I = SE.inspector = { fields: [] };
   let root, body, shownKey = '';
 
-  /** Setter that applies to the selected clip with this id (and keeps one undo step per drag). */
-  I.clipSet = (id, prop, label, fn) => F.setter(label, id + ':' + prop, (p, v) => { const c = M.clip(p, id); if (c) fn ? fn(c, v, p) : (c[prop] = v); });
+  /** The clips a field of the clip with this id changes: it, and the other selected clips of its sort (pictures with
+   *  pictures, sound with sound). o.same: only those of its own kind; o.one: it alone (text, masks). */
+  const sort = (k) => (k === 'audio' || k === 'effect' ? k : 'picture');
+  I.peers = (id, o = {}) => {
+    const c = M.clip(SE.doc, id);
+    if (!c || o.one) return [id];
+    const ok = (x) => x && x.id !== id && (o.same ? x.kind === c.kind : sort(x.kind) === sort(c.kind));
+    return [id].concat(SE.app.selectedIds().filter((s) => ok(M.clip(SE.doc, s))));
+  };
+  /** Setter that applies to the clip with this id and its selected peers (I.peers), one undo step per drag. */
+  I.clipSet = (id, prop, label, fn, o) => F.setter(label, id + ':' + prop, (p, v) => {
+    for (const cid of I.peers(id, o)) { const c = M.clip(p, cid); if (c) fn ? fn(c, v, p) : (c[prop] = v); }
+  });
   I.clipGet = (id, prop, d = 0) => () => { const c = M.clip(SE.doc, id); return c ? c[prop] : d; };
   const track = (f) => { I.fields.push(f); return f; };
   I.track = track;
@@ -43,7 +54,7 @@
     const id = c.id, p = SE.doc;
     const KC = { video: '--clip-video', audio: '--clip-audio', image: '--clip-image', title: '--clip-title', color: '--clip-color' };
     const n = SE.app.selectedIds().length;
-    body.append(h('div', { class: 'ins-title' }, h('span', { class: 'ins-sw', style: { background: 'var(' + KC[c.kind] + ')' } }), h('b', null, M.label(p, c)), n > 1 ? h('span', { class: 'ins-note' }, '+' + (n - 1) + ' more') : null));
+    body.append(h('div', { class: 'ins-title' }, h('span', { class: 'ins-sw', style: { background: 'var(' + KC[c.kind] + ')' } }), h('b', null, M.label(p, c)), n > 1 ? h('span', { class: 'ins-note' }, U.t('slopedit.insp.n_more', { n: n - 1 })) : null));
     const fps = p.fps;
     body.append(F.section(U.t('slopedit.insp.timing'), 'film',
       track(F.number(U.t('slopedit.insp.start'), I.clipGet(id, 'start'), (v) => SE.change(U.t('slopedit.insp.move_clip'), (d) => SE.edit.move(d, [id], Math.max(0, v) - M.clip(d, id).start, 0)), { step: 1 / fps, unit: 's' })),
@@ -51,12 +62,13 @@
       c.media && c.kind !== 'image' ? track(F.number(U.t('slopedit.insp.source_in'), I.clipGet(id, 'in'), (v) => SE.change(U.t('slopedit.insp.source_in'), (d) => { const cc = M.clip(d, id); cc.in = U.clamp(v, 0, Math.max(0, M.srcLen(d, cc) - cc.dur * cc.speed)); }), { step: 1 / fps, unit: 's' })) : null,
       c.media && c.kind !== 'image' ? track(F.slider(U.t('slopedit.fx.speed'), I.clipGet(id, 'speed', 1), (v) => SE.change(U.t('slopedit.fx.speed'), (d) => SE.edit.setSpeed(d, id, v), { key: 'insp:speed' + id }), { min: 10, max: 400, step: 5, scale: 100, unit: '%', reset: 1 })) : null));
     if (c.kind !== 'audio' && c.kind !== 'effect') I.visualSections(c);
+    if ((c.kind === 'video' || c.kind === 'image') && I.keySection) I.keySection(c);
     if (c.kind !== 'audio' && c.kind !== 'effect') body.append(I.animSection(c));
     if (c.kind === 'video' || c.kind === 'image' || c.kind === 'title' || c.kind === 'color') I.maskSection(c);
     if (c.kind === 'effect') body.append(I.effectSection(c));
     if (c.kind === 'graphic') I.graphicSection(c);
     if (c.kind === 'title') I.textSection(c);
-    if (c.kind === 'color') body.append(F.section(U.t('slopedit.insp.matte'), 'color', track(F.color(U.t('slopedit.gfx.colour'), I.clipGet(id, 'color'), I.clipSet(id, 'color', U.t('slopedit.insp.matte_colour'))))));
+    if (c.kind === 'color') body.append(F.section(U.t('slopedit.insp.matte'), 'color', track(F.color(U.t('slopedit.gfx.colour'), I.clipGet(id, 'color'), I.clipSet(id, 'color', U.t('slopedit.insp.matte_colour'), null, { same: true })))));
     if (c.kind === 'audio') I.audioSection(c);
     body.append(h('div', { class: 'ins-actions' },
       h('button', { type: 'button', class: 'btn sm', onclick: () => SE.cmd.run('edit.split') }, SE.icon('split'), U.t('slopedit.insp.split')), // i18n-ignore: class names
@@ -67,7 +79,7 @@
   I.render = function () {
     if (!root) return;
     const c = SE.app.primary();
-    const key = c ? c.id + ':' + c.kind + ':' + (c.trIn ? 1 : 0) + ':' + SE.app.selectedIds().length + ':' + (c.keys ? c.keys.length : 0) + ':' + (c.mask ? 1 : 0) : 'seq:' + SE.doc.clips.length;
+    const key = c ? c.id + ':' + c.kind + ':' + (c.trIn ? 1 : 0) + ':' + SE.app.selectedIds().length + ':' + (c.keys ? c.keys.length : 0) + ':' + (c.mask ? 1 : 0) + ':' + (c.key ? 1 : 0) : 'seq:' + SE.doc.clips.length;
     if (key === shownKey) { I.fields.forEach((f) => f.sync()); return; }
     shownKey = key;
     I.fields = [];

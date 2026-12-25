@@ -119,4 +119,9 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'pdf.io.cover_made#one': '{n} page est désormais une image : l’ancien texte a été définitivement supprimé.',
   'pdf.io.cover_undo': 'Transformer les pages en images',
   'pdf.io.cover_file_name': 'Pages en images.pdf',
+  'pdf.core.range_empty': 'Saisissez au moins un intervalle de pages, par exemple 1-3, 5, 8-',
+  'pdf.core.range_bad': '« {range} » n’est pas un intervalle de pages',
+  'pdf.core.range_out': '« {range} » est en dehors de 1–{max}',
+  'pdf.io.check_pages': 'La vérification a échoué : {want} pages attendues, {got} trouvées.',
+  'pdf.core.layer_link': 'Lien',
 });

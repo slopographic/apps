@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'sheetview.app.commands_label': 'Comandos (pesquisar todos os comandos)',
   'sheetview.app.menu': 'Menu',
   'sheetview.app.open_files': 'Abrir arquivos',
+  'sheetview.tabs.blank': 'Nova planilha',
   'sheetview.app.sheets': 'Planilhas',
   'sheetview.app.sheet': 'Planilha',
   'sheetview.app.empty_title': 'Abra uma planilha para navegar nela.',

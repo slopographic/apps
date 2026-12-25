@@ -154,4 +154,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'watermark.cmd.apply': "تطبيق على الكل",
   'watermark.cmd.zip': "تنزيل الكل (ZIP)",
   'watermark.cmd.clear': "مسح القائمة",
+  'watermark.undo.change': 'تغيير العلامة المائية',
+  'watermark.undo.group': 'تغيير مجموعة',
+  'watermark.undo.undone': 'تم التراجع: {what}.',
+  'watermark.undo.reset_done': 'عادت العلامة المائية إلى الإعدادات الافتراضية',
 });

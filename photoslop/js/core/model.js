@@ -96,11 +96,14 @@ function commit(label) {
   emit('history'); emit('doc');
 }
 function trimHistory() {
-  const MAX_STATES = 60, MAX_BYTES = 900e6;
+  // iOS Safari stops drawing once all canvases pass a few hundred MB, so the budget is smaller there. The other tabs'
+  // steps count too: they hold canvases the same way, but only this tab's oldest steps go.
+  const MAX_STATES = 60, MAX_BYTES = IS_IOS ? 256e6 : 900e6;
   while (Hist.states.length > MAX_STATES) { Hist.states.shift(); Hist.idx--; }
+  const others = typeof DOCS === 'undefined' ? [] : DOCS.filter((r) => r !== CUR && r.state).flatMap((r) => r.state.states || []);
   for (;;) {
     const seen = new Set(); let bytes = 0;
-    for (const s of Hist.states) for (const L of s.layers) for (const c of [L.canvas, L.mask && L.mask.canvas]) if (c && !seen.has(c)) { seen.add(c); bytes += c.width * c.height * 4; }
+    for (const s of others.concat(Hist.states)) for (const L of s.layers) for (const c of [L.canvas, L.mask && L.mask.canvas]) if (c && !seen.has(c)) { seen.add(c); bytes += c.width * c.height * 4; }
     if (bytes <= MAX_BYTES || Hist.idx < 2) break;
     Hist.states.shift(); Hist.idx--;
   }

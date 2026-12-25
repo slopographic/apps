@@ -9,7 +9,7 @@
   I.visualSections = function (c) {
     const id = c.id, get = (k, d) => I.clipGet(id, k, d), set = (k, l) => I.clipSet(id, k, l), t = I.track;
     body().append(F.section(U.t('slopedit.insp.transform'), 'select',
-      t(F.pair(U.t('slopedit.insp.position'), { label: 'X offset (px)', get: get('x'), set: (v) => set('x', U.t('slopedit.insp.position'))(Math.round(v)) }, { label: 'Y offset (px)', get: get('y'), set: (v) => set('y', U.t('slopedit.insp.position'))(Math.round(v)) })),
+      t(F.pair(U.t('slopedit.insp.position'), { label: U.t('slopedit.insp.x_offset'), get: get('x'), set: (v) => set('x', U.t('slopedit.insp.position'))(Math.round(v)) }, { label: U.t('slopedit.insp.y_offset'), get: get('y'), set: (v) => set('y', U.t('slopedit.insp.position'))(Math.round(v)) })),
       t(F.slider(U.t('slopedit.insp.scale'), get('scale', 1), set('scale', U.t('slopedit.insp.scale')), { step: 1, scale: 100, unit: '%', reset: 1, hardMin: SE.fit.SCALE.min * 100, hardMax: SE.fit.SCALE.max * 100,
         curve: { steps: SE.fit.SCALE.steps, to: SE.fit.toSlider, from: SE.fit.fromSlider } })),
       h('div', { class: 'ins-actions' },
@@ -23,7 +23,7 @@
         t(F.slider(U.t('slopedit.insp.crop_top'), get('cropT'), set('cropT', U.t('slopedit.insp.crop')), { min: 0, max: 50, scale: 100, reset: 0, hardMin: 0, hardMax: 100 })).el,
         t(F.slider(U.t('slopedit.insp.crop_bottom'), get('cropB'), set('cropB', U.t('slopedit.insp.crop')), { min: 0, max: 50, scale: 100, reset: 0, hardMin: 0, hardMax: 100 })).el) : null,
       h('div', { class: 'ins-actions' },
-        h('button', { type: 'button', class: 'btn sm', onclick: () => SE.change(U.t('slopedit.insp.centre'), (p) => { const cc = M.clip(p, id); cc.x = 0; cc.y = 0; }) }, U.t('slopedit.insp.centre')), // i18n-ignore: class names
+        h('button', { type: 'button', class: 'btn sm', onclick: () => SE.change(U.t('slopedit.insp.centre'), (p) => { for (const cc of each(p, id)) { cc.x = 0; cc.y = 0; } }) }, U.t('slopedit.insp.centre')), // i18n-ignore: class names
         h('button', { type: 'button', class: 'btn sm', disabled: !SE.aspect.targetOf(SE.doc, c), title: U.t('slopedit.insp.set_the_visible_box_back'), onclick: () => SE.aspect.restore(id) }, U.t('slopedit.insp.restore_aspect_ratio'))))); // i18n-ignore: class names
     if (c.kind !== 'color') body().append(F.section(U.t('slopedit.gfx.colour'), 'color',
       t(F.slider(U.t('slopedit.insp.brightness'), get('bright'), set('bright', U.t('slopedit.insp.brightness')), { min: -100, max: 100, reset: 0 })),
@@ -31,16 +31,18 @@
       t(F.slider(U.t('slopedit.insp.saturation'), get('sat'), set('sat', U.t('slopedit.insp.saturation')), { min: -100, max: 100, reset: 0 })),
       t(F.slider(U.t('slopedit.insp.temperature'), get('temp'), set('temp', U.t('slopedit.insp.temperature')), { min: -100, max: 100, reset: 0 })),
       h('div', { class: 'ins-actions' }, ...[['Warm', { temp: 35, sat: 10 }], ['Cool', { temp: -35 }], ['Punchy', { contrast: 25, sat: 30 }], ['B&W', { sat: -100, contrast: 15 }], ['Faded', { contrast: -25, bright: 8, sat: -20 }]].map(([en, v], i, all, l = U.w('look', en, en)) =>
-        h('button', { type: 'button', class: 'btn sm', onclick: () => SE.change(U.t('slopedit.insp.colour_look'), (p) => Object.assign(M.clip(p, id), { bright: 0, contrast: 0, sat: 0, temp: 0 }, v)) }, l))))); // i18n-ignore: class names
+        h('button', { type: 'button', class: 'btn sm', onclick: () => SE.change(U.t('slopedit.insp.colour_look'), (p) => { for (const cc of each(p, id)) Object.assign(cc, { bright: 0, contrast: 0, sat: 0, temp: 0 }, v); }) }, l))))); // i18n-ignore: class names
     body().append(F.section(U.t('slopedit.insp.fades_transition'), 'transition',
-      t(F.slider(U.t('slopedit.insp.fade_in'), get('fadeIn'), set('fadeIn', U.t('slopedit.insp.fade_in')), { min: 0, max: Math.min(10, c.dur), step: 0.05, unit: 's', reset: 0, hardMin: 0 })),
-      t(F.slider(U.t('slopedit.insp.fade_out'), get('fadeOut'), set('fadeOut', U.t('slopedit.insp.fade_out')), { min: 0, max: Math.min(10, c.dur), step: 0.05, unit: 's', reset: 0, hardMin: 0 })),
+      t(F.slider(U.t('slopedit.insp.fade_in'), get('fadeIn'), I.clipSet(id, 'fadeIn', U.t('slopedit.insp.fade_in'), (cc, v) => { cc.fadeIn = Math.min(v, cc.dur); }), { min: 0, max: Math.min(10, c.dur), step: 0.05, unit: 's', reset: 0, hardMin: 0 })),
+      t(F.slider(U.t('slopedit.insp.fade_out'), get('fadeOut'), I.clipSet(id, 'fadeOut', U.t('slopedit.insp.fade_out'), (cc, v) => { cc.fadeOut = Math.min(v, cc.dur); }), { min: 0, max: Math.min(10, c.dur), step: 0.05, unit: 's', reset: 0, hardMin: 0 })),
       t(F.select(U.t('slopedit.insp.transition_in'), [['', U.t('slopedit.insp.none')]].concat(U.wl('tr', M.TRANSITIONS)), () => (M.clip(SE.doc, id) && M.clip(SE.doc, id).trIn ? M.clip(SE.doc, id).trIn.type : ''), (v) => SE.change(v ? U.t('slopedit.insp.transition') : U.t('slopedit.cmd.remove_transition'), (p) => SE.edit.setTransition(p, id, v || null, (M.clip(p, id).trIn && M.clip(p, id).trIn.dur) || 1)))),
       c.trIn ? t(F.slider(U.t('slopedit.fx.duration'), () => { const cc = M.clip(SE.doc, id); return cc && cc.trIn ? cc.trIn.dur : 1; }, (v) => SE.change(U.t('slopedit.insp.transition_length'), (p) => { const cc = M.clip(p, id); SE.edit.setTransition(p, id, cc.trIn.type, v); }, { key: 'insp:trdur' + id }), { min: 0.1, max: Math.min(5, c.dur), step: 0.05, unit: 's' })) : null,
       !M.prevAdjacent(SE.doc, c) && c.trIn ? h('p', { class: 'ins-note' }, U.t('slopedit.insp.no_clip_right_before_this')) : null));
   };
+  /** The clip with this id and its selected peers (I.peers), in the draft p. */
+  const each = (p, id) => I.peers(id).map((cid) => M.clip(p, cid)).filter(Boolean);
   function fill(id, mode) {
-    SE.change(mode === 'fill' ? U.t('slopedit.insp.fill_frame') : U.t('slopedit.insp.fit_frame'), (p) => { const c = M.clip(p, id); SE.fit.clip(p, c, c.media && M.media(p, c.media), mode); });
+    SE.change(mode === 'fill' ? U.t('slopedit.insp.fill_frame') : U.t('slopedit.insp.fit_frame'), (p) => { for (const c of each(p, id)) SE.fit.clip(p, c, c.media && M.media(p, c.media), mode); });
   }
   /** Font choices: the standard list, then the bundled and downloaded families of shared/fonts (when the picker loaded). */
   function fontOptions() {
@@ -74,7 +76,7 @@
     const id = c.id, t = I.track, get = (k) => I.clipGet(id, k);
     const db = () => { const v = M.clip(SE.doc, id); return v ? 20 * Math.log10(Math.max(1e-4, v.vol)) : 0; };
     body().append(F.section(U.t('slopedit.insp.audio'), 'speaker',
-      t(F.slider(U.t('slopedit.insp.volume'), db, (v) => SE.change(U.t('slopedit.insp.volume'), (p) => { M.clip(p, id).vol = U.round(v <= -59.5 ? 0 : Math.pow(10, v / 20), 4); }, { key: 'insp:vol' + id }), { min: -60, max: 12, step: 0.5, unit: 'dB', reset: 0, dec: 1 })),
+      t(F.slider(U.t('slopedit.insp.volume'), db, (v) => SE.change(U.t('slopedit.insp.volume'), (p) => { for (const cc of each(p, id)) cc.vol = U.round(v <= -59.5 ? 0 : Math.pow(10, v / 20), 4); }, { key: 'insp:vol' + id }), { min: -60, max: 12, step: 0.5, unit: 'dB', reset: 0, dec: 1 })),
       t(F.slider(U.t('slopedit.insp.fade_in'), get('afIn'), I.clipSet(id, 'afIn', U.t('slopedit.insp.audio_fade_in')), { min: 0, max: Math.min(10, c.dur), step: 0.05, unit: 's', reset: 0, hardMin: 0 })),
       t(F.slider(U.t('slopedit.insp.fade_out'), get('afOut'), I.clipSet(id, 'afOut', U.t('slopedit.insp.audio_fade_out')), { min: 0, max: Math.min(10, c.dur), step: 0.05, unit: 's', reset: 0, hardMin: 0 })),
       h('p', { class: 'ins-note' }, U.t('slopedit.insp.vol_keys', { n: c.keys ? c.keys.length : 0 })),

@@ -104,4 +104,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'watermark.cmd.apply': 'すべてに適用',
   'watermark.cmd.zip': 'すべてダウンロード（ZIP）',
   'watermark.cmd.clear': 'リストをクリア',
+  'watermark.undo.change': 'ウォーターマークを変更',
+  'watermark.undo.group': 'グループを変更',
+  'watermark.undo.undone': '元に戻しました：{what}',
+  'watermark.undo.reset_done': 'ウォーターマークを初期設定に戻しました',
 });

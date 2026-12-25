@@ -103,4 +103,9 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'pdf.io.cover_made': '{n} 頁已轉為圖片：舊文字已永久移除。',
   'pdf.io.cover_undo': '將頁面轉為圖片',
   'pdf.io.cover_file_name': '圖片頁面.pdf',
+  'pdf.core.range_empty': '請至少輸入一個頁碼範圍，例如 1-3、5、8-',
+  'pdf.core.range_bad': '“{range}”不是有效的頁碼範圍',
+  'pdf.core.range_out': '“{range}”超出 1–{max} 的範圍',
+  'pdf.io.check_pages': '驗證失敗：預期 {want} 頁，實際為 {got} 頁。',
+  'pdf.core.layer_link': '連結',
 });

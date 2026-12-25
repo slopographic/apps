@@ -1,5 +1,6 @@
 /* Slop Press, Ukrainian (the same keys as press/i18n/en/app.js): the top bar, the canvas and rulers (index.html), and the app's toasts. Terms: shared/i18n/glossary-uk.md. */
 window.SlopI18n && window.SlopI18n.add('uk', {
+  'press.app.distribute_three': 'Виберіть щонайменше три рамки, щоб розподілити',
   'press.app.main_menu': 'Головне меню',
   'press.app.toggle_panels': 'Показати або приховати панелі',
   'press.app.control_bar': 'Панель керування',

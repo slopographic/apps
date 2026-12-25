@@ -74,4 +74,9 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'colors.io.capped': '{name} contient {n} couleurs : la palette conserve les {max} premières',
   'colors.app.pal_cleared': 'Palette effacée',
   'colors.app.pal_replaced': 'La palette est maintenant {name}',
+  'colors.io.no_colours': 'Aucune couleur n’a été trouvée dans le fichier',
+  'colors.io.bad_json': 'Ce n’est pas du JSON valide',
+  'colors.io.not_gpl': 'Ce n’est pas une palette GIMP (la première ligne n’est pas « GIMP Palette »)',
+  'colors.io.not_ase': 'Ce n’est pas un fichier Adobe Swatch Exchange (il ne commence pas par « ASEF »)',
+  'colors.io.cut_short': 'Le fichier est tronqué',
 });

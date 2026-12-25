@@ -31,7 +31,28 @@ function onLang(fn) { window.addEventListener('slopi18n', () => fn()); }
 function trPairs(rows, prefix) { for (const r of rows) Object.defineProperty(r, 1, { get: () => tr(prefix + String(r[0]).replace(/-/g, '_')), enumerable: true, configurable: true }); return rows; }
 
 /* ---------- canvas ---------- */
-function mkCanvas(w, hh) { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(hh)); return c; }
+/** iPhone and iPad (an iPad says it is a Mac, but has touch): Safari caps each canvas and all canvases together. */
+const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+/** The largest canvas area this browser draws, in pixels: 16.7 MP (4096²) in iOS Safari, 268 MP (16384²) elsewhere.
+ *  Above it getContext gives null, so mkCanvas refuses with a translated error instead (tests lower `area`). */
+const CANVAS_LIMIT = { area: IS_IOS ? 16777216 : 268435456 };
+/** w × h scaled down, keeping its shape, until it fits CANVAS_LIMIT (unchanged when it already fits). */
+function fitCanvasArea(w, hh) {
+  if (w * hh <= CANVAS_LIMIT.area) return { w, h: hh };
+  const s = Math.sqrt(CANVAS_LIMIT.area / (w * hh));
+  return { w: Math.max(1, Math.floor(w * s)), h: Math.max(1, Math.floor(hh * s)) };
+}
+function mkCanvas(w, hh) {
+  const cw = Math.max(1, Math.round(w)), ch = Math.max(1, Math.round(hh));
+  if (cw * ch > CANVAS_LIMIT.area) { const e = new Error(tr('photoslop.core.too_large', { w: cw, h: ch })); e.code = 'too_large'; throw e; }
+  const c = document.createElement('canvas'); c.width = cw; c.height = ch; return c;
+}
+/** A size typed in New, Canvas Size or Image Size, made to fit this browser; a toast says when it had to shrink. */
+function capDocSize(w, hh) {
+  const f = fitCanvasArea(w, hh);
+  if (f.w !== w || f.h !== hh) toast(tr('photoslop.core.size_capped', { w: f.w, h: f.h }), 5000);
+  return f;
+}
 function cx(c) { return c.getContext('2d', { willReadFrequently: false }); }
 function cxr(c) { return c.getContext('2d', { willReadFrequently: true }); }
 function copyCanvas(src) { const c = mkCanvas(src.width, src.height); cx(c).drawImage(src, 0, 0); return c; }

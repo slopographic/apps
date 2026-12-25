@@ -175,5 +175,5 @@
     dialog({ title: t('vector.act.help_about'), body: body, buttons: [{ label: t('vector.about.download_app'), left: true, onClick: function () { IO.downloadApp(); } }, { label: t('menu.close'), primary: true }] });
   }
 
-  $.aboutDialog = aboutDialog; $.dialog = dialog; $.docSetupDialog = docSetupDialog; $.newDocDialog = newDocDialog; $.pdfDialog = pdfDialog; $.prefsDialog = prefsDialog; $.rasterDialog = rasterDialog; $.saveAsDialog = saveAsDialog; $.shortcutsDialog = shortcutsDialog; $.transformDialog = transformDialog;
+  $.aboutDialog = aboutDialog; $.dialog = dialog; $.form = form; $.docSetupDialog = docSetupDialog; $.newDocDialog = newDocDialog; $.pdfDialog = pdfDialog; $.prefsDialog = prefsDialog; $.rasterDialog = rasterDialog; $.saveAsDialog = saveAsDialog; $.shortcutsDialog = shortcutsDialog; $.transformDialog = transformDialog;
 })();

@@ -92,4 +92,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ledger.cmd.bank': 'Bankaya git',
   'ledger.cmd.fin': 'Tablolara git (gelir tablosu, bilanço)',
   'ledger.cmd.bank_import': 'Banka: ekstre içe aktar…',
+  'ledger.page.j_search': 'Açıklama, kaynak veya hesapta ara',
+  'ledger.page.all_dates': 'Tüm tarihler',
+  'ledger.page.j_none': 'Arama ve dönemle eşleşen kayıt yok.',
 });

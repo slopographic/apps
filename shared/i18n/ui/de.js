@@ -54,6 +54,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.dlg.reset_form_plain': 'Formular zurücksetzen? Die Änderungen gehen verloren.',
   'ui.undo.nothing': 'Nichts zum Rückgängigmachen.',
   'ui.undo.failed': 'Das ließ sich nicht rückgängig machen.',
+  'ui.undo.nothing_redo': 'Nichts zum Wiederholen.',
+  'ui.undo.redo_failed': 'Das ließ sich nicht wiederholen.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Bereich',
   'ui.frame.list': 'Liste',
@@ -185,6 +187,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.intake.refused': '{label} ({n} abgelehnt)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'In {app} geöffnet',
+  'ui.outtake.blocked': 'Der Browser hat den neuen Tab geschlossen gehalten. Die Datei liegt in Slop Drive.',
+  'ui.outtake.open': '{app} öffnen',
   'ui.outtake.open_in': 'In {app} öffnen',
   'ui.outtake.open_in_dots': 'Öffnen in…',
   'ui.outtake.save_drive': 'In Slop Drive speichern…',
@@ -211,6 +215,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.tabs.new_tip': 'Neues Dokument (Ctrl+T)',
   'ui.tabs.all': 'Alle geöffneten Dokumente',
   'ui.tabs.close_tip': 'Schließen (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Neues Dokument ({key})',
+  'ui.tabs.close_tip_key': 'Schließen ({key})',
   'ui.tabs.orig_name': 'Ursprünglicher Name: {name}',
   'ui.tabs.unsaved': 'ungespeicherte Änderungen',
   'ui.tabs.doc_name': 'Dokumentname',

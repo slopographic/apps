@@ -68,6 +68,7 @@ function compositeInto(g, opts = {}) {
     const L = D.layers[i];
     if (!L.visible && !(opts.includeHidden)) continue;
     if (opts.only && !opts.only.includes(L)) continue;
+    if (L.adj) { drawAdjLayer(g, L, i); continue; }   // an adjustment layer changes what is below it (layers/adjust-layer.js)
     const base = clipBase(L);
     if (base && !base.visible && !opts.includeHidden) continue; // a clipped layer hides with its base
     const bs = base ? clipBaseCopy(L) : null; // before layerSurface(L), which may reuse the scratch canvas

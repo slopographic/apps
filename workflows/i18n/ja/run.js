@@ -56,4 +56,6 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'workflows.cmd.ai_run_workflow': 'ワークフロー：実行',
   'workflows.cmd.ai_save_workflow': 'ワークフロー：このブラウザーに保存',
   'workflows.cmd.ai_export_workflow': 'ワークフロー：.slopflow ファイルとして書き出す',
+  'workflows.run.saving_drive': 'Slop Drive に保存中 {i}/{n}…',
+  'workflows.run.drive_failed': '{n} 件中 {saved} 件のファイルを Slop Drive に保存しましたが、その後中断しました: {why}',
 });

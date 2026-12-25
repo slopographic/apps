@@ -12,6 +12,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'cutout.act.saving_drive': 'Slop Drive に保存しています',
   'cutout.act.no_workflows': 'ここではワークフローを利用できません',
   'cutout.act.remove_ask': '{what} をキューから削除しますか？',
+  'cutout.act.remove_body': '切り抜きとブラシの編集も一緒に削除されます。この操作は元に戻せません。',
   'cutout.act.removing': '削除しています',
   'cutout.act.copy': '設定をコピー',
   'cutout.act.paste': '設定を貼り付け',

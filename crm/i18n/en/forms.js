@@ -85,6 +85,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'crm.bk.del_body': 'They move to the deleted list. Their orders and invoices are kept.',
   'crm.bk.del_keep': 'Their quotes, orders and invoices are kept and still show their names. This cannot be undone.',
   'crm.bk.deleted': 'Deleted',
+  'crm.bk.del_undo': 'Their quotes, orders and invoices are kept and still show their names. Undo in the message that follows brings them back.',
+  'crm.bk.restored': 'Restored {what}',
   'crm.bk.stage_aria': 'Change stage of selected customers',
   'crm.bk.stage': 'Change stage…',
   'crm.bk.date_aria': 'Follow-up date for selected customers',

@@ -189,4 +189,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ledger.sie.y_two': 'den har färre än två rader med belopp',
   'ledger.sie.y_no_code': 'ett av dess konton har ingen ledig kod här',
   'ledger.sie.y_v_off': 'den balanserar inte (skillnad {n})',
+  'ledger.j.count_of': '{n} av {total} verifikationer',
+  'ledger.j.more': 'Visa {n} till',
+  'ledger.sie.posting': 'Bokför verifikationer: {i} av {n}…',
 });

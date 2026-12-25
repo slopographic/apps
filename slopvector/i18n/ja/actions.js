@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'vector.act.help_shortcuts': 'キーボード ショートカット',
   'vector.act.help_about': 'SlopVector について',
   'vector.act.help_commands': 'コマンドを検索…',
+  'vector.act.type_on_path': 'パスに沿わせる',
+  'vector.act.type_release_path': 'パスから解除',
+  'vector.act.type_path_start': 'パス上の開始位置…',
+  'vector.act.object_trace': '画像のトレース…',
 });

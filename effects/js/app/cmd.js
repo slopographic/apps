@@ -13,6 +13,7 @@
     const { S, act, ka, io, tr } = ctx;
     const typing = () => ns.dom.typing();
     const notTyping = () => !typing();
+    const onRow = () => !!(document.activeElement && document.activeElement.closest && document.activeElement.closest('.fx-lcell[role="button"], .fx-diamond'));
     const hasLayer = () => !!S.sel.layer;
     const cmds = () => [
       { id: 'fx.undo', title: t('ui.undo'), group: t('menu.edit'), keys: ['Mod+Z'], keywords: 'back revert', when: notTyping, run: () => S.undo() }, // i18n-ignore: search keywords
@@ -23,7 +24,7 @@
       { id: 'fx.dup', title: t('effects.cmd.dup'), group: t('effects.app.layer'), keys: ['Mod+D'], when: () => notTyping() && hasLayer(), run: () => act.duplicateLayer() },
       { id: 'fx.up', title: t('effects.cmd.up'), group: t('effects.app.layer'), keys: [']'], when: hasLayer, run: () => act.moveLayer(-1) },
       { id: 'fx.down', title: t('effects.cmd.down'), group: t('effects.app.layer'), keys: ['['], when: hasLayer, run: () => act.moveLayer(1) },
-      { id: 'fx.play', title: t('effects.cmd.play'), group: t('effects.cmd.group_playback'), keys: ['Space'], when: notTyping, run: () => tr.toggle() },
+      { id: 'fx.play', title: t('effects.cmd.play'), group: t('effects.cmd.group_playback'), keys: ['Space'], when: () => notTyping() && !onRow(), run: () => tr.toggle() },   // Space on a focused row or key picks it
       { id: 'fx.start', title: t('effects.tr.start'), group: t('effects.cmd.group_playback'), keys: ['Home'], when: notTyping, run: () => tr.start() },
       { id: 'fx.end', title: t('effects.tr.end'), group: t('effects.cmd.group_playback'), keys: ['End'], when: notTyping, run: () => tr.end() },
       { id: 'fx.prev', title: t('effects.tr.prev'), group: t('effects.cmd.group_playback'), keys: ['ArrowLeft'], repeat: true, when: notTyping, run: () => tr.stepFrames(-1) },

@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'checksum.app.length_differs': '長度不符：{alg} 雜湊值為 {n} 個字元。請檢查演算法。',
   'checksum.app.match': '相符：這個檔案就是已發布的檔案。',
   'checksum.app.no_match': '不相符：此檔案與已發布的雜湊值不同。',
+  'checksum.app.switched': '{name} 的 {alg}：已選為與貼上的雜湊長度一致',
+  'checksum.app.md5': '這是 MD5 雜湊值（32 個字元）。這裡不提供 MD5：請向發布者索取 SHA-256 雜湊值。',
+  'checksum.app.reading_pct': '正在讀取 {name}（{mb} MB）：{pct}%…',
 });

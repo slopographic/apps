@@ -29,6 +29,8 @@
 .ss-head { overflow: hidden; }
 .ss-sort { display: inline-flex; align-items: center; justify-content: space-between; gap: 4px; width: calc(100% - 22px); padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; vertical-align: middle; }
 .ss-sort:focus-visible, .ss-filter:focus-visible { outline: 2px solid var(--ss-accent); outline-offset: -2px; }
+.ss-letter { flex: 0 0 auto; }
+.ss-hname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 400; text-align: left; }
 .ss-arrow { color: var(--ss-accent); font-size: 10px; min-width: 8px; }
 .ss-filter { position: absolute; right: 2px; top: 50%; transform: translateY(-50%); width: 18px; height: 20px; padding: 0; border: 1px solid var(--ss-line); border-radius: 3px; background: var(--ss-bg); color: var(--ss-fg); font-size: 11px; line-height: 1; cursor: pointer; }
 .ss-head { position: sticky; }

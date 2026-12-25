@@ -74,6 +74,8 @@ button, input, textarea { font: inherit; color: inherit; }
 .nt-note { display: flex; flex-direction: column; gap: 3px; width: 100%; border: 0; background: none; text-align: left; padding: 9px 10px; border-radius: 8px; cursor: pointer; min-width: 0; }
 .nt-note:hover, .nt-note:focus-visible { background: var(--nt-hover); outline: none; }
 .nt-note.on { background: var(--nt-on); }
+.nt-note.picked { background: var(--nt-on); box-shadow: inset 3px 0 0 var(--nt-accent, currentColor); }
+.nt-item.nt-drop { outline: 2px dashed var(--nt-accent, currentColor); outline-offset: -2px; }
 .nt-note-top { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .nt-note-title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 .nt-pin { color: var(--nt-accent); }

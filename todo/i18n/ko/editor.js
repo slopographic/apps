@@ -40,4 +40,5 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'todo.ed.del_final': '이 작업은 실행 취소할 수 없습니다.',
   'todo.ed.edit_task': '할 일 편집',
   'todo.ed.new_task': '새 할 일',
+  'todo.ed.del_undo': '이어지는 메시지에서 실행 취소하면 되돌아옵니다.',
 });

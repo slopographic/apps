@@ -9,6 +9,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'gallery.menu.disliked': '싫어요',
   'gallery.menu.clear_like': '좋아요 또는 싫어요 지우기',
   'gallery.menu.add_tag': '태그 추가…',
+  'gallery.menu.remove_tag': '태그 제거',
   'gallery.menu.add_to_album': '앨범에 추가',
   'gallery.menu.new_album': '새 앨범…',
   'gallery.menu.remove_from_album': '이 앨범에서 제거',

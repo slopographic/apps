@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'orders.cmd.samples': '订单：随机示例…（选项）',
   'orders.cmd.del_samples': '订单：删除所有示例…',
   'orders.cmd.save': '订单：保存',
+  'orders.cmd.pdf': '订单：导出 PDF',
   'orders.cmd.confirm': '订单：确认（草稿改为已确认）',
   'orders.cmd.fulfil': '订单：发货并减少库存…',
   'orders.cmd.cancel': '订单：取消…',

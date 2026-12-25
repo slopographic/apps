@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'press.ctl.fit.center_tip': 'コンテンツを中央に配置',
   'press.ctl.fit.stretch': '引き伸ばし',
   'press.ctl.fit.stretch_tip': 'コンテンツをフレームに合わせる',
+  'press.ctl.group': 'グループ化',
   'press.ctl.wrap': '回り込み',
   'press.ctl.wrap.none_tip': 'テキストの回り込みなし',
   'press.ctl.wrap.box_tip': 'バウンディング ボックスに沿って回り込む',

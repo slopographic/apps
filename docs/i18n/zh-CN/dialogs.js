@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'docs.ol.last': '此章节已是该级别的最后一个',
   'docs.ol.lowest': '标题 3 是大纲中的最低级别',
   'docs.ol.top': '标题 1 已是最高级别',
+  'docs.ol.new_section': '新建章节',
   'docs.ol.rename_title': '重命名章节',
   'docs.ol.rename_label': '标题',
   'docs.ol.delete': '删除章节',

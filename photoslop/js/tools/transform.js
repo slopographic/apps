@@ -23,7 +23,7 @@ function startTransform() {
   L = D.layers.find((l) => l.id === L.id);
   const x = Math.min(...parts.map((q) => q.x)), y = Math.min(...parts.map((q) => q.y));
   const w = Math.max(...parts.map((q) => q.x + q.float.width)) - x, hh = Math.max(...parts.map((q) => q.y + q.float.height)) - y;
-  Object.assign(TRANSFORM, { active: true, L, parts, orig, x, y, w, h: hh, cx: x + w / 2, cy: y + hh / 2, tx: 0, ty: 0, sx: 1, sy: 1, rot: 0, sel: D.sel, drag: null });
+  Object.assign(TRANSFORM, { active: true, L, parts, orig, x, y, w, h: hh, cx: x + w / 2, cy: y + hh / 2, tx: 0, ty: 0, sx: 1, sy: 1, rot: 0, sel: D.sel, drag: null, mode: 'free', quad: null });
   live = { layerId: parts[0].id, ids: new Set(parts.map((q) => q.id)), hideSel: true, surface: (LL) => transformSurface(LL) };
   emit('tool'); dirty(true);
 }
@@ -48,10 +48,12 @@ function tfMatrix(tf = TRANSFORM) {
   return new DOMMatrix([a, b, cc, d, ex, fy]);
 }
 function tfCorners() {
+  if (TRANSFORM.quad) return TRANSFORM.quad.map((q) => ({ x: q.x, y: q.y }));   // Distort, Skew, Perspective (tools/transform-quad.js)
   const m = tfMatrix(), t = TRANSFORM, pts = [[t.x, t.y], [t.x + t.w, t.y], [t.x + t.w, t.y + t.h], [t.x, t.y + t.h]];
   return pts.map(([x, y]) => { const p = m.transformPoint(new DOMPoint(x, y)); return { x: p.x, y: p.y }; });
 }
-function transformSurface(L) {
+function transformSurface(L, exact) {
+  if (TRANSFORM.quad) return quadSurface(L, exact);
   const t = TRANSFORM, cs = tfCorners(), part = t.parts.find((q) => q.id === L.id) || t.parts[0];
   const xs = cs.map((p) => p.x).concat([L.x, L.x + L.canvas.width]), ys = cs.map((p) => p.y).concat([L.y, L.y + L.canvas.height]);
   const x0 = Math.floor(Math.min(...xs)), y0 = Math.floor(Math.min(...ys)), x1 = Math.ceil(Math.max(...xs)), y1 = Math.ceil(Math.max(...ys));
@@ -68,9 +70,10 @@ function commitTransform(label) {
   let done = 0;
   for (const part of t.parts) {
     const L = D.layers.find((l) => l.id === part.id); if (!L) continue;
-    const s = transformSurface(L), c = mkCanvas(s.w, s.h); cx(c).drawImage(s.canvas, 0, 0);
+    const s = transformSurface(L, true), c = mkCanvas(s.w, s.h); cx(c).drawImage(s.canvas, 0, 0);
     let mask = L.mask;
-    if (mask && !part.rest) {
+    if (mask && !part.rest && t.quad) mask = quadMask(mask, s);
+    else if (mask && !part.rest) {
       const mc = mkCanvas(s.w, s.h), mg = cx(mc);
       if (!mask.def) { mg.fillStyle = '#000'; mg.fillRect(0, 0, s.w, s.h); }   // def false reveals outside the mask (SlopMask)
       mg.setTransform(new DOMMatrix([1, 0, 0, 1, -s.x, -s.y]).multiply(m));
@@ -81,7 +84,7 @@ function commitTransform(label) {
     patchLayer(L.id, { canvas: c, x: s.x, y: s.y, mask }); done++;
   }
   if (!done) return;
-  if (t.sel) { const sm = mkCanvas(D.w, D.h), sg = cx(sm); sg.setTransform(m); sg.drawImage(t.sel.mask, 0, 0); D.sel = makeSel(sm); }
+  if (t.sel) { const sm = t.quad ? quadSelMask(t.sel) : mkCanvas(D.w, D.h); if (!t.quad) { const sg = cx(sm); sg.setTransform(m); sg.drawImage(t.sel.mask, 0, 0); } D.sel = makeSel(sm); }
   commit(typeof label === 'string' ? label : TRANSFORM_TOOL.name);
   emit('tool');
 }
@@ -169,10 +172,11 @@ const TRANSFORM_TOOL = {
     for (let i = 0, j = 3; i < 4; j = i++) { const a = cs[i], b = cs[j]; if ((a.y > s.y) !== (b.y > s.y) && s.x < ((b.x - a.x) * (s.y - a.y)) / (b.y - a.y) + a.x) inside = !inside; }
     return inside ? { move: true } : { rotate: true };
   },
-  down(p) { const t = TRANSFORM; t.drag = { h: this.handleAt(p), start: p, tx: t.tx, ty: t.ty, sx: t.sx, sy: t.sy, rot: t.rot, a0: Math.atan2(p.y - (t.cy + t.ty), p.x - (t.cx + t.tx)) }; },
+  down(p, e) { const t = TRANSFORM, hit = this.handleAt(p); if (quadDown(p, e, hit)) return; t.drag = { h: hit, start: p, tx: t.tx, ty: t.ty, sx: t.sx, sy: t.sy, rot: t.rot, a0: Math.atan2(p.y - (t.cy + t.ty), p.x - (t.cx + t.tx)) }; },
   move(p, e) {
     const t = TRANSFORM, d = t.drag; if (!d) return;
-    if (d.h.move) {
+    if (d.quad0) quadMove(p, e);
+    else if (d.h.move) {
       const cs = tfCorners(), dx0 = t.tx - d.tx, dy0 = t.ty - d.ty, xs = cs.map((q) => q.x - dx0), ys = cs.map((q) => q.y - dy0);
       const box = { x: Math.min(...xs), y: Math.min(...ys), w: Math.max(...xs) - Math.min(...xs), h: Math.max(...ys) - Math.min(...ys) };
       const sn = snapDelta(box, p.x - d.start.x, p.y - d.start.y);

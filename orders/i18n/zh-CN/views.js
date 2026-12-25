@@ -59,4 +59,5 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'orders.core.status': '状态',
   'orders.core.gone': '此订单已不存在',
   'orders.core.only_confirmed': '只有已确认的订单才能发货',
+  'orders.core.short': '{name} 现有库存 {have}，订单需要 {need}',
 });

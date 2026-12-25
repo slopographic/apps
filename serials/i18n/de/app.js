@@ -51,4 +51,10 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'serials.app.cleared': 'Geleert.',
   'serials.app.a_photo': 'ein Foto',
   'serials.app.notice': 'Jedes Foto wird hier auf diesem Gerät mit demselben Texterkenner wie auf der OCR-Seite gelesen. Seriennummern werden mit einem Muster gefunden, das sich ändern lässt.',
+  'serials.app.remove_photo': '{name} entfernen',
+  'serials.app.removed': '{name} entfernt.',
+  'serials.app.clear_q': 'Alle Fotos leeren?',
+  'serials.app.clear_body': '{n} Fotos wurden gelesen oder von Hand korrigiert. Leeren entfernt alle samt ihren Seriennummern.',
+  'serials.app.clear_body#one': '{n} Foto wurde gelesen oder von Hand korrigiert. Leeren entfernt es samt seinen Seriennummern.',
+  'serials.app.clear_ok': 'Alle leeren',
 });

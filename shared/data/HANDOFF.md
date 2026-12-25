@@ -222,6 +222,8 @@ Rules enforced by `schema.js` and `store.js`:
 - `store.subscribe(({ changes: [{collection, id, kind}], source })` -> unsubscribe. `source` is `local` or `remote`
   (other tabs, through BroadcastChannel). Fires only after a commit.
 - `store.newId()` (UUID). `store.erase()` deletes the whole database (destructive; confirm in the UI).
+- `undelete.restore(name, ids)` (undelete.js): the undo of a soft delete. Brings the records back as they were, all or
+  none, in one transaction (`undelete.restoreIn(tx, name, id)` inside one). Slop CRM and Slop Contacts offer it as Undo.
 
 ## numbering.js
 

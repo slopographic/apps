@@ -9,6 +9,8 @@
   const $ = (id) => document.getElementById(id);
   const money = (m, c, l) => NS.util.money(m, c, l);
   let accountsCache = [];
+  const PAGE = 100;   // cards drawn at a time: a year of imported vouchers is thousands
+  let limit = PAGE;
   const t = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
 
   /** One line of the form: account, debit, credit, remove. */
@@ -107,10 +109,17 @@
     if (!list.ok) { $('jRows').replaceChildren(el('p', { class: 'msg', role: 'alert' }, NS.util.refusal(list))); return; }
     const names = new Map(accountsCache.map((a) => [a.code, a.name]));
     const reversed = NS.journal.reversedIds(list.value);
-    $('jRows').replaceChildren(...list.value.map((e) => entryCard(e, names, reversed, s.base, s.locale)));
+    const kind = $('jPeriod').value, range = kind ? NS.statements.period(kind, NS.util.today()) : {};
+    const found = NS.journal.filter(list.value, { q: $('jSearch').value, ...range }, names);
+    $('jRows').replaceChildren(...found.slice(0, limit).map((e) => entryCard(e, names, reversed, s.base, s.locale)));
+    $('jMore').hidden = found.length <= limit;
+    $('jMore').textContent = t('ledger.j.more', { n: Math.min(PAGE, found.length - limit) });
     $('jEmpty').hidden = list.value.length > 0;
-    $('jCount').textContent = t('ledger.j.count', { n: list.value.length });
+    $('jNone').hidden = !list.value.length || found.length > 0;
+    $('jCount').textContent = found.length === list.value.length ? t('ledger.j.count', { n: list.value.length }) : t('ledger.j.count_of', { n: found.length, total: list.value.length });
   }
+  /** A new search or period starts again from the first page. */
+  const refilter = () => { limit = PAGE; render(); };
 
   function mount() {
     $('jDate').value = NS.util.today();
@@ -119,6 +128,9 @@
     $('jAddLine').addEventListener('click', () => { $('jLines').append(lineRow()); fillAccounts(); updateTotals(); });
     $('jPost').addEventListener('click', post);
     $('jCur').addEventListener('input', updateTotals);
+    $('jSearch').addEventListener('input', refilter);
+    $('jPeriod').addEventListener('change', refilter);
+    $('jMore').addEventListener('click', () => { limit += PAGE; render(); });
     $('jExport').addEventListener('click', async () => {
       const list = await NS.journal.list();
       const s = await NS.util.settings();

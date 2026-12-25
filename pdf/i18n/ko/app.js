@@ -121,4 +121,5 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'pdf.app.preview_step1': 'PDF나 사진을 놓으세요',
   'pdf.app.preview_step2': '페이지 순서를 바꾸고, 병합하고, 서명하거나 스탬프를 찍으세요',
   'pdf.app.preview_step3': '새 PDF를 다운로드하세요',
+  'pdf.app.wait_edit': '잠시 기다리세요: 페이지 변경이 아직 진행 중입니다.',
 });

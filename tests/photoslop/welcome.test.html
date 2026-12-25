@@ -43,6 +43,17 @@
       expect(card(win)).toBe(null);
     }, { timeout: 60000 });
 
+    it('opening a file closes the card, though the new tab starts with no undo steps', async () => {
+      const { win, W } = await freshApp();
+      expect(!!card(win)).toBe(true);
+      const c = win.document.createElement('canvas'); c.width = 40; c.height = 30;
+      const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+      await W.handleFiles([new win.File([blob], 'opened.png', { type: 'image/png' })]);
+      await waitFor(() => W.D.name === 'opened', { timeout: 10000 });
+      expect(W.Hist.idx).toBe(0);
+      expect(card(win)).toBe(null);
+    }, { timeout: 40000 });
+
     it('at 390 px the card fits the canvas area and nothing scrolls sideways', async () => {
       const { win, frame } = await freshApp();
       frame.style.width = '390px'; frame.style.height = '844px';

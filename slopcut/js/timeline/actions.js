@@ -18,7 +18,7 @@
   };
   act.remove = function (ripple) {
     const ids = A.selectedIds(); if (!ids.length) return;
-    SE.change(ripple ? U.t('slopedit.cmd.ripple_delete') : 'Delete', (p) => E.remove(p, ids, { ripple }));
+    SE.change(ripple ? U.t('slopedit.cmd.ripple_delete') : U.t('ui.delete'), (p) => E.remove(p, ids, { ripple }));
     A.select([]);
   };
   act.selectAll = () => A.select(SE.doc.clips.map((c) => c.id));
@@ -161,7 +161,7 @@
     if (!c) return;
     if (c.kind === 'effect') { c.fx = M.fxDefault(); return; }
     for (const k of ['x', 'y', 'scale', 'rot', 'opacity', 'cropL', 'cropT', 'cropR', 'cropB', 'bright', 'contrast', 'sat', 'temp', 'fadeIn', 'fadeOut', 'vol', 'afIn', 'afOut']) c[k] = M.CLIP[k];
-    c.trIn = null; c.keys = null; c.anim = null;
+    c.trIn = null; c.keys = null; c.anim = null; c.key = null;
   }
   /** Keyframes at the playhead: one key per property, holding its current value (so nothing jumps). */
   act.keyAtPlayhead = function () {

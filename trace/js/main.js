@@ -1,6 +1,6 @@
 /* Slop Trace: boot. The header (SlopAppBar: Open picture, plus the shell's buttons), the suite's View · Panel
  * (shared/frame, SlopFrame: the picture and its trace in the middle, the settings and Download SVG on the right; on a
- * phone the panel is a bottom sheet whose foot always shows), the drop zone of the empty page (SlopDrop, spec 'trace',
+ * phone the panel is a bottom sheet whose foot always shows; its show/hide button ends the view's toolbar), the drop zone of the empty page (SlopDrop, spec 'trace',
  * with the logo sample; the pen drawing beside it), a picture sent from another app (?drive=), and the redraws on every
  * change. colourful(img): whether a picture is traced in colour when it comes in (js/io.js take). Classic script, after
  * the other parts. */
@@ -40,7 +40,7 @@
   function boot() {
     bar = g.SlopAppBar.mount($('tr-bar'), { home: '../', title: 'Slop Trace', subtitle: t('trace.app.subtitle'), actions: actions(), menu: [] });   // i18n-ignore: the app's name
     frame = g.SlopFrame.mount($('tr-main'), { list: null, view: $('tr-view'), panel: $('tr-panel'), panelLabel: 'ui.settings',
-      storageKey: 'trace', command: false, phone: '(max-width: 860px)', phoneButton: false, width: 320, min: 280, max: 460 });
+      storageKey: 'trace', button: '.tr-tools-end', phone: '(max-width: 860px)', phoneButton: false, width: 320, min: 280, max: 460 });
     const mq = g.matchMedia('(max-width: 860px)');
     if (mq.addEventListener) mq.addEventListener('change', () => A.panel.footer());
     A.panel.mount($('tr-panel'));

@@ -6,7 +6,8 @@
 //   linesFromStatement(model, { digits }) -> { lines, skipped } from an OFX, QIF, camt.053 or MT940 statement (shared/finance)
 //   moves(entries, account)        -> [{ journalId, date, amount, memo }] what each journal entry did to the account
 //   match(lines, moves, { days })  -> [{ line, move }] each open line paired with an unused move of the same amount, the
-//                                     nearest date within `days` (default 5) first
+//                                     nearest date within `days` (default 5) first, never a move the line has rejected
+//   unmatched(line)                -> the line made open again, its move added to line.rejected
 (function (g) {
   'use strict';
   const NS = (g.SlopLedger = g.SlopLedger || {});
@@ -86,14 +87,14 @@
   }
 
   /** Open lines paired with unused moves of the same amount, the nearest date first. Lines already matched (journalId)
-   *  keep their move: it is not offered again. */
+   *  keep their move: it is not offered again. A move in a line's rejected list (it was unmatched) is not offered to it. */
   function match(lines, mv, { days = 5 } = {}) {
     const used = new Set((lines || []).filter((l) => l.journalId).map((l) => l.journalId));
     const pairs = [];
     const open = (lines || []).filter((l) => (l.status || 'open') === 'open' && !l.journalId);
     const cands = [];
     for (const line of open) for (const move of mv) {
-      if (move.amount === line.amount && !used.has(move.journalId) && gap(line.date, move.date) <= days) cands.push({ line, move, d: gap(line.date, move.date) });
+      if (move.amount === line.amount && !used.has(move.journalId) && !(line.rejected || []).includes(move.journalId) && gap(line.date, move.date) <= days) cands.push({ line, move, d: gap(line.date, move.date) });
     }
     cands.sort((a, b) => a.d - b.d || (a.line.date < b.line.date ? -1 : 1));
     const done = new Set();
@@ -105,5 +106,11 @@
     return pairs;
   }
 
-  NS.bank = { columns, linesOf, linesFromStatement, moves, match };
+  /** A matched line unmatched by the person: open again, and its move remembered (the last 50) so no match pairs them again. */
+  function unmatched(line) {
+    const rejected = [...(line.rejected || []).filter((id) => id !== line.journalId), line.journalId].filter(Boolean).slice(-50);
+    return { ...line, status: 'open', journalId: undefined, rejected };
+  }
+
+  NS.bank = { columns, linesOf, linesFromStatement, moves, match, unmatched };
 })(typeof window !== 'undefined' ? window : globalThis);

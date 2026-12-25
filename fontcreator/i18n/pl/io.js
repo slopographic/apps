@@ -112,4 +112,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'fontcreator.sheet.empty_n#few': '({n} pola były puste)',
   'fontcreator.sheet.empty_n#many': '({n} pól było pustych)',
   'fontcreator.sheet.all_empty': 'Wszystkie pola były puste: pisz ciemniejszym piórem',
+  'fontcreator.io.unreadable': '{name} nie dało się odczytać jako czcionki: plik może być uszkodzony',
+  'fontcreator.store.not_kept': 'Ta przeglądarka nie zachowała czcionki, więc może zniknąć po przeładowaniu. Pobierz projekt, aby ją zachować.',
 });

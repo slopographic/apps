@@ -136,6 +136,7 @@
       await pick('Tip…');
       await fill(['Save often']);
       await waitFor(() => body().includes('> [!TIP]'), { timeout: 3000 });
+      expect(body()).toContain('> [!TIP] Tip\n> Save often');   // the title is written in the UI language
       expect(preview().querySelector('aside.md-callout.md-tip p').textContent).toBe('Tip');
       expect(preview().textContent).toContain('Save often');
       await insert('Heading');

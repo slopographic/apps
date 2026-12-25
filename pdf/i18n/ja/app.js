@@ -122,4 +122,5 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'pdf.app.preview_step1': 'PDF や画像をドロップ',
   'pdf.app.preview_step2': 'ページを並べ替え、結合、署名、スタンプ',
   'pdf.app.preview_step3': '新しい PDF をダウンロード',
+  'pdf.app.wait_edit': '少しお待ちください: ページへの変更がまだ行われています。',
 });

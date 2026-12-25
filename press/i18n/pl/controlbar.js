@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'press.ctl.fit.center_tip': 'Wyśrodkuj zawartość',
   'press.ctl.fit.stretch': 'Rozciągnij',
   'press.ctl.fit.stretch_tip': 'Dopasuj zawartość do ramki',
+  'press.ctl.group': 'Grupuj',
   'press.ctl.wrap': 'Opływ',
   'press.ctl.wrap.none_tip': 'Bez opływu tekstu',
   'press.ctl.wrap.box_tip': 'Opływ wokół prostokąta otaczającego',

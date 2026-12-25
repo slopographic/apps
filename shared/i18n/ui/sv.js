@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.dlg.reset_form_plain': 'Återställa formuläret? Dina ändringar går förlorade.',
   'ui.undo.nothing': 'Det finns inget att ångra.',
   'ui.undo.failed': 'Det gick inte att ångra.',
+  'ui.undo.nothing_redo': 'Det finns inget att göra om.',
+  'ui.undo.redo_failed': 'Det gick inte att göra om.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Panel',
   'ui.frame.list': 'Lista',
@@ -184,6 +186,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.intake.refused': '{label} ({n} tas inte emot)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Öppnades i {app}',
+  'ui.outtake.blocked': 'Webbläsaren höll den nya fliken stängd. Filen finns i Slop Drive.',
+  'ui.outtake.open': 'Öppna {app}',
   'ui.outtake.open_in': 'Öppna i {app}',
   'ui.outtake.open_in_dots': 'Öppna i…',
   'ui.outtake.save_drive': 'Spara i Slop Drive…',
@@ -210,6 +214,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.tabs.new_tip': 'Nytt dokument (Ctrl+T)',
   'ui.tabs.all': 'Alla öppna dokument',
   'ui.tabs.close_tip': 'Stäng (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Nytt dokument ({key})',
+  'ui.tabs.close_tip_key': 'Stäng ({key})',
   'ui.tabs.orig_name': 'Ursprungligt namn: {name}',
   'ui.tabs.unsaved': 'osparade ändringar',
   'ui.tabs.doc_name': 'Dokumentnamn',

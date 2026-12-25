@@ -12,6 +12,7 @@
   'use strict';
   const S = () => g.FC.state;
   let canvas = null, ctx = null, cam = { z: 0.5, ox: 0, oy: 0 }, draft = null, queued = false, fitted = null, spaceDown = false, pan = null;
+  let moved = false, box = null;   // the view was zoomed or panned since the last fit; the stage's size when last seen
   const coarse = () => g.matchMedia && g.matchMedia('(pointer: coarse)').matches;
   const hitR = () => (coarse() ? 22 : 7);
   const toFont = (sx, sy) => ({ x: (sx - cam.ox) / cam.z, y: (cam.oy - sy) / cam.z });
@@ -32,14 +33,14 @@
     const top = Math.max(m.ascender, m.capHeight) + m.upm * 0.08, bottom = m.descender - m.upm * 0.08;
     cam.z = Math.min((h - 40) / (top - bottom), (w - 80) / (adv + m.upm * 0.3));
     cam.ox = (w - adv * cam.z) / 2; cam.oy = 20 + top * cam.z;
-    fitted = S().cur();
+    fitted = S().cur(); moved = false; box = { w, h };
     paint();
   }
   function zoomBy(f, sx, sy) {
     const { w, h } = size(); sx = sx == null ? w / 2 : sx; sy = sy == null ? h / 2 : sy;
     const p = toFont(sx, sy), z = Math.max(0.02, Math.min(20, cam.z * f));
     cam.z = z; cam.ox = sx - p.x * z; cam.oy = sy + p.y * z;
-    paint();
+    moved = true; paint();
   }
   function snap(pt, opts = {}) {
     const st = S().settings();
@@ -75,7 +76,7 @@
     if (t && t.down) { capture(e); t.down(Object.assign(l, { e, pt: toFont(l.sx, l.sy) })); e.preventDefault(); }
   }
   function move(e) {
-    if (pan) { cam.ox = pan.ox + e.clientX - pan.x; cam.oy = pan.oy + e.clientY - pan.y; paint(); return; }
+    if (pan) { cam.ox = pan.ox + e.clientX - pan.x; cam.oy = pan.oy + e.clientY - pan.y; moved = true; paint(); return; }
     const t = tool(), l = local(e);
     if (t && t.move) t.move(Object.assign(l, { e, pt: toFont(l.sx, l.sy) }));
   }
@@ -88,7 +89,15 @@
     e.preventDefault();
     const l = local(e);
     if (e.ctrlKey || e.metaKey) zoomBy(Math.exp(-e.deltaY / 300), l.sx, l.sy);
-    else { cam.ox -= e.deltaX; cam.oy -= e.deltaY; paint(); }
+    else { cam.ox -= e.deltaX; cam.oy -= e.deltaY; moved = true; paint(); }
+  }
+  /** The stage changed size (the panel resized or hidden, the phone sheet, a turn): a view the user zoomed or panned
+   *  keeps its zoom and the point at the stage's centre; one never touched (or a new glyph) is fitted again. */
+  function resized() {
+    if (!moved || fitted !== S().cur() || !box) { fit(); return; }
+    const { w, h } = size();
+    cam.ox += (w - box.w) / 2; cam.oy += (h - box.h) / 2; box = { w, h };
+    paint();
   }
   function setDraft(c) { draft = c; paint(); }
   function commit(label) {
@@ -114,7 +123,7 @@
     canvas.addEventListener('dblclick', (e) => { const t = tool(), l = local(e); if (t && t.dbl) t.dbl(Object.assign(l, { e, pt: toFont(l.sx, l.sy) })); });
     canvas.addEventListener('keydown', (e) => { if (e.key === ' ') { spaceDown = true; e.preventDefault(); } const t = tool(); if (t && t.key) t.key(e); });
     canvas.addEventListener('keyup', (e) => { if (e.key === ' ') spaceDown = false; });
-    if (g.ResizeObserver) new ResizeObserver(() => fit()).observe(host);
+    if (g.ResizeObserver) new ResizeObserver(resized).observe(host);
     S().on((e) => { if (e.what === 'select' || e.what === 'project') { draft = null; fitted = null; } paint(); });
     fit();
   }

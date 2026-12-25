@@ -37,6 +37,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'pdf.se.undo_move_n': 'Mover {n} itens',
   'pdf.se.undo_move_para_page': 'Mover parágrafo para a página',
   'pdf.se.undo_move_to_page': 'Mover para a página',
+  "pdf.se.undo_move_n_to_page": "Mover {n} itens para a página",
+  "pdf.se.undo_copy_n_to_page": "Copiar {n} itens para a página",
   'pdf.se.undo_paste': 'Colar {n} itens',
   'pdf.se.undo_paste#one': 'Colar {n} item',
   'pdf.se.undo_paste_pages': 'Colar em {n} páginas',

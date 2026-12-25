@@ -41,4 +41,5 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'todo.ed.del_final': '此操作無法復原。',
   'todo.ed.edit_task': '編輯工作',
   'todo.ed.new_task': '新增工作',
+  'todo.ed.del_undo': '在接著出現的訊息中復原即可救回。',
 });

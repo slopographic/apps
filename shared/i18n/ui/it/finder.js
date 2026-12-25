@@ -15,6 +15,13 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ui.finder.sorted_desc': 'decrescente',
   'ui.finder.not_sorted': 'non ordinato',
   'ui.list.count': '{n} elementi',
+  'ui.list.n_picked': '{n} selezionati',
+  'ui.list.clear_picks': 'Deseleziona tutto',
+  'ui.list.pick': 'Seleziona',
+  'ui.list.unpick': 'Deseleziona',
+  'ui.list.bulk_label': 'Righe selezionate',
+  'ui.list.bulk_done': '{what}: completati {done} su {total}',
+  'ui.list.bulk_part': '{what}: completati {done} su {total}. {why}',
   'ui.list.count#one': '{n} elemento',
   'ui.list.empty_any': 'Non c’è ancora nulla qui.',
 });

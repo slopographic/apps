@@ -49,4 +49,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'html2pdf.status.builtin': "yerleşik",
   'html2pdf.status.not_opened': "Yazdırma penceresi açılmadı.",
   'html2pdf.cmd.open': "Bir HTML dosyası aç…",
+  'html2pdf.source.attach_files': 'Yerel resimleri ve stil sayfalarını ekle…',
+  'html2pdf.source.clear_files': 'Eklenen dosyaları temizle',
 });

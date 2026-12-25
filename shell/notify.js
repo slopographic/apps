@@ -164,8 +164,16 @@
     return Notification.requestPermission().then((p) => { emit(); return p; }, () => desktopState());
   }
 
+  // the unread count is the stored notices not yet seen (one raised on the last page, or in another tab, keeps its badge)
+  const countUnread = () => history.filter((r) => !r.read).length;
   history = load();
-  unread = 0;
+  unread = countUnread();
+  window.addEventListener('storage', (e) => {   // another tab raised, read or cleared notices
+    if (e.key !== KEY && e.key !== null) return;
+    history = load();
+    unread = countUnread();
+    emit();
+  });
   window.SlopNotify = {
     show, dismiss, mountBell, askDesktop, desktopState,
     history: () => history.slice(),

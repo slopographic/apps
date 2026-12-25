@@ -45,7 +45,7 @@
     if (!it) throw new Error('Nothing is open: use add_file first');
     await U.controller.run();
     if (!it.out) throw new Error($('up-status').textContent || 'The upscale did not finish');
-    const w = it.out.canvas ? it.out.canvas.width : it.out.w, h = it.out.canvas ? it.out.canvas.height : it.out.h;
+    const w = it.out.w, h = it.out.h;
     return `${$('up-status').textContent} The result is ${w} × ${h} px.`;
   }
   async function saveResult(a) {
@@ -65,7 +65,7 @@
   function state() {
     const it = S().item;
     return { app: 'Slop Upscale', busy: S().busy, scale: S().scale, model: S().model, format: S().format, quality: S().quality,
-      file: it ? { name: it.name, kind: it.kind, width: it.w, height: it.h, result: it.out ? (it.out.canvas ? { width: it.out.canvas.width, height: it.out.canvas.height } : { width: it.out.w, height: it.out.h }) : null, saved: it.drive || null } : null,
+      file: it ? { name: it.name, kind: it.kind, width: it.w, height: it.h, result: it.out ? { width: it.out.w, height: it.out.h } : null, saved: it.drive || null } : null,
       status: $('up-status').textContent };
   }
   function checkpoint() {

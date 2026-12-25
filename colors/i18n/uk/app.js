@@ -74,4 +74,9 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'colors.io.capped': '{name} має {n} кольорів: палітра зберігає перші {max}',
   'colors.app.pal_cleared': 'Палітру очищено',
   'colors.app.pal_replaced': 'Тепер палітра — {name}',
+  'colors.io.no_colours': 'У файлі не знайдено жодного кольору',
+  'colors.io.bad_json': 'Це не дійсний JSON',
+  'colors.io.not_gpl': 'Це не палітра GIMP (перший рядок не "GIMP Palette")',
+  'colors.io.not_ase': 'Це не файл Adobe Swatch Exchange (на початку немає "ASEF")',
+  'colors.io.cut_short': 'Файл обрізано',
 });

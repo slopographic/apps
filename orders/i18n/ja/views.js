@@ -59,4 +59,5 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'orders.core.status': 'ステータス',
   'orders.core.gone': 'この注文書はもう存在しません',
   'orders.core.only_confirmed': '出荷できるのは確定済みの注文書だけです',
+  'orders.core.short': '{name} の手持ちは {have}、注文には {need} 必要です',
 });

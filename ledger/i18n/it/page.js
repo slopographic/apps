@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ledger.cmd.bank': 'Vai a Banca',
   'ledger.cmd.fin': 'Vai ai Prospetti (conto economico, stato patrimoniale)',
   'ledger.cmd.bank_import': 'Banca: importa un estratto…',
+  'ledger.page.j_search': 'Cerca descrizione, fonte o conto',
+  'ledger.page.all_dates': 'Tutte le date',
+  'ledger.page.j_none': 'Nessuna scrittura corrisponde alla ricerca e al periodo.',
 });

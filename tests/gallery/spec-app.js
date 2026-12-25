@@ -76,6 +76,25 @@
       expect(labels).toContain('Remove from library…');
       W.SlopUI.closeMenu();
     });
+    it('a free-text tag shows in the Tag filter and narrows the grid, and the photo menu removes it', async () => {
+      // Covers: gallery/js/ui/sidebar.js, gallery/js/ui/menus.js
+      await boot();
+      await G.importer.run([{ file: await T.jpegFile('sea.jpg', 200, 150), name: 'sea.jpg' }, { file: await T.jpegFile('town.jpg', 200, 150, { colour: '#3366aa' }), name: 'town.jpg' }]);
+      const sea = G.library.list().find((m) => m.name === 'sea.jpg');
+      await G.library.addTag([sea.id], 'beach');
+      const sel = D.getElementById('fTag');
+      await waitFor(() => [...sel.options].some((o) => o.value === 't:beach'), { timeout: 4000 });
+      expect([...sel.options].map((o) => o.value)).toEqual(['', 'liked', 'disliked', 'untagged', 't:beach']);
+      sel.value = 't:beach'; sel.dispatchEvent(new W.Event('change', { bubbles: true }));
+      await waitFor(() => tiles().length === 1, { timeout: 8000 });
+      const items = G.menus.photoItems(sea.id);
+      const rm = items.find((x) => x && x.label === 'Remove tag');
+      expect(rm.sub.map((x) => x.label)).toEqual(['beach']);
+      await rm.sub[0].act();
+      await waitFor(() => G.library.photo(sea.id).tags.length === 0, { timeout: 4000 });
+      expect(G.menus.photoItems(sea.id).some((x) => x && x.label === 'Remove tag')).toBe(false);
+      G.state.setQuery({ tag: '' });
+    });
     it('right-click on an album opens album actions', async () => {
       await boot();
       const a = await G.library.createAlbum('Menu album');

@@ -189,4 +189,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ledger.sie.y_two': 'ha meno di due righe con un importo',
   'ledger.sie.y_no_code': 'uno dei suoi conti non ha un codice libero qui',
   'ledger.sie.y_v_off': 'non quadra (differenza di {n})',
+  'ledger.j.count_of': '{n} di {total} scritture',
+  'ledger.j.more': 'Mostra altri {n}',
+  'ledger.sie.posting': 'Registrazione delle scritture: {i} di {n}…',
 });

@@ -137,8 +137,24 @@
       const r = await NS.products.remove(p.id);
       expect(r.ok).toBe(false);
       expect(r.code).toBe('in_use');
-      expect(r.message).toContain('stock movement');
+      expect(r.message).toBe('it has 1 stock movement, and stock history must stay for the record');
       expect((await S.store.get('products', p.id)).value).toBeTruthy();
+      await NS.stockOps.receive({ productId: p.id, location: 'main', qty: 1 });
+      expect((await NS.products.remove(p.id)).message).toBe('it has 2 stock movements, and stock history must stay for the record');
+    });
+
+    it('the delete refusal comes from the string tables, so it is in the page\'s language', async () => {
+      // Covers: inventory/js/core/products.js, inventory/js/core/util.js
+      await fresh();
+      const p = await product('D-3');
+      await NS.stockOps.receive({ productId: p.id, location: 'main', qty: 1 });
+      const keep = SlopI18n.t('inventory.pr.e_history', { n: '{n}' });   // a text n: the plain key, its {n} kept
+      SlopI18n.add('en', { 'inventory.pr.e_history': 'har {n} rörelser' });
+      try {
+        await NS.stockOps.receive({ productId: p.id, location: 'main', qty: 1 });
+        expect((await NS.products.remove(p.id)).message).toBe('har 2 rörelser');
+      } finally { SlopI18n.add('en', { 'inventory.pr.e_history': keep }); }
+      expect(NS.util.plural).toBe(undefined);
     });
 
     it('a product with no stock history is deleted', async () => {
@@ -227,6 +243,20 @@
       const plan = NS.importer.planImport(head + 'DUP,,One,1.00,\r\nDUP,,Two,2.00,\r\n', [], settings);
       expect(plan.ok).toBe(false);
       expect(plan.lines[1].errors[0].message).toContain('line 2');
+    });
+
+    it('a repeated or taken EAN is reported in the page\'s language, with the line and the product', async () => {
+      // Covers: inventory/js/core/import.js
+      await fresh();
+      await product('HAS-EAN', { ean: EAN_A });
+      const keep = { again: SlopI18n.t('inventory.im.e_again', { n: '{n}' }), taken: SlopI18n.t('inventory.im.e_ean_taken', { sku: '{sku}' }) };
+      SlopI18n.add('en', { 'inventory.im.e_again': 'igen, rad {n}', 'inventory.im.e_ean_taken': 'tillhör {sku}' });
+      try {
+        const plan = NS.importer.planImport(head + `E-1,${EAN_B},One,1.00,\r\nE-2,${EAN_B},Two,2.00,\r\nE-3,${EAN_A},Three,3.00,\r\n`, await allProducts(), settings);
+        expect(plan.ok).toBe(false);
+        expect(plan.lines[1].errors.find((e) => e.field === 'ean').message).toBe('igen, rad 2');
+        expect(plan.lines[2].errors.find((e) => e.field === 'ean').message).toBe('tillhör HAS-EAN');
+      } finally { SlopI18n.add('en', { 'inventory.im.e_again': keep.again, 'inventory.im.e_ean_taken': keep.taken }); }
     });
 
     it('a file without the sku, name and price columns is refused as a whole', async () => {

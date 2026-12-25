@@ -117,6 +117,23 @@ test('the compare page lists every app page with a link and its file types', IND
   assert.ok(h.includes(say('seo.ui.cmp.lead', { n: pageApps.length })), 'compare: app count in the intro');
 });
 
+test('/apps/ is the compare page (not a 404), its canonical /compare/, and not in the sitemap', INDEXED, async () => {
+  // only /apps/<id>/ was written: the folder above them answered 404
+  // Covers: tools/seo/landing.mjs, tools/seo/build-lang.mjs
+  const f = path.join(ROOT, 'apps/index.html');
+  assert.ok(existsSync(f), 'no apps/index.html');
+  const h = await read('apps/index.html');
+  assert.equal(canonicalOf(h), canonicalFor(`${SITE}/compare/`), 'apps/: canonical');
+  for (const a of pageApps) assert.ok(h.includes(`href="/apps/${a.id}/"`), `apps/: missing ${a.id}`);
+  const xml = await read('sitemap.xml');
+  assert.ok(!xml.includes(`<loc>${canonicalFor(`${SITE}/apps/`)}</loc>`), 'apps/ is in the sitemap');
+  const { landingPages } = await import('../../tools/seo/landing.mjs');
+  const pagesOf = landingPages(apps, SITE, new Proxy({}, { get: () => ({ title: 't', description: 'd' }) }), [], [], [], R);
+  const hub = pagesOf.find((p) => p.dir === 'apps/');
+  assert.equal(hub.canonical, 'compare/');
+  assert.equal(hub.html, pagesOf.find((p) => p.dir === 'compare/').html);
+});
+
 test('the Slop 365 page links to each of its tools', { skip: !shows(SLOP365) && 'not indexed, or an app of the page is hidden' }, () => {
   const h = html['slop-365'];
   assert.ok(h, 'no Slop 365 page');

@@ -85,4 +85,9 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'photoslop.layer.shape_other': 'Фигура {n}',
   'photoslop.layer.auto_enhance': 'Автоулучшение {n}',
   'photoslop.layer.remove_object': 'Удаление объекта {n}',
+  'photoslop.core.too_large': 'Это изображение слишком большое для этого браузера: {w} × {h} пикс.',
+  'photoslop.core.too_large_title': 'Изображение слишком большое',
+  'photoslop.core.too_large_open': '«{name}» имеет размер {w} × {h} пикс., больше, чем этот браузер может удержать в одном изображении. Открыть в размере {sw} × {sh} пикс.?',
+  'photoslop.core.open_smaller': 'Открыть меньше',
+  'photoslop.core.size_capped': 'Размер {w} × {h} пикс. — максимум, который может удержать этот браузер',
 });

@@ -9,7 +9,8 @@ import * as cmd from './commands.js';
 import { startEdit } from './editor.js';
 import { cellAt } from './pointer.js';
 import * as OBJ from './objects.js';
-import { MAX_ROWS, MAX_COLS } from '../engine/refs.js';
+import * as DATA from './data.js';
+import { MAX_ROWS, MAX_COLS, colName } from '../engine/refs.js';
 import { t } from '../i18n.js';
 
 const pick = (menu, ids) => ids.map((id) => menu.find((i) => i && i.id === id)).filter((i) => i !== undefined);
@@ -29,25 +30,33 @@ function cellItems(multi) {
   out.push(...pick(M.Edit, ['edit.cut', 'edit.copy', 'edit.paste']), '-', ...pick(M.Edit, ['edit.clear', 'edit.clearAll']), '-', ...pick(M.Format, ['format.bold', 'format.italic', 'format.nf']));
   return out;
 }
-function rowItems(r) {
+// The header menus act on the lines selected (resolve keeps whole rows or columns that include the header, else selects
+// that one line), so Clear and Hide on rows 2-6 clear and hide all five, as in Excel and Sheets
+function rowItems() {
+  const { r1, r2 } = range();
   return [
-    { label: t('tables.ctx.select_row'), act: () => A.selectLine('row', r) },
-    { label: t('tables.cmd.edit_clear'), act: () => { A.selectLine('row', r); A.clearRange('contents'); } },
+    { label: t('tables.ctx.select_row'), act: () => A.selectLine('row', r1) },
+    { label: t('tables.cmd.edit_clear'), act: () => A.clearRange('contents') },
     '-',
     ...pick(cmd.menus().Edit, ['rows.insertAbove', 'rows.insertBelow', 'rows.delete']),
     '-',
-    { label: t('tables.ctx.hide_row'), act: () => A.setHidden('row', r, r, true) },
+    { label: r1 === r2 ? t('tables.ctx.hide_row') : t('tables.ctx.hide_rows', { from: r1 + 1, to: r2 + 1 }), act: () => A.setHidden('row', r1, r2, true) },
     ...showAllItem(),
   ];
 }
-function colItems(c) {
+function colItems() {
+  const { c1, c2 } = range();
   return [
-    { label: t('tables.ctx.select_col'), act: () => A.selectLine('col', c) },
-    { label: t('tables.cmd.edit_clear'), act: () => { A.selectLine('col', c); A.clearRange('contents'); } },
+    { label: t('tables.ctx.select_col'), act: () => A.selectLine('col', c1) },
+    { label: t('tables.cmd.edit_clear'), act: () => A.clearRange('contents') },
+    '-',
+    { label: t('tables.cmd.data_sort_asc'), act: () => DATA.sortBy(false, c1) },
+    { label: t('tables.cmd.data_sort_desc'), act: () => DATA.sortBy(true, c1) },
+    { label: t('tables.cmd.data_filter'), act: () => DATA.filterDialog(c1) },
     '-',
     ...pick(cmd.menus().Edit, ['cols.insertLeft', 'cols.insertRight', 'cols.delete']),
     '-',
-    { label: t('tables.ctx.hide_col'), act: () => A.setHidden('col', c, c, true) },
+    { label: c1 === c2 ? t('tables.ctx.hide_col') : t('tables.ctx.hide_cols', { from: colName(c1), to: colName(c2) }), act: () => A.setHidden('col', c1, c2, true) },
     ...showAllItem(),
   ];
 }
@@ -75,9 +84,9 @@ function resolve(target, ev) {
   const box = target.closest('.chart-box');
   if (box) return OBJ.chartItems(box.dataset.id);
   const ch = target.closest('.ch[data-c]');
-  if (ch) { const c = +ch.dataset.c; if (!wholeColIn(c)) A.selectLine('col', c); return colItems(c); }
+  if (ch) { const c = +ch.dataset.c; if (!wholeColIn(c)) A.selectLine('col', c); return colItems(); }
   const rh = target.closest('.rh[data-r]');
-  if (rh) { const r = +rh.dataset.r; if (!wholeRowIn(r)) A.selectLine('row', r); return rowItems(r); }
+  if (rh) { const r = +rh.dataset.r; if (!wholeRowIn(r)) A.selectLine('row', r); return rowItems(); }
   const cell = target.closest('[data-rc]'), under = !cell && target.closest('#vp') ? cellAt(ev) : null;
   if (cell || under) {
     const [r, c] = cell ? cell.dataset.rc.split(',').map(Number) : [under.r, under.c];

@@ -112,4 +112,5 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'pdf.app.preview_step1': '拖入 PDF 或图片',
   'pdf.app.preview_step2': '重新排序、合并、签名或盖章页面',
   'pdf.app.preview_step3': '下载新的 PDF',
+  'pdf.app.wait_edit': '请稍候：页面的更改仍在进行中。',
 });

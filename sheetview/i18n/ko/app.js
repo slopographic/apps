@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'sheetview.app.commands_label': '명령 (모든 명령 검색)',
   'sheetview.app.menu': '메뉴',
   'sheetview.app.open_files': '파일 열기',
+  'sheetview.tabs.blank': '새 시트',
   'sheetview.app.sheets': '시트',
   'sheetview.app.sheet': '시트',
   'sheetview.app.empty_title': '스프레드시트를 열어 살펴보세요.',

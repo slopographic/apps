@@ -85,6 +85,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'crm.bk.del_body': 'Sie wandern in die Liste der gelöschten Kunden. Die Aufträge und Rechnungen bleiben erhalten.',
   'crm.bk.del_keep': 'Angebote, Aufträge und Rechnungen bleiben erhalten und zeigen weiterhin ihre Namen. Dies kann nicht rückgängig gemacht werden.',
   'crm.bk.deleted': 'Gelöscht',
+  'crm.bk.del_undo': 'Angebote, Aufträge und Rechnungen bleiben erhalten und zeigen weiterhin ihre Namen. Rückgängig in der folgenden Meldung holt sie zurück.',
+  'crm.bk.restored': '{what} wiederhergestellt',
   'crm.bk.stage_aria': 'Phase der ausgewählten Kunden ändern',
   'crm.bk.stage': 'Phase ändern…',
   'crm.bk.date_aria': 'Datum der Wiedervorlage für die ausgewählten Kunden',

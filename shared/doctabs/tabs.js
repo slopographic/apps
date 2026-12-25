@@ -29,6 +29,11 @@
     return Promise.resolve(window.confirm(msg));
   }
   function defaultToast(msg) { if (window.SlopUI && SlopUI.toast) SlopUI.toast(msg, 3200); }
+  /* The strip's keys. A browser tab never gets Ctrl+W, Ctrl+T or Ctrl+Tab (Cmd on a Mac: Ctrl+W closes the whole app), so
+   * there it shows Alt+W, Alt+T and Alt+PageDown/PageUp; an installed app shows Ctrl. Both sets work wherever they arrive. */
+  const standalone = () => { try { return matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch (e) { return false; } };
+  const keyOf = (k) => (standalone() ? 'Ctrl+' : 'Alt+') + k;   // 'Alt+W', for SlopUI.menu rows (it shows ⌥ and ⌘ on a Mac)
+  const keyText = (k) => (/Mac|iPhone|iPad/.test(navigator.platform || '') ? keyOf(k).replace('Ctrl+', '⌘').replace('Alt+', '⌥') : keyOf(k));
 
   /** mount(hostEl, adapter, opts): opts = { appId, confirm(title, msg, ok) -> Promise<bool>, toast(msg), keys: true }. */
   function mount(host, adapter, opts = {}) {
@@ -44,9 +49,10 @@
     const hostKey = (/(?:^|;)\s*aria-label:([\w.-]+)/.exec(host.getAttribute('data-i18n-attr') || '') || [])[1];   // a marked host label: its key, kept
     const hostLabel = hostKey && win.SlopI18n ? win.SlopI18n.t(hostKey) : host.getAttribute('aria-label');
     const strip = make(d, 'div', { class: 'sl-doctabs-strip', role: 'tablist', 'aria-label': hostLabel || tr('ui.tabs.open_docs', 'Open documents'), 'data-i18n-attr': hostKey ? 'aria-label:' + hostKey : hostLabel ? null : 'aria-label:ui.tabs.open_docs' });
-    const plus = make(d, 'button', { type: 'button', class: 'sl-doctabs-new', title: tr('ui.tabs.new_tip', 'New document (Ctrl+T)'), 'aria-label': tr('ui.new_document', 'New document'), 'data-i18n-attr': 'title:ui.tabs.new_tip;aria-label:ui.new_document' }, ['+']);
+    const plus = make(d, 'button', { type: 'button', class: 'sl-doctabs-new', 'aria-label': tr('ui.new_document', 'New document'), 'data-i18n-attr': 'aria-label:ui.new_document' }, ['+']);
+    const plusTip = () => { plus.title = tr('ui.tabs.new_tip_key', 'New document ({key})', { key: keyText('T') }); };
     const more = make(d, 'button', { type: 'button', class: 'sl-doctabs-more', title: tr('ui.tabs.all', 'All open documents'), 'aria-label': tr('ui.tabs.all', 'All open documents'), 'data-i18n-attr': 'title:ui.tabs.all;aria-label:ui.tabs.all', 'aria-haspopup': 'menu' }, ['⋯']);
-    more.hidden = true;
+    more.hidden = true; plusTip();
     host.classList.add('sl-doctabs'); host.append(strip, plus, more);
 
     const call = (name, ...a) => (typeof adapter[name] === 'function' ? adapter[name](...a) : undefined);
@@ -55,10 +61,8 @@
     const dirtyOf = (t) => !!call('dirty', t.doc);
     const emit = (why, t, other) => { for (const fn of [...listeners]) { try { fn(why, t, api, other); } catch (e) { console.warn(e); } } };
 
-    const offLang = window.SlopI18n && SlopI18n.on ? SlopI18n.on(() => { if (!edit) render(); }) : null;   // the tabs' words after a language change
-    function checkOverflow() {
-      more.hidden = !(tabs.length > 1 && strip.scrollWidth > strip.clientWidth + 1);
-    }
+    const offLang = window.SlopI18n && SlopI18n.on ? SlopI18n.on(() => { plusTip(); if (!edit) render(); }) : null;   // the tabs' words after a language change
+    function checkOverflow() { more.hidden = !(tabs.length > 1 && strip.scrollWidth > strip.clientWidth + 1); }
     function render() {
       strip.replaceChildren(...tabs.map(tabEl));
       const act = strip.querySelector('.sl-doctab[aria-selected="true"]');
@@ -67,7 +71,7 @@
     }
     function tabEl(t) {
       const on = t === cur, name = titleOf(t);
-      const x = make(d, 'button', { type: 'button', class: 'sl-doctab-x', title: tr('ui.tabs.close_tip', 'Close (Ctrl+W)'), 'aria-label': tr('ui.close_name', 'Close {name}', { name }) }, ['×']);
+      const x = make(d, 'button', { type: 'button', class: 'sl-doctab-x', title: tr('ui.tabs.close_tip_key', 'Close ({key})', { key: keyText('W') }), 'aria-label': tr('ui.close_name', 'Close {name}', { name }) }, ['×']);
       x.addEventListener('click', (e) => { e.stopPropagation(); close(t.doc); });
       const editing = edit && edit.id === t.id;
       const label = editing ? editor(t) : make(d, 'span', { class: 'sl-doctab-name' }, [name]);
@@ -160,15 +164,8 @@
       render();
       emit('activate', t, old);
     }
-    function activate(doc) {
-      const t = find(doc);
-      if (t && t !== cur) switchTo(t);
-    }
-    function step(dir) {
-      if (tabs.length < 2 || !cur) return;
-      const i = tabs.indexOf(cur);
-      activate(tabs[(i + dir + tabs.length) % tabs.length].doc);
-    }
+    function activate(doc) { const t = find(doc); if (t && t !== cur) switchTo(t); }
+    function step(dir) { if (tabs.length > 1 && cur) activate(tabs[(tabs.indexOf(cur) + dir + tabs.length) % tabs.length].doc); }
 
     /** Open a document as a tab. opts: { id, driveId, origName, name, activate = true, append = false }.
      * origName is the file's original name (kept as is); name is a display name set by an earlier rename. */
@@ -225,9 +222,9 @@
       if (d.querySelector('.sui-back:not(.sui-out):not(.sui-modeless)')) return; // a question is open (Close document?): its keys only
       const a = d.activeElement;
       if (e.key === 'F2' && cur && (!a || a === d.body || strip.contains(a)) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); startEdit(cur); return; }
-      if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
-      const k = e.key.toLowerCase();
-      if (e.key === 'Tab') { e.preventDefault(); step(e.shiftKey ? -1 : 1); }
+      const mod = (e.ctrlKey || e.metaKey) && !e.altKey, alt = e.altKey && !e.ctrlKey && !e.metaKey; if (!mod && !alt) return;
+      const k = alt && e.code ? e.code.replace(/^Key/, '').toLowerCase() : e.key.toLowerCase();   // Alt by the key's place: Option+W types ∑ on a Mac
+      if (mod ? e.key === 'Tab' : e.key === 'PageDown' || e.key === 'PageUp') { e.preventDefault(); step(e.key === 'PageUp' || (mod && e.shiftKey) ? -1 : 1); }
       else if (k === 'w' && !e.shiftKey) { e.preventDefault(); close(); }
       else if (k === 't' && !e.shiftKey) { e.preventDefault(); newTab(); }
     };
@@ -293,6 +290,7 @@
   }
 
   NS.mount = mount;
+  NS.keyOf = keyOf;
   NS.newId = newId;
   NS.rename = rename;
 })();

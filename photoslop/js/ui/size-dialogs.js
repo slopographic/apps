@@ -29,7 +29,7 @@ function dlgCanvasSize() {
   dialog({ title: SZ('canvas_title'), body: h('div', { class: 'form' }, h('p', { class: 'dlg-p' }, SZ('current', { w: D.w, h: D.h })), field(SZ('width'), w, 'px'), field(SZ('height'), hh, 'px'),
     h('div', { class: 'field' }, h('span', { class: 'field-l' }, SZ('anchor')), anchorGrid(st)), field(SZ('new_area'), fill)),
     buttons: [{ label: tr('menu.cancel') }, { label: tr('menu.ok'), primary: true, act: () => {
-      const nw = szClamp(+w.value), nh = szClamp(+hh.value);
+      const { w: nw, h: nh } = capDocSize(szClamp(+w.value), szClamp(+hh.value));
       if (nw === D.w && nh === D.h) return;
       resizeCanvas(nw, nh, Math.round(((nw - D.w) * st.ax) / 2), Math.round(((nh - D.h) * st.ay) / 2), SZ('canvas_title'), canvasFill(fill.value));
       fitView();
@@ -83,6 +83,7 @@ function dlgImageSize() {
     h('div', { class: 'field' }, h('span', { class: 'field-l' }, SZ('units')), unit), h('div', { class: 'field' }, link), field(SZ('resample'), mode), prev, info),
     buttons: [{ label: tr('menu.cancel') }, { label: tr('menu.ok'), primary: true, act: () => {
       read();
+      Object.assign(st, capDocSize(st.w, st.h));
       if (st.w === pw && st.h === ph) return;
       imageSize(st.w, st.h, mode.value);
       fitView();

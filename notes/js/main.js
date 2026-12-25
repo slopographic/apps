@@ -10,6 +10,8 @@ import { renderEditor, wireEditor } from './editor.js';
 import { resolveMenu, exportMenu, renameFocused } from './menus.js';
 import { blockItems } from './blocks.js';
 import { registerCommands } from './commands.js';
+import { wirePick } from './pick.js';
+import { wireUndo } from './undo.js';
 import { $, t, onLang } from './dom.js';
 
 function refresh() {
@@ -45,6 +47,8 @@ function wire() {
   $('nt-q').addEventListener('input', (e) => { S.query = e.target.value; renderList(); });
   wireEditor({ list: () => { renderList(); tabs.refresh(); }, side: renderSide }); // a typed title also renames the tab
   if (window.SlopCtx) SlopCtx.bind($('nt-app'), resolveMenu);
+  wirePick();
+  wireUndo();
 }
 
 /** The save indicator, and the guard that asks before leaving while a change is not yet in Slop Drive. */

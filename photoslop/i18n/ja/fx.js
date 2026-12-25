@@ -56,4 +56,9 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'photoslop.layer.step_invert_mask': 'マスクを反転',
   'photoslop.layer.step_create_clip': 'クリッピング マスクを作成',
   'photoslop.layer.step_release_clip': 'クリッピング マスクを解除',
+  'photoslop.adj.step_new': '新規{name}レイヤー',
+  'photoslop.adj.step_edit': '{name}を編集',
+  'photoslop.adj.no_pixels': '調整レイヤーにはピクセルがありません。マスクに描いて適用範囲を指定してください',
+  'photoslop.adj.no_merge_into': '調整レイヤーには結合先のピクセルがありません',
+  'photoslop.adj.no_settings': '{name}には変更できる設定がありません',
 });

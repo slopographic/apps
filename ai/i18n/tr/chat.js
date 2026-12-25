@@ -34,6 +34,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ai.chat.from_drive': 'Slop Drive’dan…',
   'ai.chat.text_only': '{name}: şimdilik yalnızca metin dosyaları eklenebilir',
   'ai.chat.first_part': 'ilk 24 bin karakter',
+  'ai.chat.first_chars': 'ilk {n} karakter',
+  'ai.chat.too_long': 'Bu, modelin bir seferde okuyabileceğinden fazla. Daha kısa bir dosya ekleyin veya yeni bir sohbet başlatın.',
   'ai.chat.remove_att': 'Kaldır: {name}',
   'ai.chat.load_first': 'Önce bir model yükleyin',
   'ai.chat.allow': 'İzin ver',

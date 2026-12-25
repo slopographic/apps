@@ -77,4 +77,6 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'fontcreator.sheet.read_n': 'グリフ {n} 個を読み取りました',
   'fontcreator.sheet.empty_n': '（{n} 個の枠は空でした）',
   'fontcreator.sheet.all_empty': 'すべての枠が空でした：より濃いペンで書いてください',
+  'fontcreator.io.unreadable': '{name} はフォントとして読み込めませんでした。ファイルが壊れている可能性があります',
+  'fontcreator.store.not_kept': 'このブラウザはフォントを保存していないため、再読み込みすると失われることがあります。残すにはプロジェクトをダウンロードしてください。',
 });

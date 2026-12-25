@@ -13,7 +13,7 @@
     { id: 'view.list', title: t('quotes.cmd.list'), group: GO, run: () => NS.app.go('list') },
     { id: 'view.data', title: t('quotes.cmd.data'), group: GO, run: () => NS.app.go('data') },
     { id: 'quotes.new', title: t('quotes.cmd.new'), group: QS, keywords: ['add', 'create', 'estimate'], run: () => NS.app.go('new') },
-    { id: 'quotes.save', title: t('quotes.cmd.save'), group: Q, when: () => E().open && (E().status === 'draft' || E().status === 'sent'), run: () => NS.editor.save() },
+    { id: 'quotes.save', title: t('quotes.cmd.save'), group: Q, keys: ['Mod+S'], when: () => E().open && (E().status === 'draft' || E().status === 'sent'), run: () => NS.editor.save() },
     { id: 'quotes.send', title: t('quotes.cmd.send'), group: Q, when: () => editing() && E().status === 'draft', run: () => NS.editor.send() },
     { id: 'quotes.order', title: t('quotes.cmd.order'), group: Q, keywords: ['accept', 'convert'],
       when: () => editing() && E().status !== 'declined' && !E().converted, run: () => NS.editor.toOrder() },

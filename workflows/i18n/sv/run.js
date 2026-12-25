@@ -60,4 +60,6 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'workflows.cmd.ai_run_workflow': 'Arbetsflöden: kör arbetsflödet',
   'workflows.cmd.ai_save_workflow': 'Arbetsflöden: spara i den här webbläsaren',
   'workflows.cmd.ai_export_workflow': 'Arbetsflöden: exportera som en .slopflow-fil',
+  'workflows.run.saving_drive': 'Sparar {i} av {n} i Slop Drive…',
+  'workflows.run.drive_failed': 'Sparade {saved} av {n} filer i Slop Drive, sedan stannade det: {why}',
 });

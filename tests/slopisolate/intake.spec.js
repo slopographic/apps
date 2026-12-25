@@ -39,7 +39,12 @@
   describe('one way in', () => {
     it('boots with the spy in place', async () => { await boot(); expect(typeof CO.files.take).toBe('function'); }, { timeout: 20000 });
     it('the sample button', () => once('sample', () => W.document.getElementById('emptySample').click(), 1), { timeout: 15000 });
-    it('the file picker', () => once('picker', () => { W.SlopUI.pickFiles = async () => two(); return CO.files.open(); }), { timeout: 15000 });
+    it('the file picker, which offers videos too', async () => {
+      let asked = null;
+      await once('picker', () => { W.SlopUI.pickFiles = async (o) => { asked = o; return two(); }; return CO.files.open(); });
+      expect(/image\/\*/.test(asked.accept) && /video\/\*/.test(asked.accept) && /\.mp4/.test(asked.accept)).toBe(true);
+      expect(W.document.getElementById('emptyOpen').textContent.trim()).toBe('Choose images or videos');
+    }, { timeout: 15000 });
     it('a drop on the workspace (the drop zone)', () => once('drop', () => dropOn('#workspace', two())), { timeout: 15000 });
     it('a drop on the queue sidebar, without the "drop on the highlighted area" warning', async () => {
       const toasts = [];

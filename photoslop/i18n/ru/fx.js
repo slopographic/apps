@@ -59,4 +59,9 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'photoslop.layer.step_invert_mask': 'Инвертировать маску',
   'photoslop.layer.step_create_clip': 'Создать обтравочную маску',
   'photoslop.layer.step_release_clip': 'Снять обтравочную маску',
+  'photoslop.adj.step_new': 'Новый слой «{name}»',
+  'photoslop.adj.step_edit': 'Изменить: {name}',
+  'photoslop.adj.no_pixels': 'У корректирующего слоя нет пикселей: рисуйте на его маске, чтобы выбрать, где он действует',
+  'photoslop.adj.no_merge_into': 'У корректирующего слоя нет пикселей для объединения',
+  'photoslop.adj.no_settings': 'У «{name}» нет настроек для изменения',
 });

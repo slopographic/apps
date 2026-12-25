@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'cutout.app.no_image': 'Нет изображения',
   'cutout.app.local_only': 'Только локально',
   'cutout.app.choose_images': 'Выбрать изображения',
+  'cutout.app.choose_files': 'Выбрать изображения или видео',
   'cutout.app.try_sample': 'Попробовать на примере',
   'cutout.app.download_fmt': 'Скачать {fmt}',
   'cutout.app.export_n_zip': 'Экспортировать изображений: {n} (ZIP)',

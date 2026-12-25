@@ -1,8 +1,9 @@
 /* Settings: the Language picker in the Appearance section. A choice is saved through SlopI18n and applies at once on this
- * page. Classic script. Needs shared/i18n/i18n.js (and its strings) loaded first. */
+ * page; the note under it is marked with its key (settings/say.js), so it reads the new language once its tables are in.
+ * Classic script. Needs shared/i18n/i18n.js (and its strings) and settings/say.js loaded first. */
 (function () {
   'use strict';
-  var I = window.SlopI18n;
+  var I = window.SlopI18n, Say = window.SlopSettingsSay;
   var select = document.getElementById('lang-select');
   var note = document.getElementById('lang-note');
   if (!I || !select) return;
@@ -27,7 +28,7 @@
     var r = I.set(code);
     select.value = I.get();
     var name = (I.langs().filter(function (l) { return l.code === code; })[0] || {}).name || code;
-    note.textContent = r.ok ? I.t('settings.language_saved', { name: name }) : r.error;
+    if (r.ok) Say.key(note, 'settings.language_saved', { name: name }); else Say.text(note, r.error);
   });
   render();
   I.on(render);   // the (beta) tag follows a language switch

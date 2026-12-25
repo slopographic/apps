@@ -68,6 +68,7 @@
 .crm-form label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--mute); }
 .crm-form textarea { resize: vertical; }
 .sel-head { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; color: var(--mute); font-size: 13px; }
+.crows .row.is-picked { background: color-mix(in srgb, var(--accent) 16%, var(--panel)); }
 .sel-head input, .row-check { margin: 0; width: 16px; height: 16px; flex: none; accent-color: var(--accent); }
 .bulk { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
 .bulk-count { font-weight: 600; margin-right: 4px; }

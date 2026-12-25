@@ -93,6 +93,17 @@
       await through('launch', 'new', () => W.SV.hub.init(), 1);
       await waitFor(() => W.SV.state.doc.width === 64);
     });
+    it('a file that cannot be placed or opened is refused in the page\'s words', async () => {
+      const IO = W.SV.io, place = IO.placeFile, openDoc = IO.openAsDocument;
+      IO.placeFile = () => Promise.resolve(null); IO.openAsDocument = () => Promise.resolve(false);
+      try {
+        const a = await W.SlopIntake.take([svg('bad.svg')], { to: 'vector' });
+        const b = await W.SlopIntake.take([svg('bad2.svg')], { to: 'vector', mode: 'new' });
+        expect(a.skipped.map((x) => x.reason)).toEqual(['bad.svg ' + W.SV.t('vector.io.not_placed')]);
+        expect(b.skipped.map((x) => x.reason)).toEqual(['bad2.svg ' + W.SV.t('vector.io.not_opened')]);
+        expect(W.SV.t('vector.io.not_placed')).not.toBe('vector.io.not_placed');
+      } finally { IO.placeFile = place; IO.openAsDocument = openDoc; }
+    });
   });
 
   describe('SlopVector: one way out', () => {

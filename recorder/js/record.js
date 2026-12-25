@@ -1,7 +1,8 @@
 /* Slop Recorder: one recording session on top of the state machine (core/state.js): the countdown, MediaRecorder with
  * pause and resume, the live timer, and the recording as a Blob with its length written in (core/webm.js). Classic script:
  * SlopRec.session.
- *   const s = SlopRec.session.create({ onChange(state, info), onTick(info), onDone(result), onError(err) });
+ *   const s = SlopRec.session.create({ onChange(state, info), onTick(info), onDone(result), onError(err), onEnd() });
+ *   (a recorder error: onError, then onDone with the part recorded before it, or onEnd when there is none)
  *   await s.start(opts)    asks for the sources (capture.js), counts down, records
  *   s.pause(); s.resume(); s.stop(); s.cancel()   (cancel: the countdown, or a recording thrown away)
  *   s.state, s.elapsed(), s.preview (the stream to show while recording), s.notes
@@ -19,7 +20,7 @@
 
   function create(hooks = {}) {
     const m = R.state.create();
-    let cap = null, rec = null, chunks = [], mime = '', stopTick = null, done = null, opts = null, starting = null;
+    let cap = null, rec = null, chunks = [], mime = '', stopTick = null, done = null, opts = null, starting = null, failed = false;
     const info = () => ({ state: m.state, elapsed: m.elapsed(now()), left: m.left(now()), notes: cap ? cap.notes : [] });
     const emit = () => { if (hooks.onChange) hooks.onChange(m.state, info()); };
     m.on(emit);
@@ -54,15 +55,25 @@
       rec.start(1000);
       return began.then(() => at);
     }
+    /** The recorder failed (an encoder error, a shared window that changed): what it recorded before is kept and handed to
+     *  the page as the recording (onDone); with nothing recorded the session ends (onEnd), so Record works again. */
     function fail(err) {
-      release();
-      if (m.can('stop')) m.stop(now());
+      if (failed) return;
+      failed = true;
+      const live = m.can('stop');
+      if (live) m.stop(now());
+      else if (m.state === 'countdown') m.cancel(now());
+      if (rec && rec.state !== 'inactive') { try { rec.stop(); } catch (e) { /* the error stopped it */ } }
+      if (done) done = Promise.race([done, new Promise((res) => setTimeout(res, 2000))]);   // no stop event after the error
       if (hooks.onError) hooks.onError(err);
+      if (live) finish(true).catch((e) => console.error(e));
+      else { release(); if (hooks.onEnd) hooks.onEnd(); }
     }
-    async function finish() {
+    async function finish(partial) {
       const ms = m.elapsed(now()), pausedMs = m.paused(now());
       await done;
       release();
+      if (partial && !chunks.length) { m.discard(now()); if (hooks.onEnd) hooks.onEnd(); return null; }
       const type = (rec && rec.mimeType) || mime || 'video/webm', raw = new Blob(chunks, { type: type.split(';')[0] });
       const ext = R.plan.extOf(type);
       let blob = raw, len = ms;

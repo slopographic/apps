@@ -9,6 +9,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'gallery.menu.disliked': 'Não curtida',
   'gallery.menu.clear_like': 'Limpar curtida ou não curtida',
   'gallery.menu.add_tag': 'Adicionar marcador…',
+  'gallery.menu.remove_tag': 'Remover tag',
   'gallery.menu.add_to_album': 'Adicionar ao álbum',
   'gallery.menu.new_album': 'Novo álbum…',
   'gallery.menu.remove_from_album': 'Remover deste álbum',

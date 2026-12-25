@@ -49,4 +49,6 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'html2pdf.status.builtin': 'wbudowany',
   'html2pdf.status.not_opened': 'Okno wydruku się nie otworzyło.',
   'html2pdf.cmd.open': 'Otwórz plik HTML…',
+  'html2pdf.source.attach_files': 'Dołącz lokalne obrazy i arkusze stylów…',
+  'html2pdf.source.clear_files': 'Wyczyść dołączone pliki',
 });

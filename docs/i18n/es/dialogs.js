@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'docs.ol.last': 'Esta sección ya es la última de su nivel',
   'docs.ol.lowest': 'El Encabezado 3 es el nivel más bajo del esquema',
   'docs.ol.top': 'El Encabezado 1 ya es el nivel superior',
+  'docs.ol.new_section': 'Nueva sección',
   'docs.ol.rename_title': 'Cambiar nombre de la sección',
   'docs.ol.rename_label': 'Encabezado',
   'docs.ol.delete': 'Eliminar sección',

@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'effects.undo.delete_keys': 'Eliminar fotogramas clave',
   'effects.undo.paste_keys': 'Pegar fotogramas clave',
   'effects.undo.move_keys': 'Mover fotogramas clave',
+  'effects.ctx.copy_keys': 'Copiar fotogramas clave',
+  'effects.ctx.delete_keys': 'Eliminar fotogramas clave',
+  'effects.ctx.add_layer': 'Añadir capa',
 });

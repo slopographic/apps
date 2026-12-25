@@ -13,6 +13,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'sheetview.app.commands_label': 'الأوامر (ابحث في كل الأوامر)',
   'sheetview.app.menu': 'القائمة',
   'sheetview.app.open_files': 'الملفات المفتوحة',
+  'sheetview.tabs.blank': 'ورقة جديدة',
   'sheetview.app.sheets': 'الأوراق',
   'sheetview.app.sheet': 'الورقة',
   'sheetview.app.empty_title': 'افتح جدول بيانات لتصفحه.',

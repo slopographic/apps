@@ -15,6 +15,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'press.menu.composer': 'Impaginatore',
   'press.menu.arrange': 'Disponi',
   'press.menu.fitting': 'Adattamento',
+  'press.menu.align': 'Allinea',
+  'press.menu.distribute': 'Distribuisci',
   'press.menu.text_wrap': 'Rientro testo',
   'press.menu.theme': 'Tema',
   'press.menu.hub_unavailable': 'Slop Hub non disponibile',

@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'vector.act.help_shortcuts': '키보드 단축키',
   'vector.act.help_about': 'SlopVector 정보',
   'vector.act.help_commands': '명령 검색…',
+  'vector.act.type_on_path': '경로에 붙이기',
+  'vector.act.type_release_path': '경로에서 떼기',
+  'vector.act.type_path_start': '경로에서 시작…',
+  'vector.act.object_trace': '이미지 트레이스…',
 });

@@ -63,6 +63,12 @@
 /* a drawer's × has a row of its own at the top (drawers start with a list that would run under it) */
 .ssh-phone .ssh-panel.ssh-start > .ssh-x, .ssh-phone .ssh-panel.ssh-end > .ssh-x { display: flex; float: none; margin-block-end: 0; background: inherit; }
 .ssh-phone .ssh-panel:not(.ssh-on) { box-shadow: none; }
+/* the grip: the browser leaves a finger's drag down here to the sheet (elsewhere a drag pans, and the browser cancels it) */
+.ssh-grip { display: none; }
+.ssh-phone .ssh-panel:not(.ssh-start):not(.ssh-end) > .ssh-grip { display: block; position: sticky; inset-block-start: 0; z-index: 2; inline-size: 120px; block-size: 22px;
+  box-sizing: border-box; padding-block-start: 8px; margin-inline: auto; margin-block-end: -22px; touch-action: none; cursor: grab; }
+.ssh-grip::before { content: ''; display: block; inline-size: 36px; block-size: 4px; margin-inline: auto; border-radius: 2px; background: currentColor; opacity: .3; }
+.ssh-phone .ssh-panel:not(.ssh-start):not(.ssh-end) > .ssh-x { touch-action: none; }
 .ssh-phone .ssh-panel.ssh-on { transform: none; visibility: visible; transition: transform .22s ease; }
 @media (prefers-reduced-motion: reduce) { .ssh-phone .ssh-panel, .ssh-phone .ssh-panel.ssh-on { transition: none; } }`;
 
@@ -109,10 +115,13 @@
     const xWords = () => { x.title = o.label ? tr('ui.close_name', 'Close {name}', { name: lab(o.label).toLowerCase() }) : tr('menu.close', 'Close'); x.setAttribute('aria-label', x.title); };
     xWords();
     const offLang = g.SlopI18n && g.SlopI18n.on ? g.SlopI18n.on(xWords) : null;   // a language change (shared/i18n)
-    // The × is the panel's first child; an app that redraws the panel's content gets it back at once.
-    const ensureX = () => { if (x.parentNode !== panel || panel.firstChild !== x) panel.prepend(x); };
+    // A bottom sheet's grip, under the × (a drag handle, aria-hidden: the × and Escape close it without a finger).
+    const grip = side === 'bottom' ? doc.createElement('div') : null;
+    if (grip) { grip.className = 'ssh-grip'; grip.setAttribute('aria-hidden', 'true'); }
+    // The × is the panel's first child (the grip next); an app that redraws the panel's content gets them back at once.
+    const ensureX = () => { if (x.parentNode !== panel || panel.firstChild !== x) panel.prepend(x); if (grip && x.nextSibling !== grip) x.after(grip); };
     ensureX();
-    const mo = win.MutationObserver ? new win.MutationObserver(() => { if (x.parentNode !== panel) ensureX(); }) : null;
+    const mo = win.MutationObserver ? new win.MutationObserver(() => { if (x.parentNode !== panel || (grip && grip.parentNode !== panel)) ensureX(); }) : null;
     if (mo) mo.observe(panel, { childList: true });
 
     const isOpen = () => panel.classList.contains('ssh-on');
@@ -170,14 +179,18 @@
     const onOutside = (e) => { if (isOpen() && mq.matches && !inside(e.target) && !(e.target.closest && e.target.closest(OVER_TAP))) set(false, 'outside'); };
     doc.addEventListener('pointerdown', onOutside, true);
 
-    // a swipe in the closing direction closes it: down from the top 56 px of a bottom sheet, sideways anywhere on a drawer
+    // a swipe in the closing direction closes it: down from the grip or the top 56 px of a bottom sheet, sideways anywhere
+    // on a drawer. A finger's drag down is the sheet's only on the grip and the × (touch-action: none); elsewhere the
+    // browser may take it for a scroll and cancel it (pointercancel), which leaves the sheet open.
     let drag = null;
     const dirX = side === 'bottom' ? 0 : (side === 'start') !== RTL(panel) ? -1 : 1;
     const onDown = (e) => {
       if (!isOpen() || !mq.matches || (e.pointerType === 'mouse' && e.button !== 0)) return;
       if (e.target.closest && e.target.closest('input, select, textarea, [contenteditable="true"], button:not(.ssh-x)')) return;
-      if (!dirX && (e.clientY - panel.getBoundingClientRect().top > 56 || panel.scrollTop > 0)) return;
-      drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      const onGrip = grip && e.target === grip;
+      if (!dirX && !onGrip && (e.clientY - panel.getBoundingClientRect().top > 56 || panel.scrollTop > 0)) return;
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, grip: onGrip };
+      if (onGrip) try { grip.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic pointer */ }
     };
     const onMove = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
@@ -189,9 +202,20 @@
     const onUp = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       const d = dirX ? (e.clientX - drag.x) * dirX : e.clientY - drag.y;
+      if (drag.grip) gripMoved = Math.abs(e.clientX - drag.x) >= 10 || Math.abs(d) >= 10;
       drag = null; panel.style.transform = '';
       if (e.type === 'pointerup' && d > 80) close(false);
     };
+    /* A tap on the grip is for what it lies over (the middle of the sheet's first row: a title, a status button). Only a
+     * click the browser gives the grip is passed on: WebKit already sends a tap's click to the button under it. */
+    let gripMoved = false;
+    if (grip) grip.addEventListener('click', (e) => {
+      if (gripMoved) { gripMoved = false; return; }   // the end of a drag, not a tap
+      grip.style.pointerEvents = 'none';
+      const el = doc.elementFromPoint(e.clientX, e.clientY);
+      grip.style.pointerEvents = '';
+      if (el && el !== panel && panel.contains(el) && el.click) el.click();
+    });
     panel.addEventListener('pointerdown', onDown);
     win.addEventListener('pointermove', onMove);
     win.addEventListener('pointerup', onUp);
@@ -200,7 +224,7 @@
     return (me.api = {
       panel, side, open: () => set(true, 'api'), close: () => close(false), toggle: () => set(!isOpen(), 'api'), isOpen, isPhone: () => mq.matches,
       destroy() {
-        set(false, 'destroy'); live.delete(me); win.removeEventListener('slopkeyboard', onKb); if (mo) mo.disconnect(); if (offLang) offLang(); x.remove(); mq.removeEventListener('change', phoneClass); root.classList.remove('ssh-phone');
+        set(false, 'destroy'); live.delete(me); win.removeEventListener('slopkeyboard', onKb); if (mo) mo.disconnect(); if (offLang) offLang(); x.remove(); if (grip) grip.remove(); mq.removeEventListener('change', phoneClass); root.classList.remove('ssh-phone');
         panel.classList.remove('ssh-panel', 'ssh-sheet', 'ssh-start', 'ssh-end');
         if (o.triggers) { o.triggers.removeEventListener('pointerdown', onTriggerDown, true); o.triggers.removeEventListener('keydown', onTriggerDown, true); o.triggers.removeEventListener('click', onTrigger); }
         for (const t of toggles) t.removeEventListener('click', onToggle);

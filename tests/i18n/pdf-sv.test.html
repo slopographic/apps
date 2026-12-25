@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="slop-test-lang" content="default">
   <title>PDF editor in Swedish</title>
-  <!-- Covers: pdf/i18n/index.js, pdf/js/core/util.js, pdf/js/editor/annots.js, pdf/js/ui/app.js, pdf/js/ui/menus.js, shared/i18n/i18n.js, shared/i18n/ui/sv.js -->
+  <!-- Covers: pdf/i18n/index.js, pdf/js/core/util.js, pdf/js/io/export.js, pdf/js/editor/annots.js, pdf/js/ui/app.js, pdf/js/ui/menus.js, shared/i18n/i18n.js, shared/i18n/ui/sv.js -->
   <!-- Covers (strings): pdf/js/core/history.js pdf/js/editor/block-copy.js pdf/js/editor/callout.js
         pdf/js/editor/font-check.js pdf/js/editor/layers-ops.js pdf/js/editor/notes-view.js pdf/js/editor/notes.js
         pdf/js/editor/step.js pdf/js/editor/texthl.js pdf/js/find/bar.js pdf/js/io/export-notes.js
@@ -66,6 +66,11 @@
       expect(Ed.propLabel('borderC')).toBe('kantlinjefärg');
       expect(f.contentWindow.SlopI18n.t('pdf.ed.undo_change_prop', { prop: Ed.propLabel('color') })).toBe('Ändra färg');
       expect(Ed.propLabel('someNewProp')).toBe('someNewProp');
+      // page-range errors (Split, Export, Paste on pages) are Swedish too (pdf/js/core/util.js)
+      const err = (s) => { try { f.contentWindow.SP.util.parseRanges(s, 5); } catch (e) { return e.message; } return ''; };
+      expect(err('')).toContain('sidintervall');
+      expect(err('abc')).toBe('”abc” är inget sidintervall');
+      expect(err('1-9')).toBe('”1-9” ligger utanför 1–5');
     });
 
     it('switching to English live switches back, then Swedish again', async () => {

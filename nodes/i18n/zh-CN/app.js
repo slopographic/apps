@@ -102,4 +102,12 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'nodes.err.already': '已经连接',
   'nodes.err.loop': '此连线会形成循环',
   'nodes.err.no_wire': '没有此连线',
+  'nodes.st.copied_n': '已复制 {n} 个节点。在画布上右键单击即可粘贴。',
+  'nodes.st.duplicated_n': '已创建 {n} 个节点的副本。',
+  'nodes.st.deleted_n': '已删除 {n} 个节点。',
+  'nodes.st.selected_n': '已选择 {n} 个节点。',
+  'nodes.st.selected_n#one': '已选择 {n} 个节点。',
+  'nodes.dlg.delete_n': '删除 {n} 个节点',
+  'nodes.dlg.delete_n_body': '移除这些节点及其连线？撤销可以恢复。',
+  'nodes.dlg.keys_select': 'Shift+单击或 Ctrl+单击可将节点加入选择或从中移除 · 在画布上按住 Shift 拖动可框选节点 · Ctrl+A 全选。拖动、复制、创建副本和删除都会作用于所有选中的节点。',
 });

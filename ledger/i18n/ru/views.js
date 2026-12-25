@@ -205,4 +205,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'ledger.sie.y_two': 'в нём меньше двух строк с суммой',
   'ledger.sie.y_no_code': 'у одного из его счетов здесь нет свободного кода',
   'ledger.sie.y_v_off': 'не сходится (расхождение {n})',
+  'ledger.j.count_of': '{n} из {total} проводок',
+  'ledger.j.more': 'Показать ещё {n}',
+  'ledger.sie.posting': 'Проведение проводок: {i} из {n}…',
 });

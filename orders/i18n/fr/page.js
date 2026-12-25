@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'orders.cmd.samples': 'Commandes : exemples aléatoires… (options)',
   'orders.cmd.del_samples': 'Commandes : supprimer tous les exemples…',
   'orders.cmd.save': 'Commande : enregistrer',
+  'orders.cmd.pdf': 'Commande : exporter en PDF',
   'orders.cmd.confirm': 'Commande : confirmer (brouillon vers confirmée)',
   'orders.cmd.fulfil': 'Commande : livrer et sortir le stock…',
   'orders.cmd.cancel': 'Commande : annuler…',

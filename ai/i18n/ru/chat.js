@@ -35,6 +35,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'ai.chat.from_drive': 'Из Slop Drive…',
   'ai.chat.text_only': '{name}: пока можно прикреплять только текстовые файлы',
   'ai.chat.first_part': 'первые 24 тыс. символов',
+  'ai.chat.first_chars': 'первые {n} символов',
+  'ai.chat.too_long': 'Это больше, чем модель может прочитать за раз. Прикрепите более короткий файл или начните новый чат.',
   'ai.chat.remove_att': 'Убрать {name}',
   'ai.chat.load_first': 'Сначала загрузите модель',
   'ai.chat.allow': 'Разрешить',

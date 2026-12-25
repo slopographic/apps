@@ -54,6 +54,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'biz.ln.custom': 'Freie Position (ohne Produkt)',
   'biz.ln.new_product': '+ Neues Produkt …',
   'biz.ln.desc': 'Beschreibung',
+  'biz.ln.removed': 'Position entfernt',
   'biz.ln.qty': 'Menge',
   'biz.ln.unit_price': 'Einzelpreis ({currency})',
   'biz.ln.tax': 'Steuer %',

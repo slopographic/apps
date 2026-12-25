@@ -57,4 +57,9 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'photoslop.layer.step_invert_mask': 'Invertir máscara',
   'photoslop.layer.step_create_clip': 'Crear máscara de recorte',
   'photoslop.layer.step_release_clip': 'Liberar máscara de recorte',
+  'photoslop.adj.step_new': 'Nueva capa {name}',
+  'photoslop.adj.step_edit': 'Editar {name}',
+  'photoslop.adj.no_pixels': 'Una capa de ajuste no tiene píxeles: pinta en su máscara para elegir dónde se aplica',
+  'photoslop.adj.no_merge_into': 'Una capa de ajuste no tiene píxeles en los que fusionarse',
+  'photoslop.adj.no_settings': '{name} no tiene ajustes que cambiar',
 });

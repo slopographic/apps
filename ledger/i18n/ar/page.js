@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ledger.cmd.bank': 'الانتقال إلى البنك',
   'ledger.cmd.fin': 'الانتقال إلى القوائم المالية (الأرباح والخسائر، الميزانية)',
   'ledger.cmd.bank_import': 'البنك: استيراد كشف…',
+  'ledger.page.j_search': 'ابحث في البيان أو المصدر أو الحساب',
+  'ledger.page.all_dates': 'كل التواريخ',
+  'ledger.page.j_none': 'لا يوجد قيد يطابق البحث والفترة.',
 });

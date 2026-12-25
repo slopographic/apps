@@ -63,5 +63,5 @@
   /** Puts the PNG on the buffer only, at the start of a drag (no clipboard write, and synchronous for the drag). */
   const forDrag = (png) => B().put(item(png), { system: false });
 
-  g.QRSave = Object.freeze({ baseName, saveTo, chooseFolder, settingsFor, openPicked, toBuffer, forDrag, item });
+  g.QRSave = Object.freeze({ slug, baseName, saveTo, chooseFolder, settingsFor, openPicked, toBuffer, forDrag, item });
 })(typeof window !== 'undefined' ? window : globalThis);

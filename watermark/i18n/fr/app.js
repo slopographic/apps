@@ -114,4 +114,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'watermark.cmd.apply': 'Appliquer à tous',
   'watermark.cmd.zip': 'Tout télécharger (ZIP)',
   'watermark.cmd.clear': 'Vider la liste',
+  'watermark.undo.change': 'Modifier le filigrane',
+  'watermark.undo.group': 'Modifier un groupe',
+  'watermark.undo.undone': 'Annulé : {what}.',
+  'watermark.undo.reset_done': 'Le filigrane est revenu aux valeurs par défaut',
 });

@@ -1,6 +1,7 @@
-# Transform helpers: original aspect ratio
+# Transform helpers: original aspect ratio, align and distribute
 
 ## Files
+- `align.js`: `window.SlopAlign` (a classic script, no dependencies). Pure maths on axis-aligned `{ x, y, w, h }` boxes (pass each object's bounds with its rotation in them): `bounds(boxes)`, `align(boxes, how, ref)` with `how` left, hcenter, right, top, vcenter or bottom (`ref` defaults to the box around the selection; pass the page or slide to align to it), and `distribute(boxes, how)` with `how` 'h' or 'v' (equal gaps) or 'hcenter' or 'vcenter' (equal steps between centres; three boxes or more, the outermost stay put). Both return one `{ dx, dy }` per box, in box order; the app applies them as one undo step. Used by Slides (`slides/js/ui/arrange.js`) and Slop Press. Tests: `tests/node/transform-align.test.mjs`.
 - `aspect.js`: `window.SlopAspect` (a classic script, no dependencies, under 60 lines). Used by PhotoSlop Free Transform, SlopVector image handles, Slides resize and the Slop Cut clip box.
 
 ## API

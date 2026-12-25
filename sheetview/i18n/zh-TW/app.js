@@ -13,6 +13,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'sheetview.app.commands_label': '命令（搜尋所有命令）',
   'sheetview.app.menu': '選單',
   'sheetview.app.open_files': '開啟的檔案',
+  'sheetview.tabs.blank': '新工作表',
   'sheetview.app.sheets': '工作表',
   'sheetview.app.sheet': '工作表',
   'sheetview.app.empty_title': '開啟試算表以瀏覽。',

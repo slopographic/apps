@@ -4,6 +4,9 @@
 (function (DR) {
   const S = DR.S;
   DR.clipCopy = (cut) => { const items = DR.selected().filter((i) => !i.trashedAt); if (!items.length) return; S.clip = { keys: items.map(DR.keyOf), cut }; DR.toast(DR.t(cut ? 'drive.toast.clip_cut_n' : 'drive.toast.clip_copied_n', { n: items.length })); DR.render(); };
+  /** Where Ctrl+V pastes: into the one selected folder, unless that folder is itself on the clipboard (then beside it,
+   * as Finder and Explorer duplicate a copied folder in place). */
+  DR.pasteTarget = (o) => (o && o.isFolder && !o.trashedAt && !(S.clip && S.clip.keys.includes(DR.keyOf(o))) ? o.id : DR.dest());
   DR.paste = async function (into = DR.dest()) {
     if (!S.clip) return;
     const items = DR.items(S.clip.keys).filter((i) => !i.trashedAt);
@@ -75,7 +78,7 @@
       '-',
       { label: DR.t('drive.menu.copy'), key: DR.keyLabel('copy'), act: () => DR.clipCopy(false) },
       { label: DR.t('drive.menu.cut'), key: DR.keyLabel('cut'), act: () => DR.clipCopy(true) },
-      folder ? { label: DR.t('drive.menu.paste_into'), key: DR.keyLabel('paste'), act: () => DR.paste(folder.id), disabled: !S.clip } : null,
+      folder ? { label: DR.t('drive.menu.paste_into'), key: DR.keyLabel('paste'), act: () => DR.paste(folder.id), disabled: !S.clip || S.clip.keys.includes(DR.keyOf(folder)) } : null,
       { label: DR.t('drive.menu.duplicate'), key: DR.keyLabel('duplicate'), act: () => DR.duplicate(items) },
       { label: DR.t('drive.menu.move_to'), key: DR.keyLabel('move'), act: () => DR.moveDialog(items) },
       { label: DR.t('drive.menu.copy_to'), act: () => DR.moveDialog(items, true) },
@@ -101,7 +104,7 @@
   DR.SHORTCUTS = [   // i18n-ignore
     ['Enter / double-click', 'Open folder, or open file in its app'], ['Space', 'Quick look'], ['Backspace / Alt+↑', 'Up one folder'],   // i18n-ignore
     ['Arrows', 'Move the focus (Shift extends)'], ['Ctrl+A', 'Select all'], ['Esc', 'Clear selection'],   // i18n-ignore
-    ['F2', 'Rename'], ['Delete', 'Move to Trash (Shift+Delete: delete forever)'], ['S', 'Star / unstar'],   // i18n-ignore
+    ['F2', 'Rename'], ['Delete / Cmd+Backspace', 'Move to Trash (Shift+Delete: delete forever)'], ['S', 'Star / unstar'],   // i18n-ignore
     ['Ctrl+C / X / V', 'Copy, cut, paste'], ['Ctrl+D', 'Duplicate'], ['Ctrl+M', 'Move to…'], ['Ctrl+Alt+Shift+N', 'New folder'], ['Ctrl+U', 'Upload files'],   // i18n-ignore
     ['/ or Ctrl+F', 'Search'], ['1 – 6', 'Grid, list, compact, columns, nodes, disk usage'], ['I', 'Info panel'],   // i18n-ignore
     ['G then R / S / T / D', 'Go to Recent, Starred, Trash, Slop Drive'], ['?', 'This list'],   // i18n-ignore

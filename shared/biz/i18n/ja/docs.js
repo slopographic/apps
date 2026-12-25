@@ -54,6 +54,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'biz.ln.custom': '自由入力の行（商品なし）',
   'biz.ln.new_product': '+ 新しい商品…',
   'biz.ln.desc': '説明',
+  'biz.ln.removed': '明細を削除しました',
   'biz.ln.qty': '数量',
   'biz.ln.unit_price': '単価（{currency}）',
   'biz.ln.tax': '税率 %',

@@ -1,6 +1,7 @@
 /* Slop Press, Brazilian Portuguese: the top bar, the canvas and rulers (index.html), and the app's toasts.
  * Rules: shared/i18n/APPS-HOWTO.md, shared/i18n/glossary-pt-BR.md. */
 window.SlopI18n && window.SlopI18n.add('pt-BR', {
+  'press.app.distribute_three': 'Selecione três quadros ou mais para distribuir',
   'press.app.main_menu': 'Menu principal',
   'press.app.toggle_panels': 'Mostrar ou ocultar painéis',
   'press.app.control_bar': 'Barra de controle',

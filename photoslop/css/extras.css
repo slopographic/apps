@@ -103,6 +103,12 @@ body.no-panels .main { grid-template-columns: 1fr; }
 [data-theme="paint"] .tool svg { stroke-width: 1.8; }
 
 /* ---------- small screens ---------- */
+/* Phones: the closed panels drawer still shows its footer (Export, and Layers to open it) along the bottom of the screen,
+   as the suite's bottom sheets do (shared/frame/HANDOFF.md, rule 4); the app above it leaves room (--sf-foot-h). */
+.ssh-phone #panels.sf-has-foot.ssh-panel.ssh-end:not(.ssh-on) { inset-block: auto 0; inset-inline: 0; inline-size: auto; transform: none; transition: none;
+  visibility: visible; overflow: hidden; border-radius: 0; box-shadow: 0 -6px 18px rgba(0, 0, 0, .18); }
+.ssh-phone #panels.sf-has-foot.ssh-panel.ssh-end:not(.ssh-on) > :not(.sf-p-foot) { display: none; }
+.ssh-phone:has(#panels.sf-has-foot.ssh-end) .app { height: calc(100dvh - var(--sf-foot-h, 64px)); }
 @media (max-width: 900px) {
   .main { grid-template-columns: 62px 1fr; }
   /* the panels are a drawer from the right, under the top bar: shared/ui/sheet.js gives place, motion and × */

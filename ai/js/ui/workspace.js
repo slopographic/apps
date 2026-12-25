@@ -1,14 +1,15 @@
 /* Slop AI — ui/workspace: the workspace panel beside the chat. Slopographic apps from the registry (shared/apps.js) open
  * in same-origin frames, one tab each. The assistant reaches them only through their SlopCmd registry (ids, run, search,
  * a state summary). It never gets to run JavaScript in a frame. Websites never get a frame: they open in a new tab with
- * window.open(url, '_blank', 'noopener,noreferrer'). Classic script; adds window.SlopWorkspace. Also loaded by the tests. */
+ * window.open(url, '_blank', 'noopener,noreferrer'). The tab strip is shared/doctabs/pane-tabs.js (load it first).
+ * Classic script; adds window.SlopWorkspace. Also loaded by the tests. */
 (function () {
   'use strict';
   const ME = document.currentScript;
   const ROOT = ME && ME.src ? new URL('../../../', ME.src).href : new URL('../', location.href).href;
   const frames = new Map();   // app id → { app, frame, tab, loaded: Promise, ok }
   const granted = new Set();  // app ids the person allowed to run commands, for this page session only
-  let timeout = 5000, host = null, panel = null, tabBox = null, nameEl = null, linkEl = null, framesBox = null, active = null;
+  let timeout = 5000, host = null, panel = null, strip = null, nameEl = null, linkEl = null, framesBox = null, active = null;
 
   const apps = () => window.SLOP_APPS || [];
   /** The panel's words (ai/i18n): English when the page has no tables (the tests load this script alone). */
@@ -62,24 +63,32 @@
 
   function addFrame(app) {
     const frame = h('iframe', { class: 'ws-frame', title: app.name, hidden: true, src: urlOf(app) });
-    const e = { app, frame, tab: null, ok: false, loaded: null };
+    const e = { app, frame, ok: false, loaded: null };
     e.loaded = new Promise((res) => frame.addEventListener('load', function onLoad() {
       if (frame.contentWindow && frame.contentWindow.location.href === 'about:blank') return;
       frame.removeEventListener('load', onLoad);
       e.ok = true; res(e);
     }));
-    e.tab = h('div', { class: 'ws-tab', role: 'tab' },
-      h('button', { type: 'button', class: 'ws-tab-name', onclick: () => show(app.id) }, app.name),
-      h('button', { type: 'button', class: 'ws-tab-x', 'aria-label': tr('ui.close_name', 'Close {name}', { name: app.name }), title: tr('ui.close_name', 'Close {name}', { name: app.name }), onclick: () => closeAsking(app.id) }, '×'));
     frames.set(app.id, e);
-    tabBox.append(e.tab); framesBox.append(frame);
+    framesBox.append(frame);
+    tabs();
     return e;
+  }
+  /** Draws the tab strip again (shared SlopPaneTabs: one tab per open app, its × asks first). Focus in the strip stays on
+   *  the tab at the same place, or the one now there when it closed. */
+  function tabs() {
+    const el = strip.el, a = document.activeElement, names = () => [...el.querySelectorAll('.spt-name')];
+    const at = a && el.contains(a) ? names().indexOf(a.closest('.spt-tab').querySelector('.spt-name')) : -1;
+    strip.render();
+    const n = names(), to = at >= 0 && n[Math.min(at, n.length - 1)];
+    if (to) to.focus();
   }
   function show(id) {
     const e = frames.get(id);
     if (!e) return;
     active = id;
-    for (const [k, v] of frames) { v.frame.hidden = k !== id; v.tab.setAttribute('aria-selected', String(k === id)); }
+    for (const [k, v] of frames) v.frame.hidden = k !== id;
+    tabs();
     nameEl.textContent = e.app.name;
     linkEl.href = urlOf(e.app);
     panel.hidden = false; host.classList.add('ws-on');
@@ -89,12 +98,13 @@
   function close(id) {
     const app = findApp(id), e = app && frames.get(app.id);
     if (!e) return;
-    e.frame.remove(); e.tab.remove(); frames.delete(app.id);
+    e.frame.remove(); frames.delete(app.id);
     if (active === app.id) {
       active = null;
       const next = [...frames.keys()].pop();
       if (next) show(next); else hide();
     }
+    tabs();
   }
 
   /** The tab's ×: asks first when the framed app has unsaved work (its SlopGuard), since removing a frame never warns. */
@@ -117,17 +127,20 @@
   function mount(el) {
     if (panel || !el) return;
     host = el;
-    tabBox = h('div', { class: 'ws-tabs', role: 'tablist' });
     nameEl = h('span', { class: 'ws-name' });
     linkEl = h('a', { class: 'ws-btn', target: '_blank', rel: 'noopener noreferrer', title: tr('ai.ws.open_tab_tip', 'Open this app in a new tab'), 'data-i18n': 'ai.ws.open_tab', 'data-i18n-attr': 'title:ai.ws.open_tab_tip' }, tr('ai.ws.open_tab', 'Open in new tab ↗'));
     framesBox = h('div', { class: 'ws-frames' });
     panel = h('aside', { class: 'ws', 'aria-label': tr('ai.ws.label', 'Workspace'), 'data-i18n-attr': 'aria-label:ai.ws.label', hidden: true },
-      h('header', { class: 'ws-head' }, tabBox,
+      h('header', { class: 'ws-head' },
         h('button', { type: 'button', class: 'ws-btn', title: tr('ai.ws.hide_tip', 'Hide the workspace (the apps stay open)'), 'aria-label': tr('ai.ws.hide', 'Hide the workspace'), 'data-i18n-attr': 'title:ai.ws.hide_tip;aria-label:ai.ws.hide', onclick: hide }, '×')),
       h('div', { class: 'ws-bar' }, nameEl, linkEl),
       framesBox);
+    strip = window.SlopPaneTabs.mount(panel.querySelector('.ws-head'), {
+      items: () => [...frames.values()].map((e) => ({ id: e.app.id, title: e.app.name, active: e.app.id === active })),
+      pick: (id) => show(id), close: (id) => closeAsking(id),
+    });
     el.append(panel);
-    if (window.SlopI18n && SlopI18n.on) SlopI18n.on(() => { for (const e of frames.values()) { const x = e.tab.querySelector('.ws-tab-x'), s = tr('ui.close_name', 'Close {name}', { name: e.app.name }); x.title = s; x.setAttribute('aria-label', s); } });
+    if (window.SlopI18n && SlopI18n.on) SlopI18n.on(() => tabs());   // the × labels in the new language
   }
 
   /** Opens an app in the workspace, or focuses it. Resolves once its page has loaded. */

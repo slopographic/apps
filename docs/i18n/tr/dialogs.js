@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'docs.ol.last': "Bu bölüm kendi düzeyinde zaten son",
   'docs.ol.lowest': "Başlık 3, ana hattın en alt düzeyi",
   'docs.ol.top': "Başlık 1 zaten en üst düzey",
+  'docs.ol.new_section': 'Yeni bölüm',
   'docs.ol.rename_title': "Bölümü yeniden adlandır",
   'docs.ol.rename_label': "Başlık",
   'docs.ol.delete': "Bölümü sil",

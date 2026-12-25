@@ -1,5 +1,5 @@
 /* Slop Docs — ui/buffer: the shared copy-and-drop buffer (window.SlopBuffer, see shared/buffer/). Copy to buffer puts the
- * selected text as text/html (paragraphs, bold and italic kept) and text/plain. Paste (when the buffer is newer than the
+ * selected text as text/html (headings, lists and marks kept, ui/clip-html.js) and text/plain. Paste (when the buffer is newer than the
  * last copy made in this document, and the system clipboard holds no other text) and drop insert it at the caret. Adds SlopDocs.A.copyToBuffer and A.pasteBuffer.
  * Classic script; reads SlopBuffer only. */
 (function () {
@@ -10,80 +10,17 @@
   let lastCopyT = 0;
 
   const toast = (m) => { if (window.SlopUI) SlopUI.toast(m); };
-  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  const len = (p) => (p.runs || []).reduce((n, r) => n + r.text.length, 0);
-
-  /** The runs of a paragraph between two offsets, as { t, b, i } (bold and italic are the only marks carried). */
-  function sliceRuns(p, from, to) {
-    const out = [];
-    let pos = 0;
-    for (const r of p.runs || []) {
-      const s = Math.max(from, pos), e = Math.min(to, pos + r.text.length);
-      if (e > s) out.push({ t: r.text.slice(s - pos, e - pos), b: !!r.b, i: !!r.i });
-      pos += r.text.length;
-    }
-    return out;
-  }
-  const runHtml = (r) => {
-    let s = esc(r.t);
-    if (r.b) s = '<b>' + s + '</b>';
-    if (r.i) s = '<i>' + s + '</i>';
-    return s;
-  };
-
   /** Copy to buffer: the selection as HTML and as plain text (paragraphs joined by line breaks, as Docs copies them). */
   A.copyToBuffer = function () {
     const sel = S.sel;
     if (!sel || O().collapsed(sel) || !SB) { toast(S.t('docs.buf.select_first')); return; }
-    const [a, f] = O().ordered(sel), paras = [], text = [];
-    for (let i = a.b; i <= f.b && i < S.doc.blocks.length; i++) {
-      const p = S.doc.blocks[i];
-      if (!p || p.type !== 'p') continue;
-      const runs = sliceRuns(p, i === a.b ? a.o : 0, i === f.b ? f.o : len(p));
-      paras.push(runs);
-      text.push(runs.map((r) => r.t).join(''));
-    }
-    const html = paras.map((runs) => '<p>' + runs.map(runHtml).join('') + '</p>').join('');
-    SB.put({ kind: 'text', formats: { 'text/html': html, 'text/plain': text.join('\n') }, source: 'docs' })
+    const html = S.clipHtml.write(S.doc.blocks, sel, S.doc.lists), text = O().textBetween(S.doc.blocks, sel);
+    SB.put({ kind: 'text', formats: { 'text/html': html, 'text/plain': text }, source: 'docs' })
       .then(() => toast(S.t('docs.buf.copied')), () => toast(S.t('docs.buf.failed')));
   };
 
-  /** Inserts a parsed HTML block list at the caret: each run with its marks, a new paragraph between blocks. The whole
-   * paste is built first and goes in as one edit: one undo step and one layout. */
-  function insertRich(paras) {
-    const base = A.baseMarks();
-    let blocks = S.doc.blocks, sel = S.sel;
-    const put = (text, marks) => { const res = O().replaceText(blocks, sel, text, marks); blocks = res.blocks; sel = { a: res.pos, f: res.pos }; };
-    paras.forEach((runs, pi) => {
-      if (pi) put('\n', {});
-      runs.forEach((r) => {
-        if (!r.t) return;
-        const m = Object.assign({}, base);
-        delete m.b; delete m.i;
-        if (r.b) m.b = true;
-        if (r.i) m.i = true;
-        put(r.t, m);
-      });
-    });
-    S.edit(blocks, sel, 'paste');
-  }
-
-  /** The HTML a buffer item holds, as paragraphs of runs. Anything that is not a paragraph is read as text. */
-  function htmlParas(html) {
-    const doc = new DOMParser().parseFromString(html, 'text/html');
-    const blocks = doc.body.querySelectorAll('p, div, li, h1, h2, h3, h4, h5, h6');
-    const walk = (node, marks, acc) => {
-      node.childNodes.forEach((c) => {
-        if (c.nodeType === 3) { if (c.nodeValue) acc.push({ t: c.nodeValue, b: marks.b, i: marks.i }); return; }
-        if (c.nodeType !== 1) return;
-        const tag = c.localName;
-        walk(c, { b: marks.b || tag === 'b' || tag === 'strong', i: marks.i || tag === 'i' || tag === 'em' }, acc);
-      });
-      return acc;
-    };
-    if (!blocks.length) return String(doc.body.textContent || '').replace(/\r\n?/g, '\n').split('\n').map((t) => [{ t }]);
-    return Array.from(blocks).map((b) => walk(b, {}, []));
-  }
+  /** Buffer HTML in at the caret as one edit (ui/clip-html.js); HTML with no text pastes nothing. */
+  const insertRich = (html) => S.clipHtml.insert(S.clipHtml.read(html));
 
   const norm = (s) => String(s || '').replace(/\r\n?/g, '\n').replace(/\s+$/, '');
   /** Paste: the buffer when it is newer than this document's last copy, and the system clipboard (clip, the paste event's
@@ -98,7 +35,7 @@
     const c = SB.choose(rec, ['text/html', 'text/plain']);
     if (!c) return false;
     if (c.type === 'text/plain') A.paste(c.data);
-    else insertRich(htmlParas(c.data));
+    else insertRich(c.data);
     return true;
   };
 
@@ -110,7 +47,7 @@
     SB.bindDrop(document.body, (rec) => {
       const c = SB.choose(rec, ['text/html', 'text/plain']);
       if (!c) return;
-      if (c.type === 'text/plain') A.paste(c.data); else insertRich(htmlParas(c.data));
+      if (c.type === 'text/plain') A.paste(c.data); else insertRich(c.data);
     });
     SB.tray(document.body);
   }

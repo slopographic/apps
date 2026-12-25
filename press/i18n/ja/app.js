@@ -1,5 +1,6 @@
 /* Slop Press, Japanese: the top bar, the rulers, the canvas hints and the status messages. Same keys as press/i18n/en/app.js. Terms: shared/i18n/glossary-ja.md. */
 window.SlopI18n && window.SlopI18n.add('ja', {
+  'press.app.distribute_three': '整列するには3つ以上のフレームを選択してください',
   'press.app.main_menu': 'メインメニュー',
   'press.app.toggle_panels': 'パネルの表示 / 非表示',
   'press.app.control_bar': 'コントロール バー',

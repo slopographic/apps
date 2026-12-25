@@ -94,4 +94,9 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'pdf.io.cover_made#one': '{n} página ya es una imagen: el texto anterior se ha eliminado de forma definitiva.',
   'pdf.io.cover_undo': 'Convertir páginas en imágenes',
   'pdf.io.cover_file_name': 'Páginas como imágenes.pdf',
+  'pdf.core.range_empty': 'Escribe al menos un intervalo de páginas, como 1-3, 5, 8-',
+  'pdf.core.range_bad': '“{range}” no es un intervalo de páginas',
+  'pdf.core.range_out': '“{range}” está fuera de 1–{max}',
+  'pdf.io.check_pages': 'La comprobación falló: se esperaban {want} páginas, pero hay {got}.',
+  'pdf.core.layer_link': 'Enlace',
 });

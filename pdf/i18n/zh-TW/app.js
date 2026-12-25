@@ -122,4 +122,5 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'pdf.app.preview_step1': '拖放 PDF 或圖片',
   'pdf.app.preview_step2': '重新排序、合併、簽署或加蓋頁面',
   'pdf.app.preview_step3': '下載新的 PDF',
+  'pdf.app.wait_edit': '請稍候：頁面的變更仍在進行中。',
 });

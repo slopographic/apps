@@ -17,7 +17,6 @@
     U.onLang(function () { O.render(); }); // the thumbnails' labels (their buttons follow through data-i18n-attr)
     grid.addEventListener('pointerdown', function (e) { S.onDown(e); });
     grid.addEventListener('dblclick', function (e) { var t = e.target.closest('.thumb'); if (t && !e.target.closest('button')) SP.app.openPage(t.dataset.id); });
-    grid.addEventListener('contextmenu', function (e) { S.onContext(e); });
     // once a touch drag has started, stop the browser from scrolling instead
     grid.addEventListener('touchmove', function (e) { if (S.dragging()) e.preventDefault(); }, { passive: false });
     grid.addEventListener('keydown', function (e) { S.onKey(e); });

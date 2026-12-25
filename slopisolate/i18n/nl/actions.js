@@ -13,6 +13,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'cutout.act.saving_drive': 'Opslaan in Slop Drive',
   'cutout.act.no_workflows': 'Werkstromen zijn hier niet beschikbaar',
   'cutout.act.remove_ask': '{what} uit de wachtrij verwijderen?',
+  'cutout.act.remove_body': 'Hun uitsnedes en penseelbewerkingen gaan mee weg. Dit kan niet ongedaan worden gemaakt.',
   'cutout.act.removing': 'Verwijderen',
   'cutout.act.copy': 'Instellingen kopiëren',
   'cutout.act.paste': 'Instellingen plakken',

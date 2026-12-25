@@ -6877,6 +6877,9 @@ Covers: translate/i18n/zh-CN/app.js
 Covers: translate/i18n/zh-CN/panel.js
 Covers: translate/i18n/zh-TW/app.js
 Covers: translate/i18n/zh-TW/panel.js
+Covers: typeface/i18n/en/page.js
+Covers: typeface/i18n/index.js
+Covers: typeface/i18n/sv/page.js
 Covers: unzip/i18n/ar/app.js
 Covers: unzip/i18n/ar/errors.js
 Covers: unzip/i18n/ar/panel.js

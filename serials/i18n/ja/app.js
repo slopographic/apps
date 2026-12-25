@@ -47,4 +47,10 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'serials.app.cleared': 'クリアしました。',
   'serials.app.a_photo': '写真 1 枚',
   'serials.app.notice': '各写真は、OCR ページと同じテキスト読み取り機能を使い、このデバイス上で読み取られます。シリアル番号は変更できるパターンで検出されます。',
+  'serials.app.remove_photo': '{name} を削除',
+  'serials.app.removed': '{name} を削除しました。',
+  'serials.app.clear_q': 'すべての写真をクリアしますか？',
+  'serials.app.clear_body': '{n} 枚の写真は読み取りまたは手動で修正されています。クリアすると、シリアル番号とともにすべて削除されます。',
+  'serials.app.clear_body#one': '{n} 枚の写真は読み取りまたは手動で修正されています。クリアすると、シリアル番号とともに削除されます。',
+  'serials.app.clear_ok': 'すべてクリア',
 });

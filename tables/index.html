@@ -49,6 +49,8 @@
   <link rel="stylesheet" href="css/sidebar.css" data-src="tables/css/sidebar.css">
   <link rel="stylesheet" href="css/objects.css" data-src="tables/css/objects.css">
   <link rel="stylesheet" href="../shared/doctabs/doctabs.css" data-src="shared/doctabs/doctabs.css">
+  <link rel="stylesheet" href="../shared/color/picker.css" data-src="shared/color/picker.css">
+  <link rel="stylesheet" href="../shared/frame/frame.css" data-src="shared/frame/frame.css">
   <script src="../shared/guard.js" defer data-offline="strip"></script>
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="stylesheet" href="../shared/slop365/look.css">
@@ -68,6 +70,8 @@
         <button type="button" class="tb" id="btnRedo" aria-label="Redo" title="Redo" data-i18n-attr="aria-label:ui.redo;title:ui.redo" disabled>↷</button>
         <button type="button" class="tb" id="btnBold" aria-label="Bold" title="Bold (Ctrl+B)" data-i18n-attr="aria-label:tables.app.bold;title:tables.app.bold_tip" aria-pressed="false"><b data-i18n="tables.app.bold_short">B</b></button>
         <button type="button" class="tb" id="btnItalic" aria-label="Italic" title="Italic (Ctrl+I)" data-i18n-attr="aria-label:tables.app.italic;title:tables.app.italic_tip" aria-pressed="false"><i data-i18n="tables.app.italic_short">I</i></button>
+        <button type="button" class="tb tb-ink" id="btnTextColor" aria-label="Text colour" title="Text colour" data-i18n-attr="aria-label:tables.color.text;title:tables.color.text"><span aria-hidden="true">A</span></button>
+        <button type="button" class="tb tb-fill" id="btnFillColor" aria-label="Fill colour" title="Fill colour" data-i18n-attr="aria-label:tables.color.fill;title:tables.color.fill"><span aria-hidden="true">◧</span></button>
         <label class="nf-wrap"><span class="sr" data-i18n="tables.app.number_format">Number format</span><select id="nf" class="nf" title="Number format" data-i18n-attr="title:tables.app.number_format"></select></label>
       </div>
       <span class="tb-flex"></span>
@@ -127,6 +131,7 @@
         <input id="editor" class="editor" type="text" spellcheck="false" autocomplete="off" aria-label="Cell editor" data-i18n-attr="aria-label:tables.app.cell_editor">
       </div>
     </main>
+    <aside class="t-panel" id="tPanel" aria-label="Selection" data-i18n-attr="aria-label:tables.panel.title"></aside>
     </div>
 
     <div class="bottombar">
@@ -139,6 +144,10 @@
   </div>
 
   <script src="../shared/slopui.js" data-src="shared/slopui.js"></script>
+  <script src="../shared/frame/panel.js" data-src="shared/frame/panel.js"></script>
+  <script src="../shared/ui/resize-panel.js" data-src="shared/ui/resize-panel.js"></script>
+  <script src="../shared/color/model.js" data-src="shared/color/model.js"></script>
+  <script src="../shared/color/picker.js" data-src="shared/color/picker.js"></script>
   <script src="../shared/ctxmenu.js" data-src="shared/ctxmenu.js"></script>
   <script src="../shared/apps.js" data-src="shared/apps.js"></script>
   <script src="../shared/config/schema.js" data-src="shared/config/schema.js"></script>

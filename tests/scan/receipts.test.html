@@ -10,7 +10,7 @@
   <script src="../harness.js"></script>
   <script src="../../vendor/pdf-lib/pdf-lib.min.js"></script>
   <script type="module">
-  // Covers: scan/js/io.js, scan/js/panel.js, scan/js/core/page.js, scan/js/core/detect.js, scan/js/ai-commands.js, scan/js/commands.js
+  // Covers: scan/js/io.js, scan/js/render.js, scan/js/pdf.js, scan/js/editor.js, scan/js/panel.js, scan/js/core/page.js, scan/js/core/detect.js, scan/js/ai-commands.js, scan/js/commands.js
   // Covers: shared/intake/sources.js, shared/hub.js
   // Drawn receipt photos: tests/scan/receipt-photos.js (also File convert's tests/convert/receipts.test.html).
   import { receiptPhoto, ASPECT } from './receipt-photos.js';
@@ -103,6 +103,29 @@
       expect(D.querySelector('.smb-menu .smb-row').textContent).toContain('One PDF per page');
       expect(D.documentElement.scrollWidth <= 390).toBe(true);
     }, { timeout: 40000 });
+
+    it('twenty-five photos: each keeps only its 1200 px canvas (the full size a blob), every thumbnail is drawn, and the PDF has every page at full size', async () => {
+      await boot();
+      const many = await Promise.all(Array.from({ length: 25 }, (_, i) => receiptPhoto(Object.assign({}, KINDS[i % 12], i ? { name: `r${i}.jpg`, w: 900, h: 1200, rw: 260, rh: 900, seed: 40 + i } : { name: 'big.jpg', w: 1800, h: 2400, rw: 520, rh: 1800, seed: 40 }))));
+      await W.SlopIntake.take(many.map((f) => new W.File([f], f.name, { type: f.type })), { to: 'scan', source: 'picker' });
+      await waitFor(() => S.pages.size() === 25, { timeout: 90000 });
+      const all = S.pages.all();
+      expect(all.every((p) => p.photo.full === null && p.photo.blob instanceof W.Blob && Math.max(p.photo.small.width, p.photo.small.height) <= 1200)).toBe(true);
+      expect([all[0].photo.w, all[0].photo.h]).toEqual([1800, 2400]);
+      await waitFor(() => [...D.querySelectorAll('.sc-thumb')].filter((c) => c.width > 1).length === 25, { timeout: 20000 });
+      for (const c of D.querySelectorAll('.sc-thumb')) {
+        const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+        let ink = 0;
+        for (let i = 3; i < d.length; i += 4) if (d[i]) ink++;
+        expect(ink > 0).toBe(true);
+      }
+      const big = await S.render.renderFull(all[0]), small = S.render.render(all[0], S.render.PREVIEW);
+      expect(Math.max(big.width, big.height) > Math.max(small.width, small.height)).toBe(true);
+      S.render.free(big);
+      got = [];
+      await S.io.downloadPdf();
+      expect((await pages(got[0].blob)).length).toBe(25);
+    }, { timeout: 150000 });
   });
   SlopTest.run({ name: 'Slop Scan: receipts' });
   </script>

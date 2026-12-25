@@ -1,7 +1,8 @@
 /* Slop Image to 3D: the three.js viewport (vendor/three, r170, loaded by dynamic import). Shows a height-field mesh
  * (textured with the picture), a point cloud, or a Gaussian-splat-like point render (a shader draws each point as a
  * soft disc, sized from the local spacing). Sets window.SlopImg3D.view: create(container) → Promise<viewer>.
- * viewer.show({ kind, positions, normals, uv, indices, colors, sizes, texture, spacing }) and viewer.frame(). */
+ * viewer.show({ kind, positions, normals, uv, indices, colors, sizes, texture, spacing }, { keep }) and viewer.frame();
+ * keep: true leaves the camera where the user put it (a slider change), else the model is framed. */
 (function (root) {
   'use strict';
   const ns = (root.SlopImg3D = root.SlopImg3D || {});
@@ -44,6 +45,7 @@
     const group = new THREE.Group();
     scene.add(group);
     let current = null, scale = 1, sphere = null;
+    let tex = null;   // { canvas, map }: one texture per picture, uploaded once and reused while that picture is shown
     const orbit = new ns.Orbit(renderer.domElement, () => render());
     orbit.el.addEventListener('dblclick', () => { if (sphere) frame(); });
 
@@ -64,11 +66,19 @@
       if (!current) return;
       group.remove(current);
       current.geometry.dispose();
-      (current.material.map && current.material.map.dispose());
+      if (current.material.map && !(tex && current.material.map === tex.map)) current.material.map.dispose();
       current.material.dispose();
       current = null;
     }
-    function show(o) {
+    function textureOf(canvas) {
+      if (tex && tex.canvas === canvas) return tex.map;
+      if (tex) tex.map.dispose();
+      const map = new THREE.CanvasTexture(canvas);
+      map.colorSpace = THREE.SRGBColorSpace;
+      tex = { canvas, map };
+      return map;
+    }
+    function show(o, how = {}) {
       clear();
       const geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(o.positions, 3));
@@ -77,8 +87,7 @@
         geo.setAttribute('normal', new THREE.Float32BufferAttribute(o.normals, 3));
         geo.setAttribute('uv', new THREE.Float32BufferAttribute(o.uv, 2));
         geo.setIndex(new THREE.BufferAttribute(new Uint32Array(o.indices), 1));
-        const map = o.texture ? new THREE.CanvasTexture(o.texture) : null;
-        if (map) map.colorSpace = THREE.SRGBColorSpace;
+        const map = o.texture ? textureOf(o.texture) : null;
         obj = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map, side: THREE.DoubleSide, roughness: 0.9, metalness: 0 }));
       } else if (o.kind === 'points') {
         geo.setAttribute('color', new THREE.Float32BufferAttribute(o.colors, 3));
@@ -92,15 +101,17 @@
       }
       current = obj;
       group.add(obj);
+      const was = sphere;
       sphere = sphereOf(o.positions);
       grid.visible = true;
-      frame();
+      if (how.keep && was) render(); else frame();
     }
     function frame() { if (sphere) orbit.frame(sphere, FOV); render(); }
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(size) : null;
     if (ro) ro.observe(container); else root.addEventListener('resize', size);
     size();
-    return { show, frame, render, clear, size, get canvas() { return renderer.domElement; }, dispose() { clear(); renderer.dispose(); } };
+    return { show, frame, render, clear, size, orbit, get canvas() { return renderer.domElement; },
+      dispose() { clear(); if (tex) tex.map.dispose(); tex = null; renderer.dispose(); } };
   }
 
   ns.view = { create, sphereOf };

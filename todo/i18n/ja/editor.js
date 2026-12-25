@@ -40,4 +40,5 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'todo.ed.del_final': 'この操作は取り消せません。',
   'todo.ed.edit_task': 'タスクを編集',
   'todo.ed.new_task': '新規タスク',
+  'todo.ed.del_undo': '次に表示されるメッセージで元に戻すと復元されます。',
 });

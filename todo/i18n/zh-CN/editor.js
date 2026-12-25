@@ -40,4 +40,5 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'todo.ed.del_final': '此操作无法撤销。',
   'todo.ed.edit_task': '编辑任务',
   'todo.ed.new_task': '新建任务',
+  'todo.ed.del_undo': '在随后出现的提示中撤销即可恢复。',
 });

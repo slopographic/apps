@@ -23,6 +23,16 @@
       expect(clicked[0].name).toBe('a.txt');
       expect(clicked[0].href.startsWith('blob:')).toBe(true);
     });
+    it('SlopUI.download keeps the object URL for a minute (iOS reads it after its Download? question)', () => {
+      const waits = [], revoked = [], st = window.setTimeout, rv = URL.revokeObjectURL, orig = HTMLAnchorElement.prototype.click;
+      window.setTimeout = (fn, ms) => { waits.push(ms); return st(() => {}, 0); };
+      URL.revokeObjectURL = (u) => revoked.push(u);
+      HTMLAnchorElement.prototype.click = function () {};
+      try { SlopUI.download(new Blob(['x']), 'b.txt'); } finally { window.setTimeout = st; URL.revokeObjectURL = rv; HTMLAnchorElement.prototype.click = orig; }
+      expect(revoked.length).toBe(0);
+      expect(Math.max(...waits) >= 60000).toBe(true);
+      expect(SlopUI.REVOKE_MS).toBe(60000);
+    });
     it('Photoslop, Slop Image to 3D and Slop Effects hand their files to SlopUI.download', () => {
       const got = [], orig = SlopUI.download;
       SlopUI.download = (blob, name) => got.push(name);

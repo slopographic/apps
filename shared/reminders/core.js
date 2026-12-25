@@ -70,7 +70,7 @@
   /** Where an item sits on the timeline: 'overdue' (before today), 'today' or 'later'. Dismissed items are left out by callers. */
   function group(item, today, zone) {
     const start = T.startOfDay(today, zone);
-    const end = start + 25 * 60 * MIN;
+    const end = T.startOfDay(T.addDays(today, 1), zone);   // 23 or 25 hours on a daylight-saving day
     if (item.at < start) return 'overdue';
     if (item.at < end) return 'today';
     return 'later';

@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'orders.cmd.samples': 'Aufträge: zufällige Beispiele… (Optionen)',
   'orders.cmd.del_samples': 'Aufträge: alle Beispiele löschen…',
   'orders.cmd.save': 'Auftrag: speichern',
+  'orders.cmd.pdf': 'Auftrag: PDF exportieren',
   'orders.cmd.confirm': 'Auftrag: bestätigen (Entwurf zu bestätigt)',
   'orders.cmd.fulfil': 'Auftrag: ausliefern und Lagerbestand abbuchen…',
   'orders.cmd.cancel': 'Auftrag: stornieren…',

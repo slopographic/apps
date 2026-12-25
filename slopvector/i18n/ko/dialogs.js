@@ -78,4 +78,5 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'vector.config.replace': '열린 문서를 “{name}”(으)로 바꿀까요?',
   'vector.config.kept': '열려 있던 문서는 그대로 유지되었습니다',
   'vector.dlg.replace_unsaved': '열린 문서에 저장되지 않은 변경 사항이 있습니다. 그래도 바꿀까요?',
+  'vector.dlg.path_start': '경로 길이의 백분율로 텍스트가 시작될 위치 (0~100)',
 });

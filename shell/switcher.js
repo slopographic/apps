@@ -16,14 +16,35 @@
     return vars ? en.replace(/\{(\w+)\}/g, (m, n) => (n in vars ? String(vars[n]) : m)) : en;
   };
 
+  /* The words an app is found by, the ones the homepage finder searches (home/browse.js): its names and taglines (the
+   * chosen language's and the English), its title, the long description and keywords (shared/finder/app-search.js) and
+   * its features. Matched case and accent blind, every word somewhere (SlopFinderModel). Both files load on first open. */
+  const own = (fn, a) => (window[fn] ? window[fn](a) : '');
+  const SPEC = { fields: [{ key: 'all', get: (a) => {
+    const d = (window.SLOP_APP_SEARCH || {})[a.id] || {};
+    return [a.name, a.id, a.plain, a.title, a.tagline, own('slopAppName', a), own('slopAppTitle', a), own('slopAppTagline', a), d.desc, ...(d.keywords || []), ...(a.features || [])].filter(Boolean);
+  } }] };
+  let searchData = null;
+  function loadSearch() {
+    if (!searchData) {
+      searchData = Promise.all([window.SlopFinderModel || S.load('shared/finder/model.js'), window.SLOP_APP_SEARCH || S.load('shared/finder/app-search.js')])
+        .then(() => { if (isOpen && input.value.trim()) render(); });
+    }
+    return searchData;
+  }
+  const matches = (a, q) => {
+    const M = window.SlopFinderModel;
+    return M ? M.matchesSearch(a, q, SPEC) : SPEC.fields[0].get(a).join(' ').toLowerCase().includes(q.trim().toLowerCase());   // before model.js is in
+  };
+
   /** Sections for the current query. Each item: { kind: 'app', app } or { kind: 'tab', tab }. */
   function sections(q) {
     const all = S.apps();
     const query = q.trim().toLowerCase();
     if (query) {
-      const sub = (a) => (window.slopAppTagline ? window.slopAppTagline(a) + ' ' : '') + (a.tagline || '');   // the chosen language's words and the English
-      const hits = all.filter((a) => (a.name + ' ' + a.id + ' ' + sub(a)).toLowerCase().includes(query))
-        .sort((a, b) => Number(!a.name.toLowerCase().startsWith(query)) - Number(!b.name.toLowerCase().startsWith(query)));
+      // a name that starts with the query leads, then a name that has it, then a match on what the app does
+      const rank = (a) => { const n = [a.name, own('slopAppName', a)].map((x) => x.toLowerCase()); return n.some((x) => x.startsWith(query)) ? 0 : n.some((x) => x.includes(query)) ? 1 : 2; };
+      const hits = all.filter((a) => matches(a, query)).sort((a, b) => rank(a) - rank(b));
       return [{ title: hits.length ? tr('nav.apps', 'Apps') : '', items: hits.map((app) => ({ kind: 'app', app })) }];
     }
     const cur = S.currentApp && S.currentApp.id;
@@ -83,8 +104,17 @@
     const it = items[i];
     if (!it) return;
     close();
-    if (it.kind === 'tab') window.SlopOpenTabs && window.SlopOpenTabs.focus(it.tab.tab);
+    if (it.kind === 'tab') focusTab(it.tab);
     else S.navigate(S.appUrl(it.app));
+  }
+  /** Brings the other tab forward; where the browser refuses (most do), a toast says so and offers to open it here. */
+  function focusTab(tab) {
+    if (!window.SlopOpenTabs) return;
+    window.SlopOpenTabs.focus(tab.tab).then((ok) => {
+      if (ok || !window.SlopUI) return;
+      window.SlopUI.toast(tr('switcher.tab_refused', 'The browser kept this tab in front. {name} is open in another tab.', { name: tab.name || tr('switcher.tab_name', 'Open tab') }), 2400,
+        tab.url ? { label: tr('switcher.open_here', 'Open here'), run: () => S.navigate(tab.url) } : null);
+    });
   }
 
   function build() {
@@ -108,7 +138,13 @@
       else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
       else if (e.key === 'Enter') { e.preventDefault(); activate(active); }
       else if (e.key === 'Escape') { e.preventDefault(); close(); }
-      else if (e.key === 'Tab') { e.preventDefault(); input.focus(); }
+    });
+    // Tab goes round the dialog's three stops (the search, the ×, All apps) and never leaves it
+    back.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab') return;
+      const stops = [input, back.querySelector('.sh-close'), back.querySelector('.sh-all')], i = stops.indexOf(document.activeElement);
+      e.preventDefault();
+      stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
     });
     back.querySelector('.sh-all').addEventListener('click', () => { close(); S.drawer.open(); });
     back.querySelector('.sh-close').addEventListener('click', close);   // the × (Esc is the keyboard's way, its hint beside it)
@@ -123,6 +159,7 @@
     back.hidden = false;
     input.value = '';
     render();
+    loadSearch();
     requestAnimationFrame(() => input.focus({ preventScroll: true }));
   }
   function close() {
@@ -142,5 +179,5 @@
     toggle();
   });
 
-  window.SlopSwitcher = { open, close, toggle, isOpen: () => isOpen, items: () => items.slice() };
+  window.SlopSwitcher = { open, close, toggle, isOpen: () => isOpen, items: () => items.slice(), searchReady: loadSearch };
 })();

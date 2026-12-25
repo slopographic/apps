@@ -30,6 +30,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'recorder.app.discard_body': 'Den finns bara i den här fliken. Ladda ner den eller spara den i Slop Drive först om du vill behålla den.',
   'recorder.app.open': 'Öppna inspelning…',
   'recorder.app.making': 'Skapar filen…',
+  'recorder.app.making_pct': 'Skapar filen… {pct} %',
   'recorder.app.save_failed': 'Kunde inte spara: {why}',
   'recorder.app.saved_drive': 'Sparade {name} i Slop Drive.',
   'recorder.app.recorded': 'Spelade in {len}. Trimma om du vill och spara sedan.',

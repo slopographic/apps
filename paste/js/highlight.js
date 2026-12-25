@@ -84,5 +84,13 @@ export function highlight(src, lang) {
   return out + esc(plain);
 }
 
+/** The same for the screen: a very large paste is highlighted in its first max characters, and the rest is shown as
+ *  escaped text (a whole bundle took about 300 ms a call). */
+export const SHOWN_MAX = 200000;
+export function highlightShown(src, lang, max = SHOWN_MAX) {
+  const text = String(src == null ? '' : src);
+  return text.length > max ? highlight(text.slice(0, max), lang) + esc(text.slice(max)) : highlight(text, lang);
+}
+
 /** The file extension for a download, by language. */
 export const EXT = { plain: 'txt', javascript: 'js', python: 'py', html: 'html', css: 'css', json: 'json', markdown: 'md' };

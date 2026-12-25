@@ -62,6 +62,7 @@
     g.FC.kerning.mount($('view-kerning'));
     g.FC.tester.mount($('view-test'));
     g.FC.panel.mount($('fc-panel'));
+    g.FC.menus.bind();
     tabs = g.SlopTabs.mount($('fc-tabs'), { select: (v) => tab(v) });
     tabs.show(S().settings().tab || 'draw');
     for (const [id, run] of [['fc-start-pen', () => { g.FC.tools.set('pen'); g.FC.editor.focus(); }], ['fc-start-open', () => g.SlopIntake.pick({ to: 'fontcreator' })],

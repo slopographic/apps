@@ -102,4 +102,9 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'pdf.io.cover_made#many': '{n} страниц теперь изображения: старый текст удалён навсегда.',
   'pdf.io.cover_undo': 'Превратить страницы в изображения',
   'pdf.io.cover_file_name': 'Страницы-изображения.pdf',
+  'pdf.core.range_empty': 'Введите хотя бы один диапазон страниц, например 1-3, 5, 8-',
+  'pdf.core.range_bad': '“{range}” — не диапазон страниц',
+  'pdf.core.range_out': '“{range}” выходит за пределы 1–{max}',
+  'pdf.io.check_pages': 'Проверка не пройдена: ожидалось страниц: {want}, получено: {got}.',
+  'pdf.core.layer_link': 'Ссылка',
 });

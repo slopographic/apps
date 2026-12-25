@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'effects.undo.delete_keys': 'Anahtar kareleri sil',
   'effects.undo.paste_keys': 'Anahtar kareleri yapıştır',
   'effects.undo.move_keys': 'Anahtar kareleri taşı',
+  'effects.ctx.copy_keys': 'Anahtar kareleri kopyala',
+  'effects.ctx.delete_keys': 'Anahtar kareleri sil',
+  'effects.ctx.add_layer': 'Katman ekle',
 });

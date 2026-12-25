@@ -9,7 +9,7 @@ const PIN = "window.SlopI18n = window.SlopI18n.create({ defaultLang: 'en', profi
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const CORE = ['text', 'photo', 'model', 'phone', 'activity', 'customer-map', 'vcard-read', 'vcard-write', 'bundle', 'csv-read', 'csv-write',
-  'csv-map', 'dedupe', 'bulk', 'zip', 'format', 'filters', 'table-model', 'import-plan'];
+  'csv-map', 'dedupe', 'bulk', 'zip', 'format', 'filters', 'letters', 'table-model', 'import-plan'];
 
 export function loadContacts() {
   if (globalThis.window && globalThis.window.SlopContacts && globalThis.window.SlopContacts.importPlan) return globalThis.window.SlopContacts;

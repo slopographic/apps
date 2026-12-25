@@ -34,4 +34,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'effects.undo.delete_keys': 'حذف الإطارات المفتاحية',
   'effects.undo.paste_keys': 'لصق الإطارات المفتاحية',
   'effects.undo.move_keys': 'نقل الإطارات المفتاحية',
+  'effects.ctx.copy_keys': 'نسخ الإطارات المفتاحية',
+  'effects.ctx.delete_keys': 'حذف الإطارات المفتاحية',
+  'effects.ctx.add_layer': 'إضافة طبقة',
 });

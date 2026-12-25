@@ -69,7 +69,7 @@
     const fresh = parsed.events.filter((e) => !(e.uid && uids.has(e.uid)));
     const skipped = parsed.events.length - fresh.length;
     const rows = fresh.slice(0, SHOW).map((e) => el('li', { class: 'ics-row' }, el('b', null, e.title), el('span', { class: 'row-sub' },
-      `${whenText(e, locale)}${e.freq && e.freq !== 'none' ? ` · ${t('calendar.views.ics.repeats', { freq: e.freq })}` : ''}`)));
+      `${whenText(e, locale)}${e.freq && e.freq !== 'none' ? ` · ${g.SlopRecur.describe(e)}` : ''}`)));
       const warn = parsed.warnings.slice(0, 20).map((w) => el('li', null, `${w.title || t('calendar.views.ics.event')}: ${w.message}`));
     const body = el('div', { class: 'ics-preview' },
       el('p', { class: 'sui-p', role: 'status' }, t(skipped ? 'calendar.views.ics.summary_skip' : 'calendar.views.ics.summary', { file: picked.file.name, n: parsed.total, fresh: String(fresh.length), skipped: String(skipped) })),

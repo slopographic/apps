@@ -7,6 +7,7 @@ import { compare, isErr, parseNumber } from '../engine/values.js';
 import { colName, colIndex, parseCell, MAX_COLS } from '../engine/refs.js';
 import { parse } from '../engine/parser.js';
 import { insertLines } from '../io/structure.js';
+import { sortRange, setFiltered } from './data-ops.js';
 
 const txt = (v) => (v === null || v === undefined ? '' : isErr(v) ? v.code : String(v));
 
@@ -40,42 +41,8 @@ export function cellAt(ref) {
   return p;
 }
 
-/** Order the data rows (below the header) by column c. Blanks and errors go last either way. */
-export function sortRows(wb, sh, t, c, desc) {
-  const rows = [];
-  for (let r = t.r1 + 1; r <= t.r2; r++) {
-    const cells = [];
-    for (let k = t.c1; k <= t.c2; k++) { const cl = sh.get(r, k); cells.push(cl ? { f: cl.f, v: cl.v, s: cl.s } : null); }
-    const p = sh.rows.get(r);
-    rows.push({ r, key: sh.value(r, c), cells, filtered: !!(p && p.filtered) });
-  }
-  const rank = (v) => (v === null || v === undefined || v === '' ? 2 : isErr(v) ? 1 : 0);
-  rows.sort((a, b) => rank(a.key) - rank(b.key) || (rank(a.key) ? 0 : (desc ? -1 : 1) * compare(a.key, b.key)) || a.r - b.r);
-  if (rows.every((x, i) => x.r === t.r1 + 1 + i)) return 0;
-  wb.batch(() => {
-    wb.clear(sh, t.r1 + 1, t.c1, t.r2, t.c2, 'all');
-    rows.forEach((row, i) => {
-      const r = t.r1 + 1 + i, dr = r - row.r;
-      setFiltered(sh, r, row.filtered);
-      row.cells.forEach((cl, j) => {
-        if (!cl) return;
-        const cc = t.c1 + j;
-        if (cl.f) wb.setFormula(sh, r, cc, dr ? wb.shiftFormula(cl.f, dr, 0) : cl.f, { lenient: true });
-        else if (cl.v !== null && cl.v !== undefined) wb.setValue(sh, r, cc, cl.v);
-        if (cl.s) sh.ensure(r, cc).s = cl.s;
-      });
-    });
-  });
-  return rows.length;
-}
-
-function setFiltered(sh, r, on) {
-  if (on) { sh.rowProp(r).filtered = true; return; }
-  const p = sh.rows.get(r);
-  if (!p) return;
-  delete p.filtered;
-  if (!Object.keys(p).length) sh.rows.delete(r);
-}
+/** Order the data rows (below the header) by column c. Blanks and errors go last either way (data-ops.js). */
+export const sortRows = (wb, sh, t, c, desc) => sortRange(wb, sh, t, [{ c, desc }], { header: true });
 
 export const OPS = ['equals', 'not_equals', 'contains', 'not_contains', 'begins_with', 'ends_with', 'greater_than', 'greater_or_equal', 'less_than', 'less_or_equal', 'is_blank', 'not_blank'];
 const NUM_OPS = { greater_than: (d) => d > 0, greater_or_equal: (d) => d >= 0, less_than: (d) => d < 0, less_or_equal: (d) => d <= 0 };

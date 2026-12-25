@@ -57,7 +57,7 @@
     });
 
     it('"Remove metadata…" opens Slop Clean on the file with ?drive=<id>', async () => {
-      opened = []; W.open = (u) => { opened.push(String(u)); return {}; };
+      opened = []; W.open = (u) => { if (u) opened.push(String(u)); return { close() {}, location: { set href(v) { opened.push(String(v)); } } }; };   // a blank tab, then Slop Clean
       await DR.openInClean(await H.get(orig));
       expect(opened[0]).toContain('/clean/?drive=' + orig);
     });

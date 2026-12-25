@@ -77,13 +77,21 @@
   };
   /** Pushes a command that was already applied (used when a saved log is replayed). */
   H.push = push;
+  /** An edit still being built (a page's content rewritten from the state before it, seconds on a big file): undo and redo
+   * wait until it is committed, or the commit would bring back what they took away. */
+  var held = 0;
+  E.holdBegin = function () { held++; };
+  E.holdEnd = function () { held = Math.max(0, held - 1); };
+  E.held = function () { return held > 0; };
   E.undo = function () {
+    if (held) return null;
     var c = undoS.pop(); if (!c) return null;
     c.undo(); redoS.push(c); lastKey = null;
     E.emit('change', { label: tr('ui.undo_what', 'Undo {what}', { what: c.label }), history: true });
     return c.label;
   };
   E.redo = function () {
+    if (held) return null;
     var c = redoS.pop(); if (!c) return null;
     c.do(); undoS.push(c); lastKey = null;
     E.emit('change', { label: tr('ui.redo_what', 'Redo {what}', { what: c.label }), history: true });

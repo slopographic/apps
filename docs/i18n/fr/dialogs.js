@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'docs.ol.last': 'Cette section est déjà la dernière à son niveau',
   'docs.ol.lowest': 'Le titre 3 est le niveau le plus bas du plan',
   'docs.ol.top': 'Le titre 1 est déjà le niveau le plus haut',
+  'docs.ol.new_section': 'Nouvelle section',
   'docs.ol.rename_title': 'Renommer la section',
   'docs.ol.rename_label': 'Titre',
   'docs.ol.delete': 'Supprimer la section',

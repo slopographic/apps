@@ -54,6 +54,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'biz.ln.custom': 'Eigen regel (geen product)',
   'biz.ln.new_product': '+ Nieuw product…',
   'biz.ln.desc': 'Omschrijving',
+  'biz.ln.removed': 'Regel verwijderd',
   'biz.ln.qty': 'Aantal',
   'biz.ln.unit_price': 'Prijs per stuk ({currency})',
   'biz.ln.tax': 'Btw %',

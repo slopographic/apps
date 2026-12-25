@@ -63,9 +63,11 @@
       return window.SlopWorkflowEntry.open({ files: await B.files(), ask: false });
     },
     addToWorkflow: () => CO.menus.act.workflow(),
-    remove() {
+    async remove() {
       const items = B.items();
-      if (!items.length || !window.confirm || !window.confirm(t('cutout.act.remove_ask', { what: word(items.length) }))) return;
+      if (!items.length) return;
+      const what = word(items.length);
+      if (!(await window.SlopUI.confirm(t('cutout.act.remove_ask', { what }), t('cutout.act.remove_body'), t('ui.remove'), { danger: true }))) return;
       B.clear();
       return B.run(t('cutout.act.removing'), items, (it) => CO.process.remove(it));
     },

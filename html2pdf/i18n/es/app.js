@@ -49,4 +49,6 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'html2pdf.status.builtin': 'integrado',
   'html2pdf.status.not_opened': 'No se abrió el diálogo de impresión.',
   'html2pdf.cmd.open': 'Abrir un archivo HTML…',
+  'html2pdf.source.attach_files': 'Adjuntar imágenes y hojas de estilo locales…',
+  'html2pdf.source.clear_files': 'Quitar los archivos adjuntos',
 });

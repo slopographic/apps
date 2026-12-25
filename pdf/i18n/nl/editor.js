@@ -220,4 +220,15 @@ window.SlopI18n && window.SlopI18n.add('nl', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'De oude tekst kan niet van deze pagina worden verwijderd; hij is verborgen onder een wit vlak.',
+  'pdf.ed.link_add': 'Link toevoegen',
+  'pdf.ed.link_edit': 'Link bewerken',
+  'pdf.ed.link_edit_dots': 'Link bewerken…',
+  'pdf.ed.link_target': 'Webadres, e-mail of paginanummer',
+  'pdf.ed.link_ph': 'https://example.com of 3',
+  'pdf.ed.link_no_page': 'Er is geen pagina {n}: het document heeft {total}.',
+  'pdf.ed.link_refused': 'Alleen webadressen (http, https) en e-mailadressen kunnen als link dienen.',
+  'pdf.ed.undo_add_link': 'Link toevoegen',
+  'pdf.ed.undo_edit_link': 'Link bewerken',
+  'pdf.ed.sb_link': 'Link…',
+  'pdf.ed.an_link': 'link',
 });

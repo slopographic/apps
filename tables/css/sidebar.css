@@ -30,3 +30,11 @@
   .side-toggle { height: 40px; font-size: 20px; }
   .side-body { --ssh-z: 950; }
 }
+/* the panel on the right (ui/panel.js, shared/frame/panel.js): the selection's format, sort and filter, Save at its foot */
+.t-panel { position: relative; display: flex; flex-direction: column; flex: none; width: var(--tp-w, 220px); min-height: 0; overflow-y: auto; background: var(--panel); border-left: 1px solid var(--line); color: var(--fg); }
+.t-panel > .sf-p-body { flex: 1 0 auto; }
+.t-panel .sf-acts { flex-direction: row; flex-wrap: wrap; }
+.t-panel .sf-acts .sf-btn { flex: 1 1 auto; }
+.app.tp-shut:not(.ssh-phone) .t-panel { display: none; }
+.app.ssh-phone #btnPanel { display: none; }   /* the closed sheet's Selection button opens it */
+@media (max-width: 720px) { .t-panel { width: auto; border-left: 0; } .app.ssh-phone { box-sizing: border-box; } }

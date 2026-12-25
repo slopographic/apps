@@ -115,7 +115,7 @@ test('the install facts are stated once and every app landing page shows how to 
   for (const k of ['short', 'pro', 'con', 'how']) assert.ok(typeof EN_INSTALL[k] === 'string' && EN_INSTALL[k].length > 10, k);
   const INSTALL = installIn(ROOT_LANG);   // the root pages are in the root language
   const { readFileSync, readdirSync } = await import('node:fs');
-  for (const d of readdirSync(path.join(ROOT, 'apps'))) {
+  for (const d of readdirSync(path.join(ROOT, 'apps'), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name)) {   // apps/index.html is the compare page
     const html = readFileSync(path.join(ROOT, 'apps', d, 'index.html'), 'utf8');
     assert.ok(html.includes(INSTALL.how.slice(0, 40).replace(/&/g, '&amp;')), `apps/${d}: the install note`);
   }

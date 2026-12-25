@@ -36,6 +36,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'pdf.se.undo_move_n': '移動 {n} 項',
   'pdf.se.undo_move_para_page': '將段落移到頁面',
   'pdf.se.undo_move_to_page': '移到頁面',
+  "pdf.se.undo_move_n_to_page": "將 {n} 個項目移到頁面",
+  "pdf.se.undo_copy_n_to_page": "將 {n} 個項目複製到頁面",
   'pdf.se.undo_paste': '貼上 {n} 項',
   'pdf.se.undo_paste_pages': '貼到 {n} 頁',
   'pdf.se.undo_paste_text': '貼上文字',

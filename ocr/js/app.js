@@ -26,6 +26,8 @@ const PREVIEW = () => ({
   steps: ['ocr.drop.step1', 'ocr.drop.step2', 'ocr.drop.step3'],
 });
 const allRead = () => state.pages.length > 0 && state.pages.every((p) => p.done);
+/** The outputs work once every page is read or has failed (a page that cannot be read does not hold back the others). */
+const outReady = () => state.pages.some((p) => p.done) && state.pages.every((p) => p.done || p.error);
 const stem = () => {
   const f = state.pages[0] && state.pages[0].file;
   return (f ? f.name.replace(/\.[^.]+$/, '') : 'document').replace(/[\\/:*?"<>|]+/g, '_') + '-ocr';
@@ -45,7 +47,8 @@ function refresh() {
   $('pages').value = String(state.cur);
   $('prev').disabled = state.cur <= 0;
   $('next').disabled = state.cur >= n - 1;
-  const ready = allRead() && !state.busy;
+  $('removePage').disabled = state.busy || n === 0;
+  const ready = outReady() && !state.busy;
   for (const id of EXPORT_IDS) $(id).disabled = !ready;
   const p = state.pages[state.cur];
   $('text').readOnly = !p || !p.done;
@@ -156,14 +159,14 @@ async function again() {
   await readAll();
 }
 
-/** The pages as the outputs want them: the text as edited, the lines and the picture size. */
-const outPages = () => state.pages.map((p) => ({ text: p.text || '', lines: p.lines || [], w: p.w, h: p.h }));
+/** The pages as the outputs want them (the read ones): the text as edited, the lines and the picture size. */
+const outPages = () => state.pages.filter((p) => p.done).map((p) => ({ text: p.text || '', lines: p.lines || [], w: p.w, h: p.h }));
 
 /** The searchable PDF of every page (the picture with an invisible text layer). */
 async function pdfBlob(onPage = () => {}) {
-  const base = outPages(), pages = [];
+  const base = outPages(), read = state.pages.filter((p) => p.done), pages = [];
   for (let i = 0; i < base.length; i++) {
-    const canvas = await renderPage(state.pages[i]);
+    const canvas = await renderPage(read[i]);
     pages.push({ ...base[i], w: canvas.width, h: canvas.height, image: await jpegBytes(canvas) });
     onPage((i + 1) / base.length);
   }
@@ -229,12 +232,21 @@ function wire() {
     say((await copyText(plainText(outPages()))) ? t('ocr.app.copied') : t('ocr.app.copy_blocked'));
   });
   $('clear').addEventListener('click', askClear);
+  $('removePage').addEventListener('click', removePage);
 }
 /** Clear (the button and the Edit menu): asks first when there is text read, which the person may have corrected. */
 async function askClear() {
   if (state.busy) return;
   if (state.pages.some((p) => p.done) && !(await window.SlopUI.confirm(t('ocr.app.clear_q'), t('ocr.app.clear_body'), t('ocr.app.clear'), { danger: true }))) return;
   clearAll();
+}
+/** Remove this page: the page shown leaves the list (a page that cannot be read, or one not wanted in the outputs). */
+function removePage() {
+  if (state.busy || !state.pages[state.cur]) return;
+  const [p] = state.pages.splice(state.cur, 1);
+  state.cur = Math.max(0, Math.min(state.cur, state.pages.length - 1));
+  say(t('ocr.app.removed', { label: p.label }));
+  if (state.pages.length) show(state.cur); else { $('text').value = ''; refresh(); }
 }
 function clearAll() {
   if (state.busy) return;
@@ -246,7 +258,7 @@ function clearAll() {
 }
 
 /** For the assistant's commands (ai-commands.js, loaded by SlopCmd.prepare()): the page's own actions and outputs. */
-window.SlopOcrPage = { state, addFiles, readAll, refresh, show, clearAll, outPages, stem, pdfBlob, say, plainText, markdownText, docxFile };
+window.SlopOcrPage = { state, addFiles, readAll, refresh, show, clearAll, removePage, outPages, stem, pdfBlob, say, plainText, markdownText, docxFile };
 if (window.SlopCmd) {
   const C = window.SlopCmd, click = (id) => () => { if (!$(id).disabled) $(id).click(); };
   C.init({ app: 'ocr' });

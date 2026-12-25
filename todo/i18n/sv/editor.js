@@ -41,4 +41,5 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'todo.ed.del_final': 'Det går inte att ångra.',
   'todo.ed.edit_task': 'Redigera uppgift',
   'todo.ed.new_task': 'Ny uppgift',
+  'todo.ed.del_undo': 'Ångra i meddelandet som följer tar tillbaka den.',
 });

@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'photoslop.menu.undo_load_selection': 'Загрузить выделение',
   'photoslop.menu.solid_color_dots': 'Сплошной цвет…',
   'photoslop.menu.outline_dots': 'Обводка…',
+  'photoslop.menu.skew': 'Наклон',
+  'photoslop.menu.perspective': 'Перспектива',
+  'photoslop.menu.new_adjustment_layer': 'Новый корректирующий слой',
 });

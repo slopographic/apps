@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'crm.bk.del_body': '它们将移至已删除列表。其订单和发票会被保留。',
   'crm.bk.del_keep': '其报价、订单和发票会被保留，并继续显示其名称。此操作无法撤销。',
   'crm.bk.deleted': '已删除',
+  'crm.bk.del_undo': '其报价单、订单和发票会保留，并仍显示其名称。在随后的消息中撤销即可将其恢复。',
+  'crm.bk.restored': '已恢复 {what}',
   'crm.bk.stage_aria': '更改所选客户的销售阶段',
   'crm.bk.stage': '更改阶段…',
   'crm.bk.date_aria': '所选客户的跟进日期',

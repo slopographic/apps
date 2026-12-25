@@ -195,10 +195,14 @@
       win().SlopUI.pickFiles = async () => [...dt.files]; // Restore is the intake's picker (part admin.backup)
       $('dRestore').click();
       await waitFor(() => openDlg(), { timeout: 8000 });
+      expect(openDlg().textContent).toMatch(/records here now download as a backup first/);   // the records it replaces are named
       dlgSave().click();
       await waitFor(async () => (await counts()).customers.live === 3, { timeout: 8000 });
       expect(live(await counts())).toEqual(live(seeded));
       expect(await counts()).toEqual(seeded);
+      // the records it replaced were saved first: the customer added after the backup is in that download
+      expect(captured.length).toBe(2);
+      expect(JSON.parse(await captured[1].blob.text()).collections.customers.some((c) => c.name === 'Extra after backup')).toBe(true);
     });
 
     it('a broken backup file changes nothing', async () => {

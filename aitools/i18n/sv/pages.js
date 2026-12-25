@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'aitools.speech.decoding': 'Avkodar ljudet…',
   'aitools.speech.too_long': 'Ljudet är längre än 2 timmar.',
   'aitools.speech.too_short': 'Ljudet är för kort för att transkriberas.',
+  'aitools.speech.cancel': 'Avbryt',
+  'aitools.speech.cancelled': 'Avbrutet. Inget transkriberades.',
   'aitools.speech.progress': '{done} av {total} läst',
   'aitools.speech.done': '{n} segment, {language}, lästa med {model}. Kontrollera texten innan du använder den.',
   'aitools.speech.done#one': '{n} segment, {language}, läst med {model}. Kontrollera texten innan du använder den.',

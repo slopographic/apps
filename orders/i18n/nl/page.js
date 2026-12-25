@@ -41,6 +41,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'orders.cmd.samples': 'Orders: willekeurige voorbeelden… (opties)',
   'orders.cmd.del_samples': 'Orders: alle voorbeelden verwijderen…',
   'orders.cmd.save': 'Order: opslaan',
+  'orders.cmd.pdf': 'Order: PDF exporteren',
   'orders.cmd.confirm': 'Order: bevestigen (concept naar bevestigd)',
   'orders.cmd.fulfil': 'Order: afhandelen en voorraad afboeken…',
   'orders.cmd.cancel': 'Order: annuleren…',

@@ -14,7 +14,7 @@ function showWelcome() {
   const vp = $('#viewport');
   const pv = window.SlopDrop && SlopDrop.panel.preview(WELCOME());
   if (!vp || !pv || $('#psWelcome')) return;
-  const doc = D; // the blank tab the card belongs to
+  const rec = CUR; // the blank tab the card belongs to (D is one object that every tab refills, so compare tabs)
   let card = null;
   const close = () => {
     if (!card) return;
@@ -22,7 +22,7 @@ function showWelcome() {
     listeners.delete(onModel);
     vp.removeEventListener('pointerdown', onDown, true);
   };
-  const onModel = (w) => { if (D !== doc || (w === 'history' && Hist.idx > 0)) close(); };
+  const onModel = (w) => { if (CUR !== rec || (w === 'history' && Hist.idx > 0)) close(); };
   const onDown = (e) => { if (card && !card.contains(e.target)) close(); };
   const sample = h('button', { type: 'button', class: 'sd-sample', id: 'psWelcomeSample', 'data-i18n': 'photoslop.welcome.sample', onclick: () => {
     close();

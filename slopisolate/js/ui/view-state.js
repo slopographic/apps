@@ -100,8 +100,8 @@
     const top = U.$('.topbar'), dl = U.$('#btnPanel');   // before the panel button (Download is at the panel's foot)
     if (!top || !dl) return;
     const b = U.h('button', { type: 'button', class: 'btn ghost', id: 'btnClearSaved', title: U.t('cutout.app.clear_saved_tip'), 'data-i18n': 'cutout.app.clear_saved', 'data-i18n-attr': 'title:cutout.app.clear_saved_tip' }, U.t('cutout.app.clear_saved'));
-    b.addEventListener('click', () => {
-      if (!window.confirm || !window.confirm(U.t('cutout.app.clear_saved_ask'))) return;
+    b.addEventListener('click', async () => {
+      if (!(await window.SlopUI.confirm(U.t('cutout.app.clear_saved'), U.t('cutout.app.clear_saved_ask'), U.t('cutout.app.clear_saved'), { danger: true }))) return;
       CO.viewState.clear();
     });
     top.insertBefore(b, dl);

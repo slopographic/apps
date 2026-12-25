@@ -1,16 +1,18 @@
-/* Slop Hex: tokens (light and dark), the header and bars, the info strip, and the byte grid.
+/* Slop Hex: tokens (light and dark), the header and bars, the info strip, and the byte grid. The background, surfaces,
+ * lines, text and accent are the chosen Slop theme's (--sl-*, set by shared/theme/theme.js; Lime and Classic 98 too),
+ * with the Hex colours as fallbacks; the selection, cursor and column inks stay the Hex ones of the light or dark look.
  * The grid is fixed-height rows in a monospace font. On a phone the header stacks and the grid scrolls sideways. */
 :root {
-  --hx-bg: #111113; --hx-panel: #1a1a1e; --hx-line: #2c2c33; --hx-fg: #e8e8ea; --hx-dim: #9a9aa6; --hx-faint: #66666f;
-  --hx-accent: #d4ff3a; --hx-sel: #24482c; --hx-cur: #3d7a2c; --hx-hover: #222229; --hx-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --hx-bg: var(--sl-background, #111113); --hx-panel: var(--sl-surface, #1a1a1e); --hx-line: var(--sl-border, #2c2c33); --hx-fg: var(--sl-text, #e8e8ea); --hx-dim: #9a9aa6; --hx-faint: #66666f;
+  --hx-accent: var(--sl-accent, #d4ff3a); --hx-sel: #24482c; --hx-cur: #3d7a2c; --hx-hover: #222229; --hx-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --hx-asc: #7fd1ff; --hx-off: #9a9aa6;
 }
 :root:not([data-theme="light"]) { color-scheme: dark; }
 @media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) { --hx-bg: #f6f6f4; --hx-panel: #ffffff; --hx-line: #d9d9d4; --hx-fg: #17171a; --hx-dim: #55555e; --hx-faint: #8a8a93; --hx-accent: #3f6b00; --hx-sel: #cfe9b8; --hx-cur: #8fc25c; --hx-hover: #eeeee9; --hx-asc: #0b5c8a; --hx-off: #6a6a73; }
+  :root:not([data-theme="dark"]) { --hx-bg: var(--sl-background, #f6f6f4); --hx-panel: var(--sl-surface, #ffffff); --hx-line: var(--sl-border, #d9d9d4); --hx-fg: var(--sl-text, #17171a); --hx-dim: #55555e; --hx-faint: #8a8a93; --hx-accent: var(--sl-accent, #3f6b00); --hx-sel: #cfe9b8; --hx-cur: #8fc25c; --hx-hover: #eeeee9; --hx-asc: #0b5c8a; --hx-off: #6a6a73; }
 }
-:root[data-theme="dark"] { --hx-bg: #111113; --hx-panel: #1a1a1e; --hx-line: #2c2c33; --hx-fg: #e8e8ea; --hx-dim: #9a9aa6; --hx-faint: #66666f; --hx-accent: #d4ff3a; --hx-sel: #24482c; --hx-cur: #3d7a2c; --hx-hover: #222229; --hx-asc: #7fd1ff; --hx-off: #9a9aa6; }
-:root[data-theme="light"] { --hx-bg: #f6f6f4; --hx-panel: #ffffff; --hx-line: #d9d9d4; --hx-fg: #17171a; --hx-dim: #55555e; --hx-faint: #8a8a93; --hx-accent: #3f6b00; --hx-sel: #cfe9b8; --hx-cur: #8fc25c; --hx-hover: #eeeee9; --hx-asc: #0b5c8a; --hx-off: #6a6a73; }
+:root[data-theme="dark"] { --hx-bg: var(--sl-background, #111113); --hx-panel: var(--sl-surface, #1a1a1e); --hx-line: var(--sl-border, #2c2c33); --hx-fg: var(--sl-text, #e8e8ea); --hx-dim: #9a9aa6; --hx-faint: #66666f; --hx-accent: var(--sl-accent, #d4ff3a); --hx-sel: #24482c; --hx-cur: #3d7a2c; --hx-hover: #222229; --hx-asc: #7fd1ff; --hx-off: #9a9aa6; }
+:root[data-theme="light"] { --hx-bg: var(--sl-background, #f6f6f4); --hx-panel: var(--sl-surface, #ffffff); --hx-line: var(--sl-border, #d9d9d4); --hx-fg: var(--sl-text, #17171a); --hx-dim: #55555e; --hx-faint: #8a8a93; --hx-accent: var(--sl-accent, #3f6b00); --hx-sel: #cfe9b8; --hx-cur: #8fc25c; --hx-hover: #eeeee9; --hx-asc: #0b5c8a; --hx-off: #6a6a73; }
 [hidden] { display: none !important; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--hx-bg); color: var(--hx-fg); font: 14px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }

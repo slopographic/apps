@@ -15,6 +15,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'cutout.act.saving_drive': 'Zapisywanie na Slop Drive',
   'cutout.act.no_workflows': 'Przepływy pracy nie są tutaj dostępne',
   'cutout.act.remove_ask': 'Usunąć z kolejki: {what}?',
+  'cutout.act.remove_body': 'Ich wycinki i edycje pędzlem zostaną usunięte razem z nimi. Tej operacji nie można cofnąć.',
   'cutout.act.removing': 'Usuwanie',
   'cutout.act.copy': 'Kopiuj ustawienia',
   'cutout.act.paste': 'Wklej ustawienia',

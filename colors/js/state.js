@@ -10,7 +10,9 @@
  * The colour, the harmony and the wheel are also in the page's address (?color=3366cc&harmony=triadic&wheel=ryb, and
  * custom=hex,hex… for custom; shared/urlstate), so a link opens the same wheel; the address wins over this browser's copy.
  * CO.state.get(), set(patch), on(fn) → off, snapshot() / restore(s) (the assistant's checkpoint), replace(patch, msg)
- * (a change that replaces the palette: its toast has Undo), DEFAULTS, MAX. */
+ * (a change that replaces the palette: its toast has Undo), undo() / redo() / canUndo() / canRedo(), DEFAULTS, MAX.
+ * Undo (Ctrl+Z, js/commands.js) steps back through the colours and the palette (current, palette, fg, bg): each palette
+ * change is one step, and colour changes less than 500 ms apart (a drag on the wheel or the picture) are one. */
 (function (g) {
   'use strict';
   const KEY = 'slop-colors', MAX = 64;
@@ -67,13 +69,41 @@
     if (p.k != null) out.k = Math.max(2, Math.min(12, Math.round(Number(p.k)) || DEFAULTS.k));
     return out;
   }
-  function set(patch) {
-    Object.assign(s, clean(patch || {}));
+  const TRACKED = ['current', 'palette', 'fg', 'bg'], LIMIT = 100, past = [], future = [];
+  let lastAt = -Infinity;
+  const tracked = () => clone({ current: s.current, palette: s.palette, fg: s.fg, bg: s.bg });
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  /** Keeps what a change is about to replace, for undo. */
+  function record(c) {
+    const keys = TRACKED.filter((k) => k in c && !same(c[k], s[k]));
+    if (!keys.length) return;
+    const now = Date.now(), drag = !keys.includes('palette') && now - lastAt < 500;
+    lastAt = keys.includes('palette') ? -Infinity : now;
+    if (!drag || !past.length) { past.push(tracked()); if (past.length > LIMIT) past.shift(); }
+    future.length = 0;
+  }
+  function commit(c) {
+    Object.assign(s, c);
     try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* not kept */ }
     toUrl();
     for (const fn of fns) { try { fn(s); } catch (e) { console.error(e); } }
     return s;
   }
+  function set(patch) {
+    const c = clean(patch || {});
+    record(c);
+    return commit(c);
+  }
+  /** One step back (or forward again): false when there is none. */
+  function step(from, to) {
+    if (!from.length) return false;
+    to.push(tracked());
+    lastAt = -Infinity;
+    commit(from.pop());
+    return true;
+  }
+  const undo = () => step(past, future), redo = () => step(future, past);
+  const canUndo = () => past.length > 0, canRedo = () => future.length > 0;
   try { Object.assign(s, clean(fromUrl())); } catch (e) { /* a bad address: keep the saved state */ }
   const get = () => s;
   const on = (fn) => { fns.add(fn); return () => fns.delete(fn); };
@@ -98,5 +128,5 @@
     return s;
   }
   g.CO = g.CO || {};
-  g.CO.state = { get, set, on, snapshot, restore, replace, addColor, DEFAULTS, MAX };
+  g.CO.state = { get, set, on, snapshot, restore, replace, addColor, undo, redo, canUndo, canRedo, DEFAULTS, MAX };
 })(window);

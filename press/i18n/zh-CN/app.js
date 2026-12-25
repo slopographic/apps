@@ -1,6 +1,7 @@
 /* Slop Press, Simplified Chinese: the top bar, the canvas and rulers (index.html), and the app's toasts. Same keys as press/i18n/en/app.js.
  * Terms: shared/i18n/glossary-zh-CN.md. */
 window.SlopI18n && window.SlopI18n.add('zh-CN', {
+  'press.app.distribute_three': '请选择三个或更多框架以进行分布',
   'press.app.main_menu': '主菜单',
   'press.app.toggle_panels': '显示或隐藏面板',
   'press.app.control_bar': '控制栏',

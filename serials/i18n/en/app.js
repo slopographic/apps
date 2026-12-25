@@ -52,4 +52,10 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'serials.app.cleared': 'Cleared.',
   'serials.app.a_photo': 'a photo',
   'serials.app.notice': 'Each photo is read here, on this device, with the same text reader as the OCR page. Serials are found with a pattern you can change.',
+  'serials.app.remove_photo': 'Remove {name}',
+  'serials.app.removed': 'Removed {name}.',
+  'serials.app.clear_q': 'Clear every photo?',
+  'serials.app.clear_body': '{n} photos are read or corrected by hand. Clear takes them all away, with their serials.',
+  'serials.app.clear_body#one': '{n} photo is read or corrected by hand. Clear takes every photo away, with its serials.',
+  'serials.app.clear_ok': 'Clear all',
 });

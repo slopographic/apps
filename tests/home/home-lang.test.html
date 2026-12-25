@@ -86,6 +86,32 @@
     });
   });
 
+  describe('the page\'s own words', () => {
+    // the brand-names switch, the video card and four landmark names had no key: they stayed English in every language
+    it('the names switch, the video card and the landmark names follow a switch to Swedish', async () => {
+      await ready;
+      win.SlopI18n.set('sv');
+      await win.SlopI18n.ready();
+      await waitFor(() => doc.documentElement.lang === 'sv');
+      const said = (k) => win.SlopI18n.t(k);
+      expect(said('home.video_watch')).toBe('Se videon');
+      const sw = doc.querySelector('.names-switch [data-i18n="home.names_switch"]');
+      expect(!!sw && doc.getElementById('slop-names').closest('label') === sw.closest('label')).toBe(true);   // the box stays in its label
+      expect(sw.textContent).toBe(said('home.names_switch'));
+      const video = doc.querySelector('.hero-video');
+      if (video) {
+        expect(video.querySelector('[data-i18n="home.video_watch"]').textContent).toBe('Se videon');
+        expect(video.querySelector('[data-i18n="home.video_on_yt"]').textContent).toBe(said('home.video_on_yt'));
+        expect(video.getAttribute('data-slop-video')).toBe('Zy6FbqdNzo8');   // plays in the page's video dialog
+      }
+      expect(doc.querySelector('nav.tabs').getAttribute('aria-label')).toBe('Avsnitt');
+      expect(doc.getElementById('jump-links').getAttribute('aria-label')).toBe(said('home.jump_nav'));
+      expect(doc.getElementById('apps').getAttribute('aria-label')).toBe(said('nav.apps'));
+      expect(doc.getElementById('view-detector').getAttribute('aria-label')).toBe(said('home.detector_view'));
+      reset(win);
+    });
+  });
+
   describe('a page that starts in German', () => {
     it('renders the cards and the strip in German from the first render', async () => {
       await ready;

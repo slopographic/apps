@@ -91,4 +91,6 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'fontcreator.sheet.empty_n': '({n} boxes were empty)',
   'fontcreator.sheet.empty_n#one': '({n} box was empty)',
   'fontcreator.sheet.all_empty': 'Every box was empty: write with a darker pen',
+  'fontcreator.io.unreadable': '{name} could not be read as a font: the file may be damaged',
+  'fontcreator.store.not_kept': 'This browser did not keep the font, so it may be gone after a reload. Download the project to keep it.',
 });

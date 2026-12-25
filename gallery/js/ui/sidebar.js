@@ -1,5 +1,5 @@
 /* Slop Gallery: the side panel. Views (all photos, favourites, duplicates), albums (with right-click), filters (name,
- * year, month, camera, tag: liked, disliked or untagged), and the library tools (import, backup, restore, sort).
+ * year, month, camera, tag: liked, disliked, untagged or one of the library's own tags), and the library tools (import, backup, restore, sort).
  * On a phone the panel folds into a drawer (the Filters button in the top bar). Exposes window.SlopGallery.sidebar.init(el). */
 (function () {
   'use strict';
@@ -10,6 +10,8 @@
   /** The month names in the chosen language (Intl), English without SlopI18n. */
   const monthNames = () => (window.SlopI18n ? MONTH_NAMES.map((n, i) => window.SlopI18n.date(new Date(2000, i, 1), { month: 'long' })) : MONTH_NAMES);
 
+  // the Tag filter's fixed rows, then a row per free-text tag (value 't:<tag>')
+  const TAG_FIXED = [['', 'gallery.side.any_tag'], ['liked', 'gallery.side.liked_only'], ['disliked', 'gallery.side.disliked_only'], ['untagged', 'gallery.side.untagged_only']];
   function fillSelect(sel, options, keep) {
     const cur = keep != null ? String(keep) : sel.value;
     sel.innerHTML = '';
@@ -21,6 +23,7 @@
     const f = G.query.facets(list), st = G.state.state.query;
     fillSelect($('fYear'), [['', t('gallery.side.all_years')], ...f.years.map((y) => [String(y), String(y)])], st.year);
     fillSelect($('fCamera'), [['', t('gallery.side.all_cameras')], ...f.cameras.map((c) => [c, c])], st.camera);
+    fillSelect($('fTag'), [...TAG_FIXED.map(([v, k]) => [v, t(k)]), ...f.tags.map((g) => ['t:' + g, g])], st.tag);
     const dupes = G.query.dupeGroups(list).reduce((n, g) => n + g.items.length - 1, 0);
     $('cntAll').textContent = String(list.length);
     $('cntFav').textContent = String(list.filter((m) => m.fav).length);

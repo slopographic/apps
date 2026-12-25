@@ -80,4 +80,5 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'vector.config.replace': 'Замінити відкритий документ на «{name}»?',
   'vector.config.kept': 'відкритий документ збережено',
   'vector.dlg.replace_unsaved': 'Відкритий документ має незбережені зміни. Все одно замінити?',
+  'vector.dlg.path_start': 'Де починається текст, у відсотках від довжини контуру (від 0 до 100)',
 });

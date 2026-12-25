@@ -104,4 +104,12 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'nodes.err.already': 'Déjà connecté',
   'nodes.err.loop': 'Ce fil créerait une boucle',
   'nodes.err.no_wire': 'Aucun fil de ce nom',
+  'nodes.st.copied_n': '{n} nœuds copiés. Faites un clic droit sur la zone de dessin pour coller.',
+  'nodes.st.duplicated_n': '{n} nœuds dupliqués.',
+  'nodes.st.deleted_n': '{n} nœuds supprimés.',
+  'nodes.st.selected_n': '{n} nœuds sélectionnés.',
+  'nodes.st.selected_n#one': '{n} nœud sélectionné.',
+  'nodes.dlg.delete_n': 'Supprimer {n} nœuds',
+  'nodes.dlg.delete_n_body': 'Retirer ces nœuds et leurs fils ? Annuler les rétablit.',
+  'nodes.dlg.keys_select': 'Maj+clic ou Ctrl+clic ajoute un nœud à la sélection ou le retire · Maj+glisser sur la zone de dessin sélectionne les nœuds dans un cadre · Ctrl+A tout sélectionner. Le déplacement, la copie, la duplication et la suppression s’appliquent à tous les nœuds sélectionnés.',
 });

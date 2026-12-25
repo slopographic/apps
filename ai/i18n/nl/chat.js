@@ -34,6 +34,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ai.chat.from_drive': 'Uit Slop Drive…',
   'ai.chat.text_only': '{name}: voorlopig kunnen alleen tekstbestanden worden bijgevoegd',
   'ai.chat.first_part': 'eerste 24k tekens',
+  'ai.chat.first_chars': 'eerste {n} tekens',
+  'ai.chat.too_long': 'Dit is meer dan het model in één keer kan lezen. Voeg een korter bestand toe of start een nieuwe chat.',
   'ai.chat.remove_att': '{name} verwijderen',
   'ai.chat.load_first': 'Laad eerst een model',
   'ai.chat.allow': 'Toestaan',

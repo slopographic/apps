@@ -17,7 +17,7 @@
   <script src="../../shared/intake/outtake.js"></script>
   <script src="../../shared/ops/entry.js"></script>
   <script>
-  // Covers: paste/js/store.js
+  // Covers: paste/js/store.js, paste/js/view.js, paste/js/highlight.js
   const { describe, it, expect, waitFor, sleep, run } = SlopTest;
   const f = document.getElementById('app');
   const W = () => f.contentWindow;
@@ -69,6 +69,19 @@
       expect(code.querySelector('.tok-com').textContent).toBe('// the answer');
       expect(code.querySelector('.tok-str').textContent).toBe('"sum "');
       expect(code.querySelector('.tok-fn').textContent).toBe('add');
+    });
+
+    it('typing updates the row at once and highlights again once the typing pauses, not on every key', async () => {
+      const src = q('#pb-src'), code = q('#pb-code'), before = code.innerHTML;
+      src.value = 'let typed = 1;\n' + CODE;
+      src.dispatchEvent(new (W().Event)('input', { bubbles: true }));
+      expect(q('.pb-item-snip').textContent).toBe('let typed = 1;');
+      expect(code.innerHTML).toBe(before);   // not yet: the highlight waits for a pause
+      await waitFor(() => code.textContent.startsWith('let typed'), { timeout: 2000 });
+      src.value = CODE;
+      src.dispatchEvent(new (W().Event)('input', { bubbles: true }));
+      await waitFor(() => code.textContent.startsWith('const total'), { timeout: 2000 });
+      expect(q('.pb-item-snip').textContent).toBe('const total = 42; // the answer');
     });
 
     it('saves the paste to Slop Drive in the background and says so', async () => {
@@ -154,6 +167,10 @@
       expect(H2.highlight('{"a": 1, "b": true}', 'json')).toContain('tok-prop');
       expect(H2.highlight('# Title', 'markdown')).toContain('tok-head');
       expect(H2.highlight('def f(x):\n  return x  # done', 'python')).toContain('tok-com');
+      const big = H2.highlightShown('const a = 1;\n'.repeat(4) + 'const <b> = 2;', 'javascript', 30);
+      expect(big.startsWith('<span class="tok-kw">const</span>')).toBe(true);
+      expect(big.endsWith('const &lt;b&gt; = 2;')).toBe(true);   // past the first 30 characters: escaped, not highlighted
+      expect(H2.highlightShown('const x', 'javascript')).toBe(H2.highlight('const x', 'javascript'));
     });
 
     it('registers its commands with SlopCmd and every paste is a Drive record of its own', async () => {

@@ -10,7 +10,7 @@
 async function resultBlob(it = S().item) {
   if (!it || !it.out) return null;
   if (it.kind === 'video') return it.outBlob;
-  return IO.encode(it.out.canvas, S().format, S().quality);
+  return U.results.encode(it.out, S().format, S().quality);
 }
 function resultName(it = S().item) {
   return it.kind === 'video' ? it.outName : IO.outName(it.name, it.out && it.out.scale || S().scale, S().format);

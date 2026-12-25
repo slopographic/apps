@@ -29,6 +29,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'recorder.app.discard_body': 'إنه موجود في هذا التبويب فقط. نزّله أو احفظه في Slop Drive أولًا للاحتفاظ به.',
   'recorder.app.open': 'فتح تسجيل…',
   'recorder.app.making': 'جارٍ إنشاء الملف…',
+  'recorder.app.making_pct': 'جارٍ إنشاء الملف… {pct}%',
   'recorder.app.save_failed': 'تعذّر الحفظ: {why}',
   'recorder.app.saved_drive': 'حُفظ {name} في Slop Drive.',
   'recorder.app.recorded': 'سُجّل {len}. اقصّه إن شئت، ثم احفظه.',

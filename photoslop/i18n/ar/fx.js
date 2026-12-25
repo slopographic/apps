@@ -61,4 +61,9 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'photoslop.layer.step_invert_mask': "عكس القناع",
   'photoslop.layer.step_create_clip': "إنشاء قناع قص",
   'photoslop.layer.step_release_clip': "فك قناع القص",
+  'photoslop.adj.step_new': "طبقة {name} جديدة",
+  'photoslop.adj.step_edit': "تعديل {name}",
+  'photoslop.adj.no_pixels': "طبقة التعديل ليس لها بكسلات: ارسم على قناعها لتحديد مكان تطبيقها",
+  'photoslop.adj.no_merge_into': "ليس لطبقة التعديل بكسلات للدمج فيها",
+  'photoslop.adj.no_settings': "{name} ليس لديه إعدادات لتغييرها",
 });

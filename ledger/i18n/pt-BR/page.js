@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'ledger.cmd.bank': 'Ir para Banco',
   'ledger.cmd.fin': 'Ir para Demonstrações (resultado e balanço)',
   'ledger.cmd.bank_import': 'Banco: importar um extrato…',
+  'ledger.page.j_search': 'Buscar histórico, origem ou conta',
+  'ledger.page.all_dates': 'Todas as datas',
+  'ledger.page.j_none': 'Nenhum lançamento corresponde à busca e ao período.',
 });

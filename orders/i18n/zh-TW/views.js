@@ -60,4 +60,5 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'orders.core.status': '狀態',
   'orders.core.gone': '此訂單已不存在',
   'orders.core.only_confirmed': '只有已確認的訂單才能出貨',
+  'orders.core.short': '{name} 目前庫存 {have}，訂單需要 {need}',
 });

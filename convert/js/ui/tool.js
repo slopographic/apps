@@ -15,6 +15,7 @@ import { isRoute, stepsOf, kindsOf } from '../core/chain.js';
 import { drawFiles } from './list-view.js';
 import { installOutputs, wireOutputs } from './outputs.js';
 import { frameTool, runLabel } from './frame.js';
+import { installListKeys } from './list-keys.js';
 import { tr, onLang } from '../core/i18n.js';
 
 let seq = 0, instances = 0;
@@ -64,6 +65,7 @@ export class ConvertTool {
       if (b) this.remove(Number(b.dataset.remove));
       if (r) this.runFiles(this.items.filter((i) => i.id === Number(r.dataset.run)));   // a row's own Convert
     });
+    this.offKeys = installListKeys(this);   // the cards' right-click menu, Delete, Ctrl+A and Ctrl+Enter (list-keys.js)
     this.render();
     this.offLang = onLang(() => this.relabel());
   }
@@ -89,6 +91,7 @@ export class ConvertTool {
     try { this.dropZone && this.dropZone.destroy(); } catch (e) { /* already gone */ }
     if (this.offIntake) this.offIntake();
     if (this.offLang) this.offLang();
+    if (this.offKeys) this.offKeys();
   }
 
   /** Typed or pasted text is the input as one item named pasted.<kind>. Empty text removes it. */

@@ -77,4 +77,6 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'fontcreator.sheet.read_n': '已读取 {n} 个字形',
   'fontcreator.sheet.empty_n': '（{n} 个方框为空）',
   'fontcreator.sheet.all_empty': '所有方框均为空：请使用颜色更深的笔书写',
+  'fontcreator.io.unreadable': '无法将 {name} 读取为字体：文件可能已损坏',
+  'fontcreator.store.not_kept': '此浏览器没有保存字体，重新加载后可能会丢失。请下载项目以保存。',
 });

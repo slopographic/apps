@@ -1,10 +1,13 @@
 /* Slop Hex: the byte grid. Renders only the visible rows: offset, 16 hex bytes (selectable) and the ASCII column.
  * Browsers cap element heights, so for a huge file the scrollbar is scaled: the spacer is at most CAP px tall and
  * scroll position maps linearly onto the row position. Classic script; exposes window.HexGrid.create(opts).
- *   opts: { scroll, spacer, rows, onSelect(sel), onChange(), onCopy() }   the scroll box holds spacer and rows.
+ *   opts: { scroll, spacer, rows, onSelect(sel), onChange(), onCopy(), onDelete(), onPaste(text, insert) }   the scroll
+ *   box holds spacer and rows.
  *   setDoc(doc), refresh(), select(anchor, cursor), sel(), ensureVisible(offset), focus(), pageRows()
  * Keys: arrows, Shift+arrows extend, Home/End, PageUp/PageDown, Ctrl+Home/End, hex digits overwrite the cursor byte
- * (two digits make one byte; the second digit moves on), Ctrl+C copies. Ctrl+Z and Ctrl+Y are handled by the app. */
+ * (two digits make one byte; the second digit moves on), Ctrl+C copies, Delete and Backspace remove the selected bytes,
+ * Ctrl+V pastes text (hex bytes or text) over the bytes from the cursor and Ctrl+Shift+V inserts it there (a pasted file
+ * is left to the intake, which opens it). Ctrl+Z and Ctrl+Y are handled by the app. */
 (function () {
   'use strict';
   if (window.HexGrid) return;
@@ -13,7 +16,7 @@
 
   function create(opts) {
     const { scroll, spacer, rows } = opts;
-    let doc = null, anchor = null, cursor = null, pend = null, dragging = false, frame = 0, seq = 0;
+    let doc = null, anchor = null, cursor = null, pend = null, dragging = false, frame = 0, seq = 0, insertNext = false;
 
     const total = () => (doc ? Math.ceil(doc.size / COLS) : 0);
     const metrics = () => {
@@ -165,6 +168,8 @@
       const cur = cursor === null ? 0 : cursor;
       const key = e.key;
       if (mod && (key === 'c' || key === 'C')) { e.preventDefault(); if (opts.onCopy) opts.onCopy(); return; }
+      if (mod && (key === 'v' || key === 'V')) { insertNext = e.shiftKey; return; }   // the browser's paste event follows
+      if ((key === 'Delete' || key === 'Backspace') && !mod && !e.altKey) { e.preventDefault(); if (opts.onDelete) opts.onDelete(); return; }
       if (mod && key === 'Home') { e.preventDefault(); move(0, e.shiftKey); return; }
       if (mod && key === 'End') { e.preventDefault(); move(doc.size - 1, e.shiftKey); return; }
       if (mod || e.altKey) return;
@@ -174,6 +179,14 @@
       if (key === 'End') { e.preventDefault(); move(Math.min(doc.size - 1, cur - (cur % COLS) + COLS - 1), e.shiftKey); return; }
       if (/^[0-9a-fA-F]$/.test(key)) { e.preventDefault(); typeDigit(parseInt(key, 16)); return; }
       if (key === 'Escape') pend = null;
+    });
+
+    scroll.addEventListener('paste', (e) => { // intake-ok: text pasted as bytes; a pasted file goes on to the intake
+      const cd = e.clipboardData, insert = insertNext;
+      insertNext = false;
+      if (!doc || !opts.onPaste || !cd || (cd.files && cd.files.length)) return;   // a file: the intake opens it
+      e.preventDefault();
+      opts.onPaste(cd.getData('text/plain'), insert);
     });
 
     function pageRows() { return Math.max(1, Math.floor(metrics().H / ROW) - 1); }

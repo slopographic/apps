@@ -50,4 +50,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'html2pdf.status.builtin': "مدمج",
   'html2pdf.status.not_opened': "لم تُفتح نافذة الطباعة.",
   'html2pdf.cmd.open': "فتح ملف HTML…",
+  'html2pdf.source.attach_files': 'إرفاق الصور وأوراق الأنماط المحلية…',
+  'html2pdf.source.clear_files': 'مسح الملفات المرفقة',
 });

@@ -27,6 +27,7 @@
   /** An object or text box (the selection, when the pointer is on one of them). */
   function objectItems(objs, at) {
     var one = objs.length === 1 ? objs[0] : null, out = [];
+    if (one && one.type === 'table') out.push.apply(out, SS.tables.menuItems(one, at));
     if (one && SS.textEdit.canEdit(one)) out.push({ label: SU.t('slides.ctx.edit_text'), key: keyOf('edit.text'), act: function () { SS.textEdit.open(one); } }, '-');
     out.push({ label: SU.t('slides.ctx.restore_original_aspect_ratio'), disabled: !SS.aspect.target(), act: function () { SS.aspect.restore(SS.aspect.keepAt(at)); } }, '-');
     out.push(
@@ -38,7 +39,11 @@
       { label: SU.t('slides.ctx.bring_forward'), act: function () { OP.arrange('forward'); } },
       { label: SU.t('slides.ctx.send_backward'), act: function () { OP.arrange('backward'); } },
       { label: SU.t('slides.ctx.send_to_back'), key: keyOf('arrange.back'), act: function () { OP.arrange('back'); } },
-      '-',
+      '-'
+    );
+    var arrange = SS.arrange.menuItems(keyOf);
+    if (arrange.length) out.push.apply(out, arrange.concat(['-']));
+    out.push(
       { label: SU.t('slides.ctx.delete'), key: keyOf('edit.delete'), act: function () { OP.deleteSel(); } }
     );
     return out;
@@ -50,6 +55,8 @@
       { label: SU.t('slides.ctx.add_text'), key: keyOf('insert.text'), act: function () { OP.addText(); } },
       { label: SU.t('slides.ctx.add_rectangle'), key: keyOf('insert.rect'), act: function () { OP.addShape('rect'); } },
       { label: SU.t('slides.ctx.add_ellipse'), key: keyOf('insert.ellipse'), act: function () { OP.addShape('ellipse'); } },
+      { label: SU.t('slides.ctx.add_shape'), sub: SS.objects.SHAPES.map(function (k) { return { label: SU.t('slides.shape.' + k), act: function () { OP.addShape(k); } }; }) },
+      { label: SU.t('slides.ctx.add_table'), key: keyOf('insert.table'), act: function () { SS.tables.dialog(); } },
       { label: SU.t('slides.ctx.add_picture'), key: keyOf('insert.image'), act: function () { OP.addImage(); } },
       '-',
       { label: SU.t('slides.ctx.paste'), key: keyOf('edit.paste'), act: function () { OP.paste(); }, disabled: !A.clip },

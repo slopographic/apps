@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'vector.act.help_shortcuts': 'Scorciatoie da tastiera',
   'vector.act.help_about': 'Informazioni su SlopVector',
   'vector.act.help_commands': 'Cerca comandi…',
+  'vector.act.type_on_path': 'Metti su tracciato',
+  'vector.act.type_release_path': 'Rilascia dal tracciato',
+  'vector.act.type_path_start': 'Inizia sul tracciato…',
+  'vector.act.object_trace': 'Traccia immagine…',
 });

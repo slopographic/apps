@@ -114,4 +114,5 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'pdf.app.preview_step1': 'Solte PDFs ou imagens',
   'pdf.app.preview_step2': 'Reordene, mescle, assine ou carimbe as páginas',
   'pdf.app.preview_step3': 'Baixe o novo PDF',
+  'pdf.app.wait_edit': 'Aguarde um instante: uma alteração na página ainda está sendo feita.',
 });

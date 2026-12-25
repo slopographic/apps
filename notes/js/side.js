@@ -1,4 +1,5 @@
-/* The sidebar: notebooks, the folder tree of the chosen notebook, and its tags. */
+/* The sidebar: notebooks, the folder tree of the chosen notebook, and its tags. Notebook and folder rows (and Whole
+ * notebook, data-drop="top") take notes dragged from the list (pick.js). */
 import { S, folderTree, tagCounts } from './state.js';
 import * as A from './actions.js';
 import { $, el, clear, t } from './dom.js';
@@ -20,7 +21,7 @@ function notebooks() {
 function folders() {
   const box = clear($('nt-folders'));
   if (!S.notebookId) { box.append(el('p', { class: 'nt-hint' }, t('notes.app.pick_book'))); return; }
-  box.append(el('button', { class: 'nt-item' + (S.folderId ? '' : ' on'), type: 'button', onclick: () => A.selectFolder(null) },
+  box.append(el('button', { class: 'nt-item' + (S.folderId ? '' : ' on'), type: 'button', 'data-drop': 'top', onclick: () => A.selectFolder(null) },
     el('span', { class: 'nt-name' }, t('notes.app.whole_book'))));
   for (const [f, depth] of folderTree()) {
     box.append(el('button', { class: 'nt-item' + (S.folderId === f.id ? ' on' : ''), type: 'button', style: 'padding-left:' + (10 + depth * 14) + 'px',

@@ -52,6 +52,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.dlg.reset_form_plain': '要重置此表单吗？你所做的编辑将会丢失。',
   'ui.undo.nothing': '没有可撤销的操作。',
   'ui.undo.failed': '无法撤销此操作。',
+  'ui.undo.nothing_redo': '没有可重做的操作。',
+  'ui.undo.redo_failed': '无法重做此操作。',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': '面板',
   'ui.frame.list': '列表',
@@ -179,6 +181,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.intake.refused': '{label}（将拒绝 {n} 个）',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': '已在 {app} 中打开',
+  'ui.outtake.blocked': '浏览器未能打开新标签页。文件已保存在 Slop Drive 中。',
+  'ui.outtake.open': '打开 {app}',
   'ui.outtake.open_in': '在 {app} 中打开',
   'ui.outtake.open_in_dots': '打开方式…',
   'ui.outtake.save_drive': '保存到 Slop Drive…',
@@ -205,6 +209,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.tabs.new_tip': '新建文档 (Ctrl+T)',
   'ui.tabs.all': '所有已打开的文档',
   'ui.tabs.close_tip': '关闭 (Ctrl+W)',
+  'ui.tabs.new_tip_key': '新建文档 ({key})',
+  'ui.tabs.close_tip_key': '关闭 ({key})',
   'ui.tabs.orig_name': '原始名称：{name}',
   'ui.tabs.unsaved': '有未保存的更改',
   'ui.tabs.doc_name': '文档名称',

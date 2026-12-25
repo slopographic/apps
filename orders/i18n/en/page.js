@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'orders.cmd.samples': 'Orders: random samples… (options)',
   'orders.cmd.del_samples': 'Orders: delete all samples…',
   'orders.cmd.save': 'Order: save',
+  'orders.cmd.pdf': 'Order: export PDF',
   'orders.cmd.confirm': 'Order: confirm (draft to confirmed)',
   'orders.cmd.fulfil': 'Order: fulfil and take stock out…',
   'orders.cmd.cancel': 'Order: cancel…',

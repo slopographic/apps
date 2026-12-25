@@ -82,6 +82,29 @@
     });
   };
 
+  /** The end of a group's move (multi-sel.js): onto another page, every member keeps its place round the pointer (start: where
+   * the drag began, view points of this page; origs: id → the annotation before the move). Alt copies. True when this took it. */
+  C.dropGroup = function (ev, start, origs) {
+    C.over(null);
+    var t = ev && C.pageAt(ev.clientX, ev.clientY), from = Ed.pid, ids = Object.keys(origs);
+    if (!t || t.pid === from || !ids.length) return false;
+    var sc = S.ctx(), alt = !!ev.altKey, made = [];
+    ids.forEach(function (id) {
+      var o = origs[id], r = E.annotViewRect(o, sc.R, sc.W, sc.H), a = JSON.parse(JSON.stringify(o));
+      if (alt) { a.id = U.uid('a'); delete a.locked; delete a.hidden; }
+      made.push(C.place(a, sc.R, t, [t.view[0] + r.x + r.w / 2 - start[0], t.view[1] + r.y + r.h / 2 - start[1]]));
+    });
+    E.commit(U.t(alt ? 'pdf.se.undo_copy_n_to_page' : 'pdf.se.undo_move_n_to_page', { n: made.length }), function (st) {
+      st.pages.forEach(function (q) {
+        if (q.id === from && !alt) q.annots = q.annots.filter(function (y) { return ids.indexOf(y.id) < 0; });
+        if (q.id === t.pid) made.forEach(function (a) { q.annots.push(JSON.parse(JSON.stringify(a))); });
+      });
+    });
+    if (Ed.pid !== t.pid) S.activate(t.pid);
+    if (S.groupSet) S.groupSet(made.map(function (a) { return a.id; }));
+    return true;
+  };
+
   /** The end of a paragraph frame's move (para-xform.js): another page, or Alt: a copy. True when this took it. */
   C.dropPara = function (ev, sel, base, cur, start) {
     C.over(null);

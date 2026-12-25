@@ -14,7 +14,7 @@
     const items = RM.media(), size = RM.size();
     const steps = [{ cmd: 'cut.randomEdit', args: { width: size.w, height: size.h, options: JSON.parse(JSON.stringify(RM.options())) }, title: 'Random edit' }];
     const r = await runInHost({ app: 'slopedit', url: 'slopcut/?macro-host=1' }, items[0].file, steps, { media: items.slice(1).map((m) => m.file), place: false, format: o.format, width: size.w, height: size.h },
-      { signal: ctx.signal, progress: (f) => RM.say('Rendering in SlopCut: ' + Math.round((f || 0) * 100) + '%'), timeout: 60 * 60 * 1000 });
+      { signal: ctx.signal, progress: (f) => RM.say(RM.t('remix.export.rendering_cut', { pct: Math.round((f || 0) * 100) })), timeout: 60 * 60 * 1000 });
     return { blob: r.blob, name: 'remix-' + RM.state.plan.seedHex + '.' + r.kind };
   }
   function viaRecord(ctx) {
@@ -33,7 +33,7 @@
     const res = { name, size: out.blob.size, stopped: !!out.stopped };
     if (o.save_to_drive !== false && window.SlopHub) { res.file = await SlopHub.put(out.blob, { name, from: 'remix' }); res.saved = 'Slop Drive'; }
     if (o.download || !res.file) { window.SlopUI.download(out.blob, name); res.downloaded = true; }
-    RM.say('Exported ' + name + (res.file ? ' to Slop Drive.' : '.'));
+    RM.say(RM.t(res.file ? 'remix.export.exported_drive' : 'remix.export.exported', { name }));
     return res;
   };
 

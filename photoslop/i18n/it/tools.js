@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'photoslop.tool.transparent_here': 'Trasparente qui: colore invariato',
   'photoslop.tool.step_edit_shape': 'Modifica forma',
   'photoslop.tool.rasterized_fill': 'Livello di riempimento rasterizzato',
+  'photoslop.tool.crop_hint': '{w} × {h} px · Invio per ritagliare',
+  'photoslop.tool.tf_mode': 'Modalità',
+  'photoslop.tool.tf_free': 'Libera',
+  'photoslop.tool.tf_skew': 'Inclina',
+  'photoslop.tool.tf_distort': 'Distorci',
+  'photoslop.tool.tf_perspective': 'Prospettiva',
 });

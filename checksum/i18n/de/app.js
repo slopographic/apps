@@ -25,5 +25,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'checksum.app.not_hash': 'Das sieht nicht nach einem Hash aus (nur die Buchstaben a bis f und Ziffern).',
   'checksum.app.length_differs': 'Die Länge weicht ab: Der {alg}-Hash hat {n} Zeichen. Algorithmus prüfen.',
   'checksum.app.match': 'Übereinstimmung: Die Datei ist die veröffentlichte Version.',
-  'checksum.app.no_match': 'Keine Übereinstimmung: Die Datei weicht vom veröffentlichten Hash ab.'
+  'checksum.app.no_match': 'Keine Übereinstimmung: Die Datei weicht vom veröffentlichten Hash ab.',
+  'checksum.app.switched': '{alg} von {name}: gewählt, damit er zur Länge des eingefügten Hashs passt',
+  'checksum.app.md5': 'Das ist ein MD5-Hash (32 Zeichen). MD5 wird hier nicht angeboten: Fragen Sie den Herausgeber nach einem SHA-256-Hash.',
+  'checksum.app.reading_pct': '{name} wird gelesen ({mb} MB): {pct} %…',
 });

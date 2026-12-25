@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'orders.cmd.samples': 'Ordini: campioni casuali… (opzioni)',
   'orders.cmd.del_samples': 'Ordini: elimina tutti i campioni…',
   'orders.cmd.save': 'Ordine: salva',
+  'orders.cmd.pdf': 'Ordine: esporta PDF',
   'orders.cmd.confirm': 'Ordine: conferma (da bozza a confermato)',
   'orders.cmd.fulfil': 'Ordine: evadi e scarica il magazzino…',
   'orders.cmd.cancel': 'Ordine: annulla…',

@@ -189,4 +189,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ledger.sie.y_two': 'tiene menos de dos líneas con importe',
   'ledger.sie.y_no_code': 'una de sus cuentas no tiene código libre aquí',
   'ledger.sie.y_v_off': 'no cuadra (diferencia de {n})',
+  'ledger.j.count_of': '{n} de {total} asientos',
+  'ledger.j.more': 'Mostrar {n} más',
+  'ledger.sie.posting': 'Contabilizando asientos: {i} de {n}…',
 });

@@ -119,4 +119,12 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'pdf.io.cover_made#one': '{n} page is an image now: the old text is gone for good.',
   'pdf.io.cover_undo': 'Make pages images',
   'pdf.io.cover_file_name': 'Image pages.pdf',
+  // core/util.js (page ranges)
+  'pdf.core.range_empty': 'Enter at least one page range, like 1-3, 5, 8-',
+  'pdf.core.range_bad': '“{range}” is not a page range',
+  'pdf.core.range_out': '“{range}” is outside 1–{max}',
+  // io/export.js
+  'pdf.io.check_pages': 'Validation failed: expected {want} pages, got {got}.',
+  // core/layers.js
+  'pdf.core.layer_link': 'Link',
 });

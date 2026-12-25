@@ -262,4 +262,15 @@ window.SlopI18n && window.SlopI18n.add('ko', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': '원본 텍스트를 이 페이지에서 제거할 수 없습니다. 덮개 아래에 숨겨져 있습니다.',
+  'pdf.ed.link_add': '링크 추가',
+  'pdf.ed.link_edit': '링크 편집',
+  'pdf.ed.link_edit_dots': '링크 편집…',
+  'pdf.ed.link_target': '웹 주소, 이메일 또는 페이지 번호',
+  'pdf.ed.link_ph': 'https://example.com 또는 3',
+  'pdf.ed.link_no_page': '{n}쪽이 없습니다. 문서에는 {total}쪽이 있습니다.',
+  'pdf.ed.link_refused': '웹(http, https) 주소와 이메일 주소만 링크로 만들 수 있습니다.',
+  'pdf.ed.undo_add_link': '링크 추가',
+  'pdf.ed.undo_edit_link': '링크 편집',
+  'pdf.ed.sb_link': '링크…',
+  'pdf.ed.an_link': '링크',
 });

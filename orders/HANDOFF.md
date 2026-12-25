@@ -34,8 +34,9 @@ backups. Money is integer minor units; the line maths is `SlopDocs.model` and `S
 - Lines: product (from the catalogue, with SKU and price; or a custom line), description, quantity, unit price, tax %,
   discount %. Tax and discount are typed as percentages. Totals: subtotal, tax by rate, total.
 - Customers: pick from the customers collection, or "New customer" inside the order (stored as a customer).
-- Fulfil: checks stock first (main location). Then one `sale` movement per product line, with the order number as the
-  reference, and the order becomes fulfilled. Not enough stock refuses and changes nothing.
+- Fulfil: one transaction. Checks stock first (main location), per product, so two lines of one product need their sum.
+  Then one `sale` movement per product line, with the order number as the reference, and the order becomes fulfilled.
+  Not enough stock refuses and changes nothing (no movement is written).
 - Convert to invoice: one click. The invoice draft gets the lines, customer, currency and notes; the due date is the
   order date plus the payment terms. The order keeps its link ("Invoice: draft" or the number). A second convert is
   refused.
@@ -61,7 +62,7 @@ backups. Money is integer minor units; the line maths is `SlopDocs.model` and `S
 
 - `orders` (create, edit while draft or confirmed, status changes, `invoiceId`, `sample`, `pdfSeed`, `pdfLayout`),
   `customers` (inline adds and samples), `settings` (only when the company name is changed on the page),
-  `stockMovements` (only through `SlopData.stock`: `sale` on fulfil, `return` when a fulfil is undone), `invoices`
+  `stockMovements` (only through `SlopData.stock`: `sale` on fulfil), `invoices`
   (drafts from conversion only). The order number comes from the `order` sequence.
 
 ## Limits

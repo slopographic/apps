@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'photoslop.menu.undo_load_selection': "تحميل التحديد",
   'photoslop.menu.solid_color_dots': 'لون صلب…',
   'photoslop.menu.outline_dots': 'حد خارجي…',
+  'photoslop.menu.skew': 'إمالة',
+  'photoslop.menu.perspective': 'منظور',
+  'photoslop.menu.new_adjustment_layer': 'طبقة تعديل جديدة',
 });

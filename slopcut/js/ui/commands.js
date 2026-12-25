@@ -79,6 +79,7 @@
     { id: 'tl.effect', title: U.t('slopedit.cmd.add_random_effect_layer_at'), group: U.t('slopedit.cmd.timeline'), keywords: ['effect', 'grain', 'glitch', 'vignette', 'colour shift', 'zoom', 'random', 'adjustment'], run: run('addEffect') }, // i18n-ignore: search keywords and key names
     { id: 'tl.vtrack', title: U.t('slopedit.cmd.add_video_track'), group: U.t('slopedit.cmd.timeline'), run: run('addTrack', 'video') },
     { id: 'tl.atrack', title: U.t('slopedit.cmd.add_audio_track'), group: U.t('slopedit.cmd.timeline'), run: run('addTrack', 'audio') },
+    { id: 'tl.voiceover', title: U.t('slopedit.cmd.record_voiceover'), group: U.t('slopedit.cmd.timeline'), keywords: ['voice', 'narration', 'microphone', 'record', 'audio'], run: () => SE.voice && SE.voice.open() },
     { id: 'tl.settings', title: U.t('slopedit.cmd.sequence_settings'), group: U.t('slopedit.cmd.timeline'), keywords: ['resolution', 'fps', 'size'], run: run('sequenceSettings') },
     // Clip
     ...T.map(([type, label]) => ({ id: 'tr.' + type, title: U.t('slopedit.cmd.add_tr', { name: U.w('tr', type, label) }), group: U.t('slopedit.cmd.transitions'), keys: type === 'cross' ? ['Mod+D'] : undefined, keywords: ['transition', 'fade', type], when: hasClips, run: run('addTransition', type) })),
@@ -86,6 +87,8 @@
     { id: 'clip.fadeIn', title: U.t('slopedit.cmd.fade_in_1_s'), group: U.t('slopedit.cmd.clip'), when: hasSel, run: run('fade', 'in') },
     { id: 'clip.fadeOut', title: U.t('slopedit.cmd.fade_out_1_s'), group: U.t('slopedit.cmd.clip'), when: hasSel, run: run('fade', 'out') },
     { id: 'clip.speed', title: U.t('slopedit.cmd.speed_duration'), group: U.t('slopedit.cmd.clip'), keys: ['Mod+R'], keywords: ['slow motion', 'fast'], when: hasSel, run: run('speedDialog') },
+    { id: 'clip.freeze', title: U.t('slopedit.cmd.freeze_frame'), group: U.t('slopedit.cmd.clip'), keywords: ['freeze', 'hold', 'still', 'pause frame'], when: () => !!SE.freeze && !!SE.freeze.target(SE.player.time), run: () => SE.freeze.run() },
+    { id: 'clip.reverse', title: U.t('slopedit.cmd.reverse_clip'), group: U.t('slopedit.cmd.clip'), keywords: ['reverse', 'backwards', 'rewind'], when: () => !!SE.reverse && !!SE.reverse.target(), run: () => SE.reverse.run() },
     { id: 'clip.restoreAspect', title: U.t('slopedit.cmd.restore_original_aspect_ratio'), group: U.t('slopedit.cmd.clip'), when: () => { const c = SE.app.primary(); return !!c && !!SE.aspect.targetOf(SE.doc, c); }, run: () => { const c = SE.app.primary(); if (c) SE.aspect.restore(c.id); } },
     { id: 'clip.reset', title: U.t('slopedit.cmd.reset_all_settings_keeps_media'), group: U.t('slopedit.cmd.clip'), when: hasSel, run: run('resetClip') },
     { id: 'clip.keyPlayhead', title: U.t('slopedit.cmd.keyframe_at_playhead_all_properties'), group: U.t('slopedit.cmd.clip'), keywords: ['animation', 'keyframe', 'key', 'position', 'scale', 'rotation', 'opacity'], when: hasSel, run: run('keyAtPlayhead') },

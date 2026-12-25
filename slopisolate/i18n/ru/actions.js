@@ -15,6 +15,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'cutout.act.saving_drive': 'Сохраняем в Slop Drive',
   'cutout.act.no_workflows': 'Рабочие процессы здесь недоступны',
   'cutout.act.remove_ask': 'Удалить из очереди: {what}?',
+  'cutout.act.remove_body': 'Их вырезки и правки кистью удалятся вместе с ними. Отменить это нельзя.',
   'cutout.act.removing': 'Удаляем',
   'cutout.act.copy': 'Копировать настройки',
   'cutout.act.paste': 'Вставить настройки',

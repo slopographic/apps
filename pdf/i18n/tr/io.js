@@ -119,4 +119,9 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'pdf.io.cover_made#one': '{n} sayfa artık görüntü: eski metin kalıcı olarak kaldırıldı.',
   'pdf.io.cover_undo': 'Sayfaları görüntüye dönüştür',
   'pdf.io.cover_file_name': 'Görüntü sayfaları.pdf',
+  'pdf.core.range_empty': '1-3, 5, 8- gibi en az bir sayfa aralığı girin',
+  'pdf.core.range_bad': '“{range}” geçerli bir sayfa aralığı değil',
+  'pdf.core.range_out': '“{range}” 1–{max} dışında',
+  'pdf.io.check_pages': 'Doğrulama başarısız: {want} sayfa bekleniyordu, {got} sayfa bulundu.',
+  'pdf.core.layer_link': 'Bağlantı',
 });

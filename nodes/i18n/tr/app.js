@@ -105,4 +105,12 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'nodes.err.already': 'Zaten bağlı',
   'nodes.err.loop': 'Bu kablo bir döngü oluşturur',
   'nodes.err.no_wire': 'Böyle bir kablo yok',
+  'nodes.st.copied_n': '{n} düğüm kopyalandı. Yapıştırmak için tuvale sağ tıklayın.',
+  'nodes.st.duplicated_n': '{n} düğüm çoğaltıldı.',
+  'nodes.st.deleted_n': '{n} düğüm silindi.',
+  'nodes.st.selected_n': '{n} düğüm seçildi.',
+  'nodes.st.selected_n#one': '{n} düğüm seçildi.',
+  'nodes.dlg.delete_n': '{n} düğümü sil',
+  'nodes.dlg.delete_n_body': 'Bu düğümler ve bağlantı telleri kaldırılsın mı? Geri al onları geri getirir.',
+  'nodes.dlg.keys_select': 'Shift+tıklama veya Ctrl+tıklama bir düğümü seçime ekler ya da çıkarır · Tuvalde Shift+sürükleme, bir kutudaki düğümleri seçer · Ctrl+A tümünü seçer. Sürükleme, kopyalama, çoğaltma ve silme seçili tüm düğümler için geçerlidir.',
 });

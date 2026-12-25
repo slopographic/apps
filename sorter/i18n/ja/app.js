@@ -50,4 +50,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'sorter.drop.step2': 'スワイプ：↑ 好き、↓ 好きではない、入力してタグ付け',
   'sorter.drop.step3': '残した写真を ZIP でダウンロード',
   'sorter.drop.sample': 'サンプルの写真 8 枚で試す',
+  'sorter.app.saving_drive': 'Slop Drive に保存中 {i}/{n}…',
+  'sorter.app.drive_failed': '{n} 枚のお気に入り写真のうち {saved} 枚を {folder} に Slop Drive 保存しましたが、その後中断しました: {why}',
+  'sorter.app.zip_failed': 'ZIP を作成できませんでした: {why}',
 });

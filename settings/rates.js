@@ -51,6 +51,14 @@
     else Say.text(status, '');
   }
 
+  /** The Source cell in the chosen language ('manual', 'ecb'); an unknown source as stored. */
+  function sourceText(x) { var k = 'settings.rates.source_' + x.source; return I.has(k) ? I.t(k) : x.source; }
+  /** The Note cell: the ECB rows' stored English note is said again from its date; a note someone typed stays as typed. */
+  function noteText(x) {
+    var m = x.source === 'ecb' && /^ECB reference (\d{4}-\d{2}-\d{2})$/.exec(x.note || '');
+    return m ? I.t('settings.rates.ecb_ref', { date: D.locale.formatDate(m[1], locale()) }) : x.note || '';
+  }
+
   function renderTable() {
     return D.store.list('exchangeRates').then(function (r) {
       list.textContent = '';
@@ -70,7 +78,7 @@
       }
       rows.forEach(function (x) {
         var tr = document.createElement('tr');
-        [x.base + '/' + x.quote, D.locale.formatDate(x.date, locale()), rateText(x.rate), x.source, x.note || ''].forEach(function (cell) {
+        [x.base + '/' + x.quote, D.locale.formatDate(x.date, locale()), rateText(x.rate), sourceText(x), noteText(x)].forEach(function (cell) {
           var td = document.createElement('td');
           td.textContent = cell;
           tr.appendChild(td);

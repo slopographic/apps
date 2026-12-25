@@ -77,4 +77,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'workflows.cmd.ai_run_workflow': 'سير العمل: تشغيل سير العمل',
   'workflows.cmd.ai_save_workflow': 'سير العمل: حفظ في هذا المتصفح',
   'workflows.cmd.ai_export_workflow': 'سير العمل: تصدير كملف .slopflow',
+  'workflows.run.saving_drive': 'جارٍ الحفظ في Slop Drive: {i} من {n}…',
+  'workflows.run.drive_failed': 'تم حفظ {saved} من أصل {n} ملفًا في Slop Drive، ثم توقف: {why}',
 });

@@ -110,4 +110,12 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'nodes.err.already': 'Già collegato',
   'nodes.err.loop': 'Quel filo creerebbe un ciclo',
   'nodes.err.no_wire': 'Filo inesistente',
+  'nodes.st.copied_n': 'Copiati {n} nodi. Fai clic destro sulla tela per incollare.',
+  'nodes.st.duplicated_n': 'Duplicati {n} nodi.',
+  'nodes.st.deleted_n': 'Eliminati {n} nodi.',
+  'nodes.st.selected_n': '{n} nodi selezionati.',
+  'nodes.st.selected_n#one': '{n} nodo selezionato.',
+  'nodes.dlg.delete_n': 'Elimina {n} nodi',
+  'nodes.dlg.delete_n_body': 'Rimuovere questi nodi e i loro fili? Annulla li riporta indietro.',
+  'nodes.dlg.keys_select': 'Maiusc+clic o Ctrl+clic aggiunge un nodo alla selezione o lo toglie · Maiusc+trascina sulla tela seleziona i nodi in un riquadro · Ctrl+A seleziona tutto. Trascinare, copiare, duplicare ed eliminare agiscono su tutti i nodi selezionati.',
 });

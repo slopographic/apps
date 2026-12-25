@@ -65,21 +65,28 @@
     const hub = H();
     if (!hub) throw new Error('Slop Drive is not available here');
     const app = hub.appById(to);
-    const id = ctx.id ? await hub.sendTo(to, null, ctx.name(), { id: ctx.id }) // already in Slop Drive: no copy
-      : await hub.sendTo(to, await ctx.blob(), ctx.name(), { from: ctx.from || undefined });
+    // the tab opens now, inside the click: after the export and the Drive write the browser would block it
+    const win = hub.openTab ? hub.openTab() : undefined;
+    let id;
+    try {
+      id = ctx.id ? await hub.sendTo(to, null, ctx.name(), { id: ctx.id, win }) // already in Slop Drive: no copy
+        : await hub.sendTo(to, await ctx.blob(), ctx.name(), { from: ctx.from || undefined, win });
+    } catch (e) { if (win) win.close(); throw e; }
     emit({ phase: 'sent', from: ctx.from, to, type: ctx.type, name: ctx.name(), id });
-    toast(tr('ui.outtake.opened_in', 'Opened in {app}', { app: app ? app.name : to }));
+    if (win !== null) toast(tr('ui.outtake.opened_in', 'Opened in {app}', { app: app ? app.name : to }));   // blocked: sendTo's toast offers Open
     return id;
   };
   O.sendAll = async function (to, files, o) {
     const hub = H(), from = (o && o.from) || (hub && hub.self && hub.self.app) || '';
     if (!hub) throw new Error('Slop Drive is not available here');
-    const app = hub.appById(to), ids = [];
-    for (const f of files) ids.push(await hub.put(f.blob || f, { name: f.name || tr('ui.untitled', 'Untitled'), from: from || undefined }));
+    const app = hub.appById(to), ids = [], win = files.length && hub.openTab ? hub.openTab() : undefined;   // now, as in send
+    try {
+      for (const f of files) ids.push(await hub.put(f.blob || f, { name: f.name || tr('ui.untitled', 'Untitled'), from: from || undefined }));
+    } catch (e) { if (win) win.close(); throw e; }
     if (!ids.length) return ids;
-    await hub.sendTo(to, null, '', { id: ids.join(',') });
+    await hub.sendTo(to, null, '', { id: ids.join(','), win });
     for (let i = 0; i < ids.length; i++) emit({ phase: 'sent', from, to, type: files[i].type || '', name: files[i].name, id: ids[i] });
-    toast(tr('ui.outtake.opened_in', 'Opened in {app}', { app: app ? app.name : to }));
+    if (win !== null) toast(tr('ui.outtake.opened_in', 'Opened in {app}', { app: app ? app.name : to }));
     return ids;
   };
   const guard = (fn) => async () => { try { await fn(); } catch (e) { toast(tr('ui.outtake.send_failed', 'Could not send: {error}', { error: (e && e.message) || e })); } };

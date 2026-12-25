@@ -10,6 +10,7 @@ import { createView } from './view.js';
 import { exportItems, exportFile } from './export.js';
 import { STYLES, PALETTES, loadAppearance, saveAppearance } from './appearance.js';
 import { mountPanel } from './panel.js';
+import { mountTabs } from './tabs.js';
 
 const $ = (id) => document.getElementById(id);
 const toast = (msg) => { if (window.SlopUI) window.SlopUI.toast(msg); };
@@ -173,14 +174,16 @@ async function boot() {
   SlopHub.register('sheetview');
   registerIntake();
   view = createView(store, {
-    empty: $('sv-empty'), view: $('sv-view'), grid: $('sv-grid'), docs: $('sv-docs'), sheets: $('sv-sheets'),
+    empty: $('sv-empty'), view: $('sv-view'), grid: $('sv-grid'), sheets: $('sv-sheets'),
     name: $('sv-name'), status: $('sv-status'), clear: $('sv-clear'),
   }, appearance);
   wireHeader();
   side = mountPanel({ has: () => !!store.doc() });   // the panel on the right, Export at its foot (panel.js)
   wireDrop();
   registerCommands();
-  window.SlopSheetView = { open: (files) => window.SlopIntake.take(Array.from(files), { to: 'sheetview' }), store };
+  const tabs = mountTabs(store, $('sv-docs'));   // the open files as document tabs, back after a reload (tabs.js)
+  window.SlopSheetView = { open: (files) => window.SlopIntake.take(Array.from(files), { to: 'sheetview' }), store, tabs };
+  if (tabs) { try { await tabs.restore(); } catch (e) { console.warn('Slop Sheets: tabs not restored', e); } }
   view.render();
   if (window.SlopI18n && window.SlopI18n.on) window.SlopI18n.on(() => view.render());   // tabs and status line
   try { await window.SlopIntake.launch({ to: 'sheetview' }); } catch (e) { toast(t('sheetview.toast.open_failed', { msg: e.message })); }

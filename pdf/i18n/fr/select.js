@@ -37,6 +37,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'pdf.se.undo_move_n': 'Déplacer {n} éléments',
   'pdf.se.undo_move_para_page': 'Déplacer le paragraphe vers la page',
   'pdf.se.undo_move_to_page': 'Déplacer vers la page',
+  "pdf.se.undo_move_n_to_page": "Déplacer {n} éléments vers la page",
+  "pdf.se.undo_copy_n_to_page": "Copier {n} éléments vers la page",
   'pdf.se.undo_paste': 'Coller {n} éléments',
   'pdf.se.undo_paste#one': 'Coller {n} élément',
   'pdf.se.undo_paste_pages': 'Coller sur {n} pages',

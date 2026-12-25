@@ -5,7 +5,9 @@
   <script>try { localStorage.setItem('slop-firstrun:convert', '1'); } catch (e) { /* private window */ }</script>
 <script src="../harness.js"></script>
 <script type="module">
+// Covers: convert/js/core/media-compress.js, convert/js/core/anim.js, convert/js/core/ffmpeg-engine.js, convert/js/core/catalog.js
 import { CONVERSIONS } from '../../convert/js/core/catalog.js';
+import { gifBytes } from './fixtures.js';
 import { detectKind } from '../../convert/js/core/detect.js';
 const { describe, it, expect } = SlopTest;
 
@@ -67,6 +69,34 @@ describe('video conversions with ffmpeg.wasm', () => {
     let msg = '';
     try { await run('to-mp4', new File([new TextEncoder().encode('not a video at all')], 'notes.mov', { type: 'video/quicktime' }), 'mov'); } catch (e) { msg = e.message; }
     expect(msg).toMatch(/conversion failed/);
+  }, { timeout: 240000 });
+  it('Compress video to a target size: an MP4 under the target, the status saying the size reached', async () => {
+    const f = await fixture('tone.mp4', 'video/mp4'), goal = 1;   // under 1 MB
+    const res = await run('video-compress', f, 'mp4', { method: 'size', mb: goal, audio: '64', height: '0' });
+    expect(res[0].name).toBe('tone.mp4');
+    expect(head(new Uint8Array(await res[0].blob.arrayBuffer()), 4, 4)).toBe('ftyp');
+    expect(res[0].blob.size).toBeLessThan(goal * 1048576);
+    expect(res.info).toMatch(/^tone\.mp4 is .* \(target 1(\.0)? MB\)\.$/);
+    const [q] = await run('video-compress', await fixture('tone.mov', 'video/quicktime'), 'mov', { method: 'quality', crf: 40, audio: '0', height: '0' });
+    expect(q.blob.size).toBeLessThan(f.size);
+  }, { timeout: 240000 });
+
+  it('an animated GIF becomes an animated WebP: every frame, looping (ANIM and ANMF chunks)', async () => {
+    const [out] = await run('gif-to-webp-anim', new File([gifBytes(3)], 'spin.gif', { type: 'image/gif' }), 'gif', {});
+    expect(out.name).toBe('spin.webp');
+    const b = new Uint8Array(await out.blob.arrayBuffer()), text = String.fromCharCode(...b);
+    expect(head(b, 8, 4)).toBe('WEBP');
+    expect(text.includes('ANIM')).toBe(true);
+    expect(text.split('ANMF').length - 1).toBeGreaterThan(1);
+  }, { timeout: 240000 });
+
+  it('To MP4 copies at the default quality and encodes again when the quality is moved', async () => {
+    const f = await fixture('tone.mov', 'video/quicktime');
+    const [copy] = await run('to-mp4', f, 'mov', { crf: 23 });
+    const [better] = await run('to-mp4', f, 'mov', { crf: 18 });
+    const [worse] = await run('to-mp4', f, 'mov', { crf: 40 });
+    expect(worse.blob.size).not.toBe(copy.blob.size);   // encoded, not copied (a tiny clip can grow: AAC, H.264 headers)
+    expect(worse.blob.size).toBeLessThan(better.blob.size);   // and at the quality chosen
   }, { timeout: 240000 });
 });
 

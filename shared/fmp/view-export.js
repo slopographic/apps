@@ -22,7 +22,7 @@
       document.body.append(a);
       a.click();
       a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 4000);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);   // a minute, as SlopUI.download: iOS reads it after its question
     } catch (e) { toast(V.tr('ui.fmp.export_failed', { error: (e && e.message) || String(e) })); }
   }
 

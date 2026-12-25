@@ -21,9 +21,24 @@
       style: { font: 'body', size: 28, color: 'text', bold: false, italic: false, align: 'l', lineHeight: 1.2 } }, SU.t('slides.op.add_text'));
     SS.textEdit.open(o);
   };
+  /** Adds a shape of kind (one of O.SHAPES). A line or an arrow line is drawn across, with an outline and no fill. */
   OP.addShape = function (kind) {
-    var name = kind === 'ellipse' ? 'Ellipse' : 'Rectangle'; // i18n-ignore (the object's name: document data)
-    OP.add('shape', { shape: kind, w: kind === 'ellipse' ? 200 : 260, h: kind === 'ellipse' ? 200 : 160, name: name }, SU.t('slides.op.add_shape', { shape: SU.t(kind === 'ellipse' ? 'slides.app.ins_ellipse' : 'slides.app.ins_rect').toLowerCase() }));
+    if (O.SHAPES.indexOf(kind) < 0) kind = 'rect';
+    var line = kind === 'line' || kind === 'arrowLine', square = /^(ellipse|star5|diamond|hexagon)$/.test(kind);
+    var name = kind === 'ellipse' ? 'Ellipse' : O.SHAPE_NAMES[kind]; // i18n-ignore (the object's name: document data)
+    return OP.add('shape', { shape: kind, w: line ? 300 : square ? 200 : 260, h: line ? 0 : square ? 200 : 160, name: name },
+      SU.t('slides.op.add_shape', { shape: SU.t('slides.shape.' + kind).toLowerCase() }));
+  };
+  /** A small picture of a shape (an svg drawn from its path, render/shapes.js) for the Shapes menu. */
+  OP.shapeIcon = function (kind) {
+    var NS = 'http://www.w3.org/2000/svg', line = kind === 'line' || kind === 'arrowLine';
+    var d = SS.shapes.path(kind, 20, line ? 14 : 14).map(function (c) { return c[0] + c.slice(1).map(function (n) { return Math.round(n * 10) / 10; }).join(' '); }).join(' ');
+    var svg = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    svg.setAttribute('viewBox', '-2 -2 24 18'); svg.setAttribute('width', '24'); svg.setAttribute('height', '18'); svg.setAttribute('aria-hidden', 'true');
+    p.setAttribute('d', d); p.setAttribute('fill', line ? 'none' : 'currentColor'); p.setAttribute('fill-opacity', '0.35');
+    p.setAttribute('stroke', 'currentColor'); p.setAttribute('stroke-width', '1.5');
+    svg.append(p);
+    return svg;
   };
   function imageSize(url) {
     return new Promise(function (res) {

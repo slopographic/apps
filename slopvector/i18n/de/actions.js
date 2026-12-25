@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'vector.act.help_shortcuts': 'Tastenkombinationen',
   'vector.act.help_about': 'Info zu SlopVector',
   'vector.act.help_commands': 'Befehle suchen…',
+  'vector.act.type_on_path': 'Auf Pfad setzen',
+  'vector.act.type_release_path': 'Von Pfad lösen',
+  'vector.act.type_path_start': 'Auf dem Pfad beginnen…',
+  'vector.act.object_trace': 'Bildnachzeichnung…',
 });

@@ -48,4 +48,10 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'serials.app.cleared': '已清除。',
   'serials.app.a_photo': '一張照片',
   'serials.app.notice': '每張照片都會在此裝置上，以與 OCR 頁面相同的文字辨識器讀取。序號依可變更的格式找出。',
+  'serials.app.remove_photo': '移除 {name}',
+  'serials.app.removed': '已移除 {name}。',
+  'serials.app.clear_q': '清除所有照片？',
+  'serials.app.clear_body': '{n} 張照片已讀取或手動修正。清除會連同序號一併移除全部照片。',
+  'serials.app.clear_body#one': '{n} 張照片已讀取或手動修正。清除會連同序號一併移除該照片。',
+  'serials.app.clear_ok': '全部清除',
 });

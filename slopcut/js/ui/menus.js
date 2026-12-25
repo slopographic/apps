@@ -29,13 +29,13 @@
     Clip: () => [
       { label: U.t('slopedit.menu.apply_template'), sub: SE.templates.list.map((t) => it('tpl.apply.' + t.id, t.name)) },
       { label: U.t('slopedit.menu.add_transition'), sub: SE.model.TRANSITIONS.map(([t, l]) => it('tr.' + t, U.w('tr', t, l))).concat(['-', it('tr.remove')]) },
-      it('clip.fadeIn'), it('clip.fadeOut'), it('clip.speed'), it('clip.volKey'), '-',
+      it('clip.fadeIn'), it('clip.fadeOut'), it('clip.speed'), it('clip.freeze'), it('clip.reverse'), it('clip.volKey'), '-',
       { label: U.t('slopedit.menu.mask'), sub: SE.maskMenu() }, '-',
       it('edit.nudgeL'), it('edit.nudgeR'), it('clip.reset')
     ],
     Sequence: () => [
       it('tpl.panel'), it('tpl.random'), it('tpl.reshuffle'), it('tpl.clear'), '-',
-      it('tl.title'), it('tl.color'), it('tl.marker'), '-',
+      it('tl.title'), it('tl.color'), it('tl.marker'), it('tl.voiceover'), '-',
       it('tl.vtrack'), it('tl.atrack'), '-',
       it('play.markIn'), it('play.markOut'), it('play.clearInOut'), it('play.loop'), '-',
       it('tl.zoomIn'), it('tl.zoomOut'), it('tl.fit'), '-',

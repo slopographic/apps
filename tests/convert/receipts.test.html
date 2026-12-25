@@ -40,7 +40,7 @@
     W = F.contentWindow; D = W.document; T = $('[data-convert-root]').convertTool;
     if (W.SlopBanner && W.SlopBanner.remove) W.SlopBanner.remove();
     opened = [];
-    W.open = (url) => { opened.push(url); return {}; };   // Slop Scan would open in a new tab
+    W.open = (url) => { if (url) opened.push(url); return { close() {}, location: { set href(v) { opened.push(v); } } }; };   // Slop Scan would open in a new tab (blank at first, then pointed at it)
   }
   async function three() {
     T.clear();

@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'press.ctl.fit.center_tip': 'İçeriği ortala',
   'press.ctl.fit.stretch': 'Uzat',
   'press.ctl.fit.stretch_tip': 'İçeriği çerçeveye sığdır',
+  'press.ctl.group': 'Grupla',
   'press.ctl.wrap': 'Kaydır',
   'press.ctl.wrap.none_tip': 'Metin kaydırma yok',
   'press.ctl.wrap.box_tip': 'Sınır kutusunun etrafına kaydır',

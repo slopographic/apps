@@ -56,4 +56,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'workflows.cmd.ai_run_workflow': '워크플로: 실행',
   'workflows.cmd.ai_save_workflow': '워크플로: 이 브라우저에 저장',
   'workflows.cmd.ai_export_workflow': '워크플로: .slopflow 파일로 내보내기',
+  'workflows.run.saving_drive': 'Slop Drive에 저장 중 {i}/{n}…',
+  'workflows.run.drive_failed': '{n}개 파일 중 {saved}개를 Slop Drive에 저장했지만 그다음 중단되었습니다: {why}',
 });

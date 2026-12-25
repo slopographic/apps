@@ -80,8 +80,9 @@
       await TB.boot('', 'app', { keepDrafts: false });
       TB.T.setCell('C5', 'unsaved draft text');
       await TB.frame('app').SlopTables.flushTabs();
-      await TB.boot('', 'app2', { keepDrafts: true });
-      expect(TB.frame('app2').SlopTables.value('C5')).toBe('unsaved draft text');
+      // a plain start after the window is gone (a window still open keeps its own tabs: shared/doctabs/session.js)
+      await TB.boot('', 'app', { keepDrafts: true });
+      expect(TB.frame('app').SlopTables.value('C5')).toBe('unsaved draft text');
     });
   });
 })();

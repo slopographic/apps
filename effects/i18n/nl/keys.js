@@ -27,4 +27,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'effects.undo.delete_keys': 'Keyframes verwijderen',
   'effects.undo.paste_keys': 'Keyframes plakken',
   'effects.undo.move_keys': 'Keyframes verplaatsen',
+  'effects.ctx.copy_keys': 'Keyframes kopiëren',
+  'effects.ctx.delete_keys': 'Keyframes verwijderen',
+  'effects.ctx.add_layer': 'Laag toevoegen',
 });

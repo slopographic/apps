@@ -13,14 +13,14 @@
   function read(file, ctx) {
     if (ctx.mode === 'new') {
       return IO.openAsDocument(file).then(function (ok) {
-        if (!ok) throw new Error('could not be opened');
+        if (!ok) throw new Error(SV.t('vector.io.not_opened'));
         if (ctx.drive && SV.hub) SV.hub.linked = ctx.drive.id;
         return file.name;
       });
     }
     var pt = null;
     if (ctx.at) { var r = SV.dom.stage.getBoundingClientRect(), at = SV.toDoc(ctx.at.x - r.left, ctx.at.y - r.top); pt = { x: at.x + ctx.index * 20, y: at.y + ctx.index * 20 }; }
-    return IO.placeFile(file, pt, ctx.batch.take.length === 1).then(function (o) { if (!o) throw new Error('could not be placed'); return o; });
+    return IO.placeFile(file, pt, ctx.batch.take.length === 1).then(function (o) { if (!o) throw new Error(SV.t('vector.io.not_placed')); return o; });
   }
   SI().register({
     id: 'vector', accept: IN.RULES, driveAccept: ['image/svg+xml', 'image/*'], process: read,

@@ -12,6 +12,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'cutout.act.saving_drive': '正在保存到 Slop Drive',
   'cutout.act.no_workflows': '此处无法使用工作流',
   'cutout.act.remove_ask': '要将{what}从队列中移除吗？',
+  'cutout.act.remove_body': '它们的抠图和画笔编辑会一并删除。此操作无法撤销。',
   'cutout.act.removing': '正在移除',
   'cutout.act.copy': '复制设置',
   'cutout.act.paste': '粘贴设置',

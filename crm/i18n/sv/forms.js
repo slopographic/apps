@@ -85,6 +85,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'crm.bk.del_body': 'De flyttas till listan över borttagna. Deras order och fakturor behålls.',
   'crm.bk.del_keep': 'Deras offerter, order och fakturor behålls och visar fortfarande namnen. Det går inte att ångra.',
   'crm.bk.deleted': 'Borttagna',
+  'crm.bk.del_undo': 'Deras offerter, order och fakturor behålls och visar fortfarande namnen. Ångra i meddelandet som följer tar tillbaka dem.',
+  'crm.bk.restored': 'Återställde {what}',
   'crm.bk.stage_aria': 'Ändra steg för markerade kunder',
   'crm.bk.stage': 'Ändra steg…',
   'crm.bk.date_aria': 'Uppföljningsdatum för markerade kunder',

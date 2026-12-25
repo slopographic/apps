@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'orders.cmd.samples': '주문: 무작위 샘플… (옵션)',
   'orders.cmd.del_samples': '주문: 샘플 모두 삭제…',
   'orders.cmd.save': '주문: 저장',
+  'orders.cmd.pdf': '주문: PDF 내보내기',
   'orders.cmd.confirm': '주문: 확정 (초안을 확정됨으로)',
   'orders.cmd.fulfil': '주문: 처리하고 재고 출고…',
   'orders.cmd.cancel': '주문: 취소…',

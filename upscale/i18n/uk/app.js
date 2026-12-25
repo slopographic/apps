@@ -41,6 +41,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'upscale.run.empty': 'Ще нічого не збільшено. Результат і хід роботи з’являться тут.',
   'upscale.run.ready': 'Виберіть 2× або 4×, а потім натисніть «Збільшити».',
   'upscale.run.not_media': 'Це не зображення й не відео',
+  'upscale.run.open_failed': 'не вдалося відкрити',
   'upscale.run.wait': 'Дочекайтеся завершення або скасуйте обробку',
   'upscale.run.starting': 'Запускаємо {model}…',
   'upscale.run.starting_video': 'Запускаємо {model} для відео…',

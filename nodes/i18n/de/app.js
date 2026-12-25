@@ -104,5 +104,13 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'nodes.err.self': 'Ein Knoten kann nicht mit sich selbst verbunden werden',
   'nodes.err.already': 'Bereits verbunden',
   'nodes.err.loop': 'Diese Verbindung würde eine Schleife bilden',
-  'nodes.err.no_wire': 'Keine solche Verbindung'
+  'nodes.err.no_wire': 'Keine solche Verbindung',
+  'nodes.st.copied_n': '{n} Knoten kopiert. Rechtsklick auf die Fläche zum Einfügen.',
+  'nodes.st.duplicated_n': '{n} Knoten dupliziert.',
+  'nodes.st.deleted_n': '{n} Knoten gelöscht.',
+  'nodes.st.selected_n': '{n} Knoten ausgewählt.',
+  'nodes.st.selected_n#one': '{n} Knoten ausgewählt.',
+  'nodes.dlg.delete_n': '{n} Knoten löschen',
+  'nodes.dlg.delete_n_body': 'Diese Knoten und ihre Verbindungen entfernen? Rückgängig holt sie zurück.',
+  'nodes.dlg.keys_select': 'Umschalt+Klick oder Strg+Klick fügt einen Knoten zur Auswahl hinzu oder nimmt ihn heraus · Umschalt+Ziehen auf der Fläche wählt die Knoten in einem Rahmen aus · Strg+A alles auswählen. Ziehen, Kopieren, Duplizieren und Löschen wirken auf alle ausgewählten Knoten.',
 });

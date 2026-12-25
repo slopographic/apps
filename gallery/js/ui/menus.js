@@ -36,7 +36,10 @@
     items.push({ label: t('gallery.menu.liked'), check: single && meta.liked === 'liked', act: () => G.library.setLiked(ids, 'liked') });
     items.push({ label: t('gallery.menu.disliked'), check: single && meta.liked === 'disliked', act: () => G.library.setLiked(ids, 'disliked') });
     items.push({ label: t('gallery.menu.clear_like'), act: () => G.library.setLiked(ids, null) });
-    items.push({ label: t('gallery.menu.add_tag'), act: () => A().tagPrompt(ids) }, '-');
+    items.push({ label: t('gallery.menu.add_tag'), act: () => A().tagPrompt(ids) });
+    const tags = [...new Set(ids.flatMap((x) => (G.library.photo(x) || {}).tags || []))].sort();
+    if (tags.length) items.push({ label: t('gallery.menu.remove_tag'), sub: tags.map((g) => ({ label: g, act: () => G.library.removeTag(ids, g) })) });
+    items.push('-');
     items.push({ label: t('gallery.menu.add_to_album'), sub: albumSub(ids) });
     if (st.view === 'album') items.push({ label: t('gallery.menu.remove_from_album'), act: () => G.library.removeFromAlbum(st.query.album, ids) });
     items.push('-', { label: ids.length > 1 ? t('gallery.menu.download_n', { n: ids.length }) : t('gallery.menu.download'), act: () => A().exportIds(ids) });
@@ -105,5 +108,5 @@
     return SlopCtx.bind(root, resolve);
   }
 
-  G.menus = { bind, resolve, photoItems, albumItems, openActions };
+  G.menus = { bind, resolve, photoItems, albumItems, albumSub, openActions };
 })();

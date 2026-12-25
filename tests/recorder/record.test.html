@@ -181,6 +181,50 @@
       expect(asked.length).toBe(2);                                                     // a downloaded one goes without asking
     }, { timeout: 40000 });
 
+    it('a trimmed Download shows its progress, its button is Cancel meanwhile, and Cancel stops it with nothing downloaded', async () => {
+      const { W, D, R } = await open();
+      R.settings.set({ source: 'screen', countdown: 0, mic: false });
+      await R.app.record();
+      await sleep(3000);
+      await R.app.stop();
+      R.view.setTrim(0.2, 2.6);
+      let downloads = 0;
+      W.SlopUI.download = () => { downloads++; };
+      D.getElementById('rc-download').click();
+      await waitFor(() => R.app.saving() && D.getElementById('rc-download').textContent.trim() === 'Cancel');
+      expect(D.getElementById('rc-download').disabled).toBe(false);
+      expect(D.getElementById('rc-record').disabled).toBe(true);                       // Record again and Discard wait for it
+      expect(D.getElementById('rc-discard').disabled).toBe(true);
+      await waitFor(() => /\d+ %/.test(D.getElementById('rc-note').textContent), { timeout: 5000 });
+      D.getElementById('rc-download').click();
+      await waitFor(() => !R.app.saving(), { timeout: 5000 });
+      await sleep(300);
+      expect(downloads).toBe(0);
+      expect(D.getElementById('rc-download').textContent.trim()).toBe('Download');
+      expect(D.getElementById('rc-note').textContent).toBe('');
+      expect(D.getElementById('rc-discard').disabled).toBe(false);
+    }, { timeout: 40000 });
+
+    it('a recorder error keeps what was recorded before it, and Record works again', async () => {
+      const { W, R } = await open();
+      const Real = W.MediaRecorder, made = [];
+      W.MediaRecorder = class extends Real { constructor(...a) { super(...a); made.push(this); } };
+      const toasts = [];
+      W.SlopUI.toast = (m) => { toasts.push(m); };
+      R.settings.set({ source: 'screen', countdown: 0, mic: false });
+      await R.app.record();
+      await sleep(2300);                                                                // two chunks (one a second)
+      made[0].onerror({ error: new Error('The encoder failed') });
+      await waitFor(() => R.app.session() === null && R.app.recording(), { timeout: 8000 });
+      expect(toasts).toContain('The encoder failed');
+      expect(R.app.state()).toBe('review');
+      expect(R.app.recording().blob.size).toBeGreaterThan(1000);
+      W.MediaRecorder = Real;
+      W.SlopUI.confirm = async () => true;
+      expect(await R.app.record()).toBe('recording');
+      await R.app.stop();
+    }, { timeout: 40000 });
+
     it('a recording opened from this device is ready to trim, with its length read from the file', async () => {
       const { W, R } = await open();
       R.settings.set({ source: 'screen', countdown: 0, mic: false });

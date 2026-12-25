@@ -1,4 +1,4 @@
-/* PhotoSlop, English: layer effects, effect presets, the Layer Style dialog, blend modes and masks. Rules: shared/i18n/APPS-HOWTO.md. */
+/* PhotoSlop, English: layer effects, effect presets, the Layer Style dialog, blend modes, masks and adjustment layers. Rules: shared/i18n/APPS-HOWTO.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.fx.presets': 'Presets',
   'photoslop.fx.export': 'Export…',
@@ -57,4 +57,9 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'photoslop.layer.step_invert_mask': 'Invert Mask',
   'photoslop.layer.step_create_clip': 'Create Clipping Mask',
   'photoslop.layer.step_release_clip': 'Release Clipping Mask',
+  'photoslop.adj.step_new': 'New {name} Layer',
+  'photoslop.adj.step_edit': 'Edit {name}',
+  'photoslop.adj.no_pixels': 'An adjustment layer has no pixels: paint on its mask to choose where it applies',
+  'photoslop.adj.no_merge_into': 'An adjustment layer has no pixels to merge into',
+  'photoslop.adj.no_settings': '{name} has no settings to change',
 });

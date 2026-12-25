@@ -12,7 +12,7 @@
     { id: 'view.list', title: t('purchases.cmd.list'), group: GO, run: () => NS.app.go('list') },
     { id: 'view.data', title: t('purchases.cmd.data'), group: GO, run: () => NS.app.go('data') },
     { id: 'purchases.new', title: t('purchases.cmd.new'), group: PS, keywords: ['add', 'buy', 'supplier', 'po'], run: () => NS.app.go('new') },
-    { id: 'purchases.save', title: t('purchases.cmd.save'), group: PO, when: () => E().open && (E().status === 'draft' || E().status === 'ordered'), run: () => NS.editor.save() },
+    { id: 'purchases.save', title: t('purchases.cmd.save'), group: PO, keys: ['Mod+S'], when: () => E().open && (E().status === 'draft' || E().status === 'ordered'), run: () => NS.editor.save() },
     { id: 'purchases.place', title: t('purchases.cmd.place'), group: PO, when: () => editing() && E().status === 'draft', run: () => NS.editor.place() },
     { id: 'purchases.receive', title: t('purchases.cmd.receive'), group: PO, when: () => editing() && E().status === 'ordered', run: () => NS.editor.receive() },
     { id: 'purchases.bill', title: t('purchases.cmd.bill'), group: PO, keywords: ['expense', 'invoice'],

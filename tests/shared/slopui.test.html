@@ -65,6 +65,21 @@
       await sleep(20); key(dlg(), 'Escape');
       expect(await p).toBe(false);
     });
+    it('a destructive confirm opens with focus on Cancel, so Enter there cancels; a plain one focuses OK', async () => {
+      let p = U.confirm('Delete?', 'Gone for good.', 'Delete', { danger: true });
+      await sleep(80);
+      const focused = dlg().querySelector('.sui-btn:focus');
+      if (document.hasFocus()) expect(focused && focused.textContent).toBe('Cancel');   // focus needs a focused window
+      key(btn('Cancel'), 'Enter');   // Enter on a button is that button's own (native click), never the primary
+      expect(U.openDialogs).toBe(1);
+      btn('Cancel').click();
+      expect(await p).toBe(false);
+      p = U.confirm('Sure?', 'Really?', 'Yes');
+      await sleep(80);
+      if (document.hasFocus()) expect(document.activeElement).toBe(btn('Yes'));
+      btn('Yes').click();
+      expect(await p).toBe(true);
+    });
     it('prompt returns the typed value (Enter submits) or null', async () => {
       let p = U.prompt('Name', 'Your name', 'Sloppo');
       await sleep(80);

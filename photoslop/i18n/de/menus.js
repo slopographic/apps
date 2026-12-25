@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'photoslop.menu.undo_load_selection': 'Auswahl laden',
   'photoslop.menu.solid_color_dots': 'Volltonfarbe…',
   'photoslop.menu.outline_dots': 'Kontur…',
+  'photoslop.menu.skew': 'Neigen',
+  'photoslop.menu.perspective': 'Perspektive',
+  'photoslop.menu.new_adjustment_layer': 'Neue Korrekturebene',
 });

@@ -78,4 +78,5 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'vector.config.replace': 'Het geopende document vervangen door ‘{name}’?',
   'vector.config.kept': 'het geopende document is bewaard',
   'vector.dlg.replace_unsaved': 'Het geopende document heeft niet-opgeslagen wijzigingen. Toch vervangen?',
+  'vector.dlg.path_start': 'Waar de tekst begint, als percentage van de lengte van het pad (0 tot 100)',
 });

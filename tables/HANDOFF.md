@@ -2,7 +2,7 @@
 
 Status: **building** (kept in shared/apps.js). The first working version exists: a grid UI on the engine,
 with native storage in Slop Drive, CSV and XLSX export, XLSX and ODS import, charts and pivot tables. Print/PDF,
-conditional formats, validation, sort/filter, find and comments are not built yet (see "Known limits").
+conditional formats, validation, find and comments are not built yet (see "Known limits").
 
 ## Files
 - `index.html`, `css/tables.css`: the page (top bar, formula bar, grid, sheet tabs, status bar). Dark by default, `data-theme="light"` for light.
@@ -18,8 +18,15 @@ conditional formats, validation, sort/filter, find and comments are not built ye
 - `js/ui/nav.js`: `moveTo`, `jumpEdge` (Excel rules).
 - `js/ui/editor.js`: in-cell editor and formula bar, sharing one `S.edit`. Enter/Shift+Enter, Tab/Shift+Tab, Escape, Up/Down (when not a formula) commit; blur commits.
 - `js/ui/actions.js`: style patches, clear, copy/cut/paste (formulas shifted), freeze, select all, selection stats, clipboard events.
-- `js/ui/history.js`: undo/redo by workbook snapshots (native JSON + active sheet + selection), up to 200 steps. `transact(fn)` records one step if anything changed; `beginStep`/`commitStep` for drags.
+- `js/ui/history.js`, `js/ui/history-scope.js`: undo/redo. `transact(fn, scope)` records one step if anything changed. With a scope
+  (the cells, rows, columns or charts of the active sheet an edit touches: typing, styles, clear, paste, borders, sort, filter,
+  hide, resize, chart moves) the step keeps that part before and after; without one (sheet add/rename/delete, insert or
+  delete lines, pivots, freeze, the assistant) a snapshot of the native JSON. Capped at 500 steps or 48 MB. `beginStep(scope)`/`commitStep` for drags.
 - `js/ui/sheets.js`: tabs: switch, add, rename (double-click or menu), delete, right-click menu.
+- `js/ui/panel.js`: the panel on the right (shared/frame/panel.js, the suite rule): the selection's range, Format (bold,
+  italic, align, colours, borders, number format), Data (sort, filter) and the selected chart or pivot table, or Insert;
+  Save (the main button) and Download in its footer. The top bar's panel button, View ▸ Selection panel and Ctrl+Alt+B hide
+  it (remembered); its edge resizes it; at 720 px and under it is a bottom sheet whose closed state still shows Save.
 - `js/ui/chrome.js`: toolbar state, name box (type `B7` or `A1:C9` to jump), formula bar sync, status (Count, Sum, Average), save state, document title.
 - `js/ui/commands.js`: every command (id, title, group, keys, `when`). Registered with SlopCmd (palette and remappable keys, ⌘K button). Without SlopCmd, `runShortcut` handles the Ctrl/⌘ keys. The menus (File, Edit, Format, View, Sheets, Help) are built from the same list.
 - `js/ui/ai-commands.js`, `js/ui/ai-ops.js`: the Slop AI panel's commands with argument schemas (hidden from the palette, one undo
@@ -30,6 +37,14 @@ conditional formats, validation, sort/filter, find and comments are not built ye
 - `js/ui/drafts.js`: autosave draft in IndexedDB (`slop-tables-drafts`), written 0.6 s after a change, restored on a plain start.
 - `js/ui/main.js`: boot and the test API `window.SlopTables` (`type`, `setCell`, `value`, `text`, `el`, `select`, `flush`, `save`, `csv`, `xlsx`, `native`, `command`, `undo`/`redo`, `ready`).
 - `js/ui/numfmt.js`: number format presets (the engine's fmt/ codes).
+- `js/ui/format.js`: Format ▸ Align, Text colour…, Fill colour… (the shared colour picker, `shared/color/picker.js`, in a
+  dialog; the toolbar's A and fill buttons) and Borders (all, outer, none). Style keys `al`, `fg`, `bg`, `bd` (the sides with a
+  line, `trbl`). `grid.js` paints them (an empty cell is drawn for its fill or border); `io/xlsx-styles.js` writes them to
+  styles.xml (fonts, fills and borders deduplicated). Import of colours, borders and alignment waits on the shared reader.
+- `js/ui/data.js`, `js/ui/data-ops.js`: the Data menu and the column header's rows: Sort A → Z / Z → A by the active column,
+  Sort range… (header-row check box, up to three keys), Filter by this column… (a value list and a condition) and Clear
+  filter. The range is the region around the active cell (or the selection); the header row is guessed. `ai-ops.js` sorts
+  through the same `sortRange`. A filter is the rows' `filtered` flag (no filter range or header buttons yet).
 - `js/io/import.js`, `js/io/import-charts.js`: XLSX and ODS import. The shared reader (`shared/sheets/read.js`, also used by
   Slop Sheets) reads the file; `importSheets(doc)` builds the workbook: values, formulas (recalculated; shared formulas filled
   in from their first cell; `_xlfn.` dropped), number formats and dates, bold, italic, column widths, row heights, merges,
@@ -84,7 +99,7 @@ conditional formats, validation, sort/filter, find and comments are not built ye
 - Editing: a click on another cell while typing a formula does not insert a reference (no point mode). Arrow keys in a formula edit move the caret. There is no fill handle and no autofit on double-click of a header edge.
 - Structure: rows and columns are inserted and deleted by `js/io/structure.js` (`insertLines`, `removeLines`, through the native JSON like undo; formulas, names, charts, pivots, merges and frozen panes follow), from the Edit menu, the header menus and Ctrl+Alt+= / Ctrl+Alt+- (whole columns selected means columns). The assistant's `add_column`, `delete_rows` and `delete_column` use the same code. No insert or delete of shifted cells (only whole lines).
 - Templates: no template editing or deleting built-ins, no template categories or search, no thumbnails (the preview is a table of values), no sharing between devices except through Slop Drive.
-- Not done: conditional formats, data validation, sort and filter, find, comments, fill colour and text colour, merge commands in the UI (the model and XLSX export support merges), zoom.
+- Not done: conditional formats, data validation, find, comments, merge commands in the UI (the model and XLSX export support merges), zoom.
 - Phone sidebar: at 720 px and under the sidebar column is only its toggle strip (›), and the toggle opens Sheets, Charts and pivots, Templates and Functions as a drawer from the left (`SlopSheet` from `shared/ui/sheet.js`, `side: 'start'`, in `js/ui/sidebar.js`). The toggle again, the shared ×, Escape, a tap outside, a swipe left, picking a sheet or a function close it; the desktop collapsed choice is not touched. `tests/tables/tables.spec-layout.js` checks it in the 390 px frame.
 - Layout: a phone (390 px) has no page scroll, but the menus and toolbar scroll sideways inside the top bar. Sheet scroll positions are not remembered between sheets. Text does not spill into empty neighbours.
 - Undo covers edits, styles, paste, sheet operations, freeze and resize. Sheet selection and scroll are not undo steps.
@@ -93,7 +108,7 @@ conditional formats, validation, sort/filter, find and comments are not built ye
 1. (done) XLSX and ODS import.
 2. Point mode in formulas, and fill handle and autofit.
 3. Insert and delete rows and columns (`Workbook.insertRows` / `deleteRows`: move cell keys, row and column props, merges, then `calc.dirtyAll()`).
-4. Sort, filter and find; conditional formats; validation; comments.
+4. Find; a filter range with header buttons; conditional formats; validation; comments.
 5. ODS export and print/PDF with page setup (a print preview that matches the print output).
 6. (done) Charts (SVG) and the pivot builder. Next there: chart types (scatter, area, stacked), axis titles, data labels,
    pivot date grouping and filters, and reading ODS charts.

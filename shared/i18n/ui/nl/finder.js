@@ -15,6 +15,13 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.finder.sorted_desc': 'aflopend',
   'ui.finder.not_sorted': 'niet gesorteerd',
   'ui.list.count': '{n} items',
+  'ui.list.n_picked': '{n} geselecteerd',
+  'ui.list.clear_picks': 'Selectie wissen',
+  'ui.list.pick': 'Selecteren',
+  'ui.list.unpick': 'Selectie opheffen',
+  'ui.list.bulk_label': 'Geselecteerde rijen',
+  'ui.list.bulk_done': '{what}: klaar voor {done} van {total}',
+  'ui.list.bulk_part': '{what}: klaar voor {done} van {total}. {why}',
   'ui.list.count#one': '{n} item',
   'ui.list.empty_any': 'Hier staat nog niets.',
 });

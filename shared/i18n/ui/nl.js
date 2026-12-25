@@ -54,6 +54,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.dlg.reset_form_plain': 'Dit formulier opnieuw instellen? Je wijzigingen gaan verloren.',
   'ui.undo.nothing': 'Niets om ongedaan te maken.',
   'ui.undo.failed': 'Kan dit niet ongedaan maken.',
+  'ui.undo.nothing_redo': 'Niets om opnieuw te doen.',
+  'ui.undo.redo_failed': 'Kan dit niet opnieuw doen.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Deelvenster',
   'ui.frame.list': 'Lijst',
@@ -185,6 +187,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.intake.refused': '{label} ({n} geweigerd)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Geopend in {app}',
+  'ui.outtake.blocked': 'De browser hield het nieuwe tabblad gesloten. Het bestand staat in Slop Drive.',
+  'ui.outtake.open': 'Open {app}',
   'ui.outtake.open_in': 'Openen in {app}',
   'ui.outtake.open_in_dots': 'Openen in…',
   'ui.outtake.save_drive': 'Opslaan in Slop Drive…',
@@ -211,6 +215,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.tabs.new_tip': 'Nieuw document (Ctrl+T)',
   'ui.tabs.all': 'Alle geopende documenten',
   'ui.tabs.close_tip': 'Sluiten (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Nieuw document ({key})',
+  'ui.tabs.close_tip_key': 'Sluiten ({key})',
   'ui.tabs.orig_name': 'Oorspronkelijke naam: {name}',
   'ui.tabs.unsaved': 'niet-opgeslagen wijzigingen',
   'ui.tabs.doc_name': 'Documentnaam',

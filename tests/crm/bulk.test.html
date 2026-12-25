@@ -64,6 +64,24 @@
       expect(check('Ada Bulk').checked).toBe(false);
     });
 
+    it('the shared picking (SlopList.select): Shift on a box picks a range, Ctrl click picks without opening, Ctrl+A picks all', async () => {
+      // Covers: shared/ui/list.js, crm/js/ui/list.js, crm/js/ui/bulk.js
+      const W = win(), open = (n) => row(n).querySelector('.row-open');
+      check('Ada Bulk').click();
+      check('Cy Bulk').dispatchEvent(new W.MouseEvent('click', { bubbles: true, cancelable: true, shiftKey: true }));
+      await waitFor(() => $('bCount').textContent === '3 selected', { timeout: 4000 });
+      expect([check('Ben Bulk').checked, row('Ben Bulk').classList.contains('is-picked')]).toEqual([true, true]);
+      [...doc().querySelectorAll('#cBulk button')].find((b) => b.textContent === 'Clear selection').click();
+      await waitFor(() => $('cBulk').hidden, { timeout: 4000 });
+      open('Ben Bulk').dispatchEvent(new W.MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
+      await waitFor(() => $('bCount').textContent === '1 selected', { timeout: 4000 });
+      expect([W.SlopCrm.state.view, check('Ben Bulk').checked]).toEqual(['customers', true]);   // picked, not opened
+      open('Ben Bulk').dispatchEvent(new W.KeyboardEvent('keydown', { key: 'a', ctrlKey: true, bubbles: true, cancelable: true }));
+      await waitFor(() => $('bCount').textContent === '3 selected', { timeout: 4000 });
+      [...doc().querySelectorAll('#cBulk button')].find((b) => b.textContent === 'Clear selection').click();
+      await waitFor(() => $('cBulk').hidden && W.SlopCrm.selection.size === 0, { timeout: 4000 });
+    });
+
     it('a stage chosen in the bar moves every selected customer and leaves the others alone', async () => {
       check('Ada Bulk').click();
       check('Ben Bulk').click();
@@ -74,6 +92,27 @@
       expect(await stageOf('Cy Bulk')).toBe('lead');
       expect(win().SlopCrm.selection.size).toBe(2);
       expect(bulkSelect().value).toBe('');
+    });
+
+    it('a bulk delete offers Undo in its message, and Undo brings every deleted customer back as it was', async () => {
+      // Covers: crm/js/ui/bulk.js, crm/js/ui/menu.js, crm/js/core/customers.js, shared/data/undelete.js
+      const UI = win().SlopUI, real = UI.confirm;
+      let asked = '';
+      UI.confirm = async (title, body) => { asked = body; return true; };
+      try {
+        doc().querySelector('#cBulk button.danger').click();
+        await waitFor(async () => !(await customerNamed('Ada Bulk')) && !(await customerNamed('Ben Bulk')), { timeout: 8000 });
+      } finally { UI.confirm = real; }
+      expect(asked).toContain('Undo');
+      expect(await customerNamed('Cy Bulk')).toBeTruthy();
+      const undo = await waitFor(() => doc().querySelector('.sui-toast.sui-show .sui-toast-act'), { timeout: 4000 });
+      expect(undo.textContent).toBe('Undo');
+      undo.click();
+      await waitFor(async () => (await customerNamed('Ada Bulk')) && (await customerNamed('Ben Bulk')), { timeout: 8000 });
+      expect(await stageOf('Ada Bulk')).toBe('customer');
+      await waitFor(() => doc().querySelector('.sui-toast').textContent.includes('Restored 2 customers'), { timeout: 4000 });
+      await waitFor(() => doc().querySelectorAll('#cRows .row').length === 3, { timeout: 8000 });
+      expect((await win().SlopData.undelete.restore('customers', [(await customerNamed('Cy Bulk')).id])).ok).toBe(false);   // only a deleted one comes back
     });
   });
 

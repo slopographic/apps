@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'photoslop.menu.undo_load_selection': '載入選取範圍',
   'photoslop.menu.solid_color_dots': '純色…',
   'photoslop.menu.outline_dots': '外框…',
+  'photoslop.menu.skew': '傾斜',
+  'photoslop.menu.perspective': '透視',
+  'photoslop.menu.new_adjustment_layer': '新增調整圖層',
 });

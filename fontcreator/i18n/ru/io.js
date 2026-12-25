@@ -111,4 +111,6 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'fontcreator.sheet.empty_n#many': '({n} полей были пустыми)',
   'fontcreator.sheet.empty_n': '({n} полей были пустыми)',
   'fontcreator.sheet.all_empty': 'Все поля пустые: пишите более тёмной ручкой',
+  'fontcreator.io.unreadable': 'Не удалось прочитать {name} как шрифт: возможно, файл поврежден',
+  'fontcreator.store.not_kept': 'Этот браузер не сохранил шрифт, и после перезагрузки он может пропасть. Скачайте проект, чтобы сохранить его.',
 });

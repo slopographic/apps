@@ -61,4 +61,5 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'orders.core.status': 'Statut',
   'orders.core.gone': 'cette commande n’existe plus',
   'orders.core.only_confirmed': 'seule une commande confirmée peut être livrée',
+  'orders.core.short': '{name} a {have} en stock, la commande en demande {need}',
 });

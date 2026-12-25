@@ -9,6 +9,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'gallery.menu.disliked': 'Non aimée',
   'gallery.menu.clear_like': 'Retirer le j’aime ou le je n’aime pas',
   'gallery.menu.add_tag': 'Ajouter une étiquette…',
+  'gallery.menu.remove_tag': 'Retirer l’étiquette',
   'gallery.menu.add_to_album': 'Ajouter à un album',
   'gallery.menu.new_album': 'Nouvel album…',
   'gallery.menu.remove_from_album': 'Retirer de cet album',

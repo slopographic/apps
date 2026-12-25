@@ -264,4 +264,15 @@ window.SlopI18n && window.SlopI18n.add('fr', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'L’ancien texte ne peut pas être retiré de cette page ; il est masqué sous un cache.',
+  'pdf.ed.link_add': 'Ajouter un lien',
+  'pdf.ed.link_edit': 'Modifier le lien',
+  'pdf.ed.link_edit_dots': 'Modifier le lien…',
+  'pdf.ed.link_target': 'Adresse web, e-mail ou numéro de page',
+  'pdf.ed.link_ph': 'https://example.com ou 3',
+  'pdf.ed.link_no_page': 'Il n’y a pas de page {n} : le document en compte {total}.',
+  'pdf.ed.link_refused': 'Seules les adresses web (http, https) et e-mail peuvent être des liens.',
+  'pdf.ed.undo_add_link': 'Ajouter un lien',
+  'pdf.ed.undo_edit_link': 'Modifier le lien',
+  'pdf.ed.sb_link': 'Lien…',
+  'pdf.ed.an_link': 'lien',
 });

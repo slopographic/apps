@@ -54,6 +54,8 @@ window.SlopI18n && window.SlopI18n.add('he', {
   'ui.dlg.reset_form_plain': 'לאפס את הטופס? השינויים שלך יאבדו.',
   'ui.undo.nothing': 'אין מה לבטל.',
   'ui.undo.failed': 'לא ניתן לבטל את הפעולה.',
+  'ui.undo.nothing_redo': 'אין מה לשחזר.',
+  'ui.undo.redo_failed': 'לא ניתן לשחזר את הפעולה.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'חלונית',
   'ui.frame.list': 'רשימה',
@@ -189,6 +191,8 @@ window.SlopI18n && window.SlopI18n.add('he', {
   'ui.intake.refused': '{label} (יידחו: {n})',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'נפתח ב-{app}',
+  'ui.outtake.blocked': 'הדפדפן השאיר את הכרטיסייה החדשה סגורה. הקובץ נמצא ב-Slop Drive.',
+  'ui.outtake.open': 'פתיחה ב-{app}',
   'ui.outtake.open_in': 'פתיחה ב-{app}',
   'ui.outtake.open_in_dots': 'פתיחה ב…',
   'ui.outtake.save_drive': 'שמירה ב-Slop Drive…',
@@ -215,6 +219,8 @@ window.SlopI18n && window.SlopI18n.add('he', {
   'ui.tabs.new_tip': 'מסמך חדש (Ctrl+T)',
   'ui.tabs.all': 'כל המסמכים הפתוחים',
   'ui.tabs.close_tip': 'סגירה (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'מסמך חדש ({key})',
+  'ui.tabs.close_tip_key': 'סגירה ({key})',
   'ui.tabs.orig_name': 'שם מקורי: {name}',
   'ui.tabs.unsaved': 'שינויים שלא נשמרו',
   'ui.tabs.doc_name': 'שם המסמך',

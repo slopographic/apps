@@ -247,4 +247,15 @@ window.SlopI18n && window.SlopI18n.add('pl', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'Starego tekstu nie da się usunąć z tej strony; jest ukryty pod osłoną.',
+  'pdf.ed.link_add': 'Dodaj link',
+  'pdf.ed.link_edit': 'Edytuj link',
+  'pdf.ed.link_edit_dots': 'Edytuj link…',
+  'pdf.ed.link_target': 'Adres WWW, e-mail lub numer strony',
+  'pdf.ed.link_ph': 'https://example.com lub 3',
+  'pdf.ed.link_no_page': 'Nie ma strony {n}: dokument ma {total}.',
+  'pdf.ed.link_refused': 'Linkami mogą być tylko adresy WWW (http, https) i e-mail.',
+  'pdf.ed.undo_add_link': 'Dodaj link',
+  'pdf.ed.undo_edit_link': 'Edytuj link',
+  'pdf.ed.sb_link': 'Link…',
+  'pdf.ed.an_link': 'link',
 });

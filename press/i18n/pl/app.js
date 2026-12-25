@@ -1,6 +1,7 @@
 /* Slop Press, Polish: the top bar, the canvas and rulers (index.html), and the app's toasts. Same keys as
  * press/i18n/en/app.js. Rules: shared/i18n/APPS-HOWTO.md, shared/i18n/glossary-pl.md. */
 window.SlopI18n && window.SlopI18n.add('pl', {
+  'press.app.distribute_three': 'Zaznacz co najmniej trzy ramki, aby je rozłożyć',
   'press.app.main_menu': 'Menu główne',
   'press.app.toggle_panels': 'Pokaż lub ukryj panele',
   'press.app.control_bar': 'Pasek sterowania',

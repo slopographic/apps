@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'sheetview.app.commands_label': 'Comandi (cerca tra tutti i comandi)',
   'sheetview.app.menu': 'Menu',
   'sheetview.app.open_files': 'Apri file',
+  'sheetview.tabs.blank': 'Nuovo foglio',
   'sheetview.app.sheets': 'Fogli',
   'sheetview.app.sheet': 'Foglio',
   'sheetview.app.empty_title': 'Apri un foglio di calcolo per sfogliarlo.',

@@ -9,6 +9,9 @@ import { convertImage, imageForPdf, jpegOrientation, canvasToBlob, makeCanvas } 
 import { encodeBmp } from '../../convert/js/core/bmp.js';
 import { encodeIco } from '../../convert/js/core/ico.js';
 import { detectKind } from '../../convert/js/core/detect.js';
+import { CONVERSIONS } from '../../convert/js/core/catalog.js';
+import { gifBytes } from './fixtures.js';
+// Covers: convert/js/core/anim.js, convert/js/core/catalog.js
 const { describe, it, expect } = SlopTest;
 
 /** A 40x30 PNG: left half opaque red, right half fully transparent. */
@@ -120,6 +123,16 @@ describe('images for PDF', () => {
     expect(r.mime).toBe('image/png');
     const d = await drawn(new Blob([r.bytes], { type: 'image/png' }));
     expect(near(SlopTest.pixel(d.c, 35, 15), [255, 255, 255], 2)).toBeTruthy();
+  });
+});
+
+describe('an animated GIF made into a still picture', () => {
+  it('To PNG keeps the first frame and says so in the status line; a one-frame GIF says nothing', async () => {
+    const run = (n) => CONVERSIONS.find((c) => c.id === 'to-png').run([{ file: new File([gifBytes(n)], 'spin.gif', { type: 'image/gif' }), name: 'spin.gif', kind: 'gif' }], {});
+    const res = await run(3);
+    expect(res[0].name).toBe('spin.png');
+    expect(res.info).toMatch(/spin\.gif has 3 frames: only the first/);
+    expect((await run(1)).info).toBe(undefined);
   });
 });
 

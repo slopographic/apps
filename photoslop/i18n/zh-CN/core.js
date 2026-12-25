@@ -82,4 +82,9 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'photoslop.layer.shape_other': '形状 {n}',
   'photoslop.layer.auto_enhance': '自动增强 {n}',
   'photoslop.layer.remove_object': '移除对象 {n}',
+  'photoslop.core.too_large': '此图片对该浏览器来说太大：{w} × {h} px',
+  'photoslop.core.too_large_title': '图片太大',
+  'photoslop.core.too_large_open': '“{name}”为 {w} × {h} px，超出此浏览器单张图片的容量。要改为以 {sw} × {sh} px 打开吗？',
+  'photoslop.core.open_smaller': '打开较小版本',
+  'photoslop.core.size_capped': '已调整为 {w} × {h} px，这是此浏览器能处理的最大尺寸',
 });

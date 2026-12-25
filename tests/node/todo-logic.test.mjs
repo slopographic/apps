@@ -87,6 +87,19 @@ test('the Today view has overdue and today tasks, sorted by due time then priori
   same(TK.forView(tasks, 'all', today, { showDone: true, text: 'mail' }).map((t) => t.id), ['d']);
 });
 
+test('a search finds a parent through a subtask that matches, but not through a hidden done one', () => {
+  const today = '2026-10-11';
+  const tasks = [
+    task({ id: 'p', title: 'Trip' }),
+    task({ id: 's', title: 'Passport', parentId: 'p' }),
+    task({ id: 'q', title: 'Errands' }),
+    task({ id: 'r', title: 'Buy stamps', notes: 'at the post office', parentId: 'q', done: true }),
+  ];
+  same(TK.forView(tasks, 'all', today, { text: 'passport' }).map((t) => t.id), ['p']);
+  same(TK.forView(tasks, 'all', today, { text: 'post office' }).map((t) => t.id), []);
+  same(TK.forView(tasks, 'all', today, { text: 'post office', showDone: true }).map((t) => t.id), ['q']);
+});
+
 test('subtasks are counted under their parent', () => {
   const tasks = [task({ id: 'p' }), task({ id: 's1', parentId: 'p', done: true }), task({ id: 's2', parentId: 'p' })];
   same(TK.progress(tasks, 'p'), { done: 1, total: 2 });
@@ -146,6 +159,17 @@ test('a weekly event shows once in Later (its next occurrence, saying "Every wee
   same(later.map((x) => [x.refId, x.repeat]), [['w1', 'Every week'], ['o1', null]]);
   assert.equal(later[0].at, start - 15 * 60000);
   assert.equal(later[0].more, all.filter((x) => x.refId === 'w1').length - 1);
+});
+
+test('Today ends at the next midnight in the zone, also on a daylight-saving day', () => {
+  // Covers: shared/reminders/core.js
+  const at = (d, h, m) => ({ at: T.wallToUtc(2026, d[0], d[1], h, m, PARIS) });
+  same(NR.group(at([3, 11], 0, 30), '2026-03-10', PARIS), 'later');
+  same(NR.group(at([3, 10], 23, 59), '2026-03-10', PARIS), 'today');
+  same(NR.group(at([3, 29], 23, 30), '2026-03-29', PARIS), 'today');   // a 23-hour day
+  same(NR.group(at([3, 30], 0, 10), '2026-03-29', PARIS), 'later');
+  same(NR.group(at([10, 26], 0, 30), '2026-10-25', PARIS), 'later');   // after a 25-hour day
+  same(NR.group(at([3, 9], 23, 0), '2026-03-10', PARIS), 'overdue');
 });
 
 test('the snooze choices read the chosen language each time (shared/i18n/ui/<code>/calendar.js)', () => {

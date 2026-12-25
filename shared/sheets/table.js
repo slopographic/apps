@@ -2,7 +2,9 @@
  * stay on the left, and only the rows on screen are in the DOM (fixed row height, so a long sheet scrolls smoothly).
  * Shared by the viewer (sheetview/) and the EML preview (window.SlopSheets.preview). Styles: shared/sheets/table.css.
  *   options: { sheet, order, sort, filtered: Set<col>, style: plain|striped|grid|compact, palette: app|light|dark|classic|lime,
- *              sortable: true, onSort(col), onFilter(col, button), emptyText }
+ *              sortable: true, onSort(col), onFilter(col, button), emptyText, head: header rows at the top (0 or 1) }
+ *   With head, each column's sticky cell also names it from the header row ("B Price"), so the names stay in view while
+ *   the header row itself scrolls away, and the sort and filter titles say "B (Price)".
  *   returns: { update(patch), scroller, destroy() }. Only the given keys of patch change. */
 import { KEY } from './csv.js';
 
@@ -15,6 +17,11 @@ export function colName(c) {
   while (n > 0) { const m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); }
   return s;
 }
+
+/** A column's name from the header row ('' without one). */
+export const headName = (sheet, head, c) => (head && sheet && sheet.text[0] ? String(sheet.text[0][c] || '').trim() : '');
+/** "B (Price)" with a header row, else "B": what the sort and filter titles call the column. */
+export const colLabel = (sheet, head, c) => { const n = headName(sheet, head, c); return n ? `${colName(c)} (${n})` : colName(c); };
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
@@ -45,7 +52,7 @@ export function mountGrid(host, options = {}) {
 
   const st = {
     sheet: null, order: [], sort: null, filtered: new Set(), style: 'striped', palette: 'app', sortable: true,
-    onSort: null, onFilter: null, emptyText: 'This sheet is empty.',
+    onSort: null, onFilter: null, emptyText: 'This sheet is empty.', head: 0,
   };
   let widths = [], raf = 0, lastSheet = null;
 
@@ -65,20 +72,21 @@ export function mountGrid(host, options = {}) {
   function headCell(c) {
     const th = el('th', 'ss-head');
     th.scope = 'col';
-    const sort = st.sort && st.sort.col === c ? st.sort : null;
+    const sort = st.sort && st.sort.col === c ? st.sort : null, name = headName(st.sheet, st.head, c), label = colLabel(st.sheet, st.head, c);
+    const letter = () => { const f = document.createDocumentFragment(); f.append(el('span', 'ss-letter', colName(c))); if (name) f.append(el('span', 'ss-hname', name)); return f; };
     th.setAttribute('aria-sort', sort ? (sort.dir < 0 ? 'descending' : 'ascending') : 'none');
     if (st.sortable && st.onSort) {
       const b = el('button', 'ss-sort');
       b.type = 'button';
-      b.title = say('ui.sheets.sort_col', { col: colName(c) });
-      b.append(el('span', 'ss-letter', colName(c)), el('span', 'ss-arrow', sort ? (sort.dir < 0 ? '▼' : '▲') : ''));
+      b.title = say('ui.sheets.sort_col', { col: label });
+      b.append(letter(), el('span', 'ss-arrow', sort ? (sort.dir < 0 ? '▼' : '▲') : ''));
       b.addEventListener('click', () => st.onSort(c));
       th.append(b);
-    } else th.append(el('span', 'ss-letter', colName(c)));
+    } else th.append(letter());
     if (st.sortable && st.onFilter) {
       const f = el('button', 'ss-filter' + (st.filtered.has(c) ? ' on' : ''), '▾');
       f.type = 'button';
-      f.title = say(st.filtered.has(c) ? 'ui.sheets.col_filtered' : 'ui.sheets.filter_col', { col: colName(c) });
+      f.title = say(st.filtered.has(c) ? 'ui.sheets.col_filtered' : 'ui.sheets.filter_col', { col: label });
       f.setAttribute('aria-label', f.title);
       f.setAttribute('aria-haspopup', 'dialog');
       f.addEventListener('click', (e) => { e.stopPropagation(); st.onFilter(c, f); });
@@ -153,7 +161,7 @@ export function mountGrid(host, options = {}) {
   scroller.addEventListener('scroll', onScroll, { passive: true });
 
   function update(patch = {}) {
-    for (const k of ['sort', 'filtered', 'style', 'palette', 'sortable', 'onSort', 'onFilter', 'emptyText']) if (k in patch) st[k] = patch[k];
+    for (const k of ['sort', 'filtered', 'style', 'palette', 'sortable', 'onSort', 'onFilter', 'emptyText', 'head']) if (k in patch) st[k] = patch[k];
     let sheetChanged = false;
     if ('sheet' in patch && patch.sheet !== lastSheet) { st.sheet = patch.sheet; lastSheet = patch.sheet; sheetChanged = true; widths = st.sheet ? widthsFor(st.sheet) : []; }
     if ('order' in patch) { st.order = patch.order || []; if (patch.resetScroll) scroller.scrollTop = 0; }

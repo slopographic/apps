@@ -52,6 +52,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.dlg.reset_form_plain': 'Réinitialiser ce formulaire ? Vos modifications seront perdues.',
   'ui.undo.nothing': 'Rien à annuler.',
   'ui.undo.failed': 'Impossible d’annuler cette action.',
+  'ui.undo.nothing_redo': 'Rien à rétablir.',
+  'ui.undo.redo_failed': 'Impossible de rétablir cette action.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Panneau',
   'ui.frame.list': 'Liste',
@@ -183,6 +185,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.intake.refused': '{label} ({n} seront refusés)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Ouvert dans {app}',
+  'ui.outtake.blocked': 'Le navigateur a gardé le nouvel onglet fermé. Le fichier est dans Slop Drive.',
+  'ui.outtake.open': 'Ouvrir {app}',
   'ui.outtake.open_in': 'Ouvrir dans {app}',
   'ui.outtake.open_in_dots': 'Ouvrir dans…',
   'ui.outtake.save_drive': 'Enregistrer dans Slop Drive…',
@@ -209,6 +213,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.tabs.new_tip': 'Nouveau document (Ctrl+T)',
   'ui.tabs.all': 'Tous les documents ouverts',
   'ui.tabs.close_tip': 'Fermer (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Nouveau document ({key})',
+  'ui.tabs.close_tip_key': 'Fermer ({key})',
   'ui.tabs.orig_name': 'Nom d’origine : {name}',
   'ui.tabs.unsaved': 'modifications non enregistrées',
   'ui.tabs.doc_name': 'Nom du document',

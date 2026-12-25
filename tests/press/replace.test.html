@@ -90,12 +90,12 @@
       expect(W.SlopGuard.hasUnsaved()).toBe(false);
     });
     it('a failed autosave shows one warning', async () => {
-      const ST = PR.store, save = ST.save;
-      ST.enabled = true; ST.save = () => Promise.reject(new Error('quota'));
+      const ST = PR.store, save = ST.autosave;
+      ST.enabled = true; ST.autosave = () => Promise.resolve(false);
       try {
         ST.schedule();
         await waitFor(() => /would not keep an automatic copy/.test(W.document.body.textContent), { timeout: 4000 });
-      } finally { ST.save = save; ST.enabled = false; }
+      } finally { ST.autosave = save; ST.enabled = false; }
     });
   });
 

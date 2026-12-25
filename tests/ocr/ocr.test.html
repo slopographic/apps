@@ -114,6 +114,9 @@
       const blob = await searchablePdf([await mk('One'), await mk('Two')], {});
       const pages = await openFile(new File([blob], 'two.pdf', { type: 'application/pdf' }));
       expect(pages.length).toBe(2);
+      expect(pages.map((p) => p.label)).toEqual(['two.pdf, page 1 of 2', 'two.pdf, page 2 of 2']);
+      const bad = await openFile(new File(['not a pdf'], 'bad.pdf', { type: 'application/pdf' })).then(() => '', (e) => e.message);
+      expect(bad).toBe('bad.pdf is not a valid PDF.');
       expect(typeof (window.SlopCompat && window.SlopCompat.readStream)).toBe('function');
     });
   });
@@ -179,6 +182,36 @@
       button('Clear').click();
       await waitFor(() => P.state.pages.length === 0, { timeout: 3000 });
       expect(win().SlopGuard.hasUnsaved()).toBe(false);
+    });
+  });
+
+  describe('a page that cannot be read, and the page labels in Swedish', () => {
+    it('the outputs work with every other page read, skip the failed one, and Remove this page drops it', async () => {
+      await load();
+      const P = await waitFor(() => win().SlopOcrPage, { timeout: 10000 });
+      P.state.pages.push({ label: 'good.png', done: true, text: 'Good text', lines: [] }, { label: 'broken.png', done: false, error: 'Could not decode', lines: [] });
+      P.refresh();
+      for (const id of ['dlTxt', 'dlMd', 'dlDocx', 'dlPdf', 'copy']) expect(doc().getElementById(id).disabled).toBe(false);
+      expect(P.plainText(P.outPages())).toBe('Good text\n');
+      expect(doc().getElementById('read').disabled).toBe(false);   // Read text still tries the failed page again
+      await P.show(1);
+      doc().getElementById('removePage').click();
+      await waitFor(() => P.state.pages.length === 1, { timeout: 3000 });
+      expect(P.state.pages[0].label).toBe('good.png');
+      P.clearAll();
+    });
+    it('a PDF\'s page labels follow the language', async () => {
+      await load();
+      const P = await waitFor(() => win().SlopOcrPage, { timeout: 10000 });
+      const c = sample(['One'], 600), mk = async (t) => ({ text: t, lines: [line(t, 30)], w: c.width, h: c.height, image: await jpegBytes(c) });
+      const blob = await searchablePdf([await mk('One'), await mk('Two')], {});
+      await P.addFiles([new (win().File)([blob], 'two.pdf', { type: 'application/pdf' })]);
+      expect(doc().getElementById('pages').options[0].textContent).toBe('1. two.pdf, page 1 of 2 (not read yet)');
+      win().SlopI18n.set('sv');
+      try {
+        await waitFor(() => { P.refresh(); return doc().getElementById('pages').options[1].textContent === '2. two.pdf, sida 2 av 2 (inte läst än)'; }, { timeout: 8000 });
+      } finally { win().SlopI18n.set('en'); }
+      P.clearAll();
     });
   });
 

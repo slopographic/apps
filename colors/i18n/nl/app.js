@@ -75,4 +75,9 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'colors.io.capped': '{name} heeft {n} kleuren: het palet houdt de eerste {max} over',
   'colors.app.pal_cleared': 'Palet leeggemaakt',
   'colors.app.pal_replaced': 'Het palet is nu {name}',
+  'colors.io.no_colours': 'Er zijn geen kleuren in het bestand gevonden',
+  'colors.io.bad_json': 'Dit is geen geldige JSON',
+  'colors.io.not_gpl': 'Dit is geen GIMP-palet (de eerste regel is niet "GIMP Palette")',
+  'colors.io.not_ase': 'Dit is geen Adobe Swatch Exchange-bestand (het begint niet met "ASEF")',
+  'colors.io.cut_short': 'Het bestand is afgebroken',
 });

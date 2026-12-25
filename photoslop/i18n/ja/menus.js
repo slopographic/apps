@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'photoslop.menu.undo_load_selection': '選択範囲を読み込み',
   'photoslop.menu.solid_color_dots': '単色…',
   'photoslop.menu.outline_dots': 'アウトライン…',
+  'photoslop.menu.skew': '傾斜',
+  'photoslop.menu.perspective': '遠近',
+  'photoslop.menu.new_adjustment_layer': '新規調整レイヤー',
 });

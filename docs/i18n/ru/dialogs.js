@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'docs.ol.last': 'Этот раздел уже последний на своём уровне',
   'docs.ol.lowest': 'Заголовок 3 — самый низкий уровень в структуре',
   'docs.ol.top': 'Заголовок 1 — уже верхний уровень',
+  'docs.ol.new_section': 'Новый раздел',
   'docs.ol.rename_title': 'Переименовать раздел',
   'docs.ol.rename_label': 'Заголовок',
   'docs.ol.delete': 'Удалить раздел',

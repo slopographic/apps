@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'orders.cmd.samples': '注文書：ランダムなサンプル…（オプション）',
   'orders.cmd.del_samples': '注文書：すべてのサンプルを削除…',
   'orders.cmd.save': '注文書：保存',
+  'orders.cmd.pdf': '注文書：PDFを書き出し',
   'orders.cmd.confirm': '注文書：確定（下書きから確定済みへ）',
   'orders.cmd.fulfil': '注文書：出荷して在庫を減らす…',
   'orders.cmd.cancel': '注文書：キャンセル…',

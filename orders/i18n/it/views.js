@@ -61,4 +61,5 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'orders.core.status': 'Stato',
   'orders.core.gone': 'questo ordine non esiste più',
   'orders.core.only_confirmed': 'solo un ordine confermato può essere evaso',
+  'orders.core.short': '{name} ha {have} disponibili, l’ordine ne richiede {need}',
 });

@@ -120,7 +120,8 @@
             if (b.x + s.x < x1 && b.x + b.w + s.x > x0 && b.y + s.y < y1 && b.y + b.h + s.y > y0) ids.push(it.id);
           });
         });
-        PR.select(e.shiftKey ? S.sel.concat(ids) : ids);
+        if (PR.arrange) ids = PR.arrange.withGroups(ids);
+        PR.select(e.shiftKey ? S.sel.concat(ids.filter(function (x) { return S.sel.indexOf(x) < 0; })) : ids);
         var s2 = V.surfaceAt(start.x, start.y); if (s2) activate(s2);
       }
     };
@@ -151,8 +152,9 @@
       if (h) {
         if (S.text && S.text.frame !== h.it.id) PR.textEdit.exit();
         activate(h.s);
-        if (e.shiftKey) { var i = S.sel.indexOf(h.it.id); PR.select(i >= 0 ? S.sel.filter(function (x) { return x !== h.it.id; }) : S.sel.concat(h.it.id)); return null; }
-        if (S.sel.indexOf(h.it.id) < 0) PR.select([h.it.id]);
+        var grp = PR.arrange ? PR.arrange.withGroups([h.it.id]) : [h.it.id];   // a grouped frame brings its group (ui/arrange.js)
+        if (e.shiftKey) { var i = S.sel.indexOf(h.it.id); PR.select(i >= 0 ? S.sel.filter(function (x) { return grp.indexOf(x) < 0; }) : S.sel.concat(grp.filter(function (x) { return S.sel.indexOf(x) < 0; }))); return null; }
+        if (S.sel.indexOf(h.it.id) < 0) PR.select(grp);
         return moveDrag(w, PR.selected().filter(function (it) { var s = PT.surfaceOf(it); return s && s.key === h.s.key; }), e.altKey);
       }
       var gd = SEL.guideAt(w);

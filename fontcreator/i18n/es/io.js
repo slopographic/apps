@@ -87,4 +87,6 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'fontcreator.sheet.empty_n': '({n} casillas estaban vacías)',
   'fontcreator.sheet.empty_n#one': '({n} casilla estaba vacía)',
   'fontcreator.sheet.all_empty': 'Todas las casillas estaban vacías: escribe con un bolígrafo más oscuro',
+  'fontcreator.io.unreadable': '{name} no se pudo leer como fuente: es posible que el archivo esté dañado',
+  'fontcreator.store.not_kept': 'Este navegador no ha guardado la fuente, así que podría perderse al recargar. Descarga el proyecto para conservarla.',
 });

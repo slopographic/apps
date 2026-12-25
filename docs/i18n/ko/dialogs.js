@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'docs.ol.last': '이 섹션은 같은 수준에서 이미 맨 아래입니다',
   'docs.ol.lowest': '제목 3은 개요에서 가장 낮은 수준입니다',
   'docs.ol.top': '제목 1은 이미 가장 높은 수준입니다',
+  'docs.ol.new_section': '새 섹션',
   'docs.ol.rename_title': '섹션 이름 바꾸기',
   'docs.ol.rename_label': '제목',
   'docs.ol.delete': '섹션 삭제',

@@ -107,4 +107,12 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'nodes.err.already': '이미 연결되어 있습니다',
   'nodes.err.loop': '이 선은 순환을 만듭니다',
   'nodes.err.no_wire': '그런 선이 없습니다',
+  'nodes.st.copied_n': '노드 {n}개를 복사했습니다. 캔버스를 우클릭하여 붙여넣으세요.',
+  'nodes.st.duplicated_n': '노드 {n}개를 복제했습니다.',
+  'nodes.st.deleted_n': '노드 {n}개를 삭제했습니다.',
+  'nodes.st.selected_n': '노드 {n}개 선택됨.',
+  'nodes.st.selected_n#one': '노드 {n}개 선택됨.',
+  'nodes.dlg.delete_n': '노드 {n}개 삭제',
+  'nodes.dlg.delete_n_body': '이 노드와 연결선을 제거할까요? 실행 취소하면 되돌아옵니다.',
+  'nodes.dlg.keys_select': 'Shift+클릭 또는 Ctrl+클릭은 노드를 선택에 추가하거나 제외합니다 · 캔버스에서 Shift+드래그하면 상자 안의 노드를 선택합니다 · Ctrl+A 전체 선택. 끌기, 복사, 복제, 삭제는 선택한 모든 노드에 적용됩니다.',
 });

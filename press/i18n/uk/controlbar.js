@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'press.ctl.fit.center_tip': 'Відцентрувати вміст',
   'press.ctl.fit.stretch': 'Розтягнути',
   'press.ctl.fit.stretch_tip': 'Вписати вміст у рамку',
+  'press.ctl.group': 'Згрупувати',
   'press.ctl.wrap': 'Обтікання',
   'press.ctl.wrap.none_tip': 'Без обтікання тексту',
   'press.ctl.wrap.box_tip': 'Обтікати по рамці',

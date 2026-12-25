@@ -111,9 +111,11 @@ ${ROUNDUPS.length ? `<h2>${esc(L.t('seo.ui.cmp.with_tools'))}</h2>\n<p>${esc(L.t
 }
 
 /**
- * Every landing page: [{ key, dir, url, html, crumb }]. `key` is the copy id in shared/seo/copy.mjs LANDING
+ * Every landing page: [{ key, dir, url, html, crumb, canonical? }]. `key` is the copy id in shared/seo/copy.mjs LANDING
  * (an app id, or slop-365, creative-slop-pro, compare). `dir` is the folder the page is written to (in the language's
- * folder: write.mjs adds it). Throws if a page has no copy.
+ * folder: write.mjs adds it). A page with `canonical` is a copy of the page at that folder, which its head names; it is
+ * not in the sitemap: /apps/ is the compare page, so the folder above every /apps/<id>/ page is not a 404.
+ * Throws if a page has no copy.
  */
 export function landingPages(apps, site, LANDING, TASKS = [], ROUNDUPS = [], GUIDES = [], L = ROOT_L) {
   const out = [];
@@ -136,5 +138,7 @@ export function landingPages(apps, site, LANDING, TASKS = [], ROUNDUPS = [], GUI
   if (all(SLOP365, 'SLOP365')) add('slop-365', 'slop-365/', L.t('seo.ui.s365.crumb'), slop365Body(apps, L));
   if (all(CREATIVE, 'Creative Slop Pro')) add('creative-slop-pro', 'creative-slop-pro/', L.t('seo.ui.csp.crumb'), creativeBody(apps, L));
   add('compare', 'compare/', L.t('seo.ui.cmp.crumb'), compareBody(apps, ROUNDUPS, L));
+  const cmp = out[out.length - 1];
+  out.push({ ...cmp, dir: 'apps/', url: `${site}/apps/`, canonical: cmp.dir });
   return out;
 }

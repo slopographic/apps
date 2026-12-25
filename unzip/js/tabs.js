@@ -1,44 +1,51 @@
-/* Slop Unzip: the tabs over the list, one per open archive and one for the new ZIP, shown when there is more than one
- * (role=tablist: Left and Right move between tabs, Home and End, Delete closes the tab in hand; a × beside each).
- * Classic script; sets window.SlopUnzip.tabs: mount(el), render(). */
+/* Slop Unzip: the tabs over the list, one per open archive and one for the new ZIP, shown when there is more than one.
+ * The strip is the shared one for open documents in a pane (SlopPaneTabs, shared/doctabs/pane-tabs.js: a × beside each
+ * tab, a middle click closes, Left and Right move between tabs); the app adds Home and End, and Delete closes the tab
+ * in hand. The tabs come from U.docs. Classic script; sets window.SlopUnzip.tabs: mount(el), render(). */
 (function (g) {
   'use strict';
-  const U = (g.SlopUnzip = g.SlopUnzip || {}), D = U.docs, { t, el } = U.util;
-  let host = null;
+  const U = (g.SlopUnzip = g.SlopUnzip || {}), D = U.docs, { t } = U.util;
+  let host = null, strip = null;
+  const labelOf = (d) => (d.kind === 'pack' ? t('unzip.pack.tab_n', { n: d.pack.items.length }) : d.title);
+  const byId = (id) => D.all().find((d) => d.id === id);
   function render() {
-    if (!host) return;
-    const all = D.all(), cur = D.active();
+    if (!host || !strip) return;
+    const all = D.all();
     host.hidden = all.length < 2 && !(all[0] && all[0].kind === 'pack');
-    host.replaceChildren(...all.map((d) => {
-      const on = d === cur, label = d.kind === 'pack' ? t('unzip.pack.tab_n', { n: d.pack.items.length }) : d.title;
-      const tab = el('button', { type: 'button', role: 'tab', class: 'uz-tab' + (d.kind === 'pack' ? ' is-pack' : ''), id: 'uz-tab-' + d.id, 'aria-selected': String(on),
-        tabindex: on ? '0' : '-1', title: label, 'data-doc': d.id }, el('span', { class: 'uz-tab-name' }, label));
-      const x = el('button', { type: 'button', class: 'uz-tab-x', tabindex: '-1', 'aria-label': t('unzip.app.close_name', { name: label }), title: t('unzip.app.close_name', { name: label }), 'data-close': d.id }, '×');
-      return el('div', { class: 'uz-tabw' + (on ? ' is-on' : ''), role: 'presentation' }, tab, x);   // the × beside the tab, not in it (Delete closes from the keyboard)
-    }));
+    strip.render();
+    strip.el.setAttribute('aria-label', t('unzip.app.tabs_label'));
+    const names = strip.el.querySelectorAll('.spt-name');
+    all.forEach((d, i) => {   // the strip's names in U.docs order: the one shown takes the Tab key, the new ZIP is marked
+      const n = names[i];
+      if (!n) return;
+      n.tabIndex = d === D.active() ? 0 : -1;
+      n.dataset.doc = d.id;
+      n.closest('.spt-tab').classList.toggle('is-pack', d.kind === 'pack');
+    });
   }
   function mount(node) {
     host = node;
-    host.addEventListener('click', (e) => {
-      const x = e.target.closest('[data-close]'), tab = e.target.closest('[data-doc]');
-      const doc = (id) => D.all().find((d) => d.id === id);
-      if (x) { e.stopPropagation(); U.actions.closeTab(doc(x.dataset.close)); return; }
-      if (tab) D.activate(doc(tab.dataset.doc));
+    strip = g.SlopPaneTabs.mount(host, {
+      label: t('unzip.app.tabs_label'),
+      items: () => D.all().map((d) => ({ id: d.id, title: labelOf(d), active: d === D.active() })),
+      pick: (id) => D.activate(byId(id)),
+      close: (id) => U.actions.closeTab(byId(id)),
     });
+    strip.el.dataset.i18nAttr = 'aria-label:unzip.app.tabs_label';
     host.addEventListener('keydown', (e) => {
-      const all = D.all(), i = all.indexOf(D.active());
-      if (i < 0) return;
-      let j = -1;
-      if (e.key === 'ArrowRight') j = (i + 1) % all.length; else if (e.key === 'ArrowLeft') j = (i - 1 + all.length) % all.length;
-      else if (e.key === 'Home') j = 0; else if (e.key === 'End') j = all.length - 1;
-      else if (e.key === 'Delete') { e.preventDefault(); U.actions.closeTab(all[i]); return; }
+      const all = D.all(), at = e.target.closest && e.target.closest('.spt-name');
+      if (!at || !all.length) return;
+      const doc = byId(at.dataset.doc);
+      if (e.key === 'Delete') { e.preventDefault(); if (doc) U.actions.closeTab(doc); return; }
+      const j = e.key === 'Home' ? 0 : e.key === 'End' ? all.length - 1 : -1;
       if (j < 0) return;
       e.preventDefault();
       D.activate(all[j]);
-      const b = g.document.getElementById('uz-tab-' + all[j].id);
+      const b = strip.el.querySelector('.spt-name[data-doc="' + all[j].id + '"]');
       if (b) b.focus();
     });
     D.on((what) => { if (what === 'tabs' || what === 'tree') render(); });
+    render();
   }
   U.tabs = { mount, render };
 })(window);

@@ -181,4 +181,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ledger.sie.y_two': '带金额的行少于两行',
   'ledger.sie.y_no_code': '其某个科目在此处没有可用编码',
   'ledger.sie.y_v_off': '不平衡（差 {n}）',
+  'ledger.j.count_of': '第 {n} 条，共 {total} 条分录',
+  'ledger.j.more': '再显示 {n} 条',
+  'ledger.sie.posting': '正在过账分录：第 {i} 条，共 {n} 条…',
 });

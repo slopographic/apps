@@ -213,7 +213,7 @@
   });
 
   describe('deleting a customer', () => {
-    it('the confirmation names what is still owed and says it cannot be undone', async () => {
+    it('the confirmation names what is still owed and says the delete can be undone', async () => {
       // Covers: crm/js/ui/menu.js, crm/js/core/customers.js
       const c = (await S().store.put('customers', { name: 'Owe Co', stage: 'customer' })).value;
       const d = (await S().store.put('invoices', { customerId: c.id, date: '2026-10-01', dueDate: '2026-10-31', lines: [{ description: 'Work', qty: 1, unitPrice: 1250, taxRate: 0 }] })).value;
@@ -226,10 +226,29 @@
         await win().SlopCrm.menu.removeCustomer(free);
       } finally { UI.confirm = real; }
       expect(asked[0]).toContain('Owe Co still owes $12.50');
-      expect(asked[0]).toContain('cannot be undone');
+      expect(asked[0]).toContain('Undo');
+      expect(asked[0]).not.toContain('cannot be undone');
       expect(asked[1]).not.toContain('owes');
       expect(asked.join(' ')).not.toContain('deleted list');
       expect(await customerNamed('Owe Co')).toBeTruthy();   // No keeps the customer
+    });
+
+    it('Undo in the message after a delete brings the customer back, with its invoice still linked', async () => {
+      // Covers: crm/js/ui/menu.js, crm/js/core/customers.js, shared/data/undelete.js
+      const c = await customerNamed('Owe Co');
+      const UI = win().SlopUI, real = UI.confirm;
+      UI.confirm = async () => true;
+      try { await win().SlopCrm.menu.removeCustomer(c); } finally { UI.confirm = real; }
+      expect(await customerNamed('Owe Co')).toBeFalsy();
+      const undo = doc().querySelector('.sui-toast.sui-show .sui-toast-act');
+      expect(undo.textContent).toBe('Undo');
+      undo.click();
+      await waitFor(async () => !!(await customerNamed('Owe Co')), { timeout: 8000 });
+      const back = await customerNamed('Owe Co');
+      expect(back.deletedAt).toBe(undefined);
+      expect(back.version).toBe(c.version + 2);   // the delete, then the restore
+      await waitFor(() => doc().querySelector('.sui-toast').textContent.includes('Owe Co is back'), { timeout: 4000 });
+      expect((await S().store.list('invoices', { index: 'customerId', value: c.id })).value).toHaveLength(1);
     });
   });
 

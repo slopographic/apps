@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'cutout.app.no_image': '画像なし',
   'cutout.app.local_only': 'ローカルのみ',
   'cutout.app.choose_images': '画像を選択',
+  'cutout.app.choose_files': '画像または動画を選択',
   'cutout.app.try_sample': 'サンプルを試す',
   'cutout.app.download_fmt': '{fmt} をダウンロード',
   'cutout.app.export_n_zip': '{n} 枚の写真を書き出し（ZIP）',

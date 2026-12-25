@@ -1,5 +1,6 @@
 /* Slop Press, Italian (the same keys as press/i18n/en/app.js): the top bar, the canvas and rulers, and the app's toasts. Terms: shared/i18n/glossary-it.md. */
 window.SlopI18n && window.SlopI18n.add('it', {
+  'press.app.distribute_three': 'Seleziona almeno tre riquadri da distribuire',
   'press.app.main_menu': 'Menu principale',
   'press.app.toggle_panels': 'Mostra o nascondi i pannelli',
   'press.app.control_bar': 'Barra di controllo',

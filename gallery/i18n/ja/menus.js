@@ -9,6 +9,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'gallery.menu.disliked': 'よくない',
   'gallery.menu.clear_like': 'いいね/よくないをクリア',
   'gallery.menu.add_tag': 'タグを追加…',
+  'gallery.menu.remove_tag': 'タグを削除',
   'gallery.menu.add_to_album': 'アルバムに追加',
   'gallery.menu.new_album': '新規アルバム…',
   'gallery.menu.remove_from_album': 'このアルバムから削除',

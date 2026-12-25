@@ -258,7 +258,7 @@
       for (const [g, l] of [['Image', 'Rotate 90° Clockwise'], ['Image', 'Flip Vertical'], ['Image', 'Image Size…'], ['Image', 'Canvas Size…'], ['Layer', 'Rotate 180°'], ['Layer', 'Flip Vertical']]) {
         expect(menuItem(g, l).cmdId).toMatch(/^ps\./);
       }
-      expect(menuItem('Layer', 'Rotate and Flip').sub.length).toBe(6);
+      expect(menuItem('Layer', 'Rotate and Flip').sub.length).toBe(10);   // and, after a line, Skew, Distort and Perspective
       expect(W.SlopCmd.keyFor(menuItem('Image', 'Image Size…').cmdId)).toMatch(/I$/);
       expect(W.SlopCmd.keyFor(menuItem('Image', 'Canvas Size…').cmdId)).toMatch(/C$/);
       expect(W.SlopCmd.keyFor(menuItem('Edit', 'Free Transform').cmdId)).toMatch(/T$/);

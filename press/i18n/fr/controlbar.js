@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'press.ctl.fit.center_tip': 'Centrer le contenu',
   'press.ctl.fit.stretch': 'Étirer',
   'press.ctl.fit.stretch_tip': 'Ajuster le contenu au cadre',
+  'press.ctl.group': 'Grouper',
   'press.ctl.wrap': 'Renvoi',
   'press.ctl.wrap.none_tip': 'Aucun renvoi à la ligne',
   'press.ctl.wrap.box_tip': 'Contourner le cadre englobant',

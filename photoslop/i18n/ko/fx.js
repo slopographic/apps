@@ -56,4 +56,9 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'photoslop.layer.step_invert_mask': '마스크 반전',
   'photoslop.layer.step_create_clip': '클리핑 마스크 만들기',
   'photoslop.layer.step_release_clip': '클리핑 마스크 해제',
+  'photoslop.adj.step_new': '새 {name} 레이어',
+  'photoslop.adj.step_edit': '{name} 편집',
+  'photoslop.adj.no_pixels': '보정 레이어에는 픽셀이 없습니다. 마스크에 칠해서 적용할 위치를 정하세요',
+  'photoslop.adj.no_merge_into': '보정 레이어에는 병합할 픽셀이 없습니다',
+  'photoslop.adj.no_settings': '{name}에는 바꿀 설정이 없습니다',
 });

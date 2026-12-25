@@ -261,4 +261,15 @@ window.SlopI18n && window.SlopI18n.add('ja', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'このページから元のテキストを取り除くことはできません。カバーの下に隠れています。',
+  'pdf.ed.link_add': 'リンクを追加',
+  'pdf.ed.link_edit': 'リンクを編集',
+  'pdf.ed.link_edit_dots': 'リンクを編集…',
+  'pdf.ed.link_target': 'Web アドレス、メールアドレス、またはページ番号',
+  'pdf.ed.link_ph': 'https://example.com または 3',
+  'pdf.ed.link_no_page': 'ページ {n} はありません。ドキュメントは {total} ページです。',
+  'pdf.ed.link_refused': 'リンクにできるのは Web (http, https) とメールのアドレスだけです。',
+  'pdf.ed.undo_add_link': 'リンクを追加',
+  'pdf.ed.undo_edit_link': 'リンクを編集',
+  'pdf.ed.sb_link': 'リンク…',
+  'pdf.ed.an_link': 'リンク',
 });

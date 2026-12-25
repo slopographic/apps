@@ -12,5 +12,12 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.finder.sorted_desc': '遞減',
   'ui.finder.not_sorted': '未排序',
   'ui.list.count': '{n} 項',
+  'ui.list.n_picked': '已選取 {n} 項',
+  'ui.list.clear_picks': '清除選取',
+  'ui.list.pick': '選取',
+  'ui.list.unpick': '取消選取',
+  'ui.list.bulk_label': '已選取的列',
+  'ui.list.bulk_done': '{what}：已完成 {done}/{total}',
+  'ui.list.bulk_part': '{what}：已完成 {done}/{total}。{why}',
   'ui.list.empty_any': '這裡還沒有任何內容。',
 });

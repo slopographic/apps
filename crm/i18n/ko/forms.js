@@ -84,6 +84,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'crm.bk.del_body': '삭제된 목록으로 옮겨집니다. 주문과 청구서는 그대로 보관됩니다.',
   'crm.bk.del_keep': '견적, 주문, 청구서는 그대로 보관되며 이름도 계속 표시됩니다. 이 작업은 되돌릴 수 없습니다.',
   'crm.bk.deleted': '삭제했습니다',
+  'crm.bk.del_undo': '견적서, 주문, 청구서는 그대로 보관되며 여전히 이름이 표시됩니다. 다음 메시지에서 실행 취소하면 복원됩니다.',
+  'crm.bk.restored': '{what} 복원했습니다',
   'crm.bk.stage_aria': '선택한 고객의 단계 바꾸기',
   'crm.bk.stage': '단계 바꾸기…',
   'crm.bk.date_aria': '선택한 고객의 후속 조치 날짜',

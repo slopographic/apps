@@ -14,6 +14,8 @@
   const ROOT = (() => { const s = document.currentScript && document.currentScript.src; return s ? new URL('../', s).href : new URL('/', location.href).href; })();
   const apps = () => window.SLOP_APPS || [];
   const appById = (id) => apps().find((a) => a.id === id);
+  /** A word from the shared tables (shared/i18n/ui/en.js), or the English given when SlopI18n or the key is absent. */
+  function tr(key, en, vars) { const I = globalThis.SlopI18n; if (I && I.has && I.has(key)) return I.t(key, vars); return vars ? String(en).replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m)) : en; }
   const urlOf = (app, params) => { const u = new URL(app.path, ROOT); if (params) for (const k in params) u.searchParams.set(k, params[k]); return u.href; };
 
   /* ---------- Slop Drive: storage ---------- */
@@ -173,14 +175,28 @@
 
   /* ---------- Send to / open from ---------- */
   function appsAccepting(type) { return apps().filter((a) => a.kind === 'app' && a.id !== self.app && (a.accepts || []).some((p) => matches(type, p))); }
-  /** Put blob in the Drive (root unless folderId) and open appId on it. Pass { id } to open an existing Drive file instead. */
-  async function sendTo(appId, blob, name, { newTab = true, from = self.app, folderId, id } = {}) {
+  /** Put blob in the Drive (root unless folderId) and open appId on it. Pass { id } to open an existing Drive file instead.
+   *  win: a tab the caller opened inside the click, before any await (a popup opened later is blocked: the click's
+   *  permission has run out), which is then pointed at the app; null when that open was blocked. A blocked tab never
+   *  takes this page away (its unsaved work): a toast offers Open, a fresh click. */
+  async function sendTo(appId, blob, name, { newTab = true, from = self.app, folderId, id, win } = {}) {
     const app = appById(appId); if (!app) throw new Error('Unknown app ' + appId);
     const fid = id || await put(blob, { name, from, folderId });
     const url = urlOf(app, { drive: fid });
     // SlopHub.sameTab: the AI assistant moving a task to the next app opens it in this tab (shared/ai/handoff.js)
-    if (newTab && !(window.SlopHub && window.SlopHub.sameTab)) { const w = window.open(url, '_blank'); if (!w) location.href = url; } else location.href = url;
+    if (!newTab || (window.SlopHub && window.SlopHub.sameTab)) { if (win) win.close(); location.href = url; return fid; }
+    const w = win !== undefined ? win : window.open(url, '_blank');
+    if (w && win) w.location.href = url;
+    if (!w && window.SlopUI) window.SlopUI.toast(tr('ui.outtake.blocked', 'The browser kept the new tab closed. The file is in Slop Drive.'), 10000, { label: tr('ui.outtake.open', 'Open {app}', { app: app.name }), run: () => window.open(url, '_blank') });
+    else if (!w) location.href = url;   // no way to ask (no SlopUI on the page)
     return fid;
+  }
+  /** A tab for sendTo, opened now (inside the click), blank until the file is ready; null when the browser blocks it. */
+  function openTab() {
+    if (window.SlopHub && window.SlopHub.sameTab) return undefined;
+    const w = window.open('', '_blank');
+    if (w) try { w.opener = null; } catch (e) { /* the new page cannot reach this one */ }
+    return w || null;
   }
   /** The "Open in…" items for an output: made by the one outbound builder, SlopOuttake (shared/intake/outtake.js, loaded
    * after this file). openIn(o) is SlopOuttake.items(o); sendMenuItems(getBlob, name, type, { folder }) is the older call
@@ -234,7 +250,7 @@
   }
 
   window.SlopHub = { apps, appById, urlOf, put, get, list, update, remove, clear, touch, createFolder, getFolder, listFolders, updateFolder, removeFolder, folderPath, inTrash, appFolderId, appSubfolderId,
-    on, emit, register, openApps, appsAccepting, sendTo, openIn, sendMenuItems, consumeLaunch, pickFromDrive, pickFolder, saveToDrive, matches, fmtSize, loadScript, self,
+    on, emit, register, openApps, appsAccepting, sendTo, openTab, openIn, sendMenuItems, consumeLaunch, pickFromDrive, pickFolder, saveToDrive, matches, fmtSize, loadScript, self,
     driveTx: tx, normFile, normFolder, ROOT, DB_NAME };
   // In the iPhone/iPad app, Slop Drive also keeps its files in the app's folder (the Files app): shared/native/files-sync.js
   const nativeFiles = window.SlopNative && window.SlopNative.files ? window.SlopNative.files() : null;

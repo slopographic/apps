@@ -40,6 +40,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'aitools.speech.decoding': '오디오를 디코딩하는 중…',
   'aitools.speech.too_long': '오디오가 2시간보다 깁니다.',
   'aitools.speech.too_short': '오디오가 너무 짧아 받아쓸 수 없습니다.',
+  'aitools.speech.cancel': '취소',
+  'aitools.speech.cancelled': '취소되었습니다. 받아쓰기는 진행되지 않았습니다.',
   'aitools.speech.progress': '{total}개 중 {done}개 읽음',
   'aitools.speech.done': '세그먼트 {n}개, {language}, {model}로 읽었습니다. 사용하기 전에 텍스트를 확인하세요.',
   'aitools.speech.none': '이 파일에서 음성을 찾지 못했습니다.',

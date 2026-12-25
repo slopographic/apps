@@ -1,5 +1,5 @@
 /* Slop Slides: PPTX export (PresentationML, written from the deck model with shared/office/zip.js). Exports text
-   boxes, shapes and pictures (PNG, JPEG, GIF) per slide, with groups flattened. Tables, charts, media and notes are
+   boxes, shapes, pictures (PNG, JPEG, GIF) and tables per slide, with groups flattened. Charts, media and notes are
    not written yet; the result says how many objects were left out. Units: points to EMU (12700 per point).
    Not yet checked in Microsoft PowerPoint. Exposes SS.pptx.write(deck) → Promise<{ blob, skipped }>. */
 (function () {
@@ -99,6 +99,26 @@
       '<p:blipFill><a:blip r:embed="' + rid + '"/>' + crop + '<a:stretch><a:fillRect/></a:stretch></p:blipFill>' +
       '<p:spPr>' + xfrm(o) + '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>';
   }
+  /** A table as a graphic frame (a:tbl): its grid, row heights, each cell's paragraphs and fill, header and band flags. */
+  function tableXml(id, o, theme) {
+    O.fixTable(o);
+    var st = o.style || {}, ext = '<p:xfrm><a:off x="' + E(o.x) + '" y="' + E(o.y) + '"/><a:ext cx="' + E(o.w) + '" cy="' + E(o.h) + '"/></p:xfrm>';
+    var grid = o.colW.map(function (w) { return '<a:gridCol w="' + E(w) + '"/>'; }).join('');
+    var rows = o.cells.map(function (row, r) {
+      var head = o.header && r === 0, cst = Object.assign({}, st, head ? { bold: true } : {});
+      return '<a:tr h="' + E(o.rowH[r]) + '">' + row.map(function (cell) {
+        var paras = ((cell.text && cell.text.paras) || []).map(function (q, i) { return para(q, cst, theme, i === 0); }).join('') || '<a:p><a:endParaRPr lang="en-US"/></a:p>';
+        var an = cell.valign === 'top' ? 't' : cell.valign === 'bottom' ? 'b' : 'ctr';
+        var fill = cell.fill ? solid(theme, cell.fill, 'bg') : head ? solid(theme, o.accent || 'accent1', 'accent1') : '';
+        return '<a:tc><a:txBody><a:bodyPr/><a:lstStyle/>' + paras + '</a:txBody><a:tcPr anchor="' + an + '">' + fill + '</a:tcPr></a:tc>';
+      }).join('') + '</a:tr>';
+    }).join('');
+    return '<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="' + id + '" name="' + U.esc(o.name || 'Table') + '"/>' + // i18n-ignore
+      '<p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>' + ext +
+      '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr' +
+      (o.header ? ' firstRow="1"' : '') + (o.banded ? ' bandRow="1"' : '') + '/><a:tblGrid>' + grid + '</a:tblGrid>' + rows +
+      '</a:tbl></a:graphicData></a:graphic></p:graphicFrame>';
+  }
   /** Groups are flattened: each child is mapped to slide coordinates (O.toParent), recursively. */
   function flatten(list, out) {
     list.forEach(function (o) {
@@ -126,7 +146,8 @@
         var rid = 'rId' + (rel.length + 1);
         rel.push({ id: rid, type: 'image', target: '../media/' + ctx.media[o.media] });
         body.push(picXml(n++, o, rid));
-      } else ctx.skipped++;
+      } else if (o.type === 'table' && o.cells && o.cells.length) body.push(tableXml(n++, o, theme));
+      else ctx.skipped++;
     });
     ctx.rels.push(rel);
     return HDR + '<p:sld ' + NS + (slide.hidden ? ' show="0"' : '') + '><p:cSld><p:bg><p:bgPr>' + solid(theme, bgc, 'bg') + '<a:effectLst/></p:bgPr></p:bg>' +

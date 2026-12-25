@@ -110,4 +110,12 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'nodes.err.already': 'Already connected',
   'nodes.err.loop': 'That wire would make a loop',
   'nodes.err.no_wire': 'No such wire',
+  'nodes.st.copied_n': 'Copied {n} nodes. Right-click the canvas to paste.',
+  'nodes.st.duplicated_n': 'Duplicated {n} nodes.',
+  'nodes.st.deleted_n': 'Deleted {n} nodes.',
+  'nodes.st.selected_n': '{n} nodes selected.',
+  'nodes.st.selected_n#one': '{n} node selected.',
+  'nodes.dlg.delete_n': 'Delete {n} nodes',
+  'nodes.dlg.delete_n_body': 'Remove these nodes and their wires? Undo brings them back.',
+  'nodes.dlg.keys_select': 'Shift+click or Ctrl+click adds a node to the selection or takes it off · Shift+drag on the canvas selects the nodes in a box · Ctrl+A select all. Dragging, copying, duplicating and deleting act on every selected node.',
 });

@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'effects.undo.delete_keys': 'Keyframes löschen',
   'effects.undo.paste_keys': 'Keyframes einfügen',
   'effects.undo.move_keys': 'Keyframes verschieben',
+  'effects.ctx.copy_keys': 'Keyframes kopieren',
+  'effects.ctx.delete_keys': 'Keyframes löschen',
+  'effects.ctx.add_layer': 'Ebene hinzufügen',
 });

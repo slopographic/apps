@@ -37,20 +37,16 @@
   <link rel="stylesheet" href="../shared/ui/hbtn.css" data-src="shared/ui/hbtn.css">
   <link rel="stylesheet" href="../brand/brand.css" data-src="brand/brand.css"><!-- the brand tile; this page has no shell -->
   <link rel="stylesheet" href="../shared/frame/frame.css" data-src="shared/frame/frame.css">
+  <link rel="stylesheet" href="../shared/appbar/appbar.css" data-src="shared/appbar/appbar.css">
   <link rel="stylesheet" href="css/img3d.css" data-src="img3d/css/img3d.css">
   <link rel="stylesheet" href="../shared/input/touch.css" data-src="shared/input/touch.css">
   <link rel="manifest" href="/manifest.webmanifest">
 </head>
 <body>
   <div class="app">
-    <header class="topbar">
-      <a class="brand" href="../" title="Slopographic home" aria-label="Slopographic home" data-i18n-attr="title:img3d.app.home;aria-label:img3d.app.home"><svg viewBox="0 0 32 32" class="brand-mark" aria-hidden="true"><path d="M16 2C16 2 6 13.5 6 20a10 10 0 0 0 20 0C26 13.5 16 2 16 2z"/></svg></a>
-      <span class="appname"><b data-app-name="img3d">Slop Image to 3D</b></span>
-      <div class="actions">
-        <button type="button" class="tb-btn" id="btnOpen" title="Open a picture from disk" data-i18n-attr="title:img3d.app.open_tip" data-i18n="img3d.app.open">Open image…</button>
-        <button type="button" class="tb-btn" id="btnDrive" data-i18n="img3d.app.drive">From Slop Drive…</button>
-      </div>
-    </header>
+    <!-- the header (shared/appbar, mounted by js/app/layout.js): the home link, the name, Open image… and From Slop Drive…;
+         a narrow window moves the two into its ⋯ menu. The panel's show/hide button and Tour come at its end. -->
+    <div class="i3-top" id="bar"></div>
     <!-- View · Panel (shared/frame): the 3D view, and the settings with Open in Slop 3D at the panel's foot on the right -->
     <div class="work" id="work">
       <aside class="panel" id="panel" aria-label="Settings" data-i18n-attr="aria-label:img3d.app.settings">
@@ -64,7 +60,7 @@
         </section>
         <section class="i3-group" data-title="Subject" data-key="img3d.group.subject">
           <label class="row"><input type="checkbox" id="subject"> <span data-i18n="img3d.subject.only">Subject only (remove the background)</span></label>
-          <p class="meta" id="subjectNote" data-i18n="img3d.subject.note">Uses the background remover (SlopIsolate's Quality model, runs on your device).</p>
+          <p class="meta" id="subjectNote">Uses the background remover (SlopIsolate's Quality model, runs on your device).</p>
         </section>
         <section class="i3-group" data-title="Output" data-key="img3d.group.output">
           <label class="row"><span data-i18n="img3d.out.show_as">Show as</span>
@@ -118,6 +114,7 @@
   <script src="../shared/storage/clear.js"></script>
   <script src="../shared/storage/ui.js"></script>
   <script src="../shared/cutout/cutout.js"></script>
+  <script src="../shared/cutout/models.js"></script>
   <script src="../3d/js/core/xform.js"></script>
   <script src="../3d/js/core/snap.js"></script>
   <script src="../3d/js/core/geometry.js"></script>
@@ -138,10 +135,11 @@
   <script src="../shared/ui/resize-panel.js"></script>
   <script src="../shared/frame/frame.js"></script>
   <script src="../shared/frame/panel.js"></script>
+  <script src="../shared/app-icons.js"></script>
+  <script src="../shared/appbar/appbar.js"></script>
   <script src="js/app/layout.js"></script>
   <script src="js/app/main.js"></script>
   <script src="../shared/tour/mount.js" data-app="img3d"></script>
-  <script src="../shared/app-icons.js"></script>
   <script src="../brand/brand.js"></script>
   <script src="../shared/spotlight/spotlight.js"></script>
 <i id="slop-built" hidden></i>

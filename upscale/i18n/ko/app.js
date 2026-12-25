@@ -41,6 +41,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'upscale.run.empty': '아직 확대한 것이 없습니다. 결과와 진행 상황이 여기에 표시됩니다.',
   'upscale.run.ready': '2× 또는 4×를 고른 다음 확대를 누르세요.',
   'upscale.run.not_media': '사진이나 동영상이 아닙니다',
+  'upscale.run.open_failed': '열 수 없습니다',
   'upscale.run.wait': '작업이 끝날 때까지 기다리거나 취소하세요',
   'upscale.run.starting': '{model} 시작하는 중…',
   'upscale.run.starting_video': '동영상용 {model} 시작하는 중…',

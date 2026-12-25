@@ -38,6 +38,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'pdf.se.undo_move_n': '{n} items verplaatsen',
   'pdf.se.undo_move_para_page': 'Alinea naar pagina verplaatsen',
   'pdf.se.undo_move_to_page': 'Naar pagina verplaatsen',
+  "pdf.se.undo_move_n_to_page": "{n} items naar pagina verplaatsen",
+  "pdf.se.undo_copy_n_to_page": "{n} items naar pagina kopiëren",
   'pdf.se.undo_paste': '{n} items plakken',
   'pdf.se.undo_paste#one': '{n} item plakken',
   'pdf.se.undo_paste_pages': 'Plakken op {n} pagina’s',

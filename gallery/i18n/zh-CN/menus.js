@@ -9,6 +9,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'gallery.menu.disliked': '不喜欢',
   'gallery.menu.clear_like': '清除喜欢或不喜欢',
   'gallery.menu.add_tag': '添加标签…',
+  'gallery.menu.remove_tag': '移除标签',
   'gallery.menu.add_to_album': '添加到相册',
   'gallery.menu.new_album': '新建相册…',
   'gallery.menu.remove_from_album': '从此相册中移除',

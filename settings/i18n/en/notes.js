@@ -30,6 +30,9 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'settings.rates.same_pair': 'Choose two different currencies.',
   'settings.rates.saved': 'Saved {pair} {rate} for {date}.',
   'settings.rates.unreadable': 'Exchange rates could not be read in this browser.',
+  'settings.rates.source_manual': 'Entered by you',
+  'settings.rates.source_ecb': 'ECB',
+  'settings.rates.ecb_ref': 'ECB reference of {date}',
 
   'settings.updates.release': 'This browser has release {version}.',
   'settings.updates.no_copy': 'No offline copy yet: pages load from the network.',

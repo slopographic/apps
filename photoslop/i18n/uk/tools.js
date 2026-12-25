@@ -110,4 +110,10 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'photoslop.tool.transparent_here': 'Тут прозоро: колір не змінено',
   'photoslop.tool.step_edit_shape': 'Редагування фігури',
   'photoslop.tool.rasterized_fill': 'Шар заливки растеризовано',
+  'photoslop.tool.crop_hint': '{w} × {h} пкс · Enter для обрізання',
+  'photoslop.tool.tf_mode': 'Режим',
+  'photoslop.tool.tf_free': 'Вільно',
+  'photoslop.tool.tf_skew': 'Нахил',
+  'photoslop.tool.tf_distort': 'Спотворення',
+  'photoslop.tool.tf_perspective': 'Перспектива',
 });
