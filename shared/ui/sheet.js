@@ -189,7 +189,7 @@
       if (e.target.closest && e.target.closest('input, select, textarea, [contenteditable="true"], button:not(.ssh-x)')) return;
       const onGrip = grip && e.target === grip;
       if (!dirX && !onGrip && (e.clientY - panel.getBoundingClientRect().top > 56 || panel.scrollTop > 0)) return;
-      drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      drag = { x: e.clientX, y: e.clientY, id: e.pointerId, grip: onGrip };
       if (onGrip) try { grip.setPointerCapture(e.pointerId); } catch (err) { /* a synthetic pointer */ }
     };
     const onMove = (e) => {
@@ -201,10 +201,18 @@
     };
     const onUp = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
-      const d = dirX ? (e.clientX - drag.x) * dirX : e.clientY - drag.y;
+      const d = dirX ? (e.clientX - drag.x) * dirX : e.clientY - drag.y, was = drag;
       drag = null; panel.style.transform = '';
       if (e.type === 'pointerup' && d > 80) close(false);
+      else if (e.type === 'pointerup' && was.grip && Math.abs(e.clientX - was.x) < 10 && Math.abs(d) < 10) tapUnder(e.clientX, e.clientY);
     };
+    /** A tap on the grip is for what it lies over (the middle of the sheet's first row: a title, a status button). */
+    function tapUnder(x, y) {
+      grip.style.pointerEvents = 'none';
+      const el = doc.elementFromPoint(x, y);
+      grip.style.pointerEvents = '';
+      if (el && el !== panel && panel.contains(el) && el.click) el.click();
+    }
     panel.addEventListener('pointerdown', onDown);
     win.addEventListener('pointermove', onMove);
     win.addEventListener('pointerup', onUp);

@@ -108,6 +108,21 @@ describe('SlopSheet on a phone', () => {
     expect(w.sheet.isOpen()).toBe(false);
     f.remove();
   });
+  it('a tap on the grip reaches the button it lies over (the first row of the sheet), and the sheet stays open', async () => {
+    const f = await app(390), w = f.contentWindow, D = f.contentDocument, panel = D.getElementById('panel');
+    const b = Object.assign(D.createElement('button'), { type: 'button', textContent: 'status', style: 'display: block; width: 100%; height: 30px' });
+    let clicks = 0; b.addEventListener('click', () => clicks++);
+    w.sheet.open(); await sleep(30);
+    const grip = panel.querySelector(':scope > .ssh-grip');
+    grip.after(b);   // the sheet's first row, under the × and the grip
+    const g = grip.getBoundingClientRect(), x = g.left + g.width / 2, y = g.top + g.height / 2;
+    expect(D.elementFromPoint(x, y)).toBe(grip);   // the grip covers the middle of the button's top
+    const ev = (type) => new w.PointerEvent(type, { bubbles: true, pointerId: 11, pointerType: 'touch', clientX: x, clientY: y });
+    grip.dispatchEvent(ev('pointerdown'));
+    w.dispatchEvent(ev('pointerup'));
+    expect([clicks, w.sheet.isOpen()]).toEqual([1, true]);
+    f.remove();
+  });
   it('the shared look: without openClass the panel slides up from the bottom and the × stays when the app redraws it', async () => {
     const f = await app(390), w = f.contentWindow, D = f.contentDocument, panel = D.getElementById('panel');
     expect(panel.classList.contains('ssh-panel')).toBe(true);

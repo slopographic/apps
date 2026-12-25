@@ -181,7 +181,8 @@ end edge, for a sidebar of places or files). Every app's sheet behaves the same,
 - **Escape**, a **tap outside** (the tap still reaches what was tapped) and a **swipe** in the closing direction close it
   (down from the top 56 px of a bottom sheet; left or right anywhere on a drawer). A finger's swipe down starts on the
   bottom sheet's **grip** (`.ssh-grip`, the bar under the ×) or on the ×: both have `touch-action: none`, so the browser
-  does not take the drag for a scroll and cancel it; the rest of the sheet still scrolls;
+  does not take the drag for a scroll and cancel it; the rest of the sheet still scrolls. A tap on the grip goes to what it
+  lies over (the middle of the sheet's first row);
 - it is not modal: focus stays put on open and goes back to the opener when × or Escape closes it;
 - on a wide screen nothing changes (no sheet, no ×), unless the app passes `closeWide`, in which case the × is the panel's
   close on a wide screen too (Slop Drive's details).
