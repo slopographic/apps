@@ -66,7 +66,7 @@
   function boot() {
     bar = g.SlopAppBar.mount($('uz-bar'), { home: '../', title: 'Slop Unzip', subtitle: t('unzip.app.subtitle'), actions: barActions(), menu: barMenu() });   // i18n-ignore: the app's name
     frame = g.SlopFrame.mount($('uz-main'), { list: $('uz-list'), view: $('uz-view'), panel: $('uz-panel'), panelLabel: 'unzip.panel.label', listLabel: 'unzip.app.list_label',
-      storageKey: 'unzip', phone: '(max-width: 900px)', phoneButton: false, width: 320, min: 260, max: 520, listWidth: 420, listMin: 260, listMax: 760 });
+      storageKey: 'unzip', command: false, phone: '(max-width: 900px)', phoneButton: false, width: 320, min: 260, max: 520, listWidth: 420, listMin: 260, listMax: 760 });
     frame.setList(false);
     U.panel.mount($('uz-panel'));
     U.tabs.mount($('uz-tabs'));

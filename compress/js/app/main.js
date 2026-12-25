@@ -91,7 +91,7 @@
   function boot() {
     bar = g.SlopAppBar.mount($('cp-bar'), { home: '../', title: 'Slop Compress', subtitle: t('compress.app.subtitle'), actions: [], menu: [] });   // i18n-ignore: the app's name
     frame = g.SlopFrame.mount($('cp-main'), { list: $('cp-list'), view: $('cp-view'), panel: $('cp-panel'), panelLabel: 'compress.panel.title', listLabel: 'compress.list.label',
-      storageKey: 'compress', phone: '(max-width: 860px)', phoneButton: false, width: 330, min: 290, max: 480, listWidth: 300, listMin: 240, listMax: 460 });
+      storageKey: 'compress', command: false, phone: '(max-width: 860px)', phoneButton: false, width: 330, min: 290, max: 480, listWidth: 300, listMin: 240, listMax: 460 });
     const settings = fromAddress(S.store.load());
     S.queue.set(settings);
     S.panel.mount($('cp-panel'));

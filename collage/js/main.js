@@ -76,7 +76,7 @@
   function boot() {
     bar = g.SlopAppBar.mount($('cl-bar'), { home: '../', title: 'Slop Collage', subtitle: t('collage.app.subtitle'), actions: actions(), menu: [] });
     frame = g.SlopFrame.mount($('cl-main'), { list: null, view: $('cl-view'), panel: $('cl-panel'), panelLabel: 'collage.panel.title',
-      storageKey: 'collage', phone: '(max-width: 860px)', phoneButton: false, width: 320, min: 280, max: 480 });
+      storageKey: 'collage', command: false, phone: '(max-width: 860px)', phoneButton: false, width: 320, min: 280, max: 480 });
     presets();
     CL.stage.mount();
     CL.drag.mount(); CL.keys.mount(); CL.tray.mount();

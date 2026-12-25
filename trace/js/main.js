@@ -40,7 +40,7 @@
   function boot() {
     bar = g.SlopAppBar.mount($('tr-bar'), { home: '../', title: 'Slop Trace', subtitle: t('trace.app.subtitle'), actions: actions(), menu: [] });   // i18n-ignore: the app's name
     frame = g.SlopFrame.mount($('tr-main'), { list: null, view: $('tr-view'), panel: $('tr-panel'), panelLabel: 'ui.settings',
-      storageKey: 'trace', phone: '(max-width: 860px)', phoneButton: false, width: 320, min: 280, max: 460 });
+      storageKey: 'trace', command: false, phone: '(max-width: 860px)', phoneButton: false, width: 320, min: 280, max: 460 });
     const mq = g.matchMedia('(max-width: 860px)');
     if (mq.addEventListener) mq.addEventListener('change', () => A.panel.footer());
     A.panel.mount($('tr-panel'));

@@ -10,7 +10,7 @@
   const A = () => S.app;
   const fr = g.SlopFrame.mount($('sk-main'), {
     list: $('sk-list'), view: $('sk-view'), panel: $('sk-panel'), phone: '(max-width: 900px)', panelLabel: 'shrink.app.settings',
-    storageKey: 'shrink', phoneButton: false, width: 320, min: 280, max: 480,
+    storageKey: 'shrink', command: false, phoneButton: false, width: 320, min: 280, max: 480,
   });
   const groups = [...document.querySelectorAll('#sk-settings > .sk-group')];
   const panel = g.SlopFrame.panel($('sk-panel'), { title: t('shrink.app.panel') });

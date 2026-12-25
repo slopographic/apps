@@ -89,7 +89,7 @@
   function boot() {
     bar = g.SlopAppBar.mount($('st-bar'), { home: '../', title: 'Slop Stems', subtitle: t('stems.app.subtitle'), actions: actions(), menu: [] });   // i18n-ignore: the app's name
     frame = g.SlopFrame.mount($('st-main'), { list: null, view: $('st-view'), panel: $('st-panel'), panelLabel: 'stems.app.panel',
-      storageKey: 'stems', phone: '(max-width: 860px)', phoneButton: false, width: 330, min: 280, max: 480 });
+      storageKey: 'stems', command: false, phone: '(max-width: 860px)', phoneButton: false, width: 330, min: 280, max: 480 });
     S.model.install();
     S.panel.mount($('st-panel'));
     S.mixerUI.mount($('st-mixer'), { change: (i, patch, key) => A().change(i, patch, key), menu: menuFor });

@@ -39,7 +39,7 @@
     const openAction = () => [{ id: 'open', label: t('audio.app.open'), icon: 'open', onClick: () => g.SlopIntake.pick({ to: 'audio', multiple: true }) }];
     bar.setActions(openAction());
     frame = g.SlopFrame.mount($('au-main'), { list: null, view: $('au-view'), panel: $('au-panel'), panelLabel: 'audio.panel.aria',
-      storageKey: 'audio', phone: '(max-width: 860px)', phoneButton: false, width: 330, min: 280, max: 480 });
+      storageKey: 'audio', command: false, phone: '(max-width: 860px)', phoneButton: false, width: 330, min: 280, max: 480 });
     A.wave.init({ main: $('au-wave'), over: $('au-over'), onSeek: (x) => A.tools.seek(x) });
     A.panel.init(frame, guard);
     A.tools.init(guard);

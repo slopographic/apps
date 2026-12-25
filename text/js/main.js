@@ -35,7 +35,7 @@
       actions: [{ id: 'open', label: t('text.app.open'), icon: 'open', onClick: open }], menu: [],
     });
     frame = g.SlopFrame.mount($('tx-main'), { list: null, view: $('tx-view'), panel: $('tx-panel'), panelLabel: 'text.panel.title',
-      storageKey: 'text', phone: '(max-width: 860px)', phoneButton: false, width: 320, min: 280, max: 480 });
+      storageKey: 'text', command: false, phone: '(max-width: 860px)', phoneButton: false, width: 320, min: 280, max: 480 });
     TX.editor.wire();
     TX.panel.mount($('tx-panel'), frame);
     TX.stats.wire(); TX.kw.wire(); TX.find.wire(); TX.compare.wire();

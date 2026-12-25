@@ -26,7 +26,7 @@
     const DG = g.DG, S = DG.state;
     bar = g.SlopAppBar.mount($('dg-bar'), { home: '../', title: 'Slop Diagram', subtitle: t('diagram.app.subtitle'), actions: actions(), menu: [] });   // i18n-ignore: the app's name
     frame = g.SlopFrame.mount($('dg-main'), { list: null, view: $('dg-view'), panel: $('dg-panel'), panelLabel: 'ui.settings',
-      storageKey: 'diagram', phone: '(max-width: 900px)', phoneButton: false, width: 300, min: 260, max: 480 });
+      storageKey: 'diagram', command: false, phone: '(max-width: 900px)', phoneButton: false, width: 300, min: 260, max: 480 });
     const stage = $('dg-stage'), world = DG.render.mount($('dg-svg'));
     DG.view.mount(stage, world);
     DG.pointer.mount(stage);
