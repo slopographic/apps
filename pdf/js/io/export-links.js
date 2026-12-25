@@ -26,12 +26,12 @@
     var N = function (k) { return L.PDFName.of(k); }, ctx = out.context, url = a.url ? K.safeUrl(a.url) : null, to = !url && a.pid ? refOf(a.pid) : null;
     if (!url && !to) return false;
     var xc = g.x0 + a.cx, yc = g.y0 + g.H - a.cy;
-    var d = ctx.obj({ Type: 'Annot', Subtype: 'Link' });
-    d.set(N('Rect'), ctx.obj([xc - a.w / 2, yc - a.h / 2, xc + a.w / 2, yc + a.h / 2]));
-    d.set(N('Border'), ctx.obj([0, 0, 0]));
+    var d = ctx.obj({ Type: 'Annot', Subtype: 'Link' }); // i18n-ignore: PDF names / font names / producer, not UI
+    d.set(N('Rect'), ctx.obj([xc - a.w / 2, yc - a.h / 2, xc + a.w / 2, yc + a.h / 2])); // i18n-ignore: PDF names / font names / producer, not UI
+    d.set(N('Border'), ctx.obj([0, 0, 0])); // i18n-ignore: PDF names / font names / producer, not UI
     d.set(N('F'), L.PDFNumber.of(4)); // print
     if (url) d.set(N('A'), ctx.obj({ S: 'URI', URI: L.PDFString.of(url) }));
-    else d.set(N('Dest'), ctx.obj([to, N('Fit')]));
+    else d.set(N('Dest'), ctx.obj([to, N('Fit')])); // i18n-ignore: PDF names / font names / producer, not UI
     page.node.addAnnot(ctx.register(d));
     return true;
   };

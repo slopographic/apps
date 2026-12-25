@@ -50,28 +50,28 @@
     var live = new Set();
     (function mark(list) { list.forEach(function (it) { if (it.pid && refOf(it.pid)) live.add(it.pid); mark(it.kids || []); }); })(items || []);
     var tree = O.prune(items, live);
-    if (!tree.length) { out.catalog.delete(N('Outlines')); return 0; }
-    var root = ctx.obj({ Type: 'Outlines' }), rootRef = ctx.register(root), total = 0;
+    if (!tree.length) { out.catalog.delete(N('Outlines')); return 0; } // i18n-ignore: PDF names / font names / producer, not UI
+    var root = ctx.obj({ Type: 'Outlines' }), rootRef = ctx.register(root), total = 0; // i18n-ignore: PDF names / font names / producer, not UI
     function level(list, parentRef, parent) {
       var refs = list.map(function () { return ctx.nextRef(); }), count = 0;
       list.forEach(function (it, i) {
         var d = ctx.obj({}), kids = it.kids || [];
-        d.set(N('Title'), L.PDFHexString.fromText(it.title || ''));
-        d.set(N('Parent'), parentRef);
-        if (i > 0) d.set(N('Prev'), refs[i - 1]);
-        if (i < list.length - 1) d.set(N('Next'), refs[i + 1]);
+        d.set(N('Title'), L.PDFHexString.fromText(it.title || '')); // i18n-ignore: PDF names / font names / producer, not UI
+        d.set(N('Parent'), parentRef); // i18n-ignore: PDF names / font names / producer, not UI
+        if (i > 0) d.set(N('Prev'), refs[i - 1]); // i18n-ignore: PDF names / font names / producer, not UI
+        if (i < list.length - 1) d.set(N('Next'), refs[i + 1]); // i18n-ignore: PDF names / font names / producer, not UI
         var target = it.pid ? refOf(it.pid) : null;
-        if (target) d.set(N('Dest'), ctx.obj([target, N('XYZ'), L.PDFNull, L.PDFNull, L.PDFNull]));
+        if (target) d.set(N('Dest'), ctx.obj([target, N('XYZ'), L.PDFNull, L.PDFNull, L.PDFNull])); // i18n-ignore: PDF names / font names / producer, not UI
         var under = kids.length ? level(kids, refs[i], d) : 0;
-        if (under) d.set(N('Count'), L.PDFNumber.of(under)); // open: its entries show
+        if (under) d.set(N('Count'), L.PDFNumber.of(under)); // open: its entries show; i18n-ignore: PDF names / font names / producer, not UI
         ctx.assign(refs[i], d);
         count += 1 + under; total++;
       });
-      parent.set(N('First'), refs[0]); parent.set(N('Last'), refs[refs.length - 1]);
+      parent.set(N('First'), refs[0]); parent.set(N('Last'), refs[refs.length - 1]); // i18n-ignore: PDF names / font names / producer, not UI
       return count;
     }
-    root.set(N('Count'), L.PDFNumber.of(level(tree, rootRef, root)));
-    out.catalog.set(N('Outlines'), rootRef);
+    root.set(N('Count'), L.PDFNumber.of(level(tree, rootRef, root))); // i18n-ignore: PDF names / font names / producer, not UI
+    out.catalog.set(N('Outlines'), rootRef); // i18n-ignore: PDF names / font names / producer, not UI
     return total;
   };
 
