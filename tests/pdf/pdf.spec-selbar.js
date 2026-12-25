@@ -112,6 +112,9 @@
       act('replace').click();
       await waitFor(() => doc().querySelector('.find-dialog') && !doc().querySelector('.find-dialog').hidden, { timeout: 3000 });
       expect(doc().querySelector('.find-dialog .find-input').value).toBe('Hello world');
+      // the Replace dialog stays open (it is not modal) until it is closed; the later tests expect no dialog
+      PT.win.SlopPdfFind.closeReplace();
+      await waitFor(() => !doc().querySelector('.sui-dlg'), { timeout: 3000 });
     });
 
     it('Comment opens the comment tool at the selection', async () => {

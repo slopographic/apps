@@ -79,7 +79,7 @@
     }, { timeout: 90000 });
 
     it('pictures with no q/cm of their own and an inline image move in one step, then delete in one step', async () => {
-      await SE.open(await bare(), 'mc-bare.pdf'); await objs();
+      await SE.open(await bare(), 'mc-bare.pdf', { text: false }); await objs(); // pictures only: no text layer to wait for
       expect(all(await PT.painted(await PT.E.build()))).toEqual(['image 160,60', 'image 40,60', 'inline 300,200']);
       const sel = async () => {
         await objs(); // the objects of the content shown now (a move made a new copy)
