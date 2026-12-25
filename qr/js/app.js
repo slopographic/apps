@@ -196,6 +196,8 @@
 
   /** Batch cards: the same options, one code per text. */
   function svgFor(text) { return window.QRExport.svgFor(text, opts()); }
+  /** A batch card's PNG at the chosen size. */
+  function pngOf(svg) { return window.QRExport.toPng(svg, px()); }
   function saveSvg(svg, name) { window.SlopUI.download(new Blob([svg], { type: 'image/svg+xml' }), 'qr-' + name + '.svg'); }
   async function savePng(svg, name) {
     try { window.SlopUI.download(await window.QRExport.toPng(svg, px()), 'qr-' + name + '.png'); }
@@ -230,7 +232,7 @@
   }
 
   window.QRApp = {
-    init, refresh, edit, setTab, tabName, tab: () => tab, last: () => last, state: S, svgFor, saveSvg, savePng,
+    init, refresh, edit, setTab, tabName, tab: () => tab, last: () => last, state: S, svgFor, pngOf, saveSvg, savePng,
     downloadSvg, downloadPng, downloadPdf, copyText, toBuffer, saveDrive, openDrive, applyTemplate, redrawAll,
   };
 })();

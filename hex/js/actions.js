@@ -1,4 +1,4 @@
-/* Slop Hex: the app actions (open, save, find, copy, go to, undo). Classic script; exposes window.HexApp.
+/* Slop Hex: the app actions (open, save, find, copy, paste, insert, delete, go to, undo). Classic script; exposes window.HexApp.
  * The open file is the current tab (js/tabs.js): app.doc and app.cur follow it. The DOM is read only inside functions,
  * because this script runs before the page body exists. */
 (function () {
@@ -172,6 +172,49 @@
     catch (e) { SlopUI.toast(t('hex.app.copy_failed', { error: e.message })); }
   }
 
+  /** Bytes from typed or pasted text: whole hex bytes ("4D 5A"), else the text itself as UTF-8. */
+  const bytesOf = (text) => HB().parseHex(text) || HB().textBytes(text);
+  /** After a change of bytes: the range from..to selected and drawn, the file marked changed, a line in the status. */
+  function edited(from, to, msg) {
+    const d = app.doc;
+    if (d.size) app.grid.select(Math.min(from, d.size - 1), Math.min(to, d.size - 1)); else app.grid.select(null, null);
+    app.grid.refresh(); changed(); status(msg);
+  }
+  /** Delete: the selected bytes go and the bytes after them move down (one undo step). */
+  function deleteSel() {
+    const d = app.doc, r = selRange();
+    if (!d) return;
+    if (!r) { status(t('hex.app.select_first')); return; }
+    const [lo, hi] = r, n = hi - lo + 1;
+    d.splice(lo, n, new Uint8Array(0));
+    edited(lo, lo, t('hex.app.deleted', { bytes: bytesN(n) }));
+  }
+  /** Paste: the bytes of text (hex or plain) over the bytes from the cursor (the selection's start), the file growing past
+   *  its end; insert: before the cursor, the bytes from there moving up. An empty file takes them at its start. */
+  async function pasteBytes(text, insert) {
+    const d = app.doc; if (!d) return;
+    const b = text ? bytesOf(text) : null;
+    if (!b || !b.length) { status(t('hex.app.paste_empty')); return; }
+    const r = selRange(), at = r ? r[0] : 0;
+    if (insert) d.splice(at, 0, b);
+    else if (at + b.length <= d.size) { await d.load(at, b.length); d.write(Array.from(b, (v, i) => ({ at: at + i, value: v }))); }   // byte edits: the count stays right
+    else d.splice(at, d.size - at, b);
+    edited(at, at + b.length - 1, t(insert ? 'hex.app.inserted' : 'hex.app.pasted', { bytes: bytesN(b.length), at: HB().formatOffset(at, d.size) }));
+  }
+  /** Paste from the menus: the clipboard read through the browser (it may ask first). */
+  async function pasteClipboard(insert) {
+    let text;
+    try { text = await navigator.clipboard.readText(); } catch (e) { status(t('hex.app.paste_failed', { error: e.message })); return; }
+    return pasteBytes(text, insert);
+  }
+  /** Insert bytes…: hex or text typed in a dialog, inserted at the cursor. */
+  async function insertDialog() {
+    if (!app.doc) return;
+    const v = await SlopUI.prompt(t('hex.cmd.insert'), t('hex.app.insert_label'), '', { ok: t('hex.app.insert_ok') });
+    if (v != null) await pasteBytes(v, true);
+    app.grid.focus();
+  }
+
   function gotoOffset(text) {
     const d = app.doc; if (!d) return false;
     const r = HB().parseOffset(text, d.size);
@@ -217,7 +260,7 @@
 
   window.HexApp = {
     app, status, refresh, changed, isOpen, openBlob, pickComputer, pickDrive, saveVersion, saveAs, download, copySel,
-    gotoOffset, find, undo, redo, computeSha, selRange, versionName, activate, deactivate,
+    deleteSel, pasteBytes, pasteClipboard, insertDialog, gotoOffset, find, undo, redo, computeSha, selRange, versionName, activate, deactivate,
     doc: () => app.doc, grid: () => app.grid,
   };
   // Convert… in the header (shared/convert/provided.js): the open file with its edits (an empty new tab is nothing).

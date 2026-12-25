@@ -17,6 +17,7 @@
       C('copy', t('qr.cmd.copy'), CODE, { keywords: ['clipboard', 'payload', 'text'], when: ready, run: () => A().copyText() }),
       C('svg', t('qr.cmd.svg'), CODE, { keywords: ['vector', 'save'], when: ready, run: () => A().downloadSvg() }),
       C('png', t('qr.cmd.png'), CODE, { keywords: ['picture', 'image', 'save', 'transparent'], when: ready, run: () => A().downloadPng() }),
+      C('batch-zip', t('qr.cmd.batch_zip'), CODE, { keywords: ['bulk', 'all', 'zip', 'download', 'batch'], when: () => window.QRBatch.items().length > 0, run: () => window.QRBatch.zip() }),
       C('pdf', t('qr.cmd.pdf'), CODE, { keywords: ['print', 'pdf', 'page'], when: ready, run: () => A().downloadPdf() }),
       ...tabs.map((k) => C('tab-' + k, t('qr.cmd.show_tab', { name: A().tabName(k) }), VIEW, { keywords: ['tab', 'panel', 'show'], run: () => A().setTab(k) })),
     ];

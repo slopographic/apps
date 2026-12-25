@@ -115,15 +115,15 @@
     e.preventDefault();
     if (place(i, q[i].x + d[0], q[i].y + d[1])) commit();
   }
-  /** The magnifier: the photo around the corner at ZOOM times, from the full-size picture, with a cross on the corner. It
+  /** The magnifier: the photo around the corner at ZOOM times, from the 1200 px picture, with a cross on the corner. It
    *  sits in the stage's top corner away from the finger. */
   function magnify(i) {
-    const full = page.photo.full, c = q[i], x = loupe.getContext('2d');
+    const src = page.photo.small, c = q[i], x = loupe.getContext('2d');
     loupe.width = loupe.height = LOUPE;
-    const span = LOUPE / ZOOM * (full.width / Math.max(1, parseFloat(cv.style.width) || cv.width));
+    const span = LOUPE / ZOOM * (src.width / Math.max(1, parseFloat(cv.style.width) || cv.width));
     x.imageSmoothingEnabled = false;
     x.fillStyle = '#000'; x.fillRect(0, 0, LOUPE, LOUPE);
-    x.drawImage(full, c.x * full.width - span / 2, c.y * full.height - span / 2, span, span, 0, 0, LOUPE, LOUPE);
+    x.drawImage(src, c.x * src.width - span / 2, c.y * src.height - span / 2, span, span, 0, 0, LOUPE, LOUPE);
     x.strokeStyle = '#fff'; x.lineWidth = 3; x.beginPath(); x.moveTo(LOUPE / 2, 8); x.lineTo(LOUPE / 2, LOUPE - 8); x.moveTo(8, LOUPE / 2); x.lineTo(LOUPE - 8, LOUPE / 2); x.stroke();
     x.strokeStyle = '#2a7fff'; x.lineWidth = 1.5; x.stroke();
     loupe.classList.toggle('is-right', c.x < 0.5);

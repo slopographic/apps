@@ -2,7 +2,9 @@
  * per message: a tick box, the sender, the date, the subject and the attachment count. A search box and a sort; the box at
  * the top ticks every message shown (blank-ticked when some are). Click opens a row; shift-click on a tick box ticks the
  * range from the last one. Keys in the list: Up and Down (Home, End) move and open, Shift with them ticks as it goes,
- * Space ticks, Enter opens (on a phone it shows the message), Ctrl+A ticks all. Classic script; exposes window.EmlList.
+ * Space ticks, Enter opens (on a phone it shows the message), Ctrl+A ticks all. A right-click on a row (or the Menu key
+ * on it) opens its menu (SlopCtx): Open, Export, Open in Slop PDF, Convert to PDF, Print, Save attachments, Tick and
+ * Close; on a ticked row of several, the ticked ones. Classic script; exposes window.EmlList.
  * Draws once per frame (a batch of hundreds opens without redrawing each time); flush() draws now. */
 (function () {
   'use strict';
@@ -34,6 +36,7 @@
     const rows = $('em-rows');
     rows.addEventListener('click', onClick);
     rows.addEventListener('keydown', onKey);
+    if (window.SlopCtx) window.SlopCtx.bind(rows, rowMenu);
   };
 
   /** The sort menu in the page's language (again on a language change, keeping the choice). */
@@ -59,6 +62,26 @@
       return;
     }
     if (e.target.closest('.em-row-open')) open(id, true);
+  }
+
+  /** The menu of a row: the same actions as the side panel's, for that message (or every ticked one when it is ticked). */
+  function rowMenu(target) {
+    const id = idOf(target), app = A(), doc = id == null ? null : app.find(id);
+    if (!doc) return null;
+    const X = window.EmlExport, ACT = window.EmlActions, on = app.isChecked(id), picked = app.checkedDocs();
+    const many = on && picked.length > 1, docs = () => (many ? app.checkedDocs() : [doc]);
+    const here = (fn) => () => { open(id, false); fn(); };   // the panel's actions work on the message shown
+    return [
+      { label: t('eml.ctx.open'), act: () => open(id, true) },
+      { label: t('eml.side.export'), sub: X.menu(docs)() },
+      { label: t('eml.side.to_pdf'), act: many ? () => X.toApp('pdf', 'pdf', docs(), { attachments: true }) : here(() => ACT.openInPdf()) },
+      { label: t('eml.side.convert'), act: here(() => ACT.convertPdf()) },
+      { label: t('eml.side.print'), disabled: many, act: here(() => ACT.print()) },
+      { label: t('eml.side.save_atts'), disabled: !docs().some((d) => d.msg.attachments.length), act: () => X.run('atts', docs()) },
+      '-',
+      { label: t(on ? 'eml.ctx.untick' : 'eml.ctx.tick'), act: () => app.check(id, !on) },
+      { label: many ? t('eml.ctx.close_n', { n: picked.length }) : t('eml.side.close'), act: () => { for (const d of docs()) app.close(d.id); } },
+    ];
   }
 
   function focusRow(id) {

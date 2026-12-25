@@ -45,6 +45,15 @@
       expect(new Set(tops).size).toBe(tops.length);   // one fact per row in the panel
     }, { timeout: 40000 });
 
+    it('the surfaces, text and accent follow the chosen Slop theme (its --sl-* colours), not a palette of its own', async () => {
+      const D = await open(1440), root = D.documentElement, cs = () => D.defaultView.getComputedStyle(root);
+      const lime = { '--sl-background': '#0d1206', '--sl-surface': '#16200b', '--sl-text': '#eef7dc', '--sl-accent': '#a8e03a', '--sl-border': '#2f4214' };
+      for (const [k, v] of Object.entries(lime)) root.style.setProperty(k, v);
+      expect(D.defaultView.getComputedStyle(D.body).backgroundColor).toBe('rgb(13, 18, 6)');
+      expect(D.defaultView.getComputedStyle(D.body).color).toBe('rgb(238, 247, 220)');
+      expect(['--hx-panel', '--hx-accent', '--hx-line'].map((k) => cs().getPropertyValue(k).trim())).toEqual(['#16200b', '#a8e03a', '#2f4214']);
+    }, { timeout: 40000 });
+
     it("at 390px nothing scrolls sideways and the bar's fields share rows with their buttons", async () => {
       const D = await open(390);
       expect(D.documentElement.scrollWidth).toBeLessThanOrEqual(390);
