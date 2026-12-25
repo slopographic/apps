@@ -104,7 +104,7 @@
     return el;
   }
   function chip(c) {
-    const b = h('button', { type: 'button', class: 'tp-chip', draggable: 'true', title: clipLabel(c) + ' (drag into a slot)', dataset: { clip: c.id }, onclick: () => SE.app.select([c.id]) },
+    const b = h('button', { type: 'button', class: 'tp-chip', draggable: 'true', title: U.t('slopedit.tpl.drag_into_slot', { name: clipLabel(c) }), dataset: { clip: c.id }, onclick: () => SE.app.select([c.id]) },
       SE.icon(c.kind === 'image' ? 'image' : c.kind === 'title' ? 'text' : c.kind === 'graphic' ? 'sparkle' : 'film'), h('span', null, M.label(SE.doc, c)));
     b.addEventListener('dragstart', (e) => { e.dataTransfer.setData(MIME_CLIP, c.id); e.dataTransfer.effectAllowed = 'move'; });
     return b;

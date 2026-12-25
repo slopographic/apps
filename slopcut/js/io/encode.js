@@ -1,7 +1,10 @@
 /* SlopCut: WebCodecs export. Renders every frame with the compositor (frame-accurate sources from
    frames.js), encodes with VideoEncoder (H.264 → VP9 → AV1) and AudioEncoder (AAC → Opus) and muxes
    to MP4 (mp4-muxer) or WebM (webm-muxer). Audio is rendered offline and interleaved with video.
-   SE.encode.run(opts) → { blob, info } ; opts: { format, w, h, fps, quality, a, b, audio, progress, signal } */
+   SE.encode.run(opts) → { blob, info } ; opts: { format, w, h, fps, quality, a, b, audio, progress, signal, project, reverse }
+   project: another project than the open one (ui/reverse.js renders one clip alone); reverse: the range played backwards,
+   picture and sound (the frames are read forward a second at a time and written last first, so the decoder never seeks
+   back one frame at a time). */
 (function () {
   'use strict';
   const SE = window.SE, U = SE.util;
@@ -48,7 +51,7 @@
   const tick = () => new Promise((r) => setTimeout(r, 0));
 
   X.run = async function (o) {
-    const p = SE.doc, { format = 'mp4', fps = p.fps } = o;
+    const p = o.project || SE.doc, { format = 'mp4', fps = p.fps } = o;
     const w = o.w + (o.w % 2), h = o.h + (o.h % 2);
     const a = o.a || 0, b = o.b, frames = Math.max(1, Math.round((b - a) * fps));
     const progress = o.progress || (() => {}), signal = o.signal || {};
@@ -66,6 +69,7 @@
       progress(0, U.t('slopedit.io.mixing_audio'));
       const buf = await SE.audiomix.render(p, a, a + frames / fps, SR);
       chans = [buf.getChannelData(0), buf.numberOfChannels > 1 ? buf.getChannelData(1) : buf.getChannelData(0)];
+      if (o.reverse) chans = chans.map((c) => Float32Array.from(c).reverse());
       aenc = new AudioEncoder({ output: (c, m) => { try { muxer.addAudioChunk(c, m); } catch (e) { err = e; } }, error: (e) => { err = e; } });
       aenc.configure(sel.audio.cfg);
     }
@@ -86,14 +90,26 @@
     const g = cv.getContext('2d', { alpha: false });
     const src = SE.frames.exporter(p, { forceSeek: !!o.forceSeek });
     const t0 = performance.now();
+    let chunk = null;   // reverse: the frames of the second being written, read forward ({ from, bmps })
+    async function frame(j) {
+      const t = a + j / fps;
+      if (!o.reverse) { await src.prepare(t); SE.compositor.render(g, p, t, { W: w, H: h, source: src.get }); return cv; }
+      if (!chunk || j < chunk.from) {
+        if (chunk) chunk.bmps.forEach((bm) => bm.close());
+        chunk = { from: Math.max(0, j - Math.max(1, Math.round(fps)) + 1), bmps: [] };
+        for (let k = chunk.from; k <= j; k++) {
+          await src.prepare(a + k / fps);
+          SE.compositor.render(g, p, a + k / fps, { W: w, H: h, source: src.get });
+          chunk.bmps.push(await createImageBitmap(cv));
+        }
+      }
+      return chunk.bmps[j - chunk.from];
+    }
     try {
       for (let i = 0; i < frames; i++) {
         if (signal.cancelled) throw new DOMException('Export cancelled', 'AbortError'); // i18n-ignore: an error for the code (the dialog shows its own words)
         if (err) throw err;
-        const t = a + i / fps;
-        await src.prepare(t);
-        SE.compositor.render(g, p, t, { W: w, H: h, source: src.get });
-        const vf = new VideoFrame(cv, { timestamp: Math.round((i * 1e6) / fps), duration: Math.round(1e6 / fps) });
+        const vf = new VideoFrame(await frame(o.reverse ? frames - 1 - i : i), { timestamp: Math.round((i * 1e6) / fps), duration: Math.round(1e6 / fps) });
         venc.encode(vf, { keyFrame: i % Math.round(fps * 2) === 0 });
         vf.close();
         feedAudio((i + 1) / fps);
@@ -111,6 +127,7 @@
       if (err) throw err;
       muxer.finalize();
     } finally {
+      if (chunk) chunk.bmps.forEach((bm) => bm.close());
       src.close();
       try { venc.close(); } catch (e) { /* closed */ }
       if (aenc) try { aenc.close(); } catch (e) { /* closed */ }

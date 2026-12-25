@@ -57,4 +57,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'remix.config.add_files': '파일 추가…',
   'remix.intake.noun': '사진 또는 동영상',
   'remix.intake.music_noun': '오디오 또는 동영상 파일',
+  'remix.export.rendering_cut': 'SlopCut에서 렌더링 중: {pct}%',
+  'remix.export.exported': '{name}을(를) 내보냈습니다.',
+  'remix.export.exported_drive': '{name}을(를) Slop Drive에 내보냈습니다.',
 });

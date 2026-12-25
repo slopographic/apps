@@ -50,6 +50,7 @@
 .monitor { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--surface); }
 .mon-stage { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; overflow: hidden; }
 .mon-stage canvas { position: absolute; background: var(--ink); box-shadow: 0 0 0 1px var(--line-2); }
+.mon-stage.key-picking, .mon-stage.key-picking canvas { cursor: crosshair; } /* the green screen eyedropper (ui/insp-key.js) */
 .mon-stage .mon-overlay { background: transparent; box-shadow: none; pointer-events: none; }
 .mon-msg { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 80%; padding: 14px 18px; border-radius: 12px; background: color-mix(in srgb, var(--panel) 90%, transparent); color: var(--fg); text-align: center; font-size: 12.5px; }
 .mon-msg b { display: block; font: 800 18px var(--font-display); margin-bottom: 4px; color: var(--accent-line); }
@@ -118,3 +119,8 @@
 .bi-add .ic { width: 15px; height: 15px; stroke-width: 2.4; }
 .bi:hover .bi-add, .bi:focus-within .bi-add { opacity: 1; }
 @media (hover: none) { .bi-add { opacity: 1; } }
+/* ---------------------------------------------------------------- voiceover dialog (ui/voiceover.js) */
+.vo-meter { height: 8px; margin: 8px 0 12px; border-radius: 4px; background: var(--line-2); overflow: hidden; }
+.vo-bar { display: block; height: 100%; width: 0; background: var(--accent); transition: width 60ms linear; }
+.vo-say { min-height: 1.4em; font-variant-numeric: tabular-nums; }
+.vo-btns { display: flex; gap: 8px; flex-wrap: wrap; }

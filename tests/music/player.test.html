@@ -50,6 +50,22 @@
       expect(Math.abs(E.state().time - at) < 1).toBe(true);
     });
 
+    it('an arrow on the focused Volume slider is the slider\'s: it does not seek the track', async () => {
+      // Covers: music/js/app/main.js
+      const D = W.document;
+      W.SlopMusic.setView('now');
+      const vol = D.getElementById('now-vol'), at = E.state().time, volume = E.state().volume;
+      vol.focus();
+      const ev = new W.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true });
+      vol.dispatchEvent(ev);
+      const up = new W.KeyboardEvent('keydown', { key: 'ArrowUp', bubbles: true, cancelable: true });
+      vol.dispatchEvent(up);
+      expect(ev.defaultPrevented).toBe(false);                                         // the browser moves the slider
+      expect(up.defaultPrevented).toBe(false);
+      expect(Math.abs(E.state().time - at) < 1).toBe(true);
+      expect(E.state().volume).toBe(volume);
+    });
+
     it('next moves to the next track in the queue, previous goes back', async () => {
       await E.next();
       expect(E.state().trackId).toBe(ids[1]);

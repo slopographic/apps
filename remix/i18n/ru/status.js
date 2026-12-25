@@ -66,4 +66,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'remix.config.add_files': 'Добавить файлы…',
   'remix.intake.noun': 'изображение или видео',
   'remix.intake.music_noun': 'аудио- или видеофайл',
+  'remix.export.rendering_cut': 'Рендер в SlopCut: {pct}%',
+  'remix.export.exported': 'Экспортировано: {name}.',
+  'remix.export.exported_drive': 'Экспортировано в Slop Drive: {name}.',
 });

@@ -57,4 +57,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'remix.config.add_files': '添加文件…',
   'remix.intake.noun': '一张图片或一段视频',
   'remix.intake.music_noun': '一个音频或视频文件',
+  'remix.export.rendering_cut': '正在 SlopCut 中渲染：{pct}%',
+  'remix.export.exported': '已导出 {name}。',
+  'remix.export.exported_drive': '已将 {name} 导出到 Slop Drive。',
 });

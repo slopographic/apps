@@ -24,7 +24,7 @@
         it('edit.delete'), it('edit.rippleDelete'), '-',
         c.kind !== 'audio' ? { label: U.t('slopedit.insp.transition_in'), sub: M.TRANSITIONS.map(([t, l]) => ({ label: U.w('tr', t, l), check: c.trIn && c.trIn.type === t, act: () => { SE.change(U.t('slopedit.menu.add_transition'), (p) => E.setTransition(p, c.id, t, (c.trIn && c.trIn.dur) || 1)); } })).concat(['-', { label: U.t('slopedit.insp.none'), disabled: !c.trIn, act: () => SE.change(U.t('slopedit.cmd.remove_transition'), (p) => E.setTransition(p, c.id, null)) }]) } : null,
         c.kind !== 'audio' && c.kind !== 'effect' ? { label: U.t('slopedit.menu.mask'), sub: SE.maskMenu() } : null,
-        it('clip.fadeIn'), it('clip.fadeOut'), it('clip.speed'), it('clip.restoreAspect'),
+        it('clip.fadeIn'), it('clip.fadeOut'), it('clip.speed'), c.kind === 'video' ? it('clip.freeze') : null, c.kind === 'video' ? it('clip.reverse') : null, it('clip.restoreAspect'),
         c.kind === 'audio' ? { label: U.t('slopedit.tl.add_volume_keyframe_here'), act: () => SE.change(U.t('slopedit.tl.add_keyframe'), (p) => { const cc = M.clip(p, c.id), u = U.round(h.t - cc.start, 3); cc.keys = (cc.keys || []).concat({ t: u, v: 1 }).sort((a, b) => a.t - b.t); }) } : null,
         c.kind === 'audio' && c.keys ? { label: U.t('slopedit.tl.clear_volume_keyframes'), act: () => SE.change(U.t('slopedit.insp.clear_keyframes'), (p) => { M.clip(p, c.id).keys = null; }) } : null,
         '-',

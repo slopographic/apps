@@ -20,6 +20,8 @@
     return ctx;
   }
   P.audioContext = audioCtx;
+  /** Silences the timeline's sound (a voiceover recording against echo, ui/voiceover.js); the meter goes quiet too. */
+  P.mute = function (on) { if (audioCtx() && master) master.gain.value = on ? 0 : 1; };
   P.range = function () {
     const p = SE.doc, d = M.duration(p);
     const a = p.io && p.io.in != null ? p.io.in : 0, b = p.io && p.io.out != null ? p.io.out : d;

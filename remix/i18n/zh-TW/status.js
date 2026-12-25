@@ -58,4 +58,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'remix.config.add_files': '加入檔案…',
   'remix.intake.noun': '一張圖片或一段影片',
   'remix.intake.music_noun': '一個音訊或影片檔',
+  'remix.export.rendering_cut': '正在 SlopCut 中算繪：{pct}%',
+  'remix.export.exported': '已匯出 {name}。',
+  'remix.export.exported_drive': '已將 {name} 匯出到 Slop Drive。',
 });

@@ -60,4 +60,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'remix.config.add_files': 'Dateien hinzufügen…',
   'remix.intake.noun': 'ein Bild oder Video',
   'remix.intake.music_noun': 'eine Audio- oder Videodatei',
+  'remix.export.rendering_cut': 'In SlopCut wird gerendert: {pct} %',
+  'remix.export.exported': '{name} exportiert.',
+  'remix.export.exported_drive': '{name} in Slop Drive exportiert.',
 });

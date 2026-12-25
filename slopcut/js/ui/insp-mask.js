@@ -10,7 +10,7 @@
   /** Getter for one mask field of a clip (d when the clip has no mask). */
   const mg = (id, fn, d = 0) => () => { const m = maskOf(id); return m ? fn(m) : d; };
   /** Setter for one mask field, one undo step per field (key 'mask.<name>' coalesces a slider drag). */
-  const ms = (id, name, label, fn) => I.clipSet(id, 'mask.' + name, label, (c, v) => { if (c.mask) fn(c.mask, v); });
+  const ms = (id, name, label, fn) => I.clipSet(id, 'mask.' + name, label, (c, v) => { if (c.mask) fn(c.mask, v); }, { one: true });
 
   I.maskSection = function (c) {
     const id = c.id, m = c.mask, t = I.track;

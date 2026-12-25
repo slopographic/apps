@@ -15,26 +15,35 @@
   function state() { return session ? session.state : rec ? 'review' : 'idle'; }
   function syncFooter() {
     const st = state(), on = st === 'recording' || st === 'paused' || st === 'countdown';
-    const open = rec && !on ? R.save.openInItems() : [];
+    const open = rec && !on ? R.save.openInItems(guard) : [];
     const acts = on ? [
       { id: 'rc-stop', label: st === 'countdown' ? t('menu.cancel') : t('recorder.app.stop'), primary: true, run: () => (st === 'countdown' ? cancel() : stop()) },
       st !== 'countdown' ? { id: 'rc-pause', label: st === 'paused' ? t('recorder.app.resume') : t('recorder.app.pause'), run: togglePause } : null,
     ] : [
-      { id: 'rc-record', label: rec ? t('recorder.app.record_again') : t('recorder.app.record'), primary: !rec, run: () => record() },
-      rec ? { id: 'rc-download', label: saving ? t('recorder.app.saving') : t('ui.download'), primary: true, disabled: !!saving, run: () => guard(R.save.download()) } : null,
-      rec ? { id: 'rc-drive', label: t('recorder.app.to_drive'), disabled: !!saving, run: () => guard(R.save.toDrive()) } : null,
+      { id: 'rc-record', label: rec ? t('recorder.app.record_again') : t('recorder.app.record'), primary: !rec, disabled: !!saving, run: () => record().catch(() => {}) },
+      // while the file is made the main button is its Cancel (shared/frame: a long job's button stops it)
+      rec ? { id: 'rc-download', label: saving ? t('menu.cancel') : t('ui.download'), primary: true, run: () => (saving ? saving.ctl.abort() : guard((o) => R.save.download(o)).catch(() => {})) } : null,
+      rec ? { id: 'rc-drive', label: t('recorder.app.to_drive'), disabled: !!saving, run: () => guard((o) => R.save.toDrive(o)).catch(() => {}) } : null,
       open.length ? { id: 'rc-openin', label: t('recorder.app.open_in'), disabled: !!saving, menu: open } : null,
-      rec ? { id: 'rc-discard', label: t('recorder.app.discard'), run: discard } : null,
+      rec ? { id: 'rc-discard', label: t('recorder.app.discard'), disabled: !!saving, run: discard } : null,
     ];
     side.footer(acts.filter(Boolean), { stack: true, more: t('ui.settings') });
     if (g.SlopGuard) g.SlopGuard.setUnsaved('recorder', on || R.save.unsaved());   // leaving the page asks first
     R.settings.lock(on);
     bar.setActions([{ id: 'open', label: t('recorder.app.open'), icon: 'open', disabled: on, onClick: () => g.SlopIntake.pick({ to: 'recorder', multiple: false }) }]);
   }
-  async function guard(p) {
-    saving = p; syncFooter(); note(t('recorder.app.making'));
-    try { const r = await p; note(''); return r; } catch (e) { if (e && e.name !== 'AbortError') toast(t('recorder.app.save_failed', { why: e.message })); note(''); throw e; }
-    finally { saving = null; syncFooter(); }
+  /** Makes the file for a save (run({ progress, signal })): its progress in the note, Cancel on the main button, Record
+   *  again and Discard off until it is done. */
+  async function guard(run) {
+    if (saving) throw new DOMException('Busy', 'AbortError');
+    const job = { ctl: new AbortController(), pct: -1 };
+    saving = job; syncFooter(); note(t('recorder.app.making'));
+    const progress = (f) => {
+      const pct = Math.round(Math.max(0, Math.min(1, f)) * 100);
+      if (saving === job && pct !== job.pct) { job.pct = pct; note(t('recorder.app.making_pct', { pct })); }
+    };
+    try { const r = await run({ progress, signal: job.ctl.signal }); note(''); return r; } catch (e) { if (e && e.name !== 'AbortError') toast(t('recorder.app.save_failed', { why: e.message })); note(''); throw e; }
+    finally { if (saving === job) saving = null; syncFooter(); }
   }
 
   function hooks() {
@@ -47,7 +56,8 @@
       },
       onTick(info) { R.view.count(info.state === 'countdown' ? info.left : 0); R.view.timer(info.elapsed, info.state === 'recording' || info.state === 'paused' ? info.state : ''); },
       onError(e) { toast(e.message); },
-      onDone: finished,   // Stop, or the person stopped sharing in the browser's own bar
+      onDone: finished,   // Stop, or the person stopped sharing in the browser's own bar (or the part before a recorder error)
+      onEnd() { session = null; R.view.live(null); R.view.count(0); R.view.timer(0, ''); syncFooter(); },   // an error, nothing recorded
     };
   }
   /** True when the recording on the stage may be replaced: it is kept somewhere, or the person says to discard it. */
@@ -133,7 +143,7 @@
     g.SlopIntake.launch({ to: 'recorder' });
   }
   R.app = { record, stop, cancel, pause: () => session && session.pause(), resume: () => session && session.resume(), togglePause, discard,
-    openFile, state, recording: () => rec, session: () => session, frame: () => frame, refresh: syncFooter };
+    openFile, state, recording: () => rec, session: () => session, frame: () => frame, refresh: syncFooter, saving: () => !!saving };
   document.addEventListener('DOMContentLoaded', () => {
     try { boot(); } catch (e) { console.error(e); if (g.SlopUI) toast(t('recorder.app.boot_failed', { why: e.message })); }
     document.body.classList.add('ready');

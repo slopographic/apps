@@ -60,4 +60,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'remix.config.add_files': 'Lägg till filer…',
   'remix.intake.noun': 'en bild eller video',
   'remix.intake.music_noun': 'en ljud- eller videofil',
+  'remix.export.rendering_cut': 'Renderar i SlopCut: {pct}%',
+  'remix.export.exported': 'Exporterade {name}.',
+  'remix.export.exported_drive': 'Exporterade {name} till Slop Drive.',
 });
