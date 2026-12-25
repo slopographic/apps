@@ -83,7 +83,7 @@
       const p = O.items(slow).find((i) => i.label === 'Open in ' + takers()[0].name).act();
       expect(tabs.length).toBe(1);   // synchronously: the click's permission to open a tab is still there
       expect(tabs[0].location.href).toBe('about:blank');
-      ready(); await p;
+      await waitFor(() => ready); ready(); await p;   // the export starts after the tab is open
       expect(lastOpts.win).toBe(tabs[0]);
     });
     it('sendTo points that tab at the app; a blocked tab leaves this page where it is and offers Open in a toast', async () => {
