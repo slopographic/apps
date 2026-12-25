@@ -92,7 +92,7 @@ nodes or canvases; encode canvases as PNG Blobs and decode them in `restore`.
 - Several windows of one app: a tab belongs to the window that has it open. Each window holds a Web Lock
   `slop-doctabs.<appId>.window.<w>` while it is open and keeps `w` in sessionStorage, so a reload takes its own tabs back.
   A window writes only its own tabs and keeps the others listed; a new window opens the tabs of closed windows (or a
-  blank one), never those of a window that is still open. A copied tab (sessionStorage copied with it) waits 1.5 s for
+  blank one), never those of a window that is still open. A copied tab (sessionStorage copied with it) waits 0.4 s for
   the old id and then takes a new one. Without Web Locks every stored tab is the window's, as before.
 - A write that fails is kept pending and tried again by itself after 3, 6, 12 and 24 s (`opts.retry` sets the first wait).
 - IndexedDB `slop-doctabs`, store `docs`: key = tab id, value = `serialize(doc)`; key `<tab id>:drive` = `{ id }` for a tab

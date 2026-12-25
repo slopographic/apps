@@ -33,7 +33,9 @@
         if (!navigator.locks) return;   // without Web Locks one window owns every tab, as before
         A = await open();
         await W(A).add('A1', 'from A');
-        B = await open();
+        const t0 = Date.now();
+        B = await open();   // the frames share sessionStorage: B finds A's window id held and soon takes a new one
+        expect(Date.now() - t0 < 1200).toBe(true);   // within the time an app gives its tabs before it opens a launched file
         expect([W(B).restored, W(B).titles().some((x) => x === 'A1')]).toEqual([0, false]);
         await W(B).add('B1', 'from B');
         await W(B).add('B2', 'second in B');

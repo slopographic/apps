@@ -93,7 +93,9 @@
     const c = { me: newWin(), claimed: null };
     c.claimed = !LOCKS ? Promise.resolve(false) : (async () => {
       let was = null; try { was = window.sessionStorage.getItem(SKEY); } catch (e) { /* storage blocked */ }
-      if (was && await hold(PRE + was, 1500)) c.me = was;   // a reload: the old page lets go of it at once
+      // a reload: the old page lets go of it at once. A copied tab (or a frame: one sessionStorage) waits only briefly, since
+      // an app gives its tabs about 1.5 s at startup before it opens a launched file (tables/js/ui/storage.js)
+      if (was && await hold(PRE + was, 400)) c.me = was;
       else if (!(await hold(PRE + c.me, 0))) return false;
       try { window.sessionStorage.setItem(SKEY, c.me); } catch (e) { /* storage blocked: a reload is a new window */ }
       return true;
