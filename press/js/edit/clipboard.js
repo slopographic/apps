@@ -54,6 +54,7 @@
       }
       list.push(c); return c;
     });
+    if (PR.arrange) PR.arrange.regroup(made);   // pasted copies of a group are a group of their own
     H.commit(U.t('press.edit.undo_paste')); PR.select(made.map(function (c) { return c.id; }));
     return true;
   };

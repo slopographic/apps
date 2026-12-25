@@ -1,5 +1,6 @@
 /* Slop Press, Spanish: the top bar, the canvas and rulers (index.html), and the app's toasts. Rules: shared/i18n/APPS-HOWTO.md, shared/i18n/glossary-es.md. */
 window.SlopI18n && window.SlopI18n.add('es', {
+  'press.app.distribute_three': 'Selecciona tres marcos o más para distribuir',
   'press.app.main_menu': 'Menú principal',
   'press.app.toggle_panels': 'Mostrar u ocultar paneles',
   'press.app.control_bar': 'Barra de control',

@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'press.ctl.fit.center_tip': 'Centra il contenuto',
   'press.ctl.fit.stretch': 'Allarga',
   'press.ctl.fit.stretch_tip': 'Adatta il contenuto al riquadro',
+  'press.ctl.group': 'Raggruppa',
   'press.ctl.wrap': 'Rientro',
   'press.ctl.wrap.none_tip': 'Nessun rientro del testo',
   'press.ctl.wrap.box_tip': 'Rientro attorno al riquadro di contorno',

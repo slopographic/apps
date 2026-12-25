@@ -14,13 +14,15 @@
       });
       return out;
     },
-    nodes: function (theme, t) {
+    /** hide: { r, c } leaves that cell's text out (it is open in the text editor). */
+    nodes: function (theme, t, hide) {
       var nodes = [], acc = TH.color(theme, t.accent || 'accent1'), headText = U.luma(acc) > 0.55 ? '#111111' : '#ffffff';
       var band = U.mix(theme.colors.bg, theme.colors.text, theme.dark ? 0.07 : 0.045), line = U.mix(theme.colors.bg, theme.colors.text, 0.18);
       SS.tableScene.cells(t).forEach(function (q) {
         var head = t.header && q.r === 0, fill = q.cell.fill ? TH.color(theme, q.cell.fill) : head ? acc : (t.banded && q.r % 2 === (t.header ? 0 : 1) ? band : null);
         if (fill) nodes.push({ k: 'path', path: SH.rect(q.w, q.h).map(function (c) { return c.map(function (v, i) { return i ? v + (i % 2 ? q.x : q.y) : v; }); }), fill: { type: 'solid', color: fill, alpha: 1 } });
         var st = Object.assign({}, t.style, { color: head ? headText : (t.style.color || 'text'), bold: head || !!t.style.bold });
+        if (hide && hide.r === q.r && hide.c === q.c) return;
         var lay = X.layout({ w: q.w, h: q.h, style: st, text: Object.assign({}, q.cell.text, { valign: q.cell.valign || 'middle', inset: [8, 4, 8, 4] }) }, theme);
         nodes.push({ k: 'group', m: U.mat.translate(q.x, q.y), children: SS.scene.textNodes(lay) });
       });

@@ -1,6 +1,7 @@
 /* Slop Press, German: the main window, the rulers, the canvas and the status messages. Same keys as press/i18n/en/app.js.
  * Terms: shared/i18n/glossary-de.md. */
 window.SlopI18n && window.SlopI18n.add('de', {
+  'press.app.distribute_three': 'Zum Verteilen mindestens drei Rahmen auswählen',
   'press.app.main_menu': 'Hauptmenü',
   'press.app.toggle_panels': 'Bereiche ein- oder ausblenden',
   'press.app.control_bar': 'Steuerleiste',

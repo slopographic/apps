@@ -1,6 +1,6 @@
 /* Slop Slides: the inspector (right column; below the canvas on phones). Slide: layout, hidden, notes. Document:
    footer and slide numbers. Selection: position, size, rotation, opacity, fill, outline, text font, size, bold,
-   italics, alignment and colour, arrange and copy actions, and the transition, Present and animation panels (anim-panel.js). Each field applies on change as one undo step. The
+   italics, alignment and colour, arrange (align, distribute, group) and copy actions, and the transition, Present and animation panels (anim-panel.js). Each field applies on change as one undo step. The
    fields refresh from the model when it changes under them (typing is never overwritten). Exposes window.SS.inspector. */
 (function () {
   'use strict';
@@ -41,6 +41,15 @@
     el.addEventListener('change', commit);
     if (type === 'color') el.addEventListener('input', commit);
     return row(label, el);
+  }
+  /** Align, Distribute, Group and Ungroup for the selection (ui/arrange.js), or nothing when it is one plain object. */
+  function arrangeBtns() {
+    var R = SS.arrange, btns = [], b = function (key, fn) { btns.push(D.el('button', { type: 'button', onclick: fn }, t(key))); };
+    if (A.sel.length > 1) R.ALIGN.forEach(function (h) { b('slides.cmd.align_' + h, function () { R.align(h); }); });
+    if (R.canDistribute()) R.DISTRIBUTE.forEach(function (h) { b('slides.cmd.distribute_' + h, function () { R.distribute(h); }); });
+    if (R.canGroup()) b('slides.ctx.group', R.group);
+    if (R.canUngroup()) b('slides.ctx.ungroup', R.ungroup);
+    return btns.length ? D.el('div', { class: 'btns sl-arrange' }, btns) : null;
   }
   function sync() {
     binds.forEach(function (b) {
@@ -153,7 +162,7 @@
         D.el('button', { type: 'button', onclick: function () { OP.arrange('backward'); } }, t('slides.insp.backward')),
         D.el('button', { type: 'button', onclick: function () { OP.arrange('back'); } }, t('slides.insp.to_back')),
         D.el('button', { type: 'button', onclick: OP.duplicateSel }, t('ui.duplicate')),
-        D.el('button', { type: 'button', class: 'danger', onclick: OP.deleteSel }, t('ui.delete')))]));
+        D.el('button', { type: 'button', class: 'danger', onclick: OP.deleteSel }, t('ui.delete'))), arrangeBtns()]));
     }
     if (!s) kids.push(D.el('p', { class: 'hint', text: t('slides.insp.no_slide') }));
     var foot = root.querySelector(':scope > .sf-p-foot');   // Save and Present (ui/main.js) stay at the foot

@@ -5,6 +5,7 @@ import { S, byId, curNote, visibleNotes } from './state.js';
 import { download, notebookZip, fileBase } from './export.js';
 import { openNote, newNoteTab, dropNotes } from './tabs.js';
 import { t } from './dom.js';
+import { step } from './undo.js';
 
 let redraw = () => {};
 export const setRedraw = (fn) => { redraw = fn; };
@@ -105,16 +106,24 @@ export async function remove(item, { ask = true } = {}) {
   if (!ok) return false;
   store.forget(ids);
   try { await store.trash(ids); } catch (e) { toast(t('notes.toast.trash_failed', { error: e.message })); if (!ask) throw e; return false; }
-  const gone = new Set(ids);
-  S.notes = S.notes.filter((n) => !gone.has(n.id));
-  S.folders = S.folders.filter((f) => !gone.has(f.id));
-  S.notebooks = S.notebooks.filter((b) => !gone.has(b.id));
+  const gone = new Set(ids), keep = (x) => !gone.has(x.id), was = (x) => gone.has(x.id);
+  const back = { notes: S.notes.filter(was), folders: S.folders.filter(was), notebooks: S.notebooks.filter(was) };
+  S.notes = S.notes.filter(keep);
+  S.folders = S.folders.filter(keep);
+  S.notebooks = S.notebooks.filter(keep);
   dropNotes(ids);
   if (gone.has(S.notebookId)) { S.notebookId = null; S.folderId = null; }
   if (gone.has(S.folderId)) S.folderId = null;
   redraw();
-  toast(t('notes.toast.trashed'));
+  step(t('notes.undo.trashed', { n: 1 }), () => restore(ids, back));
   return true;
+}
+/** Takes items out of the Drive Trash and back into the lists (the undo of a move to the Trash). */
+export async function restore(ids, { notes = [], folders = [], notebooks = [] } = {}) {
+  await store.untrash(ids);
+  const add = (list, items) => list.concat(items.filter((x) => !list.some((y) => y.id === x.id)));
+  S.notes = add(S.notes, notes); S.folders = add(S.folders, folders); S.notebooks = add(S.notebooks, notebooks);
+  redraw();
 }
 /** Redraws every view (after a change made outside the screen, such as the assistant's). */
 export const refresh = () => redraw();

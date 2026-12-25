@@ -75,7 +75,12 @@
     $('insText').addEventListener('click', OP.addText);
     $('insRect').addEventListener('click', function () { OP.addShape('rect'); });
     $('insEllipse').addEventListener('click', function () { OP.addShape('ellipse'); });
+    if (window.SlopMenuButton) {   // Shapes: every shape the model draws, with its picture
+      SlopMenuButton.attach($('insShape'), { label: t('slides.app.ins_shapes'), search: false, onPick: OP.addShape,
+        items: function () { return SS.objects.SHAPES.map(function (k) { return { value: k, label: t('slides.shape.' + k), icon: OP.shapeIcon(k) }; }); } });
+    } else $('insShape').hidden = true;
     $('insImage').addEventListener('click', OP.addImage);
+    $('insTable').addEventListener('click', function () { SS.tables.dialog(); });
     $('selLayout').addEventListener('change', function (e) { OP.setLayout(e.target.value); });
     $('selTheme').addEventListener('change', function (e) { OP.setTheme(e.target.value); });
     $('btnPresent').addEventListener('click', function () { SS.present.start(); });

@@ -15,6 +15,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'press.menu.composer': '排版器',
   'press.menu.arrange': '排列',
   'press.menu.fitting': '符合方式',
+  'press.menu.align': '對齊',
+  'press.menu.distribute': '分散',
   'press.menu.text_wrap': '文字繞排',
   'press.menu.theme': '佈景主題',
   'press.menu.hub_unavailable': 'Slop Hub 無法使用',

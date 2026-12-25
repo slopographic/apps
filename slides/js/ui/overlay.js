@@ -1,6 +1,7 @@
 /* Slop Slides: the selection overlay and hit testing. Outlines follow each object's rotation. Resize handles show for
    one unrotated object (rotate it from the inspector). Handles and tolerances are in screen pixels, so they keep
-   their size at any zoom. Smart-guide lines from snap.js are drawn here too. Exposes window.SS.overlay. */
+   their size at any zoom. Smart-guide lines from snap.js and the selection box (OV.box, set by pointer.js while it is
+   dragged) are drawn here too. Exposes window.SS.overlay. */
 (function () {
   'use strict';
   var SS = window.SS, A = SS.app, U = SS.util, St = SS.stage;
@@ -8,6 +9,7 @@
   var ACC = '#5ad1ff', GUIDE = '#ff4f9a';
   OV.HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
   OV.MIN = 6;
+  OV.box = null;   // the selection box being dragged, { x, y, w, h } in slide points
 
   OV.resizable = function (objs) { return objs.length === 1 && !objs[0].rot; };
   /** Handle centres (slide points) of an unrotated object. */
@@ -61,6 +63,14 @@
         ctx.fillRect(pts[h][0] - hs / 2, pts[h][1] - hs / 2, hs, hs);
         ctx.strokeRect(pts[h][0] - hs / 2, pts[h][1] - hs / 2, hs, hs);
       });
+    }
+    if (OV.box) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(90, 209, 255, 0.12)';
+      ctx.fillRect(OV.box.x, OV.box.y, OV.box.w, OV.box.h);
+      ctx.setLineDash([4 / St.k, 3 / St.k]);
+      ctx.strokeRect(OV.box.x, OV.box.y, OV.box.w, OV.box.h);
+      ctx.restore();
     }
     if (guides.length) {
       ctx.strokeStyle = GUIDE;

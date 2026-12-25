@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'press.ctl.fit.center_tip': '內容置中',
   'press.ctl.fit.stretch': '拉伸',
   'press.ctl.fit.stretch_tip': '將內容符合框架',
+  'press.ctl.group': '群組',
   'press.ctl.wrap': '繞排',
   'press.ctl.wrap.none_tip': '無文字繞排',
   'press.ctl.wrap.box_tip': '沿外框繞排',

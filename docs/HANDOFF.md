@@ -8,7 +8,8 @@
   - Enter splits paragraphs. Enter at the end of a heading starts Normal text. Backspace and Delete join paragraphs. Backspace on an empty list item removes the list first. Surrogate pairs (emoji) delete as one.
   - Arrows, with Shift to extend and Ctrl or Alt for words. Home and End work per visual line; Ctrl+Home and Ctrl+End work per document. Up and Down keep the goal x. PageUp and PageDown move 20 lines.
   - Mouse and touch: click, drag, shift-click, double-click for a word, triple-click for a paragraph.
-  - Select all, cut, copy and paste as plain text (paste splits lines into paragraphs).
+  - Select all, cut, copy and paste with formatting: the clipboard carries text/html with headings, lists, bold, italic,
+    underline and strikethrough (`ui/clip-html.js`), from and to other apps too. Ctrl+Shift+V pastes plain text.
   - Undo and redo. Typing and deleting coalesce for 1.5 s; replacing a selection is its own step. Undo is not recorded for list definitions, which is harmless.
 - **Formatting** (`toolbar.js`, `menus.js`, `commands.js`):
   - Bold, italic, underline, strike (menu only).
@@ -63,6 +64,7 @@ Positions are `{ b, o }`: the index of a top-level paragraph in `doc.blocks` and
   - `state.js`: `window.SlopDocs`, the open document, selection, undo and events. Events: `layout`, `sel`, `change`, `doc`, `view`, `ready`.
   - `render.js`: page drawing, caret, selection, hit-testing and vertical moves (`SlopDocs.R`).
   - `actions.js`: every text action (`SlopDocs.A`).
+  - `clip-html.js`: the selection as clipboard HTML and clipboard HTML back in as one edit (`SlopDocs.clipHtml`).
   - `input.js`: keyboard, IME, pointer and clipboard.
   - `toolbar.js`: toolbar and status bar.
   - `files.js`: Drive, drafts, export and the URL.

@@ -105,6 +105,48 @@
     }, { timeout: 60000 });
   });
 
+  // Covers: press/js/core/store.js
+  describe('autosave', () => {
+    /** Runs fn with autosave on and pointed at a database of its own, so the session the other pages keep is not touched. */
+    async function withStore(fn) {
+      const ST = PR.store, db = ST.DB;
+      ST.DB = 'slop-press-io-test'; ST.enabled = true;
+      try { return await fn(ST); } finally { ST.enabled = false; ST.DB = db; }
+    }
+    /** Counts the keys put while fn runs. */
+    async function puts(fn) {
+      const proto = W.IDBObjectStore.prototype, put = proto.put, keys = [];
+      proto.put = function (v, k) { keys.push(k); return put.call(this, v, k); };
+      try { await fn(); } finally { proto.put = put; }
+      return keys;
+    }
+    it('keeps each asset as its own Blob, writes it once, and restores it', () => withStore(async (ST) => {
+      const { doc } = freshDoc({ name: 'Assets kept apart' });
+      doc.assets.photo = PNG1;
+      expect(await puts(async () => expect(await ST.autosave()).toBe(true))).toEqual(['asset:photo', 'autosave']);
+      const rec = await ST.load('autosave');
+      expect(rec.json.includes('data:image')).toBe(false);
+      expect(await ST.load('asset:photo') instanceof W.Blob).toBe(true);
+      expect(await puts(async () => expect(await ST.autosave()).toBe(true))).toEqual(['autosave']);
+      const back = await ST.restore();
+      expect(back.doc.name).toBe('Assets kept apart');
+      expect(back.doc.assets.photo).toBe(PNG1);
+      delete doc.assets.photo;
+      expect(await ST.autosave()).toBe(true);
+      expect(await ST.load('asset:photo')).toBe(undefined);
+    }));
+    it('a write aborted at commit (a full disk) settles as failed instead of hanging', () => withStore(async (ST) => {
+      freshDoc({ name: 'Aborted' });
+      const proto = W.IDBObjectStore.prototype, put = proto.put;
+      // QuotaExceededError aborts the transaction after its requests succeeded, with no error event
+      proto.put = function (v, k) { const r = put.call(this, v, k), tr = this.transaction; if (k === 'autosave') r.addEventListener('success', () => tr.abort()); return r; };
+      let ok;
+      try { ok = await Promise.race([ST.autosave(), new Promise((res) => setTimeout(() => res('hung'), 3000))]); } finally { proto.put = put; }
+      expect(ok).toBe(false);
+      expect((await ST.load('autosave')).json.includes('Aborted')).toBe(false);
+    }));
+  });
+
   describe('Slop Hub', () => {
     it('opens a .slpress from Slop Drive with ?drive= and offers Send to', async () => {
       const blob = await PR.io.projectBlob(PR.templates.make('card'));

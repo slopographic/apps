@@ -151,9 +151,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .top { padding: 8px 16px; flex-wrap: wrap; row-gap: 6px; overflow: visible; }
   .top .tb-flex { display: none; }
   .tb-group { border-left: 0; padding: 0 6px 0 0; }
+  .tb-group.tb-tools { flex-wrap: wrap; row-gap: 6px; max-width: 100%; }
   .doc-title { flex: 1 1 150px; min-width: 0; }
   .doc-title input { width: 100%; }
   .sel select { max-width: 150px; }
   .status { display: none; }
   .row { grid-template-columns: 92px minmax(0, 1fr); }
 }
+/* Insert table: the rows × columns grid (ui/tables.js) */
+.sl-tgrid-cell { width: 22px; height: 22px; padding: 0; border: 1px solid var(--line2); border-radius: 3px; background: var(--panel2); cursor: pointer; }
+.sl-tgrid-cell.on { background: var(--acc); border-color: var(--acc); }
+.sl-tgrid-size { margin: 0 0 10px; color: var(--dim); }

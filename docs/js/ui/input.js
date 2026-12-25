@@ -16,9 +16,11 @@
   };
   const NAV = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down', Home: 'home', End: 'end' };
 
+  let plainNext = false;   // Ctrl+Shift+V (⌘⇧V): the paste that follows is plain text
   function onKey(e) {
     if (e.isComposing || e.keyCode === 229) return;
     const key = e.key;
+    plainNext = (e.ctrlKey || e.metaKey) && e.shiftKey && String(key).toLowerCase() === 'v';
     if (NAV[key]) {
       e.preventDefault();
       const dir = NAV[key], mod = e.ctrlKey || e.metaKey;
@@ -59,19 +61,29 @@
     else { const text = t || e.data || ''; if (text) A().type(text.replace(/\r\n?/g, '\n')); }
   });
   input.addEventListener('compositionend', () => { const t = input.value; input.value = ''; if (t) A().type(t); });
+  // the clipboard carries the selection as text/plain and as text/html (headings, lists and marks: ui/clip-html.js)
+  const clipHtml = () => (S.clipHtml && !E().O.collapsed(S.sel) ? S.clipHtml.write(S.doc.blocks, S.sel, S.doc.lists) : '');
+  function putClip(e, text, html) {
+    if (!e.clipboardData || !text) return;
+    e.clipboardData.setData('text/plain', text);
+    if (html) e.clipboardData.setData('text/html', html);
+  }
   input.addEventListener('paste', (e) => { // intake-ok: text pasted into the document (the hidden input)
     e.preventDefault();
-    if (A().pasteBuffer && A().pasteBuffer(e.clipboardData)) return; // the shared buffer, unless the clipboard holds newer text
-    A().paste((e.clipboardData && e.clipboardData.getData('text/plain')) || '');
+    const plain = plainNext, clip = e.clipboardData;
+    plainNext = false;
+    if (!plain && A().pasteBuffer && A().pasteBuffer(clip)) return; // the shared buffer, unless the clipboard holds newer text
+    const html = !plain && clip ? clip.getData('text/html') : '';
+    if (html && S.clipHtml && S.clipHtml.insert(S.clipHtml.read(html))) return;
+    A().paste((clip && clip.getData('text/plain')) || '');
   });
   input.addEventListener('copy', (e) => {
-    const t = A().copyText();
-    if (e.clipboardData && t) e.clipboardData.setData('text/plain', t);
+    putClip(e, A().copyText(), clipHtml());
     e.preventDefault();
   });
   input.addEventListener('cut', (e) => {
-    const t = A().cut();
-    if (e.clipboardData && t) e.clipboardData.setData('text/plain', t);
+    const html = clipHtml();   // before the cut takes the selection away
+    putClip(e, A().cut(), html);
     e.preventDefault();
   });
 

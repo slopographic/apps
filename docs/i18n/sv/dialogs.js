@@ -63,6 +63,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'docs.ol.last': 'Avsnittet är redan sist på sin nivå',
   'docs.ol.lowest': 'Rubrik 3 är den lägsta nivån i dispositionen',
   'docs.ol.top': 'Rubrik 1 är redan den högsta nivån',
+  'docs.ol.new_section': 'Nytt avsnitt',
   'docs.ol.rename_title': 'Byt namn på avsnitt',
   'docs.ol.rename_label': 'Rubrik',
   'docs.ol.delete': 'Ta bort avsnitt',

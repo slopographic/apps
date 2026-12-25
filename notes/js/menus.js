@@ -1,6 +1,8 @@
 /* Right-click and keyboard menus for notebooks, folders, notes and the note source, and the Export menu. Items call the
  * actions. F2 on a notebook, folder or note renames it (renameFocused). */
 import * as A from './actions.js';
+import * as B from './bulk.js';
+import { targets } from './pick.js';
 import { S, byId, curNote } from './state.js';
 import { blockItems } from './blocks.js';
 import { t } from './dom.js';
@@ -54,10 +56,12 @@ export function menuFor(kind, id) {
   if (kind === 'note') {
     const n = byId(S.notes, id);
     if (!n) return null;
+    const list = targets(id);
+    if (list.length > 1) return bulkItems(list);
     const here = S.folders.filter((f) => f.notebook === n.notebook);
-    const toFolders = [{ label: t('notes.menu.top'), disabled: !n.folder, act: () => A.moveToFolder(n, null) }]
-      .concat(here.map((f) => ({ label: f.title || t('notes.app.untitled_folder'), disabled: n.folder === f.id, act: () => A.moveToFolder(n, f.id) })));
-    const toBooks = S.notebooks.filter((b) => b.id !== n.notebook).map((b) => ({ label: b.title || t('notes.app.untitled_book'), act: () => A.moveToNotebook(n, b.id) }));
+    const toFolders = [{ label: t('notes.menu.top'), disabled: !n.folder, act: () => B.moveNotes([n], { notebook: n.notebook, folder: null }) }]
+      .concat(here.map((f) => ({ label: f.title || t('notes.app.untitled_folder'), disabled: n.folder === f.id, act: () => B.moveNotes([n], { notebook: n.notebook, folder: f.id }) })));
+    const toBooks = S.notebooks.filter((b) => b.id !== n.notebook).map((b) => ({ label: b.title || t('notes.app.untitled_book'), act: () => B.moveNotes([n], { notebook: b.id, folder: null }) }));
     return [
       { label: t('notes.menu.open_note'), act: () => A.selectNote(id) },
       { label: n.pinned ? t('notes.menu.unpin') : t('notes.menu.pin_top'), key: key('notes.pin'), act: () => A.togglePin(n) },
@@ -71,6 +75,26 @@ export function menuFor(kind, id) {
     ];
   }
   return null;
+}
+
+/** The menu for several picked notes: move them (to a folder of the open notebook, or to a notebook), pin, export
+ * as a zip, or move them to the Trash. */
+function bulkItems(list) {
+  const nb = S.notebookId, here = nb ? S.folders.filter((f) => f.notebook === nb) : [];
+  const toFolders = nb ? [{ label: t('notes.menu.top'), act: () => B.moveNotes(list, { notebook: nb, folder: null }) }]
+    .concat(here.map((f) => ({ label: f.title || t('notes.app.untitled_folder'), act: () => B.moveNotes(list, { notebook: nb, folder: f.id }) }))) : [];
+  const toBooks = S.notebooks.map((b) => ({ label: b.title || t('notes.app.untitled_book'), act: () => B.moveNotes(list, { notebook: b.id, folder: null }) }));
+  const pinned = list.every((n) => n.pinned);
+  return [
+    { label: t('notes.bulk.picked', { n: list.length }), disabled: true },
+    '-',
+    ...(toFolders.length ? [{ label: t('notes.menu.to_folder'), sub: toFolders }] : []),
+    ...(toBooks.length ? [{ label: t('notes.menu.to_book'), sub: toBooks }] : []),
+    { label: pinned ? t('notes.bulk.unpin') : t('notes.bulk.pin'), act: () => B.pinNotes(list) },
+    { label: t('notes.bulk.export'), act: () => B.exportNotes(list) },
+    '-',
+    { label: t('notes.bulk.trash', { n: list.length }), act: () => B.trashNotes(list) },
+  ];
 }
 
 /** The Export button's menu, for the current note. */

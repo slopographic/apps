@@ -62,6 +62,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'docs.ol.last': 'Ta sekcja jest już ostatnia na swoim poziomie',
   'docs.ol.lowest': 'Nagłówek 3 to najniższy poziom w strukturze',
   'docs.ol.top': 'Nagłówek 1 jest już najwyższym poziomem',
+  'docs.ol.new_section': 'Nowa sekcja',
   'docs.ol.rename_title': 'Zmień nazwę sekcji',
   'docs.ol.rename_label': 'Nagłówek',
   'docs.ol.delete': 'Usuń sekcję',

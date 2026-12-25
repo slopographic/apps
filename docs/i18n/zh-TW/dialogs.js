@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'docs.ol.last': '此章節已是同層級中的最後一個',
   'docs.ol.lowest': '標題 3 是大綱中的最低層級',
   'docs.ol.top': '標題 1 已是最高層級',
+  'docs.ol.new_section': '新增章節',
   'docs.ol.rename_title': '重新命名章節',
   'docs.ol.rename_label': '標題',
   'docs.ol.delete': '刪除章節',

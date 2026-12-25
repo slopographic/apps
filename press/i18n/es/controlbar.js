@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'press.ctl.fit.center_tip': 'Centrar el contenido',
   'press.ctl.fit.stretch': 'Estirar',
   'press.ctl.fit.stretch_tip': 'Ajustar el contenido al marco',
+  'press.ctl.group': 'Agrupar',
   'press.ctl.wrap': 'Ajuste',
   'press.ctl.wrap.none_tip': 'Sin ajuste de texto',
   'press.ctl.wrap.box_tip': 'Ajustar alrededor del cuadro delimitador',

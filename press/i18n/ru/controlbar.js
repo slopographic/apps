@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'press.ctl.fit.center_tip': 'Поместить содержимое по центру',
   'press.ctl.fit.stretch': 'Растянуть',
   'press.ctl.fit.stretch_tip': 'Вписать содержимое во фрейм',
+  'press.ctl.group': 'Сгруппировать',
   'press.ctl.wrap': 'Обтекание',
   'press.ctl.wrap.none_tip': 'Без обтекания текстом',
   'press.ctl.wrap.box_tip': 'Обтекание по рамке',

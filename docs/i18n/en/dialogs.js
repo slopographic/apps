@@ -63,6 +63,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'docs.ol.last': 'This section is already last at its level',
   'docs.ol.lowest': 'Heading 3 is the lowest level in the outline',
   'docs.ol.top': 'Heading 1 is already the top level',
+  'docs.ol.new_section': 'New section',
   'docs.ol.rename_title': 'Rename section',
   'docs.ol.rename_label': 'Heading',
   'docs.ol.delete': 'Delete section',

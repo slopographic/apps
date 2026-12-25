@@ -57,6 +57,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'docs.ol.last': 'Dieser Abschnitt steht auf seiner Ebene schon an letzter Stelle',
   'docs.ol.lowest': 'Überschrift 3 ist die unterste Ebene der Gliederung',
   'docs.ol.top': 'Überschrift 1 ist bereits die oberste Ebene',
+  'docs.ol.new_section': 'Neuer Abschnitt',
   'docs.ol.rename_title': 'Abschnitt umbenennen',
   'docs.ol.rename_label': 'Überschrift',
   'docs.ol.delete': 'Abschnitt löschen',

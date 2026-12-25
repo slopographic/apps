@@ -56,6 +56,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'press.ctl.fit.center_tip': 'Center content',
   'press.ctl.fit.stretch': 'Stretch',
   'press.ctl.fit.stretch_tip': 'Fit content to frame',
+  'press.ctl.group': 'Group',
   'press.ctl.wrap': 'Wrap',
   'press.ctl.wrap.none_tip': 'No text wrap',
   'press.ctl.wrap.box_tip': 'Wrap around bounding box',

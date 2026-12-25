@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'press.ctl.fit.center_tip': 'Inhoud centreren',
   'press.ctl.fit.stretch': 'Uitrekken',
   'press.ctl.fit.stretch_tip': 'Inhoud passend maken in kader',
+  'press.ctl.group': 'Groeperen',
   'press.ctl.wrap': 'Omloop',
   'press.ctl.wrap.none_tip': 'Geen tekstomloop',
   'press.ctl.wrap.box_tip': 'Omloop om het kader',

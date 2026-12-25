@@ -15,6 +15,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'press.menu.composer': 'Компонувальник',
   'press.menu.arrange': 'Упорядкувати',
   'press.menu.fitting': 'Вписування',
+  'press.menu.align': 'Вирівняти',
+  'press.menu.distribute': 'Розподілити',
   'press.menu.text_wrap': 'Обтікання тексту',
   'press.menu.theme': 'Тема',
   'press.menu.hub_unavailable': 'Slop Hub недоступний',

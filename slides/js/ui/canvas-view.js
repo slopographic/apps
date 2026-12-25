@@ -38,7 +38,7 @@
   function hideMap() {
     var id = SS.textEdit && SS.textEdit.editing;
     if (!id) return null;
-    var h = {}; h[id] = true; return h;
+    var h = {}; h[id] = SS.textEdit.cell || true; return h;   // a table hides only the cell being edited
   }
   /** Paints now (use St.redraw for the coalesced version). Waits for the fonts: text layout needs them. */
   St.paint = function () {
