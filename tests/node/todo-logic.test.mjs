@@ -87,6 +87,19 @@ test('the Today view has overdue and today tasks, sorted by due time then priori
   same(TK.forView(tasks, 'all', today, { showDone: true, text: 'mail' }).map((t) => t.id), ['d']);
 });
 
+test('a search finds a parent through a subtask that matches, but not through a hidden done one', () => {
+  const today = '2026-10-11';
+  const tasks = [
+    task({ id: 'p', title: 'Trip' }),
+    task({ id: 's', title: 'Passport', parentId: 'p' }),
+    task({ id: 'q', title: 'Errands' }),
+    task({ id: 'r', title: 'Buy stamps', notes: 'at the post office', parentId: 'q', done: true }),
+  ];
+  same(TK.forView(tasks, 'all', today, { text: 'passport' }).map((t) => t.id), ['p']);
+  same(TK.forView(tasks, 'all', today, { text: 'post office' }).map((t) => t.id), []);
+  same(TK.forView(tasks, 'all', today, { text: 'post office', showDone: true }).map((t) => t.id), ['q']);
+});
+
 test('subtasks are counted under their parent', () => {
   const tasks = [task({ id: 'p' }), task({ id: 's1', parentId: 'p', done: true }), task({ id: 's2', parentId: 'p' })];
   same(TK.progress(tasks, 'p'), { done: 1, total: 2 });

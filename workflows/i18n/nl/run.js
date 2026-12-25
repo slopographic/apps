@@ -60,4 +60,6 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'workflows.cmd.ai_run_workflow': 'Werkstromen: de werkstroom uitvoeren',
   'workflows.cmd.ai_save_workflow': 'Werkstromen: in deze browser opslaan',
   'workflows.cmd.ai_export_workflow': 'Werkstromen: exporteren als .slopflow-bestand',
+  'workflows.run.saving_drive': '{i} van {n} opslaan in Slop Drive…',
+  'workflows.run.drive_failed': '{saved} van {n} bestanden opgeslagen in Slop Drive, daarna gestopt: {why}',
 });

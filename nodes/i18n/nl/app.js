@@ -110,4 +110,12 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'nodes.err.already': 'Al verbonden',
   'nodes.err.loop': 'Die verbinding zou een lus maken',
   'nodes.err.no_wire': 'Die verbinding bestaat niet',
+  'nodes.st.copied_n': '{n} knooppunten gekopieerd. Klik met de rechtermuisknop op het canvas om te plakken.',
+  'nodes.st.duplicated_n': '{n} knooppunten gedupliceerd.',
+  'nodes.st.deleted_n': '{n} knooppunten verwijderd.',
+  'nodes.st.selected_n': '{n} knooppunten geselecteerd.',
+  'nodes.st.selected_n#one': '{n} knooppunt geselecteerd.',
+  'nodes.dlg.delete_n': '{n} knooppunten verwijderen',
+  'nodes.dlg.delete_n_body': 'Deze knooppunten en hun verbindingen verwijderen? Ongedaan maken haalt ze terug.',
+  'nodes.dlg.keys_select': 'Shift+klik of Ctrl+klik voegt een knooppunt aan de selectie toe of haalt het eruit · Shift+slepen op het canvas selecteert de knooppunten in een kader · Ctrl+A alles selecteren. Slepen, kopiëren, dupliceren en verwijderen werken op alle geselecteerde knooppunten.',
 });

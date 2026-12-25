@@ -55,4 +55,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'sorter.drop.step2': 'Swipe: ↑ like, ↓ dislike, type to tag',
   'sorter.drop.step3': 'Download the keepers as a ZIP',
   'sorter.drop.sample': 'Try it with 8 sample photos',
+  'sorter.app.saving_drive': 'Saving {i} of {n} to Slop Drive…',
+  'sorter.app.drive_failed': 'Saved {saved} of {n} liked photos to Slop Drive, in {folder}, then it stopped: {why}',
+  'sorter.app.zip_failed': 'Could not make the ZIP: {why}',
 });

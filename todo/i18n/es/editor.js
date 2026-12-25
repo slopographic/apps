@@ -41,4 +41,5 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'todo.ed.del_final': 'Esto no se puede deshacer.',
   'todo.ed.edit_task': 'Editar tarea',
   'todo.ed.new_task': 'Nueva tarea',
+  'todo.ed.del_undo': 'Deshacer en el mensaje que aparece después la devuelve.',
 });

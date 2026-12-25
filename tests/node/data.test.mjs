@@ -196,3 +196,12 @@ test('errorText gives one readable line', () => {
   assert.equal(schema.DEFAULT_CHART.length, 8);   // with 2000 Accounts Payable
   assert.equal(schema.ACCT.AP, '2000');
 });
+
+test('an event keeps the days taken out of its repeat (exdates), and too many of them are refused', () => {
+  const ev = { id: 'e1', title: 'Standup', allDay: false, start: 1767600000000, end: 1767600900000, tz: 'Europe/Paris', freq: 'daily', exdates: ['2026-01-06', '2026-01-07'] };
+  const r = schema.prepare('events', ev);
+  assert.equal(r.ok, true, JSON.stringify(r.errors));
+  assert.deepEqual(plain(r.value.exdates), ['2026-01-06', '2026-01-07']);
+  assert.equal(schema.prepare('events', { ...ev, exdates: Array.from({ length: 1001 }, (_, i) => `d${i}`) }).ok, false);
+  assert.equal(schema.prepare('events', { ...ev, exdates: undefined }).ok, true);
+});

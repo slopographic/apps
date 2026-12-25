@@ -102,4 +102,12 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'nodes.err.already': 'すでに接続されています',
   'nodes.err.loop': 'その接続線はループを作ってしまいます',
   'nodes.err.no_wire': 'そのような接続線はありません',
+  'nodes.st.copied_n': '{n} 個のノードをコピーしました。キャンバスを右クリックして貼り付けます。',
+  'nodes.st.duplicated_n': '{n} 個のノードを複製しました。',
+  'nodes.st.deleted_n': '{n} 個のノードを削除しました。',
+  'nodes.st.selected_n': '{n} 個のノードを選択中。',
+  'nodes.st.selected_n#one': '{n} 個のノードを選択中。',
+  'nodes.dlg.delete_n': '{n} 個のノードを削除',
+  'nodes.dlg.delete_n_body': 'これらのノードと接続線を削除しますか？元に戻すと復元されます。',
+  'nodes.dlg.keys_select': 'Shift+クリックまたは Ctrl+クリックでノードを選択に追加・解除 · キャンバス上で Shift+ドラッグすると枠内のノードを選択 · Ctrl+A ですべて選択。ドラッグ、コピー、複製、削除は選択したすべてのノードに適用されます。',
 });

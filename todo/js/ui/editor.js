@@ -83,10 +83,9 @@
     };
     const remove = async () => {
       const kidCount = kids.length;
-      const yes = await UI.confirm(t('todo.ed.del_q'), kidCount ? t('todo.ed.del_kids', { n: kidCount }) : t('todo.ed.del_final'), t('ui.delete'), { danger: true });
+      const yes = await UI.confirm(t('todo.ed.del_q'), `${kidCount ? t('todo.ed.del_kids', { n: kidCount }) + ' ' : ''}${t('todo.ed.del_undo')}`, t('ui.delete'), { danger: true });
       if (!yes) return false;
-      const r = await TS.remove(task.id);
-      if (!r.ok) { UI.toast(r.message); return false; }
+      if (!(await NS.actions.remove([task]))) return false;   // one undo step, with Undo in the toast (actions.js)
       if (opts.onDone) opts.onDone(null);
       return true;
     };

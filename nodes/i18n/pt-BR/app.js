@@ -105,4 +105,12 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'nodes.err.already': 'Já conectado',
   'nodes.err.loop': 'Esse fio criaria um loop',
   'nodes.err.no_wire': 'Fio inexistente',
+  'nodes.st.copied_n': '{n} nós copiados. Clique com o botão direito na tela para colar.',
+  'nodes.st.duplicated_n': '{n} nós duplicados.',
+  'nodes.st.deleted_n': '{n} nós excluídos.',
+  'nodes.st.selected_n': '{n} nós selecionados.',
+  'nodes.st.selected_n#one': '{n} nó selecionado.',
+  'nodes.dlg.delete_n': 'Excluir {n} nós',
+  'nodes.dlg.delete_n_body': 'Remover estes nós e seus fios? Desfazer os traz de volta.',
+  'nodes.dlg.keys_select': 'Shift+clique ou Ctrl+clique adiciona um nó à seleção ou o tira dela · Shift+arrastar na tela seleciona os nós dentro de uma caixa · Ctrl+A seleciona tudo. Arrastar, copiar, duplicar e excluir valem para todos os nós selecionados.',
 });

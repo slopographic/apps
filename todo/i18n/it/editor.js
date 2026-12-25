@@ -41,4 +41,5 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'todo.ed.del_final': 'Non si può annullare.',
   'todo.ed.edit_task': 'Modifica attività',
   'todo.ed.new_task': 'Nuova attività',
+  'todo.ed.del_undo': 'Annulla nel messaggio che segue la riporta indietro.',
 });

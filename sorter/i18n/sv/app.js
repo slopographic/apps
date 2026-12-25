@@ -55,4 +55,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'sorter.drop.step2': 'Svep: ↑ gilla, ↓ ogilla, skriv för att tagga',
   'sorter.drop.step3': 'Ladda ned favoriterna som en ZIP',
   'sorter.drop.sample': 'Prova med 8 exempelfoton',
+  'sorter.app.saving_drive': 'Sparar {i} av {n} i Slop Drive…',
+  'sorter.app.drive_failed': 'Sparade {saved} av {n} gillade foton i Slop Drive, i {folder}, sedan stannade det: {why}',
+  'sorter.app.zip_failed': 'Kunde inte skapa ZIP-filen: {why}',
 });

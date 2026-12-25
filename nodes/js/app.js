@@ -8,7 +8,7 @@
   const $ = (id) => document.getElementById(id);
   const KEY = 'slopnodes.graph', TYPES = ['value', 'formula', 'output', 'note'];
   const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k), kindName = (type) => t(`nodes.kind.${type}`);
-  const S = { g: null, res: new Map(), cycles: new Set(), undo: [], redo: [], sel: { kind: null, id: null }, typing: false,
+  const S = { g: null, res: new Map(), cycles: new Set(), undo: [], redo: [], sel: { kind: null, id: null, ids: [] }, typing: false,
     moveSnap: null, timer: 0, clip: null, last: { x: 80, y: 80 }, project: { driveId: null, name: '' } };
 
   const status = (msg) => { $('sn-status').textContent = msg; };
@@ -39,17 +39,17 @@
   const snapshot = () => JSON.stringify(M.save(S.g));
   function pushUndo(snap) { S.undo.push(snap); if (S.undo.length > 100) S.undo.shift(); S.redo = []; }
   function beginTyping() { if (!S.typing) { pushUndo(snapshot()); S.typing = true; } }
-  function restore(snap) { S.g = M.load(JSON.parse(snap)); S.sel = { kind: null, id: null }; V.select(null, null); changed(true); }
+  function restore(snap) { S.g = M.load(JSON.parse(snap)); V.select(null, null); changed(true); }
   function undo() { if (!S.undo.length) return status(t('ui.undo.nothing')); S.redo.push(snapshot()); restore(S.undo.pop()); status(t('nodes.st.undone')); }
   function redo() { if (!S.redo.length) return status(t('nodes.st.nothing_redo')); const next = S.redo.pop(); S.undo.push(snapshot()); restore(next); status(t('nodes.st.redone')); }
 
   // ---- the canvas handlers ----
   const H = {
-    move(id, x, y, done) {
-      const n = node(id);
-      if (!n) return;
-      n.x = x; n.y = y;
-      if (!done) { if (!S.moveSnap) S.moveSnap = snapshot(); return; }
+    // a drag of one node or of every selected node: one undo step, taken before the first move
+    move(moves, done) {
+      if (!done && !S.moveSnap) S.moveSnap = snapshot();
+      for (const m of moves) { const n = node(m.id); if (n) { n.x = m.x; n.y = m.y; } }
+      if (!done) return;
       if (S.moveSnap) { pushUndo(S.moveSnap); S.moveSnap = null; }
       V.drawWires(S.g);
       persist();
@@ -77,7 +77,7 @@
     },
     linksInto: (id) => S.g.links.filter((l) => l.to === id),
     nodeOf: (id) => node(id),
-    select(kind, id) { S.sel = { kind, id }; },
+    select(kind, id, ids) { S.sel = { kind, id, ids: ids || [] }; },
     changed() { persist(); },
     context(x, y, kind, id) { SlopUI.menu(menuFor(x, y, kind, id), x, y); },
     menuFor: (x, y, kind, id) => menuFor(x, y, kind, id),
@@ -91,8 +91,8 @@
   function addAt(type, pt) {
     pushUndo(snapshot());
     const id = M.addNode(S.g, type, pt);
-    S.sel = { kind: 'node', id };
     changed(true);
+    V.select('node', id);
     const box = document.querySelector('.sn-node[data-id="' + id + '"] .sn-name');
     if (box) box.focus();
     status(t(`nodes.st.added_${type}`));
@@ -102,47 +102,9 @@
     const st = $('sn-stage'), z = V.zoomNow();
     return addAt(type, { x: Math.round((st.scrollLeft + 80) / z), y: Math.round((st.scrollTop + 80) / z) });
   }
-  function duplicate(id) {
-    const n = node(id);
-    if (!n) return;
-    pushUndo(snapshot());
-    const nid = M.addNode(S.g, n.type, { x: n.x + 36, y: n.y + 36 });
-    const copy = node(nid);
-    copy.expr = n.expr;
-    if (n.type !== 'note') { copy.name = M.uniqueName(S.g, n.type); }
-    S.sel = { kind: 'node', id: nid };
-    changed(true); status(t('nodes.st.duplicated', { name: n.name }));
-  }
-  function copySel() {
-    const n = S.sel.kind === 'node' ? node(S.sel.id) : null;
-    if (!n) return status(t('nodes.st.select_copy'));
-    S.clip = { type: n.type, expr: n.expr };
-    status(t('nodes.st.copied', { name: n.name || kindName(n.type) }));
-  }
-  function pasteAt(pt) {
-    if (!S.clip) return status(t('nodes.st.nothing_copied'));
-    pushUndo(snapshot());
-    const id = M.addNode(S.g, S.clip.type, pt || { x: S.last.x + 30, y: S.last.y + 30 });
-    node(id).expr = S.clip.expr;
-    S.sel = { kind: 'node', id };
-    changed(true); status(t('nodes.st.pasted'));
-  }
-  async function deleteNode(id) {
-    const n = node(id);
-    if (!n) return;
-    const usedBy = S.g.links.filter((l) => l.from === id).length;
-    const ok = await SlopUI.confirm(n.name ? t('nodes.dlg.delete', { name: n.name }) : t('nodes.dlg.delete_this'), usedBy ? t('nodes.dlg.delete_wires', { n: usedBy }) : t('nodes.dlg.delete_body'), t('ui.delete'), { danger: true });
-    if (!ok) return;
-    pushUndo(snapshot());
-    M.removeNode(S.g, id);
-    S.sel = { kind: null, id: null };
-    changed(true); status(t('nodes.st.deleted'));
-  }
-  function deleteSel() {
-    if (S.sel.kind === 'link') { pushUndo(snapshot()); M.disconnect(S.g, S.sel.id); S.sel = { kind: null, id: null }; changed(true); return status(t('nodes.st.wire_removed')); }
-    if (S.sel.kind === 'node') return deleteNode(S.sel.id);
-    status(t('nodes.st.select_first'));
-  }
+  // copy, paste, duplicate and delete, for the one node or every selected node (group.js)
+  const GR = window.SlopNodesGroup({ S, M, V, node, pushUndo, snapshot, changed, status, t, kindName });
+  const { copySel, pasteAt, deleteSel } = GR;
 
   /** The context menu's items (SlopUI.menu) for the canvas at a point, a wire or a node. */
   function menuFor(x, y, kind, id) {
@@ -152,21 +114,21 @@
       if (S.clip) items.push('-', { label: t('nodes.menu.paste'), act: () => pasteAt(S.last) });
       return items;
     }
-    if (kind === 'link') return [{ label: t('nodes.menu.delete_wire'), act: () => { S.sel = { kind: 'link', id }; deleteSel(); } }];
+    if (kind === 'link') return [{ label: t('nodes.menu.delete_wire'), act: () => { V.select('link', id); deleteSel(); } }];
     const n = node(id);
     if (!n) return null;
     const items = [
       { label: t('ui.rename_dots'), act: () => { const b = document.querySelector('.sn-node[data-id="' + id + '"] .sn-name'); if (b) b.focus(); } },
       { label: t('nodes.menu.change_type'), sub: TYPES.map((k) => ({ label: kindName(k), disabled: k === n.type, act: () => { pushUndo(snapshot()); M.setType(S.g, id, k); changed(true); status(t(`nodes.st.now_${k}`)); } })) },
-      { label: t('ui.duplicate'), key: 'Ctrl+D', act: () => duplicate(id) },
-      { label: t('ui.copy'), key: 'Ctrl+C', act: () => { S.sel = { kind: 'node', id }; copySel(); } },
+      { label: t('ui.duplicate'), key: 'Ctrl+D', act: () => GR.duplicate(GR.around(id)) },
+      { label: t('ui.copy'), key: 'Ctrl+C', act: () => copySel(GR.around(id)) },
     ];
     // wires without a pointer: this node's output into another node, or one of its inputs taken off
     const others = n.type === 'note' ? [] : S.g.nodes.filter((o) => o.id !== id && o.type !== 'note'), into = S.g.links.filter((l) => l.to === id);
     if (others.length) items.push('-', { label: t('nodes.menu.connect_to'), sub: others.map((o) => ({ label: o.name, act: () => H.connect(id, o.id) })) });
     if (into.length) items.push({ label: t('nodes.menu.disconnect_in'), sub: into.map((l) => ({ label: (node(l.from) || { name: '?' }).name, act: () => H.detach(l.id, null) })) });
     if (S.g.links.some((l) => l.from === id || l.to === id)) items.push({ label: t('nodes.menu.disconnect'), act: () => { pushUndo(snapshot()); S.g.links = S.g.links.filter((l) => l.from !== id && l.to !== id); changed(true); status(t('nodes.st.wires_removed')); } });
-    items.push('-', { label: t('ui.delete'), key: 'Del', act: () => deleteNode(id) });
+    items.push('-', { label: t('ui.delete'), key: 'Del', act: () => GR.deleteNodes(GR.around(id)) });
     return items;
   }
 
@@ -241,12 +203,13 @@
   // ---- keys ----
   function onKey(e) {
     const inField = e.target.closest && e.target.closest('input, textarea');
-    if (e.key === 'Escape') { if (!inField) V.select(null, null); S.sel = { kind: null, id: null }; return; }
+    if (e.key === 'Escape') { V.select(null, null); return; }
     const mod = e.ctrlKey || e.metaKey;
     if (mod && (e.key === 'z' || e.key === 'Z') && !e.shiftKey) { if (!inField) { e.preventDefault(); undo(); } return; }
     if (mod && ((e.key === 'z' || e.key === 'Z') && e.shiftKey || e.key === 'y')) { if (!inField) { e.preventDefault(); redo(); } return; }
     if (inField) return;
-    if (mod && (e.key === 'd' || e.key === 'D')) { e.preventDefault(); if (S.sel.kind === 'node') duplicate(S.sel.id); return; }
+    if (mod && (e.key === 'd' || e.key === 'D')) { e.preventDefault(); GR.duplicate(); return; }
+    if (mod && (e.key === 'a' || e.key === 'A')) { e.preventDefault(); GR.selectAll(); return; }
     if (mod && (e.key === 'c' || e.key === 'C')) { e.preventDefault(); copySel(); return; }
     if (mod && (e.key === 'v' || e.key === 'V')) { e.preventDefault(); pasteAt(); return; }
     if (mod && (e.key === 's' || e.key === 'S')) { e.preventDefault(); saveProject(false); return; }
@@ -276,11 +239,11 @@
     if (window.SlopMenuBar) SlopMenuBar.mount({ app: 'Slopnodes', tools: ['#sn-add-value', '#sn-add-formula', '#sn-add-output', '#sn-add-note', '#sn-save'], menus: {
       File: () => [{ label: t('nodes.menu.new'), act: newGraph }, { label: t('nodes.menu.open'), act: openProject }, '-', { label: t('nodes.menu.save'), act: () => saveProject(false), keys: 'Ctrl+S' }, { label: t('nodes.menu.save_copy'), act: () => saveProject(true) }, '-', { label: t('nodes.menu.example'), act: example }],
       Edit: () => [{ label: t('ui.undo'), act: undo, keys: 'Ctrl+Z', disabled: () => !S.undo.length }, { label: t('ui.redo'), act: redo, keys: 'Ctrl+Y', disabled: () => !S.redo.length }, '-',
-        { label: t('nodes.menu.copy'), act: copySel, keys: 'Ctrl+C' }, { label: t('nodes.menu.paste'), act: () => pasteAt(), keys: 'Ctrl+V', disabled: () => !S.clip }, { label: t('nodes.menu.duplicate'), act: () => S.sel.kind === 'node' && duplicate(S.sel.id), keys: 'Ctrl+D' }, '-',
-        { label: t('nodes.menu.delete_sel'), act: deleteSel, keys: 'Del' }],
+        { label: t('nodes.menu.copy'), act: () => copySel(), keys: 'Ctrl+C' }, { label: t('nodes.menu.paste'), act: () => pasteAt(), keys: 'Ctrl+V', disabled: () => !S.clip }, { label: t('nodes.menu.duplicate'), act: () => GR.duplicate(), keys: 'Ctrl+D' }, '-',
+        { label: t('ui.select_all'), act: () => GR.selectAll(), keys: 'Ctrl+A' }, { label: t('nodes.menu.delete_sel'), act: deleteSel, keys: 'Del' }],
       Insert: () => TYPES.map((type) => ({ label: kindName(type), act: () => addCenter(type) })),
       View: () => [{ label: t('ui.zoom_in'), act: () => V.zoom(V.zoomNow() * 1.2) }, { label: t('ui.zoom_out'), act: () => V.zoom(V.zoomNow() / 1.2) }, { label: t('nodes.menu.actual'), act: () => V.zoom(1) }],
-      Help: () => [{ label: t('nodes.menu.keys'), act: () => SlopUI.alert(t('nodes.menu.keys'), t('nodes.dlg.keys_body')) }],
+      Help: () => [{ label: t('nodes.menu.keys'), act: () => SlopUI.alert(t('nodes.menu.keys'), `${t('nodes.dlg.keys_body')} ${t('nodes.dlg.keys_select')}`) }],
     } });
     status(S.g.nodes.length ? t('nodes.st.hint') : t('nodes.st.empty'));
     // a language change: the boxes' type names, the counts and the hint again

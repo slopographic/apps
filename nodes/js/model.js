@@ -2,7 +2,8 @@
  * A graph is { nodes: [{ id, type, name, expr, x, y }], links: [{ id, from, to }] }.
  *   newGraph(), addNode(g, type, at) → id, removeNode(g, id), rename(g, id, name) → problem|null,
  *   setExpr(g, id, text), setType(g, id, type), connect(g, from, to) → problem|null, disconnect(g, linkId),
- *   reconnect(g, linkId, to) → problem|null, uniqueName(g, type), load(saved) → graph, save(g) → plain data.
+ *   reconnect(g, linkId, to) → problem|null, uniqueName(g, type), load(saved) → graph, save(g) → plain data,
+ *   copy(g, ids) → clip, paste(g, clip, dx, dy) → the new ids (a group of nodes copied with the wires into them).
  * Classic script with a CommonJS export for the tests. Needs window.SlopCalc.graph (or the same in node). */
 (function (root) {
   'use strict';
@@ -82,6 +83,41 @@
     g.links[g.links.length - 1].id = linkId; // the same wire, moved: it keeps its id
     return null;
   }
+  /** A free name close to a copied node's own: price → price2, value1 → value2; the type's name when none fits. */
+  function freeName(g, name, type) {
+    const base = G().cleanName(name).replace(/\d+$/, '');
+    const taken = new Set(g.nodes.map((n) => G().cleanName(n.name)));
+    for (let k = 2; base && k < 1000; k++) if (!taken.has(base + k) && !G().nameProblem(base + k, [])) return base + k;
+    return uniqueName(g, type);
+  }
+  /** The nodes with these ids as a clip: what they are, where they sit, and the wires into them. */
+  function copy(g, ids) {
+    const set = new Set(ids);
+    return { nodes: g.nodes.filter((n) => set.has(n.id)).map((n) => ({ id: n.id, type: n.type, name: n.name, expr: n.expr, x: n.x, y: n.y })),
+      links: g.links.filter((l) => set.has(l.to)).map((l) => ({ from: l.from, to: l.to })) };
+  }
+  /**
+   * Adds a clip's nodes moved by (dx, dy), each with a new id and a free name. A formula that names a node copied with it
+   * names the copy, and the wires between the copies are made again; a wire from a node outside the clip is kept while
+   * that node is still on the canvas, so a copied formula still gets its inputs. Returns the new ids, in the clip's order.
+   */
+  function paste(g, clip, dx, dy) {
+    const ids = new Map(), names = new Map();
+    for (const c of clip.nodes) {
+      const id = addNode(g, c.type, { x: Math.max(0, Math.round(c.x + dx)), y: Math.max(0, Math.round(c.y + dy)) });
+      ids.set(c.id, id);
+      const n = byId(g, id);
+      if (c.type === 'note') n.name = c.name || '';
+      else { n.name = freeName(g, c.name, c.type); names.set(G().cleanName(c.name), n.name); }
+    }
+    const rename = (expr) => String(expr).replace(/[A-Za-z_][A-Za-z0-9_]*/g, (w) => names.get(w.toLowerCase()) || w);
+    for (const c of clip.nodes) byId(g, ids.get(c.id)).expr = c.type === 'note' ? c.expr : rename(c.expr);
+    for (const l of clip.links) {
+      const from = ids.get(l.from) || (byId(g, l.from) ? l.from : null);
+      if (from) connect(g, from, ids.get(l.to));
+    }
+    return [...ids.values()];
+  }
   function load(saved) {
     const s = saved && Array.isArray(saved.nodes) ? saved : { nodes: [] };
     const nodes = s.nodes.map((n) => Object.assign({ type: 'formula', name: '', expr: '0', x: 40, y: 40 }, n));
@@ -94,7 +130,7 @@
       links: g.links.map((l) => ({ id: l.id, from: l.from, to: l.to })) };
   }
 
-  const M = { newGraph, addNode, removeNode, rename, setExpr, setType, connect, disconnect, reconnect, uniqueName, load, save, reaches };
+  const M = { newGraph, addNode, removeNode, rename, setExpr, setType, connect, disconnect, reconnect, uniqueName, load, save, reaches, copy, paste };
   if (typeof module !== 'undefined' && module.exports) module.exports = M;
   else root.SlopNodesModel = M;
 })(typeof window !== 'undefined' ? window : globalThis);

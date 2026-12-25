@@ -61,6 +61,23 @@
       expect(WFT.D.querySelector('.wf-side').textContent).toContain('Results (3)');
     }, { timeout: 40000 });
 
+    it('Save all to Slop Drive says how many were saved when the disk fills up, and a second click meanwhile saves nothing', async () => {
+      const H = WFT.W.SlopHub, put = H.put, names = [];
+      H.put = async (blob, o) => {
+        if (names.length === 1) { const e = new Error('The quota has been exceeded.'); e.name = 'QuotaExceededError'; throw e; }
+        names.push(o.name);
+        await new Promise((r) => setTimeout(r, 30));
+        return 'id' + names.length;
+      };
+      try {
+        const first = A().runner.saveAll();
+        expect(await A().runner.saveAll()).toBe(false);   // still saving
+        expect(await first).toBe(false);
+        expect(names).toEqual(['a-200x200.png']);
+        expect(WFT.D.querySelector('.sui-toast').textContent).toContain('Saved 1 of 3 files to Slop Drive, then it stopped: The quota has been exceeded.');
+      } finally { H.put = put; }
+    });
+
     it('says before running when a step cannot take what the step before makes, and Run stays off', async () => {
       A().addStep('images-to-pdf', {});
       A().addStep('upscale.image', {});

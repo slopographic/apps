@@ -71,7 +71,7 @@ add('export_photos', 'Export the sorted photos', [{ name: 'what', type: 'enum', 
   if (a.what === 'decisions_csv') return save(new Blob([M().csv(P().set.items)], { type: 'text/csv' }), 'photo-decisions.csv', a.to);
   const liked = M().filter(P().set.items, 'liked');
   if (!liked.length) throw new Error('No photo is liked yet');
-  if (a.what === 'liked_to_drive_folder') { await P().driveLiked(); return `Saved ${liked.length} liked photo(s) to a Slop Drive folder (Photo Sorter › Liked …).`; }
+  if (a.what === 'liked_to_drive_folder') { if (!(await P().driveLiked())) throw new Error(document.getElementById('soMsg').textContent || 'Not saved'); return `Saved ${liked.length} liked photo(s) to a Slop Drive folder (Photo Sorter › Liked …).`; }
   const seen = new Set(), entries = liked.map((x) => { let n = x.name, k = 2; while (seen.has(n.toLowerCase())) n = x.name.replace(/(\.[^.]*)?$/, (e) => ` (${k++})${e || ''}`); seen.add(n.toLowerCase()); return { path: n, data: x.file }; });
   return save(await writeZip(entries, { compress: false }), 'liked-photos.zip', a.to);
 }, { description: 'The liked photos as a ZIP, the decisions as CSV, or the liked photos into a Slop Drive folder.' });

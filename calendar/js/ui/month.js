@@ -34,7 +34,7 @@
     const node = el('div', { class: `mo-cell${day === today ? ' is-today' : ''}${day.slice(0, 7) !== month ? ' is-other' : ''}`, 'data-day': day, role: 'gridcell' },
       el('div', { class: 'mo-num' }, String(T.parseDay(day).d)),
       shown.map((it) => NS.chip(it, { ...ctx, drag: it.kind === 'event' ? (_it, e, n) => dragChip(e, n, it, ctx) : null }, 'mo-chip')),
-      more > 0 ? el('button', { type: 'button', class: 'mo-more', onclick: (e) => { e.stopPropagation(); ctx.dayView(day); } }, `${more} more`) : null);
+      more > 0 ? el('button', { type: 'button', class: 'mo-more', onclick: (e) => { e.stopPropagation(); ctx.dayView(day); } }, tr('calendar.views.more', { n: more })) : null);
     node.addEventListener('click', (e) => { if (e.target === node || e.target.classList.contains('mo-num')) pickDay(day, ctx); });
     return node;
   }

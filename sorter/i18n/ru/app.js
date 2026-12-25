@@ -67,4 +67,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'sorter.drop.step2': 'Листайте: ↑ понравилось, ↓ не понравилось, введите текст для метки',
   'sorter.drop.step3': 'Скачайте лучшие в ZIP',
   'sorter.drop.sample': 'Попробуйте на 8 примерах фото',
+  'sorter.app.saving_drive': 'Сохранение {i} из {n} в Slop Drive…',
+  'sorter.app.drive_failed': 'Сохранено {saved} из {n} отмеченных фото в Slop Drive, в {folder}, после чего процесс остановился: {why}',
+  'sorter.app.zip_failed': 'Не удалось создать ZIP: {why}',
 });

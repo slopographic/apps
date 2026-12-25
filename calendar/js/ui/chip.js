@@ -3,6 +3,7 @@
 // layout used by the time grid: overlapping items sit side by side.
 (function (g) {
   'use strict';
+  const tr = (k, v) => (g.SlopI18n ? g.SlopI18n.t(k, v) : k);
   const T = g.SlopTime, UI = g.SlopUI, el = UI.el;
   const NS = (g.SlopCal = g.SlopCal || {});
 
@@ -17,7 +18,7 @@
       class: `chip c-${it.color} ${isTask ? 'is-task' : 'is-event'} ${extra}`.trim(), role: 'button', tabindex: '0',
       'data-kind': it.kind, 'data-id': it.id, 'data-key': it.key, 'data-day': it.startDay,
       title: `${it.title}${it.allDay ? '' : ` · ${NS.model.timeLabel(it, ctx.zone, ctx.locale)}`}${it.zone && it.zone !== ctx.zone ? ` · ${NS.model.zoneNote(it)}` : ''}`,
-      'aria-label': `${it.title}${it.allDay ? ', all day' : `, ${NS.model.timeLabel(it, ctx.zone, ctx.locale)}`}`,
+      'aria-label': it.allDay ? tr('calendar.views.all_day_aria', { title: it.title }) : `${it.title}, ${NS.model.timeLabel(it, ctx.zone, ctx.locale)}`,
     },
       isTask ? el('input', { type: 'checkbox', class: 'chk', 'aria-label': g.SlopI18n ? g.SlopI18n.t('calendar.views.mark_done', { title: it.title }) : it.title, onclick: (e) => e.stopPropagation(),
         onchange: (e) => { e.stopPropagation(); ctx.complete(it); } }) : null,

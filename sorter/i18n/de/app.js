@@ -54,5 +54,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'sorter.drop.step1': 'Fotos oder einen ganzen Ordner ablegen',
   'sorter.drop.step2': 'Durchblättern: ↑ gefällt mir, ↓ gefällt mir nicht, Schlagwort eintippen',
   'sorter.drop.step3': 'Die behaltenen Fotos als ZIP herunterladen',
-  'sorter.drop.sample': 'Mit 8 Beispielfotos ausprobieren'
+  'sorter.drop.sample': 'Mit 8 Beispielfotos ausprobieren',
+  'sorter.app.saving_drive': 'Speichere {i} von {n} in Slop Drive…',
+  'sorter.app.drive_failed': '{saved} von {n} markierten Fotos in Slop Drive gespeichert, in {folder}; dann wurde abgebrochen: {why}',
+  'sorter.app.zip_failed': 'ZIP-Datei konnte nicht erstellt werden: {why}',
 });

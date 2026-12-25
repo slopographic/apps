@@ -32,6 +32,7 @@ body { margin: 0; overflow: hidden; background: var(--sl-background, #f6f6f4); c
 .sn-node[data-type="formula"] { --nc: var(--sn-formula); }
 .sn-node[data-type="output"] { --nc: var(--sn-output); }
 .sn-node.is-sel { outline: 2px solid var(--sl-accent, #2563eb); outline-offset: 2px; }
+.sn-marquee { position: absolute; z-index: 5; pointer-events: none; border: 1px dashed var(--sl-accent, #2563eb); background: color-mix(in srgb, var(--sl-accent, #2563eb) 12%, transparent); }
 .sn-node.is-drag { box-shadow: 0 10px 28px rgb(0 0 0 / .22); cursor: grabbing; }
 .sn-node.is-bad { border-color: var(--sn-err); }
 .sn-node.is-cycle { border-color: var(--sn-err); border-style: dashed; }

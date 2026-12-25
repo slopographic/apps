@@ -68,4 +68,6 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'workflows.cmd.ai_run_workflow': 'Сценарии: запустить сценарий',
   'workflows.cmd.ai_save_workflow': 'Сценарии: сохранить в этом браузере',
   'workflows.cmd.ai_export_workflow': 'Сценарии: экспорт в файл .slopflow',
+  'workflows.run.saving_drive': 'Сохранение {i} из {n} в Slop Drive…',
+  'workflows.run.drive_failed': 'Сохранено {saved} из {n} файлов в Slop Drive, после чего процесс остановился: {why}',
 });

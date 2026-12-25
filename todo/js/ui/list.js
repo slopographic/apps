@@ -1,6 +1,7 @@
 // The task list: one row per task, with its subtasks under it. A row has a checkbox (completes the task through the
 // shared store, so the Calendar changes too), the title (opens the editor), and a line of facts: due date and time,
-// list, repeat, tags, customer and subtask progress. Exposes window.SlopTodo.list.
+// list, repeat, tags, customer and subtask progress. In select mode a row also has a box that picks it (select.js), and
+// Ctrl/Cmd/Shift+click on a title picks the task instead of opening it. Exposes window.SlopTodo.list.
 (function (g) {
   'use strict';
   const T = g.SlopTime, TK = g.SlopTasks, RR = g.SlopRecur, UI = g.SlopUI, el = UI.el;
@@ -34,10 +35,17 @@
   /** One row. depth 1 is a subtask. */
   function row(t, all, ctx, depth) {
     const remind = t.remind !== undefined && t.due ? ' · ' + tr('todo.fact.reminder') : '';
-    return el('li', { class: `t-row${t.done ? ' is-done' : ''}${depth ? ' is-sub' : ''} p-${t.priority || 'none'}`, 'data-id': t.id, 'data-done': String(!!t.done), role: 'listitem' },
+    const sel = ctx.select;
+    const on = !!sel && sel.has(t.id);
+    return el('li', { class: `t-row${t.done ? ' is-done' : ''}${depth ? ' is-sub' : ''}${on ? ' is-picked' : ''} p-${t.priority || 'none'}`, 'data-id': t.id, 'data-done': String(!!t.done), role: 'listitem' },
+      sel && sel.on ? el('input', { type: 'checkbox', class: 't-pick', checked: on, 'aria-label': tr('todo.sel.aria', { title: t.title }),
+        onclick: (e) => sel.pick(t.id, e.target.checked, e.shiftKey) }) : null,
       el('input', { type: 'checkbox', class: 't-check', checked: !!t.done, 'aria-label': tr('todo.row.complete', { title: t.title }),
         onchange: () => ctx.toggle(t) }),
-      el('button', { type: 'button', class: 't-main', onclick: () => ctx.edit(t) },
+      el('button', { type: 'button', class: 't-main', onclick: (e) => {
+        if (sel && (e.ctrlKey || e.metaKey || (e.shiftKey && sel.on))) sel.pick(t.id, !sel.has(t.id), e.shiftKey);
+        else ctx.edit(t);
+      } },
         el('span', { class: 't-title' }, t.title),
         el('span', { class: 't-facts' }, facts(t, all, ctx).join(' · ') + remind)));
   }
@@ -56,7 +64,7 @@
   /** Draws the list into root. view is { list } or a view name. */
   function render(root, visible, all, ctx) {
     if (!visible.length) { root.replaceChildren(el('p', { class: 'empty' }, tr('todo.empty.' + (typeof ctx.view === 'string' ? ctx.view : 'list')))); return; }
-    root.replaceChildren(el('ul', { class: 't-list', role: 'list', 'aria-label': tr('todo.list.aria') }, rows(visible, all, ctx)));
+    root.replaceChildren(el('ul', { class: `t-list${ctx.select && ctx.select.on ? ' is-picking' : ''}`, role: 'list', 'aria-label': tr('todo.list.aria') }, rows(visible, all, ctx)));
   }
 
   NS.list = { render, dueText, facts };
