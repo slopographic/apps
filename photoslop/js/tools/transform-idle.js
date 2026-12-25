@@ -5,6 +5,9 @@
 /** Painting tools, and tools with their own handles: the box stays hidden under them. */
 const BOX_HIDDEN_TOOLS = new Set(['brush', 'pencil', 'clone', 'heal', 'spot', 'redeye', 'remove', 'eraser', 'gradient', 'bucket', 'blur', 'sharpen', 'smudge', 'dodge', 'sponge', 'type', 'shape', 'crop', 'hand', 'rotate', 'zoom', 'eyedropper']);
 
+/** Tools that act on a plain click (a point, a wand pick, a deselect): a click on a handle that never moved goes to them. */
+const BOX_CLICK_TOOLS = new Set(['marquee', 'ellipse', 'lasso', 'polylasso', 'wand']);
+
 /** The selected part of a layer (cached per canvas, selection and position). */
 const selBoxCache = new WeakMap();
 function layerSelBounds(L) {
@@ -45,8 +48,9 @@ function idleHit(sc) {
   return sc.x >= cs[0].x && sc.x <= cs[2].x && sc.y >= cs[0].y && sc.y <= cs[2].y ? { move: true } : null;
 }
 
-/** A press on a handle or the knob. Nothing starts until the pointer moves 3 px, so a plain click changes nothing;
-    the drag then runs as Free Transform does (Enter applies, Escape cancels). A press inside the box goes to the tool. */
+/** A press on a handle or the knob. Nothing starts until the pointer moves 3 px; a plain click changes nothing, except
+    under a selection tool, which gets the click as if the box were not there. The drag then runs as Free Transform does
+    (Enter applies, Escape cancels). A press inside the box goes to the tool. */
 const BOX_GRAB = {
   id: 'transform', p0: null, e0: null, started: false,
   move(p, e) {
@@ -58,13 +62,17 @@ const BOX_GRAB = {
     }
     if (TRANSFORM.active) TRANSFORM_TOOL.move(p, e);
   },
-  up(p, e) { if (TRANSFORM.active) TRANSFORM_TOOL.up(p, e); },
+  up(p, e) {
+    if (TRANSFORM.active) { TRANSFORM_TOOL.up(p, e); return; }
+    const t = currentTool();
+    if (!this.started && BOX_CLICK_TOOLS.has(t.id) && t.down) { t.down(this.p0, this.e0); if (t.up) t.up(p, e); }
+  },
   cancel() { if (TRANSFORM.active) TRANSFORM_TOOL.cancel(); },
 };
 /** Called by the viewport on pointer down, before the tool. Returns true when the box took the gesture.
     touch-ok: V.el (#viewport) is the canvas touch surface (index.html); the grab radius grows for a finger (handleR). */
 function idleBoxDown(p, e) {
-  if (!boxShown()) return false;
+  if (!boxShown() || (UI.tool === 'polylasso' && TOOL.polylasso.s)) return false; // a shape being drawn takes every press
   const hit = idleHit(pointerScreen(e));
   if (!hit || hit.move) return false;
   Object.assign(BOX_GRAB, { p0: p, e0: e, started: false });

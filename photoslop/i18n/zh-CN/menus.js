@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'photoslop.menu.undo_load_selection': '载入选区',
   'photoslop.menu.solid_color_dots': '纯色…',
   'photoslop.menu.outline_dots': '轮廓…',
+  'photoslop.menu.skew': '斜切',
+  'photoslop.menu.perspective': '透视',
+  'photoslop.menu.new_adjustment_layer': '新建调整图层',
 });

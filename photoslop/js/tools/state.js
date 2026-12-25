@@ -39,6 +39,7 @@ function editableLayer(forPixels = true) {
   if (!L) { cantPaint(tr('photoslop.tool.no_layer')); return null; }
   if (!L.visible) { cantPaint(tr('photoslop.tool.layer_hidden')); return null; }
   if (L.locked) { cantPaint(tr('photoslop.tool.layer_locked')); return null; }
+  if (forPixels && L.adj && !UI.editMask) { if (!L.mask) { cantPaint(tr('photoslop.adj.no_pixels')); return null; } UI.editMask = true; emit('tool'); }   // its mask
   if (forPixels && isLiveLayer(L) && !UI.editMask) { const was = L.text ? 'type' : L.shape ? 'shape' : 'fill'; L = rasterizeText(L, true); toast(tr('photoslop.tool.rasterized_' + was)); }
   return L;
 }

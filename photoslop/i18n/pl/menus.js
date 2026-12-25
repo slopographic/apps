@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'photoslop.menu.undo_load_selection': 'Wczytaj zaznaczenie',
   'photoslop.menu.solid_color_dots': 'Jednolity kolor…',
   'photoslop.menu.outline_dots': 'Obrys…',
+  'photoslop.menu.skew': 'Pochylenie',
+  'photoslop.menu.perspective': 'Perspektywa',
+  'photoslop.menu.new_adjustment_layer': 'Nowa warstwa dopasowania',
 });

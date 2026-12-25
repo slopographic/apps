@@ -83,4 +83,9 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'photoslop.layer.shape_other': 'Vorm {n}',
   'photoslop.layer.auto_enhance': 'Automatisch verbeterd {n}',
   'photoslop.layer.remove_object': 'Object verwijderd {n}',
+  'photoslop.core.too_large': 'Deze afbeelding is te groot voor deze browser: {w} × {h} px',
+  'photoslop.core.too_large_title': 'Afbeelding te groot',
+  'photoslop.core.too_large_open': '“{name}” is {w} × {h} px, groter dan deze browser in één afbeelding kan bevatten. Wil je hem in plaats daarvan openen op {sw} × {sh} px?',
+  'photoslop.core.open_smaller': 'Kleiner openen',
+  'photoslop.core.size_capped': 'Gemaakt op {w} × {h} px, het grootste formaat dat deze browser aankan',
 });

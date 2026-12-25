@@ -19,7 +19,8 @@ function dlgNew() {
   dialog({ title: D_('new_title'), body: h('div', { class: 'form' }, field(D_('name'), name), field(D_('preset'), preset), field(D_('width'), w, 'px'), field(D_('height'), hh, 'px'), field(D_('background'), bg)),
     buttons: [{ label: tr('menu.cancel') }, { label: D_('create'), primary: true, act: () => {
       const b = bg.value === 'fg' ? C.fg : bg.value === 'bg' ? C.bg : bg.value;
-      newDocTab(clamp(+w.value || 1, 1, 12000), clamp(+hh.value || 1, 1, 12000), b, name.value || tr('ui.untitled'));
+      const sz = capDocSize(clamp(+w.value || 1, 1, 12000), clamp(+hh.value || 1, 1, 12000));
+      newDocTab(sz.w, sz.h, b, name.value || tr('ui.untitled'));
     } }] });
 }
 function dlgLayerProps() {

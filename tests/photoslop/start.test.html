@@ -6,6 +6,7 @@
   <style>body { margin: 0; background: #111; } iframe { width: 1280px; height: 760px; border: 0; }</style>
 </head>
 <body>
+  <!-- Covers: photoslop/js/core/util.js, photoslop/js/io/files.js, photoslop/js/io/formats.js, photoslop/js/ui/doc-dialogs.js, photoslop/js/ui/size-dialogs.js, photoslop/js/core/model.js -->
   <iframe id="app" src="about:blank"></iframe>
   <script src="../harness.js"></script>
   <script src="fresh-app.js"></script>
@@ -52,6 +53,54 @@
       dlgBtn(win, 'Cancel').click();
       await waitFor(() => !win.document.querySelector('.sui-dlg'), { timeout: 5000 });
       expect(W.DOCS.length).toBe(1);
+    }, { timeout: 40000 });
+  });
+
+  describe('PhotoSlop and the browser\'s canvas limit (16.7 MP on iPhone and iPad)', () => {
+    /** A PNG file of w × h pixels, made in the app's window. */
+    async function png(win, w, h, name) {
+      const c = win.document.createElement('canvas'); c.width = w; c.height = h;
+      return new win.File([await new Promise((r) => c.toBlob(r, 'image/png'))], name, { type: 'image/png' });
+    }
+    it('a canvas over the limit is refused with a translated error, not a null context', async () => {
+      const { W } = await freshApp();
+      let err = null;
+      try { W.mkCanvas(20000, 20000); } catch (e) { err = e; }
+      expect(!!err).toBe(true);
+      expect(err.code).toBe('too_large');
+      expect(err.message).toBe('This picture is too large for this browser: 20,000 × 20,000 px'); // numbers in the reader's format
+      expect(W.fitCanvasArea(100, 50)).toEqual({ w: 100, h: 50 });
+    }, { timeout: 40000 });
+
+    it('opening a picture over the limit offers to open it smaller; Cancel opens nothing and says no error', async () => {
+      const { win, W } = await freshApp();
+      W.newDocTab(20, 20, 'transparent', 'Small'); W.CANVAS_LIMIT.area = 1250; // a small document first: the blank one is over this limit
+      let open = W.handleFiles([await png(win, 100, 50, 'big.png')]);
+      await waitFor(() => dlg(win) && dlgBtn(win, 'Open smaller'), { timeout: 5000 });
+      expect(dlg(win).textContent).toContain('100 × 50');
+      dlgBtn(win, 'Open smaller').click();
+      expect(await open).toEqual([]);
+      expect([W.D.w, W.D.h, W.D.name]).toEqual([50, 25, 'big']);
+      await waitFor(() => !win.document.querySelector('.sui-back'), { timeout: 5000 });
+      const tabs = W.DOCS.length;
+      open = W.handleFiles([await png(win, 100, 50, 'big2.png')]);
+      await waitFor(() => dlg(win) && dlgBtn(win, 'Cancel'), { timeout: 5000 });
+      dlgBtn(win, 'Cancel').click();
+      expect(await open).toEqual([]);
+      expect(W.DOCS.length).toBe(tabs);
+    }, { timeout: 40000 });
+
+    it('New makes a document that fits the limit, and says so', async () => {
+      const { win, W } = await freshApp();
+      W.newDocTab(20, 20, 'transparent', 'Small'); W.CANVAS_LIMIT.area = 2500;
+      win.document.getElementById('newBtn').click();
+      await waitFor(() => dlg(win) && dlg(win).textContent.includes('New Document'), { timeout: 5000 });
+      const [w, h] = dlg(win).querySelectorAll('input[type=number]');
+      w.value = '100'; h.value = '100';
+      dlgBtn(win, 'Create').click();
+      await waitFor(() => W.DOCS.length === 3, { timeout: 5000 });
+      expect([W.D.w, W.D.h]).toEqual([50, 50]);
+      expect(win.document.querySelector('.sui-toast').textContent).toContain('50 × 50');
     }, { timeout: 40000 });
   });
 

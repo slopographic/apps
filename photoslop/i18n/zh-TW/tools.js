@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'photoslop.tool.transparent_here': '此處透明：顏色不變',
   'photoslop.tool.step_edit_shape': '編輯形狀',
   'photoslop.tool.rasterized_fill': '填滿圖層已點陣化',
+  'photoslop.tool.crop_hint': '{w} × {h} px · 按 Enter 裁切',
+  'photoslop.tool.tf_mode': '模式',
+  'photoslop.tool.tf_free': '自由',
+  'photoslop.tool.tf_skew': '傾斜',
+  'photoslop.tool.tf_distort': '扭曲',
+  'photoslop.tool.tf_perspective': '透視',
 });

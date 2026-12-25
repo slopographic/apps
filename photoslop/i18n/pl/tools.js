@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'photoslop.tool.transparent_here': 'Tutaj przezroczyste: kolor bez zmian',
   'photoslop.tool.step_edit_shape': 'Edycja kształtu',
   'photoslop.tool.rasterized_fill': 'Warstwa wypełnienia zrastrowana',
+  'photoslop.tool.crop_hint': '{w} × {h} px · Enter, aby kadrować',
+  'photoslop.tool.tf_mode': 'Tryb',
+  'photoslop.tool.tf_free': 'Swobodna',
+  'photoslop.tool.tf_skew': 'Pochylenie',
+  'photoslop.tool.tf_distort': 'Zniekształcenie',
+  'photoslop.tool.tf_perspective': 'Perspektywa',
 });

@@ -4,7 +4,7 @@
 
 /* ---------- ZIP reading (for .ora / .kra) ---------- */
 async function inflateRaw(bytes) {
-  if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot unzip files');
+  if (typeof DecompressionStream === 'undefined') throw new Error(tr('photoslop.io.err_no_unzip'));
   const ds = new DecompressionStream('deflate-raw');
   return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(ds)).arrayBuffer());
 }
@@ -12,7 +12,7 @@ function zipEntries(buf) {
   const u8 = new Uint8Array(buf), dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength);
   let eocd = -1;
   for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65557); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-  if (eocd < 0) throw new Error('Not a valid ZIP-based file');
+  if (eocd < 0) throw new Error(tr('photoslop.io.err_zip'));
   const count = dv.getUint16(eocd + 10, true);
   let p = dv.getUint32(eocd + 16, true);
   const dec = new TextDecoder(), out = new Map();
@@ -32,7 +32,7 @@ function zipEntries(buf) {
       const data = u8.subarray(start, start + e.csize);
       if (e.method === 0) return data.slice();
       if (e.method === 8) return inflateRaw(data);
-      throw new Error('Unsupported ZIP compression');
+      throw new Error(tr('photoslop.io.err_zip_compression'));
     },
   };
 }
@@ -64,7 +64,7 @@ async function readORA(buf) {
 async function readKRA(buf) {
   const z = zipEntries(buf);
   const bytes = await z.get('mergedimage.png');
-  if (!bytes) throw new Error('This Krita file has no merged image');
+  if (!bytes) throw new Error(tr('photoslop.io.err_kra_merged'));
   const c = await bytesToCanvas(bytes);
   toast(tr('photoslop.io.krita_flat'), 3200);
   return { w: c.width, h: c.height, layers: [{ name: tr('photoslop.layer.background'), canvas: c }] };
@@ -122,8 +122,8 @@ async function readTIFF(buf) {
   const dv = new DataView(buf), u8 = new Uint8Array(buf);
   const le = dv.getUint16(0) === 0x4949;
   const u16 = (o) => dv.getUint16(o, le), u32 = (o) => dv.getUint32(o, le);
-  if (u16(2) === 43) throw new Error('BigTIFF files are not supported');
-  if (u16(2) !== 42) throw new Error('Not a TIFF file');
+  if (u16(2) === 43) throw new Error(tr('photoslop.io.err_bigtiff'));
+  if (u16(2) !== 42) throw new Error(tr('photoslop.io.err_not_tiff'));
   const ifd = u32(4), n = u16(ifd), tags = {};
   const SIZE = { 1: 1, 2: 1, 3: 2, 4: 4, 5: 8, 6: 1, 7: 1, 8: 2, 9: 4, 10: 8, 11: 4, 12: 8, 16: 8 };
   for (let i = 0; i < n; i++) {
@@ -133,9 +133,9 @@ async function readTIFF(buf) {
     tags[tag] = vals;
   }
   const W = tags[256][0], H = tags[257][0], spp = (tags[277] || [1])[0], bps = (tags[258] || [1])[0], comp = (tags[259] || [1])[0], photo = (tags[262] || [2])[0], pred = (tags[317] || [1])[0];
-  if ((tags[284] || [1])[0] !== 1) throw new Error('Planar (separate-plane) TIFFs are not supported');
-  if (![1, 8, 16].includes(bps)) throw new Error(`${bps}-bit TIFFs are not supported`);
-  if (comp === 7 || comp === 6) throw new Error('JPEG-compressed TIFFs are not supported');
+  if ((tags[284] || [1])[0] !== 1) throw new Error(tr('photoslop.io.err_tiff_planar'));
+  if (![1, 8, 16].includes(bps)) throw new Error(tr('photoslop.io.err_tiff_bits', { bits: bps }));
+  if (comp === 7 || comp === 6) throw new Error(tr('photoslop.io.err_tiff_jpeg'));
   const tiled = !!tags[322];
   const bw = tiled ? tags[322][0] : W, bh = tiled ? tags[323][0] : (tags[278] || [H])[0];
   const offs = tiled ? tags[324] : tags[273], cnts = tiled ? tags[325] : tags[279];
@@ -149,7 +149,7 @@ async function readTIFF(buf) {
     else if (comp === 5) data = lzwDecode(raw, expected);
     else if (comp === 32773) { data = new Uint8Array(expected); unpackBits(raw, 0, raw.length, data, 0, expected); }
     else if (comp === 8 || comp === 32946) data = await inflate(raw);
-    else throw new Error('Unsupported TIFF compression ' + comp);
+    else throw new Error(tr('photoslop.io.err_tiff_compression', { n: comp }));
     if (pred === 2 && bps === 8) for (let y = 0; y < bh; y++) for (let x = spp; x < bw * spp; x++) data[y * rowBytes + x] = (data[y * rowBytes + x] + data[y * rowBytes + x - spp]) & 255;
     const tx = tiled ? (s % across) * bw : 0, ty = tiled ? Math.floor(s / across) * bh : s * bh;
     for (let y = 0; y < bh && ty + y < H; y++) {
@@ -188,7 +188,7 @@ async function readAnyFile(f) {
     if (/\.kra$/.test(n)) return readKRA(await f.arrayBuffer());
     return readORA(await f.arrayBuffer());
   }
-  const c = await fileToCanvas(f).catch(() => { throw new Error(`“${f.name}” isn't an image this browser can read`); });
+  const c = await fileToCanvas(f).catch((e) => { throw e && e.code === 'cancelled' ? e : new Error(tr('photoslop.io.err_unreadable', { name: f.name })); });
   return { w: c.width, h: c.height, layers: [{ name: tr('photoslop.layer.background'), canvas: c }] };
 }
 function flattenDocLayers(doc) {

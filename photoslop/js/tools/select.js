@@ -235,6 +235,7 @@ defTool({ id: 'crop', nk: 'crop', key: 'C', icon: ICON('M6 2v16h16M2 6h16v16'),
     g.stroke();
     g.fillStyle = '#fff';
     for (const [i, j] of [[0, 0], [0.5, 0], [1, 0], [0, 0.5], [1, 0.5], [0, 1], [0.5, 1], [1, 1]]) g.fillRect(a.x + w * i - 4, a.y + hh * j - 4, 8, 8);
-    g.font = '11px "JetBrains Mono", monospace'; g.fillStyle = '#fff'; g.fillText(`${Math.round(r.w)} × ${Math.round(r.h)} px · Enter to crop`, a.x + 4, a.y - 8); // i18n-ignore: a CSS font
+    g.font = '11px "JetBrains Mono", monospace'; // i18n-ignore: a CSS font
+    g.fillStyle = '#fff'; g.fillText(tr('photoslop.tool.crop_hint', { w: Math.round(r.w), h: Math.round(r.h) }), a.x + 4, a.y - 8);
   },
 });

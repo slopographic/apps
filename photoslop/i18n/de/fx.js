@@ -57,4 +57,9 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'photoslop.layer.step_invert_mask': 'Maske umkehren',
   'photoslop.layer.step_create_clip': 'Schnittmaske erstellen',
   'photoslop.layer.step_release_clip': 'Schnittmaske lösen',
+  'photoslop.adj.step_new': 'Neue Ebene {name}',
+  'photoslop.adj.step_edit': '{name} bearbeiten',
+  'photoslop.adj.no_pixels': 'Eine Korrekturebene hat keine Pixel: Male auf ihre Maske, um festzulegen, wo sie wirkt',
+  'photoslop.adj.no_merge_into': 'Eine Korrekturebene hat keine Pixel, in die sie zusammengeführt werden kann',
+  'photoslop.adj.no_settings': '{name} hat keine Einstellungen zum Ändern',
 });

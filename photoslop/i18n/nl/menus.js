@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'photoslop.menu.undo_load_selection': 'Selectie laden',
   'photoslop.menu.solid_color_dots': 'Effen kleur…',
   'photoslop.menu.outline_dots': 'Omlijning…',
+  'photoslop.menu.skew': 'Scheef',
+  'photoslop.menu.perspective': 'Perspectief',
+  'photoslop.menu.new_adjustment_layer': 'Nieuwe aanpassingslaag',
 });

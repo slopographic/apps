@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'photoslop.menu.undo_load_selection': 'Carregar seleção',
   'photoslop.menu.solid_color_dots': 'Cor sólida…',
   'photoslop.menu.outline_dots': 'Traçado…',
+  'photoslop.menu.skew': 'Inclinar',
+  'photoslop.menu.perspective': 'Perspectiva',
+  'photoslop.menu.new_adjustment_layer': 'Nova camada de ajuste',
 });

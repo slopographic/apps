@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'photoslop.tool.transparent_here': 'ここは透明：色は変わりません',
   'photoslop.tool.step_edit_shape': '図形を編集',
   'photoslop.tool.rasterized_fill': '塗りつぶしレイヤーをラスタライズしました',
+  'photoslop.tool.crop_hint': '{w} × {h} px · Enterで切り抜き',
+  'photoslop.tool.tf_mode': 'モード',
+  'photoslop.tool.tf_free': '自由',
+  'photoslop.tool.tf_skew': '傾斜',
+  'photoslop.tool.tf_distort': '歪み',
+  'photoslop.tool.tf_perspective': '遠近',
 });

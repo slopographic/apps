@@ -56,4 +56,9 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'photoslop.layer.step_invert_mask': '反相蒙版',
   'photoslop.layer.step_create_clip': '建立剪贴蒙版',
   'photoslop.layer.step_release_clip': '释放剪贴蒙版',
+  'photoslop.adj.step_new': '新建{name}图层',
+  'photoslop.adj.step_edit': '编辑{name}',
+  'photoslop.adj.no_pixels': '调整图层没有像素：在其蒙版上绘制以选择作用范围',
+  'photoslop.adj.no_merge_into': '调整图层没有可合并的像素',
+  'photoslop.adj.no_settings': '{name}没有可更改的设置',
 });

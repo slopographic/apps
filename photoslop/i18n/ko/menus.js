@@ -177,4 +177,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'photoslop.menu.undo_load_selection': '선택 영역 불러오기',
   'photoslop.menu.solid_color_dots': '단색…',
   'photoslop.menu.outline_dots': '외곽선…',
+  'photoslop.menu.skew': '기울이기',
+  'photoslop.menu.perspective': '원근',
+  'photoslop.menu.new_adjustment_layer': '새 보정 레이어',
 });

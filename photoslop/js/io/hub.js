@@ -23,9 +23,23 @@ function openFromDrive(place) {
 async function saveDrive() {
   if (!hub()) return savePSD();
   const H = hub(), blob = await docBlob('image/vnd.adobe.photoshop'), name = safeName() + '.psd';
-  if (!CUR.driveId) { const id = await H.saveToDrive(blob, name, { from: 'photoslop' }); if (!id) return; CUR.driveId = id; }
+  // A tab opened from a PSD PhotoSlop could not keep whole (rec.psdLost, io/files.js) asks once: a copy, or replace it.
+  const pick = CUR.driveId && CUR.psdLost ? await askLossySave() : 'replace';
+  if (!pick) return;
+  if (pick === 'copy' || !CUR.driveId) { const id = await H.saveToDrive(blob, name, { from: 'photoslop' }); if (!id) return; CUR.driveId = id; }
   else { if (!(await H.update(CUR.driveId, { blob, name, type: blob.type }))) await H.put(blob, { id: CUR.driveId, name, from: 'photoslop' }); toast(tr('photoslop.io.saved_to_drive', { name })); }
+  CUR.psdLost = null;
   D.dirty = false; emit('docname');
+}
+/** Save a copy (a new Drive file, which the tab then saves to) or Replace the original; null when cancelled. */
+function askLossySave() {
+  return new Promise((res) => {
+    let pick = null;
+    SlopUI.dialog({ title: tr('photoslop.io.lossy_title'), body: tr('photoslop.io.lossy_body', { what: psdLostText(CUR.psdLost) }),
+      buttons: [{ label: tr('menu.cancel') }, { label: tr('photoslop.io.lossy_replace'), danger: true, act: () => { pick = 'replace'; } },
+        { label: tr('photoslop.io.lossy_copy'), primary: true, act: () => { pick = 'copy'; } }],
+      onClose: () => res(pick) });
+  });
 }
 async function saveToDrive() {
   if (!hub()) return;

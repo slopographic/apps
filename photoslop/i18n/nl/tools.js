@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'photoslop.tool.transparent_here': 'Hier transparant: kleur ongewijzigd',
   'photoslop.tool.step_edit_shape': 'Vorm bewerken',
   'photoslop.tool.rasterized_fill': 'Vullaag gerasterd',
+  'photoslop.tool.crop_hint': '{w} × {h} px · Enter om bij te snijden',
+  'photoslop.tool.tf_mode': 'Modus',
+  'photoslop.tool.tf_free': 'Vrij',
+  'photoslop.tool.tf_skew': 'Scheef',
+  'photoslop.tool.tf_distort': 'Vervormen',
+  'photoslop.tool.tf_perspective': 'Perspectief',
 });

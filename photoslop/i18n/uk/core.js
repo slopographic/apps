@@ -86,4 +86,9 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'photoslop.layer.shape_other': 'Фігура {n}',
   'photoslop.layer.auto_enhance': 'Автопокращення {n}',
   'photoslop.layer.remove_object': 'Видалення об’єкта {n}',
+  'photoslop.core.too_large': 'Це зображення завелике для цього браузера: {w} × {h} пкс',
+  'photoslop.core.too_large_title': 'Зображення завелике',
+  'photoslop.core.too_large_open': '«{name}» має розмір {w} × {h} пкс, що більше, ніж цей браузер може втримати в одному зображенні. Відкрити розміром {sw} × {sh} пкс натомість?',
+  'photoslop.core.open_smaller': 'Відкрити менше',
+  'photoslop.core.size_capped': 'Створено розміром {w} × {h} пкс, найбільшим, який може втримати цей браузер',
 });

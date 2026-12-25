@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'photoslop.tool.transparent_here': "شفاف هنا: اللون لم يتغير",
   'photoslop.tool.step_edit_shape': 'تحرير الشكل',
   'photoslop.tool.rasterized_fill': 'طبقة التعبئة حُوّلت إلى صورة',
+  'photoslop.tool.crop_hint': '{w} × {h} بكسل · Enter للقص',
+  'photoslop.tool.tf_mode': 'الوضع',
+  'photoslop.tool.tf_free': 'حر',
+  'photoslop.tool.tf_skew': 'إمالة',
+  'photoslop.tool.tf_distort': 'تشويه',
+  'photoslop.tool.tf_perspective': 'منظور',
 });

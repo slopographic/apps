@@ -57,4 +57,9 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'photoslop.layer.step_invert_mask': 'Masker omkeren',
   'photoslop.layer.step_create_clip': 'Uitknipmasker maken',
   'photoslop.layer.step_release_clip': 'Uitknipmasker opheffen',
+  'photoslop.adj.step_new': 'Nieuwe laag {name}',
+  'photoslop.adj.step_edit': '{name} bewerken',
+  'photoslop.adj.no_pixels': 'Een aanpassingslaag heeft geen pixels: schilder op het masker om te kiezen waar hij werkt',
+  'photoslop.adj.no_merge_into': 'Een aanpassingslaag heeft geen pixels om mee samen te voegen',
+  'photoslop.adj.no_settings': '{name} heeft geen instellingen om te wijzigen',
 });

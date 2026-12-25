@@ -109,4 +109,10 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'photoslop.tool.transparent_here': 'Genomskinligt här: färgen ändrades inte',
   'photoslop.tool.step_edit_shape': 'Redigera form',
   'photoslop.tool.rasterized_fill': 'Fyllningslagret rastrerades',
+  'photoslop.tool.crop_hint': '{w} × {h} px · Enter för att beskära',
+  'photoslop.tool.tf_mode': 'Läge',
+  'photoslop.tool.tf_free': 'Fritt',
+  'photoslop.tool.tf_skew': 'Skeva',
+  'photoslop.tool.tf_distort': 'Förvräng',
+  'photoslop.tool.tf_perspective': 'Perspektiv',
 });

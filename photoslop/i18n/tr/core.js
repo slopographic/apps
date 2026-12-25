@@ -83,4 +83,9 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'photoslop.layer.shape_other': "Şekil {n}",
   'photoslop.layer.auto_enhance': "Otomatik iyileştirme {n}",
   'photoslop.layer.remove_object': "Nesne kaldırma {n}",
+  'photoslop.core.too_large': "Bu resim bu tarayıcı için çok büyük: {w} × {h} piksel",
+  'photoslop.core.too_large_title': "Resim çok büyük",
+  'photoslop.core.too_large_open': "“{name}” {w} × {h} piksel, bu tarayıcının tek bir resimde tutabileceğinden büyük. Bunun yerine {sw} × {sh} piksel olarak açılsın mı?",
+  'photoslop.core.open_smaller': "Daha küçük aç",
+  'photoslop.core.size_capped': "{w} × {h} piksel olarak oluşturuldu, bu tarayıcının tutabileceği en büyük boyut",
 });

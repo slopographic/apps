@@ -67,8 +67,10 @@ async function boot() {
   // footer, shared/frame/panel.js), as well as File ▸ Export As….
   if (window.SlopResizePanel) SlopResizePanel.attach($('#panels'), { app: 'photoslop', id: 'panels', edge: 'start', width: 280, min: 220, max: 560,
     phone: '(max-width: 900px)', cssVar: '--ps-panels-w', target: $('.main'), label: tr('photoslop.app.panels') });   // shared/ui/resize-panel.js
-  SlopFramePanel.create($('#panels'), { bare: true })
-    .footer([{ el: $('#exportBtn'), run: () => dlgExport() }]);
+  // On phones the closed drawer still shows this footer along the bottom (css/extras.css), with Layers to open the drawer.
+  const foot = SlopFramePanel.create($('#panels'), { bare: true });
+  const footer = () => foot.footer([{ el: $('#exportBtn'), run: () => dlgExport() }], { more: tr('photoslop.app.layers'), onMore: () => PS_SHEET.open() });
+  footer(); onLang(footer);
   $('#viewport').before(buildViewBar()); // the viewport toolbar (view rotation), above the canvas
   $('#themeToggle').addEventListener('click', () => setTheme(theme() === 'pro' ? 'light' : theme() === 'light' ? 'paint' : 'pro'));
   window.PSTopbarFit && PSTopbarFit.mount();

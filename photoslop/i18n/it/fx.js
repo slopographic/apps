@@ -57,4 +57,9 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'photoslop.layer.step_invert_mask': 'Inverti maschera',
   'photoslop.layer.step_create_clip': 'Crea maschera di ritaglio',
   'photoslop.layer.step_release_clip': 'Rilascia maschera di ritaglio',
+  'photoslop.adj.step_new': 'Nuovo livello {name}',
+  'photoslop.adj.step_edit': 'Modifica {name}',
+  'photoslop.adj.no_pixels': 'Un livello di regolazione non ha pixel: dipingi sulla sua maschera per scegliere dove si applica',
+  'photoslop.adj.no_merge_into': 'Un livello di regolazione non ha pixel in cui unirsi',
+  'photoslop.adj.no_settings': '{name} non ha impostazioni da modificare',
 });

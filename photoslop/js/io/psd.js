@@ -117,7 +117,7 @@ function macRoman(bytes) {
   catch (e) { let s = ''; for (const b of bytes) s += b < 128 ? String.fromCharCode(b) : '?'; return s; }
 }
 async function inflate(bytes) {
-  if (typeof DecompressionStream === 'undefined') throw new Error('This browser cannot unzip PSD channels');
+  if (typeof DecompressionStream === 'undefined') throw new Error(tr('photoslop.io.err_no_unzip'));
   const ds = new DecompressionStream('deflate');
   const out = new Response(new Blob([bytes]).stream().pipeThrough(ds));
   return new Uint8Array(await out.arrayBuffer());
@@ -145,7 +145,7 @@ async function readChannelData(R, end, w, hh, depth, compression) {
         raw[i] = (v >> 8) & 255; raw[i + 1] = v & 255;
       }
     }
-  } else throw new Error('Unknown PSD compression ' + compression);
+  } else throw new Error(tr('photoslop.io.err_psd_compression'));
   if (bps === 1) plane.set(raw.subarray(0, n));
   else if (bps === 2) for (let i = 0; i < n; i++) plane[i] = raw[i * 2];
   else for (let i = 0; i < n; i++) plane[i] = clamp(Math.round(new DataView(raw.buffer, raw.byteOffset + i * 4, 4).getFloat32(0) * 255), 0, 255);
@@ -193,7 +193,8 @@ async function readLayerInfo(R, end, depth, mode) {
       if (sig !== '8BIM' && sig !== '8B64') break;
       const key = R.ascii(4), len = R.u32(), dEnd = R.p + len;
       if (key === 'luni') { const n = R.u32(); let s = ''; for (let k = 0; k < n && R.p + 2 <= dEnd; k++) s += String.fromCharCode(R.u16()); r.name = s.replace(/\0+$/, ''); }
-      else if (key === 'lsct' || key === 'lsdk') r.section = R.u32();
+      else if (key === 'lsct' || key === 'lsdk') { r.section = R.u32(); if (len >= 12 && R.ascii(4) === '8BIM') r.secBlend = R.ascii(4); }
+      else if (PSD_LOST_KEYS[key]) (r.lost || (r.lost = [])).push(PSD_LOST_KEYS[key]);
       else if (key === 'SLmd') r.meta = psdReadMeta(R, dEnd);
       R.p = dEnd;
     }
@@ -218,13 +219,13 @@ async function readLayerInfo(R, end, depth, mode) {
 }
 async function readPSD(buf) {
   const R = new Reader(buf);
-  if (R.ascii(4) !== '8BPS') throw new Error('Not a Photoshop file');
+  if (R.ascii(4) !== '8BPS') throw new Error(tr('photoslop.io.err_not_psd'));
   const version = R.u16();
-  if (version !== 1) throw new Error('Large-document .psb files are not supported');
+  if (version !== 1) throw new Error(tr('photoslop.io.err_psb'));
   R.skip(6);
   const channels = R.u16(), hh = R.u32(), w = R.u32(), depth = R.u16(), mode = R.u16();
-  if (![8, 16, 32].includes(depth)) throw new Error(`${depth}-bit PSDs are not supported`);
-  if (![1, 3, 4].includes(mode)) throw new Error('Only RGB, Grayscale and CMYK PSDs are supported');
+  if (![8, 16, 32].includes(depth)) throw new Error(tr('photoslop.io.err_psd_bits', { bits: depth }));
+  if (![1, 3, 4].includes(mode)) throw new Error(tr('photoslop.io.err_psd_mode'));
   R.skip(R.u32()); // colour mode data
   const resLen = R.u32(), wm = wmReadPSD(R, R.p + resLen), guides = psdReadGuides(R, R.p + resLen); // image resources: only guides are used
   const lmLen = R.u32(), lmEnd = R.p + lmLen;
@@ -246,7 +247,7 @@ async function readPSD(buf) {
     }
   }
   R.p = lmEnd;
-  const layers = [];
+  const layers = [], lost = new Set();
   if (info && info.recs.length) {
     // Records run bottom → top. Group headers come after their children; their end markers before.
     const stack = [];
@@ -254,12 +255,14 @@ async function readPSD(buf) {
       if (r.section === 3) { stack.push([]); continue; }
       if (r.section === 1 || r.section === 2) {
         const kids = stack.pop() || [];
+        if (psdGroupLost(r)) lost.add('groups');
         for (const L of kids) { if (r.flags & 2) L.visible = false; L.opacity *= r.opacity; }
         (stack.length ? stack[stack.length - 1] : layers).push(...kids);
         continue;
       }
       const L = { name: r.name || 'Layer', canvas: r.canvas || mkCanvas(1, 1), x: r.canvas ? r.left : 0, y: r.canvas ? r.top : 0, visible: !(r.flags & 2), opacity: r.opacity, blend: PSD_BLEND[r.blend] || 'normal', locked: false, mask: null, clip: !!r.clip }; // i18n-ignore: PSD block keys and layer names are file content
       if (r.meta) Object.assign(L, r.meta);
+      for (const k of r.lost || []) lost.add(k);
       if (!r.canvas) cx(L.canvas).clearRect(0, 0, 1, 1);
       if (r.mask && r.maskPlane && r.mask.right > r.mask.left) {
         L.mask = { canvas: grayToMask(r.mask.right - r.mask.left, r.mask.bottom - r.mask.top, r.maskPlane), x: r.mask.left, y: r.mask.top, def: r.mask.def === 0, enabled: !(r.mask.flags & 2) };
@@ -286,9 +289,9 @@ async function readPSD(buf) {
         const plane = await readChannelData(R, null, w, hh, depth, 0);
         if (c < ids.length) planes[ids[c]] = plane;
       }
-    } else throw new Error('Unsupported merged-image compression');
+    } else throw new Error(tr('photoslop.io.err_psd_compression'));
     if (!(info && info.mergedAlpha) && channels <= (mode === 1 ? 1 : mode === 4 ? 4 : 3)) delete planes[-1];
     layers.push({ name: tr('photoslop.layer.background'), canvas: planesToCanvas(w, hh, mode, planes), x: 0, y: 0, visible: true, opacity: 1, blend: 'normal', locked: false, mask: null }); // the composite of a PSD without layers
   }
-  return { w, h: hh, layers, guides, wm };
+  return { w, h: hh, layers, guides, wm, lost: [...lost] };
 }
