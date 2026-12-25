@@ -108,8 +108,11 @@ test('every workflow limits its GITHUB_TOKEN: a top-level permissions block, rea
 test('the browser and touch jobs have 25 minutes (a slice of the full suite takes up to 14), here and in a mirror\'s workflow', async () => {
   const { mirrorWorkflow } = await import('../../tools/whitelabel/workflow.mjs');
   const limit = (yml, job) => { const m = yml.match(new RegExp(`\\n  ${job}:\\n(?:    .*\\n)*?    timeout-minutes: (\\d+)`)); return m && Number(m[1]); };
-  for (const job of ['browser', 'touch', 'whitelabel-touch']) assert.equal(limit(wf, job), 25, job);
-  assert.ok(limit(wf, 'whitelabel-browser') >= 25);
+  for (const job of ['browser', 'touch']) assert.equal(limit(wf, job), 25, job);
+  if (wf.includes('\n  whitelabel-touch:\n')) { // here; a mirror's workflow has no white-label jobs
+    assert.equal(limit(wf, 'whitelabel-touch'), 25);
+    assert.ok(limit(wf, 'whitelabel-browser') >= 25);
+  }
   const mirror = mirrorWorkflow(wf);
   for (const job of ['browser', 'touch']) assert.equal(limit(mirror, job), 25, `mirror ${job}`);
 });
