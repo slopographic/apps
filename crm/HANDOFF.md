@@ -64,6 +64,8 @@ and the tags are collections there; orders and invoices are read from their shar
 - Photos live in the customer record, so a large photo makes that record large. Pictures are not resized again later.
 - The Groups panel and the Tag manager do not refresh when another tab changes labels while they are open; close and
   reopen them. The pickers in the form and the detail refresh on each change.
+- Deleting a customer (the menu or the bulk bar) is a soft delete. The toast after it offers Undo, which brings the
+  customers back as they were (`SlopData.undelete`, shared/data/undelete.js). Once the toast is gone, there is no restore.
 - Deleted (soft-deleted) customers keep their label ids; those ids are ignored because the label is gone.
 - Contacts import is one-way and only creates customers. Later edits in Slop Contacts do not update a linked customer,
   and a deleted linked customer is never re-imported.

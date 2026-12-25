@@ -61,4 +61,5 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'orders.core.status': 'Durum',
   'orders.core.gone': 'bu sipariş artık yok',
   'orders.core.only_confirmed': 'yalnızca onaylanmış bir sipariş tamamlanabilir',
+  'orders.core.short': '{name} elinde {have} adet var, sipariş {need} istiyor',
 });

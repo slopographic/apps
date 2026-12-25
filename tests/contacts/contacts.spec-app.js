@@ -1,8 +1,8 @@
 /* Slop Contacts app: the three-column layout on the shared customer records. Letter headers in order, a new contact
  * in its letter section and in the CRM view, the orders and invoices of a customer, the 390 px layout with no
- * horizontal scroll, and the keyboard (arrows, Enter, Ctrl+Alt+N, Delete asks first). The app runs in a same-origin iframe
+ * horizontal scroll, and the keyboard (arrows, Enter, Ctrl+Alt+N, Delete asks first and can be undone). The app runs in a same-origin iframe
  * and reads the same IndexedDB as the test page.
- * Covers: contacts/js/app/keys.js, contacts/js/app/card.js, contacts/css/contacts.css */
+ * Covers: contacts/js/app/keys.js, contacts/js/app/card.js, contacts/css/contacts.css, contacts/js/app/select.js, shared/data/undelete.js */
 (function () {
   'use strict';
   const { describe, it, expect, sleep, waitFor } = SlopTest;
@@ -177,6 +177,13 @@
       await waitFor(async () => !(await stored('k-2')), { timeout: 8000 });
       expect(await stored('k-2')).toBeFalsy();
       await waitFor(() => !rowNames(win).includes('Key Bea'), { timeout: 5000 });
+      // the toast offers Undo, which brings the contact back from the shared records
+      const undo = await waitFor(() => $(win, '.sui-toast.sui-show .sui-toast-act'), { timeout: 4000 });
+      expect($(win, '.sui-toast').textContent).toContain('Deleted ”Key Bea”');
+      undo.click();
+      await waitFor(async () => !!(await stored('k-2')), { timeout: 8000 });
+      await waitFor(() => rowNames(win).includes('Key Bea'), { timeout: 5000 });
+      expect($(win, '.sui-toast').textContent).toContain('Restored ”Key Bea”');
     });
 
     it('Ctrl+Alt+N starts a new contact in the list (no dialog); Ctrl+N is left to the browser', async () => {

@@ -1,6 +1,7 @@
 // Slop Contacts: the import plan (duplicates matched on phone or e-mail; skip, merge and add), the sidebar filters
 // (AND of the facets, date ranges in local days, the URL form and the chips) and the table (sorting with empties last,
-// cell edits and their errors).
+// cell edits and their errors), and the letter headers of the list in each language.
+// Covers: contacts/js/core/letters.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadContacts } from '../contacts/contacts.node-env.mjs';
@@ -137,4 +138,38 @@ test('table: a cell edit returns a contact; an invalid e-mail is an error; a mul
   assert.equal(SC.tableModel.edit(c, 'groups', 'Team, Club').contact.groups.join('|'), 'Team|Club');
   assert.equal(SC.tableModel.edit(c, 'note', 'a\nb').contact.note, 'a\nb');
   assert.ok(SC.tableModel.edit(c, 'fn', 'x').error, 'a column that is not editable says so');
+});
+
+test('letters: a name goes under its first letter in any script, upper-cased; no letter goes under #', () => {
+  const L = SC.letters;
+  assert.equal(L.letterOf('Иван', 'ru'), 'И');
+  assert.equal(L.letterOf('олена', 'uk'), 'О');
+  assert.equal(L.letterOf('佐藤', 'ja'), '佐');
+  assert.equal(L.letterOf('محمد', 'ar'), 'م');
+  assert.equal(L.letterOf('ελένη', 'en'), 'Ε');
+  assert.equal(L.letterOf('ilker', 'tr'), 'İ');
+  assert.equal(L.letterOf('  1 Hour Taxi', 'en'), '#');
+  assert.equal(L.letterOf('', 'en'), '#');
+  assert.equal(L.letterOf('😀 Smile', 'en'), '#');
+});
+
+test('letters: an accent is folded only where the language reads it as the plain letter', () => {
+  const L = SC.letters;
+  assert.equal(L.letterOf('Émile', 'en'), 'E');
+  assert.equal(L.letterOf('émile', 'fr'), 'E');   // a combining accent, as some files store it
+  assert.equal(L.letterOf('Åsa', 'en'), 'A');
+  assert.equal(L.letterOf('Åsa', 'sv'), 'Å');
+  assert.equal(L.letterOf('Örjan', 'sv'), 'Ö');
+});
+
+test('letters: the sections are sorted the way the language sorts, # last, each keeping the list order', () => {
+  const L = SC.letters;
+  const list = ['Zoe', 'Åsa', 'Anna', 'Örjan', '1 Hour', 'Bo', 'Alva'].map((fn) => ({ fn }));
+  const heads = (lang) => L.sectionsOf(list, lang).map(([k]) => k);
+  assert.deepEqual(heads('sv'), ['A', 'B', 'Z', 'Å', 'Ö', '#']);
+  assert.deepEqual(heads('en'), ['A', 'B', 'O', 'Z', '#']);
+  assert.deepEqual(L.sectionsOf(list, 'en')[0][1].map((c) => c.fn), ['Åsa', 'Anna', 'Alva']);
+  const mixed = [{ fn: 'Олена' }, { fn: 'Иван' }, { fn: 'Bob' }];
+  assert.deepEqual(L.sectionsOf(mixed, 'ru').map(([k]) => k), ['И', 'О', 'B']);   // Russian sorts its own script first
+  assert.deepEqual(L.sectionsOf(mixed, 'en').map(([k]) => k), ['B', 'И', 'О']);
 });

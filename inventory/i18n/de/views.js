@@ -35,6 +35,10 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'inventory.pf.not_saved': 'Nicht gespeichert. Die oben markierten Felder korrigieren.',
   'inventory.pf.saved': 'Produkt gespeichert',
   'inventory.pf.created': '{sku} erstellt',
+  'inventory.pf.discard_q': 'Änderungen verwerfen?',
+  'inventory.pf.discard_body': 'Das Produktformular enthält nicht gespeicherte Änderungen. Sie gehen verloren.',
+  'inventory.pf.discard': 'Verwerfen',
+  'inventory.pf.keep': 'Weiter bearbeiten',
   'inventory.pr.on_order': '{n} bestellt',
   'inventory.pr.products': '{n} Produkte',
   'inventory.pr.products#one': '{n} Produkt',
@@ -45,6 +49,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'inventory.pr.delete': 'Löschen',
   'inventory.pr.not_deleted': 'Nicht gelöscht',
   'inventory.pr.cannot': '{name} kann nicht gelöscht werden: {why}.',
+  'inventory.pr.e_history#one': 'es gibt {n} Lagerbewegung, und der Lagerverlauf muss für die Unterlagen erhalten bleiben',
+  'inventory.pr.e_history': 'es gibt {n} Lagerbewegungen, und der Lagerverlauf muss für die Unterlagen erhalten bleiben',
   'inventory.pr.deleted': '{name} gelöscht',
   'inventory.pr.edit': 'Produkt bearbeiten',
   'inventory.pr.moves': 'Bewegungen anzeigen',
@@ -183,6 +189,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'inventory.im.e_errors': 'die Datei enthält Fehler, daher wurde nichts importiert',
   'inventory.im.e_quote': 'eine Zelle in Anführungszeichen ist nicht geschlossen',
   'inventory.im.e_again': 'kommt erneut vor, zuerst in Zeile {n}',
+  'inventory.im.e_ean_taken': 'gehört bereits zu Produkt {sku}',
   'inventory.ap.stock': 'Bestandsaktionen',
   'inventory.ap.product': 'Produkt'
 });

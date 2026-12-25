@@ -37,8 +37,7 @@
   /** A location name as typed, or 'main' when blank. */
   const cleanLocation = (v) => String(v ?? '').trim().slice(0, 40) || 'main';
 
-  const plural = (n, one, many = one + 's') => `${n} ${n === 1 ? one : many}`;
   const stamp = (ms) => new Date(ms).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 
-  NS.util = { PLAIN, FIELD, refusal, settings: B.settings, money: B.money, majorText, percentText, wholeOf, cleanLocation, h: B.h, plural, stamp, ok: S.result.ok, fail: S.result.fail };
+  NS.util = { PLAIN, FIELD, refusal, settings: B.settings, money: B.money, majorText, percentText, wholeOf, cleanLocation, h: B.h, stamp, ok: S.result.ok, fail: S.result.fail };
 })(typeof window !== 'undefined' ? window : globalThis);

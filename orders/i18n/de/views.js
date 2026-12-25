@@ -61,4 +61,5 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'orders.core.status': 'Status',
   'orders.core.gone': 'dieser Auftrag existiert nicht mehr',
   'orders.core.only_confirmed': 'nur ein bestätigter Auftrag kann ausgeliefert werden',
+  'orders.core.short': '{name} hat {have} auf Lager, der Auftrag braucht {need}',
 });

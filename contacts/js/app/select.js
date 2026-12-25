@@ -1,7 +1,8 @@
 /* Slop Contacts: selection in the list. A click opens the contact in the card; Cmd or Ctrl click adds or removes one
  * row; Shift click selects the range from the last clicked row. Select mode (touch) makes every click a toggle.
  * Arrow keys move through the list, Enter opens, Space toggles, Delete asks first. Drags carry the selection to a
- * group. The bulk bar acts on the selection (group, stage, delete). Adds SlopContacts.select. */
+ * group. The bulk bar acts on the selection (group, stage, delete); a delete can be undone from its toast.
+ * Adds SlopContacts.select. */
 (function () {
   'use strict';
   const SC = window.SlopContacts;
@@ -49,19 +50,31 @@
   /** Ids to drag: the selection when the row is in it, otherwise that row. */
   function dragIds(id) { return S.sel.has(id) ? [...S.sel] : [id]; }
 
-  /** Removes contacts after the person confirms. Clears the card when it showed one of them. */
+  /** Removes contacts after the person confirms. Clears the card when it showed one of them. The toast after it offers
+   *  Undo (undoRemove). */
   async function remove(ids, { ask = true } = {}) {
     const list = ids ? [...ids] : [];
     if (!list.length) return false;
     const names = S.list.filter((c) => list.includes(c.id)).slice(0, 3).map((c) => c.fn);
     const what = list.length === 1 ? `”${names[0]}”` : SC.tr('contacts.sel.n_contacts', { n: list.length });
     if (ask && !(await UI.confirm(SC.tr(list.length === 1 ? 'contacts.sel.del_one_q' : 'contacts.sel.del_many_q'),
-      SC.tr('contacts.sel.del_body', { what }), SC.tr('ui.delete'), { danger: true }))) return false;
+      SC.tr('contacts.sel.del_body_undo', { what }), SC.tr('ui.delete'), { danger: true }))) return false;
+    const gone = S.list.filter((c) => list.includes(c.id)).map((c) => c.id);
     S.setList(S.list.filter((c) => !list.includes(c.id)));
     S.setSel([]);
     if (S.open && !S.byId(S.open)) { S.open = null; S.mode = 'view'; }
     S.emit('render');
+    if (gone.length) UI.toast(SC.tr('contacts.sel.deleted', { what }), 6000, { label: SC.tr('ui.undo'), run: () => undoRemove(gone, what) });
     return true;
+  }
+  /** The Undo of a delete: once the delete is written, brings the records back as they were (SlopData.undelete) and
+   *  reloads the list. */
+  async function undoRemove(ids, what) {
+    await SC.records.flush();
+    const r = await window.SlopData.undelete.restore('customers', ids);
+    if (r.ok) await SC.records.load();
+    UI.toast(r.ok ? SC.tr('contacts.sel.restored', { what }) : r.message || SC.tr('contacts.rec.nothing_changed'));
+    return r;
   }
 
   /** The bulk bar: shown when something is selected. */
@@ -109,5 +122,5 @@
     S.on('change', syncBar);
   }
 
-  SC.select = { mount, rowClick, move, open, remove, dragIds, MIME, syncBar };
+  SC.select = { mount, rowClick, move, open, remove, undoRemove, dragIds, MIME, syncBar };
 })();

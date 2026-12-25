@@ -85,6 +85,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'crm.bk.del_body': 'Ils passent dans la liste des suppressions. Leurs commandes et factures sont conservées.',
   'crm.bk.del_keep': 'Leurs devis, commandes et factures sont conservés et affichent toujours leurs noms. Cette action est irréversible.',
   'crm.bk.deleted': 'Supprimé',
+  'crm.bk.del_undo': 'Leurs devis, commandes et factures sont conservés et affichent toujours leurs noms. Annuler dans le message qui suit les rétablit.',
+  'crm.bk.restored': 'Rétabli : {what}',
   'crm.bk.stage_aria': 'Changer l’étape des clients sélectionnés',
   'crm.bk.stage': 'Changer l’étape…',
   'crm.bk.date_aria': 'Date de relance des clients sélectionnés',
