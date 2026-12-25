@@ -52,7 +52,7 @@ const readRepo = (f) => (existsSync(path.join(ROOT, f)) ? readFileSync(path.join
  * counts and an app's text (default: tools/shared-ui-baseline.json and the tracked files, read with read). */
 export function check(files, { tests = null, size = true, oneWay = true, touch = true, compat = true, shadow = true, ui = true, read = readRepo, baseline, appText } = {}) {
   const out = [];
-  if (ui && files.some(uiScope)) { baseline = baseline || loadBaseline(read); appText = appText || appTexts(git('ls-files'), read); }
+  if (ui && files.some((x) => uiScope(x))) { baseline = baseline || loadBaseline(read); appText = appText || appTexts(git('ls-files'), read); }
   for (const f of files) {
     const text = isSource(f) ? read(f) : null;
     if (text == null) continue;

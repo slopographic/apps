@@ -4,13 +4,14 @@
 // declared one is used, and the choices, hints and conditions have their words.
 // Covers: shared/ai/quick/engine.js, shared/ai/quick/shared.js, shared/ai/i18n/index.js
 // The lists (each run by the tests below):
-// Covers: shared/ai/quick/apps/3d.js, shared/ai/quick/apps/admin.js, shared/ai/quick/apps/aitools.js
+// Covers: shared/ai/quick/apps/3d.js, shared/ai/quick/apps/admin.js, shared/ai/quick/apps/aitools.js, shared/ai/quick/apps/audio.js
 //    shared/ai/quick/apps/calculator.js, shared/ai/quick/apps/calendar.js, shared/ai/quick/apps/checksum.js
-//    shared/ai/quick/apps/clean.js, shared/ai/quick/apps/code.js, shared/ai/quick/apps/colors.js
+//    shared/ai/quick/apps/clean.js, shared/ai/quick/apps/code.js, shared/ai/quick/apps/colors.js, shared/ai/quick/apps/collage.js
 //    shared/ai/quick/apps/contacts.js, shared/ai/quick/apps/convert.js, shared/ai/quick/apps/crm.js
-//    shared/ai/quick/apps/cutout.js, shared/ai/quick/apps/diff.js, shared/ai/quick/apps/docs.js
+//    shared/ai/quick/apps/cutout.js, shared/ai/quick/apps/diagram.js, shared/ai/quick/apps/diff.js, shared/ai/quick/apps/docs.js
 //    shared/ai/quick/apps/drive.js, shared/ai/quick/apps/effects.js, shared/ai/quick/apps/eml.js
 //    shared/ai/quick/apps/expenses.js, shared/ai/quick/apps/fontcreator.js, shared/ai/quick/apps/gallery.js
+//    shared/ai/quick/apps/compress.js
 //    shared/ai/quick/apps/hex.js, shared/ai/quick/apps/html2pdf.js, shared/ai/quick/apps/img3d.js
 //    shared/ai/quick/apps/inventory.js, shared/ai/quick/apps/invoices.js, shared/ai/quick/apps/label.js
 //    shared/ai/quick/apps/ledger.js, shared/ai/quick/apps/music.js, shared/ai/quick/apps/nodes.js
@@ -18,13 +19,14 @@
 //    shared/ai/quick/apps/paint-classic.js, shared/ai/quick/apps/paste.js, shared/ai/quick/apps/pdf.js
 //    shared/ai/quick/apps/photoslop.js, shared/ai/quick/apps/press.js, shared/ai/quick/apps/projects.js
 //    shared/ai/quick/apps/purchases.js, shared/ai/quick/apps/qr.js, shared/ai/quick/apps/quotes.js
-//    shared/ai/quick/apps/recorder.js, shared/ai/quick/apps/reminders.js, shared/ai/quick/apps/remix.js
+//    shared/ai/quick/apps/recorder.js, shared/ai/quick/apps/reminders.js, shared/ai/quick/apps/remix.js, shared/ai/quick/apps/shrink.js
 //    shared/ai/quick/apps/reports.js, shared/ai/quick/apps/resize.js, shared/ai/quick/apps/scan.js, shared/ai/quick/apps/serials.js
 //    shared/ai/quick/apps/sheetview.js, shared/ai/quick/apps/signature.js, shared/ai/quick/apps/slides.js
-//    shared/ai/quick/apps/slopedit.js, shared/ai/quick/apps/sorter.js, shared/ai/quick/apps/tables.js
-//    shared/ai/quick/apps/time.js, shared/ai/quick/apps/timesheets.js, shared/ai/quick/apps/todo.js
-//    shared/ai/quick/apps/transcribe.js, shared/ai/quick/apps/upscale.js, shared/ai/quick/apps/vector.js
-//    shared/ai/quick/apps/watermark.js, shared/ai/quick/apps/workflows.js
+//    shared/ai/quick/apps/slopedit.js, shared/ai/quick/apps/sorter.js, shared/ai/quick/apps/speak.js, shared/ai/quick/apps/stems.js
+//    shared/ai/quick/apps/tables.js, shared/ai/quick/apps/text.js
+//    shared/ai/quick/apps/time.js, shared/ai/quick/apps/timesheets.js, shared/ai/quick/apps/todo.js, shared/ai/quick/apps/trace.js
+//    shared/ai/quick/apps/transcribe.js, shared/ai/quick/apps/translate.js, shared/ai/quick/apps/upscale.js, shared/ai/quick/apps/vector.js
+//    shared/ai/quick/apps/unzip.js, shared/ai/quick/apps/watermark.js, shared/ai/quick/apps/wheel.js, shared/ai/quick/apps/workflows.js
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';

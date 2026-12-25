@@ -45,6 +45,7 @@ Congratulations: you now run a software suite, and your hosting bill is still ze
 | `/label/` | **SlopLabel**: barcode labels, GS1 and ZPL |
 | `/qr/` | **QR SLOP**: QR codes for links, Wi-Fi and contacts |
 | `/remix/` | **Reel Remix**: a random video edit from your clips |
+| `/collage/` | **Slop Collage**: photo collages in grids, mosaics or freeform, for print and social, as PNG, JPEG or PDF |
 | `/music/`, `/gallery/` | **Slop Music** and **Slop Gallery**: your audio and photo libraries |
 
 ### Business
@@ -63,6 +64,7 @@ Congratulations: you now run a software suite, and your hosting bill is still ze
 | `/notes/`, `/paste/` | **Slop Notes** (Markdown notebooks) and **Paste** (share text, code and images by link) |
 | `/calculator/`, `/nodes/`, `/serials/` | **Slopculator**, **Slopnodes** and the **Serial counter** |
 | `/transcribe/` | **Slop Transcribe**: voice, MP3 and video to text on the device (Whisper), corrected and saved as TXT, Word, SRT or VTT |
+| `/speak/` | **Slop Speak**: text to speech, read aloud with the sentence highlighted, or saved as WAV or MP3 with a voice model on the device |
 | `/ocr/`, `/aitools/`, `/ai/` | **Slop OCR**, **AI Tools** (OCR, transcription, denoise) and **Slop AI** (chat with a model on your own computer) |
 
 ### Utilities
@@ -73,6 +75,8 @@ Congratulations: you now run a software suite, and your hosting bill is still ze
 | `/convert/` | **File convert**: image, PDF, mail, calendar and data converter |
 | `/eml/`, `/hex/`, `/checksum/`, `/clean/`, `/code/` | **Slop EML** (email files), **Hex**, **Checksum**, **SlopClean** (hidden photo data) and **Slop Code** |
 | `/diff/` | **Slop Compare**: two texts, code, JSON, CSV, PDFs or pictures compared, with a report and a .patch |
+| `/text/` | **Slop Text**: word counter and text tools: counts, reading time, keyword density, case, line tools, find and replace with regular expressions |
+| `/unzip/` | **Slop Unzip**: open ZIP, RAR, 7z, TAR and GZ archives, preview and extract them; make a ZIP from files |
 | `/admin/`, `/settings/`, `/how-it-works/` | Company profile and backup, profile and settings, and how the storage works |
 | `/#detector` | **The Authenticator**: an AI text detector that certifies any text as slop (`detector/`) |
 

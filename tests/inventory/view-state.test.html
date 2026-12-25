@@ -14,9 +14,13 @@
   const f = document.getElementById('app');
   /** Load a page in the iframe; for Slop Inventory, wait until the store has opened (the boot cover is hidden). */
   async function open(src) {
-    const want = new URL(src, location.href).pathname, app = src.includes('inventory');
+    const to = new URL(src, location.href), want = to.pathname, app = src.includes('inventory');
+    // the page it leaves is marked, so a reload of the same page is not taken for the new one (only a jump to a #hash of
+    // the page that is open keeps its document)
+    const at = f.contentWindow.location.href, reload = !(to.hash && at.split('#')[0] === to.href.split('#')[0]);
+    if (reload) f.contentWindow.__left = true;
     f.src = src;
-    await waitFor(() => f.contentWindow && f.contentWindow.location.pathname === want && f.contentWindow.document.readyState === 'complete' && (!app || (f.contentWindow.SlopInv && f.contentWindow.SlopInv.state && f.contentWindow.document.getElementById('boot').hidden)), { timeout: 30000 });
+    await waitFor(() => f.contentWindow && !(reload && f.contentWindow.__left) && f.contentWindow.location.pathname === want && f.contentWindow.document.readyState === 'complete' && (!app || (f.contentWindow.SlopInv && f.contentWindow.SlopInv.state && f.contentWindow.document.getElementById('boot').hidden)), { timeout: 30000 });
     return f.contentWindow;
   }
 

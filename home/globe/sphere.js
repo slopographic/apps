@@ -29,9 +29,9 @@
   const smooth = (e0, e1, x) => { const t = clamp((x - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
 
   const TIERS = Object.freeze({
-    full: Object.freeze({ icons: 72, fps: 60, delay: 700, redraw: 0 }),
+    full: Object.freeze({ icons: 96, fps: 60, delay: 700, redraw: 0 }),
     lite: Object.freeze({ icons: 28, fps: 20, delay: 2000, redraw: 0.012 }),
-    static: Object.freeze({ icons: 72, fps: 0, delay: 700, redraw: 0 }),
+    static: Object.freeze({ icons: 96, fps: 0, delay: 700, redraw: 0 }),
   });
   function tier(o) {
     if (o.reduced) return 'static';

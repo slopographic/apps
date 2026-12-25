@@ -1,9 +1,7 @@
 /* The Slopographic app registry: the single source of truth for every app, game and experiment.
- * Used by the homepage, the cross-app "Send to…" menus (hub.js) and the status board.
- * Classic script: sets window.SLOP_APPS. Paths are relative to the site root.
- *   kind:    app | game | experiment
+ * Used by the homepage, the cross-app "Send to…" menus (hub.js) and the status board. Classic script: sets window.SLOP_APPS;
+ * paths are relative to the site root.  kind: app | game | experiment;  status: live | beta | building
  *   group:   business | creative (how the homepage groups apps; headings from GROUP_LABELS)
- *   status:  live | beta | building
  *   accepts: MIME patterns the app can open from Slop Drive (for "Send to…")
  *   weight:  1, or 2 for the apps most people come for: drawn larger on the homepage globe and listed first by the
  *            homepage finder when nothing is searched (home/globe/globe.js, home/browse.js) */
@@ -16,8 +14,7 @@
   const HIDE = /*profile:hideApps*/[], PARENT = /*profile:parent*/null;   // PARENT: { name, url } of a single-app site's suite (shared/parent)
   const MEDIA = /*profile:media*/true;
   const LEAD = ['pdf', 'html2pdf', 'ocr', 'watermark', 'convert'];   // the homepage leads with the PDF family, in this order: the globe opens on them side by side (PDF square in front), its keyboard list and the capability strip start with them (window.SLOP_LEAD: home/globe/globe.js, list.js, tools/seo/marquee.mjs)
-  const GROUP_LABELS = Object.freeze(NAMING === 'plain' ? { business: 'Business', creative: 'Creative' } : { business: 'Slop 365', creative: 'Creative Slop' });
-  window.SLOP_GROUP_LABELS = GROUP_LABELS;
+  const GROUP_LABELS = Object.freeze(NAMING === 'plain' ? { business: 'Business', creative: 'Creative' } : { business: 'Slop 365', creative: 'Creative Slop' }); window.SLOP_GROUP_LABELS = GROUP_LABELS;
   // extra.video: the app's YouTube tutorial { id, title, date (ISO upload time), duration (ISO 8601) }: the landing page
   // shows it (thumbnail kept in assets/video/yt-<id>.jpg) and the shell header links it as Tutorial.
   const A = (id, kind, name, path, tagline, extra = {}) => Object.assign({ id, kind, name, path, tagline, status: 'live', accepts: [], features: [], weight: 1 }, extra);
@@ -95,18 +92,18 @@
       accepts: ['video/*', 'audio/*', 'image/*'],
       features: ['Multi-track timeline', 'Trim, split, transitions & titles', 'Hardware MP4 export (WebCodecs)', 'Offline .html'],
       shot: 'assets/shots/slopedit.jpg', icon: 'film', status: 'beta' }),
-    A('resize', 'app', 'Slop Resize', 'resize/', 'Resize pictures and videos to a size, a percentage or a file limit. Nothing uploaded.', { title: 'Image and video resizer', group: 'creative',
-    accepts: ['image/*', 'video/*'],
+    A('resize', 'app', 'Slop Resize', 'resize/', 'Resize pictures and videos to a size, a percentage or a file limit. Nothing uploaded.', { title: 'Image and video resizer', group: 'creative', accepts: ['image/*', 'video/*'],
     features: ['Presets for social, email and 4K sizes', 'Fit, cover, stretch and fit-inside, with an anchor', 'Pictures to a file size limit', 'Camera RAW photos in, JPEG out', 'Video to MP4 or WebM with the audio kept'],
     icon: 'film', status: 'beta' }),
-    A('upscale', 'app', 'Slop Upscale', 'upscale/', 'Bigger pictures and short videos, with AI that runs on your device.', { title: 'Image and video upscaler', group: 'creative',
-      accepts: ['image/*', 'video/*'],
+    A('upscale', 'app', 'Slop Upscale', 'upscale/', 'Bigger pictures and short videos, with AI that runs on your device.', { title: 'Image and video upscaler', group: 'creative', accepts: ['image/*', 'video/*'],
       features: ['2× and 4×, Fast (bundled) or Quality (Real-ESRGAN)', 'Tiled with progress and cancel', 'Before and after slider, PNG, JPEG or WebP', 'Sends from Slop Resize, saves to Slop Drive'],
       icon: 'spark', status: 'beta' }),
     A('watermark', 'app', 'Slop Watermark', 'watermark/', 'Watermark photos, videos and PDFs at once with your logo or text. Nothing uploaded.', { title: 'Bulk watermark for photos, videos and PDFs', group: 'creative',
       accepts: ['image/*', 'video/*', 'application/pdf'],
       features: ['Photos, videos and PDFs in one batch', 'Text and logo layers, nine positions, tiling and rotation', 'Live preview of each file; My watermarks in every app', 'Each file keeps its size and format; download each or a ZIP'],
       icon: 'tag', status: 'beta' }),
+    A('compress', 'app', 'Slop Compress', 'compress/', 'Make pictures smaller: JPEG, PNG, WebP and AVIF, many at once. Nothing uploaded.', { title: 'Image compressor', group: 'creative', tool: true, accepts: ['image/*'],
+      features: ['Many pictures at once, compressed as soon as they are added', 'JPEG, WebP, AVIF, and PNG with fewer colours or lossless', 'A quality, or a file size every picture fits', 'Before and after slider with the saving', 'Resize on the way, keep or strip metadata, download as files or a ZIP'], icon: 'spark', status: 'beta' }),
     A('contacts', 'app', 'Slop Contacts', 'contacts/', 'Address book: vCard and CSV in and out, duplicates merged.', { title: 'Contacts (address book)', group: 'business',
       accepts: ['text/vcard', 'text/x-vcard', 'text/csv'],
       features: ['Imports vCard 2.1, 3.0, 4.0 and CSV', 'Finds and merges duplicates', 'Bulk clean-up and groups', 'Exports for iOS, Android, Google, Outlook'],
@@ -140,16 +137,13 @@
       features: ['Text, code and image pastes', 'Highlighting for six languages', 'Random link IDs and expiry labels', 'Copy, download and a local share link'],
       icon: 'doc', status: 'building' }),
     A('effects', 'app', 'Slop Effects', 'effects/', 'Motion design in the browser. Nothing uploaded.', { title: 'Motion graphics editor', group: 'creative', accepts: ['application/json', 'image/*', 'video/*'], features: ['Layers, keyframes and easing', 'Graph editor and seeded random motion', 'Blur, glow, shadow, colour, grain, vignette, glitch', 'WebM, MP4 and PNG sequence'], icon: 'film', status: 'beta' }),
-    A('img3d', 'app', 'Slop Image to 3D', 'img3d/', 'Turn a picture into a 3D model. Runs on your device.', { title: 'Image to 3D', group: 'creative',
-    accepts: ['image/*'], creates: [],
-    features: ['Height-field mesh from depth', 'Point cloud and splat view', 'Optional subject-only cut-out', 'OBJ and GLB export, open in Slop 3D'],
-    icon: 'spark', status: 'building' }),
+    A('img3d', 'app', 'Slop Image to 3D', 'img3d/', 'Turn a picture into a 3D model. Runs on your device.', { title: 'Image to 3D', group: 'creative', accepts: ['image/*'], creates: [],
+      features: ['Height-field mesh from depth', 'Point cloud and splat view', 'Optional subject-only cut-out', 'OBJ and GLB export, open in Slop 3D'], icon: 'spark', status: 'building' }),
     A('sheetview', 'app', 'Slop Sheets', 'sheetview/', 'Open and browse spreadsheets on this device. Nothing uploaded.', { title: 'Spreadsheet viewer', group: 'business', tool: true,
       accepts: ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv', 'text/tab-separated-values'],
       features: ['Opens XLSX, CSV and TSV, several files as tabs', 'Sort and filter any column, then export what you see', 'Table styles and colours, saved on this device', 'Open a sheet in Slop Table'],
       icon: 'grid', status: 'beta' }),
     A('hex', 'app', 'Slop Hex', 'hex/', 'View and edit any file as bytes. Saved to Slop Drive.', { title: 'Hex editor', group: 'business',
-      accepts: [],
       features: ['Offset, hex and ASCII columns, with undo and redo', 'Find bytes or text, and go to any offset', 'Pages large files, so a 100 MB file opens', 'Open from and save to Slop Drive'],
       icon: 'doc', status: 'building' }),
     A('eml', 'app', 'Slop EML', 'eml/', 'Preview, print and convert email files (.eml). Nothing uploaded.', { title: 'EML previewer and converter', group: 'business', tool: true, featured: true,
@@ -157,32 +151,42 @@
       features: ['Headers, HTML and plain text, with attachments', 'Remote images blocked, nothing loads from the network', 'Print keeps the layout, PDF keeps the text', 'Several messages open in tabs'],
       icon: 'doc', status: 'building' }),
     A('checksum', 'app', 'Checksum', 'checksum/', 'SHA-256 and other hashes for any file. Nothing uploaded.', { title: 'Checksum: file hash checker', group: 'business', tool: true,
-      features: ['SHA-256, SHA-384, SHA-512 and SHA-1', 'Check a file against a published hash', 'Reads the file on this device'],
-      icon: 'grid' }),
+      features: ['SHA-256, SHA-384, SHA-512 and SHA-1', 'Check a file against a published hash', 'Reads the file on this device'], icon: 'grid' }),
+    A('unzip', 'app', 'Slop Unzip', 'unzip/', 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.', { title: 'Archive extractor: ZIP, RAR, 7z and TAR', group: 'business', tool: true,
+      accepts: ['application/zip', 'application/x-zip-compressed', 'application/vnd.rar', 'application/x-rar-compressed', 'application/x-7z-compressed', 'application/x-tar', 'application/gzip', 'application/x-gzip', 'application/x-bzip2', 'application/x-xz', 'application/vnd.ms-cab-compressed', 'application/x-iso9660-image', '.zip', '.rar', '.7z', '.tar', '.tgz', '.gz', '.bz2', '.xz', '.cab', '.iso'],
+      features: ['ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO', 'Browse the folder tree; preview pictures, text, sound, video and PDFs', 'Extract one file, the ticked ones or all, into a folder or Slop Drive', 'Make a new ZIP from dropped files and folders'], icon: 'folder', status: 'beta' }),
     A('diff', 'app', 'Slop Compare', 'diff/', 'Compare two texts, files, PDFs or pictures and see every change. Nothing uploaded.', { title: 'Slop Compare: diff two texts, files, PDFs or pictures', group: 'business', tool: true,
       accepts: ['text/*', 'application/json', 'application/pdf', 'image/*'],
       features: ['Texts and code side by side or unified, word by word', 'JSON by key and CSV by row and cell', 'PDF text per page, and the pages as pictures', 'Pictures side by side, with a slider and the changed pixels', 'A report (HTML or PDF) and a .patch'],
       icon: 'doc', status: 'beta' }),
+    A('text', 'app', 'Slop Text', 'text/', 'Count words and characters, change case, sort lines, find and replace. Nothing uploaded.', { title: 'Word counter and text tools', group: 'business', tool: true,
+      accepts: ['text/*', 'application/json'], icon: 'doc', status: 'beta', features: ['Words, characters, sentences, paragraphs, lines, reading and speaking time, as you type', 'Keyword density for words and two- and three-word phrases', 'UPPER, lower, Title and Sentence case, camelCase, snake_case and kebab-case', 'Sort, shuffle, number and remove duplicate or empty lines', 'Find and replace with regular expressions; compare with another text'] }),
     A('nodes', 'app', 'Slopnodes', 'nodes/', 'A node calculator: named formulas, wired together, that update live. Nothing uploaded.', { title: 'Slopnodes: node calculator', group: 'business', tool: true,
-      features: ['Named formulas wired by their names', 'Changes update every node downstream', 'Units, currency and dates, as in Slopculator'],
-      icon: 'grid' }),
+      features: ['Named formulas wired by their names', 'Changes update every node downstream', 'Units, currency and dates, as in Slopculator'], icon: 'grid' }),
     A('serials', 'app', 'Serial counter', 'serials/', 'Count unique serial numbers in a batch of photos. Nothing uploaded.', { title: 'Serial counter: count unique serials from photos', group: 'business', tool: true,
-      features: ['Reads serials from a batch of photos', 'A table of unique serials and a table of totals', 'Export to CSV, reads on this device'],
-      icon: 'grid' }),
+      features: ['Reads serials from a batch of photos', 'A table of unique serials and a table of totals', 'Export to CSV, reads on this device'], icon: 'grid' }),
     A('transcribe', 'app', 'Slop Transcribe', 'transcribe/', 'Voice, MP3 or video to text, on your device. Nothing uploaded.', { title: 'Voice and audio to text', group: 'business', tool: true,
       accepts: ['audio/*', 'video/*'],
       features: ['Record your voice, or add MP3, WAV, M4A, OGG, FLAC or video files, several at once', 'Whisper speech to text on this device, in 99 languages or detected', 'Correct the text, then save as Text, Word, SRT or WebVTT, or open it in Slop Docs'],
       icon: 'spark', status: 'beta' }),
+    A('speak', 'app', 'Slop Speak', 'speak/', 'Text to speech: hear any text read aloud, or save it as audio. Nothing uploaded.', { title: 'Text to speech: read aloud', group: 'business', tool: true, accepts: ['text/plain', 'text/markdown', 'application/x-subrip', 'text/vtt', 'text/html', 'application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'], features: ['Paste text, or open TXT, Markdown, SRT, VTT, Word or PDF files', 'Your browser\'s voices in many languages, with speed and pitch', 'Each sentence and word lights up as it is read; pause, skip, read from any sentence', 'Save as WAV or MP3 with a natural English voice model on your device'], icon: 'spark', status: 'beta' }),
+    A('translate', 'app', 'Slop Translate', 'translate/', 'Translate text and subtitles on your device. Nothing uploaded.', { title: 'Private translator for text and subtitles', group: 'business', tool: true, accepts: ['text/plain', 'text/markdown', 'text/vtt', 'application/x-subrip', '.srt', '.vtt'], icon: 'doc', status: 'beta', features: ['Text, Markdown and subtitles (.srt, .vtt) that keep their times', 'The browser\'s own translator, or an AI model on this device', 'Detects the language; a glossary of terms to keep', 'Two boxes or line by line; copy, download, or both languages in one file'] }),
     A('recorder', 'app', 'Slop Recorder', 'recorder/', 'Record your screen, webcam or microphone. Nothing uploaded.', { title: 'Screen recorder', group: 'creative', tool: true,
       accepts: ['video/webm', 'video/mp4', 'audio/webm'],
       features: ['Screen, window, tab, webcam, microphone, or screen with webcam in a corner', 'Countdown, pause and resume, and a live timer', 'Trim the start and end after recording', 'WebM, MP4 or GIF; save to Slop Drive or open in SlopCut'],
       icon: 'film', status: 'beta' }),
+    A('shrink', 'app', 'Slop Shrink', 'shrink/', 'Shrink a video to fit Discord, email or any size limit. Nothing uploaded.', { title: 'Video compressor to a target size', group: 'creative', tool: true, accepts: ['video/*'], icon: 'film', status: 'beta', features: ['Goals for Discord (10 MB) and email (25 MB), or any size', 'The bitrate worked out from the length, two passes to fit', 'Picture size and frame rate picked for the goal, or your own', 'Fast on this browser\'s own encoder, the video engine for the rest', 'MP4 or WebM; save to Slop Drive or open in SlopCut'] }),
+    A('audio', 'app', 'Slop Audio', 'audio/', 'Cut, join and clean up audio, then save MP3 or WAV. Nothing uploaded.', { title: 'Audio editor and MP3 cutter', group: 'creative', tool: true, accepts: ['audio/*', 'video/mp4', 'video/webm', 'video/quicktime'],
+      features: ['A wave with zoom: select, cut, copy, paste, trim, delete or silence', 'Join files in order, with a gap or a crossfade, and move them', 'Fades, volume, normalise, speed and pitch, equaliser, reverse', 'Noise reduction that learns the hiss or hum', 'MP3, WAV, M4A and iPhone ringtones; Undo and Redo'], icon: 'spark', status: 'beta' }),
+    A('stems', 'app', 'Slop Stems', 'stems/', 'Remove vocals, split a song into stems, find its BPM and key. Nothing uploaded.', { title: 'Vocal remover and stem splitter', group: 'creative', tool: true, accepts: ['audio/*', 'video/mp4', 'video/webm', 'video/quicktime'], icon: 'spark', status: 'beta',
+      features: ['Instant karaoke: the voice taken out of the middle of the mix, the bass and kick kept', 'Vocals, drums, bass and other with an AI model on this device (Spleeter)', 'BPM and musical key with its Camelot code, a beat click and tap tempo', 'Solo, mute and volume for each stem; the mix or each stem as WAV or MP3'] }),
     A('signature', 'app', 'Slop Signature', 'signature/', 'An email signature for Gmail, Outlook or Apple Mail. Nothing uploaded.', { title: 'Email signature generator', group: 'business', tool: true,
       features: ['Name, title, company, phone, email, website, address and social links', 'Four templates, your colour and font, a logo or photo', 'Copy into Gmail, Outlook or Apple Mail, or download the HTML'],
       accepts: ['image/*'], icon: 'doc' }),
     A('qr', 'app', 'QR SLOP', 'qr/', 'QR codes for links, Wi-Fi, contacts and more. Nothing uploaded.', { title: 'QR code generator', group: 'business', tool: true,
       features: ['Text, links, email, phone, SMS, Wi-Fi, vCard, location and events', 'Colours, error correction and a transparent background', 'Download as SVG or PNG, or copy the text', 'Batch: one code per line'],
       icon: 'grid', status: 'building' }),
+    A('wheel', 'app', 'Slop Wheel', 'wheel/', 'Spin a wheel of names, make teams, flip a coin or roll dice. Nothing uploaded.', { title: 'Spin the wheel: random name picker', group: 'business', tool: true, accepts: ['text/plain', 'text/csv', 'application/json'], features: ['Names or options typed or pasted, with weights for more chance', 'A fair spin with a winner pop; remove the winner for a raffle', 'Teams, coin flips, dice and random numbers', 'A history of results, and a link that shares the list'], icon: 'spark', status: 'beta' }),
     A('colors', 'app', 'Slop Colors', 'colors/', 'Pick colours from pictures, make palettes and check contrast. Nothing uploaded.', { title: 'Colour picker, palette generator and contrast checker', group: 'creative', tool: true,
       accepts: ['image/*'],
       features: ['Eyedropper with a magnifier, and the main colours of a picture', 'Harmonies, tints, shades and a 50 to 950 ramp', 'WCAG contrast check with a fix for failing text', 'HEX, RGB, HSL, OKLCH and CMYK', 'Export CSS, Tailwind, JSON, ASE and GPL; save to Slop Drive'],
@@ -192,6 +196,8 @@
       creates: [{ label: 'Font', ext: 'sfont', mime: 'application/x-slop-font' }],
       features: ['Glyph grid for Latin, Latin-1 and Latin Extended-A (å ä ö included)', 'Pen, shapes, strokes, union and subtract, snapping to the metric lines', 'Trace handwriting from a printable sheet or a photo; draw from SVG', 'Open TTF, OTF, WOFF and WOFF2 to edit; kerning pairs; type test', 'Export TTF, OTF, WOFF2 and WOFF with a CSS @font-face rule'],
       icon: 'pen', status: 'beta' }),
+    A('trace', 'app', 'Slop Trace', 'trace/', 'Turn logos, scans and icons into clean SVG. Nothing uploaded.', { title: 'Image to SVG converter', group: 'creative', tool: true, accepts: ['image/*'], features: ['Black and white with a threshold, or colour with one layer per colour', 'Smooth curves and crisp corners: detail, smoothing, corners and speckle removal', 'Presets for logos, line art, icons and photos; leave out any colour', 'The original and the trace side by side, zoomed together', 'Download the SVG, copy it, or open it in SlopVector'], icon: 'pen', status: 'beta' }),
+    A('diagram', 'app', 'Slop Diagram', 'diagram/', 'Flowcharts and diagrams, drawn or written as Mermaid text. Nothing uploaded.', { title: 'Diagram and flowchart editor', group: 'creative', accepts: ['text/vnd.mermaid', 'application/x-slop-diagram'], icon: 'grid', status: 'beta', features: ['Boxes, rounded boxes, diamonds, circles, cylinders and notes', 'Links that stay attached and go around the boxes', 'Mermaid flowchart text, both ways, as you type', 'Align, spread out, snap to the grid, undo and redo', 'Export SVG and PNG; save and open its own .json'] }),
     A('workflows', 'app', 'Slop Workflows', 'workflows/', 'Chain apps into one workflow for a batch of files. Nothing uploaded.', { weight: 2, title: 'Batch workflows across apps', group: 'creative', tool: true,
       accepts: ['image/*', 'application/pdf'],
       features: ['Remove background, watermark, resize, upscale and clean in one run', 'Every File convert conversion as a step', 'PDF merge, compress, password and OCR', 'Templates, saved workflows, .slopflow files and links', 'Progress per file per step; results as a ZIP or to Slop Drive'],
@@ -234,6 +240,8 @@
       accepts: ['image/*'],
       features: ['Drop photos or a whole folder, then swipe one at a time', 'Like, dislike, skip and tag with the arrow keys or the buttons', 'Download the liked photos as a ZIP, save them to Slop Drive, or the list as CSV'],
       icon: 'grid' }),
+    A('collage', 'app', 'Slop Collage', 'collage/', 'Photo collages in a grid, a mosaic or freeform, for print and social. Nothing uploaded.', { title: 'Photo collage maker', group: 'creative', tool: true, accepts: ['image/*'],
+      features: ['2 to 9 photos: grids, mosaics and freeform', 'Drag a photo to move it, zoom it, or drop it on another cell to swap', 'Spacing, borders, rounded corners, background and captions', 'Square, story and banner sizes; A4, Letter and 10 × 15 cm at 300 dpi', 'PNG, JPEG or PDF, with undo'], icon: 'grid', status: 'beta' }),
     A('gallery', 'app', 'Slop Gallery', 'gallery/', 'Your photo library, on this device.', { title: 'Photo gallery', group: 'creative',
       accepts: ['image/*'],
       features: ['Timeline, albums & favourites', 'Camera RAW thumbnails and viewer', 'Sort mode: like, dislike and tag', 'Exact duplicate finder', 'One-file backup & restore'],
@@ -254,24 +262,16 @@
    * tagline. Every visible app name reads through these: apps.js swaps them in (name, title, tagline; the brand name stays
    * in brandName), and slopAppName(app) adds the chosen language's 'app.<id>' string (shared/i18n/<lang>-apps.js). */
   const PLAIN = {
-    photoslop: ['Image Editor', 'Edit photos with layers, masks and filters.'], vector: ['Vector Editor', 'Draw vector graphics with pens, shapes and layers.'],
-    pdf: ['PDF Editor'], label: ['Label Designer'], cutout: ['Background Remover'], aitools: ['AI Tools'], reports: ['Reports'],
-    ocr: ['OCR'], scan: ['Document Scanner'], html2pdf: ['HTML to PDF'], clean: ['Metadata Remover'], ai: ['Assistant'],
-    docs: ['Documents', 'Write documents with pages, styles and lists. Opens and saves DOCX.'],
-    tables: ['Spreadsheets', 'Spreadsheets with formulas, charts and pivot tables. Opens and saves XLSX.'],
-    slides: ['Presentations', 'Build slide decks with themes and layouts. Opens and saves PPTX.'],
-    press: ['Page Layout', 'Lay out pages for print with master pages and text frames.'],
-    remix: ['Video Remix', 'Clips and photos in, an automatic edit out, then fine-tune in the video editor.'],
-    slopedit: ['Video Editor'], resize: ['Resizer'], upscale: ['Upscaler'], watermark: ['Watermark'], contacts: ['Contacts'],
-    inventory: ['Inventory'], orders: ['Orders'], quotes: ['Quotes'], purchases: ['Purchase Orders'], timesheets: ['Timesheets'],
-    expenses: ['Expenses'], invoices: ['Invoices'], notes: ['Notes'], paste: ['Paste'], effects: ['Motion Graphics'],
-    img3d: ['Image to 3D'], sheetview: ['Spreadsheet Viewer'], hex: ['Hex Editor'], eml: ['Email Viewer'], checksum: ['Checksum'],
-    diff: ['Compare'], nodes: ['Node Calculator'], serials: ['Serial Counter'], transcribe: ['Transcription'],
-    recorder: ['Screen Recorder'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'],
-    workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'],
-    calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
-    admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'],
-    sorter: ['Photo Sorter'], gallery: ['Gallery'], '3d': ['3D Modeller'], music: ['Music Player'],
+    photoslop: ['Image Editor', 'Edit photos with layers, masks and filters.'], vector: ['Vector Editor', 'Draw vector graphics with pens, shapes and layers.'], pdf: ['PDF Editor'], label: ['Label Designer'], cutout: ['Background Remover'], aitools: ['AI Tools'], reports: ['Reports'],
+    ocr: ['OCR'], scan: ['Document Scanner'], html2pdf: ['HTML to PDF'], clean: ['Metadata Remover'], ai: ['Assistant'], docs: ['Documents', 'Write documents with pages, styles and lists. Opens and saves DOCX.'],
+    tables: ['Spreadsheets', 'Spreadsheets with formulas, charts and pivot tables. Opens and saves XLSX.'], slides: ['Presentations', 'Build slide decks with themes and layouts. Opens and saves PPTX.'],
+    press: ['Page Layout', 'Lay out pages for print with master pages and text frames.'], remix: ['Video Remix', 'Clips and photos in, an automatic edit out, then fine-tune in the video editor.'],
+    slopedit: ['Video Editor'], resize: ['Resizer'], upscale: ['Upscaler'], watermark: ['Watermark'], compress: ['Image Compressor'], contacts: ['Contacts'], inventory: ['Inventory'], orders: ['Orders'], quotes: ['Quotes'], purchases: ['Purchase Orders'], timesheets: ['Timesheets'],
+    expenses: ['Expenses'], invoices: ['Invoices'], notes: ['Notes'], paste: ['Paste'], effects: ['Motion Graphics'], img3d: ['Image to 3D'], sheetview: ['Spreadsheet Viewer'], hex: ['Hex Editor'], eml: ['Email Viewer'], checksum: ['Checksum'], unzip: ['Archive Extractor'],
+    diff: ['Compare'], text: ['Word Counter'], nodes: ['Node Calculator'], serials: ['Serial Counter'], transcribe: ['Transcription'], speak: ['Text to Speech'], translate: ['Translator'],
+    recorder: ['Screen Recorder'], shrink: ['Video Compressor'], audio: ['Audio Editor'], stems: ['Vocal Remover'], signature: ['Email Signature'], qr: ['QR Code Generator'], colors: ['Colours'], fontcreator: ['Font Creator'], trace: ['Image to SVG'], diagram: ['Diagram Editor'],
+    workflows: ['Workflows'], convert: ['File Converter'], calculator: ['Calculator'], time: ['World Clock'], crm: ['CRM'], calendar: ['Calendar'], todo: ['To-do'], projects: ['Projects'], reminders: ['Reminders'], ledger: ['Ledger'],
+    admin: ['Admin'], drive: ['Files', 'Every file from every app, in one place on this device.'], code: ['Code Editor'], sorter: ['Photo Sorter'], collage: ['Collage Maker'], gallery: ['Gallery'], '3d': ['3D Modeller'], music: ['Music Player'], wheel: ['Random Picker'],
     authenticator: ['AI Text Detector', 'Check whether a text reads as machine-written.'], 'paint-classic': ['Paint Classic', 'A simple paint program in the classic style.'],
   };
   window.SLOP_ALL_APPS = window.SLOP_APPS;   // with the apps a profile hides (registry checks read this one)

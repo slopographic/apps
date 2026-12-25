@@ -19,7 +19,15 @@ import { TASKS as raw } from './raw.mjs';
 import { TASKS as compare } from './compare.mjs';
 import { TASKS as colors } from './colors.mjs';
 import { TASKS as recorder } from './recorder.mjs';
+import { TASKS as shrink } from './shrink.mjs';
 import { TASKS as fontcreator } from './fontcreator.mjs';
 import { TASKS as filemaker } from './filemaker.mjs';
+import { TASKS as compress } from './compress.mjs';
+import { TASKS as wheel } from './wheel.mjs';
+import { TASKS as trace } from './trace.mjs';
+import { TASKS as unzip } from './unzip.mjs';
+import { TASKS as translate } from './translate.mjs';
+import { TASKS as diagram } from './diagram.mjs';
+import { TASKS as collage } from './collage.mjs';
 
-export const FACTS = [...cutout, ...creative, ...creative2, ...creative3, ...documents, ...documents2, ...documents3, ...documents4, ...business, ...business2, ...business3, ...everyday, ...everyday2, ...threed, ...finance, ...raw, ...compare, ...recorder, ...colors, ...fontcreator, ...filemaker];
+export const FACTS = [...cutout, ...creative, ...creative2, ...creative3, ...documents, ...documents2, ...documents3, ...documents4, ...business, ...business2, ...business3, ...everyday, ...everyday2, ...threed, ...finance, ...raw, ...compare, ...recorder, ...shrink, ...colors, ...fontcreator, ...trace, ...diagram, ...filemaker, ...compress, ...wheel, ...unzip, ...translate, ...collage];

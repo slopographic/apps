@@ -187,6 +187,10 @@ pasted into a field) says why with an `// intake-ok: …` comment. When an app b
 
 ## Migrated (every entry point through take; duplicates deleted)
 
+- **Slop Trace** (`trace/js/io.js`, spec `trace`, on the shared intake from the start): Open picture…, the drop zone and
+  its sample, the empty page's second sample (`SlopIntake.sample`), a drop anywhere, a paste, Open from Slop Drive, ?drive=
+  launch. Out: Open in SlopVector is `SlopOuttake.send('vector')`; More ▸ Open in… is `SlopOuttake.items` (with Save to
+  Slop Drive…). `tests/trace/trace.test.html`.
 - **Slop PDF** (`pdf/js/ui/drop.js` spec `pdf`; parts `pdf.image` (paste-image.js), `pdf.logo` (watermark-panel.js),
   `pdf.images-to-pdf` (exports.js), `pdf.macro-test` (macro/ui.js)): drop on the stage / tab strip / a split pane (mode
   and data from the drop's place), the zone and Choose files, File ▸ Open, Insert pages from file (mode add, data.at),
@@ -320,6 +324,10 @@ pasted into a field) says why with an `// intake-ok: …` comment. When an app b
   launchQueue. Every source now takes the same files (vCard, CSV, TSV, text, .scontacts; a drop used to refuse .tsv and
   .scontacts). Choose photo… is the part. The drag of contacts onto a group stays (`intake-ok`).
   `tests/intake/contacts.test.html`.
+- **Slop Unzip** (`unzip/js/main.js`, spec `unzip`): Open… and From Slop Drive… (the header, Ctrl+O; `data.open`: an
+  archive opens even over the new ZIP), New ZIP from files… and Add a folder… (`data.pack`), a drop on the zone, the tree or
+  the view (folders through `SlopDrop.folders`), the sample, a paste, ?drive= launch and launchQueue. An archive opens as
+  a tab; other files go into the new ZIP. Out: a file's Open in… is `SlopOuttake.items`. `tests/unzip/unzip.test.html`.
 - **Slop Checksum** (`checksum/js/checksum.js`, spec `checksum`, one file): the box is a button (the intake's picker; was
   a label with a file input) and a drop target (`dropTarget`), and a paste (new). The page now loads shared/intake.
   `tests/intake/checksum.test.html`.

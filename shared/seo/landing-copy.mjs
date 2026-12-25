@@ -8,10 +8,10 @@ import { hydrate, seg } from './i18n.mjs';
 const IDS = [
   'best', 'all-tools', 'watermark', 'photoslop', 'vector', 'pdf', 'label', 'cutout',
   'aitools', 'reports', 'ocr', 'scan', 'html2pdf', 'clean', 'ai', 'docs', 'tables',
-  'slides', 'press', 'remix', 'slopedit', 'resize', 'upscale', 'contacts', 'inventory',
+  'slides', 'press', 'remix', 'slopedit', 'resize', 'upscale', 'compress', 'contacts', 'inventory',
   'orders', 'quotes', 'purchases', 'timesheets', 'expenses', 'invoices', 'notes', 'paste',
-  'effects', 'img3d', 'sheetview', 'hex', 'eml', 'checksum', 'diff', 'nodes',
-  'sorter', 'signature', 'transcribe', 'recorder', 'serials', 'qr', 'colors', 'fontcreator',
+  'effects', 'img3d', 'sheetview', 'hex', 'eml', 'checksum', 'unzip', 'diff', 'text', 'nodes',
+  'sorter', 'collage', 'signature', 'transcribe', 'speak', 'translate', 'recorder', 'shrink', 'audio', 'stems', 'serials', 'qr', 'wheel', 'colors', 'fontcreator', 'trace', 'diagram',
   'workflows', 'convert', 'calculator', 'time', 'crm', 'calendar', 'todo', 'projects',
   'reminders', 'ledger', 'admin', 'drive', 'code', 'gallery', '3d', 'music',
   'paint-classic', 'slop-365', 'creative-slop-pro', 'compare',

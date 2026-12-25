@@ -188,6 +188,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "compress": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "contacts": {
   "create": true,
   "add": true,
@@ -332,7 +341,25 @@
   "snapshot": "page",
   "driven": true
  },
+ "unzip": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "diff": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "text": {
   "create": true,
   "add": true,
   "edit": true,
@@ -368,7 +395,25 @@
   "snapshot": "page",
   "driven": true
  },
+ "speak": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "recorder": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "shrink": {
   "create": true,
   "add": true,
   "edit": true,
@@ -395,6 +440,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "wheel": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "colors": {
   "create": true,
   "add": true,
@@ -405,6 +459,15 @@
   "driven": true
  },
  "fontcreator": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "trace": {
   "create": true,
   "add": true,
   "edit": true,
@@ -539,6 +602,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "collage": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "gallery": {
   "create": true,
   "add": true,
@@ -558,6 +630,42 @@
   "driven": true
  },
  "music": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "audio": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "stems": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "translate": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "diagram": {
   "create": true,
   "add": true,
   "edit": true,
