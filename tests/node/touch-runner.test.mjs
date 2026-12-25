@@ -1,7 +1,7 @@
 // The touch mode of the test runner (tests/touch.mjs): which pages run, on which device, and the CDP touches it sends.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { touchDevice, isTouchPage, cdpTouch, paced, DEFAULT_DEVICE } from '../touch.mjs';
+import { touchDevice, isTouchPage, cdpTouch, paced, taps, DEFAULT_DEVICE } from '../touch.mjs';
 
 const list = {
   'iPad Pro 11 landscape': { viewport: { width: 1194, height: 834 }, isMobile: true, hasTouch: true, defaultBrowserType: 'webkit' },
@@ -44,4 +44,20 @@ test('a paced gesture: each step at its own time from t0, stamped with it, never
   assert.deepEqual(g.map((s) => s.when), [1000, 1040, 1040]);
   assert.deepEqual(g.map((s) => s.params.timestamp), [1, 1.04, 1.04]);
   assert.deepEqual(g.map((s) => s.params.type), ['touchStart', 'touchEnd', 'touchStart']);
+});
+
+test('a double tap from the runner: the second tap goes gap ms after the first, without waiting for the page to take it', async () => {
+  const log = [], waits = [];
+  let release;
+  const busy = new Promise((r) => { release = r; });
+  const tap = (x, y) => { log.push([x, y]); return log.length === 1 ? busy : Promise.resolve(); }; // the page has not taken the first
+  const done = taps(tap, { x: 3, y: 4, n: 2, gap: 90 }, async (ms) => { waits.push(ms); });
+  await new Promise((r) => setImmediate(r));
+  assert.deepEqual(log, [[3, 4], [3, 4]]);
+  assert.deepEqual(waits, [90]);
+  release();
+  assert.equal(await done, true);
+  const one = [];
+  await taps((x, y) => { one.push([x, y]); }, { x: 1, y: 2 }, async () => assert.fail('no wait for one tap'));
+  assert.deepEqual(one, [[1, 2]]);
 });

@@ -133,6 +133,9 @@
       await gesture(p, [{ type: 'start', points: one(p) }, { type: 'end', at: 40 }, { type: 'start', points: one(p), at: 130 }, { type: 'end', at: 170 }], 2);
       return sleep(420);
     }
+    // both taps from the runner, 90 ms apart by its clock (a tap per bridge call waits on a busy page in between, and
+    // the second came after the layer's 300 ms: two single taps)
+    if (await bridge({ op: 'tap', x: p.x, y: p.y, n: 2, gap: 90 })) return sleep(420);
     await tap(at); await sleep(90); await tap(at); return sleep(420);
   }
 
