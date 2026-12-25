@@ -135,8 +135,9 @@
         // Covers: invoices/js/ui/commands.js, orders/js/ui/commands.js, quotes/js/ui/commands.js, purchases/js/ui/commands.js
         // Covers: invoices/js/ui/editor.js, orders/js/ui/editor.js, quotes/js/ui/editor.js, purchases/js/ui/editor.js
         const E = W[a.ns].editor, on = () => a.cmd.map((id) => W.SlopCmd.list().find((c) => c.id === id).enabled);
+        if (E.isDirty()) await E.save();   // the layout picked in the step before (Quotes and Orders have no next step that saves it)
         W[a.ns].app.go('new');
-        await waitFor(() => !$('view-edit').hidden && $('eCustomer').options.length > 1 && !E.id());
+        await waitOr(() => !$('view-edit').hidden && $('eCustomer').options.length > 1 && !E.id(), () => `a new ${a.app} (edit view hidden: ${$('view-edit').hidden}, open id: ${E.id()})`);
         set($('eCustomer'), $('eCustomer').options[1].value);
         set(D.querySelector('#eLines .line-card [data-f="description"]'), 'Ctrl+S');
         D.querySelector('#eLines .line-card [data-f="remove"]').click();   // Remove at once, with Undo in the toast
@@ -160,7 +161,7 @@
       it('the list picks rows (Ctrl click) and its bar offers the bulk actions on them', async () => {
         // Covers: invoices/js/ui/list.js, orders/js/ui/list.js, quotes/js/ui/list.js, purchases/js/ui/list.js, shared/ui/list.js
         const host = $(a.summary.replace('Summary', 'Rows')), box = () => host.querySelector('.sl-list');
-        await waitFor(() => box() && box().querySelectorAll('.sl-row').length === 2);
+        await waitOr(() => box() && box().querySelectorAll('.sl-row').length === 2, () => `two rows in the list (${box() ? box().querySelectorAll('.sl-row').length : 'no .sl-list'})`);
         expect(box().getAttribute('role')).toBe('listbox');
         for (const r of box().querySelectorAll('.sl-row')) r.dispatchEvent(new W.MouseEvent('click', { bubbles: true, cancelable: true, ctrlKey: true }));
         const bar = host.querySelector('.sl-bulk'), labels = () => [...bar.querySelectorAll('button')].map((b) => b.textContent);
