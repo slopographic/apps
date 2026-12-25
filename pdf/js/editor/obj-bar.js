@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var SP = window.SP, U = SP.util, E = SP.engine, Ed = SP.editor, S = Ed._, O = S.obj, Ob = window.SlopPdfObjs, Mv = window.SlopPdfMove;
-  var N = O.act = {}, pop = null, arrangeBtn = null;
+  var N = O.act = {}, arrangeBtn = null;
   var ORDER = { front: 'pdf.ed.obj_front', forward: 'pdf.ed.obj_forward', backward: 'pdf.ed.obj_backward', back: 'pdf.ed.obj_back' };
 
   function run(fn) { return Promise.resolve().then(fn).catch(function (err) { console.error(err); SlopUI.toast(U.t('pdf.ed.op_failed', { err: String((err && err.message) || '') })); }); }
@@ -87,23 +87,20 @@
     if (fn) b.addEventListener('click', function () { run(function () { return fn.length ? fn(b) : fn(); }); });
     return b;
   }
-  function closePop() { if (pop) { pop.hidden = true; arrangeBtn.setAttribute('aria-expanded', 'false'); } }
+  var arrangeMenu = null;
+  function closePop() { if (arrangeMenu && arrangeMenu.isOpen()) arrangeMenu.close(); }
   function build(h) {
     var sep = function () { return h('span', { class: 'selbar-sep', 'aria-hidden': 'true' }); };
-    arrangeBtn = btn(h, 'arrange', 'pdf.ed.obj_arrange', null, { 'aria-haspopup': 'menu', 'aria-expanded': 'false' });
-    arrangeBtn.addEventListener('click', function () { var open = pop.hidden; closePop(); if (open) { pop.hidden = false; arrangeBtn.setAttribute('aria-expanded', 'true'); pop.querySelector('button').focus(); } });
-    pop = h('div', { class: 'selbar-pop obj-pop', role: 'menu', 'aria-label': U.t('pdf.ed.obj_arrange'), 'data-i18n-attr': 'aria-label:pdf.ed.obj_arrange', hidden: true },
-      ['front', 'forward', 'backward', 'back'].map(function (k) { return [k, ORDER[k]]; }).map(function (d) {
-        var b = h('button', { type: 'button', class: 'selbar-btn', role: 'menuitem', 'data-act': 'obj-' + d[0], 'data-i18n': d[1] }, U.t(d[1]));
-        b.addEventListener('click', function () { closePop(); run(function () { return N.order(d[0]); }); });
-        return b;
-      }));
-    document.addEventListener('pointerdown', function (e) { if (pop && !pop.hidden && !pop.contains(e.target) && e.target !== arrangeBtn) closePop(); }, true);
+    arrangeBtn = btn(h, 'arrange', 'pdf.ed.obj_arrange', null);
+    // Arrange: the shared menu button (shared/ui/menubutton.js: the arrow keys, Escape, focus back on the button)
+    arrangeMenu = SlopMenuButton.attach(arrangeBtn, { label: U.t('pdf.ed.obj_arrange'), search: false,
+      items: function () { return ['front', 'forward', 'backward', 'back'].map(function (k) { return { value: k, label: U.t(ORDER[k]) }; }); },
+      onPick: function (k) { run(function () { return N.order(k); }); } });
     var row = h('div', { class: 'selbar-row obj-row' },
       arrangeBtn, btn(h, 'turn', 'pdf.ed.obj_turn90', function () { return N.turn(90); }), btn(h, 'duplicate', 'ui.duplicate', function () { return N.duplicate(); }), sep(),
       btn(h, 'replace', 'pdf.ed.obj_replace_image', function () { return N.replace(); }), btn(h, 'save', 'pdf.ed.obj_save_image', function () { return N.save(); }), btn(h, 'open', 'pdf.ed.obj_open_in', function (b) { return N.openIn(b); }),
       btn(h, 'pages', 'pdf.bulk.on_pages', function () { return SP.app.openBulkAt(document.querySelector('.obj-layer .obj-box'), 'erase'); }), sep(),
-      btn(h, 'delete', 'ui.delete', function () { return N.remove(); }, { tip: 'pdf.ed.delete_tip', 'aria-keyshortcuts': 'Delete', class: 'selbar-btn is-danger' }), pop);
+      btn(h, 'delete', 'ui.delete', function () { return N.remove(); }, { tip: 'pdf.ed.delete_tip', 'aria-keyshortcuts': 'Delete', class: 'selbar-btn is-danger' }));
     return row;
   }
   function refresh(row) {

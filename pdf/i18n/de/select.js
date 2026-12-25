@@ -37,6 +37,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'pdf.se.undo_move_n': "{n} Elemente verschieben",
   'pdf.se.undo_move_para_page': "Absatz auf Seite verschieben",
   'pdf.se.undo_move_to_page': "Auf Seite verschieben",
+  "pdf.se.undo_move_n_to_page": "{n} Objekte auf Seite verschieben",
+  "pdf.se.undo_copy_n_to_page": "{n} Objekte auf Seite kopieren",
   'pdf.se.undo_paste': "{n} Elemente einfügen",
   'pdf.se.undo_paste#one': "{n} Element einfügen",
   'pdf.se.undo_paste_pages': "Auf {n} Seiten einfügen",

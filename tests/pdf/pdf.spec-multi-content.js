@@ -2,8 +2,11 @@
    touches and the pictures wholly inside it; Shift+click and Ctrl+click add one or take it away; the group moves together
    (a drag, the arrow keys) and Delete (or the right-click menu) deletes all of it, one undo step each, and the saved file
    follows; the Select setting picks everything, the page's content only, or only what was added; a drag on a big picture
-   behind the text draws a box, a click still selects it.
-   Covers: pdf/js/editor/multi-content.js, pdf/js/editor/multi-sel.js, pdf/js/editor/obj-derive.js, pdf/js/editor/para-model.js,
+   behind the text draws a box, a click still selects it; Undo waits while a move is still being made; pictures painted
+   with no q/cm of their own (and an inline image) move and delete together in one rewrite; a right-click on a selected
+   picture or text block opens its own menu (SlopCtx), not the page's.
+   Covers: shared/ctxmenu.js, pdf/js/editor/block-mark.js, pdf/js/organize/drag.js, pdf/js/organize/grid.js,
+     pdf/js/organize/keys.js, pdf/js/core/history.js, pdf/js/tools/history-panel.js, pdf/js/ui/app.js, pdf/js/editor/multi-content.js, pdf/js/editor/multi-sel.js, pdf/js/editor/obj-derive.js, pdf/js/editor/para-model.js,
      pdf/js/ui/commands.js, pdf/js/ui/context.js, pdf/js/ui/ctxbars.js */
 (function () {
   'use strict';
@@ -24,6 +27,14 @@
       pg.drawImage(im, { x: 260, y: 60, width: 60, height: 40 });
     });
   }
+  /** Raw content: two pictures drawn with no q/cm of their own inside one outer q … cm (at 40,60 and 160,60, 60 × 40, PDF
+   * space), and an inline image at 300,200 (40 × 20). */
+  const bare = () => PP.pdf(async (pg, f) => {
+    const pic = await PT.picture(30, 20, '#3366cc', 'jpeg'), im = await f.doc.embedJpg(pic.bytes), nm = pg.node.newXObject('Im', im.ref).toString();
+    const text = 'q 60 0 0 40 40 60 cm ' + nm + ' Do 1 0 0 1 2 0 cm ' + nm + ' Do Q\nq 40 0 0 20 300 200 cm BI /W 2 /H 2 /CS /G /BPC 8 ID zzzz EI Q\n';
+    pg.node.addContentStream(f.doc.context.register(f.doc.context.stream(text)));
+  });
+  const all = (list) => list.filter((p) => p.kind === 'image' || p.kind === 'inline').map((p) => p.kind + ' ' + p.box[0] + ',' + p.box[1]).sort();
   async function open(name, bg) { const p = await SE.open(await mixed(bg), name); await objs(); return p; }
   const boxes = (list) => list.filter((p) => p.kind === 'image').map((p) => p.box[0] + ',' + p.box[1]).sort();
 
@@ -46,6 +57,69 @@
       PT.A.undo();
       expect(PT.E.state.pages[0].f).toBe(f0);
       expect(PT.E.state.pages[0].annots.length).toBe(0);
+    }, { timeout: 90000 });
+
+    it('Undo while a move is still being made waits: the earlier step stays and the move lands as its own step', async () => {
+      await open('mc-held.pdf');
+      SE.Ed().addAnnot(SE.box('U1', 200, 160), 'Add');
+      await SE.drag(SE.at(20, 25), 330 * z(), 105 * z());
+      await waitFor(() => C().blocks.length === 2 && C().objs.length === 1, { timeout: 5000 });
+      const ids = SE.S().selectedIds();
+      const going = C().apply([5, 0]);
+      expect(PT.E.held()).toBe(true);
+      expect(PT.A.undo()).toBe(null);
+      expect(PT.E.undo()).toBe(null);
+      await going;
+      expect(PT.E.held()).toBe(false);
+      expect(PT.E.undoLabel()).toBe('Move ' + (3 + ids.length) + ' items');
+      expect(PT.E.state.pages[0].annots.some((a) => a.id === 'U1')).toBe(true, 'the box added before is still there');
+      expect(PT.E.canRedo()).toBe(false);
+      PT.A.undo();
+      expect(PT.E.undoLabel()).toBe('Add');
+    }, { timeout: 90000 });
+
+    it('pictures with no q/cm of their own and an inline image move in one step, then delete in one step', async () => {
+      await SE.open(await bare(), 'mc-bare.pdf', { text: false }); await objs(); // pictures only: no text layer to wait for
+      expect(all(await PT.painted(await PT.E.build()))).toEqual(['image 160,60', 'image 40,60', 'inline 300,200']);
+      const sel = async () => {
+        await objs(); // the objects of the content shown now (a move made a new copy)
+        await SE.drag(SE.at(20, 90), 340 * z(), 190 * z());
+        try { await waitFor(() => C().objs.length === 3, { timeout: 5000 }); } catch (e) { throw new Error('selected ' + JSON.stringify(C().objs) + ' of ' + JSON.stringify((await objs()).map((o) => o.id + ' ' + o.box))); }
+      };
+      await sel();
+      expect(C().blocks.length).toBe(0);
+      SE.key(doc().body, 'ArrowRight', { shiftKey: true });
+      await waitFor(() => PT.E.undoLabel() === 'Move 3 items', { timeout: 20000 });
+      expect(all(await PT.painted(await PT.E.build()))).toEqual(['image 170,60', 'image 50,60', 'inline 310,200']);
+      SE.Ed().select(null); C().clear();
+      await sel();
+      SE.key(doc().body, 'Delete');
+      await waitFor(() => PT.E.undoLabel() === 'Delete 3 items', { timeout: 20000 });
+      expect(all(await PT.painted(await PT.E.build()))).toEqual([]);
+      PT.A.undo();
+      expect(all(await PT.painted(await PT.E.build()))).toEqual(['image 170,60', 'image 50,60', 'inline 310,200']);
+    }, { timeout: 90000 });
+
+    it('a right-click on a selected picture or text block opens its own menu, whose items act on it', async () => {
+      await open('mc-ctx.pdf');
+      const menu = () => [...doc().querySelectorAll('.sui-menu .sui-row')].map((r) => r.querySelector('.sui-lbl').textContent);
+      const right = (el) => { const r = el.getBoundingClientRect(); el.dispatchEvent(new PT.win.MouseEvent('contextmenu', { bubbles: true, cancelable: true, button: 2, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2 })); };
+      await SE.tap(SE.at(300, 60)); // picture A
+      const box = await waitFor(() => doc().querySelector('.obj-layer .obj-box'), { timeout: 5000 });
+      right(box);
+      expect(menu()).toContain('Arrange');
+      expect(menu()).toContain('Turn 90°');
+      expect(menu()).not.toContain('Fit page');
+      [...doc().querySelectorAll('.sui-menu .sui-row')].find((r) => r.textContent.includes('Delete')).click();
+      await waitFor(() => /^Delete/.test(PT.E.undoLabel()), { timeout: 20000 });
+      expect(boxes(await PT.painted(await PT.E.build()))).toEqual(['260,60']);
+      await SE.tap(SE.at(60, 45)); // the first paragraph
+      const frame = await waitFor(() => SE.P().sel && SE.P().sel.blocks && doc().querySelector('.para-frame'), { timeout: 5000 });
+      right(frame);
+      expect(menu()).toContain('Edit text');
+      expect(menu()).toContain('Mark up');
+      expect(menu()).not.toContain('Fit page');
+      PT.win.SlopUI.closeMenu();
     }, { timeout: 90000 });
 
     it('Delete deletes the whole group in one step; the arrow keys move it in one step', async () => {

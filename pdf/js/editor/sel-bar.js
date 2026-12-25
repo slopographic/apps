@@ -25,6 +25,7 @@
     ['colour', 'pdf.ed.sb_colour', null, 1],
     ['copy', 'ui.copy', function () { return A.copy(); }, 2],
     ['comment', 'pdf.ed.sb_comment', function () { return A.comment(); }, 2],
+    ['link', 'pdf.ed.sb_link', function () { return A.link(); }, 2],
     ['edit', 'pdf.ed.edit_text', function () { return A.editText(); }, 2],
     ['remove', 'ui.remove', function () { return A.remove(); }, 3],
     ['redact', 'pdf.ed.sb_redact', function () { return A.redact(); }, 3],
@@ -138,9 +139,11 @@
     bar.setAttribute('aria-label', t('pdf.ed.sb_selected', { what: N.name(a) }));
   }
 
-  /** Tab from a selection moves into the bar; Escape anywhere with the bar up dismisses it. */
+  /** Tab from a selection moves into the bar; Escape anywhere with the bar up dismisses it. A menu the bar opened
+      (Arrange, shared/ui/menubutton.js) sits outside it in the body and handles its own keys: Escape closes only it. */
   function onDocKey(e) {
     if (!bar || bar.hidden || bar.contains(e.target) || editable(e.target)) return;
+    if (e.target.closest && e.target.closest('.smb-menu')) return;
     if (e.key === 'Tab' && !e.shiftKey) {
       var first = (shown ? prow[shown.id] : mode === 'annot' ? arow : row).querySelector('button:not([hidden])');
       if (first) { e.preventDefault(); first.focus(); }

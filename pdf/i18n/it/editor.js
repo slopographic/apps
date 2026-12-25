@@ -218,4 +218,15 @@ window.SlopI18n && window.SlopI18n.add('it', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'Il testo precedente non può essere rimosso da questa pagina; è nascosto sotto una copertura.',
+  'pdf.ed.link_add': 'Aggiungi collegamento',
+  'pdf.ed.link_edit': 'Modifica collegamento',
+  'pdf.ed.link_edit_dots': 'Modifica collegamento…',
+  'pdf.ed.link_target': 'Indirizzo web, e-mail o numero di pagina',
+  'pdf.ed.link_ph': 'https://example.com o 3',
+  'pdf.ed.link_no_page': 'Non esiste la pagina {n}: il documento ne ha {total}.',
+  'pdf.ed.link_refused': 'Solo indirizzi web (http, https) e e-mail possono essere collegamenti.',
+  'pdf.ed.undo_add_link': 'Aggiungi collegamento',
+  'pdf.ed.undo_edit_link': 'Modifica collegamento',
+  'pdf.ed.sb_link': 'Collegamento…',
+  'pdf.ed.an_link': 'collegamento',
 });

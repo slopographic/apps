@@ -69,6 +69,8 @@
     var kids = [];
     if (SP.selPanel && SP.selPanel.build(box, a)) return; // a block of the page's text, or a page picture (sel-panel.js)
     if (type === 'select' && !a) { box.appendChild(section(t('pdf.tool.edit.selection'), [note(t('pdf.se.select_help'))])); return; }
+    var many = a && Ed._.selectedIds ? Ed._.selectedIds().length : 0; // several selected: a change here reaches each that has it (multi-sel.js)
+    if (many > 1) kids.push(note(t('pdf.app.selected_n', { n: many })));
     if (type === 'text' || type === 'callout') {
       kids.push(row(t('pdf.tool.edit.font'), fontPicker(d.font, set('font'))));
       kids.push(row(t('pdf.tool.edit.size'), num(d.size || 16, 4, 400, 1, set('size')), 'pt'));

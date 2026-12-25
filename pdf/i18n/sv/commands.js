@@ -83,4 +83,6 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'pdf.cmd.undo_add_image': 'Lägg till bild',
   'pdf.cmd.undo_fill_field': 'Fyll i ”{name}”',
   'pdf.cmd.undo_document_info': 'Dokumentinformation',
+  // editor/links.js
+  'pdf.cmd.annot_link': 'Lägg till eller redigera en länk',
 });

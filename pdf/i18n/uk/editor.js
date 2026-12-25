@@ -269,4 +269,15 @@ window.SlopI18n && window.SlopI18n.add('uk', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'Старий текст не можна прибрати з цієї сторінки; він прихований під накладкою.',
+  'pdf.ed.link_add': 'Додати посилання',
+  'pdf.ed.link_edit': 'Редагувати посилання',
+  'pdf.ed.link_edit_dots': 'Редагувати посилання…',
+  'pdf.ed.link_target': 'Веб-адреса, е-пошта або номер сторінки',
+  'pdf.ed.link_ph': 'https://example.com або 3',
+  'pdf.ed.link_no_page': 'Сторінки {n} немає: у документі {total}.',
+  'pdf.ed.link_refused': 'Посиланнями можуть бути лише веб-адреси (http, https) та адреси е-пошти.',
+  'pdf.ed.undo_add_link': 'Додати посилання',
+  'pdf.ed.undo_edit_link': 'Редагувати посилання',
+  'pdf.ed.sb_link': 'Посилання…',
+  'pdf.ed.an_link': 'посилання',
 });

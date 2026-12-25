@@ -83,4 +83,6 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'pdf.cmd.undo_add_image': 'Add image',
   'pdf.cmd.undo_fill_field': 'Fill “{name}”',
   'pdf.cmd.undo_document_info': 'Document info',
+  // editor/links.js
+  'pdf.cmd.annot_link': 'Add or edit a link',
 });

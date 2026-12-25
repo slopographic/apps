@@ -3,7 +3,7 @@
    other image and the form stay; resize, turn, arrange, duplicate, delete and replace through the selection bar, each one
    undo step that undo takes back; the arrow keys nudge in one step; Save image gives the JPEG as stored; a form as SVG;
    the assistant's pdf.objects.* commands. */
-// Covers: pdf/js/core/content-objs.js, pdf/js/core/content-move.js, pdf/js/core/content-svg.js, pdf/js/editor/obj-derive.js,
+// Covers: shared/ui/menubutton.js, pdf/js/core/content-objs.js, pdf/js/core/content-move.js, pdf/js/core/content-svg.js, pdf/js/editor/obj-derive.js,
 //   pdf/js/editor/obj-mode.js, pdf/js/editor/obj-bar.js, pdf/js/editor/obj-files.js, pdf/js/editor/text-strip.js,
 //   pdf/js/editor/sel-bar.js, pdf/js/editor/pointer.js, pdf/js/ui/commands.js, pdf/js/ui/ctxbars.js, pdf/js/ui/menus.js,
 //   pdf/js/ui/ai-objects.js, pdf/js/io/edit-log.js, pdf/js/io/export.js, pdf/js/io/export-oc.js, pdf/js/core/pdfjs.js
@@ -82,8 +82,20 @@
     it('arrange, duplicate and delete from the bar; undo for each', async () => {
       const f0 = PT.E.state.pages[0].f;
       await pick(100, 500);
+      // Arrange is the shared menu button: the arrow keys move in it, Escape closes it and gives focus back
+      const key = (k) => doc().activeElement.dispatchEvent(new PT.win.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }));
       bar('arrange').click();
-      doc().querySelector('.selbar [data-act="obj-forward"]').click();
+      await waitFor(() => doc().querySelector('.smb-menu [data-value="front"]'));
+      expect(bar('arrange').getAttribute('aria-expanded')).toBe('true');
+      expect(doc().activeElement.dataset.value).toBe('front');
+      key('ArrowDown');
+      expect(doc().activeElement.dataset.value).toBe('forward');
+      key('Escape');
+      expect(doc().querySelector('.smb-menu')).toBe(null);
+      expect(doc().activeElement).toBe(bar('arrange'));
+      expect(doc().querySelector('.selbar').hidden).toBe(false, 'Escape closes the menu, not the bar');
+      bar('arrange').click();
+      (await waitFor(() => doc().querySelector('.smb-menu [data-value="forward"]'))).click();
       await changed(f0);
       let p = await saved();
       expect(images(p).map((x) => x.w)).toEqual([10, 40], 'the JPEG now paints after the PNG');

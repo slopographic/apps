@@ -37,6 +37,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'pdf.se.undo_move_n': "Flytta {n} objekt",
   'pdf.se.undo_move_para_page': "Flytta stycke till sida",
   'pdf.se.undo_move_to_page': "Flytta till sida",
+  'pdf.se.undo_move_n_to_page': "Flytta {n} objekt till sidan",
+  'pdf.se.undo_copy_n_to_page': "Kopiera {n} objekt till sidan",
   'pdf.se.undo_paste': "Klistra in {n} objekt",
   'pdf.se.undo_paste#one': "Klistra in {n} objekt",
   'pdf.se.undo_paste_pages': "Klistra in på {n} sidor",

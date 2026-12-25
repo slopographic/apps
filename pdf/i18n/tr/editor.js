@@ -264,4 +264,15 @@ window.SlopI18n && window.SlopI18n.add('tr', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'Eski metin bu sayfadan çıkarılamaz; bir kapak altında gizli.',
+  'pdf.ed.link_add': 'Bağlantı ekle',
+  'pdf.ed.link_edit': 'Bağlantıyı düzenle',
+  'pdf.ed.link_edit_dots': 'Bağlantıyı düzenle…',
+  'pdf.ed.link_target': 'Web adresi, e-posta veya sayfa numarası',
+  'pdf.ed.link_ph': 'https://example.com veya 3',
+  'pdf.ed.link_no_page': '{n}. sayfa yok: belgede {total} sayfa var.',
+  'pdf.ed.link_refused': 'Yalnızca web (http, https) ve e-posta adresleri bağlantı olabilir.',
+  'pdf.ed.undo_add_link': 'Bağlantı ekle',
+  'pdf.ed.undo_edit_link': 'Bağlantıyı düzenle',
+  'pdf.ed.sb_link': 'Bağlantı…',
+  'pdf.ed.an_link': 'bağlantı',
 });

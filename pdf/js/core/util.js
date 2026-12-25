@@ -177,13 +177,13 @@
   /* ---------- page ranges: "1-3, 5, 8-" → [[0,1,2],[4],[7..n-1]] ---------- */
   U.parseRanges = function (str, max) {
     var parts = String(str || '').split(/[,;]+/).map(function (s) { return s.trim(); }).filter(Boolean);
-    if (!parts.length) throw new Error('Enter at least one page range, like 1-3, 5, 8-');
+    if (!parts.length) throw new Error(U.t('pdf.core.range_empty'));
     return parts.map(function (p) {
       var m = /^(\d*)\s*(?:(-|–|—|to|\.\.)\s*(\d*))?$/i.exec(p);
-      if (!m || (!m[1] && !m[3])) throw new Error('“' + p + '” is not a page range');
+      if (!m || (!m[1] && !m[3])) throw new Error(U.t('pdf.core.range_bad', { range: p }));
       var a = m[1] ? parseInt(m[1], 10) : 1;
       var b = m[2] ? (m[3] ? parseInt(m[3], 10) : max) : a;
-      if (a < 1 || b < 1 || a > max || b > max) throw new Error('“' + p + '” is outside 1–' + max);
+      if (a < 1 || b < 1 || a > max || b > max) throw new Error(U.t('pdf.core.range_out', { range: p, max: max }));
       var out = [];
       if (a <= b) for (var i = a; i <= b; i++) out.push(i - 1);
       else for (var j = a; j >= b; j--) out.push(j - 1);

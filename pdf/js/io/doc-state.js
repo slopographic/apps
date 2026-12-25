@@ -81,11 +81,13 @@
     });
     // a page of a file whose id had to change (another tab holds it) follows the new id, and so do the answers and layers kept by file id
     var pages = (st.state.pages || []).filter(function (p) { return p.blank || ids[p.f]; });
+    var moved = {};
     pages.forEach(function (p) {
       if (p.blank || ids[p.f] === p.f) return;
-      var old = p.f, nf = ids[old];
-      p.id = nf + p.id.slice(old.length); p.f = nf;
+      var old = p.f, nf = ids[old], was = p.id;
+      p.id = nf + p.id.slice(old.length); p.f = nf; moved[was] = p.id;
     });
+    if (st.state.outline && window.SlopPdfOutline) SlopPdfOutline.remap(st.state.outline, function (pid) { return moved[pid]; }); // bookmarks name pages by id
     var byId = function (m) { var o = {}; Object.keys(m || {}).forEach(function (k) { o[ids[k] || k] = m[k]; }); return o; };
     doc.state = Object.assign(E.blankState(), st.state, { pages: pages, forms: byId(st.state.forms) }, st.state.ocHidden ? { ocHidden: byId(st.state.ocHidden) } : null);
     doc.files = files; doc.assets = assets; doc.colorIdx = files.size; doc.pending = null;

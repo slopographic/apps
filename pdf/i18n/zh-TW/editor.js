@@ -239,4 +239,15 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': '無法從此頁面移除舊文字；它被隱藏在遮蓋層下。',
+  'pdf.ed.link_add': '新增連結',
+  'pdf.ed.link_edit': '編輯連結',
+  'pdf.ed.link_edit_dots': '編輯連結…',
+  'pdf.ed.link_target': '網址、電子郵件或頁碼',
+  'pdf.ed.link_ph': 'https://example.com 或 3',
+  'pdf.ed.link_no_page': '沒有第 {n} 頁：文件共有 {total} 頁。',
+  'pdf.ed.link_refused': '只有網址（http、https）和電子郵件地址可以作為連結。',
+  'pdf.ed.undo_add_link': '新增連結',
+  'pdf.ed.undo_edit_link': '編輯連結',
+  'pdf.ed.sb_link': '連結…',
+  'pdf.ed.an_link': '連結',
 });

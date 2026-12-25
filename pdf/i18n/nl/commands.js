@@ -81,4 +81,5 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'pdf.cmd.undo_add_image': 'Afbeelding toevoegen',
   'pdf.cmd.undo_fill_field': '‘{name}’ invullen',
   'pdf.cmd.undo_document_info': 'Documentgegevens',
+  'pdf.cmd.annot_link': 'Een link toevoegen of bewerken',
 });

@@ -120,4 +120,9 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'pdf.io.cover_made#one': '{n} Seite ist jetzt ein Bild: Der alte Text ist endgültig entfernt.',
   'pdf.io.cover_undo': 'Seiten in Bilder umwandeln',
   'pdf.io.cover_file_name': 'Bildseiten.pdf',
+  'pdf.core.range_empty': 'Gib mindestens einen Seitenbereich ein, zum Beispiel 1-3, 5, 8-',
+  'pdf.core.range_bad': '„{range}“ ist kein Seitenbereich',
+  'pdf.core.range_out': '„{range}“ liegt außerhalb von 1–{max}',
+  'pdf.io.check_pages': 'Prüfung fehlgeschlagen: erwartet {want} Seiten, gefunden {got}.',
+  'pdf.core.layer_link': 'Link',
 });

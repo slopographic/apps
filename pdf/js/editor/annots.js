@@ -47,23 +47,24 @@
     var k = PROP_LABEL[key] && 'pdf.ed.prop_' + PROP_LABEL[key], s = k ? U.t(k) : key;
     return s === k ? key : s;
   };
-  /** Updates a property on the selection (and on the tool default). */
+  /** Sets one property of annotation x (a copy in a commit); a text box keeps its corner when its font changes. */
+  S.applyProp = function (x, key, val) {
+    if ((x.type === 'text' || x.type === 'callout') && (key === 'size' || key === 'font' || key === 'bold' || key === 'italic')) {
+      var c = S.ctx(), r = E.annotViewRect(x, c.R, c.W, c.H);
+      x[key] = val; var t = E.textLayout(x);
+      var va = (((c.R - (x.rot || 0)) % 360) + 360) % 360;
+      E.setAnnotViewRect(x, { x: r.x, y: r.y, w: va % 180 ? t.h : t.w, h: va % 180 ? t.w : t.h }, c.R, c.W, c.H);
+    } else if (x.type === 'step' && key === 'size') { x.w = x.h = val; }
+    else x[key] = val;
+  };
+  /** Updates a property on the selection (and on the tool default); several selected: multi-sel.js. */
   Ed.setProp = function (key, val) {
     var a = Ed.getSelected(), type = a ? a.type : Ed.tool;
     if (Ed.DEF[type]) { Ed.defaults[type][key] = val; U.store.set('toolDefaults', Ed.defaults); }
     if (!a || SP.layers.isLocked(a)) return;
     var id = a.id;
     S.commitPage(U.t('pdf.ed.undo_change_prop', { prop: Ed.propLabel(key) }), function (p) {
-      p.annots.forEach(function (x) {
-        if (x.id !== id) return;
-        if ((x.type === 'text' || x.type === 'callout') && (key === 'size' || key === 'font' || key === 'bold' || key === 'italic')) {
-          var c = S.ctx(), r = E.annotViewRect(x, c.R, c.W, c.H);
-          x[key] = val; var t = E.textLayout(x);
-          var va = (((c.R - (x.rot || 0)) % 360) + 360) % 360;
-          E.setAnnotViewRect(x, { x: r.x, y: r.y, w: va % 180 ? t.h : t.w, h: va % 180 ? t.w : t.h }, c.R, c.W, c.H);
-        } else if (x.type === 'step' && key === 'size') { x.w = x.h = val; }
-        else x[key] = val;
-      });
+      p.annots.forEach(function (x) { if (x.id === id) S.applyProp(x, key, val); });
     }, 'prop:' + id + ':' + key);
   };
   Ed.setTool = function (t) {

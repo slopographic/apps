@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'pdf.se.undo_move_n': 'Przenieś pozycje: {n}',
   'pdf.se.undo_move_para_page': 'Przenieś akapit na stronę',
   'pdf.se.undo_move_to_page': 'Przenieś na stronę',
+  "pdf.se.undo_move_n_to_page": "Przenieś {n} elementów na stronę",
+  "pdf.se.undo_copy_n_to_page": "Skopiuj {n} elementów na stronę",
   'pdf.se.undo_paste': 'Wklej pozycje: {n}',
   'pdf.se.undo_paste#one': 'Wklej pozycję: {n}',
   'pdf.se.undo_paste#few': 'Wklej pozycje: {n}',

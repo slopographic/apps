@@ -83,4 +83,5 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'pdf.cmd.undo_add_image': '新增圖片',
   'pdf.cmd.undo_fill_field': '填寫「{name}」',
   'pdf.cmd.undo_document_info': '文件資訊',
+  'pdf.cmd.annot_link': '新增或編輯連結',
 });

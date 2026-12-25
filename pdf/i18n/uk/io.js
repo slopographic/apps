@@ -128,4 +128,9 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'pdf.io.cover_made#many': '{n} сторінок тепер є зображеннями: старий текст видалено назавжди.',
   'pdf.io.cover_undo': 'Перетворити сторінки на зображення',
   'pdf.io.cover_file_name': 'Сторінки-зображення.pdf',
+  'pdf.core.range_empty': 'Введіть принаймні один діапазон сторінок, наприклад 1-3, 5, 8-',
+  'pdf.core.range_bad': '“{range}” — не діапазон сторінок',
+  'pdf.core.range_out': '“{range}” виходить за межі 1–{max}',
+  'pdf.io.check_pages': 'Перевірка не пройдена: очікувалося сторінок: {want}, отримано: {got}.',
+  'pdf.core.layer_link': 'Посилання',
 });

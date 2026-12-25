@@ -52,6 +52,8 @@
   };
   /** Runs an action with the block's snapshot (nothing while the block is still being set up). */
   function withSnap(fn) { return function () { var snap = M.snap(); return snap ? fn(snap) : SlopUI.toast(U.t('pdf.ed.sel_no_text')); }; }
+  /** Highlight, underline or strike the whole block (the right-click menu, ui/context.js; the bar's buttons do the same). */
+  M.mark = function (kind) { return withSnap(function (snap) { return A.markup(kind, snap); })(); };
 
   /* ------------------------------------------------------------ the bar's group */
   var group = null, toggle = null, pop = null, dot = null, btns = {}, seq = 0, later = 0; // later: a second click's timer

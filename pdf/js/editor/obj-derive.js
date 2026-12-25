@@ -88,7 +88,8 @@
 
   /** Makes an object edit on page p and commits it as one undo step. Resolves the derived file's id, or null. */
   S.objCommit = async function (p, edit, label) {
-    var r = await X.edit(p, Object.assign({ kind: 'obj' }, edit));
+    var r; SP.engine.holdBegin(); // undo waits for it (core/history.js)
+    try { r = await X.edit(p, Object.assign({ kind: 'obj' }, edit)); } finally { SP.engine.holdEnd(); }
     if (!r.to) return null;
     var pid = p.id;
     SP.engine.commit(label, function (st) { var q = st.pages.filter(function (x) { return x.id === pid; })[0]; if (q) X.use(q, r.to); });

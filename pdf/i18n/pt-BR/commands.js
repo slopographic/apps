@@ -79,4 +79,5 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'pdf.cmd.undo_add_image': 'Adicionar imagem',
   'pdf.cmd.undo_fill_field': 'Preencher “{name}”',
   'pdf.cmd.undo_document_info': 'Informações do documento',
+  'pdf.cmd.annot_link': 'Adicionar ou editar um link',
 });

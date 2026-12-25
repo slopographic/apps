@@ -53,13 +53,16 @@
       var v = S.viewPt(ev); d = [v[0] - s0[0], v[1] - s0[1]];
       if (!moved && Math.hypot(d[0], d[1]) * c.z < 2) return;
       moved = true;
+      if (S.cross) S.cross.over(ev);
       Object.keys(orig).forEach(function (id) { var x = S.findAnnot(id); if (x) { Object.assign(x, JSON.parse(JSON.stringify(orig[id]))); S.nudge(x, d[0], d[1]); } });
       Ed.paint();
     }
-    function up() {
+    function up(ev) {
       S.pageEl.removeEventListener('pointermove', mv); S.pageEl.removeEventListener('pointerup', up); S.pageEl.removeEventListener('pointercancel', up);
+      if (S.cross) S.cross.over(null);
       Object.keys(orig).forEach(function (id) { var x = S.findAnnot(id); if (x) { Object.keys(x).forEach(function (k) { delete x[k]; }); Object.assign(x, orig[id]); } });
       if (!moved) { Ed.paint(); return; }
+      if (ev && ev.type === 'pointerup' && S.cross && S.cross.dropGroup(ev, s0, orig)) return; // onto another page (cross-page.js)
       S.commitPage(U.t('pdf.se.undo_move_n', { n: Object.keys(orig).length }), function (q) { q.annots.forEach(function (x) { if (orig[x.id]) S.nudge(x, d[0], d[1]); }); });
       void p;
     }
@@ -119,7 +122,15 @@
     if (!ids.length) return;
     S.commitPage(label(ids.length), function (q) { fn(q, ids); }, coalesce);
   }
-  var del = Ed.deleteSelected, nudge = Ed.nudgeSelected, dup = Ed.duplicateSelected;
+  var del = Ed.deleteSelected, nudge = Ed.nudgeSelected, dup = Ed.duplicateSelected, setProp = Ed.setProp;
+  /** Colour, opacity, width…: every member that has the property (keyOf(a): the key per type, as the bar's Colour). */
+  Ed.setProp = function (key, val, keyOf) {
+    if (group.length < 2) return setProp.apply(this, arguments);
+    var has = function (x) { var k = keyOf ? keyOf(x) : key; return k && (x[k] !== undefined || (k === 'opacity' && x.type !== 'whiteout' && x.type !== 'redact')) ? k : null; };
+    each(function () { return U.t('pdf.ed.undo_change_prop', { prop: Ed.propLabel(keyOf ? 'color' : key) }); }, function (q, ids) {
+      q.annots.forEach(function (x) { var k = ids.indexOf(x.id) >= 0 && has(x); if (k) S.applyProp(x, k, val); });
+    }, 'gprop:' + group.join() + ':' + key);
+  };
   Ed.deleteSelected = function () {
     if (group.length < 2) return del.apply(this, arguments);
     each(function (n) { return U.t('pdf.se.undo_delete_n', { n: n }); }, function (q, ids) { q.annots = q.annots.filter(function (a) { return ids.indexOf(a.id) < 0; }); });

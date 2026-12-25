@@ -125,4 +125,5 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'pdf.app.preview_step1': 'Drop PDFs or pictures',
   'pdf.app.preview_step2': 'Reorder, merge, sign or stamp the pages',
   'pdf.app.preview_step3': 'Download the new PDF',
+  'pdf.app.wait_edit': 'Wait a moment: a change to the page is still being made.',
 });

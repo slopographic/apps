@@ -90,4 +90,9 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'pdf.io.cover_made': '{n} 页已转为图片：旧文本已永久删除。',
   'pdf.io.cover_undo': '将页面转为图片',
   'pdf.io.cover_file_name': '图片页面.pdf',
+  'pdf.core.range_empty': '请至少输入一个页码范围，例如 1-3、5、8-',
+  'pdf.core.range_bad': '“{range}”不是有效的页码范围',
+  'pdf.core.range_out': '“{range}”超出了 1–{max} 的范围',
+  'pdf.io.check_pages': '校验失败：应有 {want} 页，实际为 {got} 页。',
+  'pdf.core.layer_link': '链接',
 });

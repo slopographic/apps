@@ -82,4 +82,5 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'pdf.cmd.undo_add_image': 'إضافة صورة',
   'pdf.cmd.undo_fill_field': 'تعبئة “{name}”',
   'pdf.cmd.undo_document_info': 'معلومات المستند',
+  'pdf.cmd.annot_link': 'إضافة رابط أو تحريره',
 });

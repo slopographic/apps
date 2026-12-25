@@ -124,4 +124,5 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'pdf.app.preview_step1': 'PDF ya da resim bırakın',
   'pdf.app.preview_step2': 'Sayfaları yeniden sıralayın, birleştirin, imzalayın ya da damgalayın',
   'pdf.app.preview_step3': 'Yeni PDF’yi indirin',
+  'pdf.app.wait_edit': 'Bir an bekleyin: sayfadaki bir değişiklik hâlâ yapılıyor.',
 });

@@ -35,6 +35,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'pdf.se.undo_move_n': '항목 {n}개 이동',
   'pdf.se.undo_move_para_page': '단락을 페이지로 이동',
   'pdf.se.undo_move_to_page': '페이지로 이동',
+  "pdf.se.undo_move_n_to_page": "항목 {n}개를 페이지로 이동",
+  "pdf.se.undo_copy_n_to_page": "항목 {n}개를 페이지로 복사",
   'pdf.se.undo_paste': '항목 {n}개 붙여넣기',
   'pdf.se.undo_paste_pages': '{n}개 페이지에 붙여넣기',
   'pdf.se.undo_paste_text': '텍스트 붙여넣기',

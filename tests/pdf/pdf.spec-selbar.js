@@ -2,8 +2,8 @@
    is cleared. Highlight adds one highlight over the line (one undo step). Escape dismisses the bar and Tab moves into it.
    Edit text, Find and Comment open their tools on the selection; Colour recolours the markup under it; Remove takes the
    selected text out of the page's content without rasterizing it (and lets the selection go), and Redact marks it for the
-   Redact tool. Both can be undone. */
-// Covers: pdf/js/editor/sel-actions.js, pdf/js/editor/text-strip.js
+   Redact tool. Both can be undone. Link… puts a link over the selected line. */
+// Covers: pdf/js/editor/sel-actions.js, pdf/js/editor/text-strip.js, pdf/js/editor/sel-bar.js, pdf/js/editor/links.js
 (function () {
   'use strict';
   const { describe, it, expect, waitFor, sleep } = SlopTest;
@@ -112,6 +112,9 @@
       act('replace').click();
       await waitFor(() => doc().querySelector('.find-dialog') && !doc().querySelector('.find-dialog').hidden, { timeout: 3000 });
       expect(doc().querySelector('.find-dialog .find-input').value).toBe('Hello world');
+      // the Replace dialog stays open (it is not modal) until it is closed; the later tests expect no dialog
+      PT.win.SlopPdfFind.closeReplace();
+      await waitFor(() => !doc().querySelector('.sui-dlg'), { timeout: 3000 });
     });
 
     it('Comment opens the comment tool at the selection', async () => {
@@ -120,6 +123,22 @@
       act('comment').click();
       await waitFor(() => doc().querySelector('.note-pop textarea'), { timeout: 3000 });
       expect(PT.SP.editor.tool).toBe('note');
+    });
+
+    it('Link… asks where it goes and puts a link over the selected line, one undo step', async () => {
+      await fixture([{ text: 'Hello world', w: 300, h: 200 }]);
+      await select('Hello world');
+      act('link').click();
+      const dlg = await waitFor(() => { const d = SlopTest.topDialog(doc()); return d && d.querySelector('.sui-input') ? d : null; }, { timeout: 3000 });
+      dlg.querySelector('.sui-input').value = 'www.example.org';
+      dlg.querySelector('.sui-primary').click();
+      const link = () => PT.E.state.pages[0].annots.find((a) => a.type === 'link');
+      await waitFor(() => link(), { timeout: 5000 });
+      expect(link().url).toBe('https://www.example.org');
+      expect(link().w > 20 && link().h > 4).toBe(true, JSON.stringify(link()));
+      expect(PT.E.undoLabel()).toBe('Add link');
+      PT.A.undo();
+      expect(!!link()).toBe(false);
     });
 
     it('Colour recolours the highlight under the selection, in place, and sets the next colour', async () => {

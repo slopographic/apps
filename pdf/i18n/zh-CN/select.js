@@ -35,6 +35,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'pdf.se.undo_move_n': '移动 {n} 项',
   'pdf.se.undo_move_para_page': '将段落移至页面',
   'pdf.se.undo_move_to_page': '移至页面',
+  "pdf.se.undo_move_n_to_page": "将 {n} 项移至页面",
+  "pdf.se.undo_copy_n_to_page": "将 {n} 项复制到页面",
   'pdf.se.undo_paste': '粘贴 {n} 项',
   'pdf.se.undo_paste_pages': '粘贴到 {n} 页',
   'pdf.se.undo_paste_text': '粘贴文本',

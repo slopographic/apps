@@ -68,7 +68,9 @@ select.inp { padding-right: 4px; }
 .form-field { position: relative; }
 .form-field .pp-row { grid-template-columns: 96px minmax(0, 1fr); margin-right: 26px; }
 .form-field .chk { margin-right: 26px; }
-.ff-page { position: absolute; right: 0; top: 7px; font: 600 10px var(--mono); color: var(--faint); }
+.ff-page { position: absolute; right: 0; top: 7px; font: 600 10px var(--mono); color: var(--faint); padding: 0; border: 0; background: none; }
+button.ff-page { cursor: pointer; text-decoration: underline dotted; }
+button.ff-page:hover, button.ff-page:focus-visible { color: var(--fg); }
 .form-field.ro { opacity: .6; }
 .split-list { margin: 0; padding-left: 20px; font-size: 12px; color: var(--dim); line-height: 1.6; max-height: 260px; overflow: auto; }
 .split-list b { color: var(--fg); }

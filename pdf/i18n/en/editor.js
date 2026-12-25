@@ -264,4 +264,16 @@ window.SlopI18n && window.SlopI18n.add('en', {
 
   // editor/edit-text.js, editor/para-xform.js: old text that could not be taken off the page
   'pdf.ed.cover_note': 'The old text can’t be taken out of this page; it’s hidden under a cover.',
+  // editor/links.js: links to a web or mail address or a page
+  'pdf.ed.link_add': 'Add link',
+  'pdf.ed.link_edit': 'Edit link',
+  'pdf.ed.link_edit_dots': 'Edit link…',
+  'pdf.ed.link_target': 'Web address, e-mail or page number',
+  'pdf.ed.link_ph': 'https://example.com or 3',
+  'pdf.ed.link_no_page': 'There is no page {n}: the document has {total}.',
+  'pdf.ed.link_refused': 'Only web (http, https) and e-mail addresses can be links.',
+  'pdf.ed.undo_add_link': 'Add link',
+  'pdf.ed.undo_edit_link': 'Edit link',
+  'pdf.ed.sb_link': 'Link…',
+  'pdf.ed.an_link': 'link',
 });

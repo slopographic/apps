@@ -61,13 +61,13 @@
   }
   /** Which layers the section lists: 'page' (the page in view) or 'all' (every page, one group each). Kept for the session. */
   var scope = 'page';
+  // SlopTabs (shared/ui/tabs.js): arrows, Home and End; data-key keeps focus on the tab when the section is drawn again
   function scopeTabs() {
     var bar = h('div', { class: 'lyr-scope', role: 'tablist', 'aria-label': t('pdf.tool.layers.scope_aria') });
     [['page', t('pdf.tool.layers.scope_page')], ['all', t('pdf.tool.layers.scope_all')]].forEach(function (tb) {
-      var b = h('button', { type: 'button', role: 'tab', class: 'lyr-scope-b' + (scope === tb[0] ? ' on' : ''), 'aria-selected': scope === tb[0] ? 'true' : 'false' }, tb[1]);
-      b.addEventListener('click', function () { scope = tb[0]; D.refresh(); });
-      bar.appendChild(b);
+      bar.appendChild(h('button', { type: 'button', role: 'tab', class: 'lyr-scope-b' + (scope === tb[0] ? ' on' : ''), 'data-view': tb[0], 'data-key': 'scope:' + tb[0] }, tb[1]));
     });
+    SlopTabs.mount(bar, { panel: function () { return null; }, select: function (k) { if (k !== scope) { scope = k; D.refresh(); } } }).show(scope);
     return bar;
   }
   /** The rows of one page, top layer first. */

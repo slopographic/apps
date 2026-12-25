@@ -37,6 +37,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'pdf.se.undo_move_n': "Move {n} items",
   'pdf.se.undo_move_para_page': "Move paragraph to page",
   'pdf.se.undo_move_to_page': "Move to page",
+  'pdf.se.undo_move_n_to_page': "Move {n} items to page",
+  'pdf.se.undo_copy_n_to_page': "Copy {n} items to page",
   'pdf.se.undo_paste': "Paste {n} items",
   'pdf.se.undo_paste#one': "Paste {n} item",
   'pdf.se.undo_paste_pages': "Paste on {n} pages",

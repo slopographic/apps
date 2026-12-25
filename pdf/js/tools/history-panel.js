@@ -13,6 +13,7 @@
     return { list: out, cur: cur };
   }
   function goTo(at) {
+    if (E.held()) { SlopUI.toast(t('pdf.app.wait_edit')); return; } // a page edit is still being made (core/history.js)
     if (Ed.isEditingText && Ed.isEditingText()) Ed.commitText();
     H.goTo(at);
   }

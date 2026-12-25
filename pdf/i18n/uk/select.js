@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'pdf.se.undo_move_n': "Перемістити елементів: {n}",
   'pdf.se.undo_move_para_page': "Перемістити абзац на сторінку",
   'pdf.se.undo_move_to_page': "Перемістити на сторінку",
+  "pdf.se.undo_move_n_to_page": "Перемістити {n} елементів на сторінку",
+  "pdf.se.undo_copy_n_to_page": "Копіювати {n} елементів на сторінку",
   'pdf.se.undo_paste': "Вставити елементів: {n}",
   'pdf.se.undo_paste#one': "Вставити {n} елемент",
   'pdf.se.undo_paste#few': "Вставити {n} елементи",

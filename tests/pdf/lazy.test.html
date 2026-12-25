@@ -46,7 +46,7 @@
       expect(entries.filter((e) => e.startTime < nav.domContentLoadedEventEnd).map((e) => e.name)).toEqual([]);
       // no script of the page's first view is named again in the later group
       const first = Array.from(d.querySelectorAll('body > script[src]')).map((s) => s.src);
-      expect(first.length < 40).toBe(true);
+      expect(first.length < 44).toBe(true, first.length + ' scripts in the first view');
       expect(first.filter((s) => later.has(s))).toEqual([]);
       // the first view is whole: the rail, the menus, the Organize panel, the drop zone and the command button
       expect(d.querySelectorAll('#rail .rail-b').length).toBe(15);

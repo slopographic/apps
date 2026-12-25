@@ -1,5 +1,7 @@
 /* Slop PDF: right-click and keyboard context menus. Each target opens its menu with the expected items,
-   and clicking an item performs the action. */
+   and clicking an item performs the action. Insert … after leaves the Organize panel's Position alone, and the
+   menu's shortcuts are the commands' own keys.
+   Covers: pdf/js/ui/actions.js, pdf/js/ui/app.js, pdf/js/ui/menus.js */
 (function () {
   'use strict';
   const { describe, it, expect, waitFor } = SlopTest;
@@ -51,6 +53,32 @@
       clickItem('Rotate right');
       expect(PT.E.state.pages[0].rot).toBe(90);
       closeMenus();
+    });
+
+    it('Insert blank page after puts it after the page without changing the Position setting; keys come from the commands', async () => {
+      PT.reset();
+      await PT.open(await PT.makePdf([{ text: 'i1' }, { text: 'i2' }, { text: 'i3' }]), 'ctx-ins.pdf');
+      await waitFor(() => PT.win.document.querySelector('#grid .thumb'));
+      const opts = PT.A.insertOpts, was = opts.where, C = PT.win.SlopCmd;
+      opts.where = 'end';
+      C.setKeys('edit.duplicate', ['Alt+Shift+K']); // a remapped shortcut shows in the menu
+      try {
+        const id = PT.E.state.pages[0].id;
+        PT.SP.organizer.setSelection([id], id);
+        rightClick(PT.win.document.querySelector('.thumb[data-id="' + id + '"]'));
+        const dup = menuRows().find((r) => r.querySelector('.sui-lbl').textContent === 'Duplicate');
+        expect(dup.querySelector('.sui-key').textContent).toContain('K');
+        expect(dup.querySelector('.sui-key').textContent).not.toContain('D');
+        clickItem('Insert blank page after');
+        expect(PT.E.state.pages.length).toBe(4);
+        expect(!!PT.E.state.pages[1].blank).toBe(true);
+        expect(opts.where).toBe('end');
+        // the panel's own Blank page still follows its Position: at the end
+        PT.A.insertBlank();
+        expect(!!PT.E.state.pages[4].blank).toBe(true);
+        // the Undo button's hint is the command's key, not a fixed Ctrl+Z
+        expect(PT.win.document.querySelector('#btnUndo').title).toContain('(' + PT.A.key('edit.undo') + ')');
+      } finally { opts.where = was; C.resetKeys('edit.duplicate'); closeMenus(); }
     });
   });
 

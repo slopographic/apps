@@ -14,7 +14,7 @@
   // the annotation's kind as read inside a sentence ('Selected text box')
   var NAMES = { text: 'pdf.ed.an_text', callout: 'pdf.ed.an_callout', step: 'pdf.ed.an_step', para: 'pdf.ed.an_para', texthl: 'pdf.ed.an_texthl', pen: 'pdf.ed.an_pen',
     marker: 'pdf.ed.an_marker', line: 'pdf.ed.an_line', arrow: 'pdf.ed.an_arrow', rect: 'pdf.ed.an_rect', ellipse: 'pdf.ed.an_ellipse', hlbox: 'pdf.ed.an_hlbox',
-    whiteout: 'pdf.ed.an_whiteout', image: 'pdf.ed.an_image', redact: 'pdf.ed.an_redact' };
+    whiteout: 'pdf.ed.an_whiteout', image: 'pdf.ed.an_image', redact: 'pdf.ed.an_redact', link: 'pdf.ed.an_link' };
 
   /** The selected annotation the bar acts on: selected, shown, unlocked and not being typed in; else null. */
   N.target = function () {
@@ -30,7 +30,7 @@
   N.opacity = function (a) { return a.opacity == null ? 1 : a.opacity; };
 
   N.edit = function () { return Ed.editSelectedText(); };
-  N.setColour = function (col) { var a = N.target(), k = N.colourKey(a); if (k) Ed.setProp(k, col); };
+  N.setColour = function (col) { var a = N.target(), k = N.colourKey(a); if (k) Ed.setProp(k, col, N.colourKey); }; // a group: each its own colour key
   N.setOpacity = function (v) { if (N.canOpacity(N.target())) Ed.setProp('opacity', v); };
   N.duplicate = function () { if (N.target()) Ed.duplicateSelected(); };
   N.remove = function () { if (N.target()) Ed.deleteSelected(); };

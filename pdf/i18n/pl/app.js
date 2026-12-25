@@ -119,4 +119,5 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'pdf.app.preview_step1': 'Upuść pliki PDF albo obrazy',
   'pdf.app.preview_step2': 'Zmień kolejność, scal, podpisz albo stempluj strony',
   'pdf.app.preview_step3': 'Pobierz nowy PDF',
+  'pdf.app.wait_edit': 'Chwileczkę: zmiana strony jest jeszcze w toku.',
 });

@@ -168,10 +168,11 @@
     A.toolChanged();
     S.updateUndo(); S.updateStatus();
   }
+  function keyHint(id) { var k = A.key(id); return k ? ' (' + k + ')' : ''; } // the user's own shortcut, ⌘ on a Mac
   S.updateUndo = function () {
     S.els.btnUndo.disabled = !E.canUndo(); S.els.btnRedo.disabled = !E.canRedo();
-    S.els.btnUndo.title = E.canUndo() ? t('ui.undo_what', { what: E.undoLabel() }) + ' (Ctrl+Z)' : t('pdf.app.nothing_undo');
-    S.els.btnRedo.title = E.canRedo() ? t('ui.redo_what', { what: E.redoLabel() }) + ' (Ctrl+Shift+Z)' : t('pdf.app.nothing_redo');
+    S.els.btnUndo.title = E.canUndo() ? t('ui.undo_what', { what: E.undoLabel() }) + keyHint('edit.undo') : t('pdf.app.nothing_undo');
+    S.els.btnRedo.title = E.canRedo() ? t('ui.redo_what', { what: E.redoLabel() }) + keyHint('edit.redo') : t('pdf.app.nothing_redo');
   }
   var statusMsg = '', statusT = 0;
   A.status = function (msg, kind) {
@@ -205,7 +206,8 @@
   S.refreshAll = function () { O.render(); PN.refresh(); S.updateChrome(); }
 
   /* --------------------------------------------------------- undo/redo */
-  A.undo = function () { if (Ed.isEditingText()) { Ed.commitText(); } var l = E.undo(); if (l) A.announce(t('pdf.app.undid', { what: l })); return l; };
-  A.redo = function () { var l = E.redo(); if (l) A.announce(t('pdf.app.redid', { what: l })); };
+  function held() { if (E.held()) { SlopUI.toast(t('pdf.app.wait_edit')); return true; } return false; } // a page edit is still being made
+  A.undo = function () { if (held()) return null; if (Ed.isEditingText()) { Ed.commitText(); } var l = E.undo(); if (l) A.announce(t('pdf.app.undid', { what: l })); return l; };
+  A.redo = function () { if (held()) return; var l = E.redo(); if (l) A.announce(t('pdf.app.redid', { what: l })); };
 
 })();

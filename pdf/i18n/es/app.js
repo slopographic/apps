@@ -114,4 +114,5 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'pdf.app.preview_step1': 'Suelta PDF o imágenes',
   'pdf.app.preview_step2': 'Ordena, combina, firma o sella las páginas',
   'pdf.app.preview_step3': 'Descarga el PDF nuevo',
+  'pdf.app.wait_edit': 'Espera un momento: todavía se está haciendo un cambio en la página.',
 });
