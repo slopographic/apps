@@ -28,12 +28,12 @@
       const r = await K().use(new File([a.text], a.name || 'text.txt', { type: 'text/plain' }), a.algorithm || null, null);
       return { hash: r.hash, algorithm: K().current().algorithm, verdict: r.verdict || null };
     }, { description: 'Put a text in as the file to hash (UTF-8 bytes), checked against the published hash if one is pasted.', macro: false }),
-    add('paste_hash', 'Paste the published hash', [{ name: 'hash', type: 'string', required: true, maxLength: 200, description: 'the hash from the download page; a "sha256:" prefix and spaces are fine' }], (a) => {
-      const verdict = K().expectHash(a.hash);
-      return { expected: K().clean(a.hash), verdict: verdict || null };
-    }, { description: 'Set the published hash the file is checked against, and give the verdict when a file is hashed.' }),
+    add('paste_hash', 'Paste the published hash', [{ name: 'hash', type: 'string', required: true, maxLength: 4000, description: 'the hash from the download page; a "sha256:" prefix, spaces or lines of a SHA256SUMS file are fine' }], async (a) => {
+      const verdict = await K().expectHash(a.hash);
+      return { expected: K().clean(a.hash, K().current().file), algorithm: K().current().algorithm, verdict: verdict || null };
+    }, { description: 'Set the published hash the file is checked against (a hash of another algorithm\'s length switches to it), and give the verdict when a file is hashed.' }),
     add('hash_file', 'Hash a file', [{ name: 'file', type: 'string', required: true, maxLength: 300, description: 'Slop Drive name or id' },
-      { name: 'algorithm', type: 'enum', values: ALGS, default: 'SHA-256' }, { name: 'expected', type: 'string', maxLength: 200, description: 'a published hash to check against' }],
+      { name: 'algorithm', type: 'enum', values: ALGS, default: 'SHA-256' }, { name: 'expected', type: 'string', maxLength: 4000, description: 'a published hash, or its line of a SHA256SUMS file, to check against' }],
     async (a) => {
       const r = await K().use(await driveFile(a.file), a.algorithm, a.expected || '');
       return { hash: r.hash, algorithm: a.algorithm, verdict: r.verdict || null };

@@ -1,5 +1,6 @@
 /* Slop HTML to PDF: reads the HTML the person gave us. Parsed inertly (DOMParser runs no script and loads nothing).
- * Maps relative image paths to attached files by file name, then SlopSanitize (shared/sanitize) removes scripts,
+ * Maps relative image paths to attached files by file name, and a <link rel=stylesheet> to an attached .css file by
+ * name (a page saved "complete" keeps its CSS in the _files folder), then SlopSanitize (shared/sanitize) removes scripts,
  * handlers, frames, links and everything that would load from the network (remote images, url() and @import).
  * Classic script. Exposes window.H2P.source. */
 (function () {
@@ -28,14 +29,16 @@
       });
   }
 
-  /** Cleans the HTML. images: Map of file name to blob URL. Returns { styles, body } for the sheet. */
-  function prepare(html, images = new Map()) {
+  /** Cleans the HTML. images: Map of file name to blob URL; sheets: Map of .css file name to its text. Returns
+   *  { styles, body } for the sheet; the <style> elements and the attached linked sheets keep their document order. */
+  function prepare(html, images = new Map(), sheets = new Map()) {
     const S = window.SlopSanitize;
     const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
-    const styles = [...doc.querySelectorAll('style')].map((s) => {
-      const css = S.css(rewriteCss(s.textContent, images), 'local');
+    const styles = [...doc.querySelectorAll('style, link[rel~="stylesheet" i][href]')].map((s) => {
+      const href = s.tagName === 'LINK' ? s.getAttribute('href') : null;
+      const text = href == null ? s.textContent : isRelative(href) ? sheets.get(baseName(href)) : null;
       s.remove();
-      return `<style>${css}</style>`;
+      return text == null ? '' : `<style>${S.css(rewriteCss(text, images), 'local')}</style>`;
     }).join('');
     // An attached file by name becomes its blob URL first; the sanitiser then drops every other reference.
     for (const n of doc.body.querySelectorAll('*')) {

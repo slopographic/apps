@@ -10,6 +10,8 @@ body { margin: 0; background: var(--sl-background, #f4f2ec); color: var(--sl-tex
 /* a slimmer bar than the shared one's 12px: one row under 60px with its border */
 .ck-top .sab { padding: 10px 0; }
 .ck-top .brand { display: grid; place-items: center; width: 36px; height: 36px; flex: none; color: var(--sl-accent, #2a6df4); text-decoration: none; }
+/* the panel's show/hide button (shared/frame), before the shell's buttons */
+.ck-tools { display: flex; align-items: center; gap: 6px; flex: none; }
 @media (max-width: 560px) { .ck-top { --slop-hbtn-h: 32px; } }
 .ck { padding: 20px 16px 48px; display: grid; gap: 16px; align-content: start; }
 .ck > * { width: 100%; max-width: 680px; justify-self: center; box-sizing: border-box; }
@@ -25,5 +27,9 @@ body { margin: 0; background: var(--sl-background, #f4f2ec); color: var(--sl-tex
 .ck-btn:disabled { opacity: .5; cursor: default; }
 .ck-status, .ck-verdict { margin: 0; font-size: 14px; min-height: 1.4em; }
 .ck-status:empty { min-height: 0; }
-.ck-verdict.ok { color: #1a7f37; font-weight: 600; }
-.ck-verdict.bad { color: #b42318; font-weight: 600; }
+/* the verdict: the theme's danger red, and a green mixed with the theme's text so it reads on light and dark surfaces;
+   a mark before it, so colour is not the only sign */
+.ck-verdict.ok { color: color-mix(in srgb, #1a7f37 70%, var(--sl-text, #111)); font-weight: 600; }
+.ck-verdict.bad { color: var(--sl-danger, #b42318); font-weight: 600; }
+.ck-verdict.ok::before { content: '\2713\00a0'; }
+.ck-verdict.bad::before { content: '\2717\00a0'; }

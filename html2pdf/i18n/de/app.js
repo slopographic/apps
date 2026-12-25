@@ -49,4 +49,6 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'html2pdf.status.builtin': 'integriert',
   'html2pdf.status.not_opened': 'Der Druckdialog ließ sich nicht öffnen.',
   'html2pdf.cmd.open': 'HTML-Datei öffnen…',
+  'html2pdf.source.attach_files': 'Lokale Bilder und Stylesheets anhängen…',
+  'html2pdf.source.clear_files': 'Angehängte Dateien entfernen',
 });

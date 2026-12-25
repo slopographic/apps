@@ -49,4 +49,6 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'html2pdf.status.builtin': 'intégré',
   'html2pdf.status.not_opened': 'La boîte d’impression ne s’est pas ouverte.',
   'html2pdf.cmd.open': 'Ouvrir un fichier HTML…',
+  'html2pdf.source.attach_files': 'Joindre des images et des feuilles de style locales…',
+  'html2pdf.source.clear_files': 'Retirer les fichiers joints',
 });

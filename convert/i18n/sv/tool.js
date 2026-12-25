@@ -88,4 +88,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'convert.tool.zip_ready': 'Zip-filen är klar.',
   'convert.tool.zip_sel': 'Ladda ned markerade ({n}) som zip',
   'convert.tool.zipping': 'Packar zip-filen…',
+  'convert.ctx.convert_to': 'Konvertera till…',
+  'convert.cmd.remove_sel': 'Ta bort de markerade filerna',
+  'convert.cmd.select_all': 'Markera alla filer',
+  'convert.cmd.run': 'Konvertera filerna',
 });

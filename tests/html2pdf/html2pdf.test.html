@@ -170,6 +170,31 @@
       expect(html).toContain('h2p-bg-on');
       expect(html).toContain('<thead>');
     });
+
+    it('a saved page\'s linked stylesheet applies once its .css is attached; a second pick adds; Clear lets all go', async () => {
+      openFile('saved.html', '<html><head><link rel="stylesheet" href="saved_files/site.css?v=2"><link rel="stylesheet" href="https://example.invalid/x.css"></head>' +
+        '<body><h1 class="t">Saved</h1><img src="saved_files/pic.png" alt="local"></body></html>');
+      await waitFor(() => hdr());
+      const h1 = () => preview().querySelector('h1.t'), color = () => h1() && preview().defaultView.getComputedStyle(h1()).color;
+      const css = new W.File(['h1.t { color: rgb(1, 2, 3); }'], 'site.css', { type: 'text/css' });
+      W.SlopUI.pickFiles = async () => [css];
+      $('h2p-images').click();
+      await waitFor(() => color() === 'rgb(1, 2, 3)');
+      const canvas = W.document.createElement('canvas'); canvas.width = canvas.height = 4;
+      const pic = new W.File([await new Promise((r) => canvas.toBlob(r, 'image/png'))], 'pic.png', { type: 'image/png' });
+      W.SlopUI.pickFiles = async () => [pic];
+      $('h2p-images').click();
+      await waitFor(() => { const i = preview() && preview().querySelector('img[alt="local"]'); return i && i.naturalWidth === 4; });
+      expect(color()).toBe('rgb(1, 2, 3)');   // the first pick is kept
+      expect($('h2p-image-list').textContent).toContain('pic.png');
+      expect($('h2p-image-list').textContent).toContain('site.css');
+      expect(preview().querySelectorAll('link').length).toBe(0);
+      expect($('h2p-images-clear').hidden).toBe(false);
+      $('h2p-images-clear').click();
+      await waitFor(() => h1() && color() !== 'rgb(1, 2, 3)');
+      expect($('h2p-image-list').textContent).toBe('No local images attached.');
+      expect($('h2p-images-clear').hidden).toBe(true);
+    });
   });
 
   SlopTest.run({ name: 'Slop HTML to PDF page' });

@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'checksum.app.length_differs': '长度不符：{alg} 哈希值为 {n} 个字符。请检查算法。',
   'checksum.app.match': '匹配：该文件与发布的文件一致。',
   'checksum.app.no_match': '不匹配：该文件与已发布的哈希值不同。',
+  'checksum.app.switched': '{name} 的 {alg}：已选为与粘贴的哈希长度一致',
+  'checksum.app.md5': '这是 MD5 哈希（32 个字符）。这里不提供 MD5：请向发布者索取 SHA-256 哈希。',
+  'checksum.app.reading_pct': '正在读取 {name}（{mb} MB）：{pct}%…',
 });

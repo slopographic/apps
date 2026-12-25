@@ -50,4 +50,6 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'html2pdf.status.builtin': 'вбудований',
   'html2pdf.status.not_opened': 'Вікно друку не відкрилося.',
   'html2pdf.cmd.open': 'Відкрити файл HTML…',
+  'html2pdf.source.attach_files': 'Прикріпити локальні зображення і таблиці стилів…',
+  'html2pdf.source.clear_files': 'Очистити прикріплені файли',
 });

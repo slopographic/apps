@@ -25,4 +25,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'checksum.app.length_differs': 'الطول مختلف: قيمة {alg} تتكون من {n} محرفًا. تحقق من الخوارزمية.',
   'checksum.app.match': 'تطابق: الملف هو الملف الذي نُشر.',
   'checksum.app.no_match': 'لا تطابق: الملف يختلف عن قيمة التجزئة المنشورة.',
+  'checksum.app.switched': '{alg} لـ {name}: اختير ليطابق طول الهاش الملصوق',
+  'checksum.app.md5': 'هذا هاش MD5 (32 حرفًا). لا نقدّم MD5 هنا: اطلب من الناشر هاش SHA-256.',
+  'checksum.app.reading_pct': 'جارٍ قراءة {name} ({mb} ميغابايت): {pct}%…',
 });

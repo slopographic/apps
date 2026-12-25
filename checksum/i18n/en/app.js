@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'checksum.app.length_differs': 'Length differs: the {alg} hash is {n} characters. Check the algorithm.',
   'checksum.app.match': 'Match: the file is the one that was published.',
   'checksum.app.no_match': 'No match: the file differs from the published hash.',
+  'checksum.app.switched': '{alg} of {name}: chosen to match the length of the pasted hash',
+  'checksum.app.md5': 'That is an MD5 hash (32 characters). MD5 is not offered here: ask the publisher for a SHA-256 hash.',
+  'checksum.app.reading_pct': 'Reading {name} ({mb} MB): {pct}%…',
 });

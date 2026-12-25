@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'checksum.app.length_differs': 'Długość się różni: hash {alg} ma {n} znaków. Sprawdź algorytm.',
   'checksum.app.match': 'Zgodne: plik jest tym, który został opublikowany.',
   'checksum.app.no_match': 'Niezgodne: plik różni się od opublikowanego hasha.',
+  'checksum.app.switched': '{alg} pliku {name}: wybrano, aby pasowała do długości wklejonego skrótu',
+  'checksum.app.md5': 'To jest skrót MD5 (32 znaki). MD5 nie jest tu obsługiwany: poproś wydawcę o skrót SHA-256.',
+  'checksum.app.reading_pct': 'Odczytywanie: {name} ({mb} MB): {pct}%…',
 });

@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'checksum.app.length_differs': 'Длина не совпадает: хеш {alg} состоит из {n} символов. Проверьте алгоритм.',
   'checksum.app.match': 'Совпадает: файл тот же, что был опубликован.',
   'checksum.app.no_match': 'Не совпадает: файл отличается от опубликованного хеша.',
+  'checksum.app.switched': '{alg} для {name}: выбран по длине вставленного хеша',
+  'checksum.app.md5': 'Это хеш MD5 (32 символа). MD5 здесь не поддерживается: попросите издателя предоставить хеш SHA-256.',
+  'checksum.app.reading_pct': 'Чтение {name} ({mb} МБ): {pct}%…',
 });

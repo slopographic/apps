@@ -25,4 +25,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'checksum.app.length_differs': 'La longueur diffère : l’empreinte {alg} fait {n} caractères. Vérifiez l’algorithme.',
   'checksum.app.match': 'Correspondance : le fichier est celui qui a été publié.',
   'checksum.app.no_match': 'Pas de correspondance : le fichier diffère de l’empreinte publiée.',
+  'checksum.app.switched': '{alg} de {name} : choisi pour correspondre à la longueur du hash collé',
+  'checksum.app.md5': 'C’est un hash MD5 (32 caractères). MD5 n’est pas proposé ici : demandez à l’éditeur un hash SHA-256.',
+  'checksum.app.reading_pct': 'Lecture de {name} ({mb} Mo) : {pct} %…',
 });

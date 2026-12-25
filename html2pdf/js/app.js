@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
   const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
   const PASTED = 'Pasted HTML';   // i18n-ignore: the name printed in the document's header
-  const st = { name: PASTED, html: '', images: new Map(), dims: [210, 297] };
+  const st = { name: PASTED, html: '', images: new Map(), sheets: new Map(), dims: [210, 297] };
   const px = (mm) => (mm * 96) / 25.4;
 
   /** The options from the page, plus the header's file name, date and QR code. */
@@ -22,7 +22,7 @@
     };
   }
   const hasSource = () => st.html.trim() !== '';
-  const cleaned = () => SRC.prepare(st.html, st.images);
+  const cleaned = () => SRC.prepare(st.html, st.images, st.sheets);
   // the status line keeps its key, so a language change says it again in the new language
   let said = null;
   const status = (k, v) => { said = [k, v]; $('h2p-status').textContent = t(k, v); };
@@ -64,14 +64,27 @@
   }
 
   function imageList() {
-    const names = [...st.images.keys()];
+    const names = [...st.images.keys(), ...st.sheets.keys()];
     $('h2p-image-list').textContent = names.length ? t('html2pdf.source.attached', { names: names.join(', ') }) : t('html2pdf.source.no_images');
+    $('h2p-images-clear').hidden = !names.length;
   }
 
-  function attachImages(files) {
+  const isCss = (f) => f.type === 'text/css' || /\.css$/i.test(f.name);
+  /** Adds pictures and stylesheets (by file name; a second pick adds to the first, the same name replaces it). */
+  async function attachImages(files) {
+    for (const f of files) {
+      if (isCss(f)) { try { st.sheets.set(f.name, await f.text()); } catch (e) { /* unreadable: left out */ } continue; }
+      if (!/^image\//.test(f.type) && !/\.(png|jpe?g|gif|webp|svg|bmp|avif)$/i.test(f.name)) continue;
+      if (st.images.has(f.name)) URL.revokeObjectURL(st.images.get(f.name));
+      st.images.set(f.name, URL.createObjectURL(f));
+    }
+    imageList();
+    render();
+  }
+  /** Lets go of every attached picture and stylesheet. */
+  function clearImages() {
     for (const url of st.images.values()) URL.revokeObjectURL(url);
-    st.images = new Map();
-    for (const f of files) if (/^image\//.test(f.type) || /\.(png|jpe?g|gif|webp|svg|bmp|avif)$/i.test(f.name)) st.images.set(f.name, URL.createObjectURL(f));
+    st.images = new Map(); st.sheets = new Map();
     imageList();
     render();
   }
@@ -103,7 +116,7 @@
   // ?drive=<id> (another app's Open in) and a PWA launch reach openFile; the local images are a part of their own.
   const SI = window.SlopIntake;
   SI.register({ id: 'html2pdf', limit: 1, accept: { types: ['text/html'], exts: ['.html', '.htm'], noun: 'html2pdf.app.an_html_file' }, process: async (f) => { stage.classList.remove('h2p-over'); await openFile(f); return f.name; } });
-  SI.register({ id: 'html2pdf.images', main: false, paste: false, toast: false, accept: { types: ['image/*'], exts: ['.svg'], noun: 'html2pdf.app.a_picture' }, processAll: (files) => { attachImages(files); return files.map((f) => f.name); } });
+  SI.register({ id: 'html2pdf.images', main: false, paste: false, toast: false, accept: { types: ['image/*', 'text/css'], exts: ['.svg', '.css'], noun: 'html2pdf.app.a_picture' }, processAll: async (files) => { await attachImages(files); return files.map((f) => f.name); } });
   const pickHtml = () => SI.pick({ to: 'html2pdf', multiple: false, accept: '.html,.htm,text/html' });
   $('h2p-open').addEventListener('click', pickHtml);
   $('h2p-open-empty').addEventListener('click', pickHtml);
@@ -111,17 +124,26 @@
     const text = $('h2p-paste').value;
     if (text.trim()) setSource(PASTED, text); else status('html2pdf.status.paste_first');
   });
-  $('h2p-images').addEventListener('click', () => SI.pick({ to: 'html2pdf.images', accept: 'image/*' }));
+  $('h2p-images').addEventListener('click', () => SI.pick({ to: 'html2pdf.images', accept: 'image/*,.css,text/css' }));
+  $('h2p-images-clear').addEventListener('click', clearImages);
   $('h2p-print').addEventListener('click', print);
 
   /* Drops anywhere on the page open the file (the intake's drop target). The preview frame ignores pointer input, so the
      drop reaches the page. */
   SI.dropTarget(document.body, { to: 'html2pdf' });
-  addEventListener('dragenter', () => stage.classList.add('h2p-over'));
-  addEventListener('dragleave', (e) => { if (!e.relatedTarget) stage.classList.remove('h2p-over'); });
+  // The outline while a file is dragged over the page: heard on the body as the drag goes down (capture), since the
+  // drop target stops the events there; off when the drag leaves the window, ends or drops (taken or refused).
+  const over = (on) => stage.classList.toggle('h2p-over', on);
+  document.body.addEventListener('dragenter', (e) => { if (e.dataTransfer && [...e.dataTransfer.types].includes('Files')) over(true); }, true);
+  document.body.addEventListener('dragleave', (e) => { if (!e.relatedTarget) over(false); }, true);
+  for (const ev of ['drop', 'dragend']) document.body.addEventListener(ev, () => over(false), true);
   if (window.SlopHub) { try { SlopHub.register('html2pdf'); } catch (e) { /* bus unavailable */ } }
   SI.launch({ to: 'html2pdf' });
-  addEventListener('resize', fit);
+  // The paper follows its box, which changes with the window and with the panel shown, hidden or resized (shared/frame):
+  // one fit per frame
+  let fitting = 0;
+  const refit = () => { if (!fitting) fitting = requestAnimationFrame(() => { fitting = 0; fit(); }); };
+  if (window.ResizeObserver) { const ro = new ResizeObserver(refit); ro.observe($('h2p-stage')); ro.observe($('h2p-paper-box')); } else addEventListener('resize', refit);
 
   render();
   imageList();
@@ -130,7 +152,7 @@
   if (window.SlopI18n && window.SlopI18n.on) window.SlopI18n.on(() => { if (said) status(said[0], said[1]); imageList(); render(); cmds(); });
 
   /* The page's actions for the commands: Ctrl+K and the assistant (ai-commands.js, loaded by SlopCmd.prepare()). */
-  H.app = { st, setSource, attachImages, options, cleaned, hasSource, render, status: () => $('h2p-status').textContent };
+  H.app = { st, setSource, attachImages, clearImages, options, cleaned, hasSource, render, status: () => $('h2p-status').textContent };
   function cmds() {
     if (!window.SlopCmd) return;
     window.SlopCmd.register([{ id: 'h2p.open', title: t('html2pdf.cmd.open'), group: t('menu.file'), keys: [], run: () => $('h2p-open').click() },

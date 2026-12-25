@@ -49,4 +49,6 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'html2pdf.status.builtin': '内蔵',
   'html2pdf.status.not_opened': '印刷ダイアログを開けませんでした。',
   'html2pdf.cmd.open': 'HTML ファイルを開く…',
+  'html2pdf.source.attach_files': 'ローカルの画像とスタイルシートを添付…',
+  'html2pdf.source.clear_files': '添付ファイルを消去',
 });

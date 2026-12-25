@@ -49,4 +49,6 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'html2pdf.status.builtin': '内置',
   'html2pdf.status.not_opened': '打印对话框未能打开。',
   'html2pdf.cmd.open': '打开 HTML 文件…',
+  'html2pdf.source.attach_files': '附加本地图片和样式表…',
+  'html2pdf.source.clear_files': '清除已附加的文件',
 });

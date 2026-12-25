@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'checksum.app.length_differs': '長さが異なります。{alg} ハッシュは {n} 文字です。アルゴリズムを確認してください。',
   'checksum.app.match': '一致しました。ファイルは公開されたものと同じです。',
   'checksum.app.no_match': '一致しません。ファイルは公開されたハッシュと異なります。',
+  'checksum.app.switched': '{name} の {alg}：貼り付けたハッシュの長さに合わせて選びました',
+  'checksum.app.md5': 'これは MD5 ハッシュ（32 文字）です。ここでは MD5 は使えません。公開元に SHA-256 ハッシュを求めてください。',
+  'checksum.app.reading_pct': '{name}（{mb} MB）を読み込んでいます：{pct}%…',
 });

@@ -11,6 +11,7 @@
  *       once and what a run leaves (the first pass's log) is there for the next; resolves { bytes (the last output), log }.
  *       anyExit: a run whose exit code does not matter (ffmpeg -i ends with 1; its log is the answer). remove: more files
  *       to delete after the job
+ *   probeLog(file, { signal })   ffmpeg's reading of the file (its log: the Duration line and the streams), nothing made
  *   firstUseGate()   the engine's first-download notice (once per browser; cancelling asks again next time) */
 
 import '../../../shared/cdn/assets.js';   // window.SlopCdn: where the cdn files are served from, and the checked download
@@ -75,7 +76,7 @@ async function attempt(inputName, data, args, outputName, o = {}) {
   ff.on('progress', onProgress);
   try {
     const code = await ff.exec(args);
-    if (code !== 0) return { ok: false, log: logTail.slice(-12).join('\n') };
+    if (code !== 0) return { ok: false, log: logTail.slice(-12).join('\n'), all: logTail.join('\n') };
     const out = await ff.readFile(outputName);
     return { ok: true, bytes: out instanceof Uint8Array ? out : new TextEncoder().encode(String(out)) };
   } finally {
@@ -170,6 +171,14 @@ export async function runSteps(file, steps, { progress, signal, remove } = {}) {
   const r = await run;
   if (!r.ok) throw new Error(tr('convert.ff.failed', { why: lastLine(r.log) }));
   return { bytes: r.bytes, log: r.log };
+}
+
+/** ffmpeg's reading of a file: a run with an input and no output, which ends with an error after the header is read. */
+export async function probeLog(file, { signal } = {}) {
+  if (file.size > MAX_INPUT_BYTES) throw new Error(tr('convert.ff.too_big'));
+  const inName = 'input' + extOf(file.name);
+  const r = await job(inName, new Uint8Array(await file.arrayBuffer()), ['-hide_banner', '-i', inName], 'probe.none', { signal });
+  return r.all || r.log || '';
 }
 
 const MIME = { mp4: 'video/mp4', webm: 'video/webm', mov: 'video/quicktime', gif: 'image/gif', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', ogg: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', m4a: 'audio/mp4' };

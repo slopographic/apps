@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'checksum.app.length_differs': 'Längden skiljer sig: {alg}-hashen har {n} tecken. Kontrollera algoritmen.',
   'checksum.app.match': 'Matchar: filen är den som publicerades.',
   'checksum.app.no_match': 'Matchar inte: filen skiljer sig från den publicerade hashen.',
+  'checksum.app.switched': '{alg} för {name}: vald för att matcha längden på den inklistrade hashen',
+  'checksum.app.md5': 'Det är en MD5-hash (32 tecken). MD5 finns inte här: be utgivaren om en SHA-256-hash.',
+  'checksum.app.reading_pct': 'Läser {name} ({mb} MB): {pct} %…',
 });
