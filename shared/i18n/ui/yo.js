@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('yo', {
   'ui.dlg.reset_form_plain': 'Tún fọ́ọ̀mù yìí ṣètò? Àwọn àtúnṣe rẹ yóò sọnù.',
   'ui.undo.nothing': 'Kò sí nǹkan láti ṣe padà.',
   'ui.undo.failed': 'A kò lè ṣe ìyẹn padà.',
+  'ui.undo.nothing_redo': 'Kò sí nǹkan láti tún ṣe.',
+  'ui.undo.redo_failed': 'A kò lè tún ìyẹn ṣe.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Pánẹ́ẹ̀lì',
   'ui.frame.list': 'Àkójọ',
@@ -180,6 +182,8 @@ window.SlopI18n && window.SlopI18n.add('yo', {
   'ui.intake.refused': '{label} (a ó kọ {n})',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'A ti ṣí i nínú {app}',
+  'ui.outtake.blocked': 'Ẹ̀rọ ìṣàwárí ti pa taabu tuntun mọ́. Fáìlì náà wà nínú Slop Drive.',
+  'ui.outtake.open': 'Ṣí {app}',
   'ui.outtake.open_in': 'Ṣí i nínú {app}',
   'ui.outtake.open_in_dots': 'Ṣí i nínú…',
   'ui.outtake.save_drive': 'Fi pamọ́ sí Slop Drive…',
@@ -206,6 +210,8 @@ window.SlopI18n && window.SlopI18n.add('yo', {
   'ui.tabs.new_tip': 'Ìwé tuntun (Ctrl+T)',
   'ui.tabs.all': 'Gbogbo ìwé tó ṣí',
   'ui.tabs.close_tip': 'Pa á dé (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Ìwé tuntun ({key})',
+  'ui.tabs.close_tip_key': 'Pa á dé ({key})',
   'ui.tabs.orig_name': 'Orúkọ àkọ́kọ́: {name}',
   'ui.tabs.unsaved': 'àwọn àyípadà tí a kò tíì fi pamọ́',
   'ui.tabs.doc_name': 'Orúkọ ìwé',

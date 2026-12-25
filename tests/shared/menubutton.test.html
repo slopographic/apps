@@ -111,6 +111,21 @@ describe('SlopMenuButton search', () => {
     t.click(); expect(menu().querySelector('.smb-search')).toBe(null); SlopMenuButton.close();
   });
 });
+describe('SlopMenuButton roles', () => {
+  // An action menu (Export ▾, Open in ▾) is a list of commands, not a radio group of unchecked choices.
+  it('a menu with no checked row has plain menuitem rows, with no aria-checked; kind overrides the guess', () => {
+    const t = document.createElement('button'); document.body.append(t);
+    const acts = () => [{ value: 'pdf', label: 'PDF' }, { value: 'eml', label: 'EML' }];
+    const a = SlopMenuButton.attach(t, { items: acts });
+    t.click();
+    expect([...menu().querySelectorAll('.smb-row')].map((r) => [r.getAttribute('role'), r.hasAttribute('aria-checked')])).toEqual([['menuitem', false], ['menuitem', false]]);
+    SlopMenuButton.close(); a.destroy();
+    const p = SlopMenuButton.attach(t, { items: acts, kind: 'pick' });
+    t.click();
+    expect([...menu().querySelectorAll('.smb-row')].map((r) => [r.getAttribute('role'), r.getAttribute('aria-checked')])).toEqual([['menuitemradio', 'false'], ['menuitemradio', 'false']]);
+    SlopMenuButton.close(); p.destroy(); t.remove();
+  });
+});
 describe('SlopMenuButton colours', () => {
   // The menu sits in <body>, outside an app's own boxes. It used the page's --ink, which is the near-black page colour in some
   // apps (Slop PDF): dark rows on the dark menu. It reads the theme (--sl-*) or SlopUI's --s-* only.

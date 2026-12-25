@@ -54,6 +54,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'biz.ln.custom': 'بند مخصص (بلا منتج)',
   'biz.ln.new_product': '+ منتج جديد…',
   'biz.ln.desc': 'الوصف',
+  'biz.ln.removed': 'تمت إزالة السطر',
   'biz.ln.qty': 'الكمية',
   'biz.ln.unit_price': 'سعر الوحدة ({currency})',
   'biz.ln.tax': 'الضريبة %',

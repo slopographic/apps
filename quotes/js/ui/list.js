@@ -55,12 +55,18 @@
     return items;
   }
 
+  /** The bulk actions on the picked rows (SlopList's select): mark the drafts sent, download each PDF. */
+  const bulk = () => ({ why: (r) => U.refusal(r), after: draw, actions: [
+    { label: () => t('quotes.ed.send'), only: (x) => x.status === 'draft', run: (x) => NS.quotes.setStatus(x.id, 'sent') },
+    { label: () => t('quotes.ed.pdf'), run: (x) => NS.page.exportPdf(x.id) },
+  ] });
+
   function mount() {
     $('qSearch').addEventListener('input', draw);
     $('qStatus').addEventListener('change', draw);
     $('qNew').addEventListener('click', () => NS.app.go('new'));
     list = g.SlopList.mount($('qRows'), { label: 'quotes.li.label', count: 'quotes.li.count', summary: $('qSummary'),
-      empty: 'quotes.li.empty', row, open: (x) => NS.app.go(`q/${x.id}`), menu: menuFor });
+      empty: 'quotes.li.empty', row, open: (x) => NS.app.go(`q/${x.id}`), menu: menuFor, select: bulk() });
   }
 
   NS.listView = { mount, draw, menuFor };

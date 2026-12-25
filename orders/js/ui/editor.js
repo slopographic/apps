@@ -84,7 +84,7 @@
 
   NS.editor = Object.assign(ed, {
     confirm, fulfil, cancel, convert,
-    state: () => { const st = ed.live(); return { open: !!st.id || st.lines.length > 0, status: st.status, invoiceId: st.invoiceId, dirty: st.dirty, isNew: ed.isNew() }; },
+    state: () => { const st = ed.live(); return { open: ed.shown() && (!!st.id || st.lines.length > 0), status: st.status, invoiceId: st.invoiceId, dirty: st.dirty, isNew: ed.isNew() }; },
   });
   NS.views = NS.views || {};
   NS.views.edit = { mount: ed.mount, refresh: () => {}, onShow: (id) => ed.open(id || null) };

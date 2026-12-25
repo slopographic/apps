@@ -12,5 +12,12 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.finder.sorted_desc': '내림차순',
   'ui.finder.not_sorted': '정렬되지 않음',
   'ui.list.count': '{n}개 항목',
+  'ui.list.n_picked': '{n}개 선택됨',
+  'ui.list.clear_picks': '선택 지우기',
+  'ui.list.pick': '선택',
+  'ui.list.unpick': '선택 해제',
+  'ui.list.bulk_label': '선택한 행',
+  'ui.list.bulk_done': '{what}: {total}개 중 {done}개 완료',
+  'ui.list.bulk_part': '{what}: {total}개 중 {done}개 완료. {why}',
   'ui.list.empty_any': '아직 아무것도 없습니다.',
 });

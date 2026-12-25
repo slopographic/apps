@@ -192,7 +192,7 @@
     it('Open in Slop PDF puts the PDF in Slop Drive and opens Slop PDF with ?drive=<id>', async () => {
       const opened = [];
       const real = W().open;
-      W().open = (u) => { opened.push(String(u)); return {}; };
+      W().open = (u) => { if (u) opened.push(String(u)); return { close() {}, location: { set href(v) { opened.push(String(v)); } } }; };   // the blank tab opened inside the click, then pointed at Slop PDF
       try {
         A().select(A().visible().find((d) => /Shipping/.test(d.summary.subject)).id);
         const r = await W().EmlActions.openInPdf();

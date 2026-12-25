@@ -54,6 +54,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ui.dlg.reset_form_plain': 'هل تريد إعادة تعيين هذا النموذج؟ ستفقد تعديلاتك.',
   'ui.undo.nothing': 'لا يوجد ما يمكن التراجع عنه.',
   'ui.undo.failed': 'تعذّر التراجع عن ذلك.',
+  'ui.undo.nothing_redo': 'لا يوجد ما يمكن إعادته.',
+  'ui.undo.redo_failed': 'تعذّرت إعادة ذلك.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'اللوحة',
   'ui.frame.list': 'القائمة',
@@ -201,6 +203,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ui.intake.refused': '{label} (سيُرفض {n})',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'فُتح في {app}',
+  'ui.outtake.blocked': 'أبقى المتصفح علامة التبويب الجديدة مغلقة. الملف موجود في Slop Drive.',
+  'ui.outtake.open': 'فتح {app}',
   'ui.outtake.open_in': 'فتح في {app}',
   'ui.outtake.open_in_dots': 'فتح في…',
   'ui.outtake.save_drive': 'حفظ في Slop Drive…',
@@ -227,6 +231,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ui.tabs.new_tip': 'مستند جديد (Ctrl+T)',
   'ui.tabs.all': 'كل المستندات المفتوحة',
   'ui.tabs.close_tip': 'إغلاق (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'مستند جديد ({key})',
+  'ui.tabs.close_tip_key': 'إغلاق ({key})',
   'ui.tabs.orig_name': 'الاسم الأصلي: {name}',
   'ui.tabs.unsaved': 'تغييرات غير محفوظة',
   'ui.tabs.doc_name': 'اسم المستند',

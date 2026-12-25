@@ -52,6 +52,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.dlg.reset_form_plain': '이 양식을 초기화할까요? 편집한 내용이 사라집니다.',
   'ui.undo.nothing': '실행 취소할 작업이 없습니다.',
   'ui.undo.failed': '실행 취소할 수 없습니다.',
+  'ui.undo.nothing_redo': '다시 실행할 작업이 없습니다.',
+  'ui.undo.redo_failed': '다시 실행할 수 없습니다.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': '패널',
   'ui.frame.list': '목록',
@@ -179,6 +181,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.intake.refused': '{label}({n}개는 거부됨)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': '{app}에서 열었습니다',
+  'ui.outtake.blocked': '브라우저가 새 탭을 닫힌 상태로 두었습니다. 파일은 Slop Drive에 있습니다.',
+  'ui.outtake.open': '{app} 열기',
   'ui.outtake.open_in': '{app}에서 열기',
   'ui.outtake.open_in_dots': '다음으로 열기…',
   'ui.outtake.save_drive': 'Slop Drive에 저장…',
@@ -205,6 +209,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.tabs.new_tip': '새 문서 (Ctrl+T)',
   'ui.tabs.all': '열린 모든 문서',
   'ui.tabs.close_tip': '닫기 (Ctrl+W)',
+  'ui.tabs.new_tip_key': '새 문서 ({key})',
+  'ui.tabs.close_tip_key': '닫기 ({key})',
   'ui.tabs.orig_name': '원래 이름: {name}',
   'ui.tabs.unsaved': '저장되지 않은 변경 사항',
   'ui.tabs.doc_name': '문서 이름',

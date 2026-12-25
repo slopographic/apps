@@ -22,6 +22,14 @@
     all.indeterminate = picked > 0 && picked < shown.length;
     all.disabled = shown.length === 0;
     for (const cb of document.querySelectorAll('#cRows .row-check')) cb.checked = NS.selection.has(cb.dataset.id);
+    if (NS.picks) NS.picks.set([...NS.selection], true);   // the list's picking (Shift ranges, Ctrl+A) starts from these
+  }
+
+  /** The list's picks changed (a box, a Ctrl or Shift click, Space, Ctrl+A, Escape): they are the selection. */
+  function pick(ids) {
+    NS.selection.clear();
+    for (const id of ids) NS.selection.add(id);
+    refresh();
   }
 
   /** Called by the list after each render: drops selected ids that no longer exist, then repaints. */
@@ -163,5 +171,5 @@
     $('cSelAll').addEventListener('change', (e) => setShown(e.target.checked));
   }
 
-  NS.bulk = { mount, update, toggle };
+  NS.bulk = { mount, update, toggle, pick, shownIds: () => shown.map((c) => c.id) };
 })(typeof window !== 'undefined' ? window : globalThis);

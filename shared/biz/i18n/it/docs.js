@@ -55,6 +55,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'biz.ln.custom': 'Riga personalizzata (senza prodotto)',
   'biz.ln.new_product': '+ Nuovo prodotto…',
   'biz.ln.desc': 'Descrizione',
+  'biz.ln.removed': 'Riga rimossa',
   'biz.ln.qty': 'Qtà',
   'biz.ln.unit_price': 'Prezzo unitario ({currency})',
   'biz.ln.tax': 'IVA %',

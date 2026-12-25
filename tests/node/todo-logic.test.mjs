@@ -161,6 +161,17 @@ test('a weekly event shows once in Later (its next occurrence, saying "Every wee
   assert.equal(later[0].more, all.filter((x) => x.refId === 'w1').length - 1);
 });
 
+test('Today ends at the next midnight in the zone, also on a daylight-saving day', () => {
+  // Covers: shared/reminders/core.js
+  const at = (d, h, m) => ({ at: T.wallToUtc(2026, d[0], d[1], h, m, PARIS) });
+  same(NR.group(at([3, 11], 0, 30), '2026-03-10', PARIS), 'later');
+  same(NR.group(at([3, 10], 23, 59), '2026-03-10', PARIS), 'today');
+  same(NR.group(at([3, 29], 23, 30), '2026-03-29', PARIS), 'today');   // a 23-hour day
+  same(NR.group(at([3, 30], 0, 10), '2026-03-29', PARIS), 'later');
+  same(NR.group(at([10, 26], 0, 30), '2026-10-25', PARIS), 'later');   // after a 25-hour day
+  same(NR.group(at([3, 9], 23, 0), '2026-03-10', PARIS), 'overdue');
+});
+
 test('the snooze choices read the chosen language each time (shared/i18n/ui/<code>/calendar.js)', () => {
   same(NR.SNOOZES.map((s) => s.label), ['5 minutes', '1 hour', 'Tomorrow, 09:00']);
   withI18n(ctx, 'sv');   // the same context, now in Swedish

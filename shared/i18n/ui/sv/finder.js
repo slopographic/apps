@@ -16,5 +16,13 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.finder.not_sorted': 'inte sorterad',
   'ui.list.count': '{n} objekt',
   'ui.list.count#one': '{n} objekt',
+  'ui.list.n_picked': '{n} markerade',
+  'ui.list.n_picked#one': '{n} markerad',
+  'ui.list.clear_picks': 'Avmarkera alla',
+  'ui.list.pick': 'Markera',
+  'ui.list.unpick': 'Avmarkera',
+  'ui.list.bulk_label': 'Markerade rader',
+  'ui.list.bulk_done': '{what}: klart för {done} av {total}',
+  'ui.list.bulk_part': '{what}: klart för {done} av {total}. {why}',
   'ui.list.empty_any': 'Inget här än.',
 });

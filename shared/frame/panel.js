@@ -79,7 +79,7 @@
         return shown.map((it, i) => (it.heading ? { heading: it.heading } : { value: String(i), label: it.label, disabled: !!it.disabled, keywords: it.keywords }));
       };
       if (g.SlopMenuButton) {
-        g.SlopMenuButton.attach(b, { label: a.label, items, empty: a.empty || tr('ui.nothing_here', 'Nothing here'), onPick: (v) => { const it = shown[Number(v)]; if (it && it.act) it.act(); } });
+        g.SlopMenuButton.attach(b, { label: a.label, kind: 'actions', items, empty: a.empty || tr('ui.nothing_here', 'Nothing here'), onPick: (v) => { const it = shown[Number(v)]; if (it && it.act) it.act(); } });
       } else {
         b.addEventListener('click', () => { const r = b.getBoundingClientRect(); items(); if (g.SlopUI) g.SlopUI.menu(shown.filter((it) => !it.heading), r.left, r.bottom + 4); });
       }

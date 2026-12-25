@@ -131,7 +131,7 @@
   /** Stubs window.open in a frame and records the URLs. */
   PT.stubOpen = function (win) {
     const urls = [], orig = win.open;
-    win.open = (u) => { urls.push(String(u)); return {}; };
+    win.open = (u) => { if (u) urls.push(String(u)); return { close() {}, location: { set href(v) { urls.push(String(v)); } } }; };   // a blank tab (opened inside the click) records where it is pointed
     return { urls, restore: () => { win.open = orig; } };
   };
 })();

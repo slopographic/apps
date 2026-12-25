@@ -15,7 +15,7 @@
     { id: 'invoices.sample', title: t('invoices.cmd.sample'), group: IS, keywords: ['test', 'demo', 'fake'], run: () => NS.sampleActions.quick() },
     { id: 'invoices.samples', title: t('invoices.cmd.samples'), group: IS, keywords: ['test', 'demo', 'batch'], run: () => NS.sampleActions.options() },
     { id: 'invoices.deleteSamples', title: t('invoices.cmd.del_samples'), group: IS, keywords: ['test', 'demo', 'clear'], run: () => NS.sampleActions.deleteAll() },
-    { id: 'invoice.save', title: t('invoices.cmd.save'), group: I, when: () => E().open && E().status === 'draft', run: () => NS.editor.save() },
+    { id: 'invoice.save', title: t('invoices.cmd.save'), group: I, keys: ['Mod+S'], when: () => E().open && E().status === 'draft', run: () => NS.editor.save() },
     { id: 'invoice.issue', title: t('invoices.cmd.issue'), group: I,
       when: () => E().open && E().status === 'draft', run: () => NS.editor.issue() },
     { id: 'invoice.payment', title: t('invoices.cmd.payment'), group: I,

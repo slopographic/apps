@@ -15,7 +15,7 @@
   const hover = (row) => row.dispatchEvent(new W.Event('pointerenter'));
   const closeMenus = () => W.document.querySelectorAll('.sui-menu').forEach((m) => m.remove());
   const idsOf = (recs) => recs.map((a) => a.id);
-  const stubOpen = () => { opened = []; W.open = (u) => { opened.push(String(u)); return {}; }; };
+  const stubOpen = () => { opened = []; W.open = (u) => { if (u) opened.push(String(u)); return { close() {}, location: { set href(v) { opened.push(String(v)); } } }; }; };   // a blank tab (opened inside the click), then the app
 
   describe('Open in: which apps open a file', () => {
     it('boots Slop Drive and seeds a .sdoc, a .scontacts (a vCard), a .png and a file no app takes', async () => {

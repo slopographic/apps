@@ -54,6 +54,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'biz.ln.custom': '自定义行（无产品）',
   'biz.ln.new_product': '+ 新建产品…',
   'biz.ln.desc': '说明',
+  'biz.ln.removed': '已删除行',
   'biz.ln.qty': '数量',
   'biz.ln.unit_price': '单价（{currency}）',
   'biz.ln.tax': '税率 %',

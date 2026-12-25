@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('sw', {
   'ui.dlg.reset_form_plain': 'Weka upya fomu hii? Mabadiliko yako yatapotea.',
   'ui.undo.nothing': 'Hakuna cha kutendua.',
   'ui.undo.failed': 'Imeshindwa kutendua hilo.',
+  'ui.undo.nothing_redo': 'Hakuna cha kurudia.',
+  'ui.undo.redo_failed': 'Imeshindwa kurudia hilo.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Kidirisha',
   'ui.frame.list': 'Orodha',
@@ -184,6 +186,8 @@ window.SlopI18n && window.SlopI18n.add('sw', {
   'ui.intake.refused': '{label} ({n} zitakataliwa)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Imefunguliwa katika {app}',
+  'ui.outtake.blocked': 'Kivinjari kilizuia kichupo kipya kisifunguke. Faili liko kwenye Slop Drive.',
+  'ui.outtake.open': 'Fungua {app}',
   'ui.outtake.open_in': 'Fungua katika {app}',
   'ui.outtake.open_in_dots': 'Fungua katika…',
   'ui.outtake.save_drive': 'Hifadhi kwenye Slop Drive…',
@@ -210,6 +214,8 @@ window.SlopI18n && window.SlopI18n.add('sw', {
   'ui.tabs.new_tip': 'Hati mpya (Ctrl+T)',
   'ui.tabs.all': 'Hati zote zilizofunguliwa',
   'ui.tabs.close_tip': 'Funga (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Hati mpya ({key})',
+  'ui.tabs.close_tip_key': 'Funga ({key})',
   'ui.tabs.orig_name': 'Jina asili: {name}',
   'ui.tabs.unsaved': 'mabadiliko ambayo hayajahifadhiwa',
   'ui.tabs.doc_name': 'Jina la hati',

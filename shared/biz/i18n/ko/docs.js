@@ -54,6 +54,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'biz.ln.custom': '직접 입력 항목(제품 없음)',
   'biz.ln.new_product': '+ 새 제품…',
   'biz.ln.desc': '설명',
+  'biz.ln.removed': '항목 삭제됨',
   'biz.ln.qty': '수량',
   'biz.ln.unit_price': '단가({currency})',
   'biz.ln.tax': '세율 %',

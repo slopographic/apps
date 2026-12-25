@@ -182,7 +182,7 @@
       const a = byName('a.png');
       const apps = DR.appsFor(a).map((x) => x.id);
       expect(apps).toContain('photoslop'); expect(apps).not.toContain('drive');
-      const opened = []; W.open = (u) => { opened.push(u); return {}; };
+      const opened = []; W.open = (u) => { if (u) opened.push(u); return { close() {}, location: { set href(v) { opened.push(v); } } }; };   // a blank tab, then the app
       await DR.openWith(a, 'photoslop');
       expect(opened[0]).toBe(H.urlOf(H.appById('photoslop'), { drive: a.id }));
       expect(byName('a.png').opened).toBeGreaterThan(0);

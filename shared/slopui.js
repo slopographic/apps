@@ -87,7 +87,9 @@
       head.addEventListener('pointerup', () => head.removeEventListener('pointermove', mv), { once: true });
     });
     requestAnimationFrame(() => {
-      const f = box.querySelector('[autofocus]') || box.querySelector('input:not([type=checkbox]):not([type=range]):not([type=color]), select, textarea') || foot.querySelector('.sui-primary') || closeBtn;
+      // A destructive primary (Delete, Discard) does not take the first focus: Cancel does, so a stray Enter is safe.
+      const pri = foot.querySelector('.sui-primary'), safe = pri && pri.classList.contains('sui-danger') ? foot.querySelector('.sui-btn:not(.sui-danger)') : null;
+      const f = box.querySelector('[autofocus]') || box.querySelector('input:not([type=checkbox]):not([type=range]):not([type=color]), select, textarea') || safe || pri || closeBtn;
       if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } if (f.select && f.tagName === 'INPUT') f.select(); }
     });
     return { box, body, close };
@@ -263,11 +265,13 @@
       i.click();
     });
   }
+  const REVOKE_MS = 60000;
   function download(blob, name) {
     const a = el('a', { href: URL.createObjectURL(blob), download: name });
     document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    // iOS Safari reads the blob only once its 'Download?' question is answered, so the URL lives for a minute.
+    setTimeout(() => URL.revokeObjectURL(a.href), REVOKE_MS);
   }
 
-  window.SlopUI = { tr, el, dialog, alert, confirm, prompt, field, number, select, check, toast, menu, closeMenu, placeFlyout, narrow, pickFiles, download, get openDialogs() { return open; } };
+  window.SlopUI = { tr, el, dialog, alert, confirm, prompt, field, number, select, check, toast, menu, closeMenu, placeFlyout, narrow, pickFiles, download, REVOKE_MS, get openDialogs() { return open; } };
 })();

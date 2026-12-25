@@ -52,6 +52,8 @@ window.SlopI18n && window.SlopI18n.add('vi', {
   'ui.dlg.reset_form_plain': 'Đặt lại biểu mẫu này? Các chỉnh sửa của bạn sẽ bị mất.',
   'ui.undo.nothing': 'Không có gì để hoàn tác.',
   'ui.undo.failed': 'Không thể hoàn tác thao tác đó.',
+  'ui.undo.nothing_redo': 'Không có gì để làm lại.',
+  'ui.undo.redo_failed': 'Không thể làm lại thao tác đó.',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'Bảng điều khiển',
   'ui.frame.list': 'Danh sách',
@@ -179,6 +181,8 @@ window.SlopI18n && window.SlopI18n.add('vi', {
   'ui.intake.refused': '{label} ({n} sẽ bị từ chối)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'Đã mở trong {app}',
+  'ui.outtake.blocked': 'Trình duyệt đã giữ thẻ mới ở trạng thái đóng. Tệp nằm trong Slop Drive.',
+  'ui.outtake.open': 'Mở {app}',
   'ui.outtake.open_in': 'Mở trong {app}',
   'ui.outtake.open_in_dots': 'Mở bằng…',
   'ui.outtake.save_drive': 'Lưu vào Slop Drive…',
@@ -205,6 +209,8 @@ window.SlopI18n && window.SlopI18n.add('vi', {
   'ui.tabs.new_tip': 'Tài liệu mới (Ctrl+T)',
   'ui.tabs.all': 'Tất cả tài liệu đang mở',
   'ui.tabs.close_tip': 'Đóng (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'Tài liệu mới ({key})',
+  'ui.tabs.close_tip_key': 'Đóng ({key})',
   'ui.tabs.orig_name': 'Tên gốc: {name}',
   'ui.tabs.unsaved': 'có thay đổi chưa lưu',
   'ui.tabs.doc_name': 'Tên tài liệu',

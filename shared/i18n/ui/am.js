@@ -53,6 +53,8 @@ window.SlopI18n && window.SlopI18n.add('am', {
   'ui.dlg.reset_form_plain': 'ይህን ቅጽ ዳግም ላስጀምር? ያደረጓቸው ለውጦች ይጠፋሉ።',
   'ui.undo.nothing': 'የሚቀለበስ ነገር የለም።',
   'ui.undo.failed': 'ያንን መቀልበስ አልተቻለም።',
+  'ui.undo.nothing_redo': 'ወደ ነበረበት መመለስ የሚቻል ነገር የለም።',
+  'ui.undo.redo_failed': 'ያንን ወደ ነበረበት መመለስ አልተቻለም።',
   // SlopFrame and its panel (shared/frame), panel resizing (shared/ui/resize-panel.js), sheets, lists, flow, video
   'ui.frame.panel': 'ፓነል',
   'ui.frame.list': 'ዝርዝር',
@@ -184,6 +186,8 @@ window.SlopI18n && window.SlopI18n.add('am', {
   'ui.intake.refused': '{label} ({n} ውድቅ ይደረጋሉ)',
   // SlopOuttake (shared/intake/outtake.js): the Open in… menu
   'ui.outtake.opened_in': 'በ{app} ውስጥ ተከፍቷል',
+  'ui.outtake.blocked': 'አሳሹ አዲሱን ትር ዝግ አድርጎታል። ፋይሉ በ Slop Drive ውስጥ ነው።',
+  'ui.outtake.open': '{app}ን ክፈት',
   'ui.outtake.open_in': 'በ{app} ውስጥ ክፈት',
   'ui.outtake.open_in_dots': 'ክፈት በ…',
   'ui.outtake.save_drive': 'ወደ Slop Drive አስቀምጥ…',
@@ -210,6 +214,8 @@ window.SlopI18n && window.SlopI18n.add('am', {
   'ui.tabs.new_tip': 'አዲስ ሰነድ (Ctrl+T)',
   'ui.tabs.all': 'ሁሉም ክፍት ሰነዶች',
   'ui.tabs.close_tip': 'ዝጋ (Ctrl+W)',
+  'ui.tabs.new_tip_key': 'አዲስ ሰነድ ({key})',
+  'ui.tabs.close_tip_key': 'ዝጋ ({key})',
   'ui.tabs.orig_name': 'የመጀመሪያ ስም፦ {name}',
   'ui.tabs.unsaved': 'ያልተቀመጡ ለውጦች',
   'ui.tabs.doc_name': 'የሰነድ ስም',

@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'orders.cmd.samples': 'Замовлення: випадкові зразки… (параметри)',
   'orders.cmd.del_samples': 'Замовлення: видалити всі зразки…',
   'orders.cmd.save': 'Замовлення: зберегти',
+  'orders.cmd.pdf': 'Замовлення: експортувати PDF',
   'orders.cmd.confirm': 'Замовлення: підтвердити (з чернетки в підтверджене)',
   'orders.cmd.fulfil': 'Замовлення: виконати і списати запаси…',
   'orders.cmd.cancel': 'Замовлення: скасувати…',

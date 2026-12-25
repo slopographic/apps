@@ -35,7 +35,9 @@
     if (it === '-' || (it && typeof it === 'object')) return it;
     if (isCmd(it)) {
       const C = window.SlopCmd, id = it.slice(4), c = C && C.get(id);
-      return c ? { label: short(c.title), key: C.keyFor(id), act: () => C.run(id) } : null;
+      // greyed out while the command's `when` is false (Save with no record open), as the palette leaves it out
+      const off = () => { const x = C.get(id); try { return !!(x && x.when && !x.when()); } catch (e) { return true; } };
+      return c ? { label: short(c.title), key: C.keyFor(id), disabled: off, act: () => C.run(id) } : null;
     }
     if (typeof it !== 'string' || !it.startsWith('#')) return null;
     const t = $(it);
