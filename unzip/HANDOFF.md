@@ -24,7 +24,7 @@ Zstandard, Deflate64, DMG. Each says so in plain words (`unzip.err.<code>`, `js/
 ## Layout and flow
 
 SlopFrame (shared/frame): the list is the tree (`js/tree-view.js` draws only the rows in sight; `js/tree-keys.js` the
-pointer and the ARIA tree keys; tabs over it for several archives and the new ZIP, `js/tabs.js`), the view the file in
+pointer and the ARIA tree keys; tabs over it for several archives and the new ZIP, `js/tabs.js` on the shared strip SlopPaneTabs, shared/doctabs/pane-tabs.js), the view the file in
 hand (`js/preview.js`), the panel (`js/panel.js`) the archive's facts, password, names' encoding, the file's actions and
 the extract settings, with Extract all / Extract N ticked, Save to Slop Drive and Download as ZIP at its foot (a new ZIP:
 name, compression, Make ZIP). Phones (≤ 900 px): the tree is the page, a file opens over it, the panel a bottom sheet

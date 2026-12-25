@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="../shared/slopui.css">
   <link rel="stylesheet" href="../shared/appbar/appbar.css">
   <link rel="stylesheet" href="../shared/frame/frame.css">
+  <link rel="stylesheet" href="../shared/doctabs/pane-tabs.css">
   <link rel="stylesheet" href="css/unzip.css">
   <link rel="stylesheet" href="css/view.css">
   <link rel="stylesheet" href="../shared/commands/commands.css">
@@ -50,7 +51,7 @@
        Extract all at its foot. A new ZIP made from dropped files is a tab of its own, in the same three places. -->
   <main class="uz-main" id="uz-main">
     <section class="uz-list" id="uz-list" aria-label="Files in the archive" data-i18n-attr="aria-label:unzip.app.list_label">
-      <div class="uz-tabs" id="uz-tabs" role="tablist" aria-label="Open archives" data-i18n-attr="aria-label:unzip.app.tabs_label" hidden></div>
+      <div class="uz-tabs" id="uz-tabs" hidden></div>
       <div class="uz-tools">
         <label class="uz-all" title="Tick every file" data-i18n-attr="title:unzip.tree.tick_all"><input type="checkbox" id="uz-all" aria-label="Tick every file" data-i18n-attr="aria-label:unzip.tree.tick_all"></label>
         <input type="search" id="uz-find" class="uz-find" placeholder="Find in the archive" aria-label="Find in the archive" autocomplete="off" spellcheck="false" data-i18n-attr="placeholder:unzip.tree.find;aria-label:unzip.tree.find">
@@ -101,6 +102,7 @@
   <script src="../shared/frame/panel.js"></script>
   <script src="../shared/ui/undo.js"></script>
   <script src="../shared/ctxmenu.js"></script>
+  <script src="../shared/doctabs/pane-tabs.js"></script>
   <script src="js/core/bytes.js"></script>
   <script src="js/core/zip-read.js"></script>
   <script src="js/core/zip-crypt.js"></script>

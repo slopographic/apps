@@ -114,15 +114,21 @@
       await H.sample();
       await H.take('paxtgz', 'photos.tar.gz');
       await waitFor(() => H.names().includes('räksmörgås'));
-      expect(H.qa('.uz-tab').length).toBe(2);
+      expect(H.qa('#uz-tabs [role=tab]').length).toBe(2);
+      expect(H.q('#uz-tabs [role=tablist]').classList.contains('spt-tabs')).toBe(true);   // the shared strip (shared/doctabs/pane-tabs.js)
       expect(H.q('#uz-panel').textContent).toContain('TAR.GZ');
       H.row('räksmörgås').click();
       await waitFor(() => H.names().includes('日本語.txt'));
       H.row('日本語.txt').click();
       await waitFor(() => H.q('.uz-text') && H.q('.uz-text').textContent === 'こんにちは');
-      H.qa('.uz-tab')[0].click();
+      H.qa('#uz-tabs .spt-name')[0].click();
       await waitFor(() => H.names().includes('Sample trip'));
-      H.qa('.uz-tab-x')[1].click();
+      const tabKey = (k) => { const n = H.q('#uz-tabs .spt-name[aria-selected=true]'); n.dispatchEvent(new n.ownerDocument.defaultView.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true })); };
+      tabKey('End');   // the app's keys on the shared strip: End, Home
+      await waitFor(() => H.names().includes('räksmörgås') && H.q('#uz-tabs .spt-name[aria-selected=true]') === H.qa('#uz-tabs .spt-name')[1]);
+      tabKey('Home');
+      await waitFor(() => H.names().includes('Sample trip') && H.q('#uz-tabs .spt-name[aria-selected=true]') === H.qa('#uz-tabs .spt-name')[0]);
+      H.qa('#uz-tabs .spt-x')[1].click();
       await waitFor(() => H.q('#uz-tabs').hidden);
     }, { timeout: 40000 });
 
@@ -191,14 +197,14 @@
       const photo = new W.File([new Uint8Array(3000).fill(7)], 'x.jpg', { type: 'image/jpeg' });
       photo.slopPath = 'Trip/pics/x.jpg';
       await W.SlopIntake.take([new W.File(['A text that repeats. '.repeat(50)], 'a.txt', { type: 'text/plain' }), photo, new W.File(['# Notes'], 'b.md')], { to: 'unzip' });
-      await waitFor(() => H.q('.uz-tab.is-pack') && H.q('.uz-tab.is-pack').textContent === 'New ZIP (3)');
+      await waitFor(() => H.q('#uz-tabs .is-pack .spt-name') && H.q('#uz-tabs .is-pack .spt-name').textContent === 'New ZIP (3)');
       expect(H.names()).toEqual(['Trip', 'pics', 'x.jpg', 'a.txt', 'b.md']);
       expect(H.q('#uz-make').textContent).toBe('Make ZIP');
       H.row('a.txt').click();
       H.q('#uz-tree').focus();
       H.key('Delete');
       await waitFor(() => !H.names().includes('a.txt'));
-      expect(H.q('.uz-tab.is-pack').textContent).toBe('New ZIP (2)');
+      expect(H.q('#uz-tabs .is-pack .spt-name').textContent).toBe('New ZIP (2)');
       await W.SlopUnzip.actions.undo();
       await waitFor(() => H.names().includes('a.txt'));
       const got = H.catchDownloads();
