@@ -53,7 +53,7 @@
       const f = await open('sv');
       const doc = f.contentDocument, T = f.contentWindow.SlopTables;
       expect(doc.documentElement.getAttribute('lang')).toBe('sv');
-      expect(menuNames(doc)).toEqual(['Arkiv', 'Redigera', 'Format', 'Infoga', 'Visa', 'Blad', 'Hjälp']);
+      expect(menuNames(doc)).toEqual(['Arkiv', 'Redigera', 'Format', 'Infoga', 'Data', 'Visa', 'Blad', 'Hjälp']);
       expect(text(doc, '#btnSave')).toBe('Spara');
       expect(text(doc, '#secSheets')).toBe('Blad');
       expect(text(doc, '#sideAddSheet')).toBe('+ Lägg till blad');
@@ -100,7 +100,7 @@
       I.set('en');
       await waitFor(() => menuNames(doc)[0] === 'File' && text(doc, '#btnSave') === 'Save', { timeout: 20000 });
       expect(doc.documentElement.getAttribute('lang')).toBe('en');
-      expect(menuNames(doc)).toEqual(['File', 'Edit', 'Format', 'Insert', 'View', 'Sheets', 'Help']);
+      expect(menuNames(doc)).toEqual(['File', 'Edit', 'Format', 'Insert', 'Data', 'View', 'Sheets', 'Help']);
       expect(doc.querySelector('#nf').options[0].textContent).toBe('General');
       expect(text(doc, '#saveState')).toBe('Not saved yet');
       expect(doc.querySelector('#sideToggle').getAttribute('aria-label')).toBe('Hide sidebar');

@@ -65,6 +65,8 @@
         expect(box(panel).left).toBeGreaterThanOrEqual(box(D.getElementById('grid')).right - 1);
         expect(box(save).bottom).toBeLessThanOrEqual(D.defaultView.innerHeight + 0.5);
         for (const m of D.querySelectorAll('.menu-b')) expect(box(m).right).toBeLessThan(box(D.getElementById('btnUndo')).left);
+        // the colour buttons leave the bar at 1100 px and under (Format ▸ and the panel still have them)
+        expect(W + ' ' + shown(D.getElementById('btnTextColor')) + ' ' + shown(D.getElementById('btnFillColor'))).toBe(W + ' ' + (W > 1100) + ' ' + (W > 1100));
       }, { timeout: 40000 });
     }
     it('390: nothing scrolls sideways, and the closed panel sheet still shows Save at the bottom', async () => {

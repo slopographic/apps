@@ -72,6 +72,7 @@ body { background: var(--bg); color: var(--fg); font: 13px/1.4 var(--font-ui); o
   .topbar .tb { min-width: 30px; padding: 4px 6px; }
   .nf { max-width: 96px; }
   .fname { flex-basis: 96px; }
+  .tb-ink, .tb-fill { display: none; }   /* the colours stay in Format ▸ and the panel; the bar keeps its one row in Swedish */
 }
 
 /* formula bar */
