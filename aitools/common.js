@@ -1,6 +1,7 @@
 /* Slop AI Tools: helpers shared by the tool pages. Classic script; exposes window.SlopAITools.
  *  - worker client: one inference worker (workers/infer.worker.js) per page; call(type, data) resolves with the result
- *  - ensure(modelId): reads the model's files from IndexedDB or vendor/ and hands them to the worker once; release(modelId)
+ *  - ensure(modelId): reads the model's files from IndexedDB or vendor/ and hands them to the worker once; release(modelId);
+ *    stop() ends the worker's job (a Cancel button)
  *  - gate(toolId): shows the device or model problem on the page, with Get more, and resolves when the tool can run
  *  - files and output: pick, decode images and audio, download, save to Slop Drive, open Slop Docs */
 (function (root) {
@@ -48,6 +49,15 @@
       await call('load', { model: modelId, files }, { transfer: Object.values(files) });
     })().catch((e) => { loading.delete(modelId); throw e; }));
     return loading.get(modelId);
+  }
+
+  /** Stops whatever the worker is doing (a long transcription): ends the worker, rejects its calls (AbortError) and forgets
+   *  the models it held, so the next call starts a new worker and ensure() reads them in again. */
+  function stop() {
+    if (!worker) return;
+    worker.terminate(); worker = null;
+    for (const p of pending.values()) p.reject(Object.assign(new Error('Stopped'), { name: 'AbortError' }));
+    pending.clear(); loading.clear();
   }
 
   /** Frees a model in the worker (a big speech model when another is chosen); the next ensure() sends it again. */
@@ -105,24 +115,49 @@
     src.close();
     return { bitmap: await root.createImageBitmap(c), w, h };
   }
-  /** Decodes the audio track of an audio or video file to 16 kHz mono Float32Array. */
+  /** The length in seconds of an audio or video file, read from its header by a media element (nothing is decoded), or
+   *  null when the browser cannot tell (an unknown format, a stream with no duration). */
+  function duration(file) {
+    return new Promise((resolve) => {
+      const m = doc.createElement(/^video\//.test(file.type) ? 'video' : 'audio'), url = URL.createObjectURL(file);
+      const done = (v) => {
+        clearTimeout(timer); m.onloadedmetadata = m.onerror = null; m.removeAttribute('src');
+        URL.revokeObjectURL(url); resolve(Number.isFinite(v) && v > 0 ? v : null);
+      };
+      const timer = setTimeout(() => done(null), 15000);
+      m.preload = 'metadata'; m.muted = true;
+      m.onloadedmetadata = () => done(m.duration);
+      m.onerror = () => done(null);
+      m.src = url;
+    });
+  }
+  /** One channel from all of a decoded buffer's channels (their mean). */
+  function mono(b) {
+    if (b.numberOfChannels === 1) return b.getChannelData(0).slice();
+    const out = new Float32Array(b.length), k = 1 / b.numberOfChannels;
+    for (let c = 0; c < b.numberOfChannels; c++) { const d = b.getChannelData(c); for (let i = 0; i < d.length; i++) out[i] += d[i] * k; }
+    return out;
+  }
+  /** Decodes the audio track of an audio or video file to 16 kHz mono Float32Array. A context made at 16 kHz decodes
+   *  straight to that rate (a third of the memory of 48 kHz for a long file); a browser that refuses that rate decodes at
+   *  its own and the track is resampled after. */
   async function audioSamples(file) {
     const buf = await file.arrayBuffer();
-    const Ctx = root.AudioContext || root.webkitAudioContext, ctx = new Ctx();
+    const Ctx = root.AudioContext || root.webkitAudioContext;
+    let ctx;
+    try { ctx = new Ctx({ sampleRate: 16000 }); } catch (e) { ctx = new Ctx(); }
     try {
       const decoded = await ctx.decodeAudioData(buf);
+      if (decoded.sampleRate === 16000) return mono(decoded);
       const frames = Math.ceil(decoded.duration * 16000), off = new root.OfflineAudioContext(1, Math.max(1, frames), 16000);
       const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start(0);
       const rendered = await off.startRendering();
       return rendered.getChannelData(0).slice();
     } finally { ctx.close && ctx.close(); }
   }
-  /** Starts a download of a Blob or text under a file name. */
+  /** Starts a download of a Blob or text under a file name (SlopUI.download, the site's one copy). */
   function download(name, data, type = 'text/plain') {
-    const blob = data instanceof Blob ? data : new Blob([data], { type });
-    const url = URL.createObjectURL(blob), a = doc.createElement('a');
-    a.href = url; a.download = name; doc.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    root.SlopUI.download(data instanceof Blob ? data : new Blob([data], { type }), name);
   }
   /** Puts a file in Slop Drive and returns its id, or null when Drive is not available. */
   async function toDrive(name, blob, from, meta) {
@@ -134,5 +169,5 @@
     const app = root.SlopHub && root.SlopHub.appById('docs');
     if (app) root.open(root.SlopHub.urlOf(app, driveId ? { drive: driveId } : null), '_blank');
   }
-  root.SlopAITools = { call, ensure, release, gate, image, audioSamples, download, toDrive, openDocs, panel };
+  root.SlopAITools = { call, ensure, release, stop, gate, image, duration, audioSamples, download, toDrive, openDocs, panel };
 })(typeof window !== 'undefined' ? window : globalThis);

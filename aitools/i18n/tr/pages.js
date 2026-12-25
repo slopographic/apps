@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'aitools.speech.decoding': "Ses çözülüyor…",
   'aitools.speech.too_long': "Ses 2 saatten uzun.",
   'aitools.speech.too_short': "Ses yazıya dökmek için çok kısa.",
+  'aitools.speech.cancel': 'İptal',
+  'aitools.speech.cancelled': 'İptal edildi. Hiçbir şey yazıya dökülmedi.',
   'aitools.speech.progress': "{total} içinden {done} okundu",
   'aitools.speech.done': "{n} bölüm, {language}, {model} ile okundu. Kullanmadan önce metni kontrol edin.",
   'aitools.speech.done#one': "{n} bölüm, {language}, {model} ile okundu. Kullanmadan önce metni kontrol edin.",

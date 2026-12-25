@@ -3,7 +3,8 @@
 'use strict';
 (function (AI) {
   const K = AI.K, E = AI.E, el = AI.el;
-  const MAX_ATT = 24000;
+  const MAX_ATT = 400000;   // characters read from a file; what is sent is cut to the model's context (core/budget.js)
+  const B = AI.budget;
   const TEXTY = /^(text\/|application\/(json|xml|javascript|x-sh|x-yaml|toml|sql))|image\/svg/;
   const TEXT_EXT = /\.(txt|md|markdown|csv|tsv|json|js|mjs|ts|tsx|jsx|py|rb|go|rs|java|c|h|cpp|cs|php|html?|css|scss|xml|svg|ya?ml|toml|ini|sql|sh|log|srt|vtt)$/i;
 
@@ -70,15 +71,21 @@
       for (const f of [].concat(files || [])) {
         if (!f) continue;
         if (!TEXTY.test(f.type || '') && !TEXT_EXT.test(f.name)) { AI.toast(AI.t('ai.chat.text_only', { name: f.name })); continue; }
-        let text = await f.text();
-        const cut = text.length > MAX_ATT;
-        if (cut) text = text.slice(0, MAX_ATT);
-        this.atts.push({ name: f.name, size: f.size, text, cut });
+        const text = (await f.text()).slice(0, MAX_ATT);
+        this.atts.push({ name: f.name, size: f.size, text });
       }
       this.renderAtts();
     }
+    /** Characters the prompt may use with the loaded model and this chat's max tokens. */
+    budget() { return B.promptChars(E.ctx(), (this.conv && this.conv.maxTokens) || AI.prefs.maxTokens); }
+    /** The attachments as they will be sent: cut to what fits beside the system message and the typed text. */
+    fitted(text) {
+      const sys = this.conv ? AI.systemFor(this.conv).length : 2000;
+      return B.fitAttachments(this.atts, this.budget() - sys - String(text != null ? text : this.input.value).length - 200);
+    }
     renderAtts() {
-      this.attBox.replaceChildren(...this.atts.map((a, i) => el('span', { class: 'att' }, AI.icon('clip'), a.name, a.cut ? el('small', null, AI.t('ai.chat.first_part')) : el('small', null, AI.fmtBytes(a.size)),
+      const shown = this.fitted();
+      this.attBox.replaceChildren(...shown.map((a, i) => el('span', { class: 'att' }, AI.icon('clip'), a.name, a.cut ? el('small', null, AI.t('ai.chat.first_chars', { n: window.SlopI18n && SlopI18n.num ? SlopI18n.num(a.text.length) : String(a.text.length) })) : el('small', null, AI.fmtBytes(a.size)),
         el('button', { type: 'button', class: 'x', 'aria-label': AI.t('ai.chat.remove_att', { name: a.name }), onclick: () => { this.atts.splice(i, 1); this.renderAtts(); } }, '×'))));
     }
 
@@ -89,7 +96,8 @@
       if (!text && !this.atts.length) return;
       if (!E.ready()) { AI.toast(AI.t('ai.chat.load_first')); AI.setTab('models'); return; }
       const c = await this.ensureConv();
-      const atts = this.atts.splice(0);
+      const atts = this.fitted(text);
+      this.atts = [];
       const content = [text, ...atts.map((a) => `Attached file: ${a.name}${a.cut ? ' (first part)' : ''}\n\`\`\`\n${a.text}\n\`\`\``)].join('\n\n');
       c.messages.push({ role: 'user', content, display: text, attachments: atts.map((a) => ({ name: a.name, size: a.size })), time: Date.now() });
       if (AI.isBlankTitle(c.title) && text) c.title = text.replace(/\s+/g, ' ').slice(0, 48);
@@ -114,7 +122,8 @@
       if (!eng) { AI.toast(AI.t('ai.chat.load_first')); return; }
       this.busy = true; this.ctl = new AbortController(); this.syncButtons();
       const tools = this.opts.toolsFor ? this.opts.toolsFor(c) : [];
-      const msgs = [{ role: 'system', content: AI.systemFor(c) }, ...c.messages.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.content, name: m.name }))];
+      // the oldest turns make room when the chat outgrows the model's context (the system message and the last turn stay)
+      const msgs = B.fitTurns([{ role: 'system', content: AI.systemFor(c) }, ...c.messages.filter((m) => !m.error).map((m) => ({ role: m.role, content: m.content, name: m.name }))], this.budget());
       const lives = [];
       const live = (step) => (lives[step] = lives[step] || AI.liveMsg(this.list));
       const t0 = performance.now();
@@ -134,7 +143,7 @@
         if (this.ctl.signal.aborted && lastBot) lastBot.stopped = true;
         if (this.opts.onDone) this.opts.onDone(c, lastBot);
       } catch (e) {
-        c.messages.push({ role: 'assistant', content: '', display: '⚠️ ' + ((e && e.message) || e), error: true, time: Date.now() });
+        c.messages.push({ role: 'assistant', content: '', display: '⚠️ ' + E.friendly(e), error: true, time: Date.now() });
       }
       lives.forEach((l) => l && l.end());
       c.model = (E.label() || '');

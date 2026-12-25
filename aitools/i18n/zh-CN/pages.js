@@ -40,6 +40,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'aitools.speech.decoding': '正在解码音频…',
   'aitools.speech.too_long': '音频超过 2 小时。',
   'aitools.speech.too_short': '音频太短，无法转写。',
+  'aitools.speech.cancel': '取消',
+  'aitools.speech.cancelled': '已取消，未转写任何内容。',
   'aitools.speech.progress': '已读取 {done}/{total}',
   'aitools.speech.done': '{n} 个片段，{language}，使用 {model} 读取。使用前请检查文字。',
   'aitools.speech.none': '此文件中未找到语音。',

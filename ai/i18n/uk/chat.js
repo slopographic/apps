@@ -34,6 +34,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'ai.chat.from_drive': 'Із Slop Drive…',
   'ai.chat.text_only': '{name}: поки що можна прикріплювати лише текстові файли',
   'ai.chat.first_part': 'перші 24 тис. символів',
+  'ai.chat.first_chars': 'перші {n} символів',
+  'ai.chat.too_long': 'Це більше, ніж модель може прочитати за раз. Прикріпіть коротший файл або почніть новий чат.',
   'ai.chat.remove_att': 'Вилучити {name}',
   'ai.chat.load_first': 'Спершу завантажте модель',
   'ai.chat.allow': 'Дозволити',

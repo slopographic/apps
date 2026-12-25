@@ -9,7 +9,7 @@
   <iframe id="app" title="AI Tools Denoise page"></iframe>
   <script src="../harness.js"></script>
   <script>
-  // Covers: aitools/denoise/denoise.js, aitools/denoise/filters.worker.js, aitools/denoise/filters.js
+  // Covers: aitools/denoise/denoise.js, aitools/denoise/filters.worker.js, aitools/denoise/filters.js, aitools/common.js, aitools/denoise/index.html
   const { describe, it, expect, waitFor, sleep, run } = SlopTest;
   const frame = document.getElementById('app');
   const doc = () => frame.contentDocument, win = () => frame.contentWindow;
@@ -46,6 +46,21 @@
       on = false;
       expect(b.textContent).toBe('Apply');
       expect(doc().getElementById('dl').disabled).toBe(false);
+    }, { timeout: 90000 });
+    it('Download goes through the shared SlopUI.download (no copy of its own)', async () => {
+      const U = win().SlopUI, real = U.download, got = [];
+      U.download = (blob, name) => got.push([blob, name]);
+      try {
+        await waitFor(() => !doc().getElementById('dl').disabled, { timeout: 60000 });   // the photo from the first test is done
+        doc().getElementById('dl').click();
+        await waitFor(() => got.length === 1, { timeout: 10000 });
+        win().SlopAITools.download('notes.txt', 'hello');
+        await waitFor(() => got.length === 2);
+      } finally { U.download = real; }
+      expect(got[0][1]).toBe('denoised.png');
+      expect(got[0][0].type).toBe('image/png');
+      expect(got[1][1]).toBe('notes.txt');
+      expect(await got[1][0].text()).toBe('hello');
     }, { timeout: 90000 });
     it('Stop ends the run and leaves the photo as it was', async () => {
       await load(2048, 1536);

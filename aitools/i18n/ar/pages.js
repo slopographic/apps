@@ -50,6 +50,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'aitools.speech.decoding': "جارٍ فك ترميز الصوت…",
   'aitools.speech.too_long': "الصوت أطول من ساعتين.",
   'aitools.speech.too_short': "الصوت قصير جدًا للنسخ.",
+  'aitools.speech.cancel': 'إلغاء',
+  'aitools.speech.cancelled': 'أُلغي. لم يُنسخ شيء.',
   'aitools.speech.progress': "قُرئ {done} من {total}",
   'aitools.speech.done': "{n} مقطع، {language}، قُرئ بـ {model}. تحقق من النص قبل استخدامه.",
   'aitools.speech.done#zero': "لا مقاطع، {language}، قُرئ بـ {model}. تحقق من النص قبل استخدامه.",

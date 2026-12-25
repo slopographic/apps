@@ -34,6 +34,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ai.chat.from_drive': '從 Slop Drive…',
   'ai.chat.text_only': '{name}：目前只能附加文字檔案',
   'ai.chat.first_part': '前 24k 個字元',
+  'ai.chat.first_chars': '前 {n} 個字元',
+  'ai.chat.too_long': '內容超出了模型一次能讀取的範圍。請附加較短的檔案，或開始新的對話。',
   'ai.chat.remove_att': '移除 {name}',
   'ai.chat.load_first': '請先載入模型',
   'ai.chat.allow': '允許',

@@ -46,6 +46,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'aitools.speech.decoding': 'Декодируем звук…',
   'aitools.speech.too_long': 'Звук длиннее 2 часов.',
   'aitools.speech.too_short': 'Звук слишком короткий для расшифровки.',
+  'aitools.speech.cancel': 'Отмена',
+  'aitools.speech.cancelled': 'Отменено. Ничего не расшифровано.',
   'aitools.speech.progress': 'Прочитано: {done} из {total}',
   'aitools.speech.done': 'Сегментов: {n}, язык: {language}, распознано с помощью {model}. Проверьте текст, прежде чем использовать его.',
   'aitools.speech.done#one': 'Сегмент: {n}, язык: {language}, распознано с помощью {model}. Проверьте текст, прежде чем использовать его.',

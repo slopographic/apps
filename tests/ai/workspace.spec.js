@@ -1,6 +1,6 @@
 /* Slop AI workspace: registry apps open in frames, websites open in a new tab only, and the assistant's tools reach a
  * framed app only through its SlopCmd registry (ids, guarded by permission and destructive confirmations).
- * Covers: ai/js/ui/workspace.js */
+ * Covers: ai/js/ui/workspace.js, ai/css/workspace.css */
 (function () {
   'use strict';
   const { describe, it, expect, afterEach } = SlopTest;
@@ -36,7 +36,7 @@
       let answer = false;
       window.SlopUI = { confirm: async (title) => { asked.push(title); return answer; } };
       try {
-        const x = () => [...document.querySelectorAll('.ws-tab')].find((tb) => tb.textContent.includes(W.findApp('drive').name)).querySelector('.ws-tab-x');
+        const x = () => [...document.querySelectorAll('.spt-tab')].find((tb) => tb.textContent.includes(W.findApp('drive').name)).querySelector('.spt-x');
         expect(await W.closeAsking('drive')).toBe(false);
         expect(W.isOpen('drive')).toBe(true);
         expect(asked.length).toBe(1);
@@ -45,6 +45,24 @@
         await SlopTest.waitFor(() => !W.isOpen('drive'));
         expect(asked.length).toBe(2);
       } finally { window.SlopUI = had; }
+    }, LONG);
+
+    it('the tab strip is the shared one: each app a focusable tab, the arrows move, a pick and a close keep focus in it', async () => {
+      await W.open('drive'); await W.open('docs');
+      const names = () => [...document.querySelectorAll('.ws-head .spt-name')];
+      expect(names().map((b) => b.textContent)).toEqual([W.findApp('drive').name, W.findApp('docs').name]);
+      expect(names().every((b) => b.tagName === 'BUTTON' && b.getAttribute('role') === 'tab')).toBe(true);
+      expect(names()[1].getAttribute('aria-selected')).toBe('true');
+      names()[1].focus();
+      names()[1].dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+      expect(document.activeElement).toBe(names()[0]);
+      names()[0].click();
+      expect(frameOf('drive').hidden).toBe(false);
+      expect(names()[0].getAttribute('aria-selected')).toBe('true');
+      expect(document.activeElement).toBe(names()[0]);   // drawn again, focus is on the picked tab
+      W.close('drive');
+      expect(names().length).toBe(1);
+      expect(document.activeElement).toBe(names()[0]);
     }, LONG);
 
     it('an external website opens in a new tab and is never framed', async () => {

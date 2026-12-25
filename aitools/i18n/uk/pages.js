@@ -47,6 +47,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'aitools.speech.decoding': 'Декодуємо аудіо…',
   'aitools.speech.too_long': 'Аудіо довше за 2 години.',
   'aitools.speech.too_short': 'Аудіо занадто коротке для розшифрування.',
+  'aitools.speech.cancel': 'Скасувати',
+  'aitools.speech.cancelled': 'Скасовано. Нічого не розшифровано.',
   'aitools.speech.progress': 'Прочитано: {done} з {total}',
   'aitools.speech.done': '{n} сегментів, {language}, прочитано за допомогою {model}. Перевірте текст, перш ніж ним користуватися.',
   'aitools.speech.done#one': '{n} сегмент, {language}, прочитано за допомогою {model}. Перевірте текст, перш ніж ним користуватися.',

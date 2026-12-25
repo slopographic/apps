@@ -34,6 +34,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ai.chat.from_drive': 'Slop Drive から…',
   'ai.chat.text_only': '{name}：現在添付できるのはテキスト ファイルだけです',
   'ai.chat.first_part': '最初の 24,000 文字',
+  'ai.chat.first_chars': '先頭 {n} 文字',
+  'ai.chat.too_long': 'モデルが一度に読める量を超えています。短いファイルを添付するか、新しいチャットを開始してください。',
   'ai.chat.remove_att': '{name} を削除',
   'ai.chat.load_first': '先にモデルを読み込んでください',
   'ai.chat.allow': '許可',

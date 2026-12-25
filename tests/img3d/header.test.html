@@ -2,7 +2,7 @@
 <html lang="en">
 <head><meta charset="utf-8"><title>Slop Image to 3D: the header (1440 and 390 wide)</title></head>
 <body>
-  <!-- Covers: img3d/index.html, img3d/css/img3d.css, img3d/js/app/layout.js -->
+  <!-- Covers: img3d/index.html, img3d/css/img3d.css, img3d/js/app/layout.js, img3d/js/app/main.js -->
   <script>try { localStorage.setItem('slop-firstrun:img3d', '1'); } catch (e) { /* private window */ }</script>
   <script src="../harness.js"></script>
   <script>
@@ -19,30 +19,54 @@
   const box = (D, s) => D.querySelector(s).getBoundingClientRect();
 
   describe('Slop Image to 3D header', () => {
-    it('has the brand home link with the app icon, then the app name', async () => {
+    it('the header is the shared app bar: the home link with the app icon, then the app name', async () => {
       const f = await open(1440), D = f.contentDocument;
-      const brand = D.querySelector('header.topbar > a.brand');
+      const brand = D.querySelector('#bar header.sab .sab-brand > a.brand');
       expect(brand.getAttribute('href')).toBe('../');
       expect(brand.getAttribute('aria-label')).toBe('Slopographic home');
       expect(box(D, 'header a.brand .brand-tile').width).toBe(26);
-      expect(brand.nextElementSibling.textContent).toBe('Slop Image to 3D');
+      expect(D.querySelector('#bar .sab-name').textContent).toBe('Slop Image to 3D');
+      expect(D.querySelectorAll('header').length).toBe(1);
       f.remove();
     });
-    it('keeps one row at 1440px, Tour at the height of the toolbar buttons', async () => {
+    it('keeps one row at 1440px: Open image… and From Slop Drive… as its actions, Tour at their height', async () => {
       const f = await open(1440), D = f.contentDocument;
-      expect(box(D, 'header.topbar').height).toBeLessThan(50);
+      expect(box(D, '#bar').height).toBeLessThan(50);
+      expect(D.getElementById('btnOpen').closest('.sab-actions')).toBeTruthy();
+      expect(D.getElementById('btnOpen').title).toBe('Open a picture from disk');
+      expect(D.getElementById('btnDrive').textContent).toBe('From Slop Drive…');
       expect(box(D, 'header .stour-btn').height).toBe(box(D, '#btnDrive').height);
+      expect(Math.abs(box(D, 'header .stour-btn').top - box(D, '#btnDrive').top)).toBeLessThan(2);
+      let picked = 0;
+      f.contentWindow.SlopIntake.pick = () => { picked++; };
+      D.getElementById('btnOpen').click();
+      expect(picked).toBe(1);
       f.remove();
     });
-    it('fits 390px: brand, name and Tour on the first row, no sideways scroll', async () => {
+    it('fits 390px: one row, the two actions in the ⋯ menu, no sideways scroll', async () => {
       const f = await open(390), D = f.contentDocument;
+      await waitFor(() => D.querySelector('#bar .sab').dataset.narrow === 'true');
       expect(D.documentElement.scrollWidth).toBeLessThanOrEqual(390);
-      expect(Math.abs(box(D, 'header .stour-btn').top - box(D, 'header a.brand').top)).toBeLessThan(6);
-      // the actions wrap under the first row; a build's shorter Drive label may keep it there, between the name and Tour
-      const drive = box(D, '#btnDrive'), wraps = drive.top > box(D, 'header a.brand').bottom - 1;
-      const apart = (a, b) => a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top;
-      const name = D.createRange(); name.selectNodeContents(D.querySelector('header .appname'));
-      expect(wraps || [box(D, 'header a.brand'), box(D, 'header .stour-btn'), name.getBoundingClientRect()].every((b) => apart(drive, b))).toBe(true);
+      expect(box(D, '#bar').height).toBeLessThan(56);
+      expect(box(D, '#btnOpen').width).toBe(0);
+      const more = D.querySelector('#bar .sab-more-btn');
+      expect(Math.abs(box(D, 'header .stour-btn').top - box(D, 'header a.brand').top)).toBeLessThan(8);
+      let drive = 0;
+      f.contentWindow.SlopIntake.fromDrive = () => { drive++; };
+      more.click();
+      const items = [...D.querySelectorAll('#bar .sab-item')];
+      expect(items.map((b) => b.textContent)).toEqual(['Open image…', 'From Slop Drive…']);
+      items[1].click();
+      expect(drive).toBe(1);
+      f.remove();
+    });
+    it('the actions follow a language change', async () => {
+      const f = await open(1440), D = f.contentDocument, W = f.contentWindow;
+      W.SlopI18n.set('sv');
+      await waitFor(() => D.getElementById('btnOpen') && D.getElementById('btnOpen').textContent === 'Öppna bild…', { timeout: 10000 });
+      expect(D.getElementById('btnOpen').title).toBe('Öppna en bild från disken');
+      W.SlopI18n.set('en');
+      await waitFor(() => D.getElementById('btnOpen').textContent === 'Open image…', { timeout: 10000 });
       f.remove();
     });
     it('at 1280px the settings are a panel on the right, with the exports and Open in Slop 3D at its foot, not in the header', async () => {

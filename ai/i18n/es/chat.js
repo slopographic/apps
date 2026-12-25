@@ -34,6 +34,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ai.chat.from_drive': 'Desde Slop Drive…',
   'ai.chat.text_only': '{name}: por ahora solo se pueden adjuntar archivos de texto',
   'ai.chat.first_part': 'primeros 24 000 caracteres',
+  'ai.chat.first_chars': 'primeros {n} caracteres',
+  'ai.chat.too_long': 'Esto es más de lo que el modelo puede leer de una vez. Adjunta un archivo más corto o empieza un chat nuevo.',
   'ai.chat.remove_att': 'Quitar {name}',
   'ai.chat.load_first': 'Carga primero un modelo',
   'ai.chat.allow': 'Permitir',

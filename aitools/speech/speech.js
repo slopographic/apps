@@ -28,13 +28,28 @@ async function modelFor(lang) {
   return p && C.fits(C.byId(p), lang) && (await installed(p)) ? p : C.QUICK;
 }
 
+/** The main button: Transcribe, or Cancel while a file is read (the frame's rule for a long job). */
+let busy = false;
+function running(on) { busy = on; $('run').textContent = on ? t('aitools.speech.cancel') : t('aitools.speech.run'); }
+/** Cancel: the job's number goes, and the worker is ended (its models load again on the next run). */
+function cancel(quiet) {
+  job++; T.stop(); big = null; running(false); $('prog').hidden = true;
+  if (!quiet) $('msg').textContent = t('aitools.speech.cancelled');
+}
+
 async function run() {
+  if (busy) { cancel(); return; }
   const my = ++job, src = file, mine = () => my === job;
-  $('run').disabled = true; $('srt').disabled = $('txt').disabled = true;
+  running(true); $('srt').disabled = $('txt').disabled = true;
   const prog = $('prog'); prog.hidden = false; prog.value = 0; $('msg').textContent = '';
   try {
+    // the length from the file's header first: a file over the limit is refused before gigabytes are decoded
+    const secs = await T.duration(src);
+    if (secs > MAX_SECONDS) throw new Error(t('aitools.speech.too_long'));
+    if (!mine()) return;
     $('msg').textContent = t('aitools.speech.decoding');
     const samples = await T.audioSamples(src);
+    if (!mine()) return;
     if (samples.length / 16000 > MAX_SECONDS) throw new Error(t('aitools.speech.too_long'));
     if (samples.length < 16000 / 2) throw new Error(t('aitools.speech.too_short'));
     await T.ensure(C.QUICK, (s) => ($('msg').textContent = s));
@@ -56,11 +71,12 @@ async function run() {
     $('msg').textContent = any ? t('aitools.speech.done', { n: segments.length, language: languageName(r.language), model: C.byId(use).name }) : t('aitools.speech.none');
   } catch (e) {
     if (mine()) $('msg').textContent = t('aitools.speech.failed', { error: e.message });
-  } finally { if (mine()) { $('run').disabled = false; prog.hidden = true; } }
+  } finally { if (mine()) { running(false); prog.hidden = true; } }
 }
 function pick(f) {
   if (!f) return;
   if (!/^(audio|video)\//.test(f.type)) { $('msg').textContent = t('aitools.speech.choose'); return; }
+  if (busy) cancel(true);   // the last file's job is not this one's
   job++; $('prog').hidden = true; $('srt').disabled = $('txt').disabled = true;
   file = f; segments = []; baseName = f.name.replace(/\.[^.]+$/, '') || 'transcript';
   if (!prefs.pinned()) { language = 'auto'; label(); }   // each new file is detected afresh unless a language is pinned
@@ -77,5 +93,6 @@ $('run').addEventListener('click', run);
 $('srt').addEventListener('click', () => T.download(baseName + '.srt', X.srt(segments), 'application/x-subrip'));
 $('txt').addEventListener('click', () => T.download(baseName + '.txt', X.txt(segments), 'text/plain'));
 label();
-if (window.SlopI18n && window.SlopI18n.on) window.SlopI18n.on(label);   // the model button follows a language change
+// the model button and the main button follow a language change
+if (window.SlopI18n && window.SlopI18n.on) window.SlopI18n.on(() => { label(); running(busy); });
 T.gate('speech', () => { $('ui').hidden = false; intake.launch(); });

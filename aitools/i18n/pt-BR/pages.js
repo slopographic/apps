@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'aitools.speech.decoding': 'Decodificando o áudio…',
   'aitools.speech.too_long': 'O áudio tem mais de 2 horas.',
   'aitools.speech.too_short': 'O áudio é curto demais para transcrever.',
+  'aitools.speech.cancel': 'Cancelar',
+  'aitools.speech.cancelled': 'Cancelado. Nada foi transcrito.',
   'aitools.speech.progress': '{done} de {total} lidos',
   'aitools.speech.done': '{n} segmentos, {language}, lidos com {model}. Confira o texto antes de usá-lo.',
   'aitools.speech.done#one': '{n} segmento, {language}, lido com {model}. Confira o texto antes de usá-lo.',

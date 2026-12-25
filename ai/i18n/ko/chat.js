@@ -36,6 +36,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ai.chat.from_drive': 'Slop Drive에서…',
   'ai.chat.text_only': '{name}: 지금은 텍스트 파일만 첨부할 수 있습니다',
   'ai.chat.first_part': '처음 24,000자',
+  'ai.chat.first_chars': '처음 {n}자',
+  'ai.chat.too_long': '모델이 한 번에 읽을 수 있는 양을 넘었습니다. 더 짧은 파일을 첨부하거나 새 채팅을 시작하세요.',
   'ai.chat.remove_att': '{name} 삭제',
   'ai.chat.load_first': '먼저 모델을 불러오세요',
   'ai.chat.allow': '허용',
