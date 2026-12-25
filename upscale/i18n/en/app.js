@@ -41,6 +41,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'upscale.run.empty': 'Nothing upscaled yet. Result and progress appear here.',
   'upscale.run.ready': 'Choose 2× or 4×, then Upscale.',
   'upscale.run.not_media': 'That is not a picture or a video',
+  'upscale.run.open_failed': 'could not be opened',
   'upscale.run.wait': 'Wait for the run to finish, or cancel it',
   'upscale.run.starting': 'Starting {model}…',
   'upscale.run.starting_video': 'Starting {model} for video…',

@@ -26,4 +26,7 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'effects.undo.delete_keys': 'Elimina fotogrammi chiave',
   'effects.undo.paste_keys': 'Incolla fotogrammi chiave',
   'effects.undo.move_keys': 'Sposta fotogrammi chiave',
+  'effects.ctx.copy_keys': 'Copia fotogrammi chiave',
+  'effects.ctx.delete_keys': 'Elimina fotogrammi chiave',
+  'effects.ctx.add_layer': 'Aggiungi livello',
 });

@@ -105,4 +105,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'watermark.cmd.apply': '모두 적용',
   'watermark.cmd.zip': '모두 다운로드(ZIP)',
   'watermark.cmd.clear': '목록 지우기',
+  'watermark.undo.change': '워터마크 변경',
+  'watermark.undo.group': '그룹 변경',
+  'watermark.undo.undone': '실행 취소됨: {what}.',
+  'watermark.undo.reset_done': '워터마크가 기본값으로 돌아갔습니다',
 });

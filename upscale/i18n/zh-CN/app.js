@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'upscale.run.empty': '尚未放大任何内容。结果和进度会显示在这里。',
   'upscale.run.ready': '选择 2× 或 4×，然后点击“放大”。',
   'upscale.run.not_media': '这不是图片或视频',
+  'upscale.run.open_failed': '无法打开',
   'upscale.run.wait': '请等待运行完成，或将其取消',
   'upscale.run.starting': '正在启动 {model}…',
   'upscale.run.starting_video': '正在为视频启动 {model}…',

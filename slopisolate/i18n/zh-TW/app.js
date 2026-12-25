@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'cutout.app.no_image': '沒有圖片',
   'cutout.app.local_only': '僅限本機',
   'cutout.app.choose_images': '選擇圖片',
+  'cutout.app.choose_files': '選擇圖片或影片',
   'cutout.app.try_sample': '試用範例',
   'cutout.app.download_fmt': '下載 {fmt}',
   'cutout.app.export_n_zip': '匯出 {n} 張圖片（ZIP）',

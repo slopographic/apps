@@ -13,6 +13,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'cutout.act.saving_drive': 'Enregistrement dans Slop Drive',
   'cutout.act.no_workflows': 'Les flux de travail ne sont pas disponibles ici',
   'cutout.act.remove_ask': 'Retirer {what} de la file d’attente ?',
+  'cutout.act.remove_body': 'Leurs détourages et retouches au pinceau sont supprimés avec eux. Action irréversible.',
   'cutout.act.removing': 'Retrait',
   'cutout.act.copy': 'Copier les réglages',
   'cutout.act.paste': 'Coller les réglages',

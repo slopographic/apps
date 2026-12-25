@@ -6,6 +6,7 @@
   'use strict';
   const ns = (g.SlopEffects = g.SlopEffects || {});
   const r2 = (n) => Math.round(n * 100) / 100;
+  const T = (k, v) => ns.defs.t(k, v);
 
   /** Builds the helpers for the app's parts. ctx: { S, act, io }. */
   function create(ctx) {
@@ -131,8 +132,8 @@
       const safe = String(a.name || doc.name || 'Untitled').replace(/[\\/:*?"<>|]+/g, '-').trim() || 'Untitled';
       const name = a.format === 'png' ? `${safe}-frames.zip` : `${safe}.${a.format}`;
       const r = { media: ns.media, range: a.range === 'range' ? { in: S.range.in, out: S.range.out } : null, cancel: () => !!(signal && signal.aborted),
-        onProgress: (f) => { status(`Rendering ${name}: ${Math.round(f * 100)}%`); if (opts.onProgress) opts.onProgress(f); } };
-      status(`Rendering ${name}…`);
+        onProgress: (f) => { status(T('effects.render.status_pct', { name, pct: Math.round(f * 100) })); if (opts.onProgress) opts.onProgress(f); } };
+      status(T('effects.render.status', { name }));
       let blob;
       try {
         blob = a.format === 'png' ? await ns.render.renderPng(doc, r) : await ns.render.renderVideo(doc, Object.assign({}, r, { format: a.format }));

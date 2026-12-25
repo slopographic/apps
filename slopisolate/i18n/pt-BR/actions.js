@@ -13,6 +13,7 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'cutout.act.saving_drive': 'Salvando no Slop Drive',
   'cutout.act.no_workflows': 'Os fluxos de trabalho não estão disponíveis aqui',
   'cutout.act.remove_ask': 'Remover {what} da fila?',
+  'cutout.act.remove_body': 'Os recortes e as edições com pincel vão junto com elas. Isso não pode ser desfeito.',
   'cutout.act.removing': 'Removendo',
   'cutout.act.copy': 'Copiar configurações',
   'cutout.act.paste': 'Colar configurações',

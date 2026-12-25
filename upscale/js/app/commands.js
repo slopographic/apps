@@ -23,7 +23,8 @@
     const list = () => [
       { id: 'up.open', title: t('upscale.cmd.open'), group: t('menu.file'), keys: [], keywords: ['add', 'import'], run: click('up-open') },
       { id: 'up.drive', title: t('upscale.cmd.drive'), group: t('menu.file'), keys: [], keywords: ['drive'], run: click('up-drive') },
-      { id: 'up.run', title: t('upscale.panel.run'), group: t('upscale.panel.run'), keys: [], keywords: ['start', 'enlarge', 'bigger'], when: on('up-run'), run: click('up-run') },
+      { id: 'up.run', title: t('upscale.panel.run'), group: t('upscale.panel.run'), keys: ['Mod+Enter'], keywords: ['start', 'enlarge', 'bigger'], when: on('up-run'), run: click('up-run') },
+      { id: 'up.cancel', title: t('menu.cancel'), group: t('upscale.panel.run'), keys: ['Escape'], keywords: ['stop'], when: () => !!(U.controller && U.controller.state().busy), run: () => U.app.cancel() },
       { id: 'up.download', title: t('upscale.cmd.download'), group: t('menu.file'), keys: [], when: on('up-download'), run: click('up-download') },
       { id: 'up.save', title: t('upscale.cmd.save'), group: t('menu.file'), keys: [], when: on('up-save'), run: click('up-save') },
       { id: 'up.clear', title: t('upscale.panel.clear'), group: t('menu.edit'), keys: [], when: on('up-clear'), run: click('up-clear') },

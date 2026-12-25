@@ -13,6 +13,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'cutout.act.saving_drive': "Slop Drive’a kaydediliyor",
   'cutout.act.no_workflows': "İş akışları burada kullanılamıyor",
   'cutout.act.remove_ask': "{what} kuyruktan kaldırılsın mı?",
+  'cutout.act.remove_body': 'Kırpmaları ve fırça düzenlemeleri onlarla birlikte gider. Bu geri alınamaz.',
   'cutout.act.removing': "Kaldırılıyor",
   'cutout.act.copy': "Ayarları kopyala",
   'cutout.act.paste': "Ayarları yapıştır",

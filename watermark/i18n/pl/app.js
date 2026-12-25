@@ -134,4 +134,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'watermark.cmd.apply': 'Zastosuj do wszystkich',
   'watermark.cmd.zip': 'Pobierz wszystko (ZIP)',
   'watermark.cmd.clear': 'Wyczyść listę',
+  'watermark.undo.change': 'Zmień znak wodny',
+  'watermark.undo.group': 'Zmień grupę',
+  'watermark.undo.undone': 'Cofnięto: {what}.',
+  'watermark.undo.reset_done': 'Znak wodny wrócił do ustawień domyślnych',
 });

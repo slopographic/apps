@@ -24,4 +24,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'effects.undo.delete_keys': 'キーを削除',
   'effects.undo.paste_keys': 'キーを貼り付け',
   'effects.undo.move_keys': 'キーを移動',
+  'effects.ctx.copy_keys': 'キーフレームをコピー',
+  'effects.ctx.delete_keys': 'キーフレームを削除',
+  'effects.ctx.add_layer': 'レイヤーを追加',
 });

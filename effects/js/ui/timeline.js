@@ -12,6 +12,8 @@
   const STEPS = [0.1, 0.25, 0.5, 1, 2, 5, 10, 30, 60];
   /** Gap between the label column and time 0, so a key at 0 is not hidden under the labels. */
   const PAD = 8;
+  /** Each diamond's refs (the keys it stands for), for the right-click menu (timeline-menu.js). */
+  const REFS = new WeakMap();
 
   /** Mounts the timeline into host. Returns { render, placePlayhead }. */
   function mount(host, S, act) {
@@ -68,6 +70,7 @@
         'aria-label': `${title}`,
         'data-t': at,
       });
+      REFS.set(el, refs);
       refs.forEach((r) => keyEls.set(`${r.layer}|${r.prop}|${r.t.toFixed(6)}`, el));
       ns.timelineKeys.bind(el, refs, { S, act, pps: () => pps(), moveDiamonds });
       return el;
@@ -118,7 +121,7 @@
           if (e.target.closest && e.target.closest('button')) return;
           pickLayer(layer.id, e);
         },
-        onkeydown: (e) => { if (e.key === 'Enter') S.select({ layer: layer.id, keys: [], fx: null }); },
+        onkeydown: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); S.select({ layer: layer.id, keys: [], fx: null }); } },
       },
       h('button', { type: 'button', 'aria-label': t(isOpen ? 'effects.tl.collapse' : 'effects.tl.expand'), 'aria-expanded': String(isOpen), onclick: () => { if (isOpen) view.open.delete(layer.id); else view.open.add(layer.id); render(); } }, isOpen ? '▾' : '▸'),
       h('button', { type: 'button', 'aria-label': t(layer.hidden ? 'effects.tl.show' : 'effects.tl.hide'), 'aria-pressed': String(!layer.hidden), title: t(layer.hidden ? 'effects.tl.hidden' : 'effects.props.visible'),
@@ -214,5 +217,5 @@
     return { render, placePlayhead, moveDiamonds, view };
   }
 
-  ns.timeline = { mount, STEPS };
+  ns.timeline = { mount, STEPS, refsOf: (el) => REFS.get(el) || null };
 })(typeof window !== 'undefined' ? window : globalThis);

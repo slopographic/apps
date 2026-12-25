@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'cutout.app.no_image': '没有图片',
   'cutout.app.local_only': '仅本地',
   'cutout.app.choose_images': '选择图片',
+  'cutout.app.choose_files': '选择图片或视频',
   'cutout.app.try_sample': '试用示例',
   'cutout.app.download_fmt': '下载 {fmt}',
   'cutout.app.export_n_zip': '导出 {n} 张图片（ZIP）',

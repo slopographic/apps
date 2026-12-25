@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'cutout.app.no_image': 'Aucune image',
   'cutout.app.local_only': 'Local uniquement',
   'cutout.app.choose_images': 'Choisir des images',
+  'cutout.app.choose_files': 'Choisir des images ou des vidéos',
   'cutout.app.try_sample': 'Essayer un exemple',
   'cutout.app.download_fmt': 'Télécharger {fmt}',
   'cutout.app.export_n_zip': 'Exporter {n} images (ZIP)',

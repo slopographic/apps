@@ -138,6 +138,23 @@
       expect((await H.get(id)).name).toBe('beach.jpg');
     });
 
+    it('a Slop Drive that fails (storage full or blocked) is said in a toast, for Save and for Replace original', async () => {
+      const { put, update } = W.SlopHub, confirm = W.SlopUI.confirm, before = (await H.get(id)).size;
+      const toast = () => (W.document.querySelector('.sui-toast') || { textContent: '' }).textContent;
+      W.SlopHub.pickFolder = async () => null;
+      W.SlopHub.put = async () => { throw new Error('QuotaExceededError'); };
+      W.SlopHub.update = async () => { throw new Error('QuotaExceededError'); };
+      W.SlopUI.confirm = async () => true;
+      try {
+        [...W.document.querySelectorAll('.cl-card .cl-acts button')].find((b) => b.textContent.startsWith('Save to Slop Drive')).click();
+        await waitFor(() => /Could not save to Slop Drive: QuotaExceededError/.test(toast()), { timeout: 5000 });
+        [...W.document.querySelectorAll('.cl-card .cl-acts button')].find((b) => b.textContent === 'Replace original…').click();
+        await waitFor(() => /Could not replace the original in Slop Drive: QuotaExceededError/.test(toast()), { timeout: 5000 });
+        expect((await H.get(id)).size).toBe(before);
+        expect(!![...W.document.querySelectorAll('.cl-card .cl-acts button')].find((b) => b.textContent === 'Replace original…')).toBe(true);
+      } finally { Object.assign(W.SlopHub, { put, update }); W.SlopUI.confirm = confirm; }
+    });
+
     it('Replace original overwrites the Drive file only after the confirmation', async () => {
       const before = (await H.get(id)).size;
       W.SlopUI.confirm = async () => false;

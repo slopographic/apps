@@ -114,4 +114,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'watermark.cmd.apply': 'Op alles toepassen',
   'watermark.cmd.zip': 'Alles downloaden (ZIP)',
   'watermark.cmd.clear': 'De lijst leegmaken',
+  'watermark.undo.change': 'Het watermerk wijzigen',
+  'watermark.undo.group': 'Een groep wijzigen',
+  'watermark.undo.undone': 'Ongedaan gemaakt: {what}.',
+  'watermark.undo.reset_done': 'Het watermerk is weer op de standaardwaarden',
 });

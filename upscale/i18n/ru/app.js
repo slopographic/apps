@@ -40,6 +40,7 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'upscale.run.empty': 'Пока ничего не увеличено. Результат и ход выполнения появятся здесь.',
   'upscale.run.ready': 'Выберите 2× или 4×, затем нажмите «Увеличить».',
   'upscale.run.not_media': 'Это не изображение и не видео',
+  'upscale.run.open_failed': 'не удалось открыть',
   'upscale.run.wait': 'Дождитесь окончания обработки или отмените её',
   'upscale.run.starting': 'Запускаем {model}…',
   'upscale.run.starting_video': 'Запускаем {model} для видео…',

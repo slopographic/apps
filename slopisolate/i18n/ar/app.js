@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'cutout.app.no_image': "لا توجد صورة",
   'cutout.app.local_only': "محلي فقط",
   'cutout.app.choose_images': "اختر الصور",
+  'cutout.app.choose_files': 'اختر صورًا أو فيديوهات',
   'cutout.app.try_sample': "جرّب عينة",
   'cutout.app.download_fmt': "تنزيل {fmt}",
   'cutout.app.export_n_zip': "تصدير {n} صورة (ZIP)",

@@ -135,4 +135,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'watermark.cmd.apply': 'Застосувати до всіх',
   'watermark.cmd.zip': 'Завантажити все (ZIP)',
   'watermark.cmd.clear': 'Очистити список',
+  'watermark.undo.change': 'Змінити водяний знак',
+  'watermark.undo.group': 'Змінити групу',
+  'watermark.undo.undone': 'Скасовано: {what}.',
+  'watermark.undo.reset_done': 'Водяний знак повернуто до типових значень',
 });

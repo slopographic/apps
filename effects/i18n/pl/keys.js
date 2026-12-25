@@ -31,4 +31,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'effects.undo.delete_keys': 'Usuń klatki',
   'effects.undo.paste_keys': 'Wklej klatki',
   'effects.undo.move_keys': 'Przesuń klatki',
+  'effects.ctx.copy_keys': 'Kopiuj klatki kluczowe',
+  'effects.ctx.delete_keys': 'Usuń klatki kluczowe',
+  'effects.ctx.add_layer': 'Dodaj warstwę',
 });

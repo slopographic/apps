@@ -88,6 +88,13 @@
       if (id) S.edit(T('effects.undo.move_layer'), (d) => L().moveLayer(d, id, delta));
     }
 
+    /** Moves a layer to a place in the stack (0 is the top) in one undo step: a layer row dragged up or down. */
+    function moveLayerTo(id, index) {
+      const from = S.doc.layers.findIndex((l) => l.id === id), to = Math.max(0, Math.min(S.doc.layers.length - 1, index));
+      if (from < 0 || from === to) return;
+      S.edit(T('effects.undo.move_layer'), (d) => { let x = d; for (let k = Math.abs(to - from); k > 0; k--) x = L().moveLayer(x, id, to - from); return x; });
+    }
+
     function setParent(parentId, layerId = S.sel.layer) {
       try { S.edit(T('effects.props.parent_layer'), (d) => L().setParent(d, layerId, parentId || null)); } catch (e) { toast(e.message); }
     }
@@ -166,7 +173,7 @@
     }
 
     return {
-      toast, sel, isKeyed, valueNow, setValue, toggleKeyed, addLayer, removeLayer, duplicateLayer, setHidden, picked, moveLayer, setParent,
+      toast, sel, isKeyed, valueNow, setValue, toggleKeyed, addLayer, removeLayer, duplicateLayer, setHidden, picked, moveLayer, moveLayerTo, setParent,
       setComp, renameProject, addMediaLayer, nextMediaId, addEffect, removeEffect, moveEffect, setEffectOn, deleteSelection,
     };
   }

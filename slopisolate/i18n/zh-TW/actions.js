@@ -12,6 +12,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'cutout.act.saving_drive': '正在儲存到 Slop Drive',
   'cutout.act.no_workflows': '此處無法使用工作流程',
   'cutout.act.remove_ask': '要從佇列中移除{what}嗎？',
+  'cutout.act.remove_body': '它們的去背和筆刷編輯會一併刪除。此操作無法復原。',
   'cutout.act.removing': '正在移除',
   'cutout.act.copy': '複製設定',
   'cutout.act.paste': '貼上設定',

@@ -25,6 +25,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'cutout.app.no_image': '사진 없음',
   'cutout.app.local_only': '로컬 전용',
   'cutout.app.choose_images': '사진 고르기',
+  'cutout.app.choose_files': '사진이나 동영상 고르기',
   'cutout.app.try_sample': '샘플 사용해 보기',
   'cutout.app.download_fmt': '{fmt} 다운로드',
   'cutout.app.export_n_zip': '사진 {n}장 내보내기(ZIP)',

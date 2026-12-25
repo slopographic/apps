@@ -12,6 +12,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'cutout.act.saving_drive': 'Slop Drive에 저장하는 중',
   'cutout.act.no_workflows': '여기에서는 워크플로를 사용할 수 없습니다',
   'cutout.act.remove_ask': '대기열에서 {what}을(를) 제거할까요?',
+  'cutout.act.remove_body': '잘라낸 부분과 브러시 편집도 함께 삭제됩니다. 이 작업은 되돌릴 수 없습니다.',
   'cutout.act.removing': '제거하는 중',
   'cutout.act.copy': '설정 복사',
   'cutout.act.paste': '설정 붙여넣기',

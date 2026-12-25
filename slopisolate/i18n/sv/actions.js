@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'cutout.act.saving_drive': 'Sparar i Slop Drive',
   'cutout.act.no_workflows': 'Arbetsflöden är inte tillgängliga här',
   'cutout.act.remove_ask': 'Ta bort {what} från kön?',
+  'cutout.act.remove_body': 'Deras urklipp och penseländringar försvinner också. Det går inte att ångra.',
   'cutout.act.removing': 'Tar bort',
   'cutout.act.copy': 'Kopiera inställningar',
   'cutout.act.paste': 'Klistra in inställningar',

@@ -109,7 +109,7 @@
   }
 
   /** For the commands (commands.js, ai-commands.js): the page's own actions. */
-  window.WMApp = { applyAll, downloadZip, clearAll, busy: () => busy, refresh: () => { window.WMList.render(); window.WMPreview.schedule(); syncBar(); } };
+  window.WMApp = { applyAll, downloadZip, clearAll, busy: () => busy, cancel: () => { if (run) run.abort(); }, refresh: () => { window.WMList.render(); window.WMPreview.schedule(); syncBar(); } };
 
   /** A file sent from another app or opened from Slop Drive (?drive=). */
   function boot() {
