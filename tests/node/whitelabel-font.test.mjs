@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { loadProfile, validate } from '../../tools/whitelabel/profile.mjs';
 import { markerValues, applyMarkers, applyBlocks } from '../../tools/whitelabel/emit.mjs';
 import { excluded } from '../../tools/whitelabel/build.mjs';
+import { buildPages } from '../../tools/whitelabel/pages.mjs';
 import { fontProblems, fontFolderProblems, emitFont, fontDir, DEST, PAGE } from '../../tools/whitelabel/font.mjs';
 import { scan } from '../../tools/whitelabel/scan.mjs';
 import { unpack } from '../../tools/content-check/unpack.mjs';
@@ -65,6 +66,12 @@ test('a renamed build never copies this site\'s family or specs, and leaves the 
   }
   assert.ok(!excluded(`${PAGE}index.html`, acme));
   assert.ok(excluded(`${PAGE}index.html`, plain));
+  // the page's own tests go with it, from the build and from CI's list of pages to run in it
+  assert.ok(!excluded('tests/i18n/typeface-sv.test.html', acme));
+  assert.ok(excluded('tests/i18n/typeface-sv.test.html', plain));
+  assert.ok(!excluded('tests/i18n/app-sv.js', plain));
+  assert.deepEqual(buildPages(['tests/i18n/typeface-sv.test.html', 'tests/pdf/look.test.html'], null, plain), ['tests/pdf/look.test.html']);
+  assert.deepEqual(buildPages(['tests/i18n/typeface-sv.test.html'], null, acme), ['tests/i18n/typeface-sv.test.html']);
 });
 
 function siteCopy() {

@@ -75,4 +75,9 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'colors.io.capped': '{name} har {n} färger: paletten behåller de första {max}',
   'colors.app.pal_cleared': 'Tömde paletten',
   'colors.app.pal_replaced': 'Paletten är nu {name}',
+  'colors.io.no_colours': 'Inga färger hittades i filen',
+  'colors.io.bad_json': 'Det här är inte giltig JSON',
+  'colors.io.not_gpl': 'Det här är ingen GIMP-palett (första raden är inte "GIMP Palette")',
+  'colors.io.not_ase': 'Det här är ingen Adobe Swatch Exchange-fil (den börjar inte med "ASEF")',
+  'colors.io.cut_short': 'Filen är avkortad',
 });

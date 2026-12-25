@@ -6,7 +6,7 @@
 <iframe id="app"></iframe>
 <script src="../harness.js"></script>
 <script>
-// Covers: colors/index.html, colors/js/state.js, colors/js/swatches.js, colors/js/values.js, colors/js/picture.js, colors/js/contrast-ui.js, colors/js/panel.js, colors/js/io.js, colors/js/main.js
+// Covers: colors/index.html, colors/js/state.js, colors/js/swatches.js, colors/js/values.js, colors/js/picture.js, colors/js/contrast-ui.js, colors/js/panel.js, colors/js/io.js, colors/js/main.js, colors/js/commands.js
 // Covers: colors/js/core/convert.js, colors/js/core/harmony.js, colors/js/core/kmeans.js, colors/js/core/formats.js, colors/js/core/ase.js, shared/color/contrast.js
 const { describe, it, expect, waitFor, run } = SlopTest;
 let W, D;
@@ -141,6 +141,35 @@ describe('Slop Colors: the palette out and back in', () => {
     expect(D.querySelector('.sui-toast').textContent).toContain('100');
     undo().click();
     expect(JSON.stringify(S().palette)).toBe(brand);
+  });
+  it('Ctrl+Z steps back through palette and colour changes, Ctrl+Shift+Z forward again; a run of colour changes is one step', async () => {
+    const brand = JSON.stringify(S().palette), cur = S().current;
+    const key = (k, shift) => D.body.dispatchEvent(new W.KeyboardEvent('keydown', { key: k, ctrlKey: true, shiftKey: !!shift, bubbles: true, cancelable: true }));
+    W.CO.state.set({ current: '#111111' }); W.CO.state.set({ current: '#222222' }); W.CO.state.set({ current: '#333333' });   // one drag
+    W.CO.swatches.usePalette('ramp');
+    expect(S().palette.colors.length).toBe(11);
+    W.CO.state.addColor('#abcdef');
+    key('z');
+    expect(S().palette.colors.length).toBe(11);
+    key('z');
+    expect(JSON.stringify(S().palette)).toBe(brand);
+    expect(S().current).toBe('#333333');
+    key('z');
+    expect(S().current).toBe(cur);
+    key('z', true); key('z', true);
+    expect(S().palette.colors.length).toBe(11);
+    key('z'); key('z');
+    expect(JSON.stringify(S().palette)).toBe(brand);
+  });
+  it('a palette file that cannot be read says why in the page\'s words (a JSON null too, not a TypeError)', async () => {
+    const why = async (text, name) => { try { await W.CO.io.readPalette(new W.File([text], name, { type: 'text/plain' })); } catch (e) { return e; } return null; };
+    const nul = await why('null', 'palette.json');
+    expect(nul.key).toBe('colors.io.no_colours');
+    expect(nul.message).toBe(W.SlopI18n.t('colors.io.no_colours'));
+    expect(nul.message).not.toContain('Cannot read');
+    const gpl = await why('hello', 'x.gpl');
+    expect(gpl.key).toBe('colors.io.not_gpl');
+    expect(gpl.message).toBe(W.SlopI18n.t('colors.io.not_gpl'));
   });
   it('Save to Slop Drive keeps the file; Open in… lists apps and Save to Slop Drive', async () => {
     const r = await W.CO.io.saveToDrive('gpl');

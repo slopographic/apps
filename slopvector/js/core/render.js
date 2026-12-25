@@ -64,6 +64,7 @@
     D.artShadow.setAttribute('x', 3 / z); D.artShadow.setAttribute('y', 4 / z);
     D.docsvg.classList.toggle('outline', !!S.prefs.outline);
     renderGrid();
+    var live = (SV.renderGen || 0) + '|' + (S.prefs.outline ? 1 : 0) + '|' + (S.editing ? S.editing.id : '') + '|';
     var seenL = new Set(), prevL = null;
     doc.layers.forEach(function (L) {
       seenL.add(L.id);
@@ -74,14 +75,17 @@
       g.style.display = L.hidden ? 'none' : '';
       var prev = null;
       L.children.forEach(function (o) {
+        // an object whose data did not change keeps its element without being written again: a drag or a hover in a
+        // document of thousands of paths writes only what moved (the key: the object's JSON and what else the markup reads)
+        var key = live + JSON.stringify(o), c = objEls.get(o.id), el;
+        if (c && c.key === key) { c.seen = true; if (c.el.parentNode !== g || c.el.previousSibling !== prev) g.insertBefore(c.el, prev ? prev.nextSibling : g.firstChild); prev = c.el; return; }
         var ctx = liveCtx(o), body = objToSVG(o, ctx);
         var sig = body + ctx.defs.join('');
-        var c = objEls.get(o.id), el;
-        if (c && c.sig === sig) el = c.el;
+        if (c && c.sig === sig) { el = c.el; c.key = key; }
         else {
           el = elFromString('<g data-id="' + o.id + '">' + (ctx.defs.length ? '<defs>' + ctx.defs.join('') + '</defs>' : '') + body + '</g>');
           if (c && c.el.parentNode) c.el.parentNode.replaceChild(el, c.el);
-          objEls.set(o.id, { sig: sig, el: el, seen: true });
+          objEls.set(o.id, { sig: sig, key: key, el: el, seen: true });
         }
         objEls.get(o.id).seen = true;
         if (el.parentNode !== g || el.previousSibling !== prev) g.insertBefore(el, prev ? prev.nextSibling : g.firstChild);
@@ -93,7 +97,7 @@
     objEls.forEach(function (c, id) { if (!c.seen) { if (c.el.parentNode) c.el.parentNode.removeChild(c.el); objEls.delete(id); } c.seen = false; });
   }
   SV.renderDoc = renderDoc;
-  SV.resetRenderCache = function () { objEls.forEach(function (c) { if (c.el.parentNode) c.el.parentNode.removeChild(c.el); }); objEls.clear(); };
+  SV.resetRenderCache = function () { SV.renderGen = (SV.renderGen || 0) + 1; objEls.forEach(function (c) { if (c.el.parentNode) c.el.parentNode.removeChild(c.el); }); objEls.clear(); };
 
   function renderGrid() {
     if (!S.prefs.grid) { D.grid.innerHTML = ''; return; }

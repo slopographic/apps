@@ -74,4 +74,9 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'colors.io.capped': '{name} tiene {n} colores: la paleta conserva los primeros {max}',
   'colors.app.pal_cleared': 'Se vació la paleta',
   'colors.app.pal_replaced': 'La paleta es ahora {name}',
+  'colors.io.no_colours': 'No se encontraron colores en el archivo',
+  'colors.io.bad_json': 'Esto no es JSON válido',
+  'colors.io.not_gpl': 'Esto no es una paleta de GIMP (la primera línea no es "GIMP Palette")',
+  'colors.io.not_ase': 'Esto no es un archivo Adobe Swatch Exchange (no empieza por "ASEF")',
+  'colors.io.cut_short': 'El archivo está incompleto',
 });

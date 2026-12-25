@@ -75,4 +75,9 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'colors.io.capped': '{name} には {n} 色あります。パレットには最初の {max} 色を残します',
   'colors.app.pal_cleared': 'パレットをクリアしました',
   'colors.app.pal_replaced': 'パレットを {name} に置き換えました',
+  'colors.io.no_colours': 'ファイルに色が見つかりませんでした',
+  'colors.io.bad_json': '有効な JSON ではありません',
+  'colors.io.not_gpl': 'GIMP パレットではありません（1 行目が "GIMP Palette" ではありません）',
+  'colors.io.not_ase': 'Adobe Swatch Exchange ファイルではありません（先頭に "ASEF" がありません）',
+  'colors.io.cut_short': 'ファイルが途中で切れています',
 });

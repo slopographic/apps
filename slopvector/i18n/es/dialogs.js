@@ -78,4 +78,5 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'vector.config.replace': '¿Reemplazar el documento abierto por “{name}”?',
   'vector.config.kept': 'se conservó el documento abierto',
   'vector.dlg.replace_unsaved': 'El documento abierto tiene cambios sin guardar. ¿Reemplazarlo de todos modos?',
+  'vector.dlg.path_start': 'Dónde empieza el texto, como porcentaje de la longitud del trazado (0 a 100)',
 });

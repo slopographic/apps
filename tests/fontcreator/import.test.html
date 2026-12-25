@@ -100,6 +100,14 @@ describe('Slop Font: bringing things in', () => {
     expect(S().project().glyphs.length).toBe(before);
   }, { timeout: 20000 });
 
+  it('a damaged font file says so in the page\'s words, not the font library\'s', async () => {
+    const bytes = new Uint8Array(64); new DataView(bytes.buffer).setUint32(0, 0x00010000); bytes[5] = 9;   // a TrueType start, then nothing
+    let err = null;
+    try { await FC.io.openBytes(bytes, 'broken.ttf'); } catch (e) { err = e; }
+    expect(err.message).toBe(W.SlopI18n.t('fontcreator.io.unreadable', { name: 'broken.ttf' }));
+    expect(err.message).not.toBe('fontcreator.io.unreadable');
+  });
+
   it('a WOFF2 opens through the worker, with its GPOS kerning', async () => {
     await W.SlopIntake.take([await fileOf('../../shared/fonts/archivo/archivo-var-normal-latin.woff2', 'archivo.woff2', 'font/woff2')], { to: 'fontcreator' });
     await waitFor(() => /Archivo/.test(S().project().info.family) && Object.keys(S().project().kerning).length > 100, { timeout: 20000 });

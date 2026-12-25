@@ -98,6 +98,7 @@
   act('object.hide', ['mod+3'], function () { C.hideSel(); }, { enabled: hasSel });
   act('object.showAll', ['mod+alt+3'], function () { C.showAll(); });
   act('object.expand', [], function () { C.expand(); }, { enabled: hasSel });
+  act('object.trace', [], function () { UI.traceDialog(); }, { enabled: function () { return !!SV.trace.target(); } });   // ui/trace-dialog.js, io/trace.js
   act('compound.make', ['mod+8'], function () { C.makeCompound(); }, { enabled: hasSel });
   act('compound.release', ['mod+alt+shift+8'], function () { C.releaseCompound(); }, { enabled: hasSel });
   act('clip.make', ['mod+7'], function () { C.makeClip(); }, { enabled: function () { return C.canMakeClip(); } });
@@ -120,6 +121,30 @@
     var n = 0; SV.selObjs().forEach(function (o) { SV.leaves(o).forEach(function (l) { if (l.type === 'text') { l.text = ip[n % ip.length]; n++; } }); });
     if (n) SV.commit('ipsum'); else UI.toast(SV.t('vector.msg.select_text_object'));
   }, { enabled: function () { return selHas('text'); } });
+
+  // text on a path (core/textpath.js): a text and a shape selected; the shape becomes the text's path
+  function pathTexts() { var out = []; SV.selObjs().forEach(function (o) { SV.leaves(o).forEach(function (l) { if (l.type === 'text' && l.onPath) out.push(l); }); }); return out; }
+  act('type.onPath', [], function () {
+    var pair = SV.textPath.canPut(SV.selObjs());
+    if (!pair) { UI.toast(SV.t('vector.msg.select_text_and_path')); return; }
+    SV.textPath.put(pair[0], pair[1]); SV.removeObj(pair[1].id);
+    SV.select([pair[0].id]); SV.commit('text on path');
+  }, { enabled: function () { return !!SV.textPath.canPut(SV.selObjs()); } });
+  act('type.releasePath', [], function () {
+    var ts = pathTexts();
+    ts.forEach(function (t) { var f = SV.find(t.id), p = SV.textPath.release(t); f.arr.splice(f.idx, 0, p); });
+    if (ts.length) SV.commit('release text path');
+  }, { enabled: function () { return pathTexts().length > 0; } });
+  act('type.pathStart', [], function () {
+    var ts = pathTexts();
+    if (!ts.length) return;
+    window.SlopUI.prompt(SV.t('vector.act.type_path_start'), SV.t('vector.dlg.path_start'), String(ts[0].onPath.offset || 0)).then(function (v) {
+      var n = Number(v);
+      if (v == null || !isFinite(n)) return;
+      ts.forEach(function (t) { t.onPath.offset = Math.max(-100, Math.min(100, n)); });
+      SV.commit('text path start');
+    });
+  }, { enabled: function () { return pathTexts().length > 0; } });
 
   act('select.all', ['mod+a'], function () { SV.selectAll(); });
   act('select.none', ['mod+shift+a'], function () { SV.deselect(); });

@@ -75,4 +75,9 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'colors.io.capped': '{name} hat {n} Farben: Die Palette behält die ersten {max}',
   'colors.app.pal_cleared': 'Palette geleert',
   'colors.app.pal_replaced': 'Die Palette ist jetzt {name}',
+  'colors.io.no_colours': 'In der Datei wurden keine Farben gefunden',
+  'colors.io.bad_json': 'Das ist kein gültiges JSON',
+  'colors.io.not_gpl': 'Das ist keine GIMP-Palette (die erste Zeile ist nicht "GIMP Palette")',
+  'colors.io.not_ase': 'Das ist keine Adobe-Swatch-Exchange-Datei (am Anfang steht nicht "ASEF")',
+  'colors.io.cut_short': 'Die Datei ist abgeschnitten',
 });

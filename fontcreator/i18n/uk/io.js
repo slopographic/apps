@@ -115,4 +115,6 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'fontcreator.sheet.empty_n#few': '(порожні поля: {n})',
   'fontcreator.sheet.empty_n#many': '(порожніх полів: {n})',
   'fontcreator.sheet.all_empty': 'Усі поля порожні: пишіть темнішою ручкою',
+  'fontcreator.io.unreadable': 'Не вдалося прочитати {name} як шрифт: файл може бути пошкоджено',
+  'fontcreator.store.not_kept': 'Цей браузер не зберіг шрифт, тож після перезавантаження його може не бути. Завантажте проєкт, щоб зберегти його.',
 });

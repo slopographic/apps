@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'vector.act.help_shortcuts': "Klavye kısayolları",
   'vector.act.help_about': "SlopVector hakkında",
   'vector.act.help_commands': "Komutlarda ara…",
+  'vector.act.type_on_path': "Yola yerleştir",
+  'vector.act.type_release_path': "Yoldan ayır",
+  'vector.act.type_path_start': "Yolun üstünde başlat…",
+  'vector.act.object_trace': "Resmi izle…",
 });

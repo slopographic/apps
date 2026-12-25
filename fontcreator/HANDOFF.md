@@ -31,8 +31,10 @@ bottom sheet whose foot always shows.
 | `js/core/trace.js` | picture → contours (Otsu threshold, boundary walk with holes, smoothing, SVGeom curve fit, three placements) |
 | `js/core/stroke.js` | centre lines → outline (round, square or flat ends; round, bevel or miter joins), for the Stroke tool and `draw_strokes` |
 | `js/core/sheet.js` | the handwriting sheet: layout (A4 or Letter at 150 dpi), corner squares found in a photo, homography, cell cut-out |
-| `js/state.js`, `js/store.js` | the one state; every edit through `edit(label, scope, fn)` (one undo step; scopes glyph, meta, project); kept in IndexedDB (`slop-fontcreator`) |
+| `js/state.js`, `js/store.js` | the one state; every edit through `edit(label, scope, fn)` (one undo step; scopes glyph, meta, project; undoing a glyph step opens that glyph); kept in IndexedDB (`slop-fontcreator`): a write the browser refuses is said once (with Download project) and leaving then asks first |
 | `js/grid.js`, `js/editor/*.js` | the grid; the editor (view: camera, snapping, draft; draw; select; tools: pen, rectangle, ellipse, stroke; ops; toolbar) |
+| `js/grid-pick.js` | several glyphs picked in the grid (Ctrl/⌘ click, Shift click, Shift+arrows; Escape clears); the panel's Copy from, Add an accent from and Delete, and the grid's menu, act on them as one undo step |
+| `js/editor/clip.js`, `js/menus.js` | the page's clipboard of outlines (Ctrl+C, X, V: selected contours, or a glyph's outline from the grid); right-click and Menu-key menus on the canvas and the grid's cells (SlopCtx) |
 | `js/panel.js`, `js/panel-more.js`, `js/kerning.js`, `js/tester.js` | the panel; Kerning; Type test (FontFace with the built OTF) |
 | `js/io/files.js`, `js/io/woff2.js` + `woff2-worker.js`, `js/io/svg-ui.js`, `js/io/trace-ui.js`, `js/io/sheet-ui.js` | intake and outtake; WOFF2 (Google's encoder and decoder, `vendor/woff2`, in a worker each); the three import dialogs |
 | `js/commands.js`, `js/ai-commands.js`, `js/ai-commands-2.js` | Ctrl+K commands; app state, checkpoint and `snapshot` (a specimen picture for look_at_canvas); the assistant's commands with schemas |
@@ -62,7 +64,8 @@ Node: `tests/node/fontcreator-core.test.mjs` (charset, model, paths, booleans, s
 (TTF/OTF/WOFF/WOFF2 round trips through opentype.js: glyph count, metrics, names, kerning, outlines; an OFL font in and
 out; the sheet layout and homography). Browser: `tests/fontcreator/app.test.html` (draw with the pen and shapes, undo,
 side bearings, booleans, grid, kerning, type test, export, reload), `tests/fontcreator/import.test.html` (SVG, a traced
-picture, a printed sheet read back, a font opened), `tests/fontcreator/ai-commands.test.html`, contrast sweep
+picture, a printed sheet read back, a font opened), `tests/fontcreator/edit.test.html` (undo across glyphs, the view
+through a resize, copy and paste, the menus, picked glyphs, a refused write), `tests/fontcreator/ai-commands.test.html`, contrast sweep
 `tests/a11y/sweep-40.test.html`.
 
 ## Limits

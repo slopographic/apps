@@ -92,4 +92,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'vector.act.help_shortcuts': 'Сполучення клавіш',
   'vector.act.help_about': 'Про SlopVector',
   'vector.act.help_commands': 'Пошук команд…',
+  'vector.act.type_on_path': 'Розмістити на контурі',
+  'vector.act.type_release_path': 'Вилучити з контуру',
+  'vector.act.type_path_start': 'Почати на контурі…',
+  'vector.act.object_trace': 'Трасування зображення…',
 });

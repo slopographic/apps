@@ -79,4 +79,5 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'vector.config.replace': 'Ersätta det öppna dokumentet med ”{name}”?',
   'vector.config.kept': 'det öppna dokumentet behölls',
   'vector.dlg.replace_unsaved': 'Det öppna dokumentet har ändringar som inte är sparade. Vill du ersätta det ändå?',
+  'vector.dlg.path_start': 'Var texten börjar, i procent av banans längd (0 till 100)',
 });

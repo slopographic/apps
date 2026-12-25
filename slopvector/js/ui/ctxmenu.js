@@ -39,7 +39,7 @@
         { label: SV.t('vector.menu.arrange'), sub: [mi('arrange.front'), mi('arrange.forward'), mi('arrange.backward'), mi('arrange.back')] },
         { label: SV.t('vector.menu.transform'), sub: [mi('transform.move'), mi('transform.rotate'), mi('transform.scale'), mi('transform.reflect'), '-', mi('transform.flipH'), mi('transform.flipV'), '-', mi('transform.restoreAspect')] },
         { label: SV.t('vector.menu.pathfinder'), sub: [mi('pf.unite'), mi('pf.minus'), mi('pf.intersect'), mi('pf.exclude')] },
-        mi('compound.make'), mi('object.expand'), '-', mi('object.lock'), mi('object.hide'), '-', mi('object.slopify'));
+        mi('compound.make'), mi('object.expand'), SV.trace.target() ? mi('object.trace') : null, '-', mi('object.lock'), mi('object.hide'), '-', mi('object.slopify'));
     } else {
       items.push('-', mi('select.all'), mi('object.unlockAll'), mi('object.showAll'), '-', mi('view.fit'), mi('view.outline'), mi('view.grid'), mi('view.rulers'), '-', mi('file.docSetup'));
     }

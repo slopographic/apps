@@ -90,4 +90,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'fontcreator.sheet.empty_n': '({n} kutu boştu)',
   'fontcreator.sheet.empty_n#one': '({n} kutu boştu)',
   'fontcreator.sheet.all_empty': 'Tüm kutular boştu: daha koyu bir kalemle yazın',
+  'fontcreator.io.unreadable': '{name} yazı tipi olarak okunamadı: dosya bozuk olabilir',
+  'fontcreator.store.not_kept': 'Bu tarayıcı yazı tipini saklamadı, sayfa yenilenince kaybolabilir. Korumak için projeyi indirin.',
 });

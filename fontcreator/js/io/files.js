@@ -21,7 +21,9 @@
     if (!kind) throw new Error(t('fontcreator.io.not_font', { name }));
     let raw = bytes;
     if (kind === 'woff2') raw = await g.FC.woff2.decompress(bytes);
-    const r = F().importer.fromBytes(raw);
+    let r;
+    // the font library's own reason is English and technical: the console keeps it, the page says it in its language
+    try { r = F().importer.fromBytes(raw); } catch (e) { console.warn(e); throw new Error(t('fontcreator.io.unreadable', { name })); }
     S().load(r.project, t('fontcreator.io.undo_open', { name }));
     g.SlopUI.toast(t('fontcreator.io.opened', { font: `${r.project.info.family} ${r.project.info.style}`, n: r.project.glyphs.length }) + (r.skipped ? '; ' + t('fontcreator.io.skipped_unencoded', { n: r.skipped }) : ''), 5000);
     // past the cap whole scripts can be missing: say so where it cannot be missed

@@ -111,6 +111,11 @@
           (f.weight && f.weight != 400 ? ' font-weight="' + esc(f.weight) + '"' : '') + (f.style === 'italic' ? ' font-style="italic"' : '') +
           (anchor !== 'start' ? ' text-anchor="' + anchor + '"' : '') + (lay.tr ? ' letter-spacing="' + fmt(lay.tr) + '"' : '') +
           ' xml:space="preserve"' + s + c + '>';
+        if (o.onPath) { // along its own path (core/textpath.js): the path in defs, one line in a <textPath>
+          var tpId = ctx.gradId(o, 'p');
+          ctx.defs.push('<path id="' + esc(tpId) + '" d="' + G.toD(SV.textPath.subs(o)) + '"/>');
+          return t + '<textPath href="#' + esc(tpId) + '" startOffset="' + fmt(o.onPath.offset || 0) + '%">' + esc(SV.textPath.text(o)) + '</textPath></text>';
+        }
         lay.lines.forEach(function (ln, i) { t += '<tspan x="' + fmt(o.x) + '" y="' + fmt(o.y + i * lay.L) + '">' + esc(ln) + '</tspan>'; });
         return t + '</text>';
       case 'image':

@@ -4,7 +4,9 @@
  *   names(palette) → [name]        each colour's name for code: its own (slugged) or 100, 200… in order, made unique
  *   toCss(p)   :root { --<palette>-<name>: #hex; }        toTailwind(p)  a tailwind.config.js colors block
  *   toJson(p)  { name, colors: [{ name, hex, rgb, hsl, oklch }] }   toGpl(p)  a GIMP palette (.gpl)
- *   fromGpl(text), fromJson(text), fromCss(text) → palette (throws an Error with a plain reason)
+ *   fromGpl(text), fromJson(text), fromCss(text) → palette (throws an Error with a plain English reason and a .key, the
+ *                                  page's i18n key for it: colors/js/io.js shows it in the page's language)
+ *   fail(key, en)                  that Error (ase.js throws the same kind)
  *   FORMATS   [{ id, label, ext, mime }]: css, tailwind, json, gpl, ase (ase is binary: see ase.js) */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory;
@@ -50,13 +52,14 @@
     for (const c of p.colors) { const [r, g, b] = C.rgbOf(c.hex); lines.push(`${String(r).padStart(3)} ${String(g).padStart(3)} ${String(b).padStart(3)}\t${c.name || c.hex}`); }
     return lines.join('\n') + '\n';
   }
+  const fail = (key, en) => Object.assign(new Error(en), { key });
   const done = (name, colors) => {
-    if (!colors.length) throw new Error('No colours were found in the file');
+    if (!colors.length) throw fail('colors.io.no_colours', 'No colours were found in the file');   // i18n-ignore: the English fallback, io.js shows t(key)
     return { name: name || 'Palette', colors: colors.slice(0, 256) };
   };
   function fromGpl(text) {
     const lines = String(text).replace(/^﻿/, '').split(/\r?\n/);
-    if (!/^GIMP Palette/i.test(lines[0] || '')) throw new Error('This is not a GIMP palette (the first line is not "GIMP Palette")');
+    if (!/^GIMP Palette/i.test(lines[0] || '')) throw fail('colors.io.not_gpl', 'This is not a GIMP palette (the first line is not "GIMP Palette")');   // i18n-ignore: the English fallback, io.js shows t(key)
     let name = '';
     const colors = [];
     for (const l of lines.slice(1)) {
@@ -70,7 +73,8 @@
   const entry = (v, nm) => { const hex = C.parse(typeof v === 'string' ? v : v && (v.hex || v.color || v.value)); return hex ? (nm ? { hex, name: String(nm) } : { hex }) : null; };
   function fromJson(text) {
     let j;
-    try { j = JSON.parse(String(text).replace(/^﻿/, '')); } catch (e) { throw new Error('This is not valid JSON'); }
+    try { j = JSON.parse(String(text).replace(/^﻿/, '')); } catch (e) { throw fail('colors.io.bad_json', 'This is not valid JSON'); }   // i18n-ignore: the English fallback, io.js shows t(key)
+    if (!j || typeof j !== 'object') throw fail('colors.io.no_colours', 'No colours were found in the file');   // null, a number, a string; i18n-ignore: the English fallback
     const list = Array.isArray(j) ? j : Array.isArray(j.colors) ? j.colors : null;
     let colors = [];
     if (list) colors = list.map((v) => entry(v, v && typeof v === 'object' ? v.name : '')).filter(Boolean);
@@ -83,5 +87,5 @@
     const name = (/\/\*\s*([^:*]+?)\s*:/.exec(String(text)) || [])[1];
     return done(name, colors);
   }
-  return { FORMATS, slug, names, toCss, toTailwind, toJson, toGpl, fromGpl, fromJson, fromCss };
+  return { FORMATS, slug, names, toCss, toTailwind, toJson, toGpl, fromGpl, fromJson, fromCss, fail };
 });

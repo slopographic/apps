@@ -91,4 +91,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'vector.act.help_shortcuts': '鍵盤快速鍵',
   'vector.act.help_about': '關於 SlopVector',
   'vector.act.help_commands': '搜尋命令…',
+  'vector.act.type_on_path': '放到路徑上',
+  'vector.act.type_release_path': '從路徑上釋放',
+  'vector.act.type_path_start': '從路徑上開始…',
+  'vector.act.object_trace': '影像描圖…',
 });

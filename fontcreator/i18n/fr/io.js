@@ -90,4 +90,6 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'fontcreator.sheet.empty_n': '({n} cases étaient vides)',
   'fontcreator.sheet.empty_n#one': '({n} case était vide)',
   'fontcreator.sheet.all_empty': 'Toutes les cases étaient vides : écrivez avec un stylo plus foncé',
+  'fontcreator.io.unreadable': '{name} n’a pas pu être lu comme une police : le fichier est peut-être endommagé',
+  'fontcreator.store.not_kept': 'Ce navigateur n’a pas conservé la police : elle peut disparaître après un rechargement. Téléchargez le projet pour la garder.',
 });

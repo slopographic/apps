@@ -2,12 +2,15 @@
  * tools/fonts/build.py). Every style with its weights and italic, each stylistic set and the drip ligature next to the
  * default, the Private Use Area marks, the Latin set, a type tester and the download. Nothing here names the family: a
  * white-label build ships its own manifest and the page shows that family. The faces come from shared/fonts/fonts.css.
- * Classic script. Tests: tests/fonts/brand-font.test.html. */
+ * The page's words are its tables (typeface/i18n, SlopI18n): the lines built here follow a language change too.
+ * Classic script. Tests: tests/fonts/brand-font.test.html, tests/i18n/typeface-sv.test.html. */
 (function () {
   'use strict';
   const BASE = '../shared/fonts/brand/';
-  const SAMPLE = { sans: 'Office and creative software', serif: 'Your files never leave', mono: 'const total = 1_204.50;', cond: 'OFFLINE FIRST' };
-  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ abcdefghijklmnopqrstuvwxyzåäöéüß 0123456789 .,:;!?¡¿&@#%‰€$£§¶†*()[]{}«»„“”‘’–—';
+  const tr = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
+  // specimen text, the same in every language
+  const SAMPLE = { sans: 'Office and creative software', serif: 'Your files never leave', mono: 'const total = 1_204.50;', cond: 'OFFLINE FIRST' }; // i18n-ignore
+  const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZÅÄÖ abcdefghijklmnopqrstuvwxyzåäöéüß 0123456789 .,:;!?¡¿&@#%‰€$£§¶†*()[]{}«»„“”‘’–—'; // i18n-ignore
   const $ = (id) => document.getElementById(id);
   const el = (tag, attrs, text) => {
     const e = document.createElement(tag);
@@ -26,6 +29,9 @@
       return { key, family: r.family, category: r.category, upstream: r.upstream, weights: w, italic: faces.some((f) => f.style === 'italic'), stretch };
     });
   }
+  /** A style's line: its category, weights, italic, width and source. */
+  const metaOf = (r) => [r.category, tr('typeface.meta.weights', { min: r.weights[0], max: r.weights[1] }), r.italic ? tr('typeface.meta.italic') : '',
+    r.stretch ? tr('typeface.meta.width', { stretch: r.stretch }) : '', tr('typeface.meta.from', { upstream: r.upstream })].filter(Boolean).join(' · ');
   const fontOf = (r, extra) => Object.assign({ fontFamily: `"${r.family}"`, fontStretch: r.stretch || 'normal' }, extra);
 
   function styles(list) {
@@ -33,7 +39,7 @@
     for (const r of list) {
       const card = el('article', { class: 'tf-style' });
       card.append(el('h3', { style: fontOf(r, { fontWeight: '700' }) }, r.family));
-      card.append(el('p', { class: 'tf-meta' }, `${r.category} · weights ${r.weights[0]}–${r.weights[1]}${r.italic ? ' · italic' : ''}${r.stretch ? ` · width ${r.stretch} and up` : ''} · from ${r.upstream}`));
+      card.append(el('p', { class: 'tf-meta', 'data-role': r.key }, metaOf(r)));
       const row = el('div', { class: 'tf-weights' });
       for (let w = Math.ceil(r.weights[0] / 100) * 100; w <= r.weights[1]; w += 100) {
         row.append(el('span', { title: String(w), style: fontOf(r, { fontWeight: String(w) }) }, 'Aa'));
@@ -52,7 +58,7 @@
         const r = list.find((x) => x.key === key);
         if (!r) continue;
         const lig = f.tag === 'dlig' || f.tag === 'liga';
-        const text = lig ? (f.texts || []).join(' ') : 'Gaga ijij 3369 0O 1l y K';
+        const text = lig ? (f.texts || []).join(' ') : 'Gaga ijij 3369 0O 1l y K'; // i18n-ignore
         const row = el('div', { class: 'tf-feature', 'data-tag': f.tag, 'data-role': key });
         row.append(el('p', { class: 'tf-meta' }, `${f.tag} · ${f.name} · ${r.family}`));
         row.append(el('span', { class: 'tf-off', style: fontOf(r) }, text));
@@ -103,19 +109,25 @@
     draw();
   }
 
+  const set = (k, fn) => { for (const n of document.querySelectorAll(`[data-tf="${k}"]`)) fn(n); };
+  /** The lines with words in them, again after a language change. */
+  function words(m, list) {
+    set('version', (n) => { n.textContent = tr('typeface.version', { version: m.version, licence: m.licence.replace('-', ' ') }); });
+    set('credits', (n) => { n.textContent = tr('typeface.credits', { upstream: list.map((r) => r.upstream).join(', ') }); });
+    for (const n of document.querySelectorAll('.tf-style .tf-meta[data-role]')) { const r = list.find((x) => x.key === n.dataset.role); if (r) n.textContent = metaOf(r); }
+  }
   function head(m, list) {
-    const set = (k, fn) => { for (const n of document.querySelectorAll(`[data-tf="${k}"]`)) fn(n); };
     set('family', (n) => { n.textContent = m.family; });
-    set('version', (n) => { n.textContent = `Version ${m.version} · ${m.licence.replace('-', ' ')}`; });
     set('download', (n) => { n.href = BASE + m.download; });
     set('licence', (n) => { n.href = BASE + m.licenceFile; });
     set('fontlog', (n) => { n.href = BASE + m.fontlog; });
-    set('credits', (n) => { n.textContent = `The fonts: SIL Open Font License 1.1, modified from ${list.map((r) => r.upstream).join(', ')} (their copyright lines are in OFL.txt).`; });
   }
 
   const ready = fetch(BASE + 'faces.json', { cache: 'no-cache' }).then((r) => r.json()).then((m) => {
     const list = roles(m);
-    head(m, list); styles(list); features(m, list); glyphs(m, list); tester(m, list);
+    head(m, list); styles(list); features(m, list); glyphs(m, list); tester(m, list); words(m, list);
+    if (window.SlopI18n && window.SlopI18n.on) window.SlopI18n.on(() => words(m, list));
+    if (window.SlopI18n && window.SlopI18n.ready) window.SlopI18n.ready().then(() => words(m, list));
     document.documentElement.dataset.typeface = 'ready';
     return m;
   }).catch((e) => { document.documentElement.dataset.typeface = 'error'; throw e; });

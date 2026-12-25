@@ -78,4 +78,6 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'fontcreator.sheet.read_n': '已讀取 {n} 個字形',
   'fontcreator.sheet.empty_n': '（{n} 個方格是空的）',
   'fontcreator.sheet.all_empty': '每個方格都是空的：請使用較深的筆書寫',
+  'fontcreator.io.unreadable': '無法將 {name} 讀取為字型：檔案可能已損壞',
+  'fontcreator.store.not_kept': '此瀏覽器沒有保存字型，重新載入後可能會消失。請下載專案以保存。',
 });

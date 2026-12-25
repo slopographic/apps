@@ -60,6 +60,8 @@
     else project = JSON.parse(v);
     if (step.scope !== 'glyph' && step.cur) cur = step.cur;
     clearSel(); dirty = true;
+    // a glyph step on another glyph: the editor goes there, so what is undone is seen
+    if (step.scope === 'glyph' && step.id && step.id !== cur) { cur = step.id; emit('select', cur); }
     emit(step.scope === 'glyph' ? 'glyph' : step.scope, step.id);
   }
   function edit(label, scope, fn) {

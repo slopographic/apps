@@ -10,8 +10,15 @@
   const extOf = (name) => (/\.[^.]+$/.exec(String(name || '').toLowerCase()) || [''])[0];
   const isPalette = (f) => PALETTE_EXTS.includes(extOf(f.name)) || /json|css/.test(f.type || '');
 
-  /** A palette from a palette file's bytes (by its extension, else by its content). */
+  /** A palette from a palette file's bytes (by its extension, else by its content); a reader's reason in the page's
+   *  language (the core modules throw English with an i18n .key). */
   async function readPalette(file) {
+    try { return await parsePalette(file); } catch (e) {
+      if (e && e.key && g.SlopI18n && g.SlopI18n.has(e.key)) throw Object.assign(new Error(t(e.key)), { key: e.key });
+      throw e;
+    }
+  }
+  async function parsePalette(file) {
     const ext = extOf(file.name), F = X().formats;
     if (ext === '.ase') return X().ase.read(new Uint8Array(await file.arrayBuffer()));
     const text = await file.text();
