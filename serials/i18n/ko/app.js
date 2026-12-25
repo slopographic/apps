@@ -47,4 +47,10 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'serials.app.cleared': '지웠습니다.',
   'serials.app.a_photo': '사진 한 장',
   'serials.app.notice': '각 사진은 OCR 페이지와 같은 텍스트 판독기로 이 기기에서 읽습니다. 일련번호는 바꿀 수 있는 패턴으로 찾습니다.',
+  'serials.app.remove_photo': '{name} 제거',
+  'serials.app.removed': '{name}을(를) 제거했습니다.',
+  'serials.app.clear_q': '모든 사진을 지울까요?',
+  'serials.app.clear_body': '사진 {n}장은 읽었거나 손으로 고친 것입니다. 지우면 일련번호와 함께 모두 사라집니다.',
+  'serials.app.clear_body#one': '사진 {n}장은 읽었거나 손으로 고친 것입니다. 지우면 일련번호와 함께 사라집니다.',
+  'serials.app.clear_ok': '모두 지우기',
 });

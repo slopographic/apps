@@ -14,7 +14,22 @@
   const STATUS = () => ({ open: t('ledger.bk.open'), matched: t('ledger.bk.matched'), ignored: t('ledger.bk.ignored') });
   let cache = null;   // { lines, moves, invoices, settings } of the last render
 
-  const account = () => $('bkAccount').value;
+  const KEEP = 'slop-ledger.bankAccount';   // this viewer's last account, in this browser only
+  const account = () => $('bkAccount').value || '1010';
+  /** Payments and expenses post to 1000 (cash) or 1010 (bank) by their method; another account can only match and set aside. */
+  const posts = (acct) => acct === '1000' || acct === '1010';
+
+  /** The picker: the cash and bank accounts of the chart (10xx and 19xx assets, else every asset), with their own names.
+   *  Keeps the choice; the first time, the one picked on this browser's last visit, else 1010. */
+  async function fillAccounts() {
+    const acc = await NS.util.accounts(), assets = acc.ok ? acc.value.filter((a) => a.type === 'asset') : [];
+    const cash = assets.filter((a) => /^1[09]/.test(a.code)), shown = cash.length ? cash : assets;
+    const sel = $('bkAccount');
+    let keep = sel.value;
+    if (!keep) try { keep = localStorage.getItem(KEEP) || ''; } catch (e) { /* storage blocked: start on 1010 */ }
+    sel.replaceChildren(...shown.map((a) => el('option', { value: a.code }, `${a.code} ${a.name}`)));
+    sel.value = shown.some((a) => a.code === keep) ? keep : shown.some((a) => a.code === '1010') ? '1010' : (shown[0] ? shown[0].code : '');
+  }
   const list = async (name, o) => { const r = await S.store.list(name, o); return r.ok ? r.value : []; };
 
   /** Reads the statement file and stores its new lines, then matches. Says how many were new. */
@@ -62,8 +77,10 @@
     return pairs.length;
   }
 
+  /** Set aside or bring back keep the line's rejected moves; Unmatch adds its move to them (core/bank.js unmatched). */
   async function setStatus(line, status) {
-    const r = await S.store.put('bankLines', { ...line, status, journalId: status === 'matched' ? line.journalId : undefined });
+    const next = line.status === 'matched' && status === 'open' ? NS.bank.unmatched(line) : { ...line, status, journalId: status === 'matched' ? line.journalId : undefined };
+    const r = await S.store.put('bankLines', next);
     if (!r.ok) UI.alert(t('ledger.bk.not_changed'), NS.util.refusal(r));
     await render();
   }
@@ -112,10 +129,12 @@
   function row(line) {
     const s = cache.settings, m = (v) => NS.util.money(v, s.base, s.locale);
     const acts = [];
-    if (line.status === 'open') {
+    if (line.status === 'open' && posts(line.account)) {
       for (const inv of invoicesFor(line).slice(0, 2)) acts.push(el('button', { type: 'button', class: 'btn small primary', onclick: () => recordPayment(line, inv) }, t('ledger.bk.pay_for', { number: inv.number })));   // i18n-ignore: CSS class names and the stored supplier fallback
       for (const bill of billsFor(line).slice(0, 2)) acts.push(el('button', { type: 'button', class: 'btn small primary', onclick: () => payBill(line, bill) }, t('ledger.bk.pay_bill', { supplier: bill.supplier })));   // i18n-ignore: CSS class names and the stored supplier fallback
       if (line.amount < 0) acts.push(el('button', { type: 'button', class: 'btn small', onclick: () => recordExpense(line) }, t('ledger.bk.as_expense')));   // i18n-ignore: CSS class names and the stored supplier fallback
+    }
+    if (line.status === 'open') {
       acts.push(el('button', { type: 'button', class: 'btn small', onclick: () => setStatus(line, 'ignored') }, t('ledger.bk.set_aside')));   // i18n-ignore: CSS class names and the stored supplier fallback
       } else if (line.status === 'matched') acts.push(el('button', { type: 'button', class: 'btn small', onclick: () => setStatus(line, 'open') }, t('ledger.bk.unmatch')));   // i18n-ignore: CSS class names and the stored supplier fallback
       else acts.push(el('button', { type: 'button', class: 'btn small', onclick: () => setStatus(line, 'open') }, t('ledger.bk.bring_back')));   // i18n-ignore: CSS class names and the stored supplier fallback
@@ -126,6 +145,7 @@
   }
 
   async function render() {
+    await fillAccounts();
     const acct = account(), s = await NS.util.settings();
     const [lines, journal, invoices, payments, bills] = await Promise.all([list('bankLines'), list('journal'), list('invoices', { index: 'status', value: 'issued' }), list('payments'),
       list('expenses', { index: 'status', value: 'owed' })]);
@@ -147,7 +167,10 @@
     g.SlopIntake.register({ id: 'ledger.bank', main: false, paste: false, toast: false, limit: 1, accept: { any: true, noun: 'ledger.bk.noun' }, process: async (f) => { await importFile(f); return f.name; } });
     NS.bankPick = () => g.SlopIntake.pick({ to: 'ledger.bank', multiple: false, accept: '.csv,.txt,text/csv,.ofx,.qfx,.qif,.xml,.sta,.mt940,.940' });
     $('bkImport').addEventListener('click', NS.bankPick);
-    $('bkAccount').addEventListener('change', render);
+    $('bkAccount').addEventListener('change', () => {
+      try { localStorage.setItem(KEEP, account()); } catch (e) { /* storage blocked: the choice lasts this visit */ }
+      render();
+    });
     $('bkShowAll').addEventListener('change', render);
     $('bkMatch').addEventListener('click', async () => { const n = await autoMatch(); UI.toast(n ? t('ledger.bk.matched_n', { n }) : t('ledger.bk.nothing_new')); await render(); });
   }

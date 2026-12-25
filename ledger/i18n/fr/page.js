@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ledger.cmd.bank': 'Aller à la banque',
   'ledger.cmd.fin': 'Aller aux états financiers (compte de résultat, bilan)',
   'ledger.cmd.bank_import': 'Banque : importer un relevé…',
+  'ledger.page.j_search': 'Rechercher un libellé, une source ou un compte',
+  'ledger.page.all_dates': 'Toutes les dates',
+  'ledger.page.j_none': 'Aucune écriture ne correspond à la recherche et à la période.',
 });

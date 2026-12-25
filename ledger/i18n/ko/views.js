@@ -181,4 +181,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ledger.sie.y_two': '금액이 있는 줄이 두 개 미만입니다',
   'ledger.sie.y_no_code': '계정 중 하나에 여기서 쓸 수 있는 코드가 없습니다',
   'ledger.sie.y_v_off': '차변과 대변이 맞지 않습니다 (차이 {n})',
+  'ledger.j.count_of': '{total}건 중 {n}건',
+  'ledger.j.more': '{n}건 더 보기',
+  'ledger.sie.posting': '분개 전기 중: {i}/{n}…',
 });

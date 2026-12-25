@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ledger.cmd.bank': 'Go to Bank',
   'ledger.cmd.fin': 'Go to Statements (profit and loss, balance sheet)',
   'ledger.cmd.bank_import': 'Bank: import a statement…',
+  'ledger.page.j_search': 'Search memo, source or account',
+  'ledger.page.all_dates': 'All dates',
+  'ledger.page.j_none': 'No entry matches the search and the period.',
 });

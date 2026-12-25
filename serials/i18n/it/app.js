@@ -51,4 +51,10 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'serials.app.cleared': 'Svuotato.',
   'serials.app.a_photo': 'una foto',
   'serials.app.notice': 'Ogni foto viene letta qui, su questo dispositivo, con lo stesso lettore di testo della pagina OCR. I numeri seriali vengono trovati con uno schema che puoi modificare.',
+  'serials.app.remove_photo': 'Rimuovi {name}',
+  'serials.app.removed': 'Rimossa {name}.',
+  'serials.app.clear_q': 'Svuotare tutte le foto?',
+  'serials.app.clear_body': '{n} foto sono lette o corrette a mano. Svuota le rimuove tutte, con i loro numeri seriali.',
+  'serials.app.clear_body#one': '{n} foto è letta o corretta a mano. Svuota la rimuove, con i suoi numeri seriali.',
+  'serials.app.clear_ok': 'Svuota tutto',
 });

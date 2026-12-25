@@ -32,6 +32,9 @@ main.sr-app { max-width: none; width: 100%; margin: 0; padding: 0; flex: 1 1 aut
 .sr-status { color: var(--muted); font-size: 13px; }
 .sr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .sr-chip { display: inline-flex; align-items: center; gap: 4px; font: 13px ui-monospace, Menlo, Consolas, monospace; padding: 3px 4px 3px 9px; border-radius: 99px; border: 1px solid var(--line); }
+.sr-photo-head .sr-status { margin-left: auto; }
+.sr-photo-x { border: 0; background: none; padding: 0 6px; line-height: 1; font-size: 18px; color: var(--muted); cursor: pointer; }
+.sr-photo-x:hover, .sr-photo-x:focus-visible { color: var(--fg); }
 .sr-chip-x { border: 0; background: none; padding: 0 4px; line-height: 1; font-size: 15px; color: var(--muted); }
 .sr-none { color: var(--muted); font-size: 13px; margin: 0; }
 .sr-add { display: flex; gap: 6px; }

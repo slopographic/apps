@@ -189,4 +189,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ledger.sie.y_two': 'tutarı olan iki satırdan az satır içeriyor',
   'ledger.sie.y_no_code': 'hesaplarından birinin buradaki boş kodu yok',
   'ledger.sie.y_v_off': 'dengeli değil (fark {n})',
+  'ledger.j.count_of': '{total} kayıttan {n} tanesi',
+  'ledger.j.more': '{n} tane daha göster',
+  'ledger.sie.posting': 'Kayıtlar işleniyor: {i} / {n}…',
 });

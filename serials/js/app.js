@@ -3,6 +3,7 @@
  * or Tesseract's English model where PaddleOCR is not offered or the person chose Tesseract), as on the OCR page. Photos
  * stay in this browser. The rules (pattern, tally, CSV) are in extract.js. */
 import { DEFAULT_PATTERN, serialsFor, serialsIn, tally, csvOf } from './extract.js';
+import { rowsOf } from './rows.js';
 
 const T = window.SlopAITools, E = window.SlopOcrEngines;
 const $ = (id) => document.getElementById(id);
@@ -53,6 +54,7 @@ async function readAll() {
   try {
     await E.load(E.quick(), say);
     for (const [k, p] of todo.entries()) {
+      if (!state.photos.includes(p)) continue;   // removed while the others were read
       say(t('serials.app.reading', { name: p.name, i: k + 1, n: todo.length }));
       try {
         await readOne(p, (q) => { prog.value = q.total ? q.done / q.total : 0; });
@@ -77,44 +79,32 @@ function changeSerial(p, s, add) {
   render();
 }
 
-function photoRow(p) {
-  const li = el('li', 'sr-photo');
-  const head = el('div', 'sr-photo-head');
-  head.append(el('span', 'sr-name', p.name), el('span', 'sr-status', p.error ? t('serials.app.could_not_read', { error: p.error }) : p.read ? t('serials.app.status_read') : t('serials.app.not_read')));
-  li.append(head);
-  const chips = el('div', 'sr-chips');
-  for (const s of p.read ? serialsOf(p) : []) {
-    const c = el('span', 'sr-chip', s);
-    const x = el('button', 'sr-chip-x', '×');
-    x.type = 'button';
-    x.setAttribute('aria-label', t('serials.app.remove_serial', { serial: s, name: p.name }));
-    x.addEventListener('click', () => changeSerial(p, s, false));
-    c.append(x);
-    chips.append(c);
-  }
-  if (p.read && !chips.childNodes.length) chips.append(el('span', 'sr-none', t('serials.app.no_serial')));
-  li.append(chips);
-  const form = el('form', 'sr-add');
-  const input = el('input');
-  input.placeholder = t('serials.app.type_serial');
-  input.setAttribute('aria-label', t('serials.app.add_serial', { name: p.name }));
-  const btn = el('button', null, t('serials.app.add'));
-  btn.type = 'submit';
-  form.append(input, btn);
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const s = input.value.trim().toUpperCase();
-    if (!s) return;
-    if (!serialsIn(s, pattern()).includes(s)) { say(t('serials.app.no_match', { serial: s })); return; }
-    changeSerial(p, s, true);
-  });
-  li.append(form);
-  return li;
+/** A typed serial, if it matches the pattern; false (and the message says why) when it does not. */
+function addTyped(p, text) {
+  const s = text.trim().toUpperCase();
+  if (!serialsIn(s, pattern()).includes(s)) { say(t('serials.app.no_match', { serial: s })); return false; }
+  changeSerial(p, s, true);
+  return true;
 }
 
-function renderPhotos() {
-  $('photos').replaceChildren(...state.photos.map(photoRow));
+/** Takes one photo out of the batch (also while the others are read); the toast's Undo puts it back where it was, with its
+ *  reading and corrections. */
+function removePhoto(p) {
+  const at = state.photos.indexOf(p);
+  if (at < 0) return;
+  state.photos.splice(at, 1);
+  render();
+  const undo = () => { if (!state.photos.includes(p)) state.photos.splice(Math.min(at, state.photos.length), 0, p); render(); };
+  window.SlopUI.toast(t('serials.app.removed', { name: p.name }), 6000, { label: t('ui.undo'), run: undo });
 }
+
+const photoStatus = (p) => (p.error ? t('serials.app.could_not_read', { error: p.error }) : p.read ? t('serials.app.status_read') : t('serials.app.not_read'));
+const photoRows = rowsOf($('photos'), {
+  t, status: photoStatus, serials: serialsOf, remove: removePhoto, drop: (p, s) => changeSerial(p, s, false), add: addTyped,
+  sig: (p) => JSON.stringify([p.read, p.error, p.read ? serialsOf(p) : null]),
+  empty: () => $('drop'),
+});
+const renderPhotos = () => photoRows.render(state.photos);
 
 function renderUnique(rows) {
   $('unique').replaceChildren(...rows.map((r) => {
@@ -163,12 +153,22 @@ const photosCsv = () => csvOf([['Photo', 'Status', 'Serials'], ...state.photos.m
 function exportSerials() { download('serials.csv', serialsCsv()); }
 function exportPhotos() { download('photos.csv', photosCsv()); }
 
+/** Clear: the whole batch goes. Read photos or hand corrections are asked about first (minutes of reading). */
+async function clearAll() {
+  if (state.busy || !state.photos.length) return;
+  const worked = state.photos.filter((p) => p.read || p.manual.size || p.removed.size).length;
+  if (worked && !(await window.SlopUI.confirm(t('serials.app.clear_q'), t('serials.app.clear_body', { n: worked }), t('serials.app.clear_ok'), { danger: true }))) return;
+  state.photos = [];
+  say(t('serials.app.cleared'));
+  render();
+}
+
 function wire() {
   // The one way in (shared/intake, spec 'serials'): the box (click to choose photos, or a drop on it) and a paste, after
   // the first-use notice (the intake's, once per batch). A paste waits for the gate to show the page.
   window.SlopIntake.register({
     id: 'serials', accept: { types: ['image/*'], exts: ['.jpg', '.jpeg', '.png', '.webp'], noun: 'serials.app.a_photo' },
-    notice: { title: 'Serial counter', lines: [t('serials.app.notice')], downloads: [] },
+    notice: { title: 'serials.app.title', lines: ['serials.app.notice'], downloads: [] },   // keys: the notice shows them in the language of the moment
     gate: (batch) => !$('ui').hidden || batch.source !== 'paste',
     processAll: async (files) => { drop.classList.remove('over'); await addFiles(files); return files.map((f) => f.name); },
   });
@@ -181,19 +181,14 @@ function wire() {
   $('read').addEventListener('click', readAll);
   $('export-serials').addEventListener('click', exportSerials);
   $('export-photos').addEventListener('click', exportPhotos);
-  $('clear').addEventListener('click', () => {
-    if (state.busy) return;
-    state.photos = [];
-    say(t('serials.app.cleared'));
-    render();
-  });
+  $('clear').addEventListener('click', clearAll);
 }
 
 wire();
 // a language change: the photo rows and the totals again (the status line keeps what it said)
-if (window.SlopI18n && window.SlopI18n.on) window.SlopI18n.on(() => { if (!$('ui').hidden) render(); });
+if (window.SlopI18n && window.SlopI18n.on) window.SlopI18n.on(() => { photoRows.reset(); if (!$('ui').hidden) render(); });
 // The assistant's commands with arguments (ai-commands.js) work on the same state, through these.
-window.SlopSerials = { state, DEFAULT_PATTERN, addFiles, readAll, changeSerial, render, pattern, serialsOf, tally: () => tally(state.photos, pattern()), serialsCsv, photosCsv };
+window.SlopSerials = { state, DEFAULT_PATTERN, addFiles, readAll, changeSerial, removePhoto, clearAll, render, pattern, serialsOf, tally: () => tally(state.photos, pattern()), serialsCsv, photosCsv };
 if (window.SlopCmd) {
   window.SlopCmd.init({ app: 'serials' });
   if (window.SlopCmd.provide) window.SlopCmd.provide({ prepare: () => import('./ai-commands.js') });

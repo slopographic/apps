@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ledger.cmd.bank': 'Gå till Bank',
   'ledger.cmd.fin': 'Gå till Rapporter (resultaträkning, balansräkning)',
   'ledger.cmd.bank_import': 'Bank: importera ett kontoutdrag…',
+  'ledger.page.j_search': 'Sök i text, källa eller konto',
+  'ledger.page.all_dates': 'Alla datum',
+  'ledger.page.j_none': 'Ingen verifikation matchar sökningen och perioden.',
 });

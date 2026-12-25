@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'ledger.cmd.bank': 'Перейти до банку',
   'ledger.cmd.fin': 'Перейти до звітів (звіт про фінансові результати, баланс)',
   'ledger.cmd.bank_import': 'Банк: імпортувати виписку…',
+  'ledger.page.j_search': 'Пошук за описом, джерелом або рахунком',
+  'ledger.page.all_dates': 'Усі дати',
+  'ledger.page.j_none': 'Жодна проводка не відповідає пошуку та періоду.',
 });

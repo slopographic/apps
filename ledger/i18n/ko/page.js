@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ledger.cmd.bank': '은행으로 이동',
   'ledger.cmd.fin': '재무제표로 이동 (손익계산서, 재무상태표)',
   'ledger.cmd.bank_import': '은행: 거래 내역 가져오기…',
+  'ledger.page.j_search': '적요, 출처 또는 계정 검색',
+  'ledger.page.all_dates': '모든 날짜',
+  'ledger.page.j_none': '검색어와 기간에 맞는 분개가 없습니다.',
 });

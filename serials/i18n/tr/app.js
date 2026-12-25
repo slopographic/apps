@@ -52,4 +52,10 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'serials.app.cleared': 'Temizlendi.',
   'serials.app.a_photo': 'bir fotoğraf',
   'serials.app.notice': 'Her fotoğraf burada, bu cihazda, OCR sayfasındaki aynı metin okuyucuyla okunur. Seri numaraları, değiştirebileceğiniz bir desenle bulunur.',
+  'serials.app.remove_photo': '{name} fotoğrafını kaldır',
+  'serials.app.removed': '{name} kaldırıldı.',
+  'serials.app.clear_q': 'Tüm fotoğraflar temizlensin mi?',
+  'serials.app.clear_body': '{n} fotoğraf okundu ya da elle düzeltildi. Temizle hepsini seri numaralarıyla birlikte siler.',
+  'serials.app.clear_body#one': '{n} fotoğraf okundu ya da elle düzeltildi. Temizle onu seri numaralarıyla birlikte siler.',
+  'serials.app.clear_ok': 'Hepsini temizle',
 });

@@ -93,4 +93,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ledger.cmd.bank': 'Naar Bank gaan',
   'ledger.cmd.fin': 'Naar Overzichten gaan (winst-en-verliesrekening, balans)',
   'ledger.cmd.bank_import': 'Bank: een overzicht importeren…',
+  'ledger.page.j_search': 'Zoek omschrijving, bron of rekening',
+  'ledger.page.all_dates': 'Alle datums',
+  'ledger.page.j_none': 'Geen post voldoet aan de zoekopdracht en de periode.',
 });

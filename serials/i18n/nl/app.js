@@ -51,4 +51,10 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'serials.app.cleared': 'Leeggemaakt.',
   'serials.app.a_photo': 'een foto',
   'serials.app.notice': 'Elke foto wordt hier op dit apparaat gelezen, met dezelfde tekstlezer als de OCR-pagina. Serienummers worden gevonden met een patroon dat je kunt wijzigen.',
+  'serials.app.remove_photo': '{name} verwijderen',
+  'serials.app.removed': '{name} verwijderd.',
+  'serials.app.clear_q': 'Alle foto’s leegmaken?',
+  'serials.app.clear_body': '{n} foto’s zijn gelezen of met de hand gecorrigeerd. Leegmaken verwijdert ze allemaal, met hun serienummers.',
+  'serials.app.clear_body#one': '{n} foto is gelezen of met de hand gecorrigeerd. Leegmaken verwijdert die, met zijn serienummers.',
+  'serials.app.clear_ok': 'Alles leegmaken',
 });

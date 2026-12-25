@@ -10,6 +10,9 @@ balance, reversals, and exchange rates. Browser only, local only. All rules live
   than two lines, or unbalanced totals is refused with a message, and nothing is posted (`Not posted. Debits (…) and credits (…) do not balance…`).
 - **Foreign currency**: enter the amounts in the entry's currency. The shared module converts at the stored rate on the
   entry date and keeps the original amounts. Posted entries show the original and the base amount side by side.
+- **Posted entries**: a search (every word, in the memo, the source, the date or an account code or name;
+  `core/journal.js` `filter`) and a period (all dates, or the Statements tab's periods). The first 100 matches are drawn,
+  and Show more draws the next 100. While Import SIE posts, a line under the toolbar says how far it is.
 - **Reverse**: each posted entry has a Reverse button (also in its right-click menu). The reversal is a new entry
   dated today, at the same rate for a foreign entry. An entry can be reversed once.
 - **General ledger**: every line of one account in date order, with the running balance on its normal side.
@@ -34,6 +37,10 @@ balance, reversals, and exchange rates. Browser only, local only. All rules live
 - **Bank statements besides CSV**: the Bank tab reads OFX/QFX, QIF, camt.053 and MT940 through `shared/finance/`
   (`core/bank.js` `linesFromStatement`), with the same line keys as CSV. Pending camt entries are skipped; a statement in
   another currency than the base is refused. CSV files that are not UTF-8 are read as Windows-1252.
+- **Bank accounts**: the Bank tab's picker lists the chart's cash and bank accounts (10xx and 19xx assets, else every
+  asset) by their names, and remembers the last one in this browser. Pay bill, Payment for and Record as expense post to
+  1000 or 1010 by their method, so on any other account a line can only be matched or set aside. Unmatch remembers the
+  entry on the line (`rejected`), and no later match pairs them again.
 
 ## Limits
 - Posted entries cannot be edited or deleted; correct them with a reversal and a new entry.

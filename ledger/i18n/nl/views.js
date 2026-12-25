@@ -191,4 +191,7 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ledger.sie.y_two': 'er zijn minder dan twee regels met een bedrag',
   'ledger.sie.y_no_code': 'een van de rekeningen heeft hier geen vrije code',
   'ledger.sie.y_v_off': 'het is niet in evenwicht (verschil {n})',
+  'ledger.j.count_of': '{n} van {total} posten',
+  'ledger.j.more': 'Toon {n} meer',
+  'ledger.sie.posting': 'Posten boeken: {i} van {n}…',
 });

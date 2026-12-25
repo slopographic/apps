@@ -59,4 +59,12 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'serials.app.cleared': 'Wyczyszczono.',
   'serials.app.a_photo': 'zdjęcie',
   'serials.app.notice': 'Każde zdjęcie jest tutaj odczytywane, na tym urządzeniu, tym samym czytnikiem tekstu co strona OCR. Numery seryjne są szukane według wzorca, który możesz zmienić.',
+  'serials.app.remove_photo': 'Usuń {name}',
+  'serials.app.removed': 'Usunięto {name}.',
+  'serials.app.clear_q': 'Wyczyścić wszystkie zdjęcia?',
+  'serials.app.clear_body': '{n} zdjęć zostało odczytanych lub poprawionych ręcznie. Wyczyszczenie usuwa je wszystkie wraz z numerami seryjnymi.',
+  'serials.app.clear_body#one': '{n} zdjęcie zostało odczytane lub poprawione ręcznie. Wyczyszczenie usuwa je wraz z numerami seryjnymi.',
+  'serials.app.clear_body#few': '{n} zdjęcia zostały odczytane lub poprawione ręcznie. Wyczyszczenie usuwa je wszystkie wraz z numerami seryjnymi.',
+  'serials.app.clear_body#many': '{n} zdjęć zostało odczytanych lub poprawionych ręcznie. Wyczyszczenie usuwa je wszystkie wraz z numerami seryjnymi.',
+  'serials.app.clear_ok': 'Wyczyść wszystko',
 });

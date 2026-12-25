@@ -92,11 +92,18 @@
         if (r.ok) renamed++; else skipped.push({ what: `Account ${a.sie} name`, why: NS.util.refusal(r) });   // i18n-ignore: the plan's words, shown through say
       }
     }
-    for (const e of p.entries) {
-      const isIb = e.what === 'Opening balances';   // i18n-ignore: the plan's name for the opening balances
-      if ((isIb && !opts.opening) || (!isIb && !opts.vouchers)) { skipped.push({ what: e.what, why: 'not chosen' }); continue; }   // i18n-ignore: the plan's words, shown through say
-      const r = await S.ledger.postJournal(e.input);
-      if (r.ok) posted++; else skipped.push({ what: e.what, why: NS.util.refusal(r) });
+    // a line under the Journal's toolbar says how far the posting is (a year of vouchers takes a while)
+    const prog = $('jProgress'), n = p.entries.length;
+    try {
+      for (const [i, e] of p.entries.entries()) {
+        if (prog && (i % 25 === 0)) { prog.hidden = false; prog.textContent = t('ledger.sie.posting', { i: i + 1, n }); }
+        const isIb = e.what === 'Opening balances';   // i18n-ignore: the plan's name for the opening balances
+        if ((isIb && !opts.opening) || (!isIb && !opts.vouchers)) { skipped.push({ what: e.what, why: 'not chosen' }); continue; }   // i18n-ignore: the plan's words, shown through say
+        const r = await S.ledger.postJournal(e.input);
+        if (r.ok) posted++; else skipped.push({ what: e.what, why: NS.util.refusal(r) });
+      }
+    } finally {
+      if (prog) prog.hidden = true;
     }
     return { added, renamed, posted, skipped };
   }

@@ -91,4 +91,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ledger.cmd.bank': '銀行へ移動',
   'ledger.cmd.fin': '財務諸表へ移動（損益計算書、貸借対照表）',
   'ledger.cmd.bank_import': '銀行：明細をインポート…',
+  'ledger.page.j_search': '摘要・出典・勘定科目で検索',
+  'ledger.page.all_dates': 'すべての日付',
+  'ledger.page.j_none': '検索と期間に一致する仕訳はありません。',
 });

@@ -205,4 +205,7 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ledger.sie.y_two': 'ma mniej niż dwa wiersze z kwotą',
   'ledger.sie.y_no_code': 'jedno z jego kont nie ma tutaj wolnego kodu',
   'ledger.sie.y_v_off': 'nie jest zbilansowany (różnica {n})',
+  'ledger.j.count_of': '{n} z {total} zapisów',
+  'ledger.j.more': 'Pokaż jeszcze {n}',
+  'ledger.sie.posting': 'Księgowanie zapisów: {i} z {n}…',
 });

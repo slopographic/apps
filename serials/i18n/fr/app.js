@@ -51,4 +51,10 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'serials.app.cleared': 'Vidé.',
   'serials.app.a_photo': 'une photo',
   'serials.app.notice': 'Chaque photo est lue ici, sur cet appareil, avec le même lecteur de texte que la page OCR. Les numéros de série sont repérés selon un format que vous pouvez modifier.',
+  'serials.app.remove_photo': 'Retirer {name}',
+  'serials.app.removed': '{name} retirée.',
+  'serials.app.clear_q': 'Vider toutes les photos ?',
+  'serials.app.clear_body': '{n} photos sont lues ou corrigées à la main. Vider les retire toutes, avec leurs numéros de série.',
+  'serials.app.clear_body#one': '{n} photo est lue ou corrigée à la main. Vider la retire, avec ses numéros de série.',
+  'serials.app.clear_ok': 'Tout vider',
 });
