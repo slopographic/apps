@@ -2,7 +2,7 @@
    Enter/Shift+Enter commit and move down/up, Tab/Shift+Tab commit and move across, Escape cancels,
    clicking elsewhere commits. While a formula is edited, arrows point at cells (point.js). */
 import { S, $, sheet, toast, redraw } from './state.js';
-import { transact } from './history.js';
+import { transact, cellScope } from './history.js';
 import { els, placeEditor, focusGrid } from './grid.js';
 import { moveTo } from './nav.js';
 import { parseInput } from '../engine/index.js';
@@ -67,7 +67,7 @@ export function commitEdit(dr = 0, dc = 0) {
   const e = S.edit;
   if (!e) return true;
   if (e.text !== e.orig) {
-    try { transact(() => S.wb.input(sheet(), e.r, e.c, e.text)); }
+    try { transact(() => S.wb.input(sheet(), e.r, e.c, e.text), cellScope(e.r, e.c)); }
     catch (err) { toast(err.message ? ('pos' in err ? t('tables.toast.bad_formula', { error: formulaError(err) }) : err.message) : t('tables.toast.invalid_entry')); (e.from === 'bar' ? $('fx') : els().editor).focus(); return false; }
   }
   S.edit = null;

@@ -10,6 +10,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'gallery.menu.disliked': 'Не подобається',
   'gallery.menu.clear_like': 'Скасувати оцінку',
   'gallery.menu.add_tag': 'Додати тег…',
+  'gallery.menu.remove_tag': 'Вилучити тег',
   'gallery.menu.add_to_album': 'Додати до альбому',
   'gallery.menu.new_album': 'Новий альбом…',
   'gallery.menu.remove_from_album': 'Вилучити з цього альбому',

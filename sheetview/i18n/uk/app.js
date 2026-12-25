@@ -13,6 +13,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'sheetview.app.commands_label': 'Команди (пошук серед усіх команд)',
   'sheetview.app.menu': 'Меню',
   'sheetview.app.open_files': 'Відкриті файли',
+  'sheetview.tabs.blank': 'Новий аркуш',
   'sheetview.app.sheets': 'Аркуші',
   'sheetview.app.sheet': 'Аркуш',
   'sheetview.app.empty_title': 'Відкрийте таблицю, щоб переглянути її.',

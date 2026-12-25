@@ -29,6 +29,7 @@
   async function openViewer() {
     f.src = 'about:blank';
     await waitFor(() => f.contentWindow && f.contentWindow.location.href === 'about:blank', { timeout: 5000 });
+    localStorage.removeItem('slop.doctabs.sheetview.v1');   // the open files of the last page are not reopened (tabs.test.html)
     f.src = '../../sheetview/index.html';
     await waitFor(() => { const w = f.contentWindow; return w && w.location.pathname.endsWith('/sheetview/index.html') && w.document.readyState === 'complete' && w.document.body && w.document.body.classList.contains('ready') && w.SlopSheetView; }, { timeout: 15000 });
   }
@@ -59,8 +60,8 @@
 
     it('opens a CSV as a second tab, with quoted commas read as one cell', async () => {
       await openFiles(csvFixture());
-      await waitFor(() => qa('.sv-doctab-name').length === 2, { timeout: 8000 });
-      const names = qa('.sv-doctab-name').map((b) => b.textContent);
+      await waitFor(() => qa('.sl-doctab-name').length === 2, { timeout: 8000 });
+      const names = qa('.sl-doctab-name').map((b) => b.textContent);
       expect(names).toEqual(['sales', 'people']);
       await waitRows(4);
       const rows = dataRows();

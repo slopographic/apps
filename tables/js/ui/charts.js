@@ -72,7 +72,7 @@ export function render() {
 export function remove(id = S.chart) {
   const sh = sheet();
   if (!id || !(sh.charts || []).some((c) => c.id === id)) return;
-  transact(() => { sh.charts = sh.charts.filter((c) => c.id !== id); });
+  transact(() => { sh.charts = sh.charts.filter((c) => c.id !== id); }, { charts: true });
   if (S.chart === id) S.chart = null;
   redraw();
 }
@@ -89,7 +89,7 @@ function down(e) {
   select(el.dataset.id);
   $('grid').focus({ preventScroll: true });
   const ch = current(), h = e.target.closest('.chart-h');
-  drag = { id: ch.id, h: h ? h.dataset.h : null, x0: e.clientX, y0: e.clientY, o: { x: ch.x, y: ch.y, w: ch.w, h: ch.h }, before: beginStep(), moved: false };
+  drag = { id: ch.id, h: h ? h.dataset.h : null, x0: e.clientX, y0: e.clientY, o: { x: ch.x, y: ch.y, w: ch.w, h: ch.h }, before: beginStep({ charts: true }), moved: false };
   try { el.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events have no capture */ }
 }
 
@@ -127,7 +127,7 @@ export function onKey(e) {
   if (e.key === 'Enter') { e.preventDefault(); onEdit(ch); return true; }
   if (nudge) {
     e.preventDefault();
-    transact(() => { ch.x = Math.max(0, ch.x + nudge[0]); ch.y = Math.max(0, ch.y + nudge[1]); });
+    transact(() => { ch.x = Math.max(0, ch.x + nudge[0]); ch.y = Math.max(0, ch.y + nudge[1]); }, { charts: true });
     redraw();
     return true;
   }

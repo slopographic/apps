@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'sheetview.app.commands_label': '命令（搜索所有命令）',
   'sheetview.app.menu': '菜单',
   'sheetview.app.open_files': '打开的文件',
+  'sheetview.tabs.blank': '新工作表',
   'sheetview.app.sheets': '工作表',
   'sheetview.app.sheet': '工作表',
   'sheetview.app.empty_title': '打开一个电子表格进行浏览。',

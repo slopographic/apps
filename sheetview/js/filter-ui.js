@@ -2,7 +2,7 @@
  * (with a search box, Select all and Clear), an optional "contains" text and an optional number test (greater or less).
  * Apply hands a filter object to onApply; Remove filter hands an empty one. Escape or a click outside cancels. */
 import { distinctValues, emptyFilter, isActiveFilter } from '../../shared/sheets/query.js';
-import { colName } from '../../shared/sheets/table.js';
+import { colLabel } from '../../shared/sheets/table.js';
 
 const SHOW_MAX = 500;
 const t = (k, v) => (window.SlopI18n ? window.SlopI18n.t(k, v) : k);
@@ -35,8 +35,8 @@ export function openFilter(anchor, { sheet, col, spec, onApply, head = 0 }) {
 
   panel = el('div', 'sv-filter');
   panel.setAttribute('role', 'dialog');
-  panel.setAttribute('aria-label', t('sheetview.filter.title', { col: colName(col) }));
-  panel.append(el('div', 'sv-fh', t('sheetview.filter.title', { col: colName(col) })));
+  panel.setAttribute('aria-label', t('sheetview.filter.title', { col: colLabel(sheet, head, col) }));
+  panel.append(el('div', 'sv-fh', t('sheetview.filter.title', { col: colLabel(sheet, head, col) })));
 
   const search = el('input', 'sv-fsearch');
   search.type = 'search';

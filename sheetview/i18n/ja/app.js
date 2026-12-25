@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'sheetview.app.commands_label': 'コマンド（すべてのコマンドを検索）',
   'sheetview.app.menu': 'メニュー',
   'sheetview.app.open_files': 'ファイルを開く',
+  'sheetview.tabs.blank': '新しいシート',
   'sheetview.app.sheets': 'シート',
   'sheetview.app.sheet': 'シート',
   'sheetview.app.empty_title': 'スプレッドシートを開いて表示します。',

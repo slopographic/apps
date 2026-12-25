@@ -15,27 +15,47 @@ export function createStore(onChange = () => {}) {
   const newView = (sheet) => ({ sort: null, filters: new Map(), head: headerRows(sheet), version: 0, cache: null });
   const bump = (v) => { v.version++; v.cache = null; };
 
-  store.addDoc = (parsed, { name = parsed.name } = {}) => {
-    const doc = {
-      id: nextId++, name: name.replace(/\.[^.]*$/, '') || 'Untitled', fileName: name, format: parsed.format,
-      sheets: parsed.sheets, sheet: 0, views: parsed.sheets.map(newView),
-    };
+  // With a tab strip linked (tabs.js: { open(doc), select(doc), close(doc), changed(doc) }) the strip owns the order and
+  // the active file and hands them back through setOrder; without one (Node, the tests of this file) the store does.
+  let link = null;
+  store.link = (l) => { link = l; };
+
+  /** A document from a read file (shared/sheets/read.js), or from what tabs.js stored on this device. */
+  store.makeDoc = (parsed, { name = parsed.name } = {}) => ({
+    id: nextId++, name: name.replace(/\.[^.]*$/, '') || 'Untitled', fileName: name, format: parsed.format,
+    sheets: parsed.sheets, sheet: Math.max(0, Math.min(parsed.sheet | 0, parsed.sheets.length - 1)), views: parsed.sheets.map(newView),
+  });
+  /** A blank tab (the strip's +, or the last file closed): no file, so the page shows Open. */
+  store.blank = () => ({ id: nextId++, blank: true, name: '', fileName: '', sheets: [], sheet: 0, views: [] });
+  store.addDoc = (parsed, opts) => {
+    const doc = store.makeDoc(parsed, opts);
+    if (link) { link.open(doc); return doc; }
     store.docs.push(doc);
     store.active = store.docs.length - 1;
     changed();
     return doc;
   };
+  /** The strip's order and its active tab (a blank tab is no document). */
+  store.setOrder = (docs, current) => {
+    store.docs = docs.filter((d) => d && !d.blank);
+    store.active = store.docs.indexOf(current);
+    changed();
+  };
   store.doc = () => store.docs[store.active] || null;
   store.sheet = () => { const d = store.doc(); return d ? d.sheets[d.sheet] : null; };
   store.view = () => { const d = store.doc(); return d ? d.views[d.sheet] : null; };
 
-  store.selectDoc = (i) => { if (i >= 0 && i < store.docs.length) { store.active = i; changed(); } };
+  store.selectDoc = (i) => {
+    if (i < 0 || i >= store.docs.length) return;
+    if (link) link.select(store.docs[i]); else { store.active = i; changed(); }
+  };
   store.selectSheet = (i) => {
     const d = store.doc();
-    if (d && i >= 0 && i < d.sheets.length) { d.sheet = i; changed(); }
+    if (d && i >= 0 && i < d.sheets.length) { d.sheet = i; changed(); if (link) link.changed(d); }
   };
   store.closeDoc = (i) => {
     if (i < 0 || i >= store.docs.length) return;
+    if (link) { link.close(store.docs[i]); return; }
     store.docs.splice(i, 1);
     if (store.active >= store.docs.length) store.active = store.docs.length - 1;
     else if (i < store.active) store.active--;
@@ -48,6 +68,7 @@ export function createStore(onChange = () => {}) {
     if (!d) return;
     d.sheets.push(sheet); d.views.push(newView(sheet)); d.sheet = d.sheets.length - 1;
     changed();
+    if (link) link.changed(d);
   };
   /** Appends rows of cell text to the bottom of the active sheet; numbers and dates are typed as a CSV file's are. */
   store.appendRows = (grid) => {
@@ -61,6 +82,7 @@ export function createStore(onChange = () => {}) {
     if (sh.height >= 2 && !v.head) v.head = headerRows(sh);
     bump(v);
     changed();
+    if (link) link.changed(store.doc());
   };
 
   /** Click on a column header: ascending, then descending, then no sort. */

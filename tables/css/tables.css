@@ -41,6 +41,8 @@ body { background: var(--bg); color: var(--fg); font: 13px/1.4 var(--font-ui); o
 .menu-b:hover, .tb:hover { background: var(--hover); }
 .tb:disabled { opacity: .35; cursor: default; background: transparent; }
 .tb.on, .tb[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); }
+.tb-ink span { text-decoration: underline 3px var(--danger); text-underline-offset: 2px; }
+.tb-color { display: flex; justify-content: center; } .tb-color input[type="color"] { width: 64px; height: 40px; }
 .tb-group { display: flex; align-items: center; gap: 2px; padding-left: 6px; border-left: 1px solid var(--line); }
 .nf { font: inherit; color: var(--fg); background: var(--input); border: 1px solid var(--line-2); border-radius: 6px; padding: 3px 6px; max-width: 200px; }
 .tb-flex { flex: 1; }
@@ -70,6 +72,7 @@ body { background: var(--bg); color: var(--fg); font: 13px/1.4 var(--font-ui); o
   .topbar .tb { min-width: 30px; padding: 4px 6px; }
   .nf { max-width: 96px; }
   .fname { flex-basis: 96px; }
+  .tb-ink, .tb-fill { display: none; }   /* the colours stay in Format ▸ and the panel; the bar keeps its one row in Swedish */
 }
 
 /* formula bar */

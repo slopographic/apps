@@ -98,8 +98,21 @@
       adds.push({ row, bytes: files.get('originals/' + p.id), thumb: files.get('thumbs/' + p.id), type: p.type });
       bySha.set(p.sha, { id, tags: [], liked: null, fav: false });
     }
-    const albums = manifest.albums.map((a) => ({ id: L.newId(), name: a.name, time: a.time || Date.now(),
-      photoIds: [...new Set(a.photoIds.map((id) => idMap.get(id)))] }));
+    // an album the library already has (same name, any case) takes the backup's photos; only the others are new, so
+    // restoring the same backup twice never lists an album twice
+    const byName = new Map(L.albums().map((a) => [a.name.toLocaleLowerCase(), a]));
+    const albums = [];
+    let newAlbums = 0;
+    for (const a of manifest.albums) {
+      const ids = a.photoIds.map((id) => idMap.get(id)), have = byName.get(String(a.name).toLocaleLowerCase());
+      if (have) {
+        const photoIds = [...new Set([...have.photoIds, ...ids])];
+        if (photoIds.length !== have.photoIds.length) albums.push(Object.assign({}, have, { photoIds }));
+        continue;
+      }
+      const row = { id: L.newId(), name: a.name, time: a.time || Date.now(), photoIds: [...new Set(ids)] };
+      albums.push(row); byName.set(String(a.name).toLocaleLowerCase(), row); newAlbums++;
+    }
     await G.db.write(['photos', 'originals', 'thumbs', 'albums'], (s) => {
       for (const a of adds) {
         s.photos.put(a.row);
@@ -111,7 +124,7 @@
     });
     await L.load();
     for (const a of adds) if (a.row.driveId) L.syncDrive(L.photo(a.row.id));
-    return { added: adds.length, merged, albums: albums.length };
+    return { added: adds.length, merged, albums: newAlbums };
   }
 
   G.backup = { exportLibrary, restore, readBackup, validateManifest, FORMAT, VERSION };

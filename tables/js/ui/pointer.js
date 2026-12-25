@@ -79,7 +79,7 @@ function down(e) {
   if (hit.kind === 'resize-col' || hit.kind === 'resize-row') {
     const col = hit.kind === 'resize-col';
     drag = { kind: 'resize', col, i: hit.kind === 'resize-col' ? hit.c : hit.r, start: col ? x : y,
-      size: col ? m.C.size(hit.c) : m.R.size(hit.r), before: beginStep() };
+      size: col ? m.C.size(hit.c) : m.R.size(hit.r), before: beginStep(col ? { cols: [hit.c, hit.c] } : { rows: [hit.r, hit.r] }) };
   } else if (hit.kind === 'cols') {
     S.sel = shift ? { ...S.sel, ec: hit.c, er: MAX_ROWS - 1 } : { r: 0, c: hit.c, er: MAX_ROWS - 1, ec: hit.c };
     drag = { kind: 'cols' };

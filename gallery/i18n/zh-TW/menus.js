@@ -10,6 +10,7 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'gallery.menu.disliked': '不喜歡',
   'gallery.menu.clear_like': '清除喜歡或不喜歡',
   'gallery.menu.add_tag': '新增標籤…',
+  'gallery.menu.remove_tag': '移除標籤',
   'gallery.menu.add_to_album': '加入相簿',
   'gallery.menu.new_album': '新增相簿…',
   'gallery.menu.remove_from_album': '從此相簿中移除',

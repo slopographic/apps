@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'sheetview.app.commands_label': 'Befehle (alle Befehle durchsuchen)',
   'sheetview.app.menu': 'Menü',
   'sheetview.app.open_files': 'Geöffnete Dateien',
+  'sheetview.tabs.blank': 'Neues Blatt',
   'sheetview.app.sheets': 'Blätter',
   'sheetview.app.sheet': 'Blatt',
   'sheetview.app.empty_title': 'Tabelle öffnen, um sie anzusehen.',

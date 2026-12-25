@@ -6,6 +6,7 @@
   <!-- Covers: tables/index.html -->
   <!-- Covers: tables/css/tables.css -->
   <!-- Covers: shared/ui/hbtn.js -->
+  <!-- Covers: tables/css/sidebar.css, tables/js/ui/panel.js (Save is the panel's main button, at its foot) -->
   <script src="../harness.js"></script>
   <script>
   const { describe, it, expect, waitFor, sleep } = SlopTest;
@@ -52,18 +53,30 @@
 
   describe('Slop Tables: the look', () => {
     for (const W of [1440, 1024]) {
-      it(W + ': one row with Save and every shared button in view, all as tall as the number format', async () => {
+      it(W + ': one row with every shared button in view, all as tall as the number format; Save at the panel\'s foot', async () => {
         const D = await open(W);
         expect(headers(D).length).toBe(1);
-        expect(sameHeight(D, ['#btnSave', '#btnUndo', '#btnBold', '#nf', '#fileName', '#btnCmd'])).toBe(34);
-        oneRow(D, '#btnSave');
+        expect(sameHeight(D, ['#btnPanel', '#btnUndo', '#btnBold', '#nf', '#fileName', '#btnCmd'])).toBe(34);
+        oneRow(D, '#btnCmd');
         fits(D);
+        const save = D.getElementById('btnSave'), panel = D.getElementById('tPanel');
+        expect(save.closest('.sf-p-foot').parentNode).toBe(panel);
+        expect(shown(save)).toBe(true);
+        expect(box(panel).left).toBeGreaterThanOrEqual(box(D.getElementById('grid')).right - 1);
+        expect(box(save).bottom).toBeLessThanOrEqual(D.defaultView.innerHeight + 0.5);
         for (const m of D.querySelectorAll('.menu-b')) expect(box(m).right).toBeLessThan(box(D.getElementById('btnUndo')).left);
+        // the colour buttons leave the bar at 1100 px and under (Format ▸ and the panel still have them)
+        expect(W + ' ' + shown(D.getElementById('btnTextColor')) + ' ' + shown(D.getElementById('btnFillColor'))).toBe(W + ' ' + (W > 1100) + ' ' + (W > 1100));
       }, { timeout: 40000 });
     }
-    it('390: nothing scrolls sideways', async () => {
+    it('390: nothing scrolls sideways, and the closed panel sheet still shows Save at the bottom', async () => {
       const D = await open(390);
       expect(D.documentElement.scrollWidth).toBeLessThanOrEqual(390);
+      const save = D.getElementById('btnSave'), r = box(save);
+      expect(shown(save)).toBe(true);
+      expect(r.bottom).toBeLessThanOrEqual(800.5);
+      expect(r.top).toBeGreaterThan(800 - 120);
+      expect(box(D.querySelector('.bottombar')).bottom).toBeLessThanOrEqual(r.top + 1);   // the sheet tabs stay above it
     }, { timeout: 40000 });
     // Slop AI's panel sits beside the app above 900 px: the page narrows (to 1060 px here) while the window stays wide, so
     // the bar's steps follow the app's width (container queries) and the header fit runs again (shared/ui/hbtn.js).
@@ -78,7 +91,7 @@
       expect(Math.round(box(D.body).width)).toBeLessThan(1100);
       expect(h.scrollWidth).toBeLessThanOrEqual(h.clientWidth + 1);
       for (const n of h.querySelectorAll('button, a, input, select')) if (shown(n)) expect((n.id || n.className) + ' ' + (box(n).right <= panel.left + 0.5)).toBe((n.id || n.className) + ' true');
-      expect(box(D.getElementById('btnSave')).right).toBeLessThanOrEqual(box(h).right);
+      expect(box(D.getElementById('btnCmd')).right).toBeLessThanOrEqual(box(h).right);
       W.SlopAIPanel.toggle();
       await waitFor(() => !D.documentElement.classList.contains('sap-beside'), { timeout: 10000 });
       await sleep(600);
@@ -93,7 +106,7 @@
         for (const W of [1024, 1440]) {
           const D = await open(W);
           expect(D.documentElement.lang).toBe('sv');
-          oneRow(D, '#btnSave');
+          oneRow(D, '#btnCmd');
           fits(D);
           // the name field gives way (shrinks to its minimum) before the header has to fold its buttons (shared/ui/hbtn.js)
           const cs = D.defaultView.getComputedStyle(D.querySelector('.fname'));

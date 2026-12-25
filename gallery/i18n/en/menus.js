@@ -10,6 +10,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'gallery.menu.disliked': 'Disliked',
   'gallery.menu.clear_like': 'Clear like or dislike',
   'gallery.menu.add_tag': 'Add tag…',
+  'gallery.menu.remove_tag': 'Remove tag',
   'gallery.menu.add_to_album': 'Add to album',
   'gallery.menu.new_album': 'New album…',
   'gallery.menu.remove_from_album': 'Remove from this album',

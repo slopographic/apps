@@ -1,5 +1,5 @@
 /* XLSX export (SpreadsheetML) built with shared/office. Writes values, formulas with their last computed
-   value, bold/italic, number formats, column widths, row heights, hidden rows and columns, merges, freeze
+   value, bold/italic, text and fill colours, borders, alignment (xlsx-styles.js), number formats, column widths, row heights, hidden rows and columns, merges, freeze
    panes, global names and charts (xlsx-charts.js; pivot tables go out as their values). Not yet: conditional formats,
    validation, comments, print setup. */
 import { writeZip } from '../../../shared/office/zip.js';
@@ -7,12 +7,12 @@ import { esc, escAttr, doc } from '../../../shared/office/xml.js';
 import { addr } from '../engine/refs.js';
 import { FErr } from '../engine/values.js';
 import { chartParts } from './xlsx-charts.js';
+import { StyleTable } from './xlsx-styles.js';
 
 export const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const NS_MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 const NS_REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
 const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/';
-const BUILTIN_NF = { General: 0, '0': 1, '0.00': 2, '#,##0': 3, '#,##0.00': 4, '0%': 9, '0.00%': 10 };
 
 /** Workbook → Blob (.xlsx). */
 export async function toXlsx(wb) {
@@ -48,44 +48,10 @@ export async function toXlsx(wb) {
   return new Blob([zip], { type: XLSX_MIME });
 }
 
-/** Deduplicated cellXfs (bold, italic, number format) plus custom number formats. */
-class StyleTable {
-  constructor() { this.xfs = [{ b: false, i: false, nf: 'General' }]; this.index = new Map([['General|0|0', 0]]); this.nfs = []; }
-  nfId(code) {
-    if (code === undefined || code === null || code === '') code = 'General';
-    if (code in BUILTIN_NF) return BUILTIN_NF[code];
-    let i = this.nfs.indexOf(code);
-    if (i < 0) i = this.nfs.push(code) - 1;
-    return 164 + i;
-  }
-  /** Index of the xf for { b, i, nf }. */
-  xf(b, i, nf) {
-    const key = `${!!b}|${!!i}|${nf || 'General'}`;
-    let id = this.index.get(key);
-    if (id === undefined) { this.nfId(nf); id = this.xfs.length; this.xfs.push({ b: !!b, i: !!i, nf: nf || 'General' }); this.index.set(key, id); }
-    return id;
-  }
-  fontId(b, i) { return (b ? 1 : 0) + (i ? 2 : 0); }
-  xml() {
-    const nfs = this.nfs.map((c, i) => `<numFmt numFmtId="${164 + i}" formatCode="${escAttr(c)}"/>`);
-    const font = (b, i) => `<font>${b ? '<b/>' : ''}${i ? '<i/>' : ''}<sz val="11"/><name val="Calibri"/><family val="2"/></font>`;
-    const fonts = [font(0, 0), font(1, 0), font(0, 1), font(1, 1)];
-    const xfs = this.xfs.map((x) => `<xf numFmtId="${this.nfId(x.nf)}" fontId="${this.fontId(x.b, x.i)}" fillId="0" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1"/>`);
-    return doc(`<styleSheet xmlns="${NS_MAIN}">` +
-      (nfs.length ? `<numFmts count="${nfs.length}">${nfs.join('')}</numFmts>` : '') +
-      `<fonts count="${fonts.length}">${fonts.join('')}</fonts>` +
-      `<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>` +
-      `<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>` +
-      `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>` +
-      `<cellXfs count="${xfs.length}">${xfs.join('')}</cellXfs>` +
-      `<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`);
-  }
-}
-
 function cellXml(sh, r, c, cell, st) {
   const sty = sh.wb.style(cell.s), ref = addr(r, c);
   const nf = sty.nf || cell.fh || '';
-  const s = (sty.b || sty.i || nf) ? st.xf(sty.b, sty.i, nf || 'General') : 0;
+  const s = (sty.b || sty.i || nf || sty.al || sty.fg || sty.bg || sty.bd) ? st.xf({ ...sty, nf: nf || 'General' }) : 0;
   const sa = s ? ` s="${s}"` : '';
   const v = cell.v;
   const f = cell.f !== undefined ? `<f>${esc(cell.f)}</f>` : '';

@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'sheetview.app.commands_label': 'Komutlar (tüm komutlarda ara)',
   'sheetview.app.menu': 'Menü',
   'sheetview.app.open_files': 'Dosyaları aç',
+  'sheetview.tabs.blank': 'Yeni sayfa',
   'sheetview.app.sheets': 'Çalışma sayfaları',
   'sheetview.app.sheet': 'Çalışma sayfası',
   'sheetview.app.empty_title': 'Göz atmak için bir elektronik tablo açın.',

@@ -6,6 +6,7 @@ import { axesFor } from './layout.js';
 import { format } from '../engine/index.js';
 import { colName, MAX_ROWS, MAX_COLS } from '../engine/refs.js';
 import { FErr } from '../engine/values.js';
+import { cellPaint } from './format.js';
 
 export const HEAD_W = 46, HEAD_H = 22;
 let E = null;
@@ -46,6 +47,8 @@ export function effStyle(sh, r, c, cell) {
   return { ...wb.style(sh.cols.get(c)?.s), ...wb.style(sh.rows.get(r)?.s), ...wb.style(cell ? cell.s : 0) };
 }
 
+const painted = (sh, r, c, cell) => { if (!cell && !sh.cols.get(c)?.s && !sh.rows.get(r)?.s) return false; const st = effStyle(sh, r, c, cell); return !!(st.bg || st.bd); };
+
 function cellDiv(m, r, c, cell, v) {
   const sh = m.sh, mg = sh.mergeAt(r, c);
   if (mg && (mg.r1 !== r || mg.c1 !== c)) return null;
@@ -58,9 +61,10 @@ function cellDiv(m, r, c, cell, v) {
   const align = st.al || (typeof v === 'number' ? 'r' : err || typeof v === 'boolean' ? 'c' : 'l');
   d.className = 'cell a-' + align + (st.b ? ' b' : '') + (st.i ? ' i' : '') + (err || f.err ? ' err' : '');
   d.style.cssText = `left:${m.X(c)}px;top:${m.Y(r)}px;width:${w}px;height:${h}px;line-height:${h - 1}px`;
-  if (f.color) d.style.color = f.color;
+  Object.assign(d.style, cellPaint(st));   // fill, text colour and borders (format.js)
+  if (f.color) d.style.color = f.color;   // a number format's own colour ([Red]) wins, as in Excel
   d.dataset.rc = r + ',' + c;
-  d.textContent = f.text;
+  d.textContent = v === null || v === undefined ? '' : f.text;
   return d;
 }
 
@@ -75,7 +79,7 @@ export function render() {
     for (const [ca, cb] of vis.cols) for (let c = ca; c < cb; c++) {
       if (!m.C.size(c)) continue;
       const cell = sh.get(r, c), v = sh.value(r, c);
-      if (v === null || v === undefined) continue;
+      if ((v === null || v === undefined) && !painted(sh, r, c, cell)) continue;   // an empty cell is drawn only for its fill or borders
       const d = cellDiv(m, r, c, cell, v);
       if (d) frag.append(d);
     }

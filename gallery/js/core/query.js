@@ -1,6 +1,7 @@
 /* Slop Gallery: pure helpers over photo records (no DOM, no storage): filter, newest-first sort, month grouping,
  * facets for the filter menus, and exact-duplicate groups by SHA-256. Exposes window.SlopGallery.query.
- * State for filter(): { text, year, month, camera, fav, tag: '' | 'liked' | 'disliked' | 'untagged', album: id | '' } */
+ * State for filter(): { text, year, month, camera, fav, tag: '' | 'liked' | 'disliked' | 'untagged' | 't:<tag>', album: id | '' }
+ * (text matches the file name or a tag). */
 (function () {
   'use strict';
   const G = (window.SlopGallery = window.SlopGallery || {});
@@ -18,7 +19,7 @@
     const year = st.year ? Number(st.year) : null;
     const month = st.month !== '' && st.month != null ? Number(st.month) : null;
     return list.filter((m) => {
-      if (text && !m.name.toLowerCase().includes(text)) return false;
+      if (text && !m.name.toLowerCase().includes(text) && !(m.tags || []).some((g) => g.includes(text))) return false;
       if (year != null && yearOf(m) !== year) return false;
       if (month != null && monthOf(m) !== month) return false;
       if (st.camera && cameraOf(m) !== st.camera) return false;
@@ -26,6 +27,7 @@
       if (st.tag === 'liked' && m.liked !== 'liked') return false;
       if (st.tag === 'disliked' && m.liked !== 'disliked') return false;
       if (st.tag === 'untagged' && (m.liked || (m.tags && m.tags.length))) return false;
+      if (st.tag && st.tag.startsWith('t:') && !(m.tags || []).includes(st.tag.slice(2))) return false;
       if (inAlbum && !inAlbum.has(m.id)) return false;
       return true;
     });
@@ -45,13 +47,15 @@
     }
     return out;
   }
-  /** Years (newest first) and camera names (A to Z) present in the list. */
+  /** Years (newest first), camera names and free-text tags (A to Z) present in the list. */
   function facets(list) {
-    const years = new Set(), cameras = new Set();
-    for (const m of list) { years.add(yearOf(m)); const c = cameraOf(m); if (c) cameras.add(c); }
+    const years = new Set(), cameras = new Set(), tags = new Set();
+    for (const m of list) { years.add(yearOf(m)); const c = cameraOf(m); if (c) cameras.add(c); for (const g of m.tags || []) tags.add(g); }
+    const az = (a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' });
     return {
       years: [...years].filter((y) => y > 1900).sort((a, b) => b - a),
-      cameras: [...cameras].sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' })),
+      cameras: [...cameras].sort(az),
+      tags: [...tags].sort(az),
     };
   }
   /** Groups of exact duplicates (same SHA-256), 2+ each. Inside a group the oldest photo comes first (the default keeper);

@@ -11,6 +11,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'gallery.menu.disliked': 'غير معجب بها',
   'gallery.menu.clear_like': 'مسح الإعجاب أو عدمه',
   'gallery.menu.add_tag': 'إضافة وسم…',
+  'gallery.menu.remove_tag': 'إزالة الوسم',
   'gallery.menu.add_to_album': 'إضافة إلى ألبوم',
   'gallery.menu.new_album': 'ألبوم جديد…',
   'gallery.menu.remove_from_album': 'إزالة من هذا الألبوم',

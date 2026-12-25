@@ -1,7 +1,7 @@
 /* Cell actions: styles, clearing, copy/cut/paste, freeze panes and selection statistics.
    Each change is one undo step. */
 import { S, sheet, range, redraw, toast } from './state.js';
-import { transact } from './history.js';
+import { transact, rectScope } from './history.js';
 import { effStyle } from './grid.js';
 import { parseCsv } from '../io/csv.js';
 import { pasteBuffer } from './buffer.js';
@@ -16,7 +16,7 @@ const WHOLE_COLS = (c1, c2) => c1 === 0 && c2 === MAX_COLS - 1;
 
 /** Merge a style patch into every cell of the selection (or the whole columns/rows selected). */
 export function applyStyle(patch) {
-  const { r1, c1, r2, c2 } = range(), sh = sheet(), wb = S.wb;
+  const g = range(), { r1, c1, r2, c2 } = g, sh = sheet(), wb = S.wb;
   transact(() => wb.batch(() => {
     if (WHOLE_ROWS(r1, r2) && !WHOLE_COLS(c1, c2)) {
       for (let c = c1; c <= c2; c++) { const p = sh.colProp(c); p.s = wb.patchStyle(p.s, patch); }
@@ -25,7 +25,7 @@ export function applyStyle(patch) {
     } else if (((r2 - r1 + 1) * (c2 - c1 + 1)) <= 20000) {
       for (let r = r1; r <= r2; r++) for (let c = c1; c <= c2; c++) { const cell = sh.ensure(r, c); cell.s = wb.patchStyle(cell.s, patch); }
     } else sh.eachIn(r1, c1, r2, c2, (r, c, cell) => { cell.s = wb.patchStyle(cell.s, patch); });
-  }));
+  }), rectScope(g, true));
   redraw();
 }
 
@@ -35,8 +35,8 @@ export function toggleStyle(key) { applyStyle({ [key]: !activeStyle()[key] }); }
 export function setFormat(code) { applyStyle({ nf: code === 'General' ? undefined : code }); }
 
 export function clearRange(what = 'contents') {
-  const { r1, c1, r2, c2 } = range();
-  transact(() => S.wb.clear(sheet(), r1, c1, r2, c2, what));
+  const g = range();
+  transact(() => S.wb.clear(sheet(), g.r1, g.c1, g.r2, g.c2, what), rectScope(g));
   redraw();
 }
 
@@ -97,7 +97,7 @@ function pasteClip() {
       sh.ensure(tr, tc).s = cell.s || 0;
     }));
     if (moved) repoint(wb, clip.sheet.name, sh.name, { r1: clip.r1, c1: clip.c1, r2: clip.r1 + h - 1, c2: clip.c1 + w - 1 }, dr, dc);
-  }));
+  }), moved ? null : rectScope({ r1: r, c1: c, r2: r + h - 1, c2: c + w - 1 }));   // a move repoints formulas anywhere: a snapshot
   S.sel = { r, c, er: r + h - 1, ec: c + w - 1 };
   if (clip.cut) S.clip = null;
   redraw();
@@ -116,7 +116,7 @@ function repoint(wb, from, to, rect, dr, dc) {
 
 function pasteTsv(text) {
   const rows = parseCsv(text, '\t'), sh = sheet(), { r, c } = S.sel;
-  transact(() => S.wb.batch(() => rows.forEach((row, i) => row.forEach((v, j) => S.wb.input(sh, r + i, c + j, v)))));
+  transact(() => S.wb.batch(() => rows.forEach((row, i) => row.forEach((v, j) => S.wb.input(sh, r + i, c + j, v)))), rectScope({ r1: r, c1: c, r2: r + rows.length - 1, c2: c + Math.max(0, ...rows.map((x) => x.length)) - 1 }));
   S.sel = { r, c, er: r + rows.length - 1, ec: c + Math.max(0, ...rows.map((x) => x.length)) - 1 };
   redraw();
 }
@@ -166,12 +166,12 @@ export function setHidden(axis, a, b, hidden) {
       const o = axis === 'row' ? sh.rowProp(i) : sh.colProp(i);
       if (hidden) o.hidden = true; else delete o.hidden;
     }
-  });
+  }, axis === 'row' ? { rows: [a, b] } : { cols: [a, b] });
   redraw();
 }
 export const hasHidden = () => { const sh = sheet(); return [...sh.rows.values(), ...sh.cols.values()].some((o) => o && o.hidden); };
 export function showAll() {
-  transact(() => { const sh = sheet(); for (const o of [...sh.rows.values(), ...sh.cols.values()]) delete o.hidden; });
+  transact(() => { const sh = sheet(); for (const o of [...sh.rows.values(), ...sh.cols.values()]) delete o.hidden; }, { rows: [0, MAX_ROWS - 1], cols: [0, MAX_COLS - 1] });
   redraw();
 }
 

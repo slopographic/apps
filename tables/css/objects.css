@@ -52,3 +52,9 @@
 /* drop strip (hidden at rest; shows while dropped files are read) */
 .drop-strip { flex: none; }
 .drop-strip:not(.sd-quiet) { padding: 4px 8px; background: var(--panel); border-top: 1px solid var(--line); }
+/* Data ▸ Sort range… and Filter (ui/data.js) */
+.sort-dlg-body, .flt-dlg-body { display: grid; gap: 10px; min-width: min(360px, 80vw); }
+.sort-key, .flt-cond { display: flex; gap: 8px; align-items: flex-end; flex-wrap: wrap; }
+.flt-list { display: grid; gap: 2px; max-height: 220px; overflow: auto; padding: 4px; border: 1px solid var(--line); border-radius: 6px; }
+.flt-item, .sort-head { display: flex; align-items: center; gap: 6px; }
+.flt-h { margin: 0; }

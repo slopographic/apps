@@ -23,15 +23,12 @@ body { background: var(--sl-background); color: var(--sl-text); font: 14px/1.45 
 .sv-btn { font: inherit; font-size: 13px; color: var(--sl-text); background: var(--sl-surface); border: 1px solid var(--sl-border); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
 .sv-btn:hover:not(:disabled) { border-color: var(--sl-accent); }
 .sv-btn:disabled { opacity: .5; cursor: default; }
-.sv-btn:focus-visible, .sv-doctab-name:focus-visible, .sv-sheettab:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--sl-accent); outline-offset: 2px; }
+.sv-btn:focus-visible, .sv-sheettab:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--sl-accent); outline-offset: 2px; }
 .sv-primary { background: var(--sl-accent); color: var(--sl-on-accent); border-color: var(--sl-accent); }
 .sv-mini { font-size: 12px; padding: 3px 9px; }
 
 .sv-tabs { display: flex; gap: 4px; padding: 6px 16px 0; overflow-x: auto; flex: 0 0 auto; border-bottom: 1px solid var(--sl-border); }
-.sv-doctab { display: inline-flex; align-items: center; border: 1px solid var(--sl-border); border-bottom: 0; border-radius: 6px 6px 0 0; background: var(--sl-surface); white-space: nowrap; }
-.sv-doctab.on { background: var(--sl-background); border-color: var(--sl-accent); }
-.sv-doctab-name { font: inherit; font-size: 13px; color: var(--sl-text); background: none; border: 0; padding: 5px 8px; cursor: pointer; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
-.sv-doctab-x { font: inherit; color: var(--sl-text); background: none; border: 0; padding: 0 8px 0 2px; cursor: pointer; opacity: .7; }
+.sv-docs { flex: 0 0 auto; padding: 4px 16px 0; border-bottom: 1px solid var(--sl-border); }
 .sv-sheets { padding-top: 4px; padding-bottom: 4px; }
 .sv-sheettab { font: inherit; font-size: 13px; color: var(--sl-text); background: none; border: 1px solid transparent; border-radius: 6px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
 .sv-sheettab.on { background: var(--sl-accent); color: var(--sl-on-accent); border-color: var(--sl-accent); font-weight: 600; }

@@ -1,6 +1,6 @@
 /* Slop Tables: copy, cut and paste of cells through the browser's clipboard events. A whole column or the whole sheet
  * copies its used part; a cut moves formulas as they are, and formulas that pointed at the cut cells follow them.
- * Covers: tables/js/ui/actions.js, tables/js/engine/printer.js */
+ * Covers: tables/js/ui/actions.js, tables/js/engine/printer.js, tables/js/ui/buffer.js, tables/js/ui/history.js, tables/js/ui/history-scope.js */
 (function () {
   'use strict';
   const { describe, it, expect } = SlopTest;
@@ -64,6 +64,19 @@
       T().select('A1');
       paste('A3', clip('copy'));
       expect(formula('A3')).toBe('B3*2');
+    });
+    it('a CSV table in the shared buffer pastes as cells, and undo takes the whole paste back in one step', () => {
+      const SB = TB.win.SlopBuffer, get = SB && SB.get;
+      if (!SB) return;
+      T().S.clip = null;
+      SB.get = () => ({ t: Date.now() + 60000, formats: { 'text/csv': 'name,qty\npear,3' } });
+      try { paste('H1', 'ignored'); } finally { SB.get = get; }
+      expect([T().value('H1'), T().value('I1'), T().value('H2'), T().value('I2')]).toEqual(['name', 'qty', 'pear', 3]);
+      expect(T().S.hist.undo[T().S.hist.undo.length - 1].full).toBe(false);   // a scoped step, not a copy of the workbook
+      T().undo();
+      expect([T().value('H1'), T().value('I2')]).toEqual([null, null]);
+      T().redo();
+      expect(T().value('I2')).toBe(3);
     });
   });
 })();

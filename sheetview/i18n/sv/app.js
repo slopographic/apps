@@ -14,6 +14,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'sheetview.app.commands_label': 'Kommandon (sök bland alla kommandon)',
   'sheetview.app.menu': 'Meny',
   'sheetview.app.open_files': 'Öppna filer',
+  'sheetview.tabs.blank': 'Ny flik',
   'sheetview.app.sheets': 'Blad',
   'sheetview.app.sheet': 'Blad',
   'sheetview.app.empty_title': 'Öppna ett kalkylblad för att bläddra i det.',

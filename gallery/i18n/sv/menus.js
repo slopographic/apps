@@ -10,6 +10,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'gallery.menu.disliked': 'Ogillad',
   'gallery.menu.clear_like': 'Rensa gilla eller ogilla',
   'gallery.menu.add_tag': 'Lägg till tagg…',
+  'gallery.menu.remove_tag': 'Ta bort tagg',
   'gallery.menu.add_to_album': 'Lägg till i album',
   'gallery.menu.new_album': 'Nytt album…',
   'gallery.menu.remove_from_album': 'Ta bort från det här albumet',

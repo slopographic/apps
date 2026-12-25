@@ -3,7 +3,7 @@
  * way Paste of text is. Paste takes the buffer when it is newer than this document's last copy, and a drop on the grid
  * does the same. Items with no CSV are left to the ordinary paste. */
 import { S, redraw } from './state.js';
-import { transact } from './history.js';
+import { transact, rectScope } from './history.js';
 import { parseCsv } from '../io/csv.js';
 
 const SB = () => window.SlopBuffer;
@@ -12,7 +12,7 @@ let lastCopyT = 0;
 /** Writes CSV rows as a region from the active cell, and selects it. */
 export function pasteCsv(csv) {
   const rows = parseCsv(csv, ','), sh = S.wb.sheets[S.si], { r, c } = S.sel;
-  transact(() => S.wb.batch(() => rows.forEach((row, i) => row.forEach((v, j) => S.wb.input(sh, r + i, c + j, v)))));
+  transact(() => S.wb.batch(() => rows.forEach((row, i) => row.forEach((v, j) => S.wb.input(sh, r + i, c + j, v)))), rectScope({ r1: r, c1: c, r2: r + rows.length - 1, c2: c + Math.max(0, ...rows.map((x) => x.length)) - 1 }));
   S.sel = { r, c, er: r + rows.length - 1, ec: c + Math.max(0, ...rows.map((x) => x.length)) - 1 };
   redraw();
 }
