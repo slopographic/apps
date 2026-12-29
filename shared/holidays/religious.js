@@ -31,7 +31,7 @@
     const e = A.easter(y), at = (n, en, sv) => row(D.add(e, n), en, sv);
     const xmas = md(y, 12, 25), advent4 = D.add(xmas, -(D.weekday(xmas) || 7));
     return [row(md(y, 1, 6), 'Epiphany', 'Trettondedag jul'), at(-46, 'Ash Wednesday', 'Askonsdagen'), at(-7, 'Palm Sunday', 'Palmsöndagen'),
-      at(-3, 'Maundy Thursday', 'Skärtorsdagen'), at(-2, 'Good Friday', 'Långfredagen'), at(0, 'Easter Sunday', 'Påskdagen'),
+      at(-3, 'Maundy Thursday', 'Skärtorsdagen'), at(-2, 'Good Friday', 'Långfredagen'), at(-1, 'Holy Saturday', 'Påskafton'), at(0, 'Easter Sunday', 'Påskdagen'),
       at(1, 'Easter Monday', 'Annandag påsk'), at(39, 'Ascension Day', 'Kristi himmelsfärdsdag'), at(49, 'Pentecost', 'Pingstdagen'),
       at(56, 'Trinity Sunday', 'Heliga trefaldighets dag'), row(md(y, 10, 31), 'Reformation Day', 'Reformationsdagen'),
       row(md(y, 11, 1), "All Saints' Day", 'Allhelgonadagen'),

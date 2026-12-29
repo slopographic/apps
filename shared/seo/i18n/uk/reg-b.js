@@ -265,7 +265,7 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.reg.translate.features.3': 'Два поля або рядок за рядком; копіювання, завантаження або обидві мови в одному файлі',
   'seo.reg.calendar-maker.title': 'Конструктор календарів для друку',
   'seo.reg.calendar-maker.tagline': 'Створіть календар зі своїми фото та святами й роздрукуйте його. Нічого не завантажується.',
-  'seo.reg.calendar-maker.features.0': 'Сторінки місяця, року, тижня та настінний планер від A6 до A1',
+  'seo.reg.calendar-maker.features.0': 'Місяць, сімейний список, рік, тиждень, планер і дні народження, A6–A1',
   'seo.reg.calendar-maker.features.1': 'Свята 250 країн і територій та їхніх регіонів, релігійні календарі',
   'seo.reg.calendar-maker.features.2': 'Мальовані квіти, гори тощо або фото на кожен місяць',
   'seo.reg.calendar-maker.features.3': 'Векторний PDF із вильотами та мітками різу, PNG, друк і .ics',

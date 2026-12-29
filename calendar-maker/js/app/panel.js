@@ -34,6 +34,42 @@
     return [app.looks.build(), field(t('calendar-maker.art.label'), art), place];
   }
 
+  /** What the list, planner and birthday layouts add: columns, halves, months to a page. */
+  function options(host) {
+    const { el, field, check, number, select, bound } = app.fields;
+    const word = (k) => t('calendar-maker.cols.' + k);
+    const SETS = { family: ['', '', '', '', ''], notes: [''], daytimes: ['morning', 'afternoon', 'evening'], meals: ['breakfast', 'lunch', 'dinner'], work: ['work', 'home'], habits: ['', '', '', '', '', ''] };
+    const names = (id) => SETS[id].map((k) => (k ? word(k) : ''));
+    const match = () => Object.keys(SETS).find((id) => app.design.boxes === (id === 'habits') && JSON.stringify(app.design.columns) === JSON.stringify(names(id))) || '';
+    const preset = select([...Object.keys(SETS).map((id) => [id, t('calendar-maker.list.' + id)]), ['', t('calendar-maker.list.own')]], match,
+      (id) => { if (id) app.set({ columns: names(id), boxes: id === 'habits' }); });
+    const count = number(() => app.design.columns.length, (n) => app.set({ columns: Array.from({ length: Math.min(8, Math.max(1, n)) }, (_, i) => app.design.columns[i] || '') }), 1, 8);
+    const inputs = el('div', { class: 'cm-cols' });
+    bound(() => {
+      while (inputs.children.length > app.design.columns.length) inputs.lastChild.remove();
+      app.design.columns.forEach((value, i) => {
+        let input = inputs.children[i];
+        if (!input) {
+          input = el('input', { class: 'sui-input', type: 'text', maxlength: 24, placeholder: t('calendar-maker.list.name', { n: i + 1 }), 'aria-label': t('calendar-maker.list.name', { n: i + 1 }),
+            onchange: () => app.set({ columns: app.design.columns.map((c, k) => (k === i ? input.value : c)) }) });
+          inputs.append(input);
+        }
+        if (document.activeElement !== input) input.value = value;
+      });
+    });
+    const list = el('div', { class: 'cm-group' }, field(t('calendar-maker.list.preset'), preset), field(t('calendar-maker.list.count'), count), inputs,
+      check('boxes', t('calendar-maker.list.boxes')), check('halves', t('calendar-maker.list.halves')), el('p', { class: 'sf-note' }, t('calendar-maker.list.hint')));
+    const per = (values) => select(values.map((v) => [v, v ? String(v) : t('calendar-maker.list.per_auto')]), () => app.design.perPage, (v) => app.set({ perPage: Number(v) }));
+    const planner = field(t('calendar-maker.list.per_page'), per([0, 1, 2, 3, 4, 6, 12])), birthday = field(t('calendar-maker.list.per_page'), per([0, 1, 2, 3]));
+    bound(() => {
+      const layout = app.design.layout;
+      list.hidden = layout !== 'list'; planner.hidden = layout !== 'planner'; birthday.hidden = layout !== 'birthday';
+      const section = host.querySelector('.cm-sec-options');
+      if (section) section.hidden = !['list', 'planner', 'birthday'].includes(layout);
+    });
+    return [list, planner, birthday];
+  }
+
   function calendar() {
     const { field, text } = app.fields;
     const weeks = [['auto', t('calendar-maker.cal.week_auto')], ...[1, 2, 3, 4, 5, 6, 0].map((d) => [d, dayName(d)])];
@@ -130,9 +166,10 @@
     const host = $('cm-panel');
     host.replaceChildren();
     panel = g.SlopFrame.panel(host, { title: t('calendar-maker.app.settings') });
-    const section = (key, settings) => ({ key, title: t('calendar-maker.sec.' + key), settings });
-    panel.render([section('style', style()), section('calendar', calendar()), section('holidays', holidays()), section('look', look()),
+    const section = (key, settings, cls) => ({ key, cls, title: t('calendar-maker.sec.' + key), settings });
+    panel.render([section('style', style()), section('options', options(host), 'cm-sec-options'), section('calendar', calendar()), section('holidays', holidays()), section('look', look()),
       section('paper', paper()), section('pictures', pictures()), section('dates', app.dates.build()), section('watermark', app.watermarkUI.build())]);
+    app.fields.sync();   // the options section hides itself now that it is on the page
     footer();
   }
 

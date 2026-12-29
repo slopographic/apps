@@ -9,15 +9,15 @@
   root.CalDesign = api;
 })(typeof window !== 'undefined' ? window : globalThis, function () {
   'use strict';
-  const LAYOUTS = ['month', 'year', 'planner', 'linear', 'week'];
+  const LAYOUTS = ['month', 'list', 'year', 'planner', 'linear', 'week', 'birthday'];
   const THEMES = ['blush', 'clean', 'nordic', 'sage', 'lavender', 'warm', 'forest', 'rose', 'night', 'mono'];
   const ARTS = ['', 'flowers', 'blossom', 'botanical', 'meadow', 'mountains', 'sea', 'bauhaus', 'night'];
   const TITLE_FONTS = ['', 'script', 'hand', 'elegant', 'editorial'];
   const FONTS = ['sans', 'modern', 'display', 'humanist', 'serif', 'mono'];
   const SECONDS = ['', 'hebrew', 'islamic', 'chinese', 'persian', 'indian', 'buddhist', 'japanese'];
-  const PAPERS = ['A4', 'A3', 'A2', 'A1', 'A5', 'A6', 'letter', 'legal', 'tabloid', '4x6', '5x7', '8x10', 'sq210', 'sq12', 'card', 'bookmark', 'custom'];
+  const PAPERS = ['A4', 'A3', 'A2', 'A1', 'A5', 'A6', 'letter', 'legal', 'tabloid', '4x6', '5x7', '8x10', 'sq210', 'sq12', 'slim', 'family', 'card', 'bookmark', 'custom'];
   const SETS = ['christian', 'catholic', 'orthodox', 'jewish', 'islamic', 'hindu', 'buddhist', 'sikh', 'chinese', 'persian'];
-  const EXTRAS = ['family', 'world', 'moon', 'seasons'];
+  const EXTRAS = ['family', 'world', 'moon', 'seasons', 'clocks'];
   const MAX_EVENTS = 1000, MAX_COUNTRIES = 8;
 
   function defaults(today) {
@@ -27,7 +27,8 @@
       bleed: 0, marks: false, binding: false, hole: false, lang: '', names: 'auto', weekStart: 'auto', weekNums: 'off', countries: [],
       observances: false, sets: [], extras: [], second: '', theme: 'blush', font: 'humanist', accent: '', text: 'm', grey: false,
       art: 'flowers', artPlace: 'banner', titleFont: 'script', header: 'centered',
-      title: '', mini: true, adjacent: true, notes: false, legend: true, redWeekend: true, photo: 'none', events: [] };
+      title: '', mini: true, adjacent: true, notes: false, legend: true, redWeekend: true, photo: 'none', events: [],
+      columns: ['', '', '', '', ''], boxes: false, halves: false, perPage: 0 };
   }
 
   const one = (v, list, d) => (list.includes(v) ? v : d);
@@ -42,6 +43,8 @@
     if (!e || !realDate(e.date) || !String(e.text || '').trim()) return null;
     return { date: e.date, text: String(e.text).trim().slice(0, 120), yearly: !!e.yearly, color: /^#[0-9a-f]{6}$/i.test(e.color || '') ? e.color : '' };
   }
+  /** The list calendar's columns: 1 to 8 names, each may be empty (to write on). */
+  const columns = (v, d) => (Array.isArray(v) && v.length ? v.slice(0, 8).map((x) => text(x, 24).trim()) : d);
   function country(c) {
     const cc = String((c && c.cc) || '').toUpperCase();
     if (!/^[A-Z]{2}$/.test(cc)) return null;
@@ -72,12 +75,15 @@
       grey: bool(s.grey, false), title: text(s.title, 80), mini: bool(s.mini, true), adjacent: bool(s.adjacent, true), notes: bool(s.notes, false),
       legend: bool(s.legend, true), redWeekend: bool(s.redWeekend, true), photo: one(s.photo, ['none', 'top', 'left'], 'none'),
       events: (Array.isArray(s.events) ? s.events : []).map(event).filter(Boolean).slice(0, MAX_EVENTS),
+      columns: columns(s.columns, d.columns), boxes: bool(s.boxes, false), halves: bool(s.halves, false),
+      perPage: one(Number(s.perPage), [0, 1, 2, 3, 4, 6, 12], 0),   // 0: what suits the layout
     };
   }
 
   function orientation(design) {
     if (design.orient !== 'auto') return design.orient;
-    if (design.paper === 'sq210' || design.paper === 'sq12' || design.paper === 'card' || design.paper === 'bookmark') return 'portrait';
+    if (['sq210', 'sq12', 'card', 'bookmark', 'slim', 'family'].includes(design.paper) || design.layout === 'list' || design.layout === 'birthday') return 'portrait';
+    if (design.layout === 'planner' && design.perPage && design.perPage <= 3) return 'portrait';
     if (design.layout === 'month') return design.photo === 'left' ? 'landscape' : design.photo === 'top' || design.art ? 'portrait' : 'landscape';
     return design.layout === 'planner' || design.layout === 'linear' ? 'landscape' : 'portrait';
   }

@@ -36,7 +36,7 @@
     function wrap(text, s, max, lines) {
       const source = String(text == null ? '' : text).trim();
       if (!source || lines < 1) return [];
-      const tokens = source.match(/[⺀-鿿가-힯豈-﫿]|[^\s⺀-鿿가-힯豈-﫿]+|\s+/g) || [];
+      const tokens = source.match(/[\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff]|[^\s\u2e80-\u9fff\uac00-\ud7af\uf900-\ufaff]+|\s+/g) || [];
       const out = [];
       let line = '';
       for (let i = 0; i < tokens.length; i++) {

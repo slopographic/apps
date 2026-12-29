@@ -1,6 +1,7 @@
 // Days that are not public holidays but that people put on a wall calendar: Mother's and Father's Day (the date differs by
-// country) and well-known international days. Pure; also module.exports. window.SlopDays:
+// country), well-known international days and the days the clocks change. Pure; also module.exports. window.SlopDays:
 //   family(region, fromKey, toKey) -> [{ date, en, sv }]        world(fromKey, toKey) -> [{ date, en, sv }]
+//   clocks(region, fromKey, toKey) -> [{ date, en, sv }]        from the time zone data Intl carries; [] without summer time
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
   const api = factory(need('SlopDates', '../calendar/grid.js'), need('SlopAstro', './astro.js'));
@@ -48,5 +49,30 @@
     [11, 20, "World Children's Day", 'Barnkonventionens dag'], [12, 10, 'Human Rights Day', 'Mänskliga rättigheternas dag']];
   const world = (from, to) => years(from, to).flatMap((y) => WORLD.map(([m, d, en, sv]) => ({ date: D.key(y, m, d), en, sv }))).filter(within(from, to));
 
-  return { family, world, nth };
+  // one time zone per country that has summer time (the European Union changes at the same moment everywhere)
+  const ZONES = {};
+  for (const [zone, list] of [['Europe/Paris', 'AD AL AT BA BE CH CZ DE DK ES FR HR HU IT LI LU MC ME MK MT NL NO PL RS SE SI SK SM VA GI FO'],
+    ['Europe/London', 'GB IE PT IM JE GG'], ['Europe/Helsinki', 'BG CY EE FI GR LT LV RO UA'], ['America/New_York', 'US'], ['America/Toronto', 'CA'], ['Australia/Sydney', 'AU'],
+    ['Pacific/Auckland', 'NZ'], ['America/Santiago', 'CL'], ['Asia/Jerusalem', 'IL'], ['Africa/Cairo', 'EG'], ['Asia/Beirut', 'LB'], ['Europe/Chisinau', 'MD'],
+    ['America/Havana', 'CU'], ['America/Nuuk', 'GL'], ['Atlantic/Bermuda', 'BM'], ['America/Nassau', 'BS']]) for (const cc of list.split(' ')) ZONES[cc] = zone;
+  function clocks(region, from, to) {
+    const zone = ZONES[region];
+    if (!zone) return [];
+    const f = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+    const offset = (date) => {
+      const at = Date.parse(date + 'T12:00:00Z'), p = {};
+      for (const x of f.formatToParts(at)) p[x.type] = +x.value;
+      return Math.round((Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute) - at) / 60000);
+    };
+    const out = [];
+    let before = offset(D.add(from, -1));
+    for (let k = from; k <= to; k = D.add(k, 1)) {
+      const now = offset(k);
+      if (now !== before) out.push(now > before ? { date: k, en: 'Clocks go forward', sv: 'Sommartid börjar' } : { date: k, en: 'Clocks go back', sv: 'Sommartid slutar' });
+      before = now;
+    }
+    return out;
+  }
+
+  return { family, world, clocks, nth };
 });

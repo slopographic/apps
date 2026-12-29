@@ -51,7 +51,8 @@
   }
 
   const has = (face, cp) => !!face && face.kit.hasGlyphForCodePoint(cp);
-  const neutral = (ch) => /[\s0-9!-/:-@[-`{-~ -¿ -⁯]/.test(ch);
+  /** Spaces, digits and punctuation: set in the font of the letters around them. */
+  const neutral = (ch) => /[\s0-9!-/:-@[-`{-~\u00a0-\u00bf\u2000-\u206f]/.test(ch);
 
   /** Which face sets each character of one text, and the faces by key. */
   async function choose(op, store, missing) {
@@ -87,7 +88,9 @@
   async function drawText(PL, page, op, place, store, missing) {
     const { pick, byKey } = await choose(op, store, missing);
     const text = Array.from(op.s, (ch) => (pick.get(ch) === null ? '?' : ch)).join('');
-    const fontOf = (cp) => { const ch = String.fromCodePoint(cp); const k = pick.get(ch) || 'own0'; return neutral(ch) && k === 'own0' ? null : k; };
+    const others = [...byKey].filter(([k, f]) => f && k !== 'sans' && !k.startsWith('own') && [...pick.values()].includes(k)).map(([, f]) => f);
+    // punctuation joins its neighbours' font only when that font has it (the Arabic one has no brackets)
+    const fontOf = (cp) => { const ch = String.fromCodePoint(cp); const k = pick.get(ch) || 'own0'; return neutral(ch) && k === 'own0' && others.every((f) => has(f, cp)) ? null : k; };
     const runs = window.SlopBidi.segments(text, { fontOf });
     const size = op.size * PT, c = rgb01(op.fill);
     const set = runs.map((r) => {
@@ -200,5 +203,5 @@
     return { bytes: await doc.save(), missing: [...missing] };
   }
 
-  window.SlopPagePdf = { build };
+  window.SlopPagePdf = { build, neutral };
 })();

@@ -22,7 +22,7 @@ finds in its code (`node tools/i18n/i18n.mjs extract <app>` lists them). The rat
 | Shared savings (shared/savings/i18n/) | 18 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared seo (shared/seo/i18n/) | 11974 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 
-Shared code (shell/, shared/) still has 3559 hard-coded strings; most belong to one app family (office, biz, watermark, ...).
+Shared code (shell/, shared/) still has 3569 hard-coded strings; most belong to one app family (office, biz, watermark, ...).
 
 ## Apps, by strings to translate
 
@@ -53,12 +53,12 @@ Shared code (shell/, shared/) still has 3559 hard-coded strings; most belong to 
 | 23 | Slop Unzip | unzip | 315 | 213 | 102 | 0 of 29 |
 | 24 | Slop Inventory | inventory | 302 | 300 | 2 | 0 of 29 |
 | 25 | Slop Diagram | diagram | 288 | 245 | 43 | 0 of 29 |
-| 26 | Slop Ledger | ledger | 281 | 278 | 3 | 0 of 29 |
-| 27 | Slop Resize | resize | 275 | 202 | 73 | 0 of 29 |
-| 28 | Slop Invoices | invoices | 259 | 259 | 0 | 17 of 29 |
-| 29 | Slop Paint Classic | paint-classic | 257 | 228 | 29 | 0 of 29 |
-| 30 | Slop Projects | projects | 254 | 253 | 1 | 0 of 29 |
-| 31 | Slop Calendar Maker | calendar-maker | 252 | 180 | 72 | 0 of 29 |
+| 26 | Slop Calendar Maker | calendar-maker | 287 | 206 | 81 | 0 of 29 |
+| 27 | Slop Ledger | ledger | 281 | 278 | 3 | 0 of 29 |
+| 28 | Slop Resize | resize | 275 | 202 | 73 | 0 of 29 |
+| 29 | Slop Invoices | invoices | 259 | 259 | 0 | 17 of 29 |
+| 30 | Slop Paint Classic | paint-classic | 257 | 228 | 29 | 0 of 29 |
+| 31 | Slop Projects | projects | 254 | 253 | 1 | 0 of 29 |
 | 32 | Slop AI Tools | aitools | 247 | 162 | 85 | 0 of 29 |
 | 33 | Slop Recorder | recorder | 245 | 146 | 99 | 0 of 29 |
 | 34 | QR SLOP | qr | 244 | 203 | 41 | 0 of 29 |
@@ -109,7 +109,7 @@ Shared code (shell/, shared/) still has 3559 hard-coded strings; most belong to 
 | 79 | Typeface page | typeface | 34 | 27 | 7 | 0 of 29 |
 | 80 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 26158 strings in 80 apps.
+Total: 26193 strings in 80 apps.
 
 ## Apps with tables, per language
 
@@ -140,12 +140,12 @@ Total: 26158 strings in 80 apps.
 | unzip | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 0% | 67% | 67% | 67% | 67% | 67% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | inventory | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 0% | 99% | 99% | 99% | 99% | 99% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | diagram | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 0% | 85% | 85% | 85% | 85% | 85% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| calendar-maker | 71% | 0% | 0% | 0% | 0% | 0% | 0% | 71% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | ledger | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 0% | 98% | 98% | 98% | 98% | 98% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | resize | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 0% | 73% | 73% | 73% | 73% | 73% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | invoices | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | paint-classic | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 88% | 0% | 88% | 88% | 88% | 88% | 88% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | projects | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 0% | 99% | 99% | 99% | 99% | 99% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| calendar-maker | 71% | 0% | 0% | 0% | 0% | 0% | 0% | 71% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | aitools | 65% | 65% | 65% | 65% | 65% | 65% | 65% | 65% | 65% | 65% | 65% | 65% | 0% | 65% | 65% | 65% | 65% | 65% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | recorder | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 59% | 0% | 59% | 59% | 59% | 59% | 59% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | qr | 83% | 83% | 83% | 83% | 83% | 83% | 83% | 83% | 83% | 83% | 83% | 83% | 0% | 83% | 83% | 83% | 83% | 83% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |

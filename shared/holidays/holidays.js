@@ -76,6 +76,7 @@
     { id: 'world', en: 'International days', sv: 'Internationella dagar' },
     { id: 'moon', en: 'Moon phases', sv: 'Månens faser' },
     { id: 'seasons', en: 'Equinoxes and solstices', sv: 'Dagjämningar och solstånd' },
+    { id: 'clocks', en: 'Daylight saving time', sv: 'Sommartid' },
   ];
   const MOON = [['New moon', 'Nymåne'], ['First quarter', 'Första kvarteret'], ['Full moon', 'Fullmåne'], ['Last quarter', 'Sista kvarteret']];
   const SEASON = [['March equinox', 'Vårdagjämning'], ['June solstice', 'Sommarsolstånd'], ['September equinox', 'Höstdagjämning'], ['December solstice', 'Vintersolstånd']];
@@ -98,6 +99,7 @@
     const region = countries.length ? countries[0].cc : '';
     if (extras.includes('family')) for (const r of Days.family(region, from, to)) out.push(Object.assign({ kind: 'day', set: 'family' }, r));
     if (extras.includes('world')) for (const r of Days.world(from, to)) out.push(Object.assign({ kind: 'day', set: 'world' }, r));
+    if (extras.includes('clocks')) for (const r of Days.clocks(region, from, to)) out.push(Object.assign({ kind: 'season', set: 'clocks' }, r));
     const inside = (date) => date >= from && date <= to;
     const start = Date.parse(from + 'T00:00:00Z') - 2 * 86400000, end = Date.parse(to + 'T00:00:00Z') + 2 * 86400000;
     if (extras.includes('moon')) {

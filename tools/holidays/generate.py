@@ -31,6 +31,9 @@ CATS = {"public": "p", "de_facto": "f", "bank": "b", "optional": "o", "half_day"
         "albanian": "o", "armenian": "o", "bosnian": "o", "roma": "o", "sabian": "o", "serbian": "o", "turkish": "o",
         "vlach": "o", "yazidi": "o"}
 SKIP = {"government", "school", "armed_forces", "workday", "optional_women"}
+# Where the package's categories are not what a calendar means by a holiday (checked against official lists):
+PROMOTE = {"HK": {"optional": "p"}}   # Hong Kong's "general holidays" (the government's own list) are public + optional
+FEDERAL = {"CA": "government"}        # without a province, Canada shows its federal holidays (Thanksgiving, Victoria Day …)
 RANK = {"p": 0, "f": 1, "b": 2, "o": 3, "w": 4}
 
 
@@ -67,9 +70,10 @@ def entries(cc, subdiv, cls, unknown):
     own = cls.default_language if cls.default_language and not str(cls.default_language).startswith("en") else None
     out = {}
     for category in cls.supported_categories:
-        if category in SKIP:
+        federal = subdiv is None and FEDERAL.get(cc) == category
+        if category in SKIP and not federal:
             continue
-        letter = CATS.get(category)
+        letter = "p" if federal else PROMOTE.get(cc, {}).get(category) or CATS.get(category)
         if not letter:
             unknown.add(category)
             continue
@@ -98,6 +102,18 @@ def entries(cc, subdiv, cls, unknown):
     return out
 
 
+def everywhere(national, regions):
+    """A day every region keeps is the country's day, though the package lists it region by region (Australia's
+    substitute days for a weekend Christmas)."""
+    if not regions:
+        return
+    sets = [{day for (day, _, _), (letter, _) in rows.items() if letter == "p"} for rows in regions.values()]
+    common = set.intersection(*sets) - {day for (day, _, _), (letter, _) in national.items() if letter == "p"}
+    for key, value in next(iter(regions.values())).items():
+        if key[0] in common and value[0] == "p":
+            national[key] = value
+
+
 def pack(rows, names, index):
     """rows: {key: (letter, estimated)} -> {year: "MMDDp3 MMDDo4~"}; names are collected into the shared list."""
     years = {}
@@ -124,14 +140,15 @@ def main():
         try:
             cls = holidays.country_holidays(cc).__class__
             national = entries(cc, None, cls, unknown)
+            locals_ = {subdiv: entries(cc, subdiv, cls, unknown) for subdiv in cls.subdivisions or ()}
+            everywhere(national, locals_)
             names, index = [], {}
             out = {"d": pack(national, names, index)}
             aliases = {}
             for alias, code in (getattr(cls, "subdivisions_aliases", {}) or {}).items():
                 aliases.setdefault(code, alias)
             regions, labels = {}, {}
-            for subdiv in cls.subdivisions or ():
-                local = entries(cc, subdiv, cls, unknown)
+            for subdiv, local in locals_.items():
                 add = {k: v for k, v in local.items() if national.get(k) != v}
                 drop = {k: v for k, v in national.items() if k not in local}
                 labels[subdiv] = aliases.get(subdiv, subdiv)

@@ -264,7 +264,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.translate.features.3': 'مربعان أو سطرًا بسطر؛ نسخ وتنزيل، أو اللغتان في ملف واحد',
   'seo.reg.calendar-maker.title': 'صانع تقاويم للطباعة',
   'seo.reg.calendar-maker.tagline': 'صمّم تقويمًا بصورك وعطلك واطبعه. لا يُرفع أي شيء.',
-  'seo.reg.calendar-maker.features.0': 'صفحات للشهر والسنة والأسبوع ومخطط الحائط من A6 إلى A1',
+  'seo.reg.calendar-maker.features.0': 'شهر وقائمة عائلية وسنة وأسبوع ومخطط وأعياد ميلاد، من A6 إلى A1',
   'seo.reg.calendar-maker.features.1': 'عطل 250 دولة وإقليمًا ومناطقها، والتقاويم الدينية',
   'seo.reg.calendar-maker.features.2': 'زهور وجبال وغيرها مرسومة، أو صورة لكل شهر',
   'seo.reg.calendar-maker.features.3': 'ملف PDF متجهي مع هامش قص وعلامات قطع، وPNG وطباعة و.ics',

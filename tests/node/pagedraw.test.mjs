@@ -1,10 +1,12 @@
 // Covers: shared/pagedraw/page.js, shared/pagedraw/paper.js, shared/pagedraw/art/art.js, shared/pagedraw/art/shapes.js,
-// shared/pagedraw/art/flora.js, shared/pagedraw/art/garden.js, shared/pagedraw/art/scenery.js
+// shared/pagedraw/art/flora.js, shared/pagedraw/art/garden.js, shared/pagedraw/art/scenery.js, shared/pagedraw/pdf.js
 // The page model (shapes in millimetres), paper sizes, and every drawn artwork in every month.
 // Run with: node --test tests/node/pagedraw.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 
 const require = createRequire(import.meta.url);
 const Page = require('../../shared/pagedraw/page.js');
@@ -44,6 +46,14 @@ test('grey turns every colour, and leaves geometry alone', () => {
   assert.equal(grey[0].stroke, '#969696');
   assert.equal(grey[1].grey, true);
   assert.deepEqual([grey[0].x, grey[0].y, grey[0].w, grey[0].h], [1, 2, 3, 4]);
+});
+
+test('only spaces, digits and punctuation take the font of their neighbours in a PDF', () => {
+  const window = {};
+  vm.runInNewContext(readFileSync(new URL('../../shared/pagedraw/pdf.js', import.meta.url), 'utf8'), { window, document: { currentScript: null }, location: { href: 'http://x/shared/pagedraw/pdf.js' }, URL });
+  const { neutral } = window.SlopPagePdf;
+  for (const c of [' ', '5', '.', '·', '-', '–', '…', '’', '(']) assert.equal(neutral(c), true, c);
+  for (const c of ['a', 'Z', 'é', 'Ω', 'Ж', 'ש', 'ش', '٥', 'あ', '成']) assert.equal(neutral(c), false, c);
 });
 
 test('the same seed draws the same picture', () => {

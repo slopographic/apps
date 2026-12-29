@@ -121,6 +121,48 @@ describe('Slop Calendar Maker', () => {
     expect(why).toMatch(/No holiday data for country code XX/);
   }, { timeout: 60000 });
 
+  it('the list calendar: a column set, names of one\'s own, a date in its person\'s column; birthdays without a year', async () => {
+    await open(1280, { query: '?country=SE&year=2027&layout=list' });
+    await settled();
+    expect(qa('.cm-card').length).toBe(12);
+    expect(q('.cm-sec-options').hidden).toBe(false);
+    const preset = q('.cm-sec-options select');
+    preset.value = 'meals'; preset.dispatchEvent(new (W().Event)('change'));
+    expect(app().design.columns.join()).toBe('Breakfast,Lunch,Dinner');
+    await waitFor(() => pageTexts().includes('Breakfast'), { timeout: 20000 });
+    app().set({ columns: ['Anna', 'Ben'], events: [{ date: '2027-01-12', text: 'Ben: dentist', yearly: true }] });
+    await waitFor(() => pageTexts().includes('dentist') && pageTexts().includes('Ben'), { timeout: 20000 });
+    q('#cm-layouts [data-layout="birthday"]').click();
+    await waitFor(() => pageTexts().includes('Ben: dentist'), { timeout: 20000 });
+    q('#cm-layouts [data-layout="month"]').click();
+    await waitFor(() => q('.cm-sec-options').hidden, { timeout: 10000 });
+  }, { timeout: 90000 });
+
+  it('the Add pictures, Import .ics and Open design buttons hand their files in; From Slop Calendar reads its events', async () => {
+    const give = (files) => { W().SlopIntake.pickFiles = async () => files; };
+    const button = (text) => qa('button').find((b) => b.textContent === text);
+    const c = D().createElement('canvas');
+    c.width = 60; c.height = 40; c.getContext('2d').fillRect(0, 0, 30, 40);
+    give([new (W().File)([await new Promise((res) => c.toBlob(res, 'image/png'))], 'p.png', { type: 'image/png' })]);
+    button('Add pictures…').click();
+    await waitFor(() => app().photos.filter(Boolean).length >= 1, { timeout: 20000 });
+    give([new (W().File)([['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'UID:2', 'SUMMARY:Picker date', 'DTSTART;VALUE=DATE:20270520', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')], 'p.ics', { type: 'text/calendar' })]);
+    button('Import .ics…').click();
+    await waitFor(() => app().design.events.some((e) => e.text === 'Picker date'), { timeout: 20000 });
+    give([new (W().File)([JSON.stringify({ app: 'calendar-maker', v: 1, design: { title: 'Picked', year: 2029 } })], 'p.calendar.json', { type: 'application/json' })]);
+    q('#cm-bar [data-id="open"]').click();
+    await waitFor(() => app().design.title === 'Picked', { timeout: 20000 });
+    W().SlopIntake.pickFiles = null;
+    // an event kept by Slop Calendar, put into its store the way that app does
+    for (const f of ['money', 'barcode', 'schema-checks', 'schema-defs', 'schema', 'currency', 'store', 'numbering', 'fx', 'ledger', 'stock', 'billing']) {
+      await new Promise((res) => { const s = D().createElement('script'); s.src = '../shared/data/' + f + '.js'; s.onload = res; D().head.append(s); });
+    }
+    const kept = await W().SlopData.store.put('events', { title: 'Kept in the calendar', allDay: true, startDay: '2029-09-09', endDay: '2029-09-09', tz: 'Europe/Stockholm', freq: 'none', kind: 'event' });
+    expect(kept.ok).toBe(true);
+    button('From Slop Calendar').click();
+    await waitFor(() => app().design.events.some((e) => e.text === 'Kept in the calendar'), { timeout: 20000 });
+  }, { timeout: 90000 });
+
   it('390 px: no sideways scroll, Download PDF shows under the closed sheet', async () => {
     await open(390, { keep: true });
     const d = D().documentElement;

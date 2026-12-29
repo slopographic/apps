@@ -1,6 +1,8 @@
 // Other calendars through Intl (nothing downloaded): Hebrew, Islamic (Umm al-Qura), Chinese lunar, Persian, Indian
 // national, Thai Buddhist and Japanese. An Islamic month starts when the new moon is seen, so dates of that calendar can
-// differ by a day from place to place; a Hebrew day begins at sunset the evening before. Chinese months are counted from
+// differ by a day from place to place; a Hebrew day begins at sunset the evening before. The Umm al-Qura months come from
+// the official table below, not from the built-in calendar: that one is a day late in about a quarter of the months from
+// August 2029 on. Chinese months are counted from
 // the new moon in China (astro.js): the built-in calendar is a day late when it falls just before midnight, as for the
 // Lunar New Year of 2027. Pure; also module.exports.
 // window.SlopCalendars:
@@ -46,11 +48,33 @@
     return { d: D.diff(start, key) + 1, m: parseInt(month, 10) || 0, month, leap: /bis|L/i.test(month) };
   }
 
+  // Umm al-Qura, 1400 to 1500 AH (20 November 1979 to 2077): a year in three hex digits, a bit a month, set for 30 days.
+  // From the MIT-licensed tables of the "hijridate" package.
+  const UAQ_FIRST = '1979-11-20';
+  const UAQ = 'd4b52aa574ae97656cb55aaaa554ad95d2da5d9db2ba4b4aa552b5575b6abd2bc4b89a9552d5adb6a6d4dc9d92aa69562ae56d36ab55aaa94d49d95d2ba5b55aad55a9a92e26e55dada6d46a554ba9754eaae5acba9d92b2564bcab55ab556d2ea5e4aa9552daad36c7596d269552da5b4ba9ba3b4b69b52aa64b696d2ec6d9eb2d54d2aa564ae96dd6ab54b29a9352ba57536ab56aae93';
+  let starts = null;   // days after UAQ_FIRST on which each month begins, and one past the last
+  function ummAlQura(key) {
+    if (!starts) {
+      starts = [0];
+      for (let i = 0; i < UAQ.length; i += 3) {
+        const year = parseInt(UAQ.slice(i, i + 3), 16);
+        for (let m = 0; m < 12; m++) starts.push(starts[starts.length - 1] + ((year >> m) & 1 ? 30 : 29));
+      }
+    }
+    const day = D.diff(UAQ_FIRST, key);
+    if (day < 0 || day >= starts[starts.length - 1]) return null;   // outside the table: the built-in calendar
+    let lo = 0, hi = starts.length - 1;
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (starts[mid] <= day) lo = mid; else hi = mid; }
+    const m = (lo % 12) + 1;
+    return { d: day - starts[lo] + 1, m, month: String(m), leap: false };
+  }
+
   function parts(cal, key) {
     const id = cal + key;
     let out = seen.get(id);
     if (out) return out;
     if (cal === 'chinese') { out = chinese(key); seen.set(id, out); return out; }
+    if (cal === 'islamic' && (out = ummAlQura(key))) { seen.set(id, out); return out; }
     const date = noon(key);
     const numbered = format('en', cal, { month: 'numeric', day: 'numeric' }).formatToParts(date);
     const month = (numbered.find((p) => p.type === 'month') || {}).value || '';
@@ -76,7 +100,7 @@
     const p = parts(cal, key);
     if (p.d !== 1) return String(p.d);
     if (cal === 'chinese' && !/^(zh|ja|ko)/.test(lang)) return p.m + (p.leap ? '+' : '') + '/1';   // month/day: "M01" reads as nothing
-    const named = cal === 'chinese' ? noon(lunarMonth(key).mid) : date;
+    const named = cal === 'chinese' ? noon(lunarMonth(key).mid) : cal === 'islamic' ? noon(D.add(key, 14)) : date;   // mid-month: named right
     return p.d + ' ' + value(format(lang, cal, { month: 'short', day: 'numeric' }), named, 'month');
   }
 

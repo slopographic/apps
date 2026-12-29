@@ -93,7 +93,7 @@
     return { page, label: L.title(ctx, months), month: index };
   }
 
-  const columns = (ctx) => chunks(ctx.months, 12).map((months, i) => columnPage(ctx, months, i));
+  const columns = (ctx) => chunks(ctx.months, ctx.design.perPage || 12).map((months, i) => columnPage(ctx, months, i));
   const linear = (ctx) => chunks(ctx.months, 12).map((months, i) => linearPage(ctx, months, i));
   return { columns, linear };
 });

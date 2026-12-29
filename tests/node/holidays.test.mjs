@@ -96,6 +96,17 @@ test('a country whose holidays are worked this year still has them, not as days 
   assert.ok(rows.some((r) => r.date === '2027-08-24' && r.en === 'Independence Day'));
 });
 
+test('2027 as the governments of France and Hong Kong list it (calendrier.api.gouv.fr, 1823.gov.hk)', async () => {
+  assert.equal(dates(await publicDays('FR', '', 2027)).join(' '), '01-01 03-29 05-01 05-06 05-08 05-17 07-14 08-15 11-01 11-11 12-25');
+  assert.equal(dates(await publicDays('HK', '', 2027)).join(' '), '01-01 02-06 02-08 02-09 03-26 03-27 03-29 04-05 05-01 05-13 06-09 07-01 09-16 10-01 10-08 12-25 12-27');
+});
+
+test('a country with no region chosen still has its federal or everywhere-kept days', async () => {
+  const canada = dates(await publicDays('CA', '', 2027)), australia = dates(await publicDays('AU', '', 2027));
+  for (const d of ['05-24', '09-30', '10-11']) assert.ok(canada.includes(d), d);       // Victoria Day, Truth and Reconciliation, Thanksgiving
+  for (const d of ['12-27', '12-28']) assert.ok(australia.includes(d), d);             // every state's substitute days
+});
+
 test('a region adds its own days and drops the ones it does not keep', async () => {
   const national = dates(await publicDays('DE', '', 2027)), bavaria = dates(await publicDays('DE', 'BY', 2027));
   assert.equal(national.length, 9);

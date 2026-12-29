@@ -41,7 +41,7 @@
 
   const DESIGN = [
     { name: 'year', type: 'integer', min: 1900, max: 2100, description: 'the first year of the calendar' },
-    { name: 'layout', type: 'enum', values: D.LAYOUTS, description: 'month (one a page), year (on one page), planner (months in columns), linear (months in rows), week (a page a week)' },
+    { name: 'layout', type: 'enum', values: D.LAYOUTS, description: 'month (a grid a page), list (a line a day with columns: a family calendar), year (on one page), planner (months in columns), linear (months in rows), week (a page a week), birthday (perpetual, no year)' },
     { name: 'style', type: 'enum', values: LOOKS, description: 'a ready-made look with its artwork, colours and fonts' },
     { name: 'paper', type: 'enum', values: D.PAPERS, description: 'paper size' },
     { name: 'countries', type: 'string', maxLength: 200, description: 'whose public holidays, ISO codes with optional region, e.g. "SE" or "US-CA, GB-SCT"' },
@@ -49,6 +49,7 @@
     { name: 'months', type: 'integer', min: 1, max: 24, description: 'how many months' },
     { name: 'language', type: 'string', maxLength: 35, description: 'language of the calendar as a BCP 47 tag, e.g. sv-SE' },
     { name: 'title', type: 'string', maxLength: 80, description: 'a title printed on the pages' },
+    { name: 'columns', type: 'string', maxLength: 220, description: 'for the list layout: column names separated by commas, e.g. "Anna, Ben, Cleo" or "Breakfast, Lunch, Dinner" (up to 8)' },
   ];
 
   C.register([
@@ -60,6 +61,7 @@
       if (v.start_month) patch.start = v.start_month;
       if (v.months) patch.count = v.months;
       if (v.language) patch.lang = v.language;
+      if (v.columns !== undefined) patch.columns = String(v.columns).split(',').map((x) => x.trim());
       app.set(patch);
       return 'Ready: ' + summary() + ' export_calendar makes the file.';
     }, { description: 'Set up a calendar to print: year, layout, style, paper and whose holidays. Settings not given stay as they are.' }),

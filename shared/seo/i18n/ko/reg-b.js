@@ -264,7 +264,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.translate.features.3': '두 칸 또는 줄별 보기. 복사, 내려받기, 또는 한 파일에 두 언어',
   'seo.reg.calendar-maker.title': '인쇄용 달력 만들기',
   'seo.reg.calendar-maker.tagline': '사진과 공휴일을 넣어 달력을 디자인하고 인쇄하세요. 업로드되지 않습니다.',
-  'seo.reg.calendar-maker.features.0': 'A6부터 A1까지의 월간·연간·주간·벽걸이 플래너',
+  'seo.reg.calendar-maker.features.0': '월, 가족 목록, 연, 주, 플래너, 생일 달력, A6~A1',
   'seo.reg.calendar-maker.features.1': '250개 국가와 지역(하위 지역 포함)의 공휴일과 종교 달력',
   'seo.reg.calendar-maker.features.2': '꽃, 산 등의 그림 또는 매달 사진 한 장',
   'seo.reg.calendar-maker.features.3': '도련과 재단선이 있는 벡터 PDF, PNG, 인쇄, .ics',
