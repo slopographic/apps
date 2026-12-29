@@ -19,7 +19,10 @@
   function load() {
     if (!loading) {
       const have = (p) => document.querySelector(`script[src$="shared/${p}.js"]`);
-      loading = FILES.reduce((chain, p) => chain.then(() => (have(p) ? null : tag('script', { src: `../shared/${p}.js` }))), tag('link', { rel: 'stylesheet', href: '../shared/watermark/panel.css' }));
+      loading = FILES.reduce((chain, p) => chain.then(() => (have(p) ? null : tag('script', { src: `../shared/${p}.js` }))), tag('link', { rel: 'stylesheet', href: '../shared/watermark/panel.css' }))
+        .then(() => {   // a spec kept from before or read from a file is made whole and in range
+          if (app.watermark.spec) app.watermark.spec = g.SlopWatermarkSpec.normalize(app.watermark.spec);
+        });
       loading.catch(() => { loading = null; });
     }
     return loading;

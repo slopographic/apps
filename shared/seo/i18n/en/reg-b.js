@@ -62,7 +62,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.calendar-maker.title': 'Printable calendar maker',
   'seo.reg.calendar-maker.tagline': 'Design a calendar with your pictures and holidays, and print it. Nothing uploaded.',
   'seo.reg.calendar-maker.features.0': 'Month, year, week and wall planner pages from A6 to A1',
-  'seo.reg.calendar-maker.features.1': 'Public holidays for 250 countries and their regions, and faith calendars',
+  'seo.reg.calendar-maker.features.1': 'Holidays for 250 countries and territories and their regions, and faith calendars',
   'seo.reg.calendar-maker.features.2': 'Drawn flowers, mountains and more, or a photo for each month',
   'seo.reg.calendar-maker.features.3': 'Vector PDF with bleed and crop marks, PNG, print and .ics',
   'seo.reg.calendar-maker.features.4': 'Your own dates, and a watermark you can switch on',

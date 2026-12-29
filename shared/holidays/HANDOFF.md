@@ -18,5 +18,5 @@ edited by hand. Checked when written against GOV.UK (England and Wales, Scotland
 present; the table also lists the weekend day itself beside its substitute) and Japan's Cabinet Office list (2026 and 2027
 exact). Other countries are as the package has them and were not checked one by one.
 
-Category letters: p public, f a day off in practice, b bank or half day, o observance. `b` and `o` show only with
-observances on.
+Category letters: p public, f a day off in practice, b bank or half day, o observance, w a holiday that is worked that year
+(no days off then: Ukraine under martial law). `b` and `o` show only with observances on; `w` shows, not as a day off.

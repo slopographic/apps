@@ -36,13 +36,30 @@
     return true;
   };
 
-  /** A picture is decoded once; one that cannot be is refused (false). */
-  async function prepare(blob) {
+  const isHeic = (blob) => /image\/hei[cf]/.test(blob.type || '') || /\.(heic|heif)$/i.test(blob.name || '');
+  /** An iPhone photo this browser cannot read, through the site's HEIC decoder (asks before its first download). */
+  async function fromHeic(blob) {
+    if (!g.SlopHeicEngine) {
+      await new Promise((res, rej) => { const s = document.createElement('script'); s.src = '../shared/heic/engine.js'; s.onload = res; s.onerror = () => rej(new Error('Could not load the HEIC decoder')); document.head.append(s); });
+    }
+    const r = await g.SlopHeicEngine.decode(new Uint8Array(await blob.arrayBuffer()), { ask: true });
+    const c = document.createElement('canvas');
+    c.width = r.width; c.height = r.height;
+    c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(r.data), r.width, r.height), 0, 0);
+    return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.92));
+  }
+  /** A picture is decoded once; one that cannot be is refused (null). */
+  async function read(blob) {
     const url = URL.createObjectURL(blob);
     const image = new Image();
     image.src = url;
     try { await image.decode(); } catch (e) { URL.revokeObjectURL(url); return null; }
     return { blob, url, image };
+  }
+  async function prepare(blob) {
+    const made = await read(blob);
+    if (made || !isHeic(blob)) return made;
+    try { return await read(await fromHeic(blob)); } catch (e) { console.warn(e); return null; }
   }
   const drop = (i) => { const old = app.photos[i]; if (old) URL.revokeObjectURL(old.url); delete app.photos[i]; };
   app.setPhoto = async (index, blob) => {

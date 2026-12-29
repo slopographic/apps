@@ -3,7 +3,7 @@
 // vendor/holidays/ one at a time, only when asked for (a script tag, so an offline copy works too). Nothing is sent
 // anywhere. Also module.exports (Node reads the tables with `loader`). window.SlopHolidays:
 //   index() -> Promise<{ from, to, countries: { SE: { l, s? } } }>     load(cc) -> Promise<boolean>
-//   rows(cc, region, fromKey, toKey) -> [{ date, cat, en, local, est }]   after load(cc); cat p, f, b, o
+//   rows(cc, region, fromKey, toKey) -> [{ date, cat, en, local, est }]   after load(cc); cat p, f, b, o, w (worked)
 //   EXTRAS -> [{ id, en, sv }]
 //   collect({ from, to, countries: [{ cc, region }], observances, sets: [ids], extras: [ids], zone })
 //       -> Promise<[{ date, en, local, sv, kind, cc?, set?, cat?, approx, phase? }]>   sorted by date

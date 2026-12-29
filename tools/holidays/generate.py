@@ -8,7 +8,8 @@ time: the site ships the dates it works out, never the package. To regenerate:
 
 Each country is one small classic script that registers itself in window.holidayPacks (no module, so it also loads in an
 offline copy). A day's entries are "MMDD<category><name index>[~]", joined by spaces:
-    category  p public, f a day off in practice, b bank holiday, o observance or optional day
+    category  p public, f a day off in practice, b bank holiday, o observance or optional day,
+              w a holiday that is worked this year (the country has no days off then: Ukraine under martial law)
     ~         the date is an estimate (it depends on a moon sighting that has not happened yet)
 Regions are stored as what they add to and drop from the country's list.
 """
@@ -30,7 +31,7 @@ CATS = {"public": "p", "de_facto": "f", "bank": "b", "optional": "o", "half_day"
         "albanian": "o", "armenian": "o", "bosnian": "o", "roma": "o", "sabian": "o", "serbian": "o", "turkish": "o",
         "vlach": "o", "yazidi": "o"}
 SKIP = {"government", "school", "armed_forces", "workday", "optional_women"}
-RANK = {"p": 0, "f": 1, "b": 2, "o": 3}
+RANK = {"p": 0, "f": 1, "b": 2, "o": 3, "w": 4}
 
 
 def keep_order(self, key, value):
@@ -86,6 +87,14 @@ def entries(cc, subdiv, cls, unknown):
                 key = (day, en, local)
                 if key not in out or RANK[letter] < RANK[out[key][0]]:
                     out[key] = (letter, estimated)
+    if "workday" in cls.supported_categories:
+        off = {day.year for (day, _, _), (letter, _) in out.items() if letter == "p"}
+        for day, joined in calendar(cc, subdiv, "workday", english).items():
+            if day.year in off:
+                continue
+            for en in joined.split(SEP):
+                en, local, estimated = clean(en, "")
+                out.setdefault((day, en, ""), ("w", estimated))
     return out
 
 

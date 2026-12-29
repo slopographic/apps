@@ -90,6 +90,12 @@ test('England and Wales 2027 holds every date on GOV.UK; Japan 2026 and 2027 mat
   for (const [y, list] of Object.entries(japan)) assert.equal(dates(await publicDays('JP', '', +y)).join(' '), list, y);
 });
 
+test('a country whose holidays are worked this year still has them, not as days off', async () => {
+  const rows = await H.collect({ from: '2027-01-01', to: '2027-12-31', countries: [{ cc: 'UA' }] });
+  assert.ok(rows.length >= 8 && rows.every((r) => r.kind === 'observance'));
+  assert.ok(rows.some((r) => r.date === '2027-08-24' && r.en === 'Independence Day'));
+});
+
 test('a region adds its own days and drops the ones it does not keep', async () => {
   const national = dates(await publicDays('DE', '', 2027)), bavaria = dates(await publicDays('DE', 'BY', 2027));
   assert.equal(national.length, 9);
@@ -124,6 +130,6 @@ test('every country table loads, and every entry in it can be read', async () =>
   for (const cc of codes) {
     assert.ok(await H.load(cc), cc);
     const pack = globalThis.holidayPacks[cc];
-    for (const packed of Object.values(pack.d)) for (const token of packed.split(' ')) assert.match(token, /^(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[pfbo]\d+~?$/, cc);
+    for (const packed of Object.values(pack.d)) for (const token of packed.split(' ')) assert.match(token, /^(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])[pfbow]\d+~?$/, cc);
   }
 });

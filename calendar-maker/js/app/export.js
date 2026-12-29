@@ -30,10 +30,11 @@
     try {
       const pages = await app.pages({ dpi: 300 });
       const d = app.design;
-      const made = await g.SlopPagePdf.build(pages.map((p) => p.page), { bleed: d.bleed, marks: d.marks, title: d.title || name('pdf').replace(/\.pdf$/, ''),
+      const made = await g.SlopPagePdf.build(pages.map((p) => p.page), { bleed: d.bleed, marks: d.marks, lang: app.lang(), title: d.title || name('pdf').replace(/\.pdf$/, ''),
         onProgress: (f) => { progress = f; changed(); } });
       let blob = new Blob([made.bytes], { type: 'application/pdf' });
-      if (app.watermark.on && app.watermark.spec && g.SlopWatermark) {
+      if (app.watermark.on) await app.watermarkUI.load();   // never a file without the mark that is switched on
+      if (app.watermark.on && app.watermark.spec) {
         blob = await g.SlopWatermark.apply(new File([blob], name('pdf'), { type: 'application/pdf' }), app.watermark.spec, {});
       }
       return { blob, pages: pages.length, missing: made.missing };
@@ -59,13 +60,14 @@
   const png = () => guard(async () => {
     const pages = await app.pages({ dpi: 300 });
     const d = app.design, files = [];
+    if (app.watermark.on) await app.watermarkUI.load();
     progress = 0; changed();
     try {
       // a very large sheet at 300 dpi is more than a canvas holds: at most 30 million pixels a page
       const dpiFor = (p) => Math.min(300, Math.floor(25.4 * Math.sqrt(30e6 / ((p.w + 2 * d.bleed) * (p.h + 2 * d.bleed)))));
       for (let i = 0; i < pages.length; i++) {
         const c = await g.SlopPageScreen.canvas(pages[i].page, { dpi: dpiFor(pages[i].page), bleed: d.bleed });
-        if (app.watermark.on && app.watermark.spec && g.SlopWatermark) {
+        if (app.watermark.on && app.watermark.spec) {
           await g.SlopWatermark.ready(app.watermark.spec);
           g.SlopWatermark.draw(c.getContext('2d'), c.width, c.height, app.watermark.spec, { page: i + 1, pages: pages.length });
         }
@@ -107,7 +109,12 @@
     let data = null;
     try { data = JSON.parse(await file.text()); } catch (e) { data = null; }
     if (!data || data.app !== 'calendar-maker' || !data.design) throw new Error(t('calendar-maker.done.bad_design'));
-    if (data.watermark) app.setWatermark({ on: !!data.watermark.on, spec: data.watermark.spec || null });
+    if (data.watermark) {
+      await app.watermarkUI.load();
+      const spec = data.watermark.spec ? g.SlopWatermarkSpec.normalize(data.watermark.spec) : null;
+      app.setWatermark({ on: !!data.watermark.on && !!spec, spec });
+      app.watermarkUI.refresh();
+    }
     app.set(data.design);
     toast(t('calendar-maker.done.design_opened'));
     return true;

@@ -69,8 +69,9 @@
   }
   async function fromApp() {
     // the record store of the business apps, loaded only when asked for
-    for (const [global, file] of [['SlopMoney', 'money'], ['SlopBarcodeData', 'barcode'], ['', 'schema-checks'], ['', 'schema-defs'], ['', 'schema'], ['', 'currency'], ['', 'store']]) {
-      await script(global, `../shared/data/${file}.js`);
+    // (the same list, in the same order, as Slop Calendar's own page: the store checks a record with the billing rules)
+    for (const file of ['money', 'barcode', 'schema-checks', 'schema-defs', 'schema', 'currency', 'store', 'numbering', 'fx', 'ledger', 'stock', 'billing']) {
+      await script('', `../shared/data/${file}.js`);
     }
     const r = await g.SlopData.store.list('events');
     if (!r.ok) throw new Error(r.message);

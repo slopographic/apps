@@ -2,7 +2,8 @@
 // lacks is set in Arimo or in the Noto font for its script (downloaded once, when the person agrees), right-to-left text
 // runs the right way, and a print shop's bleed and crop marks can be added. Classic script (browser), after fonts.js.
 // window.SlopPagePdf:
-//   build(pages, { bleed = 0, marks = false, title, onProgress }) -> Promise<{ bytes, missing }>
+//   build(pages, { bleed = 0, marks = false, title, lang, onProgress }) -> Promise<{ bytes, missing }>
+//       lang: the document's language; with its other text it says whether Chinese characters are Japanese, Korean …
 //       missing: characters no font could set (written as "?")
 (function () {
   'use strict';
@@ -62,12 +63,25 @@
       if (mine >= 0) pick.set(ch, 'own' + mine);
       else if (has(sans[0], cp)) pick.set(ch, 'sans');
       else {
-        const pack = window.SlopFontJIT.packFor(cp, op.s);
+        const pack = window.SlopFontJIT.packFor(cp, store.hint, store.lang);   // judged by the whole document, not one line
         const [face] = pack ? await store.noto(pack, op.bold) : [];
         if (has(face, cp)) { pick.set(ch, pack); byKey.set(pack, face); } else { missing.add(ch); pick.set(ch, null); }
       }
     }
     return { pick, byKey };
+  }
+
+  /** A run of a CFF font (the Chinese, Japanese and Korean packs) drawn as its outlines. Their subsets come out broken for
+   * some characters (the font library drops subroutines a glyph needs: 成 vanished from 成人の日), so the shapes are taken
+   * from the whole font instead. Sharp at any size; not selectable as text. */
+  function outline(PL, page, face, text, x, y, size, c) {
+    const run = face.kit.layout(text), k = size / face.kit.unitsPerEm;
+    let pen = x;
+    run.glyphs.forEach((glyph, i) => {
+      const at = run.positions[i], d = glyph.path.scale(1, -1).toSVG();
+      if (d) page.drawSvgPath(d, { x: pen + at.xOffset * k, y: y + at.yOffset * k, scale: k, color: PL.rgb(...c), borderWidth: 0 });
+      pen += at.xAdvance * k;
+    });
   }
 
   async function drawText(PL, page, op, place, store, missing) {
@@ -83,7 +97,8 @@
     const total = set.reduce((n, x) => n + x.width, 0);
     let x = place.x(op.x) - (op.align === 'center' ? total / 2 : op.align === 'right' ? total : 0);
     for (const { r, face, width } of set) {
-      window.SlopPdfRuns.drawRun(PL, page, await face.embed(), { text: r.text, x, y: place.y(op.y), size, rtl: r.rtl, shaped: true }, { color: c });
+      if (face.kit['CFF '] && !r.rtl) outline(PL, page, face, r.text, x, place.y(op.y), size, c);
+      else window.SlopPdfRuns.drawRun(PL, page, await face.embed(), { text: r.text, x, y: place.y(op.y), size, rtl: r.rtl, shaped: true }, { color: c });
       x += width;
     }
   }
@@ -145,7 +160,9 @@
     const store = faces(doc), picture = pictures(doc), missing = new Set();
     // other scripts: ask for their fonts once, for the whole document
     const rest = await uncovered(pages, store);
-    if (rest) await window.SlopFontJIT.ready(rest, () => false).catch(() => false);
+    store.hint = rest;
+    store.lang = opts.lang;
+    if (rest) await window.SlopFontJIT.ready(rest, () => false, { lang: opts.lang }).catch(() => false);
     for (let n = 0; n < pages.length; n++) {
       const p = pages[n];
       const W = (p.w + 2 * outer) * PT, H = (p.h + 2 * outer) * PT;

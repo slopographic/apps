@@ -1,4 +1,4 @@
-/* Slop AI quick prompts for Slop Calendar Maker (the format: shared/ai/quick/engine.js). Words: prompts.calendar-maker.* in
+/* Slop AI quick prompts for Slop Calendar Maker (the format: shared/ai/quick/engine.js). Words: prompts.calendar_maker.* in
  * shared/ai/i18n/<code>/creative.js. No text selection here: the shared writing prompts are left out. */
 (function () {
   'use strict';

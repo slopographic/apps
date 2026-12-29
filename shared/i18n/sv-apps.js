@@ -52,6 +52,7 @@
     ['speak', 'Text till tal', 'Hör valfri text läsas upp eller spara den som ljud.'],
     ['translate', 'Översättare', 'Översätt text och undertexter på din enhet.'],
     ['recorder', 'Skärminspelning', 'Spela in skärmen, webbkameran eller mikrofonen.'],
+    ['calendar-maker', 'Kalenderskapare', 'Utforma en kalender med bilder och helgdagar och skriv ut den.'],
     ['shrink', 'Videokomprimering', 'Krymp en video så att den ryms i Discord, e-post eller valfri storleksgräns.'],
     ['audio', 'Ljudredigerare', 'Klipp, sätt ihop och snygga till ljud, och spara som MP3 eller WAV.'],
     ['stems', 'Sångborttagning', 'Ta bort sången ur en låt, dela upp den i stämmor och hitta BPM och tonart.'],
