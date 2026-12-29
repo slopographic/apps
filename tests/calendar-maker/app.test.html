@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Slop Calendar Maker: the page, holidays, pictures, the PDF, the watermark and the assistant</title>
+  <!-- Covers: calendar-maker/index.html, calendar-maker/css/maker.css, calendar-maker/i18n/index.js, calendar-maker/i18n/en/app.js,
+       calendar-maker/js/app/state.js, calendar-maker/js/app/data.js, calendar-maker/js/app/fields.js, calendar-maker/js/app/preview.js,
+       calendar-maker/js/app/looks.js, calendar-maker/js/app/countries.js, calendar-maker/js/app/dates.js, calendar-maker/js/app/watermark.js,
+       calendar-maker/js/app/export.js, calendar-maker/js/app/panel.js, calendar-maker/js/app/main.js, calendar-maker/js/commands.js,
+       calendar-maker/js/ai-commands.js, shared/pagedraw/fonts.js, shared/pagedraw/screen.js, shared/pagedraw/pdf.js -->
+  <style>body { margin: 0; background: #111; }</style>
+</head>
+<body>
+<script src="../harness.js"></script>
+<script>
+const { describe, it, expect, waitFor } = SlopTest;
+let f = null;
+const W = () => f.contentWindow, D = () => f.contentDocument, q = (s) => D().querySelector(s), qa = (s) => [...D().querySelectorAll(s)];
+const app = () => W().CalApp;
+
+/** The app fresh in a frame of this width, its autosave cleared unless kept. */
+async function open(width = 1280, { keep = false, query = '' } = {}) {
+  if (f) { f.remove(); f = null; }
+  if (!keep) {
+    localStorage.removeItem('slop-calendar-maker.zoom');
+    for (const k of Object.keys(localStorage)) if (k.includes('calendar-maker')) localStorage.removeItem(k);
+    await new Promise((res) => { const r = indexedDB.deleteDatabase('slop-session'); r.onsuccess = r.onerror = r.onblocked = () => res(); });
+  }
+  f = document.createElement('iframe');
+  f.style.cssText = `width:${width}px;height:800px;border:0;display:block`;
+  f.src = '../../calendar-maker/index.html' + query;
+  document.body.replaceChildren(f);
+  await waitFor(() => f.contentWindow && f.contentWindow.CalApp && f.contentWindow.CalApp.ready, { timeout: 40000 });
+}
+const settled = () => waitFor(() => q('#cm-pages').getAttribute('aria-busy') === 'false', { timeout: 20000 });
+const pageTexts = () => qa('#cm-pages text').map((t) => t.textContent);
+const head = async (blob, n) => new TextDecoder('latin1').decode(await blob.slice(0, n).arrayBuffer());
+
+describe('Slop Calendar Maker', () => {
+  it('opens with twelve drawn months, a style gallery, and Download PDF and Print in the panel', async () => {
+    await open(1280, { query: '?country=SE&year=2027' });
+    await settled();
+    expect(q('#cm-bar .sab-name').textContent).toBe('Slop Calendar Maker');
+    expect(qa('.cm-card').length).toBe(12);
+    expect(q('#cm-count').textContent).toBe('12 pages');
+    expect(qa('.cm-look').length).toBeGreaterThan(9);
+    expect(q('.cm-look[data-look="birthflowers"]').getAttribute('aria-pressed')).toBe('true');
+    expect(!!q('#cm-pdf') && !!q('#cm-print')).toBe(true);
+    await waitFor(() => pageTexts().includes('Epiphany'), { timeout: 20000 });
+    const panel = q('#cm-panel').getBoundingClientRect(), view = q('#cm-view').getBoundingClientRect();
+    expect(panel.left).toBeGreaterThan(view.right - 1);
+  }, { timeout: 90000 });
+
+  it('layouts, a second country with a region, a faith calendar and Undo', async () => {
+    q('#cm-layouts [data-layout="year"]').click();
+    await waitFor(() => qa('.cm-card').length === 1, { timeout: 20000 });
+    q('#cm-layouts [data-layout="month"]').click();
+    expect(await app().countries.add('us', 'CA')).toBe(true);
+    expect(app().design.countries.map((c) => c.cc + c.region).join()).toBe('SE,USCA');
+    app().set({ sets: ['jewish'] });
+    await waitFor(() => pageTexts().some((t) => t.startsWith('Purim')), { timeout: 20000 });
+    expect(pageTexts().some((t) => t.startsWith('Cesar Chavez'))).toBe(true);
+    app().undo();
+    expect(app().design.sets.length).toBe(0);
+  }, { timeout: 60000 });
+
+  it('pictures fill the months in order, and a saved design opens again', async () => {
+    const c = D().createElement('canvas');
+    c.width = 300; c.height = 200;
+    c.getContext('2d').fillRect(0, 0, 150, 200);
+    const blob = await new Promise((res) => c.toBlob(res, 'image/png'));
+    await W().SlopIntake.take([new (W().File)([blob], 'a.png', { type: 'image/png' })], { to: 'calendar-maker' });
+    await waitFor(() => app().photos.filter(Boolean).length === 1, { timeout: 20000 });
+    expect(app().design.photo).toBe('top');
+    await waitFor(() => !!q('.cm-card image'), { timeout: 20000 });
+    const saved = JSON.stringify({ app: 'calendar-maker', v: 1, design: Object.assign({}, app().design, { year: 2031, title: 'Kept' }), watermark: { on: false, spec: null } });
+    await app().out.openDesign(new (W().File)([saved], 'x.calendar.json', { type: 'application/json' }));
+    expect(app().design.year).toBe(2031);
+    expect(app().design.title).toBe('Kept');
+  }, { timeout: 60000 });
+
+  it('dates from an .ics file, and the holidays go out as one', async () => {
+    const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'BEGIN:VEVENT', 'UID:1', 'SUMMARY:Board meeting', 'DTSTART;VALUE=DATE:20310305', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+    expect(await app().dates.importIcs(new (W().File)([ics], 'm.ics', { type: 'text/calendar' }))).toBe(1);
+    expect(app().design.events[0].text).toBe('Board meeting');
+    let blob = null;
+    const real = W().SlopUI.download;
+    W().SlopUI.download = (b) => { blob = b; };
+    const n = await app().out.ics();
+    W().SlopUI.download = real;
+    expect(n).toBeGreaterThan(10);
+    expect(await head(blob, 15)).toBe('BEGIN:VCALENDAR');
+  }, { timeout: 60000 });
+
+  it('a PDF with real pages, with the watermark on and off', async () => {
+    app().set({ count: 2, title: 'Family' });
+    const plain = await app().out.pdf();
+    expect(plain.pages).toBe(2);
+    expect(await head(plain.blob, 5)).toBe('%PDF-');
+    await app().watermarkUI.set(true);
+    expect(app().watermark.on).toBe(true);
+    expect(app().watermark.spec.layers[0].text).toBe('Family');
+    await waitFor(() => !!q('.cm-wm'), { timeout: 20000 });
+    const marked = await app().out.pdf();
+    expect(marked.blob.size).toBeGreaterThan(plain.blob.size);
+    await app().watermarkUI.set(false);
+    await waitFor(() => !q('.cm-wm'), { timeout: 20000 });
+  }, { timeout: 120000 });
+
+  it('the assistant sets up a calendar and is refused a country that is not there', async () => {
+    const C = W().SlopCmd;
+    await C.prepare();
+    const run = (tool, args) => C.get('calendar-maker.ai.' + tool).run(args);
+    await run('new-calendar', { year: 2028, layout: 'planner', style: 'mountains', countries: 'GB-SCT', paper: 'A3' });
+    expect([app().design.year, app().design.layout, app().design.paper, app().design.art].join()).toBe('2028,planner,A3,mountains');
+    expect(app().design.countries[0].region).toBe('SCT');
+    const list = await run('list-holidays', { countries: 'JP', year: 2027 });
+    expect(list).toMatch(/2027-01-01 New Year/);
+    let why = '';
+    try { await run('set-holidays', { countries: 'XX' }); } catch (e) { why = e.message; }
+    expect(why).toMatch(/No holiday data for country code XX/);
+  }, { timeout: 60000 });
+
+  it('390 px: no sideways scroll, Download PDF shows under the closed sheet', async () => {
+    await open(390, { keep: true });
+    const d = D().documentElement;
+    expect(d.scrollWidth).toBeLessThanOrEqual(d.clientWidth);
+    await waitFor(() => { const b = q('#cm-pdf'); return b && b.getBoundingClientRect().height > 0; });
+    expect(q('#cm-pdf').getBoundingClientRect().bottom).toBeLessThanOrEqual(801);
+  }, { timeout: 60000 });
+});
+SlopTest.run({ name: 'Slop Calendar Maker' });
+</script>
+</body>
+</html>

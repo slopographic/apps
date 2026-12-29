@@ -9,7 +9,7 @@ that this file is up to date and that no covered app loses a create, add or expo
 the picture look_at_canvas and app_snapshot take (`own` or `page`), **Driven** whether those commands reach an assistant
 in another app (the Slop AI workspace, open_in_app, agents). **Full** is all of it. ✗ marks a gap.
 
-Covered: 75 of 75 apps. Full suite: 75 of 75 apps.
+Covered: 76 of 76 apps. Full suite: 76 of 76 apps.
 
 | App | Create | Add | Edit | Export | Operations | State | Snapshot | Driven | Covered | Full |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -61,6 +61,7 @@ Covered: 75 of 75 apps. Full suite: 75 of 75 apps.
 | Slop Translate (`translate`) | ✓ 1 | ✓ 1 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Recorder (`recorder`) | ✓ 1 | ✓ 1 | ✓ 6 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Shrink (`shrink`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
+| Slop Calendar Maker (`calendar-maker`) | ✓ 1 | ✓ 1 | ✓ 3 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Audio (`audio`) | ✓ 1 | ✓ 2 | ✓ 8 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Stems (`stems`) | ✓ 1 | ✓ 1 | ✓ 2 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
 | Slop Signature (`signature`) | ✓ 1 | ✓ 2 | ✓ 5 | ✓ 1 |  | ✓ own | ✓ page | ✓ | yes | yes |
@@ -439,6 +440,13 @@ Covered: 75 of 75 apps. Full suite: 75 of 75 apps.
 - add: `add_video`
 - edit: `remove_video`, `set_goal`, `shrink_video`
 - export: `export_video`
+
+### Slop Calendar Maker
+
+- create: `new_calendar`
+- add: `add_dates`
+- edit: `set_holidays`, `set_look`, `set_watermark`
+- export: `export_calendar`
 
 ### Slop Audio
 

@@ -234,4 +234,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.checksum.title': 'Checksum: file hash checker',
   'seo.reg.checksum.tagline': 'SHA-256 and other hashes for any file. Nothing uploaded.',
   'seo.reg.checksum.features.0': 'SHA-256, SHA-384, SHA-512 and SHA-1',
+  'seo.reg.checksum.features.1': 'Check a file against a published hash',
+  'seo.reg.checksum.features.2': 'Reads the file on this device',
+  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',
+  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',
 });

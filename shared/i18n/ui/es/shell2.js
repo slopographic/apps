@@ -81,4 +81,5 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ui.theme.not_listed': 'Ese tema no está en la lista.',
   'ui.theme.no_storage': 'No se pudo guardar: el almacenamiento del navegador está bloqueado.',
   'ui.appdesc.translate': 'Traduce texto, Markdown y subtítulos en este dispositivo con el traductor del navegador o un modelo de IA; los subtítulos conservan sus tiempos y un glosario guarda sus términos.',
+  'ui.appdesc.calendar-maker': 'Diseña un calendario para imprimir con tus fotos o ilustraciones, festivos y calendarios religiosos, y guarda un PDF listo para imprenta. Todo en este dispositivo.',
 });

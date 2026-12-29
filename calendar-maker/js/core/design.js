@@ -1,0 +1,95 @@
+// What a calendar design is: every setting the panel, the commands and a saved file share, with its default and its limits.
+// normalize() takes anything (an old autosave, a file, an assistant's arguments) and returns a whole, valid design.
+// Pure; also module.exports. window.CalDesign:
+//   LAYOUTS, THEMES_IDS, SECONDS      defaults(today?) -> design      normalize(input, today?) -> design
+//   orientation(design) -> 'portrait' | 'landscape' ('auto' resolved)        language(design, uiLang) -> a BCP 47 tag
+(function (root, factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.CalDesign = api;
+})(typeof window !== 'undefined' ? window : globalThis, function () {
+  'use strict';
+  const LAYOUTS = ['month', 'year', 'planner', 'linear', 'week'];
+  const THEMES = ['blush', 'clean', 'nordic', 'sage', 'lavender', 'warm', 'forest', 'rose', 'night', 'mono'];
+  const ARTS = ['', 'flowers', 'blossom', 'botanical', 'meadow', 'mountains', 'sea', 'bauhaus', 'night'];
+  const TITLE_FONTS = ['', 'script', 'hand', 'elegant', 'editorial'];
+  const FONTS = ['sans', 'modern', 'display', 'humanist', 'serif', 'mono'];
+  const SECONDS = ['', 'hebrew', 'islamic', 'chinese', 'persian', 'indian', 'buddhist', 'japanese'];
+  const PAPERS = ['A4', 'A3', 'A2', 'A1', 'A5', 'A6', 'letter', 'legal', 'tabloid', '4x6', '5x7', '8x10', 'sq210', 'sq12', 'card', 'bookmark', 'custom'];
+  const SETS = ['christian', 'catholic', 'orthodox', 'jewish', 'islamic', 'hindu', 'buddhist', 'sikh', 'chinese', 'persian'];
+  const EXTRAS = ['family', 'world', 'moon', 'seasons'];
+  const MAX_EVENTS = 1000, MAX_COUNTRIES = 8;
+
+  function defaults(today) {
+    const now = today || new Date();
+    const year = now.getMonth() >= 7 ? now.getFullYear() + 1 : now.getFullYear();   // from August on people make next year's
+    return { v: 1, layout: 'month', year, start: 1, count: 12, paper: 'A4', orient: 'auto', custom: { w: 210, h: 297 }, margin: 10,
+      bleed: 0, marks: false, binding: false, hole: false, lang: '', names: 'auto', weekStart: 'auto', weekNums: 'off', countries: [],
+      observances: false, sets: [], extras: [], second: '', theme: 'blush', font: 'humanist', accent: '', text: 'm', grey: false,
+      art: 'flowers', artPlace: 'banner', titleFont: 'script', header: 'centered',
+      title: '', mini: true, adjacent: true, notes: false, legend: true, redWeekend: true, photo: 'none', events: [] };
+  }
+
+  const one = (v, list, d) => (list.includes(v) ? v : d);
+  const int = (v, lo, hi, d) => { const n = Math.round(Number(v)); return v !== '' && v != null && Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+  const bool = (v, d) => (typeof v === 'boolean' ? v : d);
+  const text = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
+  const many = (v, list) => (Array.isArray(v) ? [...new Set(v)].filter((x) => list.includes(x)) : []);
+  const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+  const realDate = (s) => typeof s === 'string' && DATE.test(s) && new Date(s + 'T12:00:00Z').toISOString().slice(0, 10) === s;
+
+  function event(e) {
+    if (!e || !realDate(e.date) || !String(e.text || '').trim()) return null;
+    return { date: e.date, text: String(e.text).trim().slice(0, 120), yearly: !!e.yearly, color: /^#[0-9a-f]{6}$/i.test(e.color || '') ? e.color : '' };
+  }
+  function country(c) {
+    const cc = String((c && c.cc) || '').toUpperCase();
+    if (!/^[A-Z]{2}$/.test(cc)) return null;
+    return { cc, region: text(c.region, 40) };
+  }
+
+  function normalize(input, today) {
+    const d = defaults(today), s = input && typeof input === 'object' ? input : {};
+    let lang = text(s.lang, 35);
+    try { lang = lang ? Intl.getCanonicalLocales(lang)[0] : ''; } catch (e) { lang = ''; }
+    const countries = [];
+    for (const c of Array.isArray(s.countries) ? s.countries : []) {
+      const ok = country(c);
+      if (ok && !countries.some((x) => x.cc === ok.cc && x.region === ok.region) && countries.length < MAX_COUNTRIES) countries.push(ok);
+    }
+    const layout = one(s.layout, LAYOUTS, d.layout);
+    const weekStart = s.weekStart === 'auto' || s.weekStart == null || s.weekStart === '' ? 'auto' : int(s.weekStart, 0, 6, 'auto');
+    return {
+      v: 1, layout, year: int(s.year, 1900, 2100, d.year), start: int(s.start, 1, 12, d.start), count: int(s.count, 1, layout === 'week' ? 12 : 24, d.count),
+      paper: one(s.paper, PAPERS, d.paper), orient: one(s.orient, ['auto', 'portrait', 'landscape'], 'auto'),
+      custom: { w: int(s.custom && s.custom.w, 30, 2000, 210), h: int(s.custom && s.custom.h, 30, 2000, 297) },
+      margin: int(s.margin, 0, 40, d.margin), bleed: one(Number(s.bleed), [0, 3, 3.175, 5], 0), marks: bool(s.marks, false),
+      binding: bool(s.binding, false), hole: bool(s.hole, false), lang, names: one(s.names, ['auto', 'local', 'english'], 'auto'),
+      weekStart, weekNums: one(s.weekNums, ['off', 'iso', 'us'], 'off'), countries, observances: bool(s.observances, false),
+      sets: many(s.sets, SETS), extras: many(s.extras, EXTRAS), second: one(s.second, SECONDS, ''), theme: one(s.theme, THEMES, d.theme),
+      art: one(s.art, ARTS, d.art), artPlace: one(s.artPlace, ['banner', 'corners'], d.artPlace), titleFont: one(s.titleFont, TITLE_FONTS, d.titleFont),
+      header: one(s.header, ['classic', 'centered'], d.header), font: one(s.font, FONTS, d.font), accent: /^#[0-9a-f]{6}$/i.test(s.accent || '') ? s.accent : '', text: one(s.text, ['s', 'm', 'l'], 'm'),
+      grey: bool(s.grey, false), title: text(s.title, 80), mini: bool(s.mini, true), adjacent: bool(s.adjacent, true), notes: bool(s.notes, false),
+      legend: bool(s.legend, true), redWeekend: bool(s.redWeekend, true), photo: one(s.photo, ['none', 'top', 'left'], 'none'),
+      events: (Array.isArray(s.events) ? s.events : []).map(event).filter(Boolean).slice(0, MAX_EVENTS),
+    };
+  }
+
+  function orientation(design) {
+    if (design.orient !== 'auto') return design.orient;
+    if (design.paper === 'sq210' || design.paper === 'sq12' || design.paper === 'card' || design.paper === 'bookmark') return 'portrait';
+    if (design.layout === 'month') return design.photo === 'left' ? 'landscape' : design.photo === 'top' || design.art ? 'portrait' : 'landscape';
+    return design.layout === 'planner' || design.layout === 'linear' ? 'landscape' : 'portrait';
+  }
+
+  /** The calendar's language: the chosen one, else the page's (with the first country's region, for its date habits). */
+  function language(design, uiLang) {
+    if (design.lang) return design.lang;
+    const base = String(uiLang || 'en').split('-')[0];
+    if (String(uiLang || '').includes('-')) return uiLang;
+    const cc = design.countries[0] && design.countries[0].cc;
+    return cc ? base + '-' + cc : base === 'en' ? 'en-GB' : base;
+  }
+
+  return { LAYOUTS, THEMES, ARTS, TITLE_FONTS, FONTS, SECONDS, PAPERS, SETS, EXTRAS, defaults, normalize, orientation, language, realDate };
+});

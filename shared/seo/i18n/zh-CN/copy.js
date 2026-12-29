@@ -194,4 +194,6 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.page.how-it-works.description': 'Slopographic 应用的工作原理：文件保存在你的设备上，使用哪些浏览器接口，每一次网络请求，以及如何自行检查。',
   'seo.app.translate.title': 'Slop Translate：文本与字幕的私密翻译工具 | Slopographic',
   'seo.app.translate.description': '在浏览器中翻译文本、Markdown 以及 SRT 或 VTT 字幕，保留时间码，并可用术语表管理你的术语。不会上传任何内容。',
+  'seo.app.calendar-maker.title': 'Slop Calendar Maker：带节假日的可打印日历，免费 | Slopographic',
+  'seo.app.calendar-maker.description': '制作可打印日历：照片或手绘花卉、250 个国家和地区的节假日以及宗教历法。免费，不上传任何内容。',
 });

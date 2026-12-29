@@ -262,4 +262,11 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.reg.authenticator.tagline': 'Är din text i hemlighet slop? Få den certifierad.',
   'seo.reg.paint-classic.title': 'Paint Classic: ritprogrammet från 1998',
   'seo.reg.paint-classic.tagline': 'Upplevelsen från 1998. Alla verktyg från MS Paint.',
+  'seo.reg.calendar-maker.title': 'Gör egen kalender att skriva ut',
+  'seo.reg.calendar-maker.tagline': 'Utforma en kalender med dina bilder och helgdagar och skriv ut den. Inget laddas upp.',
+  'seo.reg.calendar-maker.features.0': 'Månads-, års-, vecko- och väggplanerare från A6 till A1',
+  'seo.reg.calendar-maker.features.1': 'Helgdagar för 250 länder och områden och deras regioner, och religiösa kalendrar',
+  'seo.reg.calendar-maker.features.2': 'Tecknade blommor, fjäll med mera, eller ett foto för varje månad',
+  'seo.reg.calendar-maker.features.3': 'Vektor-PDF med utfall och skärmärken, PNG, utskrift och .ics',
+  'seo.reg.calendar-maker.features.4': 'Egna datum och en vattenstämpel du kan slå på',
 });

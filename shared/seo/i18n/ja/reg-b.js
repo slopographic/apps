@@ -262,4 +262,11 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.translate.features.1': 'ブラウザの翻訳機能、またはこの端末の AI モデル',
   'seo.reg.translate.features.2': '言語を自動判定。残す用語を登録できる用語集',
   'seo.reg.translate.features.3': '2 つの欄または行ごと。コピー、ダウンロード、1 ファイルで両言語',
+  'seo.reg.calendar-maker.title': '印刷用カレンダー作成',
+  'seo.reg.calendar-maker.tagline': '写真と祝日を入れたカレンダーを作って印刷。アップロードはありません。',
+  'seo.reg.calendar-maker.features.0': 'A6 から A1 の月・年・週・壁掛けプランナー',
+  'seo.reg.calendar-maker.features.1': '250 の国と地域（地方を含む）の祝日と宗教暦',
+  'seo.reg.calendar-maker.features.2': '花や山などのイラスト、または毎月の写真',
+  'seo.reg.calendar-maker.features.3': '塗り足しとトンボ付きのベクター PDF、PNG、印刷、.ics',
+  'seo.reg.calendar-maker.features.4': '自分の予定を追加、透かしは必要なときだけ',
 });

@@ -49,6 +49,7 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.translate.title': '텍스트와 자막을 위한 개인 번역기', 'seo.reg.translate.tagline': '텍스트와 자막을 기기에서 번역합니다. 아무것도 업로드되지 않습니다.', 'seo.mq.translate': '텍스트와 자막을 위한 개인 번역기',
   'seo.reg.recorder.title': '화면 녹화기', 'seo.reg.recorder.tagline': '화면, 웹캠, 마이크를 녹화하세요. 업로드되지 않습니다.', 'seo.mq.recorder': '화면 녹화기',
   'seo.reg.shrink.title': '목표 크기로 압축하는 동영상 압축기', 'seo.reg.shrink.tagline': 'Discord, 이메일 또는 임의의 크기 제한에 맞도록 동영상을 줄입니다. 업로드는 없습니다.', 'seo.mq.shrink': '목표 크기로 압축하는 동영상 압축기',
+  'seo.reg.calendar-maker.title': '인쇄용 달력 만들기', 'seo.reg.calendar-maker.tagline': '사진과 공휴일을 넣어 달력을 디자인하고 인쇄하세요. 업로드되지 않습니다.', 'seo.mq.calendar-maker': '인쇄용 달력 만들기',
   'seo.reg.audio.title': '오디오 편집기·MP3 자르기', 'seo.reg.audio.tagline': '오디오를 자르고, 잇고, 다듬어 MP3 또는 WAV로 저장합니다. 아무것도 업로드되지 않습니다.', 'seo.mq.audio': '오디오 편집기·MP3 자르기',
   'seo.reg.stems.title': '보컬 제거 및 스템 분리', 'seo.reg.stems.tagline': '보컬을 빼고, 곡을 스템으로 나누고, BPM과 키를 찾으세요. 아무것도 업로드되지 않습니다.', 'seo.mq.stems': '보컬 제거 및 스템 분리',
   'seo.reg.signature.title': '이메일 서명 생성기', 'seo.reg.signature.tagline': 'Gmail, Outlook, Apple Mail용 이메일 서명입니다. 업로드되지 않습니다.', 'seo.mq.signature': '이메일 서명 생성기',

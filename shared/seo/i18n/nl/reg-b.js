@@ -262,4 +262,11 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.reg.translate.features.1': 'De vertaler van de browser, of een AI-model op dit apparaat',
   'seo.reg.translate.features.2': 'Herkent de taal; een glossarium van termen om te behouden',
   'seo.reg.translate.features.3': 'Twee vakken of regel voor regel; kopiëren, downloaden, of beide talen in één bestand',
+  'seo.reg.calendar-maker.title': 'Printbare kalender maken',
+  'seo.reg.calendar-maker.tagline': 'Ontwerp een kalender met je foto’s en feestdagen en print hem. Niets wordt geüpload.',
+  'seo.reg.calendar-maker.features.0': 'Maand-, jaar-, week- en wandplannerpagina’s van A6 tot A1',
+  'seo.reg.calendar-maker.features.1': 'Feestdagen van 250 landen en gebieden en hun regio’s, en religieuze kalenders',
+  'seo.reg.calendar-maker.features.2': 'Getekende bloemen, bergen en meer, of een foto per maand',
+  'seo.reg.calendar-maker.features.3': 'Vector-PDF met afloop en snijtekens, PNG, afdrukken en .ics',
+  'seo.reg.calendar-maker.features.4': 'Je eigen data en een watermerk dat je kunt aanzetten',
 });

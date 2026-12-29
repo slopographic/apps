@@ -49,6 +49,7 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.reg.translate.title': '文本与字幕的私密翻译工具', 'seo.reg.translate.tagline': '在你的设备上翻译文本和字幕。不会上传任何内容。', 'seo.mq.translate': '文本与字幕的私密翻译工具',
   'seo.reg.recorder.title': '屏幕录制工具', 'seo.reg.recorder.tagline': '录制你的屏幕、摄像头或麦克风。不上传任何内容。', 'seo.mq.recorder': '屏幕录制工具',
   'seo.reg.shrink.title': '目标大小视频压缩工具', 'seo.reg.shrink.tagline': '把视频压缩到符合 Discord、邮件或任何大小限制。无需上传任何内容。', 'seo.mq.shrink': '目标大小视频压缩工具',
+  'seo.reg.calendar-maker.title': '可打印日历制作工具', 'seo.reg.calendar-maker.tagline': '用您的图片和节假日设计日历并打印。不上传任何内容。', 'seo.mq.calendar-maker': '可打印日历制作工具',
   'seo.reg.audio.title': '音频编辑器和 MP3 剪切工具', 'seo.reg.audio.tagline': '剪切、拼接和清理音频，然后保存为 MP3 或 WAV。不会上传任何内容。', 'seo.mq.audio': '音频编辑器和 MP3 剪切工具',
   'seo.reg.stems.title': '人声去除与音轨分离', 'seo.reg.stems.tagline': '去除人声，把歌曲分离成音轨，找出 BPM 和调性。不上传任何内容。', 'seo.mq.stems': '人声去除与音轨分离',
   'seo.reg.signature.title': '电子邮件签名生成器', 'seo.reg.signature.tagline': '适用于 Gmail、Outlook 或 Apple Mail 的电子邮件签名。不上传任何内容。', 'seo.mq.signature': '电子邮件签名生成器',

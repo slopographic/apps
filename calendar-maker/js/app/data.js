@@ -1,0 +1,69 @@
+/* Slop Calendar Maker: the design turned into pages. Gathers the days (holidays, faith calendars, moon, own dates; kept
+ * until something they depend on changes), cuts the month pictures to the shape a layout asks for, and builds. The same
+ * call makes the preview, the PDF, the pictures and the print. Classic script.
+ *   CalApp.pages({ dpi }) -> Promise<[{ page, label, month }]>     CalApp.status() -> { missing: [cc], outside: bool }
+ *   CalApp.lang() -> the calendar's language                         CalApp.countryName(cc) */
+(function (g) {
+  'use strict';
+  const app = g.CalApp, H = g.SlopHolidays, B = g.CalBuild, M = g.CalMarks, D = g.CalDesign;
+  const uiLang = () => (g.SlopI18n && g.SlopI18n.get()) || 'en';
+  app.lang = () => D.language(app.design, uiLang());
+  app.countryName = (cc) => {
+    try { return new Intl.DisplayNames([uiLang()], { type: 'region' }).of(cc) || cc; } catch (e) { return cc; }
+  };
+
+  let kept = null;
+  const state = { missing: [], outside: false };
+  app.status = () => Object.assign({}, state);
+
+  async function days(design, range, lang) {
+    const zone = (g.SlopTime && g.SlopTime.deviceZone()) || 'UTC';
+    const signature = JSON.stringify([range, design.countries, design.observances, design.sets, design.extras, design.events, design.names, lang, zone]);
+    if (kept && kept.signature === signature) return kept.days;
+    const meta = design.countries.length || design.sets.length ? await H.index() : null;
+    const missing = [];
+    await Promise.all(design.countries.map(async (c) => { if (!(await H.load(c.cc))) missing.push(c.cc); }));
+    const items = await H.collect({ from: range.from, to: range.to, countries: design.countries, observances: design.observances,
+      sets: design.sets, extras: design.extras, zone });
+    state.missing = missing;
+    state.outside = !!(meta && design.countries.length && (design.year < meta.from || design.year + Math.ceil((design.start - 1 + design.count) / 12) - 1 > meta.to));
+    const countryLang = Object.fromEntries(design.countries.map((c) => [c.cc, meta && meta.countries[c.cc] ? meta.countries[c.cc].l : '']));
+    const built = M.build(items, design, { lang, from: range.from, to: range.to, countryLang });
+    if (!missing.length) kept = { signature, days: built };
+    return built;
+  }
+
+  /* Month pictures cut to fill a box (centred), at the resolution the output needs. */
+  const crops = new Map();
+  function photoRef(dpi) {
+    return (index, w, h) => {
+      const p = app.photos[index];
+      if (!p) return null;
+      const width = Math.max(16, Math.min(Math.round((w / 25.4) * dpi), 5000));
+      const height = Math.max(16, Math.round((width * h) / w));
+      const key = `${p.url}|${width}x${height}`;
+      if (!crops.has(key)) {
+        const c = document.createElement('canvas');
+        c.width = width; c.height = height;
+        const im = p.image, scale = Math.max(width / im.naturalWidth, height / im.naturalHeight);
+        const sw = width / scale, sh = height / scale;
+        const x = c.getContext('2d');
+        x.fillStyle = '#ffffff';
+        x.fillRect(0, 0, width, height);
+        x.imageSmoothingQuality = 'high';
+        x.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, 0, 0, width, height);
+        crops.set(key, c.toDataURL('image/jpeg', 0.9));
+        while (crops.size > 60) crops.delete(crops.keys().next().value);
+      }
+      return { url: crops.get(key) };
+    };
+  }
+
+  app.pages = async (opts = {}) => {
+    const design = app.design, lang = app.lang();
+    const range = B.range(design);
+    const [marked] = await Promise.all([days(design, range, lang), g.SlopPageFonts.ready([design.font, design.titleFont])]);
+    const second = design.second ? (k) => g.SlopCalendars.label(design.second, k, lang) : null;
+    return B.pages(design, { lang, days: marked, second, measure: g.SlopPageFonts.measure, photo: photoRef(opts.dpi || 110) });
+  };
+})(window);

@@ -79,4 +79,5 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.theme.not_listed': '该主题不在列表中。',
   'ui.theme.no_storage': '无法保存：浏览器存储被阻止。',
   'ui.appdesc.translate': '在本设备上翻译文本、Markdown 和字幕，使用浏览器翻译器或 AI 模型；字幕保留时间码，术语表会保存你的术语。',
+  'ui.appdesc.calendar-maker': '用您的照片或手绘图案、公共假日和宗教历法设计可打印的日历，并保存可直接印刷的 PDF。全部在本设备上完成。',
 });

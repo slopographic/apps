@@ -1,0 +1,32 @@
+# Slop Calendar Maker: handoff
+
+Designs calendars to print: month, year, planner (months in columns), wall planner (months in rows) and week pages, A6 to
+A1, with public holidays, faith calendars, drawn artwork or the person's photos, their own dates and a watermark.
+Out: vector PDF (bleed, crop marks), PNG, print, .ics and a `.calendar.json` design file. Registry id `calendar-maker`.
+
+## Files
+- `js/core/design.js` (`CalDesign`): every setting, its default and limits. Everything goes through `normalize`.
+- `js/core/marks.js` (`CalMarks`): what each day carries, named in the right language. `js/core/presets.js`: the ready looks.
+- `js/layouts/common.js` (themes, header pieces, mini month), `month.js`, `year.js`, `planner.js`, `week.js`, `build.js`.
+  Pure: a design and its days become pages of shapes in millimetres (`shared/pagedraw`), so Node tests draw them all.
+- `js/app/*.js`: state (undo, autosave in SlopSession, pictures), data (days, picture crops), preview, panel and its parts,
+  export, main. `js/commands.js`, `js/ai-commands.js` (also the WebMCP and MCP bridge tools).
+
+## Shared pieces it added
+- `shared/holidays/`: see its HANDOFF. Data in `vendor/holidays/` (generated, MIT).
+- `shared/pagedraw/`: see its HANDOFF. One page description drawn as SVG, PNG and PDF, plus the artwork.
+- `shared/calendar/grid.js` (`SlopDates`): month grids, week numbers, week start per country.
+
+## Links
+`?layout=year&year=2028&paper=A3&country=SE,GB-SCT&style=sea` opens that design.
+
+## Known gaps
+- The app's own words are English and Swedish; other languages read English.
+- Holiday tables cover 2024 to 2040 (a few countries stop at 2035); other years show none and the page says so.
+- Hebrew, Arabic, CJK and other scripts need their Noto font: the PDF export asks before downloading it once.
+- No name days (namnsdagar): no freely licensed list was found to ship.
+- The week layout gives 52 or 53 pages: every week that has a day of the year.
+
+## Tests
+`node --test tests/node/calendar-maker.test.mjs tests/node/holidays.test.mjs tests/node/pagedraw.test.mjs`;
+`node tests/run.mjs calendar-maker` and `node tests/run.mjs i18n/calendar-maker-sv`.

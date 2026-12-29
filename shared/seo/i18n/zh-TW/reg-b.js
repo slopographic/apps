@@ -262,4 +262,11 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.reg.translate.features.1': '瀏覽器內建的翻譯器，或這台裝置上的 AI 模型',
   'seo.reg.translate.features.2': '自動偵測語言；可保留術語的術語表',
   'seo.reg.translate.features.3': '雙文字框或逐行；複製、下載，或將兩種語言放在一個檔案中',
+  'seo.reg.calendar-maker.title': '可列印月曆製作工具',
+  'seo.reg.calendar-maker.tagline': '用您的圖片和假日設計月曆並列印。不上傳任何內容。',
+  'seo.reg.calendar-maker.features.0': 'A6 到 A1 的月曆、年曆、週曆和牆面規劃表',
+  'seo.reg.calendar-maker.features.1': '250 個國家和地區及其區域的假日，以及宗教曆法',
+  'seo.reg.calendar-maker.features.2': '手繪花卉、山巒等圖案，或每月一張照片',
+  'seo.reg.calendar-maker.features.3': '含出血與裁切標記的向量 PDF、PNG、列印和 .ics',
+  'seo.reg.calendar-maker.features.4': '加入自己的日期，浮水印可自行開啟',
 });

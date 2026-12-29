@@ -263,4 +263,11 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'seo.reg.translate.features.1': 'Tłumacz przeglądarki albo model AI na tym urządzeniu',
   'seo.reg.translate.features.2': 'Wykrywa język; słownik terminów do zachowania',
   'seo.reg.translate.features.3': 'Dwa pola albo wiersz po wierszu; kopiowanie, pobieranie lub oba języki w jednym pliku',
+  'seo.reg.calendar-maker.title': 'Kreator kalendarzy do druku',
+  'seo.reg.calendar-maker.tagline': 'Zaprojektuj kalendarz ze swoimi zdjęciami i świętami i wydrukuj go. Nic nie jest wysyłane.',
+  'seo.reg.calendar-maker.features.0': 'Strony miesiąca, roku, tygodnia i planer ścienny od A6 do A1',
+  'seo.reg.calendar-maker.features.1': 'Święta 250 krajów i terytoriów oraz ich regionów i kalendarze religijne',
+  'seo.reg.calendar-maker.features.2': 'Rysowane kwiaty, góry i inne motywy lub zdjęcie na każdy miesiąc',
+  'seo.reg.calendar-maker.features.3': 'Wektorowy PDF ze spadami i znacznikami cięcia, PNG, druk i .ics',
+  'seo.reg.calendar-maker.features.4': 'Własne daty i znak wodny, który możesz włączyć',
 });

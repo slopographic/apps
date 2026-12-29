@@ -162,4 +162,6 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.landing.compare.description': '在一张表中列出 Slopographic 的全部应用，附带与 Photopea、Acrobat、QuickBooks 等工具的并排对比链接，以及它们的功能和文件类型。',
   'seo.landing.translate.title': '浏览器中的私密翻译：文本与字幕 | Slop Translate',
   'seo.landing.translate.description': '在你的设备上，借助浏览器翻译器或 AI 模型翻译文本和 SRT 或 VTT 字幕。保留时间码和术语，不会上传任何内容。',
+  'seo.landing.calendar-maker.title': '免费可打印日历制作工具，含公共假日 | Slopographic',
+  'seo.landing.calendar-maker.description': '用您的照片和节假日设计月历、年历、周历和墙面规划表，下载可直接打印的 PDF。无水印。',
 });

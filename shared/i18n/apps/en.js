@@ -49,6 +49,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.mq.translate': 'Private translator',
   'seo.mq.recorder': 'Screen recorder',
   'seo.mq.shrink': 'Video compressor to a target size',
+  'seo.mq.calendar-maker': 'Printable calendar maker',
   'seo.mq.audio': 'Audio editor and MP3 cutter',
   'seo.mq.stems': 'Vocal remover and stem splitter',
   'seo.mq.signature': 'Email signature generator',

@@ -53,6 +53,7 @@
     "translate": {"create":["new_translation"],"add":["add_glossary_terms"],"ops":[]},
     "recorder": {"create":["new_recording"],"add":["add_recording"],"ops":[]},
     "shrink": {"create":["new_shrink"],"add":["add_video"],"ops":[]},
+    "calendar-maker": {"create":["new_calendar"],"add":["add_dates"],"ops":[]},
     "audio": {"create":["new_audio"],"add":["add_audio","insert_silence"],"ops":[]},
     "stems": {"create":["new_split"],"add":["add_song"],"ops":[]},
     "signature": {"create":["new_signature"],"add":["add_links","add_picture"],"ops":[]},

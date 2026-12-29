@@ -1,0 +1,156 @@
+// What every calendar layout draws with: the colour themes, the sizes that follow the paper, month and weekday names in
+// the calendar's language, the title, letterspaced small capitals, a mini month and the moon. Pure; also module.exports.
+// window.CalLayout:
+//   THEMES        context(design, env) -> ctx (colours, fonts, names, the printable area, sizes)
+//   newPage(ctx) -> page          title(ctx, months) -> string       moon(page, ctx, x, y, r, phase)
+//   heading(page, ctx, x, y, text, size, style)      the big name, in the title font
+//   caps(page, ctx, x, y, text, style)               small spaced capitals, centred on x
+//   dress(page, ctx, month)                          the artwork in the page's corners, when that is chosen
+//   mini(page, ctx, box, y, m, opts)      color(ctx, mark) -> hex
+(function (root, factory) {
+  const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
+  const api = factory(need('SlopDates', '../../../shared/calendar/grid.js'), need('SlopPage', '../../../shared/pagedraw/page.js'),
+    need('SlopPaper', '../../../shared/pagedraw/paper.js'), need('CalDesign', '../core/design.js'), need('SlopArt', '../../../shared/pagedraw/art/art.js'));
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  root.CalLayout = api;
+})(typeof window !== 'undefined' ? window : globalThis, function (D, Page, Paper, Design, Art) {
+  'use strict';
+  const theme = (paper, ink, muted, line, accent, off, tint, faith, own, extra) => ({ paper, ink, muted, line, accent, off, tint, faith, own, extra });
+  const THEMES = {
+    blush: theme('#fffdfc', '#3a2b31', '#a8939a', '#f0dfe2', '#a8455f', '#c0364f', '#fcf0f1', '#7a4fa8', '#2b6a92', '#6b7a55'),
+    sage: theme('#fdfdfa', '#263228', '#8c9a8a', '#dde5d8', '#4f6b52', '#a8503c', '#f1f4ec', '#66548f', '#2c6478', '#6f7040'),
+    lavender: theme('#fdfcff', '#2e2a41', '#938ea8', '#e3def0', '#65539b', '#b03560', '#f3f0fb', '#2f6f8a', '#1f6a5a', '#7d6a3a'),
+    clean: theme('#ffffff', '#17181a', '#8a8f98', '#d5d8de', '#17181a', '#c8102e', '#f4f5f7', '#6d3fbf', '#0b63c5', '#4d6b57'),
+    nordic: theme('#ffffff', '#1d2a36', '#8093a5', '#cfdae4', '#1f5f8b', '#b23a48', '#eef3f7', '#5b4b9a', '#0f7c8c', '#56725f'),
+    warm: theme('#fbf6ee', '#33261c', '#9a8673', '#e3d5c2', '#b4532a', '#b3261e', '#f3eadc', '#7a4a86', '#2f6b73', '#6f7440'),
+    forest: theme('#ffffff', '#16261c', '#7d8f83', '#cddbd1', '#1f6b45', '#b5422b', '#edf4ef', '#60479a', '#20628f', '#77652b'),
+    rose: theme('#fffafb', '#33202a', '#a18592', '#efd9e1', '#b03a67', '#c01f3f', '#fbeef3', '#6f48a8', '#2b6c96', '#6c7350'),
+    night: theme('#15171c', '#e9ebef', '#8b92a0', '#333844', '#8fc1ff', '#ff7b86', '#1e2129', '#c3a6ff', '#7fd4ff', '#a9d29b'),
+    mono: theme('#ffffff', '#000000', '#6f6f6f', '#c4c4c4', '#000000', '#000000', '#efefef', '#333333', '#000000', '#333333'),
+  };
+  const RTL = /^(ar|he|fa|ur|yi|dv|ps)\b/;
+  const TEXT = { s: 0.85, m: 1, l: 1.2 };
+
+  const fmts = new Map();
+  function format(lang, opts) {
+    const id = lang + JSON.stringify(opts);
+    if (!fmts.has(id)) fmts.set(id, new Intl.DateTimeFormat(lang, Object.assign({ timeZone: 'UTC', calendar: 'gregory' }, opts)));
+    return fmts.get(id);
+  }
+  const at = (k) => new Date(k + 'T12:00:00Z');
+  const cap = (s, lang) => (s ? s.charAt(0).toLocaleUpperCase(lang) + s.slice(1) : s);
+
+  /** env: { lang, measure, days (CalMarks), photo(i, w, h) -> ref | null, second(key) -> string } */
+  function context(design, env) {
+    const paper = Paper.size(design.paper, Design.orientation(design), design.custom);
+    const lang = env.lang || 'en';
+    const colors = Object.assign({}, THEMES[design.theme] || THEMES.clean);
+    if (design.accent) colors.accent = design.accent;
+    const region = (design.countries[0] && design.countries[0].cc) || (lang.match(/-([A-Z]{2})\b/) || [])[1] || '';
+    const rules = D.weekRules(region);
+    const weekStart = design.weekStart === 'auto' ? rules.first : design.weekStart;
+    const short = Math.min(paper.w, paper.h);
+    const margin = Math.min(design.margin, short * 0.12);
+    const binding = design.binding ? Math.max(9, short * 0.05) : 0;
+    const corners = design.art && design.artPlace === 'corners';
+    const foot = corners ? short * 0.055 : 0;   // room for the sprig in the lower corner
+    const area = { x: margin, y: margin + binding, w: paper.w - 2 * margin, h: paper.h - 2 * margin - binding - foot };
+    const unit = (short / 100) * TEXT[design.text];
+    return {
+      design, env, paper, lang, colors, weekStart, weekend: rules.weekend, rtl: RTL.test(lang), area, margin, unit, font: design.font,
+      titleFont: design.titleFont || design.font, corners: !!corners,
+      months: D.months(design.year, design.start, design.count),
+      days: env.days || new Map(),
+      day: (k) => (env.days && env.days.get(k)) || null,
+      monthName: (y, m, style = 'long') => cap(format(lang, { month: style }).format(at(D.key(y, m, 15))), lang),
+      weekdayName: (dow, style = 'short') => cap(format(lang, { weekday: style }).format(at(D.key(2023, 1, 1 + dow))), lang),   // 1 January 2023 was a Sunday
+      number: (n) => new Intl.NumberFormat(lang, { useGrouping: false }).format(n),
+      dayMonth: (k) => format(lang, { day: 'numeric', month: 'short' }).format(at(k)),
+      weekNumber: (k) => (design.weekNums === 'us' ? D.usWeek(D.add(k, (6 - D.weekday(k) + 7) % 7)) : D.isoWeek(D.add(k, (4 - D.weekday(k) + 7) % 7)).week),
+    };
+  }
+
+  function newPage(ctx) {
+    const page = Page.create(ctx.paper.w, ctx.paper.h, { measure: ctx.env.measure });
+    const b = ctx.design.bleed;
+    page.rect(-b, -b, ctx.paper.w + 2 * b, ctx.paper.h + 2 * b, { fill: ctx.colors.paper });
+    if (ctx.design.hole) page.circle(ctx.paper.w / 2, 7, 2.5, { stroke: ctx.colors.muted, sw: 0.2 });
+    return page;
+  }
+
+  /** The big name of a page. A title font has one weight only; the plain font is set bold. */
+  function heading(page, ctx, x, y, text, size, style) {
+    const script = ctx.design.titleFont === 'script' || ctx.design.titleFont === 'hand';
+    return page.text(x, y, text, Object.assign({ font: ctx.titleFont, size: size * (script ? 1.2 : 1), bold: !ctx.design.titleFont, fill: ctx.colors.accent }, style));
+  }
+  // scripts whose letters may be set apart; joined and combining scripts are left as they are
+  const SPACEABLE = /^[\u0020-\u024f\u0370-\u052f\u1e00-\u1fff\u2000-\u206f\u20a0-\u20bf]*$/;
+  function caps(page, ctx, x, y, text, style) {
+    const value = String(text).toLocaleUpperCase(ctx.lang);
+    const size = style.size || 3, track = size * (style.track == null ? 0.18 : style.track);
+    const st = Object.assign({ font: ctx.font, fill: ctx.colors.muted }, style, { align: 'left', max: undefined, track: undefined });
+    const chars = Array.from(value);
+    const widths = chars.map((c) => page.width(c, st));
+    const total = widths.reduce((a, b) => a + b, 0) + track * (chars.length - 1);
+    if (!SPACEABLE.test(value) || (style.max && total > style.max)) return page.text(x, y, value, Object.assign({}, st, { align: 'center', max: style.max }));
+    let at = x - total / 2;
+    chars.forEach((c, i) => { if (c !== ' ') page.text(at, y, c, st); at += widths[i] + track; });
+    return null;
+  }
+  /** The artwork around a page's corners, drawn before anything else so that words lie on top. */
+  function dress(page, ctx, month) {
+    if (ctx.corners) Art.draw(page, ctx.design.art, { x: -ctx.design.bleed, y: -ctx.design.bleed, w: ctx.paper.w + 2 * ctx.design.bleed, h: ctx.paper.h + 2 * ctx.design.bleed }, { month, place: 'corners', seed: ctx.design.year });
+  }
+
+  /** "2027", or "2027–2028" for a year that does not start in January. */
+  function title(ctx, months = ctx.months) {
+    if (ctx.design.title) return ctx.design.title;
+    const a = months[0].y, b = months[months.length - 1].y;
+    return a === b ? ctx.number(a) : ctx.number(a) + '–' + ctx.number(b);
+  }
+
+  /** phase 0 new (filled), 1 first quarter, 2 full (ring), 3 last quarter. Seen from the northern hemisphere. */
+  function moon(page, ctx, x, y, r, phase) {
+    const c = ctx.colors.muted;
+    if (phase === 0) { page.circle(x, y, r, { fill: ctx.colors.ink }); return; }
+    page.circle(x, y, r, { stroke: c, sw: r * 0.18 });
+    if (phase === 1) page.path(`M ${x} ${y - r} A ${r} ${r} 0 0 1 ${x} ${y + r} Z`, { fill: c });
+    if (phase === 3) page.path(`M ${x} ${y - r} A ${r} ${r} 0 0 0 ${x} ${y + r} Z`, { fill: c });
+  }
+
+  const color = (ctx, mark) => mark.color || { public: ctx.colors.off, own: ctx.colors.own, faith: ctx.colors.faith, observance: ctx.colors.extra, day: ctx.colors.extra, season: ctx.colors.extra }[mark.kind] || ctx.colors.ink;
+  /** The colour of a day's number. */
+  function numberColor(ctx, k) {
+    const info = ctx.day(k);
+    if (info && info.off) return ctx.colors.off;
+    if (ctx.design.redWeekend && ctx.weekend.includes(D.weekday(k))) return ctx.colors.off;
+    return ctx.colors.ink;
+  }
+  /** The x of column c of n in a box, mirrored for a right-to-left language. */
+  const column = (ctx, box, c, n) => box.x + ((ctx.rtl ? n - 1 - c : c) * box.w) / n;
+
+  /** A small month in box { x, y, w, h }. opts: { year: true to add the year to the name, numbers: week numbers } */
+  function mini(page, ctx, box, y, m, opts = {}) {
+    const weeks = D.monthGrid(y, m, ctx.weekStart, 6);
+    const cw = box.w / 7, rh = box.h / 8.1;
+    const size = Math.min(rh * 0.78, cw * 0.56);
+    const font = ctx.font;
+    page.text(box.x + box.w / 2, box.y + rh * 0.85, ctx.monthName(y, m) + (opts.year ? ' ' + ctx.number(y) : ''), { font, size: size * 1.2, bold: true, fill: ctx.colors.accent, align: 'center', max: box.w });
+    for (let c = 0; c < 7; c++) {
+      const dow = (ctx.weekStart + c) % 7;
+      page.text(column(ctx, box, c, 7) + cw / 2, box.y + rh * 1.85, ctx.weekdayName(dow, 'narrow'), { font, size: size * 0.82, fill: ctx.colors.muted, align: 'center' });
+    }
+    page.line(box.x, box.y + rh * 2.1, box.x + box.w, box.y + rh * 2.1, { stroke: ctx.colors.line, sw: Math.min(0.25, rh * 0.06) });
+    weeks.forEach((week, r) => week.forEach((d, c) => {
+      if (!d.in) return;
+      const x = column(ctx, box, c, 7) + cw / 2, base = box.y + rh * (3 + r) - rh * 0.12;
+      const info = ctx.day(d.key);
+      const marked = info && info.list.some((e) => e.kind === 'own' || e.kind === 'faith');
+      if (info && info.off) page.circle(x, base - size * 0.36, Math.min(cw, rh) * 0.47, { fill: ctx.colors.tint });
+      page.text(x, base, ctx.number(d.d), { font, size, fill: numberColor(ctx, d.key), bold: !!(info && info.off), align: 'center' });
+      if (marked) page.circle(x, base + rh * 0.14, Math.max(0.2, size * 0.08), { fill: color(ctx, info.list.find((e) => e.kind === 'own' || e.kind === 'faith')) });
+    }));
+  }
+
+  return { THEMES, context, newPage, title, heading, caps, dress, moon, color, numberColor, column, mini };
+});

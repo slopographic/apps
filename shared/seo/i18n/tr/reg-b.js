@@ -263,4 +263,11 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.reg.translate.features.1': 'Tarayıcının kendi çevirmeni ya da bu cihazdaki bir yapay zekâ modeli',
   'seo.reg.translate.features.2': 'Dili algılar; korunacak terimler için bir sözlük',
   'seo.reg.translate.features.3': 'İki kutu ya da satır satır; kopyalama, indirme ya da tek dosyada iki dil',
+  'seo.reg.calendar-maker.title': 'Yazdırılabilir takvim oluşturucu',
+  'seo.reg.calendar-maker.tagline': 'Resimleriniz ve tatillerle bir takvim tasarlayıp yazdırın. Hiçbir şey yüklenmez.',
+  'seo.reg.calendar-maker.features.0': 'A6’dan A1’e ay, yıl, hafta ve duvar planlayıcı sayfaları',
+  'seo.reg.calendar-maker.features.1': '250 ülke ve bölgenin, eyaletleriyle birlikte tatilleri ve dinî takvimler',
+  'seo.reg.calendar-maker.features.2': 'Çizim çiçekler, dağlar ve daha fazlası ya da her aya bir fotoğraf',
+  'seo.reg.calendar-maker.features.3': 'Taşma payı ve kesim işaretli vektör PDF, PNG, yazdırma ve .ics',
+  'seo.reg.calendar-maker.features.4': 'Kendi tarihleriniz ve isterseniz açabileceğiniz filigran',
 });

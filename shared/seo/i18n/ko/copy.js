@@ -194,4 +194,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.page.how-it-works.description': 'Slopographic 앱의 작동 방식입니다. 파일이 기기에 머무는 방식, 사용하는 브라우저 API, 모든 네트워크 요청, 직접 확인하는 방법을 설명합니다.',
   'seo.app.translate.title': 'Slop Translate: 텍스트와 자막을 위한 개인 번역기 | Slopographic',
   'seo.app.translate.description': '텍스트, Markdown, SRT·VTT 자막을 브라우저에서 번역합니다. 시간을 유지하고 용어집으로 용어를 관리합니다. 아무것도 업로드되지 않습니다.',
+  'seo.app.calendar-maker.title': 'Slop Calendar Maker: 공휴일이 들어간 인쇄용 달력, 무료 | Slopographic',
+  'seo.app.calendar-maker.description': '사진이나 꽃 그림, 250개 국가와 지역의 공휴일, 종교 달력을 넣은 인쇄용 달력을 만드세요. 무료이며 아무것도 업로드되지 않습니다.',
 });

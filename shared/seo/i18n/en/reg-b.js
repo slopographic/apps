@@ -1,10 +1,6 @@
 /* SEO copy, English (the source): reg-b. Written by tools/seo/tables.mjs from shared/apps.js: edit that, not this file.
  * Read by tools/seo (shared/seo/i18n.mjs), never by a page. Rules: shared/seo/i18n/README.md. */
 window.SlopI18n && window.SlopI18n.add('en', {
-  'seo.reg.checksum.features.1': 'Check a file against a published hash',
-  'seo.reg.checksum.features.2': 'Reads the file on this device',
-  'seo.reg.unzip.title': 'Archive extractor: ZIP, RAR, 7z and TAR',
-  'seo.reg.unzip.tagline': 'Open ZIP, RAR, 7z and TAR files and extract them. Nothing uploaded.',
   'seo.reg.unzip.features.0': 'ZIP (ZIP64, passwords and AES), RAR 4 and 5, 7z, TAR, GZ, BZ2, XZ, CAB and ISO',
   'seo.reg.unzip.features.1': 'Browse the folder tree; preview pictures, text, sound, video and PDFs',
   'seo.reg.unzip.features.2': 'Extract one file, the ticked ones or all, into a folder or Slop Drive',
@@ -63,6 +59,13 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.reg.shrink.features.2': 'Picture size and frame rate picked for the goal, or your own',
   'seo.reg.shrink.features.3': 'Fast on this browser\'s own encoder, the video engine for the rest',
   'seo.reg.shrink.features.4': 'MP4 or WebM; save to Slop Drive or open in SlopCut',
+  'seo.reg.calendar-maker.title': 'Printable calendar maker',
+  'seo.reg.calendar-maker.tagline': 'Design a calendar with your pictures and holidays, and print it. Nothing uploaded.',
+  'seo.reg.calendar-maker.features.0': 'Month, year, week and wall planner pages from A6 to A1',
+  'seo.reg.calendar-maker.features.1': 'Public holidays for 250 countries and their regions, and faith calendars',
+  'seo.reg.calendar-maker.features.2': 'Drawn flowers, mountains and more, or a photo for each month',
+  'seo.reg.calendar-maker.features.3': 'Vector PDF with bleed and crop marks, PNG, print and .ics',
+  'seo.reg.calendar-maker.features.4': 'Your own dates, and a watermark you can switch on',
   'seo.reg.audio.title': 'Audio editor and MP3 cutter',
   'seo.reg.audio.tagline': 'Cut, join and clean up audio, then save MP3 or WAV. Nothing uploaded.',
   'seo.reg.audio.features.0': 'A wave with zoom: select, cut, copy, paste, trim, delete or silence',

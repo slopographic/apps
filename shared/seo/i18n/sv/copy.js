@@ -194,4 +194,6 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.page.how-it-works.title': 'Så fungerar Slopographic: lokala filer, lagring och nätverk | Slopographic',
   'seo.page.how-it-works.crumb': 'Så fungerar det',
   'seo.page.how-it-works.description': 'Så fungerar Slopographic-apparna: filerna stannar på din enhet, vilka webbläsar-API:er de använder, varje nätverksanrop och hur du själv kontrollerar det.',
+  'seo.app.calendar-maker.title': 'Slop Calendar Maker: skriv ut kalender med helgdagar, gratis | Slopographic',
+  'seo.app.calendar-maker.description': 'Gör en kalender att skriva ut med foton eller tecknade blommor, helgdagar för 250 länder och områden och religiösa kalendrar. Gratis, inget laddas upp.',
 });

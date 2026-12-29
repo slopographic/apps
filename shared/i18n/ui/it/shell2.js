@@ -81,4 +81,5 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ui.theme.not_listed': 'Quel tema non è nell’elenco.',
   'ui.theme.no_storage': 'Impossibile salvare: l’archiviazione del browser è bloccata.',
   'ui.appdesc.translate': 'Traduce testo, Markdown e sottotitoli su questo dispositivo con il traduttore del browser o un modello IA; i sottotitoli mantengono i tempi e un glossario conserva i tuoi termini.',
+  'ui.appdesc.calendar-maker': 'Crea un calendario da stampare con le tue foto o disegni, le festività e i calendari religiosi, e salva un PDF pronto per la stampa. Tutto su questo dispositivo.',
 });
