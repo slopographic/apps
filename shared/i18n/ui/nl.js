@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.replace': 'Vervangen',
   'ui.new_document': 'Nieuw document',
   'ui.close_name': '{name} sluiten',
+  'ui.sheet.split': 'Gesplitst scherm: pagina in beeld houden',
+  'ui.sheet.full': 'Paneel over de pagina leggen',
   'ui.nothing_here': 'Hier staat niets',
   'ui.none_dot': 'Geen.',
   'ui.no_drive': 'Slop Drive is hier niet beschikbaar',

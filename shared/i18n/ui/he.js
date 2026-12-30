@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('he', {
   'ui.replace': 'החלפה',
   'ui.new_document': 'מסמך חדש',
   'ui.close_name': 'סגירת {name}',
+  'ui.sheet.split': 'מסך מפוצל: הדף נשאר בתצוגה',
+  'ui.sheet.full': 'החלונית תכסה את הדף',
   'ui.nothing_here': 'אין כאן כלום',
   'ui.none_dot': 'ללא.',
   'ui.no_drive': 'Slop Drive לא זמין כאן',

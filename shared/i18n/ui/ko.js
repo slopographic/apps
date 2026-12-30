@@ -41,6 +41,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.replace': '바꾸기',
   'ui.new_document': '새 문서',
   'ui.close_name': '{name} 닫기',
+  'ui.sheet.split': '화면 분할: 페이지를 계속 보기',
+  'ui.sheet.full': '패널로 페이지 가리기',
   'ui.nothing_here': '여기에는 아무것도 없습니다',
   'ui.none_dot': '없음.',
   'ui.no_drive': '여기서는 Slop Drive를 사용할 수 없습니다',

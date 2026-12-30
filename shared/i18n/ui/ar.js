@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ui.replace': 'استبدال',
   'ui.new_document': 'مستند جديد',
   'ui.close_name': 'إغلاق {name}',
+  'ui.sheet.split': 'شاشة مقسومة: إبقاء الصفحة ظاهرة',
+  'ui.sheet.full': 'اجعل اللوحة تغطي الصفحة',
   'ui.nothing_here': 'لا شيء هنا',
   'ui.none_dot': 'لا شيء.',
   'ui.no_drive': 'Slop Drive غير متاح هنا',

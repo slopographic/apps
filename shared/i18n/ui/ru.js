@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'ui.replace': 'Заменить',
   'ui.new_document': 'Новый документ',
   'ui.close_name': 'Закрыть {name}',
+  'ui.sheet.split': 'Разделить экран: страница остаётся видна',
+  'ui.sheet.full': 'Панель поверх страницы',
   'ui.nothing_here': 'Здесь пусто',
   'ui.none_dot': 'Нет.',
   'ui.no_drive': 'Slop Drive здесь недоступен',

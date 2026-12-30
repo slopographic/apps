@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.replace': 'Ersätt',
   'ui.new_document': 'Nytt dokument',
   'ui.close_name': 'Stäng {name}',
+  'ui.sheet.split': 'Delad skärm: behåll sidan i sikte',
+  'ui.sheet.full': 'Låt panelen täcka sidan',
   'ui.nothing_here': 'Här finns inget',
   'ui.none_dot': 'Inga.',
   'ui.no_drive': 'Slop Drive är inte tillgängligt här',

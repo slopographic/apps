@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('ha', {
   'ui.replace': 'Musanya',
   'ui.new_document': 'Sabuwar takarda',
   'ui.close_name': 'Rufe {name}',
+  'ui.sheet.split': 'Raba allo: a ci gaba da ganin shafin',
+  'ui.sheet.full': 'Bar faifan ya rufe shafin',
   'ui.nothing_here': 'Babu komai a nan',
   'ui.none_dot': 'Babu.',
   'ui.no_drive': 'Babu Slop Drive a nan',
