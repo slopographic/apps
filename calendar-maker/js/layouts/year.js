@@ -41,7 +41,7 @@
       const at = { x: -design.bleed, y: -design.bleed, w: ctx.paper.w + 2 * design.bleed, h: ctx.paper.h * share + design.bleed };
       const ref = design.photo === 'top' && ctx.env.photo ? ctx.env.photo(index, at.w, at.h) : null;
       if (ref) page.image(at.x, at.y, at.w, at.h, ref);
-      else if (drawn) Art.draw(page, design.art, at, { month: months[0].m === 1 ? 6 : months[0].m, seed: design.year + index });
+      else if (drawn) Art.draw(page, design.art, at, { month: months[0].m === 1 ? 6 : months[0].m, seed: design.year + design.seed * 101 + index });
       if (ref || drawn) box = { x: area.x, y: ctx.paper.h * share + ctx.margin * 0.4, w: area.w, h: ctx.paper.h * (1 - share) - ctx.margin * 1.4 };
     }
     const headH = Math.min(box.h * 0.1, unit * 11);

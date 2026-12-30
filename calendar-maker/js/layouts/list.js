@@ -1,5 +1,5 @@
 // The list calendar (the family calendar on the kitchen wall): a month to a page, a line for every day with its date,
-// weekday, holidays and moon down one side, and columns beside them, one for each person, meal or habit. The month can
+// weekday, holidays and moon down one side (either one), and columns beside them, one for each person, meal or habit. The month can
 // run in one block or as two halves side by side. An own date written "Alva: dentist" lands in the column named Alva.
 // Pure; also module.exports. window.CalList:  pages(ctx) -> [{ page, label }]
 (function (root, factory) {
@@ -30,8 +30,9 @@
     const headH = columns.some(Boolean) ? Math.max(4.5, unit * 3.8) : Math.max(4, unit * 3);
     const dateW = Math.min(box.w * 0.62, Math.max(box.w * (columns.length > 5 ? 0.26 : 0.32), unit * 27));
     const cw = (box.w - dateW) / columns.length, rh = (box.h - headH) / rows, sw = Math.max(0.12, unit * 0.09);
-    const colX = (i) => (ctx.rtl ? box.x + box.w - dateW - (i + 1) * cw : box.x + dateW + i * cw);
-    const dateX = ctx.rtl ? box.x + box.w - dateW : box.x;
+    const onRight = (design.dateSide === 'end') !== !!ctx.rtl;   // the date column's side; 'start' is where reading starts
+    const colsX = onRight ? box.x : box.x + dateW, dateX = onRight ? box.x + box.w - dateW : box.x;
+    const colX = (i) => colsX + (ctx.rtl ? columns.length - 1 - i : i) * cw;
     const start = ctx.rtl ? 'right' : 'left', end = ctx.rtl ? 'left' : 'right', dir = ctx.rtl ? -1 : 1;
     const number = Math.min(rh * 0.72, dateW * 0.2, unit * 4.6);
     const small = Math.max(1.3, Math.min(rh * 0.3, unit * 1.75, dateW * 0.07));
@@ -79,10 +80,7 @@
     }
     page.line(box.x, box.y + headH, box.x + box.w, box.y + headH, { stroke: colors.muted, sw: sw * 1.6 });
     page.line(box.x, bottom, box.x + box.w, bottom, { stroke: colors.muted, sw });
-    for (let i = 0; i < columns.length; i++) {
-      const x = ctx.rtl ? colX(i) + cw : colX(i);
-      page.line(x, box.y, x, bottom, { stroke: colors.line, sw });
-    }
+    for (let i = 0; i <= columns.length; i++) page.line(colsX + i * cw, box.y, colsX + i * cw, bottom, { stroke: colors.line, sw });
     page.rect(box.x, box.y, box.w, bottom - box.y, { stroke: colors.line, sw });
   }
 
@@ -100,7 +98,7 @@
     const drawn = !ref && !!design.art && design.artPlace === 'banner';
     if (ref || drawn) {
       if (ref) page.image(at.x, at.y, at.w, at.h, ref);
-      else Art.draw(page, design.art, at, { month: m, seed: design.year });
+      else Art.draw(page, design.art, at, { month: m, seed: design.year + design.seed * 101 });
       box = design.photo === 'top' ? { x: area.x, y: paper.h * share + margin * 0.5, w: area.w, h: paper.h * (1 - share) - margin * 1.5 }
         : { x: area.x, y: area.y, w: area.w, h: paper.h * (1 - share) - area.y - margin * 0.4 };
     }

@@ -56,14 +56,21 @@
     const foot = corners ? short * 0.055 : 0;   // room for the sprig in the lower corner
     const area = { x: margin, y: margin + binding, w: paper.w - 2 * margin, h: paper.h - 2 * margin - binding - foot };
     const unit = (short / 100) * TEXT[design.text];
+    const own = Design.renameMap(design.renames);
+    /** A month or weekday name, or the person's own word for its full name, cut down where a short one is asked for. */
+    function named(date, part, style) {
+      const mine = own.size && own.get(format(lang, { [part]: 'long' }).format(date).toLocaleLowerCase());
+      if (!mine) return cap(format(lang, { [part]: style }).format(date), lang);
+      return style === 'long' ? mine : Array.from(mine).slice(0, style === 'narrow' ? 1 : 3).join('');
+    }
     return {
       design, env, paper, lang, colors, weekStart, weekend: rules.weekend, rtl: RTL.test(lang), area, margin, unit, font: design.font,
       titleFont: design.titleFont || design.font, corners: !!corners,
       months: D.months(design.year, design.start, design.count),
       days: env.days || new Map(),
       day: (k) => (env.days && env.days.get(k)) || null,
-      monthName: (y, m, style = 'long') => cap(format(lang, { month: style }).format(at(D.key(y, m, 15))), lang),
-      weekdayName: (dow, style = 'short') => cap(format(lang, { weekday: style }).format(at(D.key(2023, 1, 1 + dow))), lang),   // 1 January 2023 was a Sunday
+      monthName: (y, m, style = 'long') => named(at(D.key(y, m, 15)), 'month', style),
+      weekdayName: (dow, style = 'short') => named(at(D.key(2023, 1, 1 + dow)), 'weekday', style),   // 1 January 2023 was a Sunday
       number: (n) => new Intl.NumberFormat(lang, { useGrouping: false }).format(n),
       dayMonth: (k) => format(lang, { day: 'numeric', month: 'short' }).format(at(k)),
       weekNumber: (k) => (design.weekNums === 'us' ? D.usWeek(D.add(k, (6 - D.weekday(k) + 7) % 7)) : D.isoWeek(D.add(k, (4 - D.weekday(k) + 7) % 7)).week),
@@ -99,7 +106,7 @@
   }
   /** The artwork around a page's corners, drawn before anything else so that words lie on top. */
   function dress(page, ctx, month) {
-    if (ctx.corners) Art.draw(page, ctx.design.art, { x: -ctx.design.bleed, y: -ctx.design.bleed, w: ctx.paper.w + 2 * ctx.design.bleed, h: ctx.paper.h + 2 * ctx.design.bleed }, { month, place: 'corners', seed: ctx.design.year });
+    if (ctx.corners) Art.draw(page, ctx.design.art, { x: -ctx.design.bleed, y: -ctx.design.bleed, w: ctx.paper.w + 2 * ctx.design.bleed, h: ctx.paper.h + 2 * ctx.design.bleed }, { month, place: 'corners', seed: ctx.design.year + ctx.design.seed * 101 });
   }
 
   /** "2027", or "2027–2028" for a year that does not start in January. */

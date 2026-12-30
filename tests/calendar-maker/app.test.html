@@ -138,6 +138,20 @@ describe('Slop Calendar Maker', () => {
     await waitFor(() => q('.cm-sec-options').hidden, { timeout: 10000 });
   }, { timeout: 90000 });
 
+  it('Random style picks another look in one Undo step; the list can have its date column on the far side', async () => {
+    const before = JSON.stringify([app().design.art, app().design.theme, app().design.seed]);
+    q('.cm-random').click();
+    expect(JSON.stringify([app().design.art, app().design.theme, app().design.seed])).not.toBe(before);
+    app().undo();
+    expect(JSON.stringify([app().design.art, app().design.theme, app().design.seed])).toBe(before);
+    app().set({ layout: 'list', columns: ['Anna', 'Ben'], dateSide: 'end' });
+    await settled();
+    const x = (s) => { const n = [...q('#cm-pages svg').querySelectorAll('text')].find((e) => e.textContent === s); return n ? +n.getAttribute('x') : NaN; };   // NaN until redrawn
+    await waitFor(() => x('Anna') < x('15'), { timeout: 20000 });
+    app().set({ layout: 'month', dateSide: 'start', renames: 'January = Snow month' });
+    await waitFor(() => pageTexts().some((s) => s.includes('Snow month')), { timeout: 20000 });
+  }, { timeout: 90000 });
+
   it('the Add pictures, Import .ics and Open design buttons hand their files in; From Slop Calendar reads its events', async () => {
     const give = (files) => { W().SlopIntake.pickFiles = async () => files; };
     const button = (text) => qa('button').find((b) => b.textContent === text);

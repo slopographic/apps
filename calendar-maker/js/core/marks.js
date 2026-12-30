@@ -4,10 +4,11 @@
 //       items: SlopHolidays.collect(); countryLang: { SE: 'sv', … } the country's own language
 //       off: a public holiday of one of the chosen countries. kind: public own faith observance day season
 (function (root, factory) {
-  const api = factory(root.SlopDates || (typeof require === 'function' ? require('../../../shared/calendar/grid.js') : null));
+  const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
+  const api = factory(need('SlopDates', '../../../shared/calendar/grid.js'), need('CalDesign', './design.js'));
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.CalMarks = api;
-})(typeof window !== 'undefined' ? window : globalThis, function (D) {
+})(typeof window !== 'undefined' ? window : globalThis, function (D, Design) {
   'use strict';
   const ORDER = { public: 0, own: 1, faith: 2, observance: 3, day: 4, season: 5 };
   const primary = (tag) => String(tag || '').split(/[-_]/)[0].toLowerCase();
@@ -38,7 +39,7 @@
 
   function build(items, design, opts) {
     const { lang, from, to, countryLang } = opts;
-    const days = new Map();
+    const days = new Map(), mine = Design.renameMap(design.renames);
     const day = (date) => { if (!days.has(date)) days.set(date, { off: false, moon: null, list: [] }); return days.get(date); };
     const put = (date, entry, cc) => {
       const list = day(date).list, key = entry.text.toLowerCase();
@@ -52,7 +53,8 @@
       if (item.date < from || item.date > to) continue;
       if (item.kind === 'moon') { day(item.date).moon = item.phase; continue; }
       if (item.kind === 'public') day(item.date).off = true;
-      put(item.date, { text: nameOf(item, design, lang, countryLang), kind: item.kind, color: '', approx: !!item.approx }, item.cc);
+      const name = nameOf(item, design, lang, countryLang);
+      put(item.date, { text: mine.get(name.toLocaleLowerCase()) || name, kind: item.kind, color: '', approx: !!item.approx }, item.cc);
     }
     for (const e of own(design.events, from, to)) put(e.date, { text: e.text, kind: 'own', color: e.color, approx: false });
     const countries = new Set(design.countries.map((c) => c.cc));

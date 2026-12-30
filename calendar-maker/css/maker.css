@@ -32,6 +32,8 @@ body { display: flex; flex-direction: column; background: var(--sl-bg); color: v
 .cm-color { width: 100%; height: 34px; padding: 2px; border: 1px solid var(--sl-border); border-radius: 8px; background: transparent; }
 .cm-more summary { cursor: pointer; font-size: 13px; font-weight: 600; min-height: 28px; }
 .cm-several { display: grid; gap: 6px; padding-top: 6px; }
+.cm-renames { width: 100%; box-sizing: border-box; resize: vertical; }
+.cm-looks-wrap { display: grid; gap: 8px; }
 .cm-looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .cm-look { display: flex; flex-direction: column; gap: 4px; align-items: center; padding: 4px; border: 1px solid var(--sl-border); border-radius: 8px; background: transparent; color: inherit; cursor: pointer; font: inherit; min-width: 0; }
 .cm-look-art { display: block; width: 100%; aspect-ratio: 210 / 297; background: #fff; border-radius: 3px; overflow: hidden; }

@@ -13,12 +13,19 @@
       type: 'button', class: 'cm-look', 'data-look': look.id, onclick: () => app.set(look.patch) },
       el('span', { class: 'cm-look-art' }), el('span', { class: 'cm-look-name' }, t('calendar-maker.style.' + look.id)))));
     signature = '';
+    const surprise = el('button', { type: 'button', class: 'sui-btn cm-random', onclick: random }, t('calendar-maker.style.random'));
     bound(() => {
       const now = P.match(app.design);
       for (const b of grid.children) b.setAttribute('aria-pressed', String(b.dataset.look === now));
       refresh();
     });
-    return grid;
+    return el('div', { class: 'cm-looks-wrap' }, surprise, grid);
+  }
+
+  /** Another look than the one on now, with its drawing shuffled: one step of Undo. */
+  function random() {
+    const now = P.match(app.design), others = P.LIST.filter((l) => l.id !== now);
+    app.set(Object.assign({}, others[Math.floor(Math.random() * others.length)].patch, { seed: 1 + Math.floor(Math.random() * 9999) }));
   }
 
   /** The thumbnails follow the paper, language and week, not the artwork settings they each bring themselves. */

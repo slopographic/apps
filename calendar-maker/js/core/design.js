@@ -28,7 +28,7 @@
       observances: false, sets: [], extras: [], second: '', theme: 'blush', font: 'humanist', accent: '', text: 'm', grey: false,
       art: 'flowers', artPlace: 'banner', titleFont: 'script', header: 'centered',
       title: '', mini: true, adjacent: true, notes: false, legend: true, redWeekend: true, photo: 'none', events: [],
-      columns: ['', '', '', '', ''], boxes: false, halves: false, perPage: 0 };
+      columns: ['', '', '', '', ''], boxes: false, halves: false, perPage: 0, dateSide: 'start', seed: 0, renames: '' };
   }
 
   const one = (v, list, d) => (list.includes(v) ? v : d);
@@ -76,8 +76,19 @@
       legend: bool(s.legend, true), redWeekend: bool(s.redWeekend, true), photo: one(s.photo, ['none', 'top', 'left'], 'none'),
       events: (Array.isArray(s.events) ? s.events : []).map(event).filter(Boolean).slice(0, MAX_EVENTS),
       columns: columns(s.columns, d.columns), boxes: bool(s.boxes, false), halves: bool(s.halves, false),
+      dateSide: one(s.dateSide, ['start', 'end'], 'start'), seed: int(s.seed, 0, 9999, 0), renames: text(s.renames, 4000),
       perPage: one(Number(s.perPage), [0, 1, 2, 3, 4, 6, 12], 0),   // 0: what suits the layout
     };
+  }
+
+  /** The person's own words: Map of a printed name (lower case) -> what to print instead, from "name = own" lines. */
+  function renameMap(value) {
+    const map = new Map();
+    for (const line of String(value || '').split('\n')) {
+      const at = line.indexOf('='), from = line.slice(0, at).trim().toLocaleLowerCase(), to = line.slice(at + 1).trim();
+      if (at > 0 && from && to) map.set(from, to.slice(0, 60));
+    }
+    return map;
   }
 
   function orientation(design) {
@@ -97,5 +108,5 @@
     return cc ? base + '-' + cc : base === 'en' ? 'en-GB' : base;
   }
 
-  return { LAYOUTS, THEMES, ARTS, TITLE_FONTS, FONTS, SECONDS, PAPERS, SETS, EXTRAS, defaults, normalize, orientation, language, realDate };
+  return { LAYOUTS, THEMES, ARTS, TITLE_FONTS, FONTS, SECONDS, PAPERS, SETS, EXTRAS, defaults, normalize, renameMap, orientation, language, realDate };
 });

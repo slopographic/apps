@@ -49,7 +49,9 @@
     { name: 'months', type: 'integer', min: 1, max: 24, description: 'how many months' },
     { name: 'language', type: 'string', maxLength: 35, description: 'language of the calendar as a BCP 47 tag, e.g. sv-SE' },
     { name: 'title', type: 'string', maxLength: 80, description: 'a title printed on the pages' },
+    { name: 'names', type: 'string', maxLength: 4000, description: 'own words for printed month, weekday or holiday names, one "as printed = own" a line, e.g. "January = Snow month"' },
     { name: 'columns', type: 'string', maxLength: 220, description: 'for the list layout: column names separated by commas, e.g. "Anna, Ben, Cleo" or "Breakfast, Lunch, Dinner" (up to 8)' },
+    { name: 'date_column', type: 'enum', values: ['start', 'end'], description: 'for the list layout: the date before the columns (start) or after them, at the far side (end)' },
   ];
 
   C.register([
@@ -62,6 +64,8 @@
       if (v.months) patch.count = v.months;
       if (v.language) patch.lang = v.language;
       if (v.columns !== undefined) patch.columns = String(v.columns).split(',').map((x) => x.trim());
+      if (v.date_column) patch.dateSide = v.date_column;
+      if (v.names !== undefined) patch.renames = v.names;
       app.set(patch);
       return 'Ready: ' + summary() + ' export_calendar makes the file.';
     }, { description: 'Set up a calendar to print: year, layout, style, paper and whose holidays. Settings not given stay as they are.' }),

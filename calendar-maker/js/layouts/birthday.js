@@ -53,7 +53,7 @@
     const ref = design.photo !== 'none' && ctx.env.photo ? ctx.env.photo(index, at.w, at.h) : null;
     if (ref || drawn) {
       if (ref) page.image(at.x, at.y, at.w, at.h, ref);
-      else Art.draw(page, design.art, at, { month: months[0], seed: design.year });
+      else Art.draw(page, design.art, at, { month: months[0], seed: design.year + design.seed * 101 });
       box = { x: area.x, y: area.y, w: area.w, h: paper.h * (1 - share) - area.y - margin * 0.4 };
     }
     const gap = unit * 4, w = (box.w - gap * (months.length - 1)) / months.length;

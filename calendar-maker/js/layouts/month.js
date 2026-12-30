@@ -117,7 +117,7 @@
     const { box, photo, art } = split(ctx, index);
     L.dress(page, ctx, m);
     if (photo) page.image(photo.at.x, photo.at.y, photo.at.w, photo.at.h, photo.ref);
-    if (art) Art.draw(page, design.art, art, { month: m, seed: design.year });
+    if (art) Art.draw(page, design.art, art, { month: m, seed: design.year + design.seed * 101 });
     const headH = header(page, ctx, box, y, m);
     const nums = design.weekNums === 'off' ? 0 : Math.max(5, unit * 3.2);
     const weekdays = Math.max(3.5, unit * 3.4);

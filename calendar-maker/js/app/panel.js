@@ -57,8 +57,9 @@
         if (document.activeElement !== input) input.value = value;
       });
     });
+    const side = pick('dateSide', [['start', t('calendar-maker.list.date_start')], ['end', t('calendar-maker.list.date_end')]]);
     const list = el('div', { class: 'cm-group' }, field(t('calendar-maker.list.preset'), preset), field(t('calendar-maker.list.count'), count), inputs,
-      check('boxes', t('calendar-maker.list.boxes')), check('halves', t('calendar-maker.list.halves')), el('p', { class: 'sf-note' }, t('calendar-maker.list.hint')));
+      check('boxes', t('calendar-maker.list.boxes')), check('halves', t('calendar-maker.list.halves')), field(t('calendar-maker.list.date_side'), side), el('p', { class: 'sf-note' }, t('calendar-maker.list.hint')));
     const per = (values) => select(values.map((v) => [v, v ? String(v) : t('calendar-maker.list.per_auto')]), () => app.design.perPage, (v) => app.set({ perPage: Number(v) }));
     const planner = field(t('calendar-maker.list.per_page'), per([0, 1, 2, 3, 4, 6, 12])), birthday = field(t('calendar-maker.list.per_page'), per([0, 1, 2, 3]));
     bound(() => {
@@ -68,6 +69,15 @@
       if (section) section.hidden = !['list', 'planner', 'birthday'].includes(layout);
     });
     return [list, planner, birthday];
+  }
+
+  /** Own words for printed names, one "as printed = own" a line. */
+  function renames() {
+    const { el, bound } = app.fields;
+    const area = el('textarea', { class: 'sui-input cm-renames', rows: 4, maxlength: 4000, spellcheck: 'false', 'aria-label': t('calendar-maker.cal.renames'),
+      placeholder: t('calendar-maker.cal.renames_example'), onchange: () => app.set({ renames: area.value }) });
+    bound(() => { if (document.activeElement !== area) area.value = app.design.renames; });
+    return area;
   }
 
   function calendar() {
@@ -81,6 +91,7 @@
       field(t('calendar-maker.cal.week_start'), pick('weekStart', weeks, (v) => (v === 'auto' ? v : Number(v)))),
       field(t('calendar-maker.cal.week_nums'), pick('weekNums', ['off', 'iso', 'us'].map((v) => [v, t('calendar-maker.cal.week_' + v)]))),
       field(t('calendar-maker.cal.title'), text(() => app.design.title, (v) => app.set({ title: v }), t('calendar-maker.cal.title_hint'))),
+      more(t('calendar-maker.cal.renames'), renames(), app.fields.el('p', { class: 'sf-note' }, t('calendar-maker.cal.renames_hint'))),
     ];
   }
 
