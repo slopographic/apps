@@ -163,6 +163,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'calendar-maker.pic.remove': 'Ta bort bilden för {name}',
   'calendar-maker.pic.note': 'En bild per månad, i ordning. De stannar på den här enheten.',
   'calendar-maker.pic.empty': 'Ingen bild än',
+  'calendar-maker.pic.clear': 'Ta bort alla bilder',
+  'calendar-maker.pic.clear_text': 'Alla dina bilder tas bort ur kalendern. Filerna på din enhet rörs inte.',
   'calendar-maker.date.add': 'Lägg till datum…',
   'calendar-maker.date.import': 'Importera .ics…',
   'calendar-maker.date.from_app': 'Från Slop Calendar',

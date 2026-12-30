@@ -189,6 +189,10 @@ describe('Slop Calendar Maker', () => {
     expect(app().design.photo).toBe('none');
     card().click();
     expect(app().design.photo).toBe('top');
+    q('.cm-clear').click();   // asks first
+    await waitFor(() => q('.sui-dlg .sui-foot .sui-btn:last-child'), { timeout: 10000 });
+    q('.sui-dlg .sui-foot .sui-btn:last-child').click();
+    await waitFor(() => !app().photos.some(Boolean) && app().design.photo === 'none' && q('.cm-clear').hidden, { timeout: 10000 });
     give([new (W().File)([['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'UID:2', 'SUMMARY:Picker date', 'DTSTART;VALUE=DATE:20270520', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')], 'p.ics', { type: 'text/calendar' })]);
     button('Import .ics…').click();
     await waitFor(() => app().design.events.some((e) => e.text === 'Picker date'), { timeout: 20000 });

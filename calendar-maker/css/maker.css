@@ -36,6 +36,7 @@ body { display: flex; flex-direction: column; background: var(--sl-bg); color: v
 .sui-dlg.cm-viewer .sui-body { display: flex; padding: 0; overflow: hidden; }
 .cm-view-host { flex: 1; min-width: 0; min-height: 0; }
 .cm-sheet { border-radius: 0; }
+.cm-clear[hidden] { display: none; }
 .cm-col { display: grid; gap: 2px; margin-bottom: 6px; }
 .cm-slider { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .cm-range { flex: 1; min-width: 0; accent-color: var(--sl-accent); }

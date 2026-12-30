@@ -84,6 +84,13 @@
     return added;
   };
 
+  app.clearPhotos = () => {
+    app.photos.forEach((p, i) => drop(i));
+    app.photos = [];
+    savePhotos();
+    emit('photos');
+  };
+
   app.setWatermark = (patch) => {
     app.watermark = Object.assign({}, app.watermark, patch);
     autosave();

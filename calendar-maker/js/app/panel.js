@@ -174,11 +174,16 @@
           el('button', { type: 'button', class: 'cm-x', 'aria-label': t('calendar-maker.pic.remove', { name: label }), title: t('calendar-maker.pic.remove', { name: label }), onclick: () => app.setPhoto(i, null) }, '×'));
       }));
     };
-    bound(paint);
+    const clear = el('button', { type: 'button', class: 'sui-btn cm-wide cm-clear', onclick: async () => {
+      if (!(await g.SlopUI.confirm(t('calendar-maker.pic.clear'), t('calendar-maker.pic.clear_text')))) return;
+      app.clearPhotos();
+      app.set({ photo: 'none' });
+    } }, t('calendar-maker.pic.clear'));
+    bound(() => { paint(); clear.hidden = !app.photos.some(Boolean); });
     return [
       field(t('calendar-maker.pic.layout'), pick('photo', ['none', 'top', 'left'].map((v) => [v, t('calendar-maker.pic.' + v)]))),
       el('button', { type: 'button', class: 'sui-btn cm-wide', onclick: () => g.SlopIntake.pick({ to: 'calendar-maker', accept: 'image/*', multiple: true }) }, t('calendar-maker.pic.add')),
-      el('p', { class: 'sf-note' }, t('calendar-maker.pic.note')), slots,
+      el('p', { class: 'sf-note' }, t('calendar-maker.pic.note')), slots, clear,
     ];
   }
 
