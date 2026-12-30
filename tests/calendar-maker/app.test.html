@@ -178,6 +178,14 @@ describe('Slop Calendar Maker', () => {
     give([new (W().File)([await new Promise((res) => c.toBlob(res, 'image/png'))], 'p.png', { type: 'image/png' })]);
     button('Add pictures…').click();
     await waitFor(() => app().photos.filter(Boolean).length >= 1, { timeout: 20000 });
+    // the first style card shows the pictures; a drawn style puts them away, the card brings them back without asking again
+    const card = () => q('.cm-look[data-look="own"]');
+    expect(q('.cm-look').dataset.look).toBe('own');
+    await waitFor(() => card().querySelector('svg') && card().getAttribute('aria-pressed') === 'true', { timeout: 20000 });
+    q('.cm-look[data-look="meadow"]').click();
+    expect(app().design.photo).toBe('none');
+    card().click();
+    expect(app().design.photo).toBe('top');
     give([new (W().File)([['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'UID:2', 'SUMMARY:Picker date', 'DTSTART;VALUE=DATE:20270520', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')], 'p.ics', { type: 'text/calendar' })]);
     button('Import .ics…').click();
     await waitFor(() => app().design.events.some((e) => e.text === 'Picker date'), { timeout: 20000 });

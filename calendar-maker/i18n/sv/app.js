@@ -205,6 +205,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'calendar-maker.list.boxes': 'Kryssrutor',
   'calendar-maker.list.halves': 'Två halvor bredvid varandra',
   'calendar-maker.style.random': 'Slumpa stil',
+  'calendar-maker.style.own': 'Egna bilder',
   'calendar-maker.list.date_side': 'Datumkolumn',
   'calendar-maker.list.date_start': 'Före kolumnerna',
   'calendar-maker.list.date_end': 'Efter kolumnerna',

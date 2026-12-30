@@ -59,6 +59,7 @@
     };
   }
 
+  app.photoRef = photoRef;
   app.pages = async (opts = {}) => {
     const design = app.design, lang = app.lang();
     const range = B.range(design);
