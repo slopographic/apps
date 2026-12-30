@@ -73,7 +73,7 @@
       for (let d = 1; d <= D.daysIn(y, m); d++) {
         const k = D.key(y, m, d), x = L.column(ctx, grid, lead + d - 1, COLS), info = ctx.day(k);
         if (info && info.off) page.rect(x + sw, top + sw, cw - 2 * sw, rh - 2 * sw, { fill: colors.off + '' , r: Math.min(cw, rh) * 0.15 });
-        page.text(x + cw / 2, top + size * 1.25, ctx.number(d), { font, size, bold: !!(info && info.off), fill: info && info.off ? colors.paper : L.numberColor(ctx, k), align: 'center' });
+        page.text(x + cw / 2, top + size * 1.25, ctx.number(d), { font, size, bold: L.isRed(ctx, k), fill: info && info.off ? colors.paper : L.numberColor(ctx, k), align: 'center' });
         if (info && info.moon != null) L.moon(page, ctx, x + cw / 2, top + rh - size * 0.75, size * 0.34, info.moon);
         const mine = info && info.list.find((e) => e.kind !== 'public');
         if (mine) page.circle(x + cw / 2, top + size * 1.85, size * 0.2, { fill: L.color(ctx, mine) });

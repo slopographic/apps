@@ -129,6 +129,8 @@
   }
 
   const color = (ctx, mark) => mark.color || { public: ctx.colors.off, own: ctx.colors.own, faith: ctx.colors.faith, observance: ctx.colors.extra, day: ctx.colors.extra, season: ctx.colors.extra }[mark.kind] || ctx.colors.ink;
+  /** A holiday or the weekly day of rest: red, and bold so that it still stands out printed without colour. */
+  const isRed = (ctx, k) => !!(ctx.day(k) && ctx.day(k).off) || ctx.redDays.includes(D.weekday(k));
   /** The colour of a day's number. */
   function numberColor(ctx, k) {
     const info = ctx.day(k);
@@ -157,10 +159,10 @@
       const info = ctx.day(d.key);
       const marked = info && info.list.some((e) => e.kind === 'own' || e.kind === 'faith');
       if (info && info.off) page.circle(x, base - size * 0.36, Math.min(cw, rh) * 0.47, { fill: ctx.colors.tint });
-      page.text(x, base, ctx.number(d.d), { font, size, fill: numberColor(ctx, d.key), bold: !!(info && info.off), align: 'center' });
+      page.text(x, base, ctx.number(d.d), { font, size, fill: numberColor(ctx, d.key), bold: isRed(ctx, d.key), align: 'center' });
       if (marked) page.circle(x, base + rh * 0.14, Math.max(0.2, size * 0.08), { fill: color(ctx, info.list.find((e) => e.kind === 'own' || e.kind === 'faith')) });
     }));
   }
 
-  return { THEMES, context, newPage, title, heading, caps, dress, moon, color, numberColor, column, mini };
+  return { THEMES, context, newPage, title, heading, caps, dress, moon, color, numberColor, isRed, column, mini };
 });
