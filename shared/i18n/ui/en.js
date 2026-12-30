@@ -44,6 +44,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.replace': 'Replace',
   'ui.new_document': 'New document',
   'ui.close_name': 'Close {name}',
+  'ui.sheet.split': 'Split screen: keep the page in view',
+  'ui.sheet.full': 'Let the panel cover the page',
   'ui.nothing_here': 'Nothing here',
   'ui.none_dot': 'None.',
   'ui.no_drive': 'Slop Drive is not available here',

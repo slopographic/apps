@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('ig', {
   'ui.replace': 'Dochie',
   'ui.new_document': 'Akwụkwọ ọhụrụ',
   'ui.close_name': 'Mechie {name}',
+  'ui.sheet.split': 'Kewaa ihuenyo: hapụ ibe ahụ ka ọ pụta ìhè',
+  'ui.sheet.full': 'Ka panel kpuchie ibe ahụ',
   'ui.nothing_here': 'Ọ dịghị ihe ebe a',
   'ui.none_dot': 'Ọ dịghị.',
   'ui.no_drive': 'Slop Drive adịghị ebe a',

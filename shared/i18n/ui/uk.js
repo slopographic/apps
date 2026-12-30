@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'ui.replace': 'Замінити',
   'ui.new_document': 'Новий документ',
   'ui.close_name': 'Закрити {name}',
+  'ui.sheet.split': 'Розділити екран: сторінку видно',
+  'ui.sheet.full': 'Панель поверх сторінки',
   'ui.nothing_here': 'Тут порожньо',
   'ui.none_dot': 'Немає.',
   'ui.no_drive': 'Slop Drive тут недоступний',

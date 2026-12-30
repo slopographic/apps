@@ -41,6 +41,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.replace': '替换',
   'ui.new_document': '新建文档',
   'ui.close_name': '关闭 {name}',
+  'ui.sheet.split': '分屏：页面保持可见',
+  'ui.sheet.full': '让面板盖住页面',
   'ui.nothing_here': '这里什么都没有',
   'ui.none_dot': '无。',
   'ui.no_drive': '此处无法使用 Slop Drive',

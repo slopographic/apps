@@ -41,6 +41,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.replace': 'Remplacer',
   'ui.new_document': 'Nouveau document',
   'ui.close_name': 'Fermer {name}',
+  'ui.sheet.split': 'Écran partagé : garder la page visible',
+  'ui.sheet.full': 'Laisser le panneau couvrir la page',
   'ui.nothing_here': 'Rien ici',
   'ui.none_dot': 'Aucun.',
   'ui.no_drive': 'Slop Drive n’est pas disponible ici',

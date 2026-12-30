@@ -31,7 +31,7 @@
 .sf-p-title { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box;
   padding: 10px 16px; background: var(--sl-surface); border-bottom: 1px solid var(--sl-border); }
 .sf-p-h { margin: 0; min-width: 0; font-size: 15px; font-weight: 800; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sf-phone .sf-p-title { padding-inline-end: 52px; border-radius: 18px 18px 0 0; }
+.sf-phone .sf-p-title { padding-inline-end: 100px; border-radius: 18px 18px 0 0; }
 .sf-p-body { padding: 2px 0 20px; }
 .sf-sec { padding: 12px 16px; border-bottom: 1px solid var(--sl-border); }
 .sf-sec:last-child { border-bottom: 0; }

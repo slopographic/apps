@@ -41,6 +41,8 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ui.replace': '置換',
   'ui.new_document': '新規ドキュメント',
   'ui.close_name': '{name} を閉じる',
+  'ui.sheet.split': '分割表示：ページを見ながら操作',
+  'ui.sheet.full': 'パネルをページに重ねる',
   'ui.nothing_here': 'ここには何もありません',
   'ui.none_dot': 'なし。',
   'ui.no_drive': 'ここでは Slop Drive を使用できません',

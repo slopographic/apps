@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('xh', {
   'ui.replace': 'Tshintsha',
   'ui.new_document': 'Uxwebhu olutsha',
   'ui.close_name': 'Vala {name}',
+  'ui.sheet.split': 'Isikrini esahluliweyo: gcina iphepha libonakala',
+  'ui.sheet.full': 'Vumela iphaneli igubungele iphepha',
   'ui.nothing_here': 'Akukho nto apha',
   'ui.none_dot': 'Akukho.',
   'ui.no_drive': 'I-Slop Drive ayifumaneki apha',

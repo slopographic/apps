@@ -43,6 +43,8 @@ window.SlopI18n && window.SlopI18n.add('af', {
   'ui.replace': 'Vervang',
   'ui.new_document': 'Nuwe dokument',
   'ui.close_name': 'Maak {name} toe',
+  'ui.sheet.split': 'Verdeelde skerm: hou die bladsy in sig',
+  'ui.sheet.full': 'Laat die paneel die bladsy bedek',
   'ui.nothing_here': 'Niks hier nie',
   'ui.none_dot': 'Geen.',
   'ui.no_drive': 'Slop Drive is nie hier beskikbaar nie',

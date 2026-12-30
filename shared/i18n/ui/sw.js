@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('sw', {
   'ui.replace': 'Badilisha',
   'ui.new_document': 'Hati mpya',
   'ui.close_name': 'Funga {name}',
+  'ui.sheet.split': 'Gawanya skrini: ukurasa ubaki kuonekana',
+  'ui.sheet.full': 'Acha paneli ifunike ukurasa',
   'ui.nothing_here': 'Hakuna kitu hapa',
   'ui.none_dot': 'Hakuna.',
   'ui.no_drive': 'Slop Drive haipatikani hapa',

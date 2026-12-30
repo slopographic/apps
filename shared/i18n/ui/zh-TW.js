@@ -41,6 +41,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.replace': '取代',
   'ui.new_document': '新增文件',
   'ui.close_name': '關閉 {name}',
+  'ui.sheet.split': '分割畫面：頁面保持可見',
+  'ui.sheet.full': '讓面板蓋住頁面',
   'ui.nothing_here': '這裡沒有任何內容',
   'ui.none_dot': '無。',
   'ui.no_drive': '這裡無法使用 Slop Drive',

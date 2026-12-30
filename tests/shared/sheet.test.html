@@ -143,6 +143,31 @@ describe('SlopSheet on a phone', () => {
   });
 });
 
+describe('SlopSheet split screen', () => {
+  it('the split button keeps the page in view and usable above the sheet, is remembered, and is taken off again', async () => {
+    localStorage.removeItem('slop-sheet-split');
+    let f = await app(390), w = f.contentWindow, D = f.contentDocument, root = D.getElementById('app');
+    w.sheet.open();
+    const half = () => D.querySelector('#panel > .ssh-split-btn'), panel = () => D.getElementById('panel');
+    expect([half().getAttribute('aria-pressed'), half().getBoundingClientRect().width >= 44]).toEqual(['false', true]);
+    const box = (s) => D.querySelector('#panel > ' + s).getBoundingClientRect();
+    expect(box('.ssh-split-btn').right <= box('.ssh-x').left + 1).toBe(true);   // beside the ×, not on it
+    half().click();
+    expect([half().getAttribute('aria-pressed'), panel().classList.contains('ssh-split'), root.classList.contains('ssh-splitting')]).toEqual(['true', true, true]);
+    expect(Math.abs(panel().getBoundingClientRect().height - w.innerHeight / 2) < 3).toBe(true);
+    expect(parseFloat(w.getComputedStyle(root).paddingBottom) > w.innerHeight / 2 - 3).toBe(true);
+    tap(w, D.getElementById('page'));
+    expect([w.sheet.isOpen(), w.pageClicks]).toEqual([true, 1]);   // the page is used with the sheet open
+    w.sheet.close();
+    expect(root.classList.contains('ssh-splitting')).toBe(false);
+    f.remove();
+    f = await app(390); w = f.contentWindow; D = f.contentDocument;
+    w.sheet.open();
+    expect(D.querySelector('#panel').classList.contains('ssh-split')).toBe(true);   // kept
+    D.querySelector('#panel > .ssh-split-btn').click();
+    expect(D.querySelector('#panel').classList.contains('ssh-split')).toBe(false);
+    f.remove(); localStorage.removeItem('slop-sheet-split');
+  }); });
 describe('SlopSheet drawers (side: start | end)', () => {
   it('side start: a drawer from the left, with the same ×, Escape, outside tap and toggle; a swipe left closes it', async () => {
     const f = await app(390, ", side: 'start'"), w = f.contentWindow, D = f.contentDocument, panel = D.getElementById('panel'), t = D.getElementById('toggle');

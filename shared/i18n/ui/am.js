@@ -42,6 +42,8 @@ window.SlopI18n && window.SlopI18n.add('am', {
   'ui.replace': 'ተካ',
   'ui.new_document': 'አዲስ ሰነድ',
   'ui.close_name': '{name}ን ዝጋ',
+  'ui.sheet.split': 'የተከፈለ ማያ: ገጹ እንዲታይ አድርግ',
+  'ui.sheet.full': 'ፓነሉ ገጹን ይሸፍን',
   'ui.nothing_here': 'እዚህ ምንም የለም',
   'ui.none_dot': 'ምንም።',
   'ui.no_drive': 'Slop Drive እዚህ አይገኝም',

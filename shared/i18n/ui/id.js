@@ -41,6 +41,8 @@ window.SlopI18n && window.SlopI18n.add('id', {
   'ui.replace': 'Ganti',
   'ui.new_document': 'Dokumen baru',
   'ui.close_name': 'Tutup {name}',
+  'ui.sheet.split': 'Layar terbagi: halaman tetap terlihat',
+  'ui.sheet.full': 'Biarkan panel menutupi halaman',
   'ui.nothing_here': 'Tidak ada apa-apa di sini',
   'ui.none_dot': 'Tidak ada.',
   'ui.no_drive': 'Slop Drive tidak tersedia di sini',

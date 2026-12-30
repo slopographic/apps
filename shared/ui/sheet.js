@@ -24,6 +24,8 @@
  * The sheet is not modal: focus stays where it was when it opens, and goes back to the button that opened it when the ×
  * or Escape closes it. A tap outside closes the sheet and still reaches what was tapped. Several sheets can share a root
  * (a drawer and a details sheet): the open one is marked on its panel ('ssh-on').
+ * A bottom sheet also has a split-screen button: the sheet takes the lower half, without dimming, and the app (its root)
+ * ends above it, so the page stays in view and usable while its settings are changed. The choice is remembered.
  * The × stays the panel's first child when the app redraws the panel. Classic script, no dependencies; injects its
  * styles once (colours from --sl-* theme tokens). Tests: tests/shared/sheet.test.html.
  *
@@ -69,6 +71,14 @@
   box-sizing: border-box; padding-block-start: 8px; margin-inline: auto; margin-block-end: -22px; touch-action: none; cursor: grab; }
 .ssh-grip::before { content: ''; display: block; inline-size: 36px; block-size: 4px; margin-inline: auto; border-radius: 2px; background: currentColor; opacity: .3; }
 .ssh-phone .ssh-panel:not(.ssh-start):not(.ssh-end) > .ssh-x { touch-action: none; }
+.ssh-split-btn { display: none; }
+.ssh-phone .ssh-split-btn { display: inline-flex; position: sticky; inset-block-start: 0; float: inline-end; z-index: 3; align-items: center; justify-content: center;
+  inline-size: 44px; block-size: 44px; margin-block-end: -44px; margin-inline: auto 48px; align-self: flex-end; flex: none; border: 0; border-radius: 12px; background: transparent; color: inherit; padding: 0; cursor: pointer; }
+.ssh-split-btn:focus-visible { outline: 2px solid var(--sl-accent, Highlight); outline-offset: -4px; }
+.ssh-split-btn[aria-pressed="true"] { color: var(--sl-accent, Highlight); }
+.ssh-phone .ssh-sheet.ssh-on.ssh-split { block-size: 50vh !important; max-block-size: 50vh !important; box-shadow: 0 -1px 0 var(--sl-border, GrayText) !important; }
+.ssh-phone.ssh-splitting { box-sizing: border-box; padding-block-end: 50vh !important; }
+@supports (height: 1dvh) { .ssh-phone .ssh-sheet.ssh-on.ssh-split { block-size: 50dvh !important; max-block-size: 50dvh !important; } .ssh-phone.ssh-splitting { padding-block-end: 50dvh !important; } }
 .ssh-phone .ssh-panel.ssh-on { transform: none; visibility: visible; transition: transform .22s ease; }
 @media (prefers-reduced-motion: reduce) { .ssh-phone .ssh-panel, .ssh-phone .ssh-panel.ssh-on { transition: none; } }`;
 
@@ -84,6 +94,10 @@
   const OVER_TAP = '.sui-back, .sui-menu, .smb-menu[role="menu"], [role="dialog"], [role="menu"]';
   const RTL = (el) => { try { return el.matches(':dir(rtl)'); } catch (e) { return false; } };
   const live = new Set();   // the attached sheets of this page: one open at a time
+  const SPLIT = 'slop-sheet-split';   // split screen or not: one choice for every app
+  const kept = () => { try { return g.localStorage.getItem(SPLIT) === '1'; } catch (e) { return false; } };
+  const keep = (on) => { try { g.localStorage.setItem(SPLIT, on ? '1' : '0'); } catch (e) { /* storage blocked: kept for this visit */ } };
+  const ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 12h16"/></svg>';
 
   /** Keeps an open sheet clear of the on-screen keyboard (kb: its height in CSS px, 0 when it is down). */
   function clearKeyboard(panel, side, kb, win) {
@@ -114,17 +128,31 @@
     x.type = 'button'; x.className = 'ssh-x' + (o.closeWide ? ' ssh-x-wide' : ''); x.textContent = '×';
     const xWords = () => { x.title = o.label ? tr('ui.close_name', 'Close {name}', { name: lab(o.label).toLowerCase() }) : tr('menu.close', 'Close'); x.setAttribute('aria-label', x.title); };
     xWords();
-    const offLang = g.SlopI18n && g.SlopI18n.on ? g.SlopI18n.on(xWords) : null;   // a language change (shared/i18n)
+    const offLang = g.SlopI18n && g.SlopI18n.on ? g.SlopI18n.on(() => { xWords(); halfWords(); }) : null;   // a language change (shared/i18n)
     // A bottom sheet's grip, under the × (a drag handle, aria-hidden: the × and Escape close it without a finger).
     const grip = side === 'bottom' ? doc.createElement('div') : null;
     if (grip) { grip.className = 'ssh-grip'; grip.setAttribute('aria-hidden', 'true'); }
-    // The × is the panel's first child (the grip next); an app that redraws the panel's content gets them back at once.
-    const ensureX = () => { if (x.parentNode !== panel || panel.firstChild !== x) panel.prepend(x); if (grip && x.nextSibling !== grip) x.after(grip); };
+    // Split screen (a bottom sheet only): the page above, the sheet below, both usable.
+    let split = kept();
+    const half = side === 'bottom' ? doc.createElement('button') : null;
+    const halfWords = () => { if (!half) return; half.title = split ? tr('ui.sheet.full', 'Let the panel cover the page') : tr('ui.sheet.split', 'Split screen: keep the page in view'); half.setAttribute('aria-label', half.title); half.setAttribute('aria-pressed', String(split)); };
+    if (half) { half.type = 'button'; half.className = 'ssh-split-btn'; half.innerHTML = ICON; halfWords(); }
+    // The × is the panel's first child (the grip next, then the split button); an app that redraws the panel gets them back at once.
+    const ensureX = () => { if (x.parentNode !== panel || panel.firstChild !== x) panel.prepend(x); if (grip && x.nextSibling !== grip) x.after(grip); if (half && grip.nextSibling !== half) grip.after(half); };
     ensureX();
-    const mo = win.MutationObserver ? new win.MutationObserver(() => { if (x.parentNode !== panel || (grip && grip.parentNode !== panel)) ensureX(); }) : null;
+    const mo = win.MutationObserver ? new win.MutationObserver(() => { if (x.parentNode !== panel || (grip && grip.parentNode !== panel) || (half && half.parentNode !== panel)) ensureX(); }) : null;
     if (mo) mo.observe(panel, { childList: true });
 
     const isOpen = () => panel.classList.contains('ssh-on');
+    const splitNow = () => split && side === 'bottom' && mq.matches && isOpen();
+    /** Puts the split on or takes it off; the app is told its room changed, so a canvas or page view fits itself again. */
+    function room() {
+      const on = splitNow(), was = panel.classList.contains('ssh-split');
+      panel.classList.toggle('ssh-split', on);
+      root.classList.toggle('ssh-splitting', on);
+      if (on !== was) win.setTimeout(() => win.dispatchEvent(new win.Event('resize')), 250);
+    }
+    if (half) half.addEventListener('click', () => { split = !split; keep(split); halfWords(); room(); });
     const me = { closeFor: () => { if (isOpen()) set(false, 'other'); } };
     live.add(me);
     const kbNow = () => (win.SlopKeyboard && win.SlopKeyboard.height ? win.SlopKeyboard.height() : 0);
@@ -140,6 +168,8 @@
       if (open) root.setAttribute('data-slop-escape', 'sheet'); else root.removeAttribute('data-slop-escape');   // app commands leave Escape to it (shared/commands)
       if (!o.openClass) root.classList.toggle('ssh-open', !!open);
       for (const t of toggles) t.setAttribute('aria-expanded', String(!!open));
+      if (open) { split = kept(); halfWords(); }
+      room();
       if (was !== !!open && o.onChange) { o.onChange(!!open, why); if (open) ensureX(); }   // the app may have redrawn the panel
       onKb();
     }
@@ -149,7 +179,7 @@
       set(false, 'close');
       if (back) refocus();
     }
-    const phoneClass = () => { root.classList.toggle('ssh-phone', mq.matches); if (!mq.matches && isOpen()) set(false, 'wide'); };
+    const phoneClass = () => { root.classList.toggle('ssh-phone', mq.matches); if (!mq.matches && isOpen()) set(false, 'wide'); else room(); };
     phoneClass();
     mq.addEventListener('change', phoneClass);
 
@@ -176,7 +206,7 @@
     win.addEventListener('keydown', onKey, true);
     // a tap outside the sheet, its tool buttons and its toggles closes it; the tap itself still happens
     const inside = (n) => panel.contains(n) || (o.triggers && o.triggers.contains(n)) || toggles.some((t) => t.contains(n));
-    const onOutside = (e) => { if (isOpen() && mq.matches && !inside(e.target) && !(e.target.closest && e.target.closest(OVER_TAP))) set(false, 'outside'); };
+    const onOutside = (e) => { if (isOpen() && mq.matches && !split && !inside(e.target) && !(e.target.closest && e.target.closest(OVER_TAP))) set(false, 'outside'); };
     doc.addEventListener('pointerdown', onOutside, true);
 
     // a swipe in the closing direction closes it: down from the grip or the top 56 px of a bottom sheet, sideways anywhere
@@ -224,8 +254,8 @@
     return (me.api = {
       panel, side, open: () => set(true, 'api'), close: () => close(false), toggle: () => set(!isOpen(), 'api'), isOpen, isPhone: () => mq.matches,
       destroy() {
-        set(false, 'destroy'); live.delete(me); win.removeEventListener('slopkeyboard', onKb); if (mo) mo.disconnect(); if (offLang) offLang(); x.remove(); if (grip) grip.remove(); mq.removeEventListener('change', phoneClass); root.classList.remove('ssh-phone');
-        panel.classList.remove('ssh-panel', 'ssh-sheet', 'ssh-start', 'ssh-end');
+        set(false, 'destroy'); live.delete(me); win.removeEventListener('slopkeyboard', onKb); if (mo) mo.disconnect(); if (offLang) offLang(); x.remove(); if (grip) grip.remove(); if (half) half.remove(); root.classList.remove('ssh-splitting'); mq.removeEventListener('change', phoneClass); root.classList.remove('ssh-phone');
+        panel.classList.remove('ssh-panel', 'ssh-sheet', 'ssh-split', 'ssh-start', 'ssh-end');
         if (o.triggers) { o.triggers.removeEventListener('pointerdown', onTriggerDown, true); o.triggers.removeEventListener('keydown', onTriggerDown, true); o.triggers.removeEventListener('click', onTrigger); }
         for (const t of toggles) t.removeEventListener('click', onToggle);
         win.removeEventListener('keydown', onKey, true); doc.removeEventListener('pointerdown', onOutside, true);
