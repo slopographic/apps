@@ -149,6 +149,9 @@ describe('Slop Calendar Maker', () => {
     await settled();
     const x = (s) => { const n = [...q('#cm-pages svg').querySelectorAll('text')].find((e) => e.textContent === s); return n ? +n.getAttribute('x') : NaN; };   // NaN until redrawn
     await waitFor(() => x('Anna') < x('15'), { timeout: 20000 });
+    const wide = q('.cm-col input[type="range"]');
+    wide.value = '250'; wide.dispatchEvent(new (W().Event)('change'));
+    expect(app().design.colSizes.join()).toBe('250,100');
     app().set({ layout: 'month', dateSide: 'start', renames: 'January = Snow month' });
     await waitFor(() => pageTexts().some((s) => s.includes('Snow month')), { timeout: 20000 });
   }, { timeout: 90000 });

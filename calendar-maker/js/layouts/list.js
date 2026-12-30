@@ -28,17 +28,19 @@
     const { colors, font, unit, design } = ctx;
     const columns = design.columns.length ? design.columns : [''];
     const headH = columns.some(Boolean) ? Math.max(4.5, unit * 3.8) : Math.max(4, unit * 3);
-    const dateW = Math.min(box.w * 0.62, Math.max(box.w * (columns.length > 5 ? 0.26 : 0.32), unit * 27));
-    const cw = (box.w - dateW) / columns.length, rh = (box.h - headH) / rows, sw = Math.max(0.12, unit * 0.09);
+    const usual = Math.min(box.w * 0.62, Math.max(box.w * (columns.length > 5 ? 0.26 : 0.32), unit * 27));
+    const dateW = Math.min(box.w * 0.78, Math.max(box.w * 0.14, (usual * design.dateSize) / 100));
+    const sizes = columns.map((c, i) => design.colSizes[i] || 100), all = sizes.reduce((a, b) => a + b, 0);
+    const widths = sizes.map((v) => ((box.w - dateW) * v) / all), rh = (box.h - headH) / rows, sw = Math.max(0.12, unit * 0.09);
     const onRight = (design.dateSide === 'end') !== !!ctx.rtl;   // the date column's side; 'start' is where reading starts
     const colsX = onRight ? box.x : box.x + dateW, dateX = onRight ? box.x + box.w - dateW : box.x;
-    const colX = (i) => colsX + (ctx.rtl ? columns.length - 1 - i : i) * cw;
+    const colX = (i) => colsX + widths.slice(ctx.rtl ? i + 1 : 0, ctx.rtl ? columns.length : i).reduce((a, b) => a + b, 0);
     const start = ctx.rtl ? 'right' : 'left', end = ctx.rtl ? 'left' : 'right', dir = ctx.rtl ? -1 : 1;
     const number = Math.min(rh * 0.72, dateW * 0.2, unit * 4.6);
     const small = Math.max(1.3, Math.min(rh * 0.3, unit * 1.75, dateW * 0.07));
     const bottom = box.y + headH + rh * (last - first + 1);
 
-    columns.forEach((name, i) => page.text(colX(i) + cw / 2, box.y + headH * 0.68, name, { font, size: Math.min(headH * 0.56, cw * 0.2), bold: true, fill: colors.accent, align: 'center', max: cw * 0.94 }));
+    columns.forEach((name, i) => page.text(colX(i) + widths[i] / 2, box.y + headH * 0.68, name, { font, size: Math.min(headH * 0.56, widths[i] * 0.2), bold: true, fill: colors.accent, align: 'center', max: widths[i] * 0.94 }));
     for (let d = first; d <= last; d++) {
       const k = D.key(y, m, d), info = ctx.day(k), dow = D.weekday(k), top = box.y + headH + (d - first) * rh;
       const off = (info && info.off) || (design.redWeekend && dow === 0);
@@ -65,10 +67,10 @@
       if (second && two) page.text(ctx.rtl ? dateX + unit * 0.5 : dateX + dateW - unit * 0.5, top + small * 1.05, second, { font, size: small * 0.85, fill: colors.muted, align: end, max: dateW * 0.2 });
       if (design.weekNums !== 'off' && dow === ctx.weekStart) {
         const tag = (WEEK[ctx.lang.split('-')[0]] || 'W') + ' ' + ctx.number(ctx.weekNumber(k));
-        page.text(ctx.rtl ? colX(0) + cw - unit * 0.4 : colX(0) + unit * 0.4, top + small * 0.95, tag, { font, size: small * 0.8, fill: colors.muted, align: start });
+        page.text(ctx.rtl ? colX(0) + widths[0] - unit * 0.4 : colX(0) + unit * 0.4, top + small * 0.95, tag, { font, size: small * 0.8, fill: colors.muted, align: start });
       }
       columns.forEach((name, i) => {
-        const x = colX(i), mine = inColumn.get(i);
+        const x = colX(i), cw = widths[i], mine = inColumn.get(i);
         if (mine) page.text(x + cw / 2, top + rh * 0.5 + small * 0.4, mine.map((e) => e.text).join(', '), { font, size: Math.min(rh * 0.5, unit * 2), fill: L.color(ctx, mine[0]), align: 'center', max: cw - unit });
         else if (design.boxes) {
           const side = Math.min(rh * 0.55, cw * 0.4, unit * 2.6);
@@ -80,7 +82,7 @@
     }
     page.line(box.x, box.y + headH, box.x + box.w, box.y + headH, { stroke: colors.muted, sw: sw * 1.6 });
     page.line(box.x, bottom, box.x + box.w, bottom, { stroke: colors.muted, sw });
-    for (let i = 0; i <= columns.length; i++) page.line(colsX + i * cw, box.y, colsX + i * cw, bottom, { stroke: colors.line, sw });
+    for (let i = 0; i < columns.length; i++) for (const x of [colX(i), colX(i) + widths[i]]) page.line(x, box.y, x, bottom, { stroke: colors.line, sw });
     page.rect(box.x, box.y, box.w, bottom - box.y, { stroke: colors.line, sw });
   }
 
@@ -91,7 +93,7 @@
     let box = { x: area.x, y: area.y, w: area.w, h: area.h - (ctx.corners ? Math.min(paper.w, paper.h) * 0.07 : 0) };   // clear of the corner sprig
     // the picture runs along the bottom (a photo may be put on top instead)
     const tall = paper.h > paper.w;
-    const share = design.photo === 'top' ? 0.24 : tall ? 0.2 : 0.18;
+    const share = ((design.photo === 'top' ? 0.24 : tall ? 0.2 : 0.18) * design.picture) / 100;
     const at = design.photo === 'top' ? { x: -b, y: -b, w: paper.w + 2 * b, h: paper.h * share + b }
       : { x: -b, y: paper.h * (1 - share), w: paper.w + 2 * b, h: paper.h * share + b };
     const ref = design.photo !== 'none' && ctx.env.photo ? ctx.env.photo(index, at.w, at.h) : null;

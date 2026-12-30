@@ -127,3 +127,15 @@ test('own words replace month, weekday and holiday names as they are printed', (
   assert.doesNotMatch(words, /January|Epiphany/);
   assert.equal(Design.renameMap(d.renames).size, 3);
 });
+
+test('the date column, each name column and the picture can be made wider, narrower, bigger or smaller', () => {
+  const list = (more) => build(design({ layout: 'list', art: '', columns: ['Anna', 'Ben'], ...more }))[0];
+  const x = (page, s) => page.page.ops.find((o) => o.t === 'text' && o.s === s).x;
+  assert.ok(x(list({ dateSize: 160 }), 'Anna') > x(list({}), 'Anna'));
+  const even = list({}), wide = list({ colSizes: [300, 100] });
+  assert.ok(x(wide, 'Ben') > x(even, 'Ben'));
+  assert.deepEqual(design({ colSizes: [999, 1], dateSize: 5, picture: 999 }).colSizes, [300, 40]);
+  assert.deepEqual([design({ dateSize: 5 }).dateSize, design({ picture: 999 }).picture], [60, 150]);
+  const top = (picture) => build(design({ picture }))[0].page.ops.find((o) => o.t === 'text' && o.s === '15').y;
+  assert.ok(top(130) > top(70));
+});

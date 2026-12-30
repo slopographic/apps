@@ -28,7 +28,7 @@
       observances: false, sets: [], extras: [], second: '', theme: 'blush', font: 'humanist', accent: '', text: 'm', grey: false,
       art: 'flowers', artPlace: 'banner', titleFont: 'script', header: 'centered',
       title: '', mini: true, adjacent: true, notes: false, legend: true, redWeekend: true, photo: 'none', events: [],
-      columns: ['', '', '', '', ''], boxes: false, halves: false, perPage: 0, dateSide: 'start', seed: 0, renames: '' };
+      columns: ['', '', '', '', ''], boxes: false, halves: false, perPage: 0, dateSide: 'start', seed: 0, renames: '', dateSize: 100, colSizes: [], picture: 100 };
   }
 
   const one = (v, list, d) => (list.includes(v) ? v : d);
@@ -77,6 +77,8 @@
       events: (Array.isArray(s.events) ? s.events : []).map(event).filter(Boolean).slice(0, MAX_EVENTS),
       columns: columns(s.columns, d.columns), boxes: bool(s.boxes, false), halves: bool(s.halves, false),
       dateSide: one(s.dateSide, ['start', 'end'], 'start'), seed: int(s.seed, 0, 9999, 0), renames: text(s.renames, 4000),
+      dateSize: int(s.dateSize, 60, 200, 100), picture: int(s.picture, 50, 150, 100),   // percent of the usual size
+      colSizes: (Array.isArray(s.colSizes) ? s.colSizes : []).slice(0, 8).map((v) => int(v, 40, 300, 100)),
       perPage: one(Number(s.perPage), [0, 1, 2, 3, 4, 6, 12], 0),   // 0: what suits the layout
     };
   }

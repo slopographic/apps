@@ -15,6 +15,18 @@
   /** A setting chosen from a list: [value, label]. */
   const pick = (key, options, cast = (v) => v) => app.fields.select(options, () => app.design[key], (v) => app.set({ [key]: cast(v) }));
   const num = (key, min, max) => app.fields.number(() => app.design[key], (v) => app.set({ [key]: v }), min, max);
+  /** A size as a slider, in percent of the usual. */
+  function slider(label, get, set, min, max) {
+    const { el, bound } = app.fields;
+    const node = el('input', { class: 'cm-range', type: 'range', min, max, step: 5, 'aria-label': label });
+    const out = el('output', { class: 'cm-range-out' });
+    node.addEventListener('input', () => { out.textContent = node.value + ' %'; });
+    node.addEventListener('change', () => set(Number(node.value)));
+    bound(() => { node.value = String(get()); out.textContent = get() + ' %'; });
+    return el('div', { class: 'cm-slider' }, node, out);
+  }
+  const widthOf = (i) => app.design.colSizes[i] || 100;
+  const setWidth = (i, v) => app.set({ colSizes: app.design.columns.map((c, k) => (k === i ? v : widthOf(k))) });
   /** Several of a list, as checkboxes. */
   function several(key, items) {
     const { el, bound } = app.fields;
@@ -31,7 +43,9 @@
     const art = pick('art', D.ARTS.map((a) => [a, t('calendar-maker.art.' + (a || 'none'))]));
     const place = field(t('calendar-maker.art.place'), pick('artPlace', [['banner', t('calendar-maker.art.banner')], ['corners', t('calendar-maker.art.corners')]]));
     bound(() => { const s = g.SlopArt.STYLES.find((x) => x.id === app.design.art); place.hidden = !s || !s.corners; });
-    return [app.looks.build(), field(t('calendar-maker.art.label'), art), place];
+    const size = field(t('calendar-maker.art.size'), slider(t('calendar-maker.art.size'), () => app.design.picture, (v) => app.set({ picture: v }), 50, 150));
+    bound(() => { const d = app.design; size.hidden = !['month', 'list', 'year', 'birthday'].includes(d.layout) || (d.photo === 'none' && (!d.art || d.artPlace !== 'banner')); });
+    return [app.looks.build(), field(t('calendar-maker.art.label'), art), place, size];
   }
 
   /** What the list, planner and birthday layouts add: columns, halves, months to a page. */
@@ -48,18 +62,22 @@
     bound(() => {
       while (inputs.children.length > app.design.columns.length) inputs.lastChild.remove();
       app.design.columns.forEach((value, i) => {
-        let input = inputs.children[i];
-        if (!input) {
+        let row = inputs.children[i], input = row && row.querySelector('input[type="text"]');
+        if (!row) {
           input = el('input', { class: 'sui-input', type: 'text', maxlength: 24, placeholder: t('calendar-maker.list.name', { n: i + 1 }), 'aria-label': t('calendar-maker.list.name', { n: i + 1 }),
             onchange: () => app.set({ columns: app.design.columns.map((c, k) => (k === i ? input.value : c)) }) });
-          inputs.append(input);
+          row = el('div', { class: 'cm-col' }, input, slider(t('calendar-maker.list.width', { n: i + 1 }), () => widthOf(i), (v) => setWidth(i, v), 40, 300));
+          inputs.append(row);
         }
         if (document.activeElement !== input) input.value = value;
+        row.querySelector('input[type="range"]').value = String(widthOf(i));
+        row.querySelector('output').textContent = widthOf(i) + ' %';
       });
     });
     const side = pick('dateSide', [['start', t('calendar-maker.list.date_start')], ['end', t('calendar-maker.list.date_end')]]);
     const list = el('div', { class: 'cm-group' }, field(t('calendar-maker.list.preset'), preset), field(t('calendar-maker.list.count'), count), inputs,
-      check('boxes', t('calendar-maker.list.boxes')), check('halves', t('calendar-maker.list.halves')), field(t('calendar-maker.list.date_side'), side), el('p', { class: 'sf-note' }, t('calendar-maker.list.hint')));
+      check('boxes', t('calendar-maker.list.boxes')), check('halves', t('calendar-maker.list.halves')), field(t('calendar-maker.list.date_side'), side),
+      field(t('calendar-maker.list.date_size'), slider(t('calendar-maker.list.date_size'), () => app.design.dateSize, (v) => app.set({ dateSize: v }), 60, 200)), el('p', { class: 'sf-note' }, t('calendar-maker.list.hint')));
     const per = (values) => select(values.map((v) => [v, v ? String(v) : t('calendar-maker.list.per_auto')]), () => app.design.perPage, (v) => app.set({ perPage: Number(v) }));
     const planner = field(t('calendar-maker.list.per_page'), per([0, 1, 2, 3, 4, 6, 12])), birthday = field(t('calendar-maker.list.per_page'), per([0, 1, 2, 3]));
     bound(() => {

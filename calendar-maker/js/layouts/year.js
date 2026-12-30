@@ -37,7 +37,7 @@
     L.dress(page, ctx, months[0].m);
     const drawn = !!design.art && design.artPlace === 'banner';
     if (design.photo === 'top' || drawn) {
-      const share = ctx.paper.w > ctx.paper.h ? 0.24 : 0.27;
+      const share = ((ctx.paper.w > ctx.paper.h ? 0.24 : 0.27) * design.picture) / 100;
       const at = { x: -design.bleed, y: -design.bleed, w: ctx.paper.w + 2 * design.bleed, h: ctx.paper.h * share + design.bleed };
       const ref = design.photo === 'top' && ctx.env.photo ? ctx.env.photo(index, at.w, at.h) : null;
       if (ref) page.image(at.x, at.y, at.w, at.h, ref);

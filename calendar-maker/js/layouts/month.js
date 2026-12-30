@@ -15,7 +15,8 @@
     const drawn = !!design.art && design.artPlace === 'banner';
     const where = design.photo !== 'none' ? design.photo : drawn ? (paper.w > paper.h ? 'left' : 'top') : 'none';
     if (where === 'none') return { box: area, photo: null };
-    const top = where === 'top', share = top ? (design.photo === 'none' ? 0.42 : 0.52) : design.photo === 'none' ? 0.36 : 0.42;
+    const top = where === 'top', usual = top ? (design.photo === 'none' ? 0.42 : 0.52) : design.photo === 'none' ? 0.36 : 0.42;
+    const share = Math.min(0.68, (usual * design.picture) / 100);
     const at = top ? { x: -b, y: -b, w: paper.w + 2 * b, h: paper.h * share + b } : { x: -b, y: -b, w: paper.w * share + b, h: paper.h + 2 * b };
     const ref = design.photo !== 'none' && ctx.env.photo ? ctx.env.photo(index, at.w, at.h) : null;
     if (!ref && !drawn) return { box: area, photo: null, empty: at };
