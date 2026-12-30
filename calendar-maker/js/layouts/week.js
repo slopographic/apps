@@ -16,7 +16,7 @@
     const headH = unit * 5;
     page.rect(r.x, r.y, r.w, r.h, { stroke: colors.line, sw });
     if (ctx.weekend.includes(D.weekday(k)) || (info && info.off)) page.rect(r.x, r.y, r.w, headH, { fill: colors.tint });
-    page.text(left, r.y + headH * 0.7, ctx.weekdayName(D.weekday(k), 'long') + ' ' + ctx.dayMonth(k), { font, size: unit * 2.5, bold: true, fill: L.numberColor(ctx, k), align, max: r.w * 0.72 });
+    page.text(left, r.y + headH * 0.7, ctx.weekdayName(D.weekday(k), 'long') + ' ' + ctx.dayMonth(k), { font, size: Math.min(headH * 0.8, (unit * 2.5 * ctx.design.numberSize) / 100), bold: true, fill: L.numberColor(ctx, k), align, max: r.w * 0.72 });
     const second = ctx.env.second ? ctx.env.second(k) : '';
     if (second) page.text(right, r.y + headH * 0.7, second, { font, size: unit * 1.7, fill: colors.muted, align: other, max: r.w * 0.22 });
     if (info && info.moon != null) L.moon(page, ctx, ctx.rtl ? r.x + pad + unit : r.x + r.w - pad - unit, r.y + headH + unit * 1.6, unit, info.moon);

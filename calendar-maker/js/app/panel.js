@@ -45,7 +45,8 @@
     bound(() => { const s = g.SlopArt.STYLES.find((x) => x.id === app.design.art); place.hidden = !s || !s.corners; });
     const size = field(t('calendar-maker.art.size'), slider(t('calendar-maker.art.size'), () => app.design.picture, (v) => app.set({ picture: v }), 50, 150));
     bound(() => { const d = app.design; size.hidden = !['month', 'list', 'year', 'birthday'].includes(d.layout) || (d.photo === 'none' && (!d.art || d.artPlace !== 'banner')); });
-    return [app.looks.build(), field(t('calendar-maker.art.label'), art), place, size];
+    const dates = field(t('calendar-maker.look.date_size'), slider(t('calendar-maker.look.date_size'), () => app.design.numberSize, (v) => app.set({ numberSize: v }), 60, 220));
+    return [app.looks.build(), field(t('calendar-maker.art.label'), art), place, size, dates];
   }
 
   /** What the list, planner and birthday layouts add: columns, halves, months to a page. */
@@ -143,7 +144,7 @@
       field(t('calendar-maker.look.font'), pick('font', fonts.filter((f) => !f.title).map((f) => [f.id, f.name]))),
       field(t('calendar-maker.look.header'), pick('header', ['centered', 'classic'].map((v) => [v, t('calendar-maker.look.header_' + v)]))),
       field(t('calendar-maker.look.text'), pick('text', ['s', 'm', 'l'].map((v) => [v, t('calendar-maker.look.text_' + v)]))),
-      check('redWeekend', t('calendar-maker.look.red_weekend')), check('adjacent', t('calendar-maker.look.adjacent')), check('mini', t('calendar-maker.look.mini')),
+      check('redWeekend', t('calendar-maker.look.red_weekend')), check('redSaturday', t('calendar-maker.look.red_saturday')), check('adjacent', t('calendar-maker.look.adjacent')), check('mini', t('calendar-maker.look.mini')),
       check('legend', t('calendar-maker.look.legend')), check('notes', t('calendar-maker.look.notes')), check('grey', t('calendar-maker.look.grey'))];
   }
 

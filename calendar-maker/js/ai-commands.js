@@ -53,6 +53,7 @@
     { name: 'column_sizes', type: 'string', maxLength: 60, description: 'list layout: the width of each column in percent of the usual (40 to 300), comma separated, e.g. "200,100,100"' },
     { name: 'date_size', type: 'integer', min: 60, max: 200, description: 'list layout: the width of the date column, percent of the usual' },
     { name: 'picture_size', type: 'integer', min: 50, max: 150, description: 'size of the picture, percent of the usual (month, list, year, birthday)' },
+    { name: 'date_text_size', type: 'integer', min: 60, max: 220, description: 'size of the date numbers, percent of the usual' },
     { name: 'columns', type: 'string', maxLength: 220, description: 'for the list layout: column names separated by commas, e.g. "Anna, Ben, Cleo" or "Breakfast, Lunch, Dinner" (up to 8)' },
     { name: 'date_column', type: 'enum', values: ['start', 'end'], description: 'for the list layout: the date before the columns (start) or after them, at the far side (end)' },
   ];
@@ -71,6 +72,7 @@
       if (v.column_sizes) patch.colSizes = String(v.column_sizes).split(',').map(Number);
       if (v.date_size) patch.dateSize = v.date_size;
       if (v.picture_size) patch.picture = v.picture_size;
+      if (v.date_text_size) patch.numberSize = v.date_text_size;
       if (v.names !== undefined) patch.renames = v.names;
       app.set(patch);
       return 'Ready: ' + summary() + ' export_calendar makes the file.';

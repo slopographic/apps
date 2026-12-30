@@ -61,7 +61,7 @@
     const { colors, font, unit } = ctx;
     const info = ctx.day(d.key), pad = Math.min(r.w, r.h) * 0.06;
     if (!d.in && !ctx.design.adjacent) return;
-    const numberSize = Math.min(r.h * 0.2, r.w * 0.22, unit * 5);
+    const numberSize = Math.min(r.h * 0.5, r.w * 0.45, (Math.min(r.h * 0.2, r.w * 0.22, unit * 5) * ctx.design.numberSize) / 100);
     const left = ctx.rtl ? r.x + r.w - pad : r.x + pad, right = ctx.rtl ? r.x + pad : r.x + r.w - pad;
     const align = ctx.rtl ? 'right' : 'left', other = ctx.rtl ? 'left' : 'right';
     if (!d.in) { page.text(left, r.y + pad + numberSize * 0.82, ctx.number(d.d), { font, size: numberSize * 0.75, fill: colors.line, align }); return; }
@@ -139,7 +139,7 @@
     for (let c = 0; c < 7; c++) {
       const dow = (ctx.weekStart + c) % 7, x = L.column(ctx, grid, c, 7);
       if (ctx.weekend.includes(dow)) page.rect(x, grid.y, cw, grid.h, { fill: colors.tint });
-      const fill = ctx.weekend.includes(dow) && design.redWeekend ? colors.off : centred ? colors.muted : colors.ink;
+      const fill = ctx.redDays.includes(dow) ? colors.off : centred ? colors.muted : colors.ink;
       const name = ctx.weekdayName(dow, kind), base = grid.y - weekdays * 0.32;
       if (centred) L.caps(page, ctx, x + cw / 2, base, name, Object.assign({ fill, max: cw * 0.96 }, nameStyle));
       else page.text(x + cw / 2, base, name, Object.assign({ fill, align: 'center', max: cw * 0.98 }, nameStyle));
