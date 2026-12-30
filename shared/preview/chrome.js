@@ -118,7 +118,9 @@
       SP.keyed('−', null, 'ui.pv.zoom_out', h.zoomOut), pct, SP.keyed('+', null, 'ui.pv.zoom_in', h.zoomIn),
       SP.keyed('', 'ui.pv.fit', 'ui.pv.fit_tip', h.fit), SP.keyed('1:1', null, 'ui.pv.actual_tip', h.actual),
     ] : [];
-    const files = [SP.keyed('', 'ui.pv.open_tab', 'ui.pv.open_tab_tip', h.openTab), SP.keyed('', 'ui.download', 'ui.download', h.download)];
+    const files = [];   // a host with no file behind the picture passes no openTab or download, and gets no button
+    if (h.openTab) files.push(SP.keyed('', 'ui.pv.open_tab', 'ui.pv.open_tab_tip', h.openTab));
+    if (h.download) files.push(SP.keyed('', 'ui.download', 'ui.download', h.download));
     if (h.share) files.push(SP.keyed('', 'ui.pv.share', 'ui.pv.share', h.share));
     const bar = SP.el('div', 'spv-bar');
     bar.setAttribute('role', 'toolbar');

@@ -1,6 +1,6 @@
 /* Slop Calendar Maker: the pages on screen. Every page is a card with its number; only the ones near the view are drawn,
  * so a diary of a hundred weeks stays quick. The watermark is painted over each page by the same engine that puts it on
- * the files. Classic script. CalApp.preview = { mount(), render() -> Promise, zoom(step), pages() } */
+ * the files. Classic script. CalApp.preview = { mount(), render() -> Promise, zoom(step), pages(), watermark(holder, page, i) }; a card opens the page large (viewer.js) */
 (function (g) {
   'use strict';
   const app = g.CalApp;
@@ -56,6 +56,10 @@
     const cards = pages.map((p, i) => {
       const card = el('figure', 'cm-card');
       card.dataset.index = i;
+      card.tabIndex = 0;
+      card.title = t('calendar-maker.view.open');
+      card.addEventListener('click', () => app.viewer.open(i));
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); app.viewer.open(i); } });
       card.setAttribute('aria-label', t('calendar-maker.view.page_n', { n: i + 1, name: p.label }));
       const paper = el('div', 'cm-paper');
       paper.style.aspectRatio = `${p.page.w} / ${p.page.h}`;
@@ -92,5 +96,5 @@
     size();
   }
 
-  app.preview = { mount, render, zoom, pages: () => pages };
+  app.preview = { mount, render, zoom, pages: () => pages, watermark: overlay };
 })(window);

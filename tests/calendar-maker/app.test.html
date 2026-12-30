@@ -7,6 +7,7 @@
        calendar-maker/js/app/state.js, calendar-maker/js/app/data.js, calendar-maker/js/app/fields.js, calendar-maker/js/app/preview.js,
        calendar-maker/js/app/looks.js, calendar-maker/js/app/countries.js, calendar-maker/js/app/dates.js, calendar-maker/js/app/watermark.js,
        calendar-maker/js/app/export.js, calendar-maker/js/app/panel.js, calendar-maker/js/app/main.js, calendar-maker/js/commands.js,
+       calendar-maker/js/app/viewer.js,
        calendar-maker/js/ai-commands.js, shared/pagedraw/fonts.js, shared/pagedraw/screen.js, shared/pagedraw/pdf.js -->
   <style>body { margin: 0; background: #111; }</style>
 </head>
@@ -150,6 +151,23 @@ describe('Slop Calendar Maker', () => {
     await waitFor(() => x('Anna') < x('15'), { timeout: 20000 });
     app().set({ layout: 'month', dateSide: 'start', renames: 'January = Snow month' });
     await waitFor(() => pageTexts().some((s) => s.includes('Snow month')), { timeout: 20000 });
+  }, { timeout: 90000 });
+
+  it('a page opens large in the shared viewer, zooms, steps to the next page and closes with Escape', async () => {
+    app().set({ layout: 'month', renames: '' });
+    await settled();
+    await waitFor(() => q('.cm-card[data-index="0"]'), { timeout: 20000 });
+    q('.cm-card[data-index="0"]').click();
+    await waitFor(() => q('.cm-viewer .cm-sheet svg'), { timeout: 20000 });
+    const pct = () => parseInt(q('.cm-viewer .spv-pct').textContent, 10), key = (k) => q('.cm-viewer .spv').dispatchEvent(new (W().KeyboardEvent)('keydown', { key: k, bubbles: true }));
+    const first = q('.cm-viewer .sui-title').textContent, fitted = pct();
+    key('+');
+    expect(pct()).toBeGreaterThan(fitted);
+    expect(q('.cm-viewer .spv-bar').textContent.includes('Download')).toBe(false);
+    key('ArrowRight');
+    await waitFor(() => q('.cm-viewer .sui-title').textContent !== first, { timeout: 10000 });
+    key('Escape');
+    await waitFor(() => !q('.cm-viewer'), { timeout: 10000 });
   }, { timeout: 90000 });
 
   it('the Add pictures, Import .ics and Open design buttons hand their files in; From Slop Calendar reads its events', async () => {
