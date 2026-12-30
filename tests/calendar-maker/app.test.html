@@ -7,6 +7,7 @@
        calendar-maker/js/app/state.js, calendar-maker/js/app/data.js, calendar-maker/js/app/fields.js, calendar-maker/js/app/preview.js,
        calendar-maker/js/app/looks.js, calendar-maker/js/app/countries.js, calendar-maker/js/app/dates.js, calendar-maker/js/app/watermark.js,
        calendar-maker/js/app/export.js, calendar-maker/js/app/panel.js, calendar-maker/js/app/main.js, calendar-maker/js/commands.js,
+       calendar-maker/js/app/viewer.js,
        calendar-maker/js/ai-commands.js, shared/pagedraw/fonts.js, shared/pagedraw/screen.js, shared/pagedraw/pdf.js -->
   <style>body { margin: 0; background: #111; }</style>
 </head>
@@ -138,6 +139,40 @@ describe('Slop Calendar Maker', () => {
     await waitFor(() => q('.cm-sec-options').hidden, { timeout: 10000 });
   }, { timeout: 90000 });
 
+  it('Random style picks another look in one Undo step; the list can have its date column on the far side', async () => {
+    const before = JSON.stringify([app().design.art, app().design.theme, app().design.seed]);
+    q('.cm-random').click();
+    expect(JSON.stringify([app().design.art, app().design.theme, app().design.seed])).not.toBe(before);
+    app().undo();
+    expect(JSON.stringify([app().design.art, app().design.theme, app().design.seed])).toBe(before);
+    app().set({ layout: 'list', columns: ['Anna', 'Ben'], dateSide: 'end' });
+    await settled();
+    const x = (s) => { const n = [...q('#cm-pages svg').querySelectorAll('text')].find((e) => e.textContent === s); return n ? +n.getAttribute('x') : NaN; };   // NaN until redrawn
+    await waitFor(() => x('Anna') < x('15'), { timeout: 20000 });
+    const wide = q('.cm-col input[type="range"]');
+    wide.value = '250'; wide.dispatchEvent(new (W().Event)('change'));
+    expect(app().design.colSizes.join()).toBe('250,100');
+    app().set({ layout: 'month', dateSide: 'start', renames: 'January = Snow month' });
+    await waitFor(() => pageTexts().some((s) => s.includes('Snow month')), { timeout: 20000 });
+  }, { timeout: 90000 });
+
+  it('a page opens large in the shared viewer, zooms, steps to the next page and closes with Escape', async () => {
+    app().set({ layout: 'month', renames: '' });
+    await settled();
+    await waitFor(() => q('.cm-card[data-index="0"]'), { timeout: 20000 });
+    q('.cm-card[data-index="0"]').click();
+    await waitFor(() => q('.cm-viewer .cm-sheet svg'), { timeout: 20000 });
+    const pct = () => parseInt(q('.cm-viewer .spv-pct').textContent, 10), key = (k) => q('.cm-viewer .spv').dispatchEvent(new (W().KeyboardEvent)('keydown', { key: k, bubbles: true }));
+    const first = q('.cm-viewer .sui-title').textContent, fitted = pct();
+    key('+');
+    expect(pct()).toBeGreaterThan(fitted);
+    expect(q('.cm-viewer .spv-bar').textContent.includes('Download')).toBe(false);
+    key('ArrowRight');
+    await waitFor(() => q('.cm-viewer .sui-title').textContent !== first, { timeout: 10000 });
+    key('Escape');
+    await waitFor(() => !q('.cm-viewer'), { timeout: 10000 });
+  }, { timeout: 90000 });
+
   it('the Add pictures, Import .ics and Open design buttons hand their files in; From Slop Calendar reads its events', async () => {
     const give = (files) => { W().SlopIntake.pickFiles = async () => files; };
     const button = (text) => qa('button').find((b) => b.textContent === text);
@@ -146,6 +181,18 @@ describe('Slop Calendar Maker', () => {
     give([new (W().File)([await new Promise((res) => c.toBlob(res, 'image/png'))], 'p.png', { type: 'image/png' })]);
     button('Add pictures…').click();
     await waitFor(() => app().photos.filter(Boolean).length >= 1, { timeout: 20000 });
+    // the first style card shows the pictures; a drawn style puts them away, the card brings them back without asking again
+    const card = () => q('.cm-look[data-look="own"]');
+    expect(q('.cm-look').dataset.look).toBe('own');
+    await waitFor(() => card().querySelector('svg') && card().getAttribute('aria-pressed') === 'true', { timeout: 20000 });
+    q('.cm-look[data-look="meadow"]').click();
+    expect(app().design.photo).toBe('none');
+    card().click();
+    expect(app().design.photo).toBe('top');
+    q('.cm-clear').click();   // asks first
+    await waitFor(() => q('.sui-dlg .sui-foot .sui-btn:last-child'), { timeout: 10000 });
+    q('.sui-dlg .sui-foot .sui-btn:last-child').click();
+    await waitFor(() => !app().photos.some(Boolean) && app().design.photo === 'none' && q('.cm-clear').hidden, { timeout: 10000 });
     give([new (W().File)([['BEGIN:VCALENDAR', 'BEGIN:VEVENT', 'UID:2', 'SUMMARY:Picker date', 'DTSTART;VALUE=DATE:20270520', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')], 'p.ics', { type: 'text/calendar' })]);
     button('Import .ics…').click();
     await waitFor(() => app().design.events.some((e) => e.text === 'Picker date'), { timeout: 20000 });

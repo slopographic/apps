@@ -83,8 +83,8 @@
     const { bar, pct } = SP.bar({
       zoom: zoomable,
       zoomOut: () => zoomBy(1 / STEP), zoomIn: () => zoomBy(STEP), fit: () => fit(), actual: () => zoomTo(1),
-      openTab: () => { if (o.blobUrl) SP.openInTab(o.blobUrl); },
-      download: () => { if (o.blobUrl) SP.download(o.blobUrl, o.title); },
+      openTab: o.blobUrl === undefined ? null : () => { if (o.blobUrl) SP.openInTab(o.blobUrl); },
+      download: o.blobUrl === undefined ? null : () => { if (o.blobUrl) SP.download(o.blobUrl, o.title); },
       share: navigator.share && o.blobUrl ? () => { SP.share(o.blobUrl, o.title).catch(() => {}); } : null,
     });
 

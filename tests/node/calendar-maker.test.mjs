@@ -94,3 +94,48 @@ test('a look sets artwork, colours and fonts together and leaves the year, paper
     assert.deepEqual([after.year, after.paper, after.countries], [2027, 'A3', before.countries]);
   }
 });
+
+test('the list calendar puts the date column before the columns or after them', () => {
+  const at = (more, lang) => {
+    const [page] = build(design({ layout: 'list', art: '', columns: ['Anna', 'Ben'], ...more }), new Map(), lang);
+    const x = (s) => page.page.ops.find((o) => o.t === 'text' && o.s === s).x;
+    return x('15') < x('Anna') ? 'left' : 'right';
+  };
+  assert.equal(at({}), 'left');
+  assert.equal(at({ dateSide: 'end' }), 'right');
+  assert.equal(at({}, 'he-IL'), 'right');
+  assert.equal(at({ dateSide: 'end' }, 'he-IL'), 'left');
+});
+
+test('a shuffle number redraws the artwork and is kept in the design; none leaves it as it was', () => {
+  const drawn = (more) => JSON.stringify(build(design(more))[0].page.ops);
+  assert.equal(design({}).seed, 0);
+  assert.equal(design({ seed: 42 }).seed, 42);
+  assert.equal(drawn({ seed: 0 }), drawn({}));
+  assert.notEqual(drawn({ seed: 42 }), drawn({}));
+});
+
+test('own words replace month, weekday and holiday names as they are printed', () => {
+  const Marks = require('../../calendar-maker/js/core/marks.js');
+  const d = design({ art: '', mini: false, renames: 'january = Snow month\nMonday=Workday\nepiphany = Three Kings\nbroken line' });
+  const items = [{ date: '2027-01-06', kind: 'public', cc: 'SE', en: 'Epiphany', local: 'Trettondedag jul' }];
+  const days = Marks.build(items, d, { lang: 'en', from: '2027-01-01', to: '2027-12-31', countryLang: { SE: 'sv' } });
+  const words = texts(build(d, days)[0]).join(' | ');
+  assert.match(words, /Snow month/);
+  assert.match(words, /Three Kings/);
+  assert.match(words.replaceAll(' | ', ''), /workday/i);   // a weekday heading is drawn letter by letter
+  assert.doesNotMatch(words, /January|Epiphany/);
+  assert.equal(Design.renameMap(d.renames).size, 3);
+});
+
+test('the date column, each name column and the picture can be made wider, narrower, bigger or smaller', () => {
+  const list = (more) => build(design({ layout: 'list', art: '', columns: ['Anna', 'Ben'], ...more }))[0];
+  const x = (page, s) => page.page.ops.find((o) => o.t === 'text' && o.s === s).x;
+  assert.ok(x(list({ dateSize: 160 }), 'Anna') > x(list({}), 'Anna'));
+  const even = list({}), wide = list({ colSizes: [300, 100] });
+  assert.ok(x(wide, 'Ben') > x(even, 'Ben'));
+  assert.deepEqual(design({ colSizes: [999, 1], dateSize: 5, picture: 999 }).colSizes, [300, 40]);
+  assert.deepEqual([design({ dateSize: 5 }).dateSize, design({ picture: 999 }).picture], [60, 150]);
+  const top = (picture) => build(design({ picture }))[0].page.ops.find((o) => o.t === 'text' && o.s === '15').y;
+  assert.ok(top(130) > top(70));
+});

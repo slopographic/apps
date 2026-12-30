@@ -18,7 +18,7 @@
 
   async function days(design, range, lang) {
     const zone = (g.SlopTime && g.SlopTime.deviceZone()) || 'UTC';
-    const signature = JSON.stringify([range, design.countries, design.observances, design.sets, design.extras, design.events, design.names, lang, zone]);
+    const signature = JSON.stringify([range, design.countries, design.observances, design.sets, design.extras, design.events, design.names, design.renames, lang, zone]);
     if (kept && kept.signature === signature) return kept.days;
     const meta = design.countries.length || design.sets.length ? await H.index() : null;
     const missing = [];
@@ -59,6 +59,7 @@
     };
   }
 
+  app.photoRef = photoRef;
   app.pages = async (opts = {}) => {
     const design = app.design, lang = app.lang();
     const range = B.range(design);

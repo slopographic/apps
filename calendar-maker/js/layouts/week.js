@@ -51,7 +51,7 @@
       const c = wide ? i % cols : Math.floor(i / rows), r = wide ? Math.floor(i / cols) : i % rows;
       const rect = { x: ctx.rtl ? area.x + area.w - (c + 1) * w - c * gap : area.x + c * (w + gap), y: gridY + r * (h + gap), w, h };
       if (i < 7) box(page, ctx, rect, D.add(first, i));
-      else if (design.art && design.artPlace === 'banner') Art.draw(page, design.art, rect, { month: m, seed: design.year + index });
+      else if (design.art && design.artPlace === 'banner') Art.draw(page, design.art, rect, { month: m, seed: design.year + design.seed * 101 + index });
       else L.mini(page, ctx, { x: rect.x + rect.w * 0.08, y: rect.y + rect.h * 0.04, w: rect.w * 0.84, h: Math.min(rect.h * 0.92, rect.w * 0.95) }, y, m);
     }
     return { page, label: '#' + ctx.number(number) + ' · ' + ctx.dayMonth(first), month: index };

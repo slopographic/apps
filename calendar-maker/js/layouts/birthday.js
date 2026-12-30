@@ -48,12 +48,12 @@
     L.dress(page, ctx, months[0]);
     let box = ctx.corners ? { x: area.x, y: area.y, w: area.w, h: area.h - Math.min(paper.w, paper.h) * 0.07 } : area;   // clear of the corner sprig
     const drawn = !!design.art && design.artPlace === 'banner';
-    const share = 0.2;
+    const share = (0.2 * design.picture) / 100;
     const at = { x: -b, y: paper.h * (1 - share), w: paper.w + 2 * b, h: paper.h * share + b };
     const ref = design.photo !== 'none' && ctx.env.photo ? ctx.env.photo(index, at.w, at.h) : null;
     if (ref || drawn) {
       if (ref) page.image(at.x, at.y, at.w, at.h, ref);
-      else Art.draw(page, design.art, at, { month: months[0], seed: design.year });
+      else Art.draw(page, design.art, at, { month: months[0], seed: design.year + design.seed * 101 });
       box = { x: area.x, y: area.y, w: area.w, h: paper.h * (1 - share) - area.y - margin * 0.4 };
     }
     const gap = unit * 4, w = (box.w - gap * (months.length - 1)) / months.length;
