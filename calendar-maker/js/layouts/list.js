@@ -52,7 +52,11 @@
       const tx = nx + dir * number * 1.45, room = dateW - number * 1.45 - unit * 3.2;
       const day = ctx.weekdayName(dow, dateW > unit * 26 ? 'long' : 'short');
       const names = beside.map((x) => x.text).join(', ');
-      page.text(tx, top + rh * 0.5 + small * 0.36, names ? ctx.weekdayName(dow, 'short') + '  ' + names : day, { font, size: small, fill: off ? colors.off : names ? L.color(ctx, beside[0]) : colors.ink, align: start, max: room });
+      if (names) {   // a day with a name: the weekday above, the name under it
+        const size = Math.min(small, rh * 0.44);
+        page.text(tx, top + rh * 0.46, day, { font, size, bold: !!off, fill: off ? colors.off : colors.ink, align: start, max: room });
+        page.text(tx, top + rh * 0.9, names, { font, size, bold: !!off, fill: L.color(ctx, beside[0]), align: start, max: room });
+      } else page.text(tx, top + rh * 0.5 + small * 0.36, day, { font, size: small, bold: !!off, fill: off ? colors.off : colors.ink, align: start, max: room });
       const corner = ctx.rtl ? dateX + unit * 1.6 : dateX + dateW - unit * 1.6;
       if (info && info.moon != null) L.moon(page, ctx, corner, top + rh / 2, Math.min(rh * 0.2, unit * 0.9), info.moon);
       const second = ctx.env.second ? ctx.env.second(k) : '';

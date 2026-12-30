@@ -65,7 +65,7 @@
     const left = ctx.rtl ? r.x + r.w - pad : r.x + pad, right = ctx.rtl ? r.x + pad : r.x + r.w - pad;
     const align = ctx.rtl ? 'right' : 'left', other = ctx.rtl ? 'left' : 'right';
     if (!d.in) { page.text(left, r.y + pad + numberSize * 0.82, ctx.number(d.d), { font, size: numberSize * 0.75, fill: colors.line, align }); return; }
-    page.text(left, r.y + pad + numberSize * 0.82, ctx.number(d.d), { font, size: numberSize, bold: !!(info && info.off), fill: L.numberColor(ctx, d.key), align });
+    page.text(left, r.y + pad + numberSize * 0.82, ctx.number(d.d), { font, size: numberSize, bold: L.isRed(ctx, d.key), fill: L.numberColor(ctx, d.key), align });
     const small = Math.max(1.3, Math.min(numberSize * 0.45, unit * 2));
     const second = ctx.env.second ? ctx.env.second(d.key) : '';
     if (second) page.text(right, r.y + pad + small * 0.95, second, { font, size: small, fill: colors.muted, align: other, max: r.w * 0.6 });
@@ -82,7 +82,7 @@
       const rest = info.list.length - i - 1;
       const free = room - lines.length - Math.min(rest, room - lines.length - 1);
       if (free < 1) return;
-      const style = { font, size, bold: mark.kind === 'own', italic: !!mark.approx };
+      const style = { font, size, bold: mark.kind === 'own' || !!info.off, italic: !!mark.approx };
       for (const text of page.wrap(mark.text, style, r.w - pad * 2, Math.min(free, 3))) lines.push({ text, mark, style });
     });
     // directly under the number, so a name is never read as belonging to the day below
