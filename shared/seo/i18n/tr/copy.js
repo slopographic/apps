@@ -194,6 +194,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.page.how-it-works.description': 'Slopographic uygulamaları nasıl çalışır: dosyalar cihazınızda kalır, kullandıkları tarayıcı API’leri, her ağ isteği ve bunu nasıl denetleyeceğiniz.',
   'seo.app.translate.title': 'Slop Translate: metin ve altyazılar için özel çevirmen | Slopographic',
   'seo.app.translate.description': 'Metni, Markdown’ı ve SRT ya da VTT altyazılarını tarayıcınızda çevirin; zamanlar korunur, terimleriniz için bir sözlük vardır. Hiçbir şey yüklenmez.',
-  'seo.app.calendar-maker.title': 'Slop Calendar Maker: tatilli yazdırılabilir takvimler, ücretsiz | Slopographic',
+  'seo.app.calendar-maker.title': 'Slop Calendar Maker: tatilli takvimler, ücretsiz | Slopographic',
   'seo.app.calendar-maker.description': 'Fotoğraf veya çizim çiçeklerle, 250 ülke ve bölgenin tatilleri ve dinî takvimlerle yazdırılabilir takvim yapın. Ücretsiz, hiçbir şey yüklenmez.',
 });

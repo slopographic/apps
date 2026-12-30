@@ -163,5 +163,5 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'seo.landing.translate.title': '瀏覽器中的私密翻譯：文字與字幕 | Slop Translate',
   'seo.landing.translate.description': '在您的裝置上，借助瀏覽器翻譯器或 AI 模型翻譯文字和 SRT 或 VTT 字幕。保留時間碼和術語，不會上傳任何內容。',
   'seo.landing.calendar-maker.title': '免費可列印月曆製作工具，含國定假日 | Slopographic',
-  'seo.landing.calendar-maker.description': '用您的照片和假日設計月曆、年曆、週曆和牆面規劃表，下載可直接列印的 PDF。無浮水印。',
+  'seo.landing.calendar-maker.description': '用您的照片和假日設計月曆、家庭行事曆、年曆、週曆和牆面規劃表，下載可直接列印的 PDF。無浮水印。',
 });
