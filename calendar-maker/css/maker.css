@@ -41,6 +41,8 @@ body { display: flex; flex-direction: column; background: var(--sl-bg); color: v
 .cm-slider { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .cm-range { flex: 1; min-width: 0; accent-color: var(--sl-accent); }
 .cm-range-out { min-width: 44px; font-size: 11px; text-align: end; }
+.cm-check[hidden] { display: none; }
+.cm-regions { display: flex; flex-wrap: wrap; gap: 4px; }
 .cm-renames { width: 100%; box-sizing: border-box; resize: vertical; }
 .cm-looks-wrap { display: grid; gap: 8px; }
 .cm-looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

@@ -87,6 +87,7 @@
     bar = g.SlopAppBar.mount($('cm-bar'), { home: '../', title: 'Slop Calendar Maker', subtitle: t('calendar-maker.app.subtitle'), actions: actions(), menu: menu() });
     if (!(await app.restore())) await homeCountry();
     fromUrl();
+    g.CalUrl.start(app);
     app.preview.mount();
     g.SlopFrame.mount($('cm-main'), { view: $('cm-view'), panel: $('cm-panel'), phone: '(max-width: 900px)', panelLabel: 'calendar-maker.app.settings',
       storageKey: 'calendar-maker', command: false, phoneButton: false, width: 340, min: 300, max: 480 });

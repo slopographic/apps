@@ -29,7 +29,7 @@
     const headH = Math.max(6, unit * 6), rh = (box.h - headH) / 31, sw = Math.max(0.12, unit * 0.09);
     const start = ctx.rtl ? 'right' : 'left', dir = ctx.rtl ? -1 : 1, x0 = ctx.rtl ? box.x + box.w : box.x;
     L.heading(page, ctx, x0, box.y + headH * 0.72, ctx.monthName(2024, m), headH * 0.62, { align: start, max: box.w });
-    const size = Math.min(rh * 0.6, unit * 2.6, box.w * 0.045);
+    const size = Math.min(rh * 0.95, ((Math.min(rh * 0.6, unit * 2.6, box.w * 0.045)) * design.numberSize) / 100);
     for (let d = 1; d <= LENGTH[m - 1]; d++) {
       const base = box.y + headH + d * rh;
       page.text(x0 + dir * size * 1.5, base - rh * 0.24, ctx.number(d), { font, size, bold: true, fill: colors.muted, align: ctx.rtl ? 'left' : 'right' });

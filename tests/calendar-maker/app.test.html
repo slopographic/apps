@@ -7,14 +7,14 @@
        calendar-maker/js/app/state.js, calendar-maker/js/app/data.js, calendar-maker/js/app/fields.js, calendar-maker/js/app/preview.js,
        calendar-maker/js/app/looks.js, calendar-maker/js/app/countries.js, calendar-maker/js/app/dates.js, calendar-maker/js/app/watermark.js,
        calendar-maker/js/app/export.js, calendar-maker/js/app/panel.js, calendar-maker/js/app/main.js, calendar-maker/js/commands.js,
-       calendar-maker/js/app/viewer.js,
+       calendar-maker/js/app/viewer.js, calendar-maker/js/app/url.js,
        calendar-maker/js/ai-commands.js, shared/pagedraw/fonts.js, shared/pagedraw/screen.js, shared/pagedraw/pdf.js -->
   <style>body { margin: 0; background: #111; }</style>
 </head>
 <body>
 <script src="../harness.js"></script>
 <script>
-const { describe, it, expect, waitFor } = SlopTest;
+const { describe, it, expect, waitFor, sleep } = SlopTest;
 let f = null;
 const W = () => f.contentWindow, D = () => f.contentDocument, q = (s) => D().querySelector(s), qa = (s) => [...D().querySelectorAll(s)];
 const app = () => W().CalApp;
@@ -172,6 +172,32 @@ describe('Slop Calendar Maker', () => {
     key('Escape');
     await waitFor(() => !q('.cm-viewer'), { timeout: 10000 });
   }, { timeout: 90000 });
+
+  it('the settings are kept in the address, Back goes to the ones before, and the link opens them again', async () => {
+    await sleep(900);
+    app().set({ layout: 'list' });
+    await sleep(900);
+    app().set({ numberSize: 150 });
+    expect(decodeURIComponent(W().location.hash)).toContain('"numberSize":150');
+    W().history.back();
+    await waitFor(() => app().design.numberSize === 100 && app().design.layout === 'list', { timeout: 10000 });
+    const hash = W().location.hash;
+    await open(1280, { query: hash });
+    expect(app().design.layout).toBe('list');
+  }, { timeout: 90000 });
+
+  it('the country search finds names in other languages, regions and faith days', async () => {
+    qa('button').find((b) => b.textContent === 'Add a country…' || b.textContent.startsWith('Add') && b.textContent.includes('countr')).click();
+    await waitFor(() => q('.cm-pick input[type="search"]'), { timeout: 20000 });
+    const box = q('.cm-pick input[type="search"]'), find = (s) => { box.value = s; box.dispatchEvent(new (W().Event)('input')); return qa('.cm-pick .cm-check').filter((r) => !r.hidden).map((r) => r.textContent); };
+    expect(find('Deutschland').join()).toContain('Germany');
+    expect(find('osterreich').join()).toContain('Austria');
+    expect(find('日本').join()).toContain('Japan');
+    expect(find('jewish').length).toBeGreaterThan(0);
+    find('Bayern');
+    expect(find('Californ').length + qa('.cm-region').length).toBeGreaterThan(0);
+    qa('.sui-dlg.cm-dlg .sui-foot .sui-btn').pop().click();
+  }, { timeout: 60000 });
 
   it('the Add pictures, Import .ics and Open design buttons hand their files in; From Slop Calendar reads its events', async () => {
     const give = (files) => { W().SlopIntake.pickFiles = async () => files; };

@@ -56,6 +56,9 @@
     const foot = corners ? short * 0.055 : 0;   // room for the sprig in the lower corner
     const area = { x: margin, y: margin + binding, w: paper.w - 2 * margin, h: paper.h - 2 * margin - binding - foot };
     const unit = (short / 100) * TEXT[design.text];
+    // the weekly day of rest is red (Sunday; Saturday in Israel, Friday where the weekend has no Sunday), Saturdays by choice
+    const rest = rules.weekend.includes(0) ? 0 : region === 'IL' ? 6 : 5;
+    const redDays = design.redWeekend ? [rest, ...(design.redSaturday && rules.weekend.includes(6) && rest !== 6 ? [6] : [])] : [];
     const own = Design.renameMap(design.renames);
     /** A month or weekday name, or the person's own word for its full name, cut down where a short one is asked for. */
     function named(date, part, style) {
@@ -64,7 +67,7 @@
       return style === 'long' ? mine : Array.from(mine).slice(0, style === 'narrow' ? 1 : 3).join('');
     }
     return {
-      design, env, paper, lang, colors, weekStart, weekend: rules.weekend, rtl: RTL.test(lang), area, margin, unit, font: design.font,
+      design, env, paper, lang, colors, weekStart, weekend: rules.weekend, redDays, rtl: RTL.test(lang), area, margin, unit, font: design.font,
       titleFont: design.titleFont || design.font, corners: !!corners,
       months: D.months(design.year, design.start, design.count),
       days: env.days || new Map(),
@@ -130,7 +133,7 @@
   function numberColor(ctx, k) {
     const info = ctx.day(k);
     if (info && info.off) return ctx.colors.off;
-    if (ctx.design.redWeekend && ctx.weekend.includes(D.weekday(k))) return ctx.colors.off;
+    if (ctx.redDays.includes(D.weekday(k))) return ctx.colors.off;
     return ctx.colors.ink;
   }
   /** The x of column c of n in a box, mirrored for a right-to-left language. */
@@ -140,7 +143,7 @@
   function mini(page, ctx, box, y, m, opts = {}) {
     const weeks = D.monthGrid(y, m, ctx.weekStart, 6);
     const cw = box.w / 7, rh = box.h / 8.1;
-    const size = Math.min(rh * 0.78, cw * 0.56);
+    const size = Math.min(rh, cw * 0.72, (Math.min(rh * 0.78, cw * 0.56) * ctx.design.numberSize) / 100);
     const font = ctx.font;
     page.text(box.x + box.w / 2, box.y + rh * 0.85, ctx.monthName(y, m) + (opts.year ? ' ' + ctx.number(y) : ''), { font, size: size * 1.2, bold: true, fill: ctx.colors.accent, align: 'center', max: box.w });
     for (let c = 0; c < 7; c++) {

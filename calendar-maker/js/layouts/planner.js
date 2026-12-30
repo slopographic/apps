@@ -24,7 +24,7 @@
     const headH = head(page, ctx, months), nameH = Math.max(4, unit * 3.6);
     const grid = { x: area.x, y: area.y + headH + nameH, w: area.w, h: area.h - headH - nameH };
     const cw = grid.w / months.length, rh = grid.h / 31, sw = Math.max(0.1, unit * 0.08);
-    const size = Math.min(rh * 0.62, cw * 0.11);
+    const size = Math.min(rh * 0.9, cw * 0.2, (Math.min(rh * 0.62, cw * 0.11) * design.numberSize) / 100);
     months.forEach(({ y, m }, c) => {
       const x = L.column(ctx, grid, c, months.length);
       page.text(x + cw / 2, grid.y - nameH * 0.3, ctx.monthName(y, m, cw > 22 ? 'long' : 'short'), { font, size: nameH * 0.55, bold: true, fill: colors.accent, align: 'center', max: cw });
@@ -60,11 +60,11 @@
     const listH = design.legend ? area.h * 0.2 : 0;
     const grid = { x: ctx.rtl ? area.x : area.x + nameW, y: area.y + headH + dayH, w: area.w - nameW, h: area.h - headH - dayH - listH };
     const cw = grid.w / COLS, rh = grid.h / Math.max(months.length, 1), sw = Math.max(0.1, unit * 0.08);
-    const size = Math.min(cw * 0.52, rh * 0.34);
+    const size = Math.min(rh * 0.7, cw * 0.8, ((Math.min(cw * 0.52, rh * 0.34)) * design.numberSize) / 100);
     for (let c = 0; c < COLS; c++) {
       const dow = (ctx.weekStart + c) % 7, x = L.column(ctx, grid, c, COLS);
       if (ctx.weekend.includes(dow)) page.rect(x, grid.y, cw, grid.h, { fill: colors.tint });
-      page.text(x + cw / 2, grid.y - dayH * 0.3, ctx.weekdayName(dow, 'narrow'), { font, size: Math.min(cw * 0.55, dayH * 0.6), bold: true, fill: ctx.weekend.includes(dow) && design.redWeekend ? colors.off : colors.ink, align: 'center' });
+      page.text(x + cw / 2, grid.y - dayH * 0.3, ctx.weekdayName(dow, 'narrow'), { font, size: Math.min(cw * 0.55, dayH * 0.6), bold: true, fill: ctx.redDays.includes(dow) ? colors.off : colors.ink, align: 'center' });
     }
     const rows = [];
     months.forEach(({ y, m }, r) => {
