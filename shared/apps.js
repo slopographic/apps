@@ -7,9 +7,8 @@
  *            homepage finder when nothing is searched (home/globe/globe.js, home/browse.js) */
 (function () {
   'use strict';
-  /* Group headings on the homepage. Change a label here only; the keys ('business', 'creative') stay as they are. */
-  // The brand profile (brand/profiles/<id>.json) sets these at build time (tools/whitelabel/build.mjs rewrites the literal
-  // after each marker). Here they hold this site's own values: brand names, every app listed, shots and videos shown.
+  // Group headings on the homepage: change a label here only; the keys ('business', 'creative') stay. The brand profile (brand/profiles/<id>.json) sets the next
+  // constants at build time (tools/whitelabel/build.mjs rewrites the literal after each marker); here: brand names, every app listed, shots and videos shown.
   const NAMING = /*profile:naming*/'brand';
   const HIDE = /*profile:hideApps*/[], PARENT = /*profile:parent*/null;   // PARENT: { name, url } of a single-app site's suite (shared/parent)
   const MEDIA = /*profile:media*/true;
@@ -176,6 +175,7 @@
       features: ['Screen, window, tab, webcam, microphone, or screen with webcam in a corner', 'Countdown, pause and resume, and a live timer', 'Trim the start and end after recording', 'WebM, MP4 or GIF; save to Slop Drive or open in SlopCut'],
       icon: 'film', status: 'beta' }),
     A('shrink', 'app', 'Slop Shrink', 'shrink/', 'Shrink a video to fit Discord, email or any size limit. Nothing uploaded.', { title: 'Video compressor to a target size', group: 'creative', tool: true, accepts: ['video/*'], icon: 'film', status: 'beta', features: ['Goals for Discord (10 MB) and email (25 MB), or any size', 'The bitrate worked out from the length, two passes to fit', 'Picture size and frame rate picked for the goal, or your own', 'Fast on this browser\'s own encoder, the video engine for the rest', 'MP4 or WebM; save to Slop Drive or open in SlopCut'] }),
+    A('calendar-maker', 'app', 'Slop Calendar Maker', 'calendar-maker/', 'Design a calendar with your pictures and holidays, and print it. Nothing uploaded.', { title: 'Printable calendar maker', group: 'creative', tool: true, accepts: ['image/*', 'text/calendar'], icon: 'grid', status: 'beta', features: ['Month, family list, year, week, planner and birthday pages, A6 to A1', 'Holidays for 250 countries and territories and their regions, and faith calendars', 'Drawn flowers, mountains and more, or a photo for each month', 'Vector PDF with bleed and crop marks, PNG, print and .ics', 'Your own dates, and a watermark you can switch on'] }),
     A('audio', 'app', 'Slop Audio', 'audio/', 'Cut, join and clean up audio, then save MP3 or WAV. Nothing uploaded.', { title: 'Audio editor and MP3 cutter', group: 'creative', tool: true, accepts: ['audio/*', 'video/mp4', 'video/webm', 'video/quicktime'],
       features: ['A wave with zoom: select, cut, copy, paste, trim, delete or silence', 'Join files in order, with a gap or a crossfade, and move them', 'Fades, volume, normalise, speed and pitch, equaliser, reverse', 'Noise reduction that learns the hiss or hum', 'MP3, WAV, M4A and iPhone ringtones; Undo and Redo'], icon: 'spark', status: 'beta' }),
     A('stems', 'app', 'Slop Stems', 'stems/', 'Remove vocals, split a song into stems, find its BPM and key. Nothing uploaded.', { title: 'Vocal remover and stem splitter', group: 'creative', tool: true, accepts: ['audio/*', 'video/mp4', 'video/webm', 'video/quicktime'], icon: 'spark', status: 'beta',

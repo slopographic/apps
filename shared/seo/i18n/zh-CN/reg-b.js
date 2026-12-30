@@ -262,4 +262,11 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'seo.reg.translate.features.1': '浏览器自带的翻译器，或本设备上的 AI 模型',
   'seo.reg.translate.features.2': '自动检测语言；可保留术语的术语表',
   'seo.reg.translate.features.3': '双文本框或逐行；复制、下载，或将两种语言放在一个文件中',
+  'seo.reg.calendar-maker.title': '可打印日历制作工具',
+  'seo.reg.calendar-maker.tagline': '用您的图片和节假日设计日历并打印。不上传任何内容。',
+  'seo.reg.calendar-maker.features.0': '月历、家庭清单、年历、周历、规划表和生日历，A6 到 A1',
+  'seo.reg.calendar-maker.features.1': '250 个国家和地区及其区域的节假日，以及宗教历法',
+  'seo.reg.calendar-maker.features.2': '手绘花卉、山峦等图案，或每月一张照片',
+  'seo.reg.calendar-maker.features.3': '带出血和裁切线的矢量 PDF、PNG、打印和 .ics',
+  'seo.reg.calendar-maker.features.4': '添加自己的日期，水印可自行开启',
 });

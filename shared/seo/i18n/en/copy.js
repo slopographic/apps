@@ -194,4 +194,6 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'seo.page.how-it-works.title': 'How Slopographic works: local files, storage and network | Slopographic',
   'seo.page.how-it-works.crumb': 'How it works',
   'seo.page.how-it-works.description': 'How the Slopographic apps work: files stay on your device, which browser APIs they use, every network request, and how to check it yourself.',
+  'seo.app.calendar-maker.title': 'Slop Calendar Maker: printable calendars with holidays, free | Slopographic',
+  'seo.app.calendar-maker.description': 'Make a printable calendar with photos or drawn flowers, holidays for 250 countries and territories, and faith calendars. Free, nothing uploaded.',
 });

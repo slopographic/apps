@@ -194,4 +194,6 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.page.how-it-works.description': 'كيف تعمل تطبيقات Slopographic: تبقى الملفات على جهازك، وواجهات المتصفح التي تستخدمها، وكل طلب شبكة، وكيف تتحقق من ذلك بنفسك.',
   'seo.app.translate.title': 'Slop Translate: مترجم خاص للنصوص والترجمات | Slopographic',
   'seo.app.translate.description': 'ترجم النصوص وملفات Markdown وترجمات SRT أو VTT داخل متصفحك، مع الاحتفاظ بتوقيت كل سطر ومسرد لمصطلحاتك. لا يُرفع أي شيء على الإطلاق.',
+  'seo.app.calendar-maker.title': 'Slop Calendar Maker: تقاويم للطباعة مع العطل، مجانًا | Slopographic',
+  'seo.app.calendar-maker.description': 'أنشئ تقويمًا للطباعة بصورك أو بزهور مرسومة، مع العطل الرسمية في 250 دولة وإقليمًا والتقاويم الدينية. مجاني تمامًا، ولا يُرفع أي شيء من جهازك.',
 });

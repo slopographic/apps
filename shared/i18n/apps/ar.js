@@ -49,6 +49,7 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'seo.reg.translate.title': 'مترجم خاص للنصوص والترجمات', 'seo.reg.translate.tagline': 'ترجم النصوص والترجمات على جهازك. لا يُرفع أي شيء.', 'seo.mq.translate': 'مترجم خاص للنصوص والترجمات',
   'seo.reg.recorder.title': 'مسجّل الشاشة', 'seo.reg.recorder.tagline': 'سجّل شاشتك أو كاميرتك أو ميكروفونك. لا يُرفع أي شيء.', 'seo.mq.recorder': 'مسجّل الشاشة',
   'seo.reg.shrink.title': 'ضاغط فيديو إلى حجم مستهدف', 'seo.reg.shrink.tagline': 'صغّر فيديو ليتسع في Discord أو البريد الإلكتروني أو أي حد للحجم. لا يُرفع أي شيء.', 'seo.mq.shrink': 'ضاغط فيديو إلى حجم مستهدف',
+  'seo.reg.calendar-maker.title': 'صانع تقاويم للطباعة', 'seo.reg.calendar-maker.tagline': 'صمّم تقويمًا بصورك وعطلك واطبعه. لا يُرفع أي شيء.', 'seo.mq.calendar-maker': 'صانع تقاويم للطباعة',
   'seo.reg.audio.title': 'محرر الصوت ومقصّ MP3', 'seo.reg.audio.tagline': 'قُصّ الصوت ووصّله ونظّفه، ثم احفظه بصيغة MP3 أو WAV. لا يُرفع شيء.', 'seo.mq.audio': 'محرر الصوت ومقصّ MP3',
   'seo.reg.stems.title': 'مزيل الصوت ومقسّم المقاطع', 'seo.reg.stems.tagline': 'أزِل الصوت، وقسّم المقطوعة إلى مقاطع، واعثر على BPM والمفتاح. لا يُرفع أي شيء.', 'seo.mq.stems': 'مزيل الصوت ومقسّم المقاطع',
   'seo.reg.signature.title': 'منشئ توقيع البريد الإلكتروني', 'seo.reg.signature.tagline': 'توقيع بريد لـ Gmail أو Outlook أو Apple Mail. لا يُرفع أي شيء.', 'seo.mq.signature': 'منشئ توقيع البريد الإلكتروني',

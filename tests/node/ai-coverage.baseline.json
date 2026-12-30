@@ -404,6 +404,15 @@
   "snapshot": "page",
   "driven": true
  },
+ "translate": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
  "recorder": {
   "create": true,
   "add": true,
@@ -414,6 +423,33 @@
   "driven": true
  },
  "shrink": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "calendar-maker": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "audio": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "stems": {
   "create": true,
   "add": true,
   "edit": true,
@@ -468,6 +504,15 @@
   "driven": true
  },
  "trace": {
+  "create": true,
+  "add": true,
+  "edit": true,
+  "export": true,
+  "state": "app",
+  "snapshot": "page",
+  "driven": true
+ },
+ "diagram": {
   "create": true,
   "add": true,
   "edit": true,
@@ -630,42 +675,6 @@
   "driven": true
  },
  "music": {
-  "create": true,
-  "add": true,
-  "edit": true,
-  "export": true,
-  "state": "app",
-  "snapshot": "page",
-  "driven": true
- },
- "audio": {
-  "create": true,
-  "add": true,
-  "edit": true,
-  "export": true,
-  "state": "app",
-  "snapshot": "page",
-  "driven": true
- },
- "stems": {
-  "create": true,
-  "add": true,
-  "edit": true,
-  "export": true,
-  "state": "app",
-  "snapshot": "page",
-  "driven": true
- },
- "translate": {
-  "create": true,
-  "add": true,
-  "edit": true,
-  "export": true,
-  "state": "app",
-  "snapshot": "page",
-  "driven": true
- },
- "diagram": {
   "create": true,
   "add": true,
   "edit": true,

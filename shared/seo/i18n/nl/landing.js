@@ -162,4 +162,6 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'seo.landing.compare.description': 'Elke Slopographic-app in één tabel, met een link naar de vergelijking naast elkaar met tools als Photopea, Acrobat en QuickBooks, en de bestandstypen.',
   'seo.landing.translate.title': 'Privévertaler in je browser: tekst en ondertitels | Slop Translate',
   'seo.landing.translate.description': 'Vertaal tekst en SRT- of VTT-ondertitels op je apparaat met de vertaler van de browser of een AI-model. Tijden en termen behouden, niets geüpload.',
+  'seo.landing.calendar-maker.title': 'Gratis kalendermaker met feestdagen om te printen | Slopographic',
+  'seo.landing.calendar-maker.description': 'Ontwerp maand-, jaar-, week- en wandkalenders met je eigen foto’s en feestdagen en download een drukklare PDF. Zonder watermerk.',
 });

@@ -81,4 +81,5 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.theme.not_listed': 'Dieses Design ist nicht in der Liste.',
   'ui.theme.no_storage': 'Nicht gespeichert: Der Browserspeicher ist blockiert.',
   'ui.appdesc.translate': 'Übersetzt Text, Markdown und Untertitel auf diesem Gerät, mit dem Übersetzer des Browsers oder einem KI-Modell; die Untertitel behalten ihre Zeiten, und ein Glossar bewahrt Ihre Begriffe.',
+  'ui.appdesc.calendar_maker': 'Gestalte einen Kalender zum Ausdrucken mit eigenen Fotos oder Zeichnungen, Feiertagen und religiösen Kalendern und speichere ein druckfertiges PDF. Alles auf diesem Gerät.',
 });

@@ -162,4 +162,6 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'seo.landing.creative-slop-pro.description': 'Gratis alternativ i webbläsaren till fotoredigering à la Photoshop, vektorritning à la Illustrator och videoredigering. Inte Adobe-produkter; inget konto.',
   'seo.landing.compare.title': 'Alla Slopographic-appar och hur de står sig mot andra | Slopographic',
   'seo.landing.compare.description': 'Alla Slopographic-appar i en tabell, med länk till jämförelsen sida vid sida med verktyg som Photopea, Acrobat och QuickBooks, deras funktioner och filtyper.',
+  'seo.landing.calendar-maker.title': 'Gör egen kalender att skriva ut, gratis med helgdagar | Slopographic',
+  'seo.landing.calendar-maker.description': 'Utforma månads-, års-, vecko- och väggkalendrar med egna foton och helgdagar och ladda ner en tryckfärdig PDF. Utan vattenstämpel.',
 });

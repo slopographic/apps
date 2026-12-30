@@ -262,4 +262,11 @@ window.SlopI18n && window.SlopI18n.add('ru', {
   'seo.reg.translate.features.1': 'Собственный переводчик браузера или модель ИИ на этом устройстве',
   'seo.reg.translate.features.2': 'Определяет язык; глоссарий терминов, которые нужно сохранить',
   'seo.reg.translate.features.3': 'Два поля или построчно; копирование, загрузка или оба языка в одном файле',
+  'seo.reg.calendar-maker.title': 'Конструктор календарей для печати',
+  'seo.reg.calendar-maker.tagline': 'Создайте календарь со своими фото и праздниками и распечатайте его. Ничего не загружается.',
+  'seo.reg.calendar-maker.features.0': 'Месяц, семейный список, год, неделя, планер и дни рождения, A6–A1',
+  'seo.reg.calendar-maker.features.1': 'Праздники 250 стран и территорий и их регионов, религиозные календари',
+  'seo.reg.calendar-maker.features.2': 'Рисованные цветы, горы и другое или фото на каждый месяц',
+  'seo.reg.calendar-maker.features.3': 'Векторный PDF с вылетами и метками реза, PNG, печать и .ics',
+  'seo.reg.calendar-maker.features.4': 'Свои даты и водяной знак по желанию',
 });

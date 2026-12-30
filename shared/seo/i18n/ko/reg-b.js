@@ -262,4 +262,11 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.reg.translate.features.1': '브라우저 자체 번역기 또는 이 기기의 AI 모델',
   'seo.reg.translate.features.2': '언어를 자동 감지하며, 유지할 용어를 담는 용어집',
   'seo.reg.translate.features.3': '두 칸 또는 줄별 보기. 복사, 내려받기, 또는 한 파일에 두 언어',
+  'seo.reg.calendar-maker.title': '인쇄용 달력 만들기',
+  'seo.reg.calendar-maker.tagline': '사진과 공휴일을 넣어 달력을 디자인하고 인쇄하세요. 업로드되지 않습니다.',
+  'seo.reg.calendar-maker.features.0': '월, 가족 목록, 연, 주, 플래너, 생일 달력, A6~A1',
+  'seo.reg.calendar-maker.features.1': '250개 국가와 지역(하위 지역 포함)의 공휴일과 종교 달력',
+  'seo.reg.calendar-maker.features.2': '꽃, 산 등의 그림 또는 매달 사진 한 장',
+  'seo.reg.calendar-maker.features.3': '도련과 재단선이 있는 벡터 PDF, PNG, 인쇄, .ics',
+  'seo.reg.calendar-maker.features.4': '내 일정 추가, 원할 때 켜는 워터마크',
 });

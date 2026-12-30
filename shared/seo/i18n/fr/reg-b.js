@@ -262,4 +262,11 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.reg.translate.features.1': 'Le traducteur du navigateur, ou un modèle d’IA sur cet appareil',
   'seo.reg.translate.features.2': 'Détecte la langue ; un glossaire des termes à garder',
   'seo.reg.translate.features.3': 'Deux zones ou ligne par ligne ; copier, télécharger, ou les deux langues dans un seul fichier',
+  'seo.reg.calendar-maker.title': 'Créateur de calendrier à imprimer',
+  'seo.reg.calendar-maker.tagline': 'Créez un calendrier avec vos images et vos jours fériés, puis imprimez-le. Rien n’est envoyé.',
+  'seo.reg.calendar-maker.features.0': 'Mois, liste familiale, année, semaine, planning et anniversaires, du A6 au A1',
+  'seo.reg.calendar-maker.features.1': 'Jours fériés de 250 pays et territoires et de leurs régions, et calendriers religieux',
+  'seo.reg.calendar-maker.features.2': 'Fleurs, montagnes et autres dessins, ou une photo par mois',
+  'seo.reg.calendar-maker.features.3': 'PDF vectoriel avec fonds perdus et traits de coupe, PNG, impression et .ics',
+  'seo.reg.calendar-maker.features.4': 'Vos propres dates et un filigrane à activer si vous voulez',
 });

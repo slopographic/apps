@@ -194,4 +194,6 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.page.how-it-works.description': 'Slopographicのアプリの仕組みです。ファイルは端末に残り、使われるブラウザーのAPI、すべての通信、自分で確認する方法を紹介します。',
   'seo.app.translate.title': 'Slop Translate: テキストと字幕のためのプライベート翻訳 | Slopographic',
   'seo.app.translate.description': 'テキスト、Markdown、SRT・VTT 字幕をブラウザで翻訳します。時間を保ち、用語は用語集で管理できます。何もアップロードされません。',
+  'seo.app.calendar-maker.title': 'Slop Calendar Maker：祝日入りの印刷できるカレンダー作成、無料 | Slopographic',
+  'seo.app.calendar-maker.description': '写真や花のイラスト、250 の国と地域の祝日、宗教暦を入れた印刷用カレンダーを作成。無料、アップロードは一切ありません。',
 });

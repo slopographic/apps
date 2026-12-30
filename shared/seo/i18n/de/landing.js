@@ -162,4 +162,6 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'seo.landing.compare.description': 'Alle Slopographic-Apps in einer Tabelle, mit Link zum Vergleich mit Photopea, Acrobat und QuickBooks, Funktionen und Dateiformaten.',
   'seo.landing.translate.title': 'Privater Übersetzer im Browser: Text und Untertitel | Slop Translate',
   'seo.landing.translate.description': 'Übersetzen Sie Text und SRT- oder VTT-Untertitel auf Ihrem Gerät, mit dem Browser-Übersetzer oder einem KI-Modell. Zeiten und Begriffe bleiben, kein Upload.',
+  'seo.landing.calendar-maker.title': 'Kostenloser Kalender-Designer mit Feiertagen zum Drucken | Slopographic',
+  'seo.landing.calendar-maker.description': 'Monats-, Jahres-, Wochen- und Wandplaner mit eigenen Fotos und deinen Feiertagen gestalten und als druckfertiges PDF laden. Ohne Wasserzeichen.',
 });

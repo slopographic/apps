@@ -162,4 +162,6 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'seo.landing.compare.description': 'Tüm Slopographic uygulamaları tek tabloda; Photopea, Acrobat ve QuickBooks gibi araçlarla karşılaştırma bağlantısı, özellikler ve dosya türleri.',
   'seo.landing.translate.title': 'Tarayıcınızda özel çevirmen: metin ve altyazılar | Slop Translate',
   'seo.landing.translate.description': 'Metni ve SRT veya VTT altyazılarını cihazınızda, tarayıcının çevirmeni ya da yapay zekâ modeliyle çevirin. Zamanlar ve terimler korunur, hiçbir şey yüklenmez.',
+  'seo.landing.calendar-maker.title': 'Ücretsiz yazdırılabilir takvim oluşturucu, tatillerle | Slopographic',
+  'seo.landing.calendar-maker.description': 'Fotoğraflarınız ve tatillerinizle aylık, yıllık, haftalık takvimler ve duvar planlayıcılar tasarlayın, baskıya hazır PDF indirin. Filigran yok.',
 });

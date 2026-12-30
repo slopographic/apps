@@ -49,6 +49,7 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.reg.translate.title': 'テキストと字幕のプライベート翻訳', 'seo.reg.translate.tagline': 'テキストと字幕を端末上で翻訳。何もアップロードされません。', 'seo.mq.translate': 'テキストと字幕のプライベート翻訳',
   'seo.reg.recorder.title': '画面録画', 'seo.reg.recorder.tagline': '画面、ウェブカメラ、マイクを録画します。アップロードはありません。', 'seo.mq.recorder': '画面録画',
   'seo.reg.shrink.title': '目標サイズに圧縮する動画圧縮ツール', 'seo.reg.shrink.tagline': 'Discord、メール、任意のサイズ上限に収まるように動画を圧縮します。アップロードはありません。', 'seo.mq.shrink': '目標サイズに圧縮する動画圧縮ツール',
+  'seo.reg.calendar-maker.title': '印刷用カレンダー作成', 'seo.reg.calendar-maker.tagline': '写真と祝日を入れたカレンダーを作って印刷。アップロードはありません。', 'seo.mq.calendar-maker': '印刷用カレンダー作成',
   'seo.reg.audio.title': '音声エディターとMP3カッター', 'seo.reg.audio.tagline': '音声を切り取り、つなげ、整えて、MP3 または WAV で保存します。アップロードはされません。', 'seo.mq.audio': '音声エディターとMP3カッター',
   'seo.reg.stems.title': 'ボーカル除去・ステム分離', 'seo.reg.stems.tagline': 'ボーカルを抜き、曲をステムに分け、BPMとキーを調べます。アップロードは行いません。', 'seo.mq.stems': 'ボーカル除去・ステム分離',
   'seo.reg.signature.title': 'メール署名の作成ツール', 'seo.reg.signature.tagline': 'Gmail、Outlook、Apple Mail向けのメール署名。アップロードはありません。', 'seo.mq.signature': 'メール署名の作成ツール',

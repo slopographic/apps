@@ -81,4 +81,5 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'ui.appdesc.paint_classic': 'The 1998 experience: every MS Paint tool, in a window that feels like it.',
   'ui.theme.not_listed': 'That theme is not in the list.',
   'ui.theme.no_storage': 'Could not save: browser storage is blocked.',
+  'ui.appdesc.calendar_maker': 'Design a printable calendar with your photos or drawn artwork, public holidays and faith calendars, and save a print-ready PDF. All on this device.',
 });

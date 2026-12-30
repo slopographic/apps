@@ -262,4 +262,11 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.reg.translate.features.1': 'Il traduttore del browser, o un modello IA su questo dispositivo',
   'seo.reg.translate.features.2': 'Rileva la lingua; un glossario dei termini da conservare',
   'seo.reg.translate.features.3': 'Due riquadri o riga per riga; copia, scarica, o entrambe le lingue in un solo file',
+  'seo.reg.calendar-maker.title': 'Creatore di calendari da stampare',
+  'seo.reg.calendar-maker.tagline': 'Crea un calendario con le tue immagini e festività e stampalo. Nulla viene caricato.',
+  'seo.reg.calendar-maker.features.0': 'Mese, elenco famiglia, anno, settimana, planner e compleanni, da A6 ad A1',
+  'seo.reg.calendar-maker.features.1': 'Festività di 250 Paesi e territori e delle loro regioni, e calendari religiosi',
+  'seo.reg.calendar-maker.features.2': 'Fiori, montagne e altro disegnati, o una foto per ogni mese',
+  'seo.reg.calendar-maker.features.3': 'PDF vettoriale con abbondanza e segni di taglio, PNG, stampa e .ics',
+  'seo.reg.calendar-maker.features.4': 'Le tue date e una filigrana che puoi attivare',
 });

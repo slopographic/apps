@@ -162,4 +162,6 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'seo.landing.compare.description': 'Slopographicのすべてのアプリを1つの表にまとめました。Photopea、Acrobat、QuickBooksなどのツールとの並べた比較、機能、ファイル形式へのリンクがあります。',
   'seo.landing.translate.title': 'ブラウザ内のプライベート翻訳: テキストと字幕 | Slop Translate',
   'seo.landing.translate.description': 'テキストと SRT・VTT 字幕を、ブラウザの翻訳機能または AI モデルで端末上で翻訳します。時間と用語を保ち、何もアップロードされません。',
+  'seo.landing.calendar-maker.title': '祝日入りカレンダー作成ツール（無料・印刷用） | Slopographic',
+  'seo.landing.calendar-maker.description': '写真と祝日を入れた月・年・週のカレンダーや壁掛けプランナーを作り、印刷用 PDF をダウンロード。透かしは入りません。',
 });

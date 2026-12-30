@@ -162,4 +162,6 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'seo.landing.compare.description': 'Toutes les applications Slopographic dans un tableau, avec leurs comparatifs face à Photopea, Acrobat ou QuickBooks, leurs fonctions et leurs types de fichiers.',
   'seo.landing.translate.title': 'Traducteur privé dans le navigateur : texte et sous-titres | Slop Translate',
   'seo.landing.translate.description': 'Traduisez texte et sous-titres SRT ou VTT sur votre appareil, avec le traducteur du navigateur ou un modèle d’IA. Temps et termes conservés, rien n’est envoyé.',
+  'seo.landing.calendar-maker.title': 'Créateur de calendrier à imprimer gratuit, avec jours fériés | Slopographic',
+  'seo.landing.calendar-maker.description': 'Créez des calendriers mensuels, annuels, hebdomadaires et muraux avec vos photos et vos jours fériés, puis téléchargez un PDF prêt à imprimer. Sans filigrane.',
 });

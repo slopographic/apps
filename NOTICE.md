@@ -14,3 +14,7 @@ The code in this repository is MIT-licensed (see [`LICENSE`](LICENSE)). These ar
    (shared/fmp/LICENSE-fmptools.txt).
 6. vendor/libarchive/ is libarchive (BSD 2-Clause) with liblzma (0BSD), zlib (zlib) and bzip2 (bzip2, BSD-style), built to
    WebAssembly with Emscripten (MIT); each licence is in that folder (vendor/libarchive/README.md).
+7. vendor/holidays/ is holiday dates and names worked out by the Python package "holidays" (Vacanza and others, MIT;
+   vendor/holidays/LICENSE). Only the dates are shipped; tools/holidays/generate.py writes them again.
+8. The Umm al-Qura month lengths in shared/holidays/calendars.js are from the Python package "hijridate"
+   (Copyright (c) Mohammed Alshehri, MIT license).

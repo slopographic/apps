@@ -162,4 +162,6 @@ window.SlopI18n && window.SlopI18n.add('pt-BR', {
   'seo.landing.compare.description': 'Todos os apps Slopographic numa tabela, com link para a comparação lado a lado com Photopea, Acrobat e QuickBooks, recursos e tipos de arquivo.',
   'seo.landing.translate.title': 'Tradutor privado no navegador: texto e legendas | Slop Translate',
   'seo.landing.translate.description': 'Traduza texto e legendas SRT ou VTT no seu dispositivo, com o tradutor do navegador ou um modelo de IA. Horários e termos mantidos, nada é enviado.',
+  'seo.landing.calendar-maker.title': 'Criador de calendário para imprimir grátis, com feriados | Slopographic',
+  'seo.landing.calendar-maker.description': 'Monte calendários mensais, anuais, semanais e planejadores de parede com suas fotos e feriados e baixe um PDF pronto para imprimir. Sem marca-d’água.',
 });

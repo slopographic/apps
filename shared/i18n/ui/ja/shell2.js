@@ -81,4 +81,5 @@ window.SlopI18n && window.SlopI18n.add('ja', {
   'ui.theme.not_listed': 'そのテーマは一覧にありません。',
   'ui.theme.no_storage': '保存できませんでした：ブラウザーのストレージがブロックされています。',
   'ui.appdesc.translate': 'テキスト、Markdown、字幕をこの端末で翻訳します。ブラウザの翻訳機能または AI モデルを使い、字幕は時間を保ち、用語集で用語を管理できます。',
+  'ui.appdesc.calendar_maker': '写真やイラスト、祝日、宗教暦を入れた印刷用カレンダーを作り、入稿できる PDF を保存。すべてこの端末内で処理します。',
 });

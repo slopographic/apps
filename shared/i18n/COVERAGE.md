@@ -11,8 +11,8 @@ finds in its code (`node tools/i18n/i18n.mjs extract <app>` lists them). The rat
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Shared chrome (header, switcher, footer, Settings) | 266 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
 | Shared components (shared/i18n/ui) | 234 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% |
-| Shared components, more (shared/i18n/ui/<code>/) | 3263 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| Shared ai (shared/ai/i18n/) | 1358 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| Shared components, more (shared/i18n/ui/<code>/) | 3264 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| Shared ai (shared/ai/i18n/) | 1370 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared biz (shared/biz/i18n/) | 352 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared cutout (shared/cutout/i18n/) | 5 | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared native (shared/native/i18n/) | 49 | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
@@ -20,9 +20,9 @@ finds in its code (`node tools/i18n/i18n.mjs extract <app>` lists them). The rat
 | Shared parent (shared/parent/i18n/) | 2 | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared promo (shared/promo/i18n/) | 3 | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | Shared savings (shared/savings/i18n/) | 18 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
-| Shared seo (shared/seo/i18n/) | 11963 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| Shared seo (shared/seo/i18n/) | 11974 | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 
-Shared code (shell/, shared/) still has 3228 hard-coded strings; most belong to one app family (office, biz, watermark, ...).
+Shared code (shell/, shared/) still has 3569 hard-coded strings; most belong to one app family (office, biz, watermark, ...).
 
 ## Apps, by strings to translate
 
@@ -53,62 +53,63 @@ Shared code (shell/, shared/) still has 3228 hard-coded strings; most belong to 
 | 23 | Slop Unzip | unzip | 315 | 213 | 102 | 0 of 29 |
 | 24 | Slop Inventory | inventory | 302 | 300 | 2 | 0 of 29 |
 | 25 | Slop Diagram | diagram | 288 | 245 | 43 | 0 of 29 |
-| 26 | Slop Ledger | ledger | 281 | 278 | 3 | 0 of 29 |
-| 27 | Slop Resize | resize | 275 | 202 | 73 | 0 of 29 |
-| 28 | Slop Invoices | invoices | 259 | 259 | 0 | 17 of 29 |
-| 29 | Slop Paint Classic | paint-classic | 257 | 228 | 29 | 0 of 29 |
-| 30 | Slop Projects | projects | 254 | 253 | 1 | 0 of 29 |
-| 31 | Slop AI Tools | aitools | 247 | 162 | 85 | 0 of 29 |
-| 32 | Slop Recorder | recorder | 245 | 146 | 99 | 0 of 29 |
-| 33 | QR SLOP | qr | 244 | 203 | 41 | 0 of 29 |
-| 34 | Slop EML | eml | 239 | 167 | 72 | 0 of 29 |
-| 35 | Slop Workflows | workflows | 239 | 152 | 87 | 0 of 29 |
-| 36 | Slop Music | music | 225 | 122 | 103 | 0 of 29 |
-| 37 | Slop Collage | collage | 221 | 181 | 40 | 0 of 29 |
-| 38 | Slop Shrink | shrink | 221 | 167 | 54 | 0 of 29 |
-| 39 | Slop Compress | compress | 213 | 176 | 37 | 0 of 29 |
-| 40 | Slop Compare | diff | 209 | 139 | 70 | 0 of 29 |
-| 41 | Slop Colors | colors | 208 | 146 | 62 | 0 of 29 |
-| 42 | Slop Audio | audio | 201 | 166 | 35 | 0 of 29 |
-| 43 | Slop Notes | notes | 200 | 162 | 38 | 0 of 29 |
-| 44 | Slop Speak | speak | 200 | 117 | 83 | 0 of 29 |
-| 45 | Slop Wheel | wheel | 199 | 167 | 32 | 0 of 29 |
-| 46 | Slop Text | text | 188 | 188 | 0 | 17 of 29 |
-| 47 | Slop Calendar | calendar | 175 | 175 | 0 | 17 of 29 |
-| 48 | Slop Hex | hex | 174 | 144 | 30 | 0 of 29 |
-| 49 | Slop Upscale | upscale | 174 | 121 | 53 | 0 of 29 |
-| 50 | Slop Stems | stems | 173 | 154 | 19 | 0 of 29 |
-| 51 | Slop Expenses | expenses | 160 | 160 | 0 | 17 of 29 |
-| 52 | Slopnodes | nodes | 155 | 108 | 47 | 0 of 29 |
-| 53 | Slop Transcribe | transcribe | 153 | 99 | 54 | 0 of 29 |
-| 54 | Slop Time | time | 152 | 152 | 0 | 17 of 29 |
-| 55 | Settings page | settings | 149 | 143 | 6 | 0 of 29 |
-| 56 | Slop Scan | scan | 148 | 120 | 28 | 0 of 29 |
-| 57 | Slop Trace | trace | 147 | 137 | 10 | 0 of 29 |
-| 58 | Slop Watermark | watermark | 142 | 108 | 34 | 0 of 29 |
-| 59 | Slop Signature | signature | 137 | 136 | 1 | 0 of 29 |
-| 60 | Slop Translate | translate | 132 | 130 | 2 | 0 of 29 |
-| 61 | Slop To-do | todo | 131 | 131 | 0 | 17 of 29 |
-| 62 | Slop Sheets | sheetview | 123 | 79 | 44 | 0 of 29 |
-| 63 | Slop Reports | reports | 120 | 116 | 4 | 0 of 29 |
-| 64 | Slop Orders | orders | 119 | 119 | 0 | 17 of 29 |
-| 65 | Slop Image to 3D | img3d | 116 | 80 | 36 | 0 of 29 |
-| 66 | Slop OCR | ocr | 115 | 84 | 31 | 0 of 29 |
-| 67 | Slop Purchases | purchases | 115 | 115 | 0 | 17 of 29 |
-| 68 | Slop Timesheets | timesheets | 113 | 113 | 0 | 17 of 29 |
-| 69 | Slop Admin | admin | 112 | 112 | 0 | 17 of 29 |
-| 70 | Paste | paste | 107 | 84 | 23 | 0 of 29 |
-| 71 | Slop Quotes | quotes | 104 | 104 | 0 | 17 of 29 |
-| 72 | Slopculator | calculator | 94 | 79 | 15 | 0 of 29 |
-| 73 | Slop HTML to PDF | html2pdf | 88 | 51 | 37 | 0 of 29 |
-| 74 | Slop Photo Sorter | sorter | 79 | 51 | 28 | 0 of 29 |
-| 75 | Serial counter | serials | 75 | 52 | 23 | 0 of 29 |
-| 76 | Slop Reminders | reminders | 54 | 54 | 0 | 17 of 29 |
-| 77 | Checksum | checksum | 45 | 28 | 17 | 0 of 29 |
-| 78 | Typeface page | typeface | 34 | 27 | 7 | 0 of 29 |
-| 79 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
+| 26 | Slop Calendar Maker | calendar-maker | 287 | 206 | 81 | 0 of 29 |
+| 27 | Slop Ledger | ledger | 281 | 278 | 3 | 0 of 29 |
+| 28 | Slop Resize | resize | 275 | 202 | 73 | 0 of 29 |
+| 29 | Slop Invoices | invoices | 259 | 259 | 0 | 17 of 29 |
+| 30 | Slop Paint Classic | paint-classic | 257 | 228 | 29 | 0 of 29 |
+| 31 | Slop Projects | projects | 254 | 253 | 1 | 0 of 29 |
+| 32 | Slop AI Tools | aitools | 247 | 162 | 85 | 0 of 29 |
+| 33 | Slop Recorder | recorder | 245 | 146 | 99 | 0 of 29 |
+| 34 | QR SLOP | qr | 244 | 203 | 41 | 0 of 29 |
+| 35 | Slop EML | eml | 239 | 167 | 72 | 0 of 29 |
+| 36 | Slop Workflows | workflows | 239 | 152 | 87 | 0 of 29 |
+| 37 | Slop Music | music | 225 | 122 | 103 | 0 of 29 |
+| 38 | Slop Collage | collage | 221 | 181 | 40 | 0 of 29 |
+| 39 | Slop Shrink | shrink | 221 | 167 | 54 | 0 of 29 |
+| 40 | Slop Compress | compress | 213 | 176 | 37 | 0 of 29 |
+| 41 | Slop Compare | diff | 209 | 139 | 70 | 0 of 29 |
+| 42 | Slop Colors | colors | 208 | 146 | 62 | 0 of 29 |
+| 43 | Slop Audio | audio | 201 | 166 | 35 | 0 of 29 |
+| 44 | Slop Notes | notes | 200 | 162 | 38 | 0 of 29 |
+| 45 | Slop Speak | speak | 200 | 117 | 83 | 0 of 29 |
+| 46 | Slop Wheel | wheel | 199 | 167 | 32 | 0 of 29 |
+| 47 | Slop Text | text | 188 | 188 | 0 | 17 of 29 |
+| 48 | Slop Calendar | calendar | 175 | 175 | 0 | 17 of 29 |
+| 49 | Slop Hex | hex | 174 | 144 | 30 | 0 of 29 |
+| 50 | Slop Upscale | upscale | 174 | 121 | 53 | 0 of 29 |
+| 51 | Slop Stems | stems | 173 | 154 | 19 | 0 of 29 |
+| 52 | Slop Expenses | expenses | 160 | 160 | 0 | 17 of 29 |
+| 53 | Slopnodes | nodes | 155 | 108 | 47 | 0 of 29 |
+| 54 | Slop Transcribe | transcribe | 153 | 99 | 54 | 0 of 29 |
+| 55 | Slop Time | time | 152 | 152 | 0 | 17 of 29 |
+| 56 | Settings page | settings | 149 | 143 | 6 | 0 of 29 |
+| 57 | Slop Scan | scan | 148 | 120 | 28 | 0 of 29 |
+| 58 | Slop Trace | trace | 147 | 137 | 10 | 0 of 29 |
+| 59 | Slop Watermark | watermark | 142 | 108 | 34 | 0 of 29 |
+| 60 | Slop Signature | signature | 137 | 136 | 1 | 0 of 29 |
+| 61 | Slop Translate | translate | 132 | 130 | 2 | 0 of 29 |
+| 62 | Slop To-do | todo | 131 | 131 | 0 | 17 of 29 |
+| 63 | Slop Sheets | sheetview | 123 | 79 | 44 | 0 of 29 |
+| 64 | Slop Reports | reports | 120 | 116 | 4 | 0 of 29 |
+| 65 | Slop Orders | orders | 119 | 119 | 0 | 17 of 29 |
+| 66 | Slop Image to 3D | img3d | 116 | 80 | 36 | 0 of 29 |
+| 67 | Slop OCR | ocr | 115 | 84 | 31 | 0 of 29 |
+| 68 | Slop Purchases | purchases | 115 | 115 | 0 | 17 of 29 |
+| 69 | Slop Timesheets | timesheets | 113 | 113 | 0 | 17 of 29 |
+| 70 | Slop Admin | admin | 112 | 112 | 0 | 17 of 29 |
+| 71 | Paste | paste | 107 | 84 | 23 | 0 of 29 |
+| 72 | Slop Quotes | quotes | 104 | 104 | 0 | 17 of 29 |
+| 73 | Slopculator | calculator | 94 | 79 | 15 | 0 of 29 |
+| 74 | Slop HTML to PDF | html2pdf | 88 | 51 | 37 | 0 of 29 |
+| 75 | Slop Photo Sorter | sorter | 79 | 51 | 28 | 0 of 29 |
+| 76 | Serial counter | serials | 75 | 52 | 23 | 0 of 29 |
+| 77 | Slop Reminders | reminders | 54 | 54 | 0 | 17 of 29 |
+| 78 | Checksum | checksum | 45 | 28 | 17 | 0 of 29 |
+| 79 | Typeface page | typeface | 34 | 27 | 7 | 0 of 29 |
+| 80 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 25906 strings in 79 apps.
+Total: 26193 strings in 80 apps.
 
 ## Apps with tables, per language
 
@@ -139,6 +140,7 @@ Total: 25906 strings in 79 apps.
 | unzip | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 67% | 0% | 67% | 67% | 67% | 67% | 67% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | inventory | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 99% | 0% | 99% | 99% | 99% | 99% | 99% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | diagram | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 85% | 0% | 85% | 85% | 85% | 85% | 85% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
+| calendar-maker | 71% | 0% | 0% | 0% | 0% | 0% | 0% | 71% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | ledger | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 98% | 0% | 98% | 98% | 98% | 98% | 98% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | resize | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 73% | 0% | 73% | 73% | 73% | 73% | 73% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |
 | invoices | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 100% | 0% | 100% | 100% | 100% | 100% | 100% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% | 0% |

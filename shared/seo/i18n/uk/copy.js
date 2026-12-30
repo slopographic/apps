@@ -194,4 +194,6 @@ window.SlopI18n && window.SlopI18n.add('uk', {
   'seo.page.how-it-works.description': 'Як працюють застосунки Slopographic: файли лишаються на вашому пристрої, які API браузера вони використовують, кожен запит до мережі та як перевірити.',
   'seo.app.translate.title': 'Slop Translate: приватний перекладач тексту й субтитрів | Slopographic',
   'seo.app.translate.description': 'Перекладайте текст, Markdown і субтитри SRT чи VTT у браузері зі збереженням таймінгів і глосарієм для ваших термінів. Нічого не завантажується.',
+  'seo.app.calendar-maker.title': 'Slop Calendar Maker: календарі для друку | Slopographic',
+  'seo.app.calendar-maker.description': 'Зробіть календар для друку з фото чи мальованими квітами, святами 250 країн і територій та релігійними календарями. Безкоштовно, нічого не завантажується.',
 });

@@ -162,4 +162,6 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'seo.landing.compare.description': '모든 Slopographic 앱을 한 표에 담았습니다. Photopea, Acrobat, QuickBooks 같은 도구와 나란히 비교한 페이지, 기능, 파일 형식으로 연결됩니다.',
   'seo.landing.translate.title': '브라우저 안의 개인 번역기: 텍스트와 자막 | Slop Translate',
   'seo.landing.translate.description': '텍스트와 SRT·VTT 자막을 기기에서 브라우저 번역기 또는 AI 모델로 번역합니다. 시간과 용어를 유지하며 아무것도 업로드되지 않습니다.',
+  'seo.landing.calendar-maker.title': '무료 인쇄용 달력 만들기, 공휴일 포함 | Slopographic',
+  'seo.landing.calendar-maker.description': '내 사진과 공휴일로 월간·연간·주간 달력과 벽걸이 플래너를 만들고 인쇄용 PDF를 내려받으세요. 워터마크 없음.',
 });

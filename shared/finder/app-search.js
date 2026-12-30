@@ -59,6 +59,7 @@
     stems: ['vocal remover', 'remove vocals', 'karaoke', 'instrumental', 'acapella', 'stem splitter', 'bpm finder', 'key finder', 'camelot', 'spleeter'],
     translate: ['translator', 'translate text', 'translate subtitles', 'srt translator', 'vtt', 'google translate', 'deepl', 'offline translator', 'detect language', 'glossary'],
     recorder: ['screen recorder', 'record screen', 'screen capture', 'webcam recorder', 'voice recorder', 'loom', 'screencast', 'record tab'],
+    'calendar-maker': ['calendar maker', 'printable calendar', 'calendar template', 'wall calendar', 'year planner', 'photo calendar', 'holidays', 'planner', '2027 calendar', 'make a calendar'],
     shrink: ['compress video', 'video compressor', 'shrink video', 'reduce video size', 'discord', '8mb', '10mb', '25mb', 'email video', 'target size'],
     collage: ['collage', 'photo collage', 'collage maker', 'photo grid', 'picture collage', 'instagram collage', 'photo montage', 'mosaic', 'print collage', 'canva'],
     sorter: ['photo sorter', 'image sorter', 'swipe photos', 'tinder for photos', 'cull photos', 'keep or delete', 'pick best photos', 'tag photos'],

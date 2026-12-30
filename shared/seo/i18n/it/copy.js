@@ -194,4 +194,6 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'seo.page.how-it-works.description': 'Come funzionano le app Slopographic: i file restano sul tuo dispositivo, quali API del browser usano, ogni richiesta di rete e come verificarlo da solo.',
   'seo.app.translate.title': 'Slop Translate: traduttore privato di testi e sottotitoli | Slopographic',
   'seo.app.translate.description': 'Traduci testo, Markdown e sottotitoli SRT o VTT nel browser, con i tempi mantenuti e un glossario per i tuoi termini. Non si carica nulla.',
+  'seo.app.calendar-maker.title': 'Slop Calendar Maker: calendari da stampare, gratis | Slopographic',
+  'seo.app.calendar-maker.description': 'Crea un calendario da stampare con foto o fiori disegnati, le festività di 250 Paesi e territori e i calendari religiosi. Gratis, nulla viene caricato.',
 });

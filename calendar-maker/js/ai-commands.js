@@ -1,0 +1,136 @@
+/* Slop Calendar Maker for the assistant: SlopCmd commands with argument schemas, offered to the AI panel, Ctrl+K, macros,
+ * WebMCP agents and the local MCP bridge, loaded by SlopCmd.prepare() (commands.js). They do what the panel does, through
+ * CalApp, so both always agree.
+ *   new_calendar       year, layout, style, paper, countries … in one go
+ *   set_holidays       countries and regions, observances, faith calendars, other days
+ *   set_look           style, artwork, colours, fonts
+ *   add_dates          birthdays and other dates of the person's own
+ *   set_watermark      the watermark on or off, and its text
+ *   list_holidays      what a country (or the design) has between two dates, without changing anything
+ *   export_calendar    PDF, PNG, .ics or print */
+(function () {
+  'use strict';
+  const C = window.SlopCmd, app = window.CalApp, D = window.CalDesign;
+  if (!C || !app || C.get('calendar-maker.ai.new-calendar')) return;
+  const add = C.aiAdder('calendar-maker');
+  const LOOKS = window.CalPresets.LIST.map((l) => l.id);
+  const pick = (a) => Object.fromEntries(Object.entries(a || {}).filter(([, v]) => v !== undefined && v !== ''));
+  const listOf = (s) => String(s || '').split(/[,;]/).map((x) => x.trim()).filter(Boolean);
+  const places = (s) => listOf(s).map((x) => { const [cc, ...region] = x.split('-'); return { cc: cc.toUpperCase(), region: region.join('-').toUpperCase() }; });
+  const only = (names, allowed, what) => {
+    const bad = names.filter((n) => !allowed.includes(n));
+    if (bad.length) throw new Error(`Unknown ${what}: ${bad.join(', ')}. Choose from ${allowed.join(', ')}.`);
+    return names;
+  };
+  const summary = () => {
+    const d = app.design;
+    return `${d.layout} calendar, ${d.count} months from ${d.year}-${String(d.start).padStart(2, '0')}, ${d.paper} ${D.orientation(d)}, ` +
+      `style ${window.CalPresets.match(d) || 'own'}, holidays: ${d.countries.map((c) => c.cc + (c.region ? '-' + c.region : '')).join(', ') || 'none'}` +
+      `${d.sets.length ? ', faith calendars: ' + d.sets.join(', ') : ''}, ${d.events.length} own dates, watermark ${app.watermark.on ? 'on' : 'off'}.`;
+  };
+  async function countries(value) {
+    const want = places(value);
+    const meta = await window.SlopHolidays.index();
+    for (const c of want) {
+      const known = meta.countries[c.cc];
+      if (!known) throw new Error(`No holiday data for country code ${c.cc} (use ISO codes such as US, GB, SE, IN).`);
+      if (c.region && !(known.s || {})[c.region]) throw new Error(`${c.cc} has no region ${c.region}. Regions: ${Object.keys(known.s || {}).join(', ') || 'none'}.`);
+    }
+    return want;
+  }
+
+  const DESIGN = [
+    { name: 'year', type: 'integer', min: 1900, max: 2100, description: 'the first year of the calendar' },
+    { name: 'layout', type: 'enum', values: D.LAYOUTS, description: 'month (a grid a page), list (a line a day with columns: a family calendar), year (on one page), planner (months in columns), linear (months in rows), week (a page a week), birthday (perpetual, no year)' },
+    { name: 'style', type: 'enum', values: LOOKS, description: 'a ready-made look with its artwork, colours and fonts' },
+    { name: 'paper', type: 'enum', values: D.PAPERS, description: 'paper size' },
+    { name: 'countries', type: 'string', maxLength: 200, description: 'whose public holidays, ISO codes with optional region, e.g. "SE" or "US-CA, GB-SCT"' },
+    { name: 'start_month', type: 'integer', min: 1, max: 12, description: 'the first month (8 for a school year)' },
+    { name: 'months', type: 'integer', min: 1, max: 24, description: 'how many months' },
+    { name: 'language', type: 'string', maxLength: 35, description: 'language of the calendar as a BCP 47 tag, e.g. sv-SE' },
+    { name: 'title', type: 'string', maxLength: 80, description: 'a title printed on the pages' },
+    { name: 'columns', type: 'string', maxLength: 220, description: 'for the list layout: column names separated by commas, e.g. "Anna, Ben, Cleo" or "Breakfast, Lunch, Dinner" (up to 8)' },
+  ];
+
+  C.register([
+    add('new_calendar', 'Design a calendar', DESIGN, async (a) => {
+      const v = pick(a), patch = {};
+      for (const k of ['year', 'layout', 'paper', 'title']) if (v[k] !== undefined) patch[k] = v[k];
+      if (v.style) Object.assign(patch, window.CalPresets.LIST.find((l) => l.id === v.style).patch);
+      if (v.countries) patch.countries = await countries(v.countries);
+      if (v.start_month) patch.start = v.start_month;
+      if (v.months) patch.count = v.months;
+      if (v.language) patch.lang = v.language;
+      if (v.columns !== undefined) patch.columns = String(v.columns).split(',').map((x) => x.trim());
+      app.set(patch);
+      return 'Ready: ' + summary() + ' export_calendar makes the file.';
+    }, { description: 'Set up a calendar to print: year, layout, style, paper and whose holidays. Settings not given stay as they are.' }),
+    add('set_holidays', 'Choose the holidays', [
+      { name: 'countries', type: 'string', maxLength: 200, description: 'ISO country codes with optional region, comma separated; "none" for no country' },
+      { name: 'observances', type: 'boolean', description: 'also optional days, bank days and observances' },
+      { name: 'faiths', type: 'string', maxLength: 200, description: 'faith calendars, comma separated: ' + D.SETS.join(', ') + '; "none" to clear' },
+      { name: 'also', type: 'string', maxLength: 100, description: 'other days, comma separated: ' + D.EXTRAS.join(', ') + '; "none" to clear' }], async (a) => {
+      const v = pick(a), patch = {};
+      if (v.countries !== undefined) patch.countries = v.countries === 'none' ? [] : await countries(v.countries);
+      if (v.observances !== undefined) patch.observances = v.observances;
+      if (v.faiths !== undefined) patch.sets = v.faiths === 'none' ? [] : only(listOf(v.faiths), D.SETS, 'faith calendar');
+      if (v.also !== undefined) patch.extras = v.also === 'none' ? [] : only(listOf(v.also), D.EXTRAS, 'kind of day');
+      app.set(patch);
+      return summary();
+    }),
+    add('set_look', 'Change how it looks', [
+      { name: 'style', type: 'enum', values: LOOKS },
+      { name: 'artwork', type: 'enum', values: D.ARTS.map((x) => x || 'none'), description: 'drawn pictures; a different one each month' },
+      { name: 'colours', type: 'enum', values: D.THEMES },
+      { name: 'accent', type: 'string', maxLength: 7, description: 'accent colour as #rrggbb' },
+      { name: 'paper', type: 'enum', values: D.PAPERS },
+      { name: 'orientation', type: 'enum', values: ['auto', 'portrait', 'landscape'] },
+      { name: 'grey', type: 'boolean', description: 'print in grey' }], (a) => {
+      const v = pick(a), patch = v.style ? Object.assign({}, window.CalPresets.LIST.find((l) => l.id === v.style).patch) : {};
+      if (v.artwork) patch.art = v.artwork === 'none' ? '' : v.artwork;
+      if (v.colours) patch.theme = v.colours;
+      if (v.accent !== undefined) patch.accent = v.accent;
+      if (v.paper) patch.paper = v.paper;
+      if (v.orientation) patch.orient = v.orientation;
+      if (v.grey !== undefined) patch.grey = v.grey;
+      app.set(patch);
+      return summary();
+    }),
+    add('add_dates', 'Add birthdays and other dates', [
+      { name: 'dates', type: 'string', required: true, maxLength: 4000, description: 'one per line: YYYY-MM-DD name (add "yearly" at the end for every year), e.g. "2027-03-02 Alva yearly"' }], (a) => {
+      const list = String(a.dates).split(/\n|;/).map((line) => line.trim()).filter(Boolean).map((line) => {
+        const m = /^(\d{4}-\d\d-\d\d)\s+(.+?)(\s+yearly)?$/i.exec(line);
+        if (!m || !D.realDate(m[1])) throw new Error(`Not a date line: "${line}" (use YYYY-MM-DD name)`);
+        return { date: m[1], text: m[2], yearly: !!m[3], color: '' };
+      });
+      return `Added ${app.dates.add(list)} of ${list.length} dates. ` + summary();
+    }),
+    add('set_watermark', 'Turn the watermark on or off', [
+      { name: 'on', type: 'boolean', required: true },
+      { name: 'text', type: 'string', maxLength: 200, description: 'the words of the first text layer' }], async (a) => {
+      await app.watermarkUI.load();
+      if (a.text) {
+        const S = window.SlopWatermarkSpec, spec = app.watermarkUI.spec(), layer = spec.layers.find((l) => l.kind === 'text');
+        app.setWatermark({ spec: layer ? S.updateLayer(spec, layer.id, { text: a.text }) : S.addLayer(spec, S.layerDefaults('text', { text: a.text })) });
+      }
+      await app.watermarkUI.set(a.on);
+      return `Watermark ${app.watermark.on ? 'on' : 'off'}.`;
+    }),
+    add('list_holidays', 'List the holidays', [
+      { name: 'countries', type: 'string', maxLength: 200, description: 'ISO codes (default: the design\'s)' },
+      { name: 'year', type: 'integer', min: 1900, max: 2100 }], async (a) => {
+      const year = a.year || app.design.year, want = a.countries ? await countries(a.countries) : app.design.countries;
+      const items = await window.SlopHolidays.collect({ from: `${year}-01-01`, to: `${year}-12-31`, countries: want, sets: app.design.sets, extras: [], observances: app.design.observances });
+      if (!items.length) return `No holidays: name a country (countries: "SE").`;
+      return items.map((x) => `${x.date} ${x.en}${x.cc ? ' (' + x.cc + ')' : ''}${x.approx ? ' (approximate)' : ''}`).join('\n');
+    }, { readOnly: true }),
+    add('export_calendar', 'Make the files', [
+      { name: 'format', type: 'enum', values: ['pdf', 'png', 'ics', 'print'], default: 'pdf' }], async (a) => {
+      if (app.out.busy() !== null) throw new Error('A file is already being made');
+      const out = await { pdf: app.out.download, png: app.out.png, ics: app.out.ics, print: app.out.print }[a.format || 'pdf']();
+      if (out === null) throw new Error('The export failed: see the message on the page');
+      return a.format === 'print' ? 'The print dialog is open.' : `Downloaded ${a.format || 'pdf'}. ` + summary();
+    }, { description: 'Download the calendar as a PDF, pictures or an .ics file, or open the print dialog.' }),
+  ]);
+  C.provide({ state: () => ({ app: 'Slop Calendar Maker', design: app.design, watermark: app.watermark.on, pictures: app.photos.filter(Boolean).length, summary: summary() }) });
+})();
