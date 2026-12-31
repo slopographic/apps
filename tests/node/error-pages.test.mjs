@@ -1,4 +1,4 @@
-// Covers: 404.html, offline.html
+// Covers: 404.html, offline.html, shared/nav/notfound.js
 // The 404 page and the offline page. GitHub Pages serves 404.html at the missing address
 // and the service worker serves offline.html at any page it has no copy of, so a relative script path resolves under that
 // address (/de/pdf/old/shared/theme/theme.js) and 404s: no theme, no language. Every asset is root-absolute, the words
@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (f) => readFileSync(path.join(ROOT, f), 'utf8');
@@ -32,3 +33,13 @@ for (const page of ['404.html', 'offline.html']) {
     for (const m of css.matchAll(/#[0-9a-f]{3,8}\b/gi)) assert.ok(/var\(--sl-[a-z-]+, *$/.test(css.slice(0, m.index)), `${page}: ${m[0]} is a fallback of a --sl- token`);
   });
 }
+
+test('a missing address searches the apps for its words; a missing file stays a 404', () => {
+  const { search } = createRequire(import.meta.url)('../../shared/nav/notfound.js');
+  assert.equal(search('/kalender'), 'kalender');
+  assert.equal(search('/sv/sl%C3%A5-ihop-pdf/'), 'slå ihop pdf');
+  assert.equal(search('/qr'), 'qr');
+  assert.equal(search('/pdf/old%3Cb%3E'), 'pdf old b');
+  for (const p of ['/', '/img/x.png', '/shared/gone.js', '/404.html', '/%E0%A4%A']) assert.equal(search(p), '', p);
+  assert.ok(read('404.html').includes('src="/shared/nav/notfound.js"'));
+});
