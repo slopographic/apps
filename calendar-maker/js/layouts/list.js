@@ -1,6 +1,6 @@
 // The list calendar (the family calendar on the kitchen wall): a month to a page, a line for every day with its date,
 // weekday, holidays and moon down one side (either one), and columns beside them, one for each person, meal or habit. The month can
-// run in one block or as two halves side by side. An own date written "Alva: dentist" lands in the column named Alva.
+// run in one block, as two halves side by side, or over two or three pages for taller lines. An own date written "Alva: dentist" lands in the column named Alva.
 // Pure; also module.exports. window.CalList:  pages(ctx) -> [{ page, label }]
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
@@ -38,8 +38,12 @@
     const start = ctx.rtl ? 'right' : 'left', end = ctx.rtl ? 'left' : 'right', dir = ctx.rtl ? -1 : 1;
     const scale = design.numberSize / 100;
     const number = Math.min(rh * 0.95, dateW * 0.4, Math.min(rh * 0.72, dateW * 0.2, unit * 4.6) * scale);
-    const small = Math.max(1.7, Math.min(rh * 0.74, dateW * 0.11, Math.min(rh * 0.56, unit * 2.4) * scale));   // one line a day, to be read on a wall
+    // the weekday is the same size on every line, named or not, and always leaves room for a name under it
+    const small = Math.max(1.7, Math.min(rh * 0.64, dateW * 0.11, Math.min(rh * 0.56, unit * (design.monthPages > 1 ? 3.2 : 2.4)) * scale));
+    const under = Math.min((small * design.subSize) / 100, rh * 0.94 - small);
     const bottom = box.y + headH + rh * (last - first + 1);
+    const room = dateW - number * 1.45 - unit * 3.2;   // for the weekday and the names, beside the number
+    const full = dateW > unit * 26 && [0, 1, 2, 3, 4, 5, 6].every((w) => page.width(ctx.weekdayName(w, 'long'), { font, size: small, bold: true }) <= room);
 
     columns.forEach((name, i) => page.text(colX(i) + widths[i] / 2, box.y + headH * 0.68, name, { font, size: Math.min(headH * 0.56, widths[i] * 0.2), bold: true, fill: colors.accent, align: 'center', max: widths[i] * 0.94 }));
     for (let d = first; d <= last; d++) {
@@ -49,13 +53,15 @@
       const { beside, inColumn } = sort(info, columns);
       const nx = ctx.rtl ? dateX + dateW - unit * 0.8 : dateX + unit * 0.8;
       page.text(nx + dir * number * 1.15, top + rh * 0.5 + number * 0.36, ctx.number(d), { font, size: number, bold: !!off, fill: L.numberColor(ctx, k), align: end });
-      const tx = nx + dir * number * 1.45, room = dateW - number * 1.45 - unit * 3.2;
-      const day = ctx.weekdayName(dow, dateW > unit * 26 ? 'long' : 'short');
+      const tx = nx + dir * number * 1.45;
+      const day = ctx.weekdayName(dow, full ? 'long' : 'short');   // whole words, or short ones; never cut ones
       const names = beside.map((x) => x.text).join(', ');
       if (names) {   // a day with a name: the weekday above, the name under it
-        const size = Math.min(small, rh * 0.44);
-        page.text(tx, top + rh * 0.46, day, { font, size, bold: !!off, fill: off ? colors.off : colors.ink, align: start, max: room });
-        page.text(tx, top + rh * 0.9, names, { font, size, bold: !!off, fill: L.color(ctx, beside[0]), align: start, max: room });
+        const pad = (rh - small - under) / 2;
+        page.text(tx, top + pad + small * 0.8, day, { font, size: small, bold: !!off, fill: off ? colors.off : colors.ink, align: start, max: room });
+        const wide = page.width(names, { font, size: under, bold: !!off });
+        const fit = wide > room ? Math.max(under * 0.7, (under * room) / wide) : under;   // a long name shrinks before it is cut
+        page.text(tx, top + pad + small + under * 0.82, names, { font, size: fit, bold: !!off, fill: L.color(ctx, beside[0]), align: start, max: room });
       } else page.text(tx, top + rh * 0.5 + small * 0.36, day, { font, size: small, bold: !!off, fill: off ? colors.off : colors.ink, align: start, max: room });
       const corner = ctx.rtl ? dateX + unit * 1.6 : dateX + dateW - unit * 1.6;
       if (info && info.moon != null) L.moon(page, ctx, corner, top + rh / 2, Math.min(rh * 0.2, unit * 0.9), info.moon);
@@ -82,7 +88,8 @@
     page.rect(box.x, box.y, box.w, bottom - box.y, { stroke: colors.line, sw });
   }
 
-  function one(ctx, { y, m }, index) {
+  /** One page of a month; part: which of the month's pages, when its lines are spread over several. */
+  function one(ctx, { y, m }, index, part) {
     const { design, paper, area, unit, margin } = ctx, b = design.bleed;
     const page = L.newPage(ctx);
     L.dress(page, ctx, m);
@@ -107,14 +114,17 @@
     if (design.title) page.text(ctx.rtl ? box.x : box.x + box.w, box.y + headH * 0.72, design.title, { font: ctx.font, size: headH * 0.26, fill: ctx.colors.muted, align: ctx.rtl ? 'left' : 'right', max: box.w * 0.28 });
     const grid = { x: box.x, y: box.y + headH + unit * 0.6, w: box.w, h: box.h - headH - unit * 0.6 };
     const days = D.daysIn(y, m);
-    if (design.halves) {   // 1 to 16 and 17 to the end, side by side
+    if (design.monthPages > 1) {   // fewer lines to a page, so that each is taller
+      const rows = Math.ceil(31 / design.monthPages);
+      table(page, ctx, grid, y, m, part * rows + 1, Math.min(days, (part + 1) * rows), rows);
+    } else if (design.halves) {   // 1 to 16 and 17 to the end, side by side
       const gap = unit * 2, w = (grid.w - gap) / 2;
       table(page, ctx, { x: ctx.rtl ? grid.x + w + gap : grid.x, y: grid.y, w, h: grid.h }, y, m, 1, 16, 16);
       table(page, ctx, { x: ctx.rtl ? grid.x : grid.x + w + gap, y: grid.y, w, h: grid.h }, y, m, 17, days, 16);
     } else table(page, ctx, grid, y, m, 1, days, 31);   // every month the same line height
-    return { page, label: name, month: index };
+    return { page, label: design.monthPages > 1 ? name + ' (' + ctx.number(part + 1) + '/' + ctx.number(design.monthPages) + ')' : name, month: index };
   }
 
-  const pages = (ctx) => ctx.months.map((v, i) => one(ctx, v, i));
+  const pages = (ctx) => ctx.months.flatMap((v, i) => Array.from({ length: ctx.design.monthPages }, (_, part) => one(ctx, v, i, part)));
   return { pages, sort };
 });

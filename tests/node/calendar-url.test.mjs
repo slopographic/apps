@@ -56,7 +56,7 @@ test('a named day in the list has its name under the weekday, not beside it', ()
   const name = june.ops.find((o) => o.t === 'text' && o.s === 'Nationaldagen');
   const weekday = june.ops.filter((o) => o.t === 'text' && /^sön/i.test(o.s)).find((o) => o.x === name.x && o.y < name.y && name.y - o.y < name.size * 1.6);
   assert.ok(weekday, 'the weekday sits just above the name');
-  assert.ok(name.size >= 2.6, 'still readable: ' + name.size);
+  assert.ok(name.size >= 2.4, 'still readable: ' + name.size);
 });
 
 test('red days are bold too, so they stand out printed in grey', () => {
@@ -67,4 +67,30 @@ test('red days are bold too, so they stand out printed in grey', () => {
     assert.deepEqual([bold('6'), bold('10'), bold('9'), bold('12')], [true, true, false, false], layout);
     assert.equal(bold('Trettondedag jul'), true, layout);
   }
+});
+
+test('every weekday in the list is one size, named or not, and a name stays under it inside its line', () => {
+  const days = new Map([['2027-06-06', { off: true, moon: null, list: [{ text: 'Nationaldagen', kind: 'public', color: '' }] }]]);
+  for (const numberSize of [60, 100, 220]) for (const halves of [false, true]) for (const monthPages of [1, 2, 3]) {
+    const pages = Build.pages(design({ layout: 'list', art: '', start: 6, count: 1, numberSize, halves, monthPages, subSize: 100 }), { lang: 'sv-SE', days });
+    assert.equal(pages.length, monthPages);
+    const texts = pages.flatMap((p) => p.page.ops.filter((o) => o.t === 'text'));
+    const weekdays = texts.filter((o) => /^(måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|mån|tis|ons|tors|fre|lör|sön)$/i.test(o.s));
+    assert.equal(weekdays.length, 30);
+    assert.equal(new Set(weekdays.map((o) => o.size)).size, 1);
+    const name = texts.find((o) => o.s.startsWith('Nat'));   // at the very largest date sizes a long name is cut
+    if (numberSize <= 100) assert.equal(name.s, 'Nationaldagen');
+    const sheet = pages.find((p) => p.page.ops.includes(name)).page.ops;
+    const own = weekdays.filter((o) => sheet.includes(o) && o.x === name.x && o.y < name.y).sort((a, b) => b.y - a.y)[0];
+    assert.ok(name.y - own.y >= name.size * 0.75, 'no overlap');
+    assert.ok(name.size <= own.size);
+  }
+});
+
+test('more pages a month give taller lines and larger days, and the settings travel in the address', () => {
+  const size = (monthPages) => Build.pages(design({ layout: 'list', art: '', count: 1, monthPages }), { lang: 'sv-SE', days: new Map() })[0]
+    .page.ops.find((o) => o.t === 'text' && /^fre/i.test(o.s)).size;
+  assert.ok(size(2) > size(1));
+  const back = design({ monthPages: 9, subSize: 10 });
+  assert.deepEqual([back.monthPages, back.subSize], [3, 50]);
 });
