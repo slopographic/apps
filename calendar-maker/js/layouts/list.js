@@ -27,7 +27,7 @@
   function table(page, ctx, box, y, m, first, last, rows) {
     const { colors, font, unit, design } = ctx;
     const columns = design.columns.length ? design.columns : [''];
-    const headH = columns.some(Boolean) ? Math.max(4.5, unit * 3.8) : Math.max(4, unit * 3);
+    const headH = columns.some(Boolean) ? Math.max(4.5, unit * 3.8) : design.headRow ? Math.max(4, unit * 3) : 0;   // no names: no row
     const usual = Math.min(box.w * 0.62, Math.max(box.w * (columns.length > 5 ? 0.26 : 0.32), unit * 27));
     const dateW = Math.min(box.w * 0.78, Math.max(box.w * 0.14, (usual * design.dateSize) / 100));
     const sizes = columns.map((c, i) => design.colSizes[i] || 100), all = sizes.reduce((a, b) => a + b, 0);
@@ -45,7 +45,7 @@
     const room = dateW - number * 1.45 - unit * 3.2;   // for the weekday and the names, beside the number
     const full = (design.dayNames === 'long' || dateW > unit * 26) && [0, 1, 2, 3, 4, 5, 6].every((w) => page.width(ctx.weekdayName(w, 'long'), { font, size: small, bold: true }) <= room);
 
-    columns.forEach((name, i) => page.text(colX(i) + widths[i] / 2, box.y + headH * 0.68, name, { font, size: Math.min(headH * 0.56, widths[i] * 0.2), bold: true, fill: colors.accent, align: 'center', max: widths[i] * 0.94 }));
+    if (headH) columns.forEach((name, i) => page.text(colX(i) + widths[i] / 2, box.y + headH * 0.68, name, { font, size: Math.min(headH * 0.56, widths[i] * 0.2), bold: true, fill: colors.accent, align: 'center', max: widths[i] * 0.94 }));
     for (let d = first; d <= last; d++) {
       const k = D.key(y, m, d), info = ctx.day(k), dow = D.weekday(k), top = box.y + headH + (d - first) * rh;
       const off = (info && info.off) || ctx.redDays.includes(dow);

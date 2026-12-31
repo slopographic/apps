@@ -50,7 +50,7 @@ Shared code (shell/, shared/) still has 3569 hard-coded strings; most belong to 
 | 20 | Slop CRM | crm | 344 | 343 | 1 | 0 of 29 |
 | 21 | Reel Remix | remix | 336 | 224 | 112 | 0 of 29 |
 | 22 | Slop Code | code | 335 | 277 | 58 | 0 of 29 |
-| 23 | Slop Calendar Maker | calendar-maker | 327 | 235 | 92 | 0 of 29 |
+| 23 | Slop Calendar Maker | calendar-maker | 329 | 236 | 93 | 0 of 29 |
 | 24 | Slop Unzip | unzip | 315 | 213 | 102 | 0 of 29 |
 | 25 | Slop Inventory | inventory | 302 | 300 | 2 | 0 of 29 |
 | 26 | Slop Diagram | diagram | 288 | 245 | 43 | 0 of 29 |
@@ -109,7 +109,7 @@ Shared code (shell/, shared/) still has 3569 hard-coded strings; most belong to 
 | 79 | Typeface page | typeface | 34 | 27 | 7 | 0 of 29 |
 | 80 | Privacy page | privacy | 31 | 25 | 6 | 0 of 29 |
 
-Total: 26233 strings in 80 apps.
+Total: 26235 strings in 80 apps.
 
 ## Apps with tables, per language
 

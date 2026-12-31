@@ -213,6 +213,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'calendar-maker.list.count': 'Number of columns',
   'calendar-maker.list.name': 'Column {n}',
   'calendar-maker.list.boxes': 'Tick boxes',
+  'calendar-maker.list.head_row': 'Keep an empty row for names',
   'calendar-maker.list.halves': 'Two halves side by side',
   'calendar-maker.style.random': 'Random style',
   'calendar-maker.style.own': 'Your pictures',

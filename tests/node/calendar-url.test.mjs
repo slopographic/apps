@@ -14,13 +14,14 @@ test('the address holds the changed settings and nothing a person typed', () => 
   assert.equal(Url.pack(Design.defaults()), '');
   const d = design({ layout: 'list', numberSize: 150, title: 'Berg family', renames: 'May = Ours', columns: ['Anna', 'Ben'], events: [{ date: '2027-01-02', text: 'Secret' }] });
   const hash = Url.pack(d), shown = decodeURIComponent(hash);
-  assert.match(shown, /"layout":"list"/);
+  assert.match(shown, /(#|&)layout=list(&|$)/);
   assert.doesNotMatch(shown, /Berg|Ours|Anna|Secret/);
   const back = design(Url.unpack(hash, design({ columns: ['Anna', 'Ben'] })));
   assert.deepEqual([back.layout, back.numberSize, back.columns], ['list', 150, ['Anna', 'Ben']]);
   assert.equal(design(Url.unpack(hash, Design.defaults())).columns.length, 2);
   assert.equal(design(Url.unpack('', d)).layout, 'month');   // back to the start of the history
   assert.equal(Url.unpack('#c=%7Bbroken', d), null);
+  assert.equal(Url.unpack('#layout=%E0%A4%A', d), null);
   assert.equal(Url.unpack('#section', d), null);
 });
 
@@ -103,4 +104,27 @@ test('weekday names can be printed full, short or as one letter, with own short 
   assert.ok(words({ dayNames: 'letter' }).includes('F') && !words({ dayNames: 'letter' }).includes('Fre'));
   assert.ok(words({ dayNames: 'short', renames: 'fre = Fr' }).includes('Fr'));
   assert.equal(design({ dayNames: 'huge' }).dayNames, 'auto');
+});
+
+test('the address is readable, carries every setting back, and old links still open', () => {
+  const d = design({ layout: 'list', lang: 'sv-SE', weekNums: 'iso', countries: [{ cc: 'SE' }, { cc: 'CH', region: 'ZH' }], extras: ['world', 'family'],
+    art: '', titleFont: '', accent: '#aa3344', redSaturday: true, colSizes: [200, 100], custom: { w: 300, h: 400 }, paper: 'custom', columns: ['', '', '', ''] });
+  const hash = Url.pack(d);
+  assert.match(hash, /^#layout=list&/);
+  assert.match(hash, /&countries=SE,CH:ZH&/);
+  assert.match(hash, /&art=none&/);
+  assert.doesNotMatch(hash, /%22|%7B|[{}"]/);
+  assert.deepEqual(design(Url.unpack(hash, d)), d);
+  const old = '#c=' + encodeURIComponent(JSON.stringify({ layout: 'list', countries: [{ cc: 'SE', region: '' }], numberSize: 155, n: 4 }));
+  const back = design(Url.unpack(old, Design.defaults()));
+  assert.deepEqual([back.layout, back.numberSize, back.columns.length, back.countries[0].cc], ['list', 155, 4, 'SE']);
+});
+
+test('the list has no top row when no column has a name, unless it is asked for', () => {
+  const top = (more) => {
+    const ops = Build.pages(design({ layout: 'list', art: '', count: 1, ...more }), { lang: 'sv-SE', days: new Map() })[0].page.ops;
+    return ops.find((o) => o.t === 'text' && /^fre/i.test(o.s)).y;
+  };
+  assert.ok(top({}) < top({ headRow: true }), 'the days start higher up without the row');
+  assert.ok(top({}) < top({ columns: ['Anna', 'Ben'] }));
 });

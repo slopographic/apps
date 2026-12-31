@@ -57,6 +57,7 @@
     { name: 'name_text_size', type: 'integer', min: 50, max: 100, description: 'list layout: the size of a day name under the weekday, percent of the weekday' },
     { name: 'pages_per_month', type: 'integer', min: 1, max: 3, description: 'list layout: pages a month; more pages give taller lines' },
     { name: 'day_names', type: 'enum', values: ['auto', 'long', 'short', 'letter'], description: 'how weekday names are printed: full if they fit (auto), full, short or one letter' },
+    { name: 'empty_name_row', type: 'boolean', description: 'list layout: keep the top row for names when no column has one' },
     { name: 'columns', type: 'string', maxLength: 220, description: 'for the list layout: column names separated by commas, e.g. "Anna, Ben, Cleo" or "Breakfast, Lunch, Dinner" (up to 8)' },
     { name: 'date_column', type: 'enum', values: ['start', 'end'], description: 'for the list layout: the date before the columns (start) or after them, at the far side (end)' },
   ];
@@ -79,6 +80,7 @@
       if (v.name_text_size) patch.subSize = v.name_text_size;
       if (v.pages_per_month) patch.monthPages = v.pages_per_month;
       if (v.day_names) patch.dayNames = v.day_names;
+      if (v.empty_name_row !== undefined) patch.headRow = v.empty_name_row;
       if (v.names !== undefined) patch.renames = v.names;
       app.set(patch);
       return 'Ready: ' + summary() + ' export_calendar makes the file.';

@@ -178,7 +178,7 @@ describe('Slop Calendar Maker', () => {
     app().set({ layout: 'list' });
     await sleep(900);
     app().set({ numberSize: 150 });
-    expect(decodeURIComponent(W().location.hash)).toContain('"numberSize":150');
+    expect(decodeURIComponent(W().location.hash)).toContain('&numberSize=150&');
     W().history.back();
     await waitFor(() => app().design.numberSize === 100 && app().design.layout === 'list', { timeout: 10000 });
     const hash = W().location.hash;
@@ -235,6 +235,19 @@ describe('Slop Calendar Maker', () => {
     button('From Slop Calendar').click();
     await waitFor(() => app().design.events.some((e) => e.text === 'Kept in the calendar'), { timeout: 20000 });
   }, { timeout: 90000 });
+
+  it('a long watermark text does not widen the settings panel', async () => {
+    await open(1280);
+    await settled();
+    await waitFor(() => q('.cm-wm-panel [data-add="text"]'), { timeout: 20000 });
+    const host = () => q('.cm-wm-panel'), width = () => Math.round(host().getBoundingClientRect().width), before = width();
+    if (!q('.cm-wm-panel input[data-f="text"]')) q('.cm-wm-panel [data-add="text"]').click();
+    const input = await waitFor(() => q('.cm-wm-panel input[data-f="text"]'), { timeout: 10000 });
+    input.value = 'WWWW '.repeat(30); input.dispatchEvent(new (W().Event)('input', { bubbles: true }));
+    await waitFor(() => q('.swp-item').textContent.includes('WWWW'), { timeout: 10000 });
+    expect(width()).toBe(before);
+    expect(host().scrollWidth).toBeLessThanOrEqual(host().clientWidth);
+  }, { timeout: 60000 });
 
   it('390 px: no sideways scroll, Download PDF shows under the closed sheet', async () => {
     await open(390, { keep: true });
