@@ -94,3 +94,13 @@ test('more pages a month give taller lines and larger days, and the settings tra
   const back = design({ monthPages: 9, subSize: 10 });
   assert.deepEqual([back.monthPages, back.subSize], [3, 50]);
 });
+
+test('weekday names can be printed full, short or as one letter, with own short words', () => {
+  const words = (more) => Build.pages(design({ layout: 'list', art: '', count: 1, ...more }), { lang: 'sv-SE', days: new Map() })[0]
+    .page.ops.filter((o) => o.t === 'text').map((o) => o.s);
+  assert.ok(words({ dayNames: 'long' }).includes('Fredag'));
+  assert.ok(words({ dayNames: 'short' }).includes('Fre') && !words({ dayNames: 'short' }).includes('Fredag'));
+  assert.ok(words({ dayNames: 'letter' }).includes('F') && !words({ dayNames: 'letter' }).includes('Fre'));
+  assert.ok(words({ dayNames: 'short', renames: 'fre = Fr' }).includes('Fr'));
+  assert.equal(design({ dayNames: 'huge' }).dayNames, 'auto');
+});
