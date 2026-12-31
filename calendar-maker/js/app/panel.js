@@ -76,7 +76,9 @@
       });
     });
     const side = pick('dateSide', [['start', t('calendar-maker.list.date_start')], ['end', t('calendar-maker.list.date_end')]]);
-    const list = el('div', { class: 'cm-group' }, field(t('calendar-maker.list.preset'), preset), field(t('calendar-maker.list.count'), count), inputs,
+    const tall = select([1, 2, 3].map((n) => [n, t('calendar-maker.list.height_' + n)]), () => app.design.monthPages, (v) => app.set({ monthPages: Number(v) }));
+    const list = el('div', { class: 'cm-group' }, field(t('calendar-maker.list.height'), tall),
+      field(t('calendar-maker.list.sub_size'), slider(t('calendar-maker.list.sub_size'), () => app.design.subSize, (v) => app.set({ subSize: v }), 50, 100)), field(t('calendar-maker.list.preset'), preset), field(t('calendar-maker.list.count'), count), inputs,
       check('boxes', t('calendar-maker.list.boxes')), check('halves', t('calendar-maker.list.halves')), field(t('calendar-maker.list.date_side'), side),
       field(t('calendar-maker.list.date_size'), slider(t('calendar-maker.list.date_size'), () => app.design.dateSize, (v) => app.set({ dateSize: v }), 60, 200)), el('p', { class: 'sf-note' }, t('calendar-maker.list.hint')));
     const per = (values) => select(values.map((v) => [v, v ? String(v) : t('calendar-maker.list.per_auto')]), () => app.design.perPage, (v) => app.set({ perPage: Number(v) }));
