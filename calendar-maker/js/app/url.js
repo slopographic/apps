@@ -1,7 +1,7 @@
 /* Slop Calendar Maker: the settings kept in the address, after the #, so a bookmark or a sent link brings them back and
  * the browser's Back and Forward step through the changes. What a person types (title, column names, own names, own
  * dates) stays out of the address: it is kept by this browser and in the design file. Pure parts also module.exports.
- *   window.CalUrl: pack(design) -> '#c=…' | ''    unpack(hash, design) -> patch | null    start(app) */
+ *   window.CalUrl: pack(design) -> '#layout=list&…' | ''    unpack(hash, design) -> patch | null    start(app) */
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
   const api = factory(need('CalDesign', '../core/design.js'));
@@ -12,22 +12,65 @@
   const TYPED = ['v', 'title', 'renames', 'events', 'columns'];
   const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+  const BLANK = ['art', 'titleFont'];   // '' there means "none", and is written so
+  const plain = (v) => encodeURIComponent(v).replace(/%3A/g, ':').replace(/%23/g, '');
+  const place = (c) => (c.region ? plain(c.cc) + ':' + plain(c.region) : plain(c.cc));
+
+  function write(key, value) {
+    if (key === 'countries') return value.map(place).join(',');
+    if (key === 'custom') return value.w + 'x' + value.h;
+    if (Array.isArray(value)) return value.map(plain).join(',');
+    if (typeof value === 'boolean') return value ? '1' : '0';
+    if (value === '' && BLANK.includes(key)) return 'none';
+    return plain(value);
+  }
+  /** One value back from its text, shaped like the usual value of that setting; CalDesign.normalize checks it. */
+  function parse(key, text, usual) {
+    const items = () => text.split(',').filter(Boolean).map(decodeURIComponent);
+    if (key === 'countries') return text.split(',').filter(Boolean).map((c) => { const [cc, region = ''] = c.split(':').map(decodeURIComponent); return { cc, region }; });
+    if (key === 'custom') { const [w, h] = text.split('x').map(Number); return { w, h }; }
+    if (key === 'colSizes') return items().map(Number);
+    if (Array.isArray(usual)) return items();
+    if (typeof usual === 'boolean') return text === '1';
+    if (typeof usual === 'number') return Number(text);
+    if (text === 'none' && BLANK.includes(key)) return '';
+    const value = decodeURIComponent(text);
+    return key === 'accent' && value ? '#' + value.replace(/^#/, '') : value;
+  }
+
+  /** "#layout=list&lang=sv-SE&countries=SE": only what differs from the usual, readable and short. */
   function pack(design) {
-    const usual = D.defaults(), out = {};
-    for (const key of Object.keys(usual)) if (!TYPED.includes(key) && !same(design[key], usual[key])) out[key] = design[key];
-    if (design.columns.length !== usual.columns.length) out.n = design.columns.length;
-    return Object.keys(out).length ? '#c=' + encodeURIComponent(JSON.stringify(out)) : '';
+    const usual = D.defaults(), out = [];
+    for (const key of Object.keys(usual)) if (!TYPED.includes(key) && !same(design[key], usual[key])) out.push(key + '=' + write(key, design[key]));
+    if (design.columns.length !== usual.columns.length) out.push('cols=' + design.columns.length);
+    return out.length ? '#' + out.join('&') : '';
+  }
+
+  /** The settings named in an address, or null when it is not one of ours. Links made before (#c={json}) still open. */
+  function named(hash, usual) {
+    const body = String(hash || '').replace(/^#/, '');
+    try {
+      if (body.startsWith('c=')) {
+        const kept = JSON.parse(decodeURIComponent(body.slice(2)));
+        return kept && typeof kept === 'object' ? Object.assign({ cols: kept.n }, kept) : null;
+      }
+      const kept = {};
+      for (const pair of body.split('&')) {
+        const at = pair.indexOf('='), key = pair.slice(0, at), text = pair.slice(at + 1);
+        if (at < 1) continue;
+        if (key === 'cols') kept.cols = Number(text);
+        else if (Object.prototype.hasOwnProperty.call(usual, key) && !TYPED.includes(key)) kept[key] = parse(key, text, usual[key]);
+      }
+      return !body || Object.keys(kept).length ? kept : null;
+    } catch (e) { return null; }
   }
 
   /** Every setting the address speaks for: the ones it names, and the usual value of the rest. */
   function unpack(hash, design) {
-    const m = /^#c=(.*)$/.exec(hash || '');
-    let kept = {};
-    if (m) { try { kept = JSON.parse(decodeURIComponent(m[1])); } catch (e) { return null; } } else if (hash && hash !== '#') return null;
-    if (!kept || typeof kept !== 'object') return null;
-    const usual = D.defaults(), patch = {};
+    const usual = D.defaults(), kept = named(hash, usual), patch = {};
+    if (!kept) return null;
     for (const key of Object.keys(usual)) if (!TYPED.includes(key)) patch[key] = key in kept ? kept[key] : usual[key];
-    const n = Math.min(8, Math.max(1, Number(kept.n) || usual.columns.length));
+    const n = Math.min(8, Math.max(1, Number(kept.cols) || usual.columns.length));
     patch.columns = Array.from({ length: n }, (_, i) => design.columns[i] || '');
     return patch;
   }
@@ -48,7 +91,7 @@
       if (push) pushed = now;
       try { win.history[add ? 'pushState' : 'replaceState'](win.history.state, '', address(hash)); } catch (e) { /* blocked: no link */ }
     };
-    if (/^#c=/.test(win.location.hash)) read();
+    if (win.location.hash.includes('=')) read();
     write(false);
     app.on((what) => { if (what === 'design' && !reading) write(true); });
     win.addEventListener('popstate', read);

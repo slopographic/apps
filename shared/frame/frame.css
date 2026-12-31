@@ -67,6 +67,7 @@ button.sf-item-main:focus-visible { outline: 2px solid var(--sl-accent); outline
 .sf-panel.sf-has-foot { display: flex; flex-direction: column; }
 .sf-panel.sf-has-foot > .sf-p-body { flex: 1 0 auto; }
 .sf-set { display: grid; gap: 10px; font-size: 13px; }
+.sf-set > * { min-width: 0; }   /* a long one-line text is cut off in its row, it does not widen the panel */
 .sf-field { display: grid; gap: 6px; min-width: 0; }
 .sf-lab { font-size: 12.5px; font-weight: 600; }
 .sf-field select, .sf-field input:not([type="range"]):not([type="checkbox"]):not([type="radio"]) { width: 100%; min-width: 0; height: 34px; padding: 0 10px;
