@@ -62,7 +62,12 @@
     const own = Design.renameMap(design.renames);
     /** A month or weekday name, or the person's own word for its full name, cut down where a short one is asked for. */
     function named(date, part, style) {
-      const mine = own.size && own.get(format(lang, { [part]: 'long' }).format(date).toLocaleLowerCase());
+      if (part === 'weekday' && style !== 'narrow') style = { short: 'short', letter: 'narrow' }[design.dayNames] || style;
+      const word = (form) => own.get(format(lang, { [part]: form }).format(date).toLocaleLowerCase());
+      // an own word for the short form ("tors = To") counts where the short one is printed
+      const brief = own.size && style === 'short' && word('short');
+      if (brief) return brief;
+      const mine = own.size && word('long');
       if (!mine) return cap(format(lang, { [part]: style }).format(date), lang);
       return style === 'long' ? mine : Array.from(mine).slice(0, style === 'narrow' ? 1 : 3).join('');
     }

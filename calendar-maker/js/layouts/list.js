@@ -43,7 +43,7 @@
     const under = Math.min((small * design.subSize) / 100, rh * 0.94 - small);
     const bottom = box.y + headH + rh * (last - first + 1);
     const room = dateW - number * 1.45 - unit * 3.2;   // for the weekday and the names, beside the number
-    const full = dateW > unit * 26 && [0, 1, 2, 3, 4, 5, 6].every((w) => page.width(ctx.weekdayName(w, 'long'), { font, size: small, bold: true }) <= room);
+    const full = (design.dayNames === 'long' || dateW > unit * 26) && [0, 1, 2, 3, 4, 5, 6].every((w) => page.width(ctx.weekdayName(w, 'long'), { font, size: small, bold: true }) <= room);
 
     columns.forEach((name, i) => page.text(colX(i) + widths[i] / 2, box.y + headH * 0.68, name, { font, size: Math.min(headH * 0.56, widths[i] * 0.2), bold: true, fill: colors.accent, align: 'center', max: widths[i] * 0.94 }));
     for (let d = first; d <= last; d++) {

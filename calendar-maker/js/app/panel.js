@@ -110,6 +110,7 @@
       field(t('calendar-maker.cal.count'), num('count', 1, 24)),
       field(t('calendar-maker.cal.lang'), pick('lang', [['', t('calendar-maker.cal.lang_auto')], ...LANGS.map((l) => [l, languageName(l)])])),
       field(t('calendar-maker.cal.week_start'), pick('weekStart', weeks, (v) => (v === 'auto' ? v : Number(v)))),
+      field(t('calendar-maker.cal.day_names'), pick('dayNames', ['auto', 'long', 'short', 'letter'].map((v) => [v, t('calendar-maker.cal.day_names_' + v)]))),
       field(t('calendar-maker.cal.week_nums'), pick('weekNums', ['off', 'iso', 'us'].map((v) => [v, t('calendar-maker.cal.week_' + v)]))),
       field(t('calendar-maker.cal.title'), text(() => app.design.title, (v) => app.set({ title: v }), t('calendar-maker.cal.title_hint'))),
       more(t('calendar-maker.cal.renames'), renames(), app.fields.el('p', { class: 'sf-note' }, t('calendar-maker.cal.renames_hint'))),
