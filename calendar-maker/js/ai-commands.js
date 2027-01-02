@@ -72,16 +72,16 @@
   const yes = { type: 'boolean' }, size = (min, max, description) => ({ type: 'number', integer: true, min, max, description });
   /** set_page: the argument, the setting it is, and how it is read when the two differ. */
   const PAGE = [
-    ['week_start', 'weekStart', { type: 'enum', values: ['auto', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'], description: 'auto: as the country does' },
+    ['week_start', 'weekStart', { type: 'enum', values: ['auto', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'], description: 'auto: as the country does' },   // i18n-ignore: read by an assistant
       (v) => (v === 'auto' ? v : ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'].indexOf(v))],
-    ['week_numbers', 'weekNums', { type: 'enum', values: ['off', 'iso', 'us'] }], ['second_date', 'second', { type: 'enum', values: D.SECONDS.map((x) => x || 'none'), description: 'a second calendar in each day' }, (v) => (v === 'none' ? '' : v)],
-    ['holiday_names', 'names', { type: 'enum', values: ['auto', 'local', 'english'] }], ['picture_place', 'photo', { type: 'enum', values: ['none', 'top', 'left'], description: 'where the person\'s photos go' }],
-    ['red_sundays', 'redWeekend', yes], ['red_saturdays', 'redSaturday', yes], ['notes', 'notes', Object.assign({ description: 'lines for notes' }, yes)], ['holiday_list', 'legend', Object.assign({ description: 'list the holidays where days are small' }, yes)],
-    ['small_months', 'mini', yes], ['neighbouring_days', 'adjacent', yes], ['tick_boxes', 'boxes', Object.assign({ description: 'list layout' }, yes)], ['two_halves', 'halves', Object.assign({ description: 'list layout: the month as two halves side by side' }, yes)],
+    ['week_numbers', 'weekNums', { type: 'enum', values: ['off', 'iso', 'us'] }], ['second_date', 'second', { type: 'enum', values: D.SECONDS.map((x) => x || 'none'), description: 'a second calendar in each day' }, (v) => (v === 'none' ? '' : v)],   // i18n-ignore: read by an assistant
+    ['holiday_names', 'names', { type: 'enum', values: ['auto', 'local', 'english'] }], ['picture_place', 'photo', { type: 'enum', values: ['none', 'top', 'left'], description: 'where the person\'s photos go' }],   // i18n-ignore: read by an assistant
+    ['red_sundays', 'redWeekend', yes], ['red_saturdays', 'redSaturday', yes], ['notes', 'notes', Object.assign({ description: 'lines for notes' }, yes)], ['holiday_list', 'legend', Object.assign({ description: 'list the holidays where days are small' }, yes)],   // i18n-ignore: read by an assistant
+    ['small_months', 'mini', yes], ['neighbouring_days', 'adjacent', yes], ['tick_boxes', 'boxes', Object.assign({ description: 'list layout' }, yes)], ['two_halves', 'halves', Object.assign({ description: 'list layout: the month as two halves side by side' }, yes)],   // i18n-ignore: read by an assistant
     ['months_per_page', 'perPage', size(0, 12, 'planner and birthday layouts: 1, 2, 3, 4, 6 or 12; 0 automatic')], ['margin_mm', 'margin', size(0, 40, 'page margin')],
-    ['bleed_mm', 'bleed', { type: 'enum', values: ['0', '3', '3.175', '5'], description: 'for a print shop' }, Number], ['crop_marks', 'marks', yes], ['wire_binding', 'binding', yes], ['hanging_hole', 'hole', yes],
-    ['cover_page', 'cover', Object.assign({ description: 'month layout: a first page with the title, the year and a picture' }, yes)], ['without_dates', 'undated', Object.assign({ description: 'week layout: one page without dates, to copy' }, yes)],
-    ['own_size_mm', 'custom', { type: 'string', maxLength: 12, description: 'width x height, such as 300x200, with paper "custom" (new_calendar)' }, (v) => { const m = /^(\d+)\s*[x×]\s*(\d+)$/i.exec(v.trim()); if (!m) throw new Error('own_size_mm is width x height, such as 300x200'); return { w: Number(m[1]), h: Number(m[2]) }; }],
+    ['bleed_mm', 'bleed', { type: 'enum', values: ['0', '3', '3.175', '5'], description: 'for a print shop' }, Number], ['crop_marks', 'marks', yes], ['wire_binding', 'binding', yes], ['hanging_hole', 'hole', yes],   // i18n-ignore: read by an assistant
+    ['cover_page', 'cover', Object.assign({ description: 'month layout: a first page with the title, the year and a picture' }, yes)], ['without_dates', 'undated', Object.assign({ description: 'week layout: one page without dates, to copy' }, yes)],   // i18n-ignore: read by an assistant
+    ['own_size_mm', 'custom', { type: 'string', maxLength: 12, description: 'width x height, such as 300x200, with paper "custom" (new_calendar)' }, (v) => { const m = /^(\d+)\s*[x×]\s*(\d+)$/i.exec(v.trim()); if (!m) throw new Error('own_size_mm is width x height, such as 300x200'); return { w: Number(m[1]), h: Number(m[2]) }; }],   // i18n-ignore: read by an assistant
   ];
 
   const DESIGN = [
@@ -150,8 +150,8 @@
       { name: 'accent', type: 'color', description: 'accent colour' },
       { name: 'paper', type: 'enum', values: D.PAPERS },
       { name: 'orientation', type: 'enum', values: ['auto', 'portrait', 'landscape'] },
-      { name: 'font', type: 'enum', values: D.FONTS, description: 'font of the days and names' },
-      { name: 'heading_font', type: 'enum', values: D.TITLE_FONTS.map((x) => x || 'same'), description: 'font of the month name; same: as the text' },
+      { name: 'font', type: 'enum', values: D.FONTS, description: 'font of the days and names' },   // i18n-ignore: read by an assistant
+      { name: 'heading_font', type: 'enum', values: D.TITLE_FONTS.map((x) => x || 'same'), description: 'font of the month name; same: as the text' },   // i18n-ignore: read by an assistant
       { name: 'text_size', type: 'enum', values: ['s', 'm', 'l'] },
       { name: 'month_name', type: 'enum', values: ['centered', 'classic'] },
       { name: 'artwork_place', type: 'enum', values: ['banner', 'corners'] },
@@ -181,9 +181,9 @@
       for (const [name, key, , turn] of PAGE) if (v[name] !== undefined) patch[key] = turn ? turn(v[name]) : v[name];
       app.set(patch);
       return summary();
-    }, { description: 'Weeks, week numbers, what the pages show, margins, and what a print shop asks for (bleed, crop marks, room for a wire).' }),
+    }, { description: 'Weeks, week numbers, what the pages show, margins, and what a print shop asks for (bleed, crop marks, room for a wire).' }),   // i18n-ignore: read by an assistant
     add('remove_dates', 'Remove dates of your own', [
-      { name: 'names', type: 'string', required: true, maxLength: 2000, description: 'names of the dates to remove, one a line, or "all"' }], (a) => {
+      { name: 'names', type: 'string', required: true, maxLength: 2000, description: 'names of the dates to remove, one a line, or "all"' }], (a) => {   // i18n-ignore: read by an assistant
       const all = String(a.names).trim().toLowerCase() === 'all', want = new Set(String(a.names).split('\n').map((x) => x.trim().toLowerCase()).filter(Boolean));
       const left = all ? [] : app.design.events.filter((e) => !want.has(e.text.toLowerCase())), n = app.design.events.length - left.length;
       if (!n) throw new Error('No date has that name. There are: ' + (app.design.events.map((e) => e.text).slice(0, 40).join(', ') || 'none'));
@@ -210,7 +210,7 @@
       return items.map((x) => `${x.date} ${x.en}${x.cc ? ' (' + x.cc + ')' : ''}${x.approx ? ' (approximate)' : ''}`).join('\n');
     }, { readOnly: true }),
     add('export_calendar', 'Make the files', [
-      { name: 'format', type: 'enum', values: ['pdf', 'png', 'ics', 'print', 'design', 'link'], default: 'pdf', description: 'design: a file to open again here; link: the address of this design, without what the person typed' }], async (a) => {
+      { name: 'format', type: 'enum', values: ['pdf', 'png', 'ics', 'print', 'design', 'link'], default: 'pdf', description: 'design: a file to open again here; link: the address of this design, without what the person typed' }], async (a) => {   // i18n-ignore: read by an assistant
       if (app.out.busy() !== null) throw new Error('A file is already being made');
       const out = await { link: app.share.link, design: () => { app.out.saveDesign(); return true; }, pdf: app.out.download, png: app.out.png, ics: app.out.ics, print: app.out.print }[a.format || 'pdf']();
       if (out === 0) throw new Error('There are no holidays or dates to put in an .ics file: set_holidays or add_dates first');
