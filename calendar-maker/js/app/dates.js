@@ -19,7 +19,8 @@
   }
   const sorted = (list) => list.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
   const full = () => app.design.events.length >= g.CalDesign.MAX_EVENTS;
-  const remove = (i) => app.set({ events: app.design.events.filter((_, k) => k !== i) });
+  const taken = (what, events) => { app.set({ events }); g.SlopUndo.toast(what, () => app.undo()); };
+  const remove = (i) => taken(t('calendar-maker.date.removed', { name: app.design.events[i].text }), app.design.events.filter((_, k) => k !== i));
   /** Puts an own date in the place of another (the date dialog, on one that is there already). */
   const replace = (i, e) => app.set({ events: sorted(app.design.events.map((x, k) => (k === i ? e : x))) });
   const ask = (i) => app.dateDialogs.one(i);
@@ -88,12 +89,14 @@
       events.length > 60 ? el('li', { class: 'sf-note' }, t('calendar-maker.date.more', { n: events.length - 60 })) : '');
     });
     const button = (label, fn) => el('button', { type: 'button', class: 'sui-btn', onclick: fn }, t(label));
+    const clear = button('calendar-maker.date.clear', () => taken(t('calendar-maker.date.cleared'), []));
+    bound(() => { clear.hidden = !app.design.events.length; });
     return el('div', {}, list, el('div', { class: 'cm-buttons' },
       button('calendar-maker.date.add', () => ask()),
       button('calendar-maker.date.paste', () => app.dateDialogs.paste('')),
       button('calendar-maker.date.import', () => g.SlopIntake.pick({ to: 'calendar-maker', accept: '.ics,text/calendar', multiple: false })),
       button('calendar-maker.date.from_app', () => fromApp().catch((e) => toast(t('calendar-maker.done.failed', { why: e.message })))),
-      button('calendar-maker.date.clear', () => app.set({ events: [] }))));
+      clear));
   }
 
   app.dates = { build, ask, add, replace, importIcs, importList, fromApp };

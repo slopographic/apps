@@ -40,7 +40,8 @@
     return n < 0 ? D.add(edge, -((w - weekday + 7) % 7)) : D.add(edge, ((weekday - w + 7) % 7) + (n - 1) * 7);
   }
 
-  /** Each time it happens that touches from … to. A 31st or a 29 February that a month does not have is left out. */
+  /** Each time it happens that touches from … to. A 31st that a month does not have is left out;
+   *  a 29 February is the 28th in a common year, so that nobody's birthday goes missing. */
   function falls(e, from, to) {
     const span = e.end ? D.diff(e.date, e.end) : 0, kind = how(e), step = e.every || 1, out = [];
     const take = (first) => {
@@ -60,7 +61,7 @@
     for (let i = Math.max(0, Math.floor(between(b) / months)) * months; i <= between(z); i += months) {
       const n = a.m - 1 + i, y = a.y + Math.floor(n / 12), m = (n % 12) + 1;
       if (kind === 'nth' || kind === 'last') take(weekdayOf(y, m, D.weekday(e.date), kind === 'last' ? -1 : week));
-      else if (a.d <= D.daysIn(y, m)) take(D.key(y, m, a.d));
+      else if (a.d <= D.daysIn(y, m) || (kind === 'year' && a.m === 2)) take(D.key(y, m, Math.min(a.d, D.daysIn(y, m))));
     }
     return out;
   }

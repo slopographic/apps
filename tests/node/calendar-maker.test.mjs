@@ -43,7 +43,7 @@ test('a day joins the same name from two countries, names them when not shared, 
   assert.equal(days.get('2027-03-26').off, true);
   assert.deepEqual(days.get('2027-06-06').list.map((x) => x.text), ['National Day (SE)']);
   assert.equal(days.get('2027-03-22').moon, 2);
-  assert.ok(days.has('2028-02-29') && !days.has('2027-02-28') && !days.has('2027-03-01'));
+  assert.ok(days.has('2028-02-29') && days.has('2027-02-28') && !days.has('2027-03-01'));
   const swedish = Marks.build(items, design({ countries: [{ cc: 'SE' }] }), { lang: 'sv-SE', from: '2027-01-01', to: '2027-12-31', countryLang: { SE: 'sv' } });
   assert.equal(swedish.get('2027-06-06').list[0].text, 'Sveriges nationaldag');
   assert.equal(swedish.get('2027-03-28').list[0].text, 'Påskdagen');

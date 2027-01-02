@@ -1,39 +1,45 @@
-/* Slop Calendar Maker: the design being made, its pictures and its watermark, with undo and an autosave in this browser
- * (shared/session). Everything else reads CalApp.design and listens with CalApp.on; changes go through CalApp.set.
- * Classic script. window.CalApp (extended by the other app/*.js):
- *   design, watermark { on, spec }, photos [ { blob, url, image } | undefined ] (one slot per month of the calendar)
- *   set(patch, { undo = true }) -> design      undo() -> bool      canUndo()      reset()
+/* Slop Calendar Maker: the design being made, its pictures and its watermark, with undo and redo over all three
+ * (shared/ui/undo.js) and an autosave in this browser (keep.js). Everything else reads CalApp.design and listens with
+ * CalApp.on; changes go through CalApp.set. Classic script. window.CalApp (extended by the other app/*.js):
+ *   design, watermark { on, spec }, photos [ { blob, url, image, at?: { x, y } } | undefined ] (one slot per month of the
+ *     calendar; at, 0 to 1: which part shows when the picture is cut to its frame)
+ *   set(patch, { undo = true }) -> design      undo() / redo() -> bool      canUndo() / canRedo()      reset()
  *   on(fn(what)) -> off      what: 'design' | 'photos' | 'watermark'          restore() -> Promise
- *   setPhoto(index, blob | null) -> Promise    addPhotos(blobs) -> Promise<number>      setWatermark(patch) */
+ *   setPhoto(index, blob | null, { at }) -> Promise    addPhotos(blobs) -> Promise<number>    setPhotoAt(index, at)
+ *   movePhoto(from, to)    setWatermark(patch)    take(kept, photos): another tab's calendar, as one step of undo */
 (function (g) {
   'use strict';
-  const D = g.CalDesign, APP = 'calendar-maker', MAX_PHOTOS = 24;
-  const listeners = new Set(), history = [];
+  const D = g.CalDesign, MAX_PHOTOS = 24;
+  const listeners = new Set();
   const app = (g.CalApp = { design: D.defaults(), watermark: { on: false, spec: null }, photos: [] });
   const emit = (what) => { for (const fn of [...listeners]) fn(what); };
+  const keep = (what) => { if (app.keep) app.keep.touch(what); };
+  const changed = (what) => { keep(what); emit(what); };
 
-  let saver = null, photoSaver = null;
-  const autosave = () => { if (saver) saver.touch(); };
-  const savePhotos = () => { if (photoSaver) photoSaver.touch(); };
+  const history = g.SlopUndo.history({ limit: 100, coalesce: 900,
+    snapshot: () => ({ design: app.design, photos: app.photos.slice(), watermark: app.watermark }),
+    restore: (s) => {
+      const was = { design: app.design, photos: app.photos, watermark: app.watermark };
+      Object.assign(app, { design: s.design, photos: s.photos.slice(), watermark: s.watermark });
+      if (was.design !== s.design) changed('design');
+      if (was.photos.length !== s.photos.length || was.photos.some((p, i) => p !== s.photos[i]) || s.photos.some((p, i) => p !== was.photos[i])) changed('photos');
+      if (was.watermark !== s.watermark) { changed('watermark'); if (app.watermarkUI) app.watermarkUI.refresh(); }
+    } });
+  const step = (key) => history.push('', key);
 
   app.on = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
-  app.canUndo = () => history.length > 0;
+  app.onHistory = (fn) => history.on(fn);
+  app.canUndo = () => history.canUndo();
+  app.canRedo = () => history.canRedo();
+  app.undo = () => !!history.undo();
+  app.redo = () => !!history.redo();
   app.set = (patch, opts = {}) => {
     const next = D.normalize(Object.assign({}, app.design, patch));
     if (JSON.stringify(next) === JSON.stringify(app.design)) return app.design;
-    if (opts.undo !== false) { history.push(app.design); if (history.length > 100) history.shift(); }
+    if (opts.undo !== false) step();
     app.design = next;
-    autosave();
-    emit('design');
+    changed('design');
     return next;
-  };
-  app.undo = () => {
-    const last = history.pop();
-    if (!last) return false;
-    app.design = last;
-    autosave();
-    emit('design');
-    return true;
   };
 
   const isHeic = (blob) => /image\/hei[cf]/.test(blob.type || '') || /\.(heic|heif)$/i.test(blob.name || '');
@@ -48,7 +54,7 @@
     c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(r.data), r.width, r.height), 0, 0);
     return new Promise((res) => c.toBlob(res, 'image/jpeg', 0.92));
   }
-  /** A picture is decoded once; one that cannot be is refused (null). */
+  /** A picture is decoded once; one that cannot be is refused (null). Its URL stays valid, for undo. */
   async function read(blob) {
     const url = URL.createObjectURL(blob);
     const image = new Image();
@@ -61,67 +67,80 @@
     if (made || !isHeic(blob)) return made;
     try { return await read(await fromHeic(blob)); } catch (e) { console.warn(e); return null; }
   }
-  const drop = (i) => { const old = app.photos[i]; if (old) URL.revokeObjectURL(old.url); delete app.photos[i]; };
-  app.setPhoto = async (index, blob) => {
+  const spot = (at) => (at && Number.isFinite(at.x) && Number.isFinite(at.y) ? { x: Math.min(1, Math.max(0, at.x)), y: Math.min(1, Math.max(0, at.y)) } : null);
+  const placed = (photo, at) => { const ok = spot(at); return ok ? Object.assign({}, photo, { at: ok }) : photo; };
+  function put(change, key) {
+    step(key);
+    app.photos = app.photos.slice();   // undo keeps the list as it was
+    change(app.photos);
+    changed('photos');
+  }
+
+  app.setPhoto = async (index, blob, opts = {}) => {
     if (index < 0 || index >= MAX_PHOTOS) return false;
     const next = blob ? await prepare(blob) : null;
     if (blob && !next) return false;
-    drop(index);
-    if (next) app.photos[index] = next;
-    savePhotos();
-    emit('photos');
+    put((list) => { if (next) list[index] = placed(next, opts.at); else delete list[index]; });
     return true;
   };
+  app.setPhotoAt = (index, at) => { if (app.photos[index] && spot(at)) put((list) => { list[index] = placed(list[index], at); }, 'at' + index); };
+  /** To another month; a picture that is there already comes back the other way. */
+  app.movePhoto = (from, to) => put((list) => { const a = list[from], b = list[to]; if (a) list[to] = a; else delete list[to]; if (b) list[from] = b; else delete list[from]; });
+  /** The first month without a picture, or -1. */
+  app.freeMonth = () => { const room = Math.min(MAX_PHOTOS, app.design.count); for (let i = 0; i < room; i++) if (!app.photos[i]) return i; return -1; };
   /** Into the empty months in order. */
   app.addPhotos = async (blobs) => {
     let added = 0;
     for (const blob of blobs) {
-      let i = 0;
-      while (app.photos[i]) i++;
-      if (i >= Math.min(MAX_PHOTOS, app.design.count)) break;
+      const i = app.freeMonth();
+      if (i < 0) break;
       if (await app.setPhoto(i, blob)) added++;
     }
     return added;
   };
-
-  app.clearPhotos = () => {
-    app.photos.forEach((p, i) => drop(i));
-    app.photos = [];
-    savePhotos();
-    emit('photos');
-  };
+  app.clearPhotos = () => { if (app.photos.some(Boolean)) put((list) => { list.length = 0; }); };
 
   app.setWatermark = (patch) => {
+    step('watermark');   // typing its text is one step
     app.watermark = Object.assign({}, app.watermark, patch);
-    autosave();
-    emit('watermark');
+    changed('watermark');
   };
 
   app.reset = () => {
-    history.push(app.design);
+    step();
     app.design = D.defaults();
-    app.photos.forEach((p, i) => drop(i));
     app.photos = [];
     app.watermark = { on: false, spec: app.watermark.spec };
-    autosave();
-    savePhotos();
-    emit('design');
-    emit('photos');
-    emit('watermark');
+    for (const what of ['design', 'photos', 'watermark']) changed(what);
   };
 
-  /** Resolves true when a design was kept from before. */
+  const unpack = async (kept) => {
+    const out = [];
+    await Promise.all((Array.isArray(kept) ? kept : []).slice(0, MAX_PHOTOS).map(async (p, i) => {
+      const blob = p instanceof Blob ? p : p && p.blob;   // kept before pictures could be moved: the blob alone
+      const made = blob instanceof Blob ? await prepare(blob) : null;
+      if (made) out[i] = placed(made, p.at);
+    }));
+    return out;
+  };
+  const wm = (kept) => ({ on: !!kept.on, spec: kept.spec || null });
+  /** What was kept from before. Resolves true when there was a design. */
   app.restore = async () => {
-    const S = g.SlopSession;
-    if (!S) return false;
-    const [kept, photos] = await Promise.all([S.load(APP, 'design', null), S.load(APP, 'photos', null)]);
+    if (!app.keep) return false;
+    const { kept, photos } = await app.keep.load();
     if (kept && kept.design) app.design = D.normalize(kept.design);
-    if (kept && kept.watermark) app.watermark = { on: !!kept.watermark.on, spec: kept.watermark.spec || null };
-    if (Array.isArray(photos)) {
-      await Promise.all(photos.slice(0, MAX_PHOTOS).map(async (blob, i) => { if (blob instanceof Blob) { const p = await prepare(blob); if (p) app.photos[i] = p; } }));
-    }
-    saver = S.autosave(APP, 'design', () => ({ design: app.design, watermark: app.watermark }), { delay: 400 });
-    photoSaver = S.autosave(APP, 'photos', () => Array.from(app.photos, (p) => (p ? p.blob : null)), { delay: 800 });
+    if (kept && kept.watermark) app.watermark = wm(kept.watermark);
+    app.photos = await unpack(photos);
+    app.keep.start();
     return !!(kept && kept.design);
+  };
+  app.take = async (kept, photos) => {
+    const list = photos === undefined ? app.photos : await unpack(photos), design = D.normalize(kept && kept.design);
+    if (JSON.stringify(design) !== JSON.stringify(app.design) || list !== app.photos) step();
+    app.design = design;
+    app.photos = list;
+    if (kept && kept.watermark) app.watermark = wm(kept.watermark);
+    for (const what of ['design', 'photos', 'watermark']) emit(what);
+    if (app.watermarkUI) app.watermarkUI.refresh();
   };
 })(window);

@@ -57,6 +57,18 @@
     return out;
   }
 
+  /** The days of the chosen countries whose name has these letters: "Midsommardagen: 26 juni 2027", already in the calendar. */
+  async function days(q) {
+    const d = app.design, { el } = app.fields, lang = app.lang(), out = [];
+    const items = await H.collect({ from: `${d.year}-01-01`, to: `${d.year}-12-31`, countries: d.countries, observances: d.observances, sets: d.sets, extras: d.extras.filter((x) => x !== 'moon') });
+    for (const x of items) {
+      if (out.length >= 6 || ![x.local, x.en, x.sv].some((name) => name && plain(name).includes(q))) continue;
+      const when = new Intl.DateTimeFormat(g.SlopI18n.get(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.parse(x.date + 'T12:00:00Z'));
+      out.push(el('p', { class: 'sf-note' }, app.fields.t('calendar-maker.hol.shown', { name: (lang.startsWith('sv') && x.sv) || x.local || x.en, date: when })));
+    }
+    return out;
+  }
+
   async function pick() {
     const { el, t } = app.fields;
     meta = meta || (await H.index());
@@ -68,14 +80,18 @@
       return el('label', { class: 'cm-check', 'data-name': answers(cc) }, box, el('span', {}, name));
     }));
     list.append(...otherDays());
-    const found = el('div', { class: 'cm-regions' });
+    const found = el('div', { class: 'cm-regions' }), none = el('p', { class: 'sf-note', role: 'status', hidden: true });
     const search = el('input', { class: 'sui-input', type: 'search', placeholder: t('calendar-maker.hol.search'), 'aria-label': t('calendar-maker.hol.search'), autocomplete: 'off',
       oninput: () => {
         const q = plain(search.value.trim());
         for (const row of list.children) row.hidden = row.classList.contains('cm-other') ? q.length < 2 || !row.dataset.name.includes(q) : !!q && !row.dataset.name.includes(q);
-        found.replaceChildren(...(q.length >= 3 ? regions(q) : []));
+        const places = q.length >= 3 ? regions(q) : [];
+        found.replaceChildren(...places);
+        const empty = () => { none.hidden = !q || found.children.length > 0 || [...list.children].some((row) => !row.hidden); none.textContent = t('calendar-maker.hol.no_match', { text: search.value.trim() }); };
+        empty();
+        if (q.length >= 3) days(q).then((rows) => { if (plain(search.value.trim()) === q) { found.replaceChildren(...rows, ...places); empty(); } }, () => {});
       } });
-    g.SlopUI.dialog({ title: t('calendar-maker.hol.pick_title'), cls: 'cm-dlg', body: el('div', { class: 'cm-pick' }, search, found, list), buttons: [{ label: t('menu.ok'), primary: true }] });
+    g.SlopUI.dialog({ title: t('calendar-maker.hol.pick_title'), cls: 'cm-dlg', body: el('div', { class: 'cm-pick' }, search, found, none, list), buttons: [{ label: t('menu.ok'), primary: true }] });
     search.focus();
   }
 

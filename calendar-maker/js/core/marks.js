@@ -24,12 +24,14 @@
   }
 
   /** The person's own dates, one entry for each day they cover. */
-  function own(events, from, to) {
+  function own(events, from, to, lang) {
     const out = [];
     (events || []).forEach((e, id) => {
       const often = e.repeat === 'day' || e.repeat === 'week', since = D.parts(e.date).y;
       for (const { first, last } of Own.falls(e, from, to)) {
-        const years = D.parts(first).y - since, text = e.age && years > 0 ? `${e.text} (${years})` : e.text;
+        const years = D.parts(first).y - since, moved = e.yearly && first.slice(8) !== e.date.slice(8);   // a 29 February in a common year
+        const day = moved ? new Intl.DateTimeFormat(lang || 'en', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(Date.UTC(2024, 1, 29)) : '';
+        const more = [e.age && years > 0 ? String(years) : '', day].filter(Boolean).join(', '), text = more ? `${e.text} (${more})` : e.text;
         const run = last > first ? { id: id + ':' + first, first, last } : undefined;
         for (let date = first < from ? from : first; date <= last && date <= to; date = D.add(date, 1)) out.push({ date, text, color: e.color, off: !!e.off, run, often });
       }
@@ -56,7 +58,7 @@
       const name = nameOf(item, design, lang, countryLang);
       put(item.date, { text: mine.get(name.toLocaleLowerCase()) || name, kind: item.kind, color: '', approx: !!item.approx }, item.cc);
     }
-    for (const e of own(design.events, from, to)) {
+    for (const e of own(design.events, from, to, lang)) {
       if (e.off) day(e.date).off = true;
       put(e.date, { text: e.text, kind: 'own', color: e.color, approx: false, run: e.run, often: e.often });
     }

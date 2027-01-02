@@ -166,29 +166,14 @@
     ];
   }
 
-  function pictures() {
-    const { el, field, bound } = app.fields;
-    const slots = el('div', { class: 'cm-photos' });
-    const paint = () => {
-      const months = g.SlopDates.months(app.design.year, app.design.start, app.design.count);
-      slots.replaceChildren(...months.map((m, i) => {
-        const p = app.photos[i], label = monthName(m.m);
-        if (!p) return el('div', { class: 'cm-photo cm-photo-empty', title: t('calendar-maker.pic.empty') }, el('span', {}, label));
-        return el('figure', { class: 'cm-photo' }, el('img', { src: p.url, alt: '' }), el('figcaption', {}, label),
-          el('button', { type: 'button', class: 'cm-x', 'aria-label': t('calendar-maker.pic.remove', { name: label }), title: t('calendar-maker.pic.remove', { name: label }), onclick: () => app.setPhoto(i, null) }, '×'));
-      }));
-    };
-    const clear = el('button', { type: 'button', class: 'sui-btn cm-wide cm-clear', onclick: async () => {
-      if (!(await g.SlopUI.confirm(t('calendar-maker.pic.clear'), t('calendar-maker.pic.clear_text')))) return;
-      app.clearPhotos();
-      app.set({ photo: 'none' });
-    } }, t('calendar-maker.pic.clear'));
-    bound(() => { paint(); clear.hidden = !app.photos.some(Boolean); });
-    return [
-      field(t('calendar-maker.pic.layout'), pick('photo', ['none', 'top', 'left'].map((v) => [v, t('calendar-maker.pic.' + v)]))),
-      el('button', { type: 'button', class: 'sui-btn cm-wide', onclick: () => g.SlopIntake.pick({ to: 'calendar-maker', accept: 'image/*', multiple: true }) }, t('calendar-maker.pic.add')),
-      el('p', { class: 'sf-note' }, t('calendar-maker.pic.note')), slots, clear,
-    ];
+  /** The sections' names in a row that stays at the top: on a phone the settings are eight screens long. */
+  function jump(host) {
+    const { el, bound } = app.fields;
+    const sections = [...host.querySelectorAll('.sf-sec')].filter((s) => s.querySelector('.sf-h'));
+    const row = el('nav', { class: 'cm-jump', 'aria-label': t('calendar-maker.app.settings') }, sections.map((s) => el('button', { type: 'button', class: 'sui-btn',
+      onclick: () => s.scrollIntoView({ block: 'start', behavior: g.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, s.querySelector('.sf-h').textContent)));
+    bound(() => sections.forEach((s, i) => { row.children[i].hidden = s.hidden; }));
+    return row;
   }
 
   function footer() {
@@ -206,7 +191,8 @@
     panel = g.SlopFrame.panel(host, { title: t('calendar-maker.app.settings') });
     const section = (key, settings, cls) => ({ key, cls, title: t('calendar-maker.sec.' + key), settings });
     panel.render([section('style', style()), section('options', options(host), 'cm-sec-options'), section('calendar', calendar()), section('holidays', holidays()), section('look', look()),
-      section('paper', paper()), section('pictures', pictures()), section('dates', app.dates.build()), section('watermark', app.watermarkUI.build())]);
+      section('paper', paper()), section('pictures', app.photoUI.build()), section('dates', app.dates.build()), section('watermark', app.watermarkUI.build())]);
+    host.querySelector('.sf-p-body').prepend(jump(host));
     app.fields.sync();   // the options section hides itself now that it is on the page
     footer();
   }

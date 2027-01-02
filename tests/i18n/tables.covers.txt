@@ -313,8 +313,10 @@ Covers: calculator/i18n/uk/app.js
 Covers: calculator/i18n/zh-CN/app.js
 Covers: calculator/i18n/zh-TW/app.js
 Covers: calendar-maker/i18n/en/app.js
+Covers: calendar-maker/i18n/en/own.js
 Covers: calendar-maker/i18n/index.js
 Covers: calendar-maker/i18n/sv/app.js
+Covers: calendar-maker/i18n/sv/own.js
 Covers: calendar/i18n/ar/commands.js
 Covers: calendar/i18n/ar/page.js
 Covers: calendar/i18n/ar/tour.js

@@ -29,9 +29,11 @@ test('every second week, monthly, the second Tuesday, the last Friday and a shif
   assert.deepEqual(shift, [{ first: '2027-01-07', last: '2027-01-08' }, { first: '2027-01-15', last: '2027-01-16' }]);
 });
 
-test('a repeat stops at its end day and leaves out the days taken from it; 29 February only in leap years', () => {
+test('a repeat stops at its end day and leaves out the days taken from it; 29 February is the 28th in a common year', () => {
   assert.deepEqual(days({ date: '2027-01-04', repeat: 'week', until: '2027-01-25', skip: ['2027-01-11'] }), ['2027-01-04', '2027-01-18', '2027-01-25']);
-  assert.deepEqual(days({ date: '2024-02-29', yearly: true }, '2024-01-01', '2032-12-31'), ['2024-02-29', '2028-02-29', '2032-02-29']);
+  assert.deepEqual(days({ date: '2024-02-29', yearly: true }, '2024-01-01', '2028-12-31'), ['2024-02-29', '2025-02-28', '2026-02-28', '2027-02-28', '2028-02-29']);
+  const leap = Marks.build([], Design.normalize({ year: 2027, events: [{ date: '2016-02-29', text: 'Leo', yearly: true, age: true }] }), { lang: 'sv-SE', from: '2027-01-01', to: '2027-12-31' });
+  assert.equal(leap.get('2027-02-28').list[0].text, 'Leo (11, 29 feb.)');
   assert.deepEqual(days({ date: '2027-01-01', repeat: 'day' }, '2027-02-27', '2027-03-02'), ['2027-02-27', '2027-02-28', '2027-03-01', '2027-03-02']);
 });
 

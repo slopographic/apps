@@ -27,15 +27,20 @@
     const index = Number(card.dataset.index), page = pages[index] && pages[index].page;
     if (!page) return;
     const holder = card.querySelector('.cm-paper');
-    holder.replaceChildren(g.SlopPageScreen.svg(page));
+    const drawing = g.SlopPageScreen.svg(page);
+    drawing.setAttribute('aria-hidden', 'true');   // hundreds of loose numbers and letters; the card's name says what it is
+    holder.replaceChildren(drawing);
     overlay(holder, page, index);
   }
 
+  const monthOf = (i) => { const m = g.SlopDates.months(app.design.year, app.design.start, app.design.count)[i]; return new Intl.DateTimeFormat(g.SlopI18n.get(), { month: 'long', timeZone: 'UTC' }).format(Date.UTC(m.y, m.m - 1, 15)); };
   function notes() {
     const s = app.status(), out = [];
     if (s.missing.length) out.push(t('calendar-maker.view.no_data', { names: s.missing.map(app.countryName).join(', ') }));
     if (s.outside && g.holidayIndex) out.push(t('calendar-maker.view.year_range', { from: String(g.holidayIndex.from), to: String(g.holidayIndex.to) }));
     if (app.design.sets.includes('islamic')) out.push(t('calendar-maker.view.approx'));
+    const small = app.smallPhotos();
+    if (small.length) out.push(t('calendar-maker.pic.small', { name: small.map((x) => monthOf(x.index)).join(', ') }));
     $('cm-note').textContent = out.join(' ');
   }
 
@@ -57,6 +62,7 @@
       const card = el('figure', 'cm-card');
       card.dataset.index = i;
       card.tabIndex = 0;
+      card.setAttribute('role', 'button');
       card.title = t('calendar-maker.view.open');
       card.addEventListener('click', () => app.viewer.open(i));
       card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); app.viewer.open(i); } });
@@ -80,7 +86,8 @@
     const tall = pages[0] && pages[0].page.h / pages[0].page.w > 1.8;   // a bookmark: narrower columns
     $('cm-pages').style.setProperty('--cm-page', Math.round(WIDTHS[step] * (tall ? 0.5 : 1)) + 'px');
     $('cm-zoom-out').disabled = step === 0;
-    $('cm-zoom-in').disabled = step === WIDTHS.length - 1;
+    const wide = $('cm-pages').clientWidth;   // past the full width a larger step shows nothing larger
+    $('cm-zoom-in').disabled = step === WIDTHS.length - 1 || (wide > 0 && WIDTHS[step] >= wide);
   }
   function zoom(by) {
     step = Math.min(WIDTHS.length - 1, Math.max(0, step + by));

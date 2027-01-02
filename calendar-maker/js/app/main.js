@@ -15,9 +15,11 @@
   ];
   const menu = () => [
     { id: 'undo', label: t('calendar-maker.act.undo'), icon: 'undo', onClick: () => app.undo() },
+    { id: 'redo', label: t('calendar-maker.act.redo'), onClick: () => app.redo() },
     { id: 'png', label: t('calendar-maker.act.png'), onClick: () => app.out.png() },
     { id: 'ics', label: t('calendar-maker.act.ics'), onClick: () => app.out.ics() },
     { separator: true },
+    ...app.share.items(),
     { id: 'save', label: t('calendar-maker.act.save_design'), icon: 'save', onClick: () => app.out.saveDesign() },
     g.SlopOuttake && g.SlopHub ? { id: 'send', label: t('calendar-maker.act.open_in'), onClick: () => g.SlopUI.menu(app.out.openInItems(), g.innerWidth - 260, 56) } : null,
     { separator: true },
@@ -25,7 +27,10 @@
   ].filter(Boolean);
 
   async function newDesign() {
-    if (await g.SlopUI.confirm(t('calendar-maker.ask.new_title'), t('calendar-maker.ask.new_text'))) app.reset();
+    if (!(await g.SlopUI.confirm(t('calendar-maker.ask.new_title'), t('calendar-maker.ask.new_text')))) return;
+    app.reset();
+    await homeCountry();   // a new calendar starts as a first visit does, with the holidays of home
+    g.SlopUndo.toast(t('calendar-maker.ask.new_done'), () => app.undo());
   }
 
   function layouts() {
@@ -41,6 +46,7 @@
       b.addEventListener('click', () => app.set({ layout: id }));
       return b;
     }));
+    for (const [id, word] of [['cm-undo', 'undo'], ['cm-redo', 'redo']]) { $(id).setAttribute('aria-label', t('calendar-maker.act.' + word)); $(id).title = t('calendar-maker.act.' + word); }
     $('cm-zoom-in').setAttribute('aria-label', t('calendar-maker.view.zoom_in'));
     $('cm-zoom-out').setAttribute('aria-label', t('calendar-maker.view.zoom_out'));
   }
@@ -53,6 +59,7 @@
     if (name.endsWith('.json') || file.type === 'application/json') { await app.out.openDesign(file); return true; }
     if (name.endsWith('.ics') || file.type === 'text/calendar') { await app.dates.importIcs(file); return true; }
     if (/\.(csv|tsv|txt)$/.test(name) || /^text\/(csv|plain|tab-separated-values)/.test(file.type)) return app.dates.importList(file);
+    if (app.freeMonth() < 0) throw new Error(t('calendar-maker.pic.full'));
     if (!(await app.addPhotos([file]))) throw new Error(t('calendar-maker.done.failed', { why: file.name }));
     if (app.design.photo === 'none') app.set({ photo: 'top' });
     return true;
@@ -84,11 +91,28 @@
     draw();
   }
 
+  /** The phone's Back closes what covers the page (a dialog, the settings sheet) before it steps through the changes. */
+  function closeTop() {
+    const back = [...document.querySelectorAll('.sui-back:not(.sui-out)')].pop();
+    if (back) { back.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); return true; }
+    const sheet = g.SlopSheet && g.SlopSheet.list().find((s) => s.isPhone() && s.isOpen());
+    if (sheet) sheet.close();
+    return !!sheet;
+  }
+  const buttons = () => { $('cm-undo').disabled = !app.canUndo(); $('cm-redo').disabled = !app.canRedo(); };
+
   async function boot() {
     bar = g.SlopAppBar.mount($('cm-bar'), { home: '../', title: 'Slop Calendar Maker', subtitle: t('calendar-maker.app.subtitle'), actions: actions(), menu: menu() });
-    if (!(await app.restore())) await homeCountry();
+    const kept = await app.restore();
+    if (!kept) await homeCountry();
+    const before = app.design;
     fromUrl();
-    g.CalUrl.start(app);
+    g.CalUrl.start(app, { closeTop });
+    // a link opened over a calendar kept from before: that one is a step of Undo away, not gone
+    if (kept && app.design !== before) { const linked = app.design; app.design = before; app.set(linked); g.SlopUndo.toast(t('calendar-maker.ask.link_opened'), () => app.undo()); }
+    for (const [id, run] of [['cm-undo', app.undo], ['cm-redo', app.redo]]) $(id).addEventListener('click', () => run());
+    app.onHistory(buttons);
+    buttons();
     app.preview.mount();
     g.SlopFrame.mount($('cm-main'), { view: $('cm-view'), panel: $('cm-panel'), phone: '(max-width: 900px)', panelLabel: 'calendar-maker.app.settings',
       storageKey: 'calendar-maker', command: false, phoneButton: false, width: 340, min: 300, max: 480 });

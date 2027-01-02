@@ -1,7 +1,8 @@
 /* Slop Calendar Maker: the settings kept in the address, after the #, so a bookmark or a sent link brings them back and
  * the browser's Back and Forward step through the changes. What a person types (title, column names, own names, own
  * dates) stays out of the address: it is kept by this browser and in the design file. Pure parts also module.exports.
- *   window.CalUrl: pack(design) -> '#layout=list&…' | ''    unpack(hash, design) -> patch | null    start(app) */
+ *   window.CalUrl: pack(design) -> '#layout=list&…' | ''    unpack(hash, design) -> patch | null
+ *   start(app, { closeTop }): closeTop() closes what covers the page and says whether there was something */
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
   const api = factory(need('CalDesign', '../core/design.js'));
@@ -77,12 +78,15 @@
     return patch;
   }
 
-  function start(app, win = window) {
+  function start(app, { closeTop = () => false, win = window } = {}) {
     let pushed = 0, reading = false;
+    const names = [];   // column names past a shorter list, for when Back makes it long again
+    const remember = () => app.design.columns.forEach((c, i) => { names[i] = c; });
     const address = (hash) => win.location.pathname + win.location.search + hash;
     const read = () => {
       const patch = unpack(win.location.hash, app.design);
       if (!patch) return;
+      patch.columns = patch.columns.map((c, i) => c || names[i] || '');
       reading = true;
       try { app.set(patch, { undo: false }); } finally { reading = false; }
     };
@@ -93,10 +97,17 @@
       if (push) pushed = now;
       try { win.history[add ? 'pushState' : 'replaceState'](win.history.state, '', address(hash)); } catch (e) { /* blocked: no link */ }
     };
+    const back = () => {
+      if (!closeTop()) { read(); return; }
+      const hash = pack(app.design);
+      if (hash === win.location.hash) return;   // the step the dialog itself had taken
+      try { win.history.pushState(win.history.state, '', address(hash)); } catch (e) { /* blocked */ }   // Back was for the dialog
+    };
+    remember();
     if (win.location.hash.includes('=')) read();
     write(false);
-    app.on((what) => { if (what === 'design' && !reading) write(true); });
-    win.addEventListener('popstate', read);
+    app.on((what) => { if (what !== 'design') return; remember(); if (!reading) write(true); });
+    win.addEventListener('popstate', back);
   }
 
   return { pack, unpack, start };

@@ -1,6 +1,6 @@
 /* Slop Calendar Maker: the watermark switch and the site's one watermark panel (shared/watermark): text or logo layers,
  * position, opacity, tiling, and the watermarks saved in other apps. Off until the person turns it on; the text starts as
- * their calendar's title. The scripts load after the page is up. Classic script.
+ * their calendar's title, or empty: never words of ours on a printed page. The scripts load after the page is up. Classic script.
  *   CalApp.watermarkUI = { load() -> Promise, build() -> element, set(on), spec() } */
 (function (g) {
   'use strict';
@@ -34,7 +34,7 @@
     if (app.watermark.spec) return app.watermark.spec;
     const S = g.SlopWatermarkSpec, base = S.defaults();
     const look = { colour: '#555555', shadow: false, opacity: 0.45, size: 0.022, margin: 0.015, position: 'bc' };
-    return S.updateLayer(base, base.layers[0].id, app.design.title ? Object.assign(look, { text: app.design.title }) : look);
+    return S.updateLayer(base, base.layers[0].id, Object.assign(look, { text: app.design.title }));
   }
   function set(on) {
     return load().then(() => {

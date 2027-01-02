@@ -83,7 +83,7 @@
   function renameMap(value) {
     const map = new Map();
     for (const line of String(value || '').split('\n')) {
-      const at = line.indexOf('='), from = line.slice(0, at).trim().toLocaleLowerCase(), to = line.slice(at + 1).trim();
+      const at = line.indexOf('='), from = line.slice(0, at).trim().toLocaleLowerCase().replace(/\s*\([a-z]{2}(, [a-z]{2})*\)$/, ''), to = line.slice(at + 1).trim();
       if (at > 0 && from && to) map.set(from, to.slice(0, 60));
     }
     return map;

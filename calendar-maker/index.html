@@ -52,6 +52,8 @@
         <div class="cm-layouts" id="cm-layouts" role="group" aria-label="Layout"></div>
         <div class="cm-zoom">
           <span id="cm-count" aria-live="polite"></span>
+          <button type="button" class="sui-btn" id="cm-undo" aria-label="Undo" disabled>↶</button>
+          <button type="button" class="sui-btn" id="cm-redo" aria-label="Redo" disabled>↷</button>
           <button type="button" class="sui-btn" id="cm-zoom-out" aria-label="Smaller">−</button>
           <button type="button" class="sui-btn" id="cm-zoom-in" aria-label="Larger">+</button>
         </div>
@@ -111,7 +113,9 @@
   <script src="js/layouts/list.js"></script>
   <script src="js/layouts/birthday.js"></script>
   <script src="js/layouts/build.js"></script>
+  <script src="../shared/ui/undo.js"></script>
   <script src="js/app/state.js"></script>
+  <script src="js/app/keep.js"></script>
   <script src="js/app/data.js"></script>
   <script src="js/app/fields.js"></script>
   <script src="../shared/preview/chrome.js"></script>
@@ -125,7 +129,9 @@
   <script src="js/app/dates.js"></script>
   <script src="js/app/watermark.js"></script>
   <script src="js/app/export.js"></script>
+  <script src="js/app/photos.js"></script>
   <script src="js/app/panel.js"></script>
+  <script src="js/app/share.js"></script>
   <script src="js/app/main.js"></script>
   <script src="../shared/commands/commands.js"></script>
   <script src="js/commands.js"></script>
