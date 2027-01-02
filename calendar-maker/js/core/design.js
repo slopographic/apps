@@ -3,11 +3,13 @@
 // Pure; also module.exports. window.CalDesign:
 //   LAYOUTS, THEMES_IDS, SECONDS      defaults(today?) -> design      normalize(input, today?) -> design
 //   orientation(design) -> 'portrait' | 'landscape' ('auto' resolved)        language(design, uiLang) -> a BCP 47 tag
+//   months(design) -> [{ y, m }] the months the layout draws
 (function (root, factory) {
-  const api = factory(root.CalOwn || (typeof require === 'function' ? require('./own.js') : null));
+  const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
+  const api = factory(need('CalOwn', './own.js'), need('SlopDates', '../../../shared/calendar/grid.js'));
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.CalDesign = api;
-})(typeof window !== 'undefined' ? window : globalThis, function (Own) {
+})(typeof window !== 'undefined' ? window : globalThis, function (Own, Dates) {
   'use strict';
   const LAYOUTS = ['month', 'list', 'year', 'planner', 'linear', 'week', 'birthday'];
   const THEMES = ['blush', 'clean', 'nordic', 'sage', 'lavender', 'warm', 'forest', 'rose', 'night', 'mono'];
@@ -56,7 +58,7 @@
     const layout = one(s.layout, LAYOUTS, d.layout);
     const weekStart = s.weekStart === 'auto' || s.weekStart == null || s.weekStart === '' ? 'auto' : int(s.weekStart, 0, 6, 'auto');
     return {
-      v: 1, layout, year: int(s.year, 1900, 2100, d.year), start: int(s.start, 1, 12, d.start), count: int(s.count, 1, layout === 'week' ? 12 : 24, d.count),
+      v: 1, layout, year: int(s.year, 1900, 2100, d.year), start: int(s.start, 1, 12, d.start), count: int(s.count, 1, 24, d.count),
       paper: one(s.paper, PAPERS, d.paper), orient: one(s.orient, ['auto', 'portrait', 'landscape'], 'auto'),
       custom: { w: int(s.custom && s.custom.w, 30, 2000, 210), h: int(s.custom && s.custom.h, 30, 2000, 297) },
       margin: int(s.margin, 0, 40, d.margin), bleed: one(Number(s.bleed), [0, 3, 3.175, 5], 0), marks: bool(s.marks, false),
@@ -89,6 +91,9 @@
     return map;
   }
 
+  /** A week to a page is drawn for a year at most; the number asked for is kept for the other layouts. */
+  const months = (design) => Dates.months(design.year, design.start, design.layout === 'week' ? Math.min(12, design.count) : design.count);
+
   function orientation(design) {
     if (design.orient !== 'auto') return design.orient;
     if (['sq210', 'sq12', 'card', 'bookmark', 'slim', 'family'].includes(design.paper) || design.layout === 'list' || design.layout === 'birthday') return 'portrait';
@@ -106,5 +111,5 @@
     return cc ? base + '-' + cc : base === 'en' ? 'en-GB' : base;
   }
 
-  return { MAX_EVENTS, LAYOUTS, THEMES, ARTS, TITLE_FONTS, FONTS, SECONDS, PAPERS, SETS, EXTRAS, defaults, normalize, renameMap, orientation, language, realDate: Own.realDate };
+  return { MAX_EVENTS, LAYOUTS, THEMES, ARTS, TITLE_FONTS, FONTS, SECONDS, PAPERS, SETS, EXTRAS, defaults, normalize, renameMap, months, orientation, language, realDate: Own.realDate };
 });

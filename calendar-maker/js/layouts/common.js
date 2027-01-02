@@ -77,14 +77,15 @@
     return {
       design, env, paper, lang, colors, weekStart, weekend: rules.weekend, redDays, rtl: RTL.test(lang), area, margin, unit, font: design.font,
       titleFont: design.titleFont || design.font, corners: !!corners,
-      months: D.months(design.year, design.start, design.count),
+      months: Design.months(design),
       days: env.days || new Map(),
       day: (k) => (env.days && env.days.get(k)) || null,
       monthName: (y, m, style = 'long') => named(at(D.key(y, m, 15)), 'month', style),
       weekdayName: (dow, style = 'short') => named(at(D.key(2023, 1, 1 + dow)), 'weekday', style),   // 1 January 2023 was a Sunday
       number: (n) => new Intl.NumberFormat(lang, { useGrouping: false }).format(n),
       dayMonth: (k) => format(lang, { day: 'numeric', month: 'short' }).format(at(k)),
-      weekNumber: (k) => (design.weekNums === 'us' ? D.usWeek(D.add(k, (6 - D.weekday(k) + 7) % 7)) : D.isoWeek(D.add(k, (4 - D.weekday(k) + 7) % 7)).week),
+      // of the week that starts on k, whatever day that is: US weeks go by their middle day, ISO weeks by their Thursday
+      weekNumber: (k) => (design.weekNums === 'us' ? D.usWeek(D.add(k, 3)) : D.isoWeek(D.add(k, (4 - D.weekday(k) + 7) % 7)).week),
     };
   }
 
