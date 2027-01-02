@@ -33,7 +33,7 @@ function marked(n) {
 const counted = (list) => list.flatMap(texts).map((o) => /(?:^|\s)\+ ?(\d+)(?: more)?$/.exec(o.s)).filter(Boolean).reduce((a, m) => a + Number(m[1]), 0);
 
 test('every name is on the page or counted there, in every layout, paper and number of names', () => {
-  for (const layout of ['month', 'year', 'linear', 'planner', 'week']) for (const paper of ['A4', 'A5', 'A6', 'card', 'bookmark']) {
+  for (const layout of ['month', 'year', 'linear', 'planner', 'week', 'list']) for (const paper of ['A4', 'A5', 'A6', 'card', 'bookmark']) {
     if (layout === 'year' && ['A6', 'card', 'bookmark'].includes(paper)) continue;   // a year on a small card lists no names
     for (const orient of ['portrait', 'landscape']) for (const n of [16, 60, 400]) {
       const { days, all } = marked(n), list = pages({ layout, paper, orient }, days);
@@ -41,7 +41,7 @@ test('every name is on the page or counted there, in every layout, paper and num
       const missing = all.filter((m) => !said.includes(m.text.split(' ')[0])).length;
       const cut = list.flatMap(texts).filter((o) => /^N.*…$/.test(o.s) && !/^Name\d+x/.test(o.s)).length;   // "Nam…": there, in a very narrow column
       assert.ok(missing <= counted(list) + cut, `${id}: ${missing} missing, ${counted(list)} counted, ${cut} cut`);
-      if (layout !== 'planner') assert.equal(cut, 0, id);
+      if (!['planner', 'list'].includes(layout)) assert.equal(cut, 0, id);
       if (layout !== 'list') assert.equal(list.reduce((a, p) => a + (p.left || 0), 0), counted(list), id);
     }
   }

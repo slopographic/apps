@@ -28,9 +28,9 @@
     const wide = marks.map((m) => page.width(m.text, look(ctx, style, m))), sep = page.width(', ', style), gap = style.size * 0.35, n = marks.length;
     const tail = (k) => (k < n ? gap + page.width(plus(ctx, n - k), style) : 0);
     const total = (k) => sum(wide.slice(0, k)) + sep * (k - 1);
-    const scale = Math.max(Math.min(1, L.LEAST / style.size), Math.min(1, (max * 0.999) / total(n)));
-    let k = n;
+    let scale = Math.max(Math.min(1, L.LEAST / style.size), Math.min(1, (max * 0.999) / total(n))), k = n;
     while (k > 1 && (total(k) + tail(k)) * scale > max) k--;
+    if (k === 1) scale = Math.max(scale * 0.85, Math.min(scale, (max * 0.999) / (total(1) + tail(1))));   // a little smaller still rather than cut
     const size = style.size * scale, room = max - tail(k) * scale, used = Math.min(room, total(k) * scale) + tail(k) * scale;
     // not even a few letters of the first: all of them are counted
     if (k === 1 && Array.from(page.fit(marks[0].text, Object.assign(look(ctx, style, marks[0]), { size }), room)).length < Math.min(4, Array.from(marks[0].text).length)) {
@@ -43,9 +43,9 @@
     for (let i = 0; i < k;) {
       let j = i + 1;
       while (j < k && L.color(ctx, marks[j]) === L.color(ctx, marks[i]) && !marks[j].approx === !marks[i].approx) j++;
-      const st = Object.assign(look(ctx, style, marks[i]), { size, align: side }), text = marks.slice(i, j).map((m) => m.text).join(', ');
-      const w = (sum(wide.slice(i, j)) + sep * (j - i - 1)) * scale;
-      page.text(at, y, text + (j < k && !ctx.rtl ? ',' : ''), k === 1 ? Object.assign(st, { max: room }) : st);
+      const st = Object.assign(look(ctx, style, marks[i]), { size, align: side }), whole = marks.slice(i, j).map((m) => m.text).join(', ');
+      const text = k === 1 ? page.fit(whole, st, room) : whole, w = text === whole ? (sum(wide.slice(i, j)) + sep * (j - i - 1)) * scale : page.width(text, st);
+      page.text(at, y, text + (j < k && !ctx.rtl ? ',' : ''), st);
       if (j < k && ctx.rtl) page.text(at - w, y, ',', st);
       at += dir * (w + sep * scale);
       i = j;
@@ -61,7 +61,9 @@
       const st = Object.assign(look(ctx, style, mark), { align: side }), free = Math.min(3, room - out.length - (shown - i - 1));
       // a long word shrinks before it is cut
       for (const word of mark.text.split(/\s+/)) st.size = Math.min(st.size, L.fitted(page, word, st, max, L.LEAST));
-      const lines = page.wrap(mark.text, st, max, free), count = left && i === shown - 1 ? plus(ctx, left) : '';
+      let lines = page.wrap(mark.text, st, max, free);
+      while (lines[lines.length - 1].endsWith('…') && !mark.text.endsWith('…') && st.size > L.LEAST) { st.size = Math.max(L.LEAST, st.size * 0.94); lines = page.wrap(mark.text, st, max, free); }
+      const count = left && i === shown - 1 ? plus(ctx, left) : '';
       const small = Object.assign({}, style, { size: st.size, align: side, fill: ctx.colors.muted }), last = lines.length - 1;
       if (count) lines[last] = page.fit(lines[last], st, max - page.width(' ' + count, small));
       lines.forEach((text, r) => out.push({ text, st, count: r === last && count, small }));
@@ -76,8 +78,9 @@
 
   function row(page, ctx, x, top, h, marks, style, max) {
     const whole = sum(marks.map((m) => page.width(m.text, look(ctx, style, m)))) + page.width(', ', style) * (marks.length - 1);
-    if (whole * 0.9 <= max || h < style.size * 2.2) return line(page, ctx, x, top + h * 0.5 + style.size * 0.36, marks, style, max);
-    return block(page, ctx, x, top + h / 2, marks, style, max, 2, style.size * 1.08, true).left;
+    const two = Math.min(style.size, h / 2.25);
+    if (whole * 0.9 <= max || two < L.LEAST * 0.95 || two < (style.size * max) / whole) return line(page, ctx, x, top + h * 0.5 + style.size * 0.36, marks, style, max);
+    return block(page, ctx, x, top + h / 2, marks, Object.assign({}, style, { size: two }), max, 2, two * 1.08, true).left;
   }
 
   const ORDER = { public: 0, own: 1, faith: 2 };   // what goes first when there is no room: public holidays are kept longest

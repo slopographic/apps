@@ -26,7 +26,8 @@
     return ref ? { box, photo: { at, ref } } : { box, photo: null, art: at };
   }
 
-  const nameSize = (ctx, w) => Math.max(1.7, Math.min(w / 11, ctx.unit * 2.4));   // the names in the days
+  /** The names in the days: they follow the text size, and the size of the dates half-way. */
+  const nameSize = (ctx, w) => Math.max(L.LEAST, Math.min((w / 11) * ctx.text, ctx.unit * 2.4) * Math.min(1.3, Math.max(0.85, Math.sqrt(ctx.design.numberSize / 100))));
   function minis(page, ctx, box, y, m, h, mw, centred) {
     const prev = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }, next = m === 12 ? { y: y + 1, m: 1 } : { y, m: m + 1 };
     [prev, next].forEach((v, i) => {
@@ -51,8 +52,8 @@
       L.caps(page, ctx, cx, box.y + h * 0.93, design.title ? design.title + '  ·  ' + ctx.number(y) : ctx.number(y), { size: big * 0.3, track: 0.32, max: room });
       return h * 1.04;
     }
-    const room = box.w - (small ? mw * 2 + unit * 6 : 0);
-    const x = ctx.rtl ? box.x + box.w : box.x, align = ctx.rtl ? 'right' : 'left';
+    const shy = ctx.corners ? ctx.corners.list : 0, room = box.w - (small ? mw * 2 + unit * 6 : 0) - shy;   // a sprig stands in the upper right corner
+    const x = ctx.rtl ? box.x + box.w - shy : box.x, align = ctx.rtl ? 'right' : 'left';
     if (design.title) page.text(x, box.y + h * 0.26, design.title, { font, size: big * 0.42, fill: colors.muted, align, max: room });
     L.heading(page, ctx, x, box.y + h * (design.title ? 0.82 : 0.66), ctx.monthName(y, m) + ' ' + ctx.number(y), big, { align, max: room });
     return h;
@@ -62,14 +63,17 @@
     const { colors, font, unit } = ctx;
     const info = ctx.day(d.key), pad = Math.min(r.w, r.h) * 0.06;
     if (!d.in && !ctx.design.adjacent) return;
-    const numberSize = Math.min(r.h * 0.5, r.w * 0.45, (Math.min(r.h * 0.2, r.w * 0.22, unit * 5) * ctx.design.numberSize) / 100);
+    const numberSize = Math.min(r.h * 0.5, r.w * 0.45, (Math.min(r.h * 0.2 * ctx.text, r.w * 0.22 * ctx.text, unit * 5) * ctx.design.numberSize) / 100);
     const left = ctx.rtl ? r.x + r.w - pad : r.x + pad, right = ctx.rtl ? r.x + pad : r.x + r.w - pad;
     const align = ctx.rtl ? 'right' : 'left', other = ctx.rtl ? 'left' : 'right';
     if (!d.in) { page.text(left, r.y + pad + numberSize * 0.82, ctx.number(d.d), { font, size: numberSize * 0.75, fill: colors.line, align }); return; }
     page.text(left, r.y + pad + numberSize * 0.82, ctx.number(d.d), { font, size: numberSize, bold: L.isRed(ctx, d.key), fill: L.numberColor(ctx, d.key), align });
     const small = Math.max(1.3, Math.min(numberSize * 0.45, unit * 2));
     const second = ctx.env.second ? ctx.env.second(d.key) : '';
-    if (second) page.text(right, r.y + pad + small * 0.95, second, { font, size: small, fill: colors.muted, align: other, max: r.w * 0.6 });
+    if (second) {   // beside the number, however large that is
+      const st = { font, size: small, fill: colors.muted, align: other, max: r.w - pad * 2.6 - page.width(ctx.number(d.d), { font, size: numberSize, bold: true }) };
+      page.text(right, r.y + pad + small * 0.95, second, Object.assign(st, { size: L.fitted(page, second, st, st.max, 1.2) }));
+    }
     if (info && info.moon != null) {
       const radius = Math.min(numberSize * 0.24, r.w * 0.05);
       L.moon(page, ctx, ctx.rtl ? r.x + pad + radius : r.x + r.w - pad - radius, r.y + pad + (second ? small * 1.5 : 0) + radius, radius, info.moon);
@@ -135,7 +139,7 @@
     const notesH = design.notes ? box.h * 0.16 : 0;
     // the names may take what the days can spare: six weeks of lines just high enough for their numbers
     const spare = box.h - headH - weekdays - notesH - 6 * Math.max(4, gridW / 7 * 0.55);
-    const legend = Names.plan(page, ctx, rows, box.w, Math.max(box.h * 0.2, Math.min(spare, box.h * 0.45)) - unit, Math.max(L.LEAST, unit * 1.9), which);
+    const foot = L.footed(ctx, box), legend = Names.plan(page, ctx, rows, foot.w, Math.max(box.h * 0.2, Math.min(spare, box.h * 0.45)) - unit, Math.max(L.LEAST, unit * 1.9), which);
     const legendH = legend ? legend.h + unit : 0;
     const grid = { x: ctx.rtl ? box.x : box.x + nums, y: box.y + headH + weekdays, w: gridW, h: box.h - headH - weekdays - notesH - legendH };
     const cw = grid.w / 7, rh = grid.h / weeks.length, sw = Math.max(0.12, unit * 0.1);
@@ -162,7 +166,7 @@
       drawBands(page, ctx, grid, grid.y + r * rh, cw, rh, week, list, bandH);
       week.forEach((d, c) => { left += cell(page, ctx, { x: L.column(ctx, grid, c, 7), y: grid.y + r * rh, w: cw, h: rh }, d, roomy, (lanes[c] || 0) * bandH * 1.12) || 0; });
     });
-    if (legend) Names.list(page, ctx, legend, box.x, grid.y + grid.h + unit);
+    if (legend) Names.list(page, ctx, legend, foot.x, grid.y + grid.h + unit);
     if (notesH) {
       const top = box.y + box.h - notesH, gap = Math.max(5, unit * 3.4);
       for (let ly = top + gap; ly <= box.y + box.h + 0.01; ly += gap) page.line(box.x, ly, box.x + box.w, ly, { stroke: colors.line, sw });

@@ -46,12 +46,15 @@
     const page = L.newPage(ctx);
     const last = D.add(first, 6), mid = D.add(first, 3), { y, m } = D.parts(mid);
     const headH = unit * 9;
-    const x = ctx.rtl ? area.x + area.w : area.x, align = ctx.rtl ? 'right' : 'left';
+    const x = ctx.rtl ? area.x + area.w - (ctx.corners ? ctx.corners.list : 0) : area.x, align = ctx.rtl ? 'right' : 'left';
     L.dress(page, ctx, m);
-    L.heading(page, ctx, x, area.y + unit * 5, ctx.monthName(y, m) + ' ' + ctx.number(y), unit * 4.6, { align, max: area.w * 0.75 });
+    const name = L.heading(page, ctx, x, area.y + unit * 5, ctx.monthName(y, m) + ' ' + ctx.number(y), unit * 4.6, { align, max: area.w * 0.75 });
     page.text(x, area.y + unit * 7.8, ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last) + (design.title ? '  ·  ' + design.title : ''), { font, size: unit * 2, fill: colors.muted, align, max: area.w * 0.75 });
     const number = '#' + ctx.number(ctx.weekNumber(first));
-    if (numbered) page.text(ctx.rtl ? area.x : area.x + area.w, area.y + unit * 6, number, { font, size: unit * 5, fill: colors.line, bold: true, align: ctx.rtl ? 'left' : 'right' });
+    // in the far corner, or beside the month where a sprig stands in that corner
+    const big = { font, size: unit * 5, fill: colors.line, bold: true };
+    if (numbered && ctx.corners) page.text(x + (ctx.rtl ? -1 : 1) * (page.width(name.s, name) + unit * 4), area.y + unit * 5, number, Object.assign(big, { size: unit * 4, align }));
+    else if (numbered) page.text(ctx.rtl ? area.x : area.x + area.w, area.y + unit * 6, number, Object.assign(big, { align: ctx.rtl ? 'left' : 'right' }));
     const wide = ctx.paper.w > ctx.paper.h;
     const cols = wide ? 4 : 2, rows = wide ? 2 : 4, gap = unit * 1.2;
     const gridY = area.y + headH, w = (area.w - gap * (cols - 1)) / cols, h = (area.y + area.h - gridY - gap * (rows - 1)) / rows;
@@ -62,7 +65,7 @@
       const rect = { x: ctx.rtl ? area.x + area.w - (c + 1) * w - c * gap : area.x + c * (w + gap), y: gridY + r * (h + gap), w, h };
       if (i < 7) left += box(page, ctx, rect, D.add(first, i), look);
       else if (design.art && design.artPlace === 'banner') Art.draw(page, design.art, rect, { month: m, seed: design.year + design.seed * 101 + index });
-      else L.mini(page, ctx, { x: rect.x + rect.w * 0.08, y: rect.y + rect.h * 0.04, w: rect.w * 0.84, h: Math.min(rect.h * 0.92, rect.w * 0.95) }, y, m);
+      else L.mini(page, ctx, { x: rect.x + rect.w * 0.08, y: rect.y + rect.h * 0.04, w: rect.w * 0.84, h: Math.min(rect.h * 0.92 - (ctx.rtl && ctx.corners ? ctx.corners.rows : 0), rect.w * 0.95) }, y, m);
     }
     return { page, label: numbered ? number + ' · ' + ctx.dayMonth(first) : ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last), month: index, left };
   }

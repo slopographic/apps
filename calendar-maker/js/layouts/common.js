@@ -8,6 +8,7 @@
 //   headline(page, ctx, x, y, months, size, max)     the title and the year of a page of several months, centred on x
 //   caps(page, ctx, x, y, text, style)               small spaced capitals, centred on x
 //   dress(page, ctx, month)                          the artwork in the page's corners, when that is chosen
+//   strip(page, ctx, share, months, index) -> height      the photo or artwork along the top of a page of several months
 //   mini(page, ctx, box, y, m, opts)      color(ctx, mark) -> hex
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
@@ -31,6 +32,11 @@
     mono: theme('#ffffff', '#000000', '#6f6f6f', '#c4c4c4', '#000000', '#000000', '#efefef', '#333333', '#000000', '#333333'),
   };
   const RTL = /^(ar|he|fa|ur|yi|dv|ps)\b/;
+  // How far a page's corner sprigs reach, as shares of its short side: what stays free at both sides, at the foot, and under
+  // rows of text that start at the edge; how far along the foot a list of names begins; and for headings of columns that
+  // run to the top right corner, how far from its side or from the top they stay
+  const SPRIGS = { flowers: { side: 0.08, foot: 0.1, rows: 0.18, list: 0.28, far: 0.12 }, blossom: { foot: 0.1, rows: 0.15, list: 0.25, top: 0.24 },
+    botanical: { foot: 0.1, rows: 0.13, list: 0.2, top: 0.18 }, meadow: { foot: 0.15, rows: 0.15 }, night: { foot: 0.05, rows: 0.05, top: 0.14 } };
   const TEXT = { s: 0.85, m: 1, l: 1.2 };
   const LEAST = 1.765;   // 5 pt in millimetres
 
@@ -44,7 +50,9 @@
   const cap = (s, lang) => (s ? s.charAt(0).toLocaleUpperCase(lang) + s.slice(1) : s);
 
   /** env: { lang, measure, days (CalMarks), photo(i, w, h) -> ref | null, second(key) -> string } */
-  function context(design, env) {
+  function context(asked, env) {
+    const sprig = asked.artPlace === 'corners' && SPRIGS[asked.art];
+    const design = sprig || !asked.art ? asked : Object.assign({}, asked, { artPlace: 'banner' });   // mountains have no corners to stand in
     const paper = Paper.size(design.paper, Design.orientation(design), design.custom);
     const lang = env.lang || 'en';
     const colors = Object.assign({}, THEMES[design.theme] || THEMES.clean);
@@ -55,9 +63,8 @@
     const short = Math.min(paper.w, paper.h);
     const margin = Math.min(design.margin, short * 0.12);
     const binding = design.binding ? Math.max(9, short * 0.05) : 0;
-    const corners = design.art && design.artPlace === 'corners';
-    const foot = corners ? short * 0.055 : 0;   // room for the sprig in the lower corner
-    const area = { x: margin, y: margin + binding, w: paper.w - 2 * margin, h: paper.h - 2 * margin - binding - foot };
+    const past = (what, from) => (sprig ? Math.max(0, (sprig[what] || 0) * short - from) : 0), side = past('side', margin), foot = past('foot', margin);
+    const area = { x: margin + side, y: margin + binding, w: paper.w - 2 * (margin + side), h: paper.h - 2 * margin - binding - foot };
     const unit = (short / 100) * TEXT[design.text];
     // the weekly day of rest is red (Sunday; Saturday in Israel, Friday where the weekend has no Sunday), Saturdays by choice
     const rest = rules.weekend.includes(0) ? 0 : region === 'IL' ? 6 : 5;
@@ -75,8 +82,8 @@
       return style === 'long' ? mine : Array.from(mine).slice(0, style === 'narrow' ? 1 : 3).join('');
     }
     return {
-      design, env, paper, lang, colors, weekStart, weekend: rules.weekend, redDays, rtl: RTL.test(lang), area, margin, unit, font: design.font,
-      titleFont: design.titleFont || design.font, corners: !!corners,
+      design, env, paper, lang, colors, weekStart, weekend: rules.weekend, redDays, rtl: RTL.test(lang), area, margin, unit, text: TEXT[design.text], font: design.font,
+      titleFont: design.titleFont || design.font, corners: sprig ? { rows: past('rows', margin + foot), list: past('list', margin + side), far: past('far', margin + side), top: past('top', 0) } : null,
       months: Design.months(design),
       days: env.days || new Map(),
       day: (k) => (env.days && env.days.get(k)) || null,
@@ -134,7 +141,8 @@
   }
   const title = (ctx, months) => titled(ctx, months).join('');
   /** A long title is set smaller, and then cut; the year after it never is. */
-  function headline(page, ctx, x, y, months, size, max) {
+  function headline(page, ctx, x, y, months, size, width) {
+    const max = ctx.corners ? Math.min(width, ctx.paper.w - Math.min(ctx.paper.w, ctx.paper.h) * 0.4) : width;   // between the sprigs
     const [own, year] = titled(ctx, months), st = titleStyle(ctx, size, { align: 'center' });
     st.size = fitted(page, own + year, st, max, st.size * 0.5);
     return page.text(x, y, (year && own ? page.fit(own, st, max - page.width(year, st)) : own) + year, st);
@@ -159,16 +167,36 @@
   }
   /** "5 Jul – 25 Jul", or a dot for what comes back within weeks: its days carry the same dot. */
   const when = (ctx, row) => (row.days ? '●' : row.end ? ctx.dayMonth(row.k) + ' – ' + ctx.dayMonth(row.end) : ctx.dayMonth(row.k));
+  /** The box for a list of names at the foot of a page: to the right of the sprig in the corner. */
+  const footed = (ctx, box) => (ctx.corners ? { x: box.x + ctx.corners.list, w: box.w - ctx.corners.list } : box);
+  /** A box kept clear of the sprig in the upper right corner, for what is written along its top and right side. */
+  function cleared(ctx, box) {
+    const { far, top } = ctx.corners || { far: 0, top: 0 }, y = Math.max(box.y, top);
+    return { x: box.x, y, w: box.w - far, h: box.y + box.h - y };
+  }
   /** A colour thinned with the paper's, for the band behind an own date. share: how much of the colour is left. */
   function pale(ctx, color, share) {
     const part = (hex, i) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
     return '#' + [0, 1, 2].map((i) => Math.round(part(color, i) * share + part(ctx.colors.paper, i) * (1 - share)).toString(16).padStart(2, '0')).join('');
   }
 
-  /** phase 0 new (filled), 1 first quarter, 2 full (ring), 3 last quarter. Seen from the northern hemisphere. */
-  function moon(page, ctx, x, y, r, phase) {
-    const c = ctx.colors.muted;
-    if (phase === 0) { page.circle(x, y, r, { fill: ctx.colors.ink }); return; }
+  /** The photo of a page of several months (its first month's, or the one in the page's turn), else the artwork, along the
+   *  top: share of the height, as the picture size says. -> how far down it reaches, 0 when there is none */
+  function strip(page, ctx, share, months, index) {
+    const { design, paper } = ctx, b = design.bleed, h = (paper.h * share * design.picture) / 100;
+    const at = { x: -b, y: -b, w: paper.w + 2 * b, h: h + b }, photo = design.photo !== 'none' && ctx.env.photo, first = ctx.months.indexOf(months[0]);
+    const ref = photo ? photo(first, at.w, at.h) || photo(index, at.w, at.h) : null;
+    if (ref) page.image(at.x, at.y, at.w, at.h, ref);
+    // (the roses of June stand for a whole year)
+    else if (design.art && design.artPlace === 'banner') Art.draw(page, design.art, at, { month: months[0].m === 1 ? 6 : months[0].m, seed: design.year + design.seed * 101 + index });
+    else return 0;
+    return h;
+  }
+
+  /** phase 0 new (filled), 1 first quarter, 2 full (ring), 3 last quarter. Seen from the northern hemisphere. on: its colour on a filled day. */
+  function moon(page, ctx, x, y, r, phase, on) {
+    const c = on || ctx.colors.muted;
+    if (phase === 0) { page.circle(x, y, r, { fill: on || ctx.colors.ink }); return; }
     page.circle(x, y, r, { stroke: c, sw: r * 0.18 });
     if (phase === 1) page.path(`M ${x} ${y - r} A ${r} ${r} 0 0 1 ${x} ${y + r} Z`, { fill: c });
     if (phase === 3) page.path(`M ${x} ${y - r} A ${r} ${r} 0 0 0 ${x} ${y + r} Z`, { fill: c });
@@ -210,5 +238,5 @@
     }));
   }
 
-  return { THEMES, LEAST, context, newPage, title, fitted, heading, headline, caps, dress, moon, color, numberColor, isRed, column, mini, listed, when, pale };
+  return { THEMES, LEAST, context, newPage, title, fitted, heading, headline, caps, dress, strip, moon, color, numberColor, isRed, column, mini, listed, when, footed, cleared, pale };
 });

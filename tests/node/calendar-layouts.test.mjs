@@ -67,3 +67,81 @@ test('looking at the weeks does not cut a two-year calendar down to one', () => 
   assert.equal(Design.normalize({ ...week, layout: 'month' }).count, 24);
   assert.ok(Build.range(week).to < '2028-03-01');
 });
+
+test('text size and the size of the dates change the names in the month and planner too, and Large is never smaller', () => {
+  const days = new Map([['2027-01-06', { off: true, moon: null, list: [{ text: 'Easter', kind: 'public', color: '' }] }]]);
+  for (const layout of ['month', 'planner']) for (const paper of ['A4', 'A3', 'slim']) {
+    const size = (more) => { const all = texts(pages({ layout, paper, mini: false, adjacent: false, ...more }, 'en-GB', days)[0]); return ['6', 'Easter'].map((s) => all.find((o) => o.s === s).size); };
+    const [s, m, l] = ['s', 'm', 'l'].map((text) => size({ text })), [small, big] = [60, 160].map((numberSize) => size({ numberSize }));
+    for (const i of [0, 1]) {
+      assert.ok(s[i] < m[i] && m[i] < l[i], `${layout} ${paper} text: ${[s[i], m[i], l[i]]}`);
+      assert.ok(small[i] < m[i] && m[i] < big[i], `${layout} ${paper} dates: ${[small[i], m[i], big[i]]}`);
+    }
+  }
+});
+
+test('the planner and wall planner carry the artwork or the photo along their top, at the size asked for', () => {
+  const picture = (more, env) => { const [p] = pages({ art: 'mountains', ...more }, 'en-GB', new Map(), env); return p.page.ops.find((o) => o.t === 'clip' || o.t === 'image'); };
+  for (const layout of ['planner', 'linear', 'year']) {
+    const strip = picture({ layout }), large = picture({ layout, picture: 150 });
+    assert.ok(strip && strip.w >= 297 * 0.7 && strip.h > 15 && strip.y <= 0, layout);
+    assert.ok(large.h > strip.h * 1.3);
+    assert.equal(picture({ layout, art: '' }), undefined);
+    const asked = [], photo = (i) => { asked.push(i); return { url: 'data:,' + i }; };
+    assert.equal(picture({ layout, photo: 'top' }, { photo }).t, 'image', layout);
+    const list = pages({ layout, art: 'mountains', photo: 'left', perPage: 3 }, 'en-GB', new Map(), { photo: (i) => (i > 2 ? null : { url: 'data:,' + i }) });
+    assert.equal(list[0].page.ops.find((o) => o.t === 'image').ref.url, 'data:,0');
+  }
+});
+
+test('the planner puts as many months on a page as can be read, and no month is stretched over the last page', () => {
+  const sizes = (more) => pages({ layout: 'planner', ...more }).map((p) => words(p).filter((s) => s === '28').length);
+  assert.deepEqual(sizes({}), [12]);
+  assert.deepEqual(sizes({ paper: 'letter' }), [12]);
+  assert.deepEqual(sizes({ orient: 'portrait' }), [6, 6]);
+  assert.deepEqual(sizes({ paper: 'A5', orient: 'portrait' }), [6, 6]);
+  assert.deepEqual(sizes({ paper: 'A6', orient: 'portrait' }), [4, 4, 4]);
+  assert.deepEqual(sizes({ count: 13 }), [7, 6]);
+  assert.deepEqual(sizes({ count: 13, perPage: 3 }), [3, 3, 3, 2, 2]);
+  const row = (p) => { const days = texts(p).filter((o) => o.s === '1').map((o) => o.y).sort((a, b) => a - b); return days[1] - days[0]; };
+  const wall = pages({ layout: 'linear', count: 13 });
+  assert.equal(wall.length, 2);
+  assert.ok(row(wall[1]) / row(wall[0]) < 1.25, 'rows of one height on both pages');
+  assert.deepEqual(wall.map((p) => p.label), ['2027', '2027–2028']);
+});
+
+test('names, numbers and the week number keep clear of the flowers in the corners', () => {
+  const red = (n) => new Map(Array.from({ length: n }, (_, i) => [`2027-${String(1 + (i % 12)).padStart(2, '0')}-${String(2 + ((i * 5) % 26)).padStart(2, '0')}`, { off: true, moon: null, list: [{ text: 'Holiday ' + i, kind: 'public', color: '' }] }]));
+  const flowers = { art: 'flowers', artPlace: 'corners', weekNums: 'iso', title: 'The Smiths' };
+  for (const layout of ['year', 'linear', 'planner', 'list', 'week', 'month', 'birthday']) for (const paper of ['A4', 'A5', 'A6']) for (const orient of ['portrait', 'landscape']) for (const lang of ['en-GB', 'ar-EG']) for (const header of ['centered', 'classic']) {
+    for (const p of pages({ layout, paper, orient, header, ...flowers }, lang, red(40)).slice(0, 3)) {
+      const { w, h } = p.page, short = Math.min(w, h), id = `${layout} ${paper} ${orient} ${lang} ${header}`;
+      for (const o of texts(p)) {
+        const wide = o.size * 0.45 * o.s.length, x = o.align === 'right' ? o.x - wide : o.align === 'center' ? o.x - wide / 2 : o.x;
+        // the large flower in the lower left corner, and the one in the upper right
+        assert.ok(x > short * 0.13 || o.y < h - short * 0.165, `${id}: ${o.s} at ${o.x}, ${o.y}`);
+        assert.ok(x + wide < w - short * 0.12 || o.y - o.size * 0.7 > short * 0.14, `${id}: ${o.s} at ${o.x}, ${o.y}`);
+      }
+    }
+  }
+  const mountains = pages({ art: 'mountains', artPlace: 'corners' })[0].page.ops.find((o) => o.t === 'clip');
+  assert.ok(mountains.h < 297 / 2, 'artwork that has no corners is a picture above the days, not behind them');
+});
+
+test('dates as large as they go stay clear of moons, dots, week numbers and the date in another calendar', () => {
+  const days = new Map(Array.from({ length: 28 }, (_, i) => ['2027-01-' + String(i + 1).padStart(2, '0'), { off: false, moon: i % 4, list: [{ text: 'Name' + i, kind: 'faith', color: '' }] }]));
+  for (const numberSize of [100, 130, 160, 220]) for (const text of ['s', 'l']) for (const art of ['', 'sea']) {
+    const wall = pages({ layout: 'linear', numberSize, text, art, legend: false, theme: 'clean' }, 'en-GB', days)[0];
+    for (const c of wall.page.ops.filter((o) => o.t === 'circle')) for (const o of texts(wall).filter((t) => /^\d+$/.test(t.s))) {
+      if (Math.abs(o.x - c.cx) < 2.5) assert.ok(c.cy - c.r >= o.y - 0.01 || c.cy + c.r <= o.y - o.size * 0.7, `linear ${numberSize} ${text}: ${o.s}`);
+    }
+    const month = pages({ numberSize, text, art, mini: false, adjacent: false, weekNums: 'iso' }, 'de-DE', days, { second: () => '1 Jum. II' })[0], all = texts(month);
+    for (const o of all.filter((t) => t.s.startsWith('1 J') || t.s.endsWith('…'))) {
+      const number = all.find((t) => /^\d+$/.test(t.s) && t.x < o.x && o.x - t.x < 30 && Math.abs(t.y - o.y) < 12 && t.size >= o.size && t.bold !== undefined && o.x - t.x > 15);
+      if (number) assert.ok(number.x + number.size * 0.55 * number.s.length <= o.x - o.size * 0.5 * 4, `month ${numberSize}: ${number.s}`);
+    }
+  }
+  const monday = new Map([['2027-05-17', { off: true, moon: null, list: [{ text: 'Pfingstmontag', kind: 'public', color: '' }] }]]);
+  const plan = texts(pages({ layout: 'planner', numberSize: 130, weekNums: 'iso' }, 'de-DE', monday)[0]), name = plan.find((o) => o.s.startsWith('Pfingst')), week = plan.find((o) => o.s === '20' && !o.bold);
+  assert.ok(name.x + name.size * 0.5 * name.s.length <= week.x - week.size, 'the name ends before the week number');
+});
