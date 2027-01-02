@@ -4,10 +4,10 @@
 //   LAYOUTS, THEMES_IDS, SECONDS      defaults(today?) -> design      normalize(input, today?) -> design
 //   orientation(design) -> 'portrait' | 'landscape' ('auto' resolved)        language(design, uiLang) -> a BCP 47 tag
 (function (root, factory) {
-  const api = factory();
+  const api = factory(root.CalOwn || (typeof require === 'function' ? require('./own.js') : null));
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.CalDesign = api;
-})(typeof window !== 'undefined' ? window : globalThis, function () {
+})(typeof window !== 'undefined' ? window : globalThis, function (Own) {
   'use strict';
   const LAYOUTS = ['month', 'list', 'year', 'planner', 'linear', 'week', 'birthday'];
   const THEMES = ['blush', 'clean', 'nordic', 'sage', 'lavender', 'warm', 'forest', 'rose', 'night', 'mono'];
@@ -36,13 +36,6 @@
   const bool = (v, d) => (typeof v === 'boolean' ? v : d);
   const text = (v, max) => (typeof v === 'string' ? v.slice(0, max) : '');
   const many = (v, list) => (Array.isArray(v) ? [...new Set(v)].filter((x) => list.includes(x)) : []);
-  const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
-  const realDate = (s) => typeof s === 'string' && DATE.test(s) && new Date(s + 'T12:00:00Z').toISOString().slice(0, 10) === s;
-
-  function event(e) {
-    if (!e || !realDate(e.date) || !String(e.text || '').trim()) return null;
-    return { date: e.date, text: String(e.text).trim().slice(0, 120), yearly: !!e.yearly, color: /^#[0-9a-f]{6}$/i.test(e.color || '') ? e.color : '' };
-  }
   /** The list calendar's columns: 1 to 8 names, each may be empty (to write on). */
   const columns = (v, d) => (Array.isArray(v) && v.length ? v.slice(0, 8).map((x) => text(x, 24).trim()) : d);
   function country(c) {
@@ -74,7 +67,7 @@
       header: one(s.header, ['classic', 'centered'], d.header), font: one(s.font, FONTS, d.font), accent: /^#[0-9a-f]{6}$/i.test(s.accent || '') ? s.accent : '', text: one(s.text, ['s', 'm', 'l'], 'm'),
       grey: bool(s.grey, false), title: text(s.title, 80), mini: bool(s.mini, true), adjacent: bool(s.adjacent, true), notes: bool(s.notes, false),
       legend: bool(s.legend, true), redWeekend: bool(s.redWeekend, true), redSaturday: bool(s.redSaturday, false), photo: one(s.photo, ['none', 'top', 'left'], 'none'),
-      events: (Array.isArray(s.events) ? s.events : []).map(event).filter(Boolean).slice(0, MAX_EVENTS),
+      events: (Array.isArray(s.events) ? s.events : []).map(Own.event).filter(Boolean).slice(0, MAX_EVENTS),
       columns: columns(s.columns, d.columns), boxes: bool(s.boxes, false), halves: bool(s.halves, false),
       dateSide: one(s.dateSide, ['start', 'end'], 'start'), seed: int(s.seed, 0, 9999, 0), renames: text(s.renames, 4000),
       dateSize: int(s.dateSize, 60, 200, 100), picture: int(s.picture, 50, 150, 100), numberSize: int(s.numberSize, 60, 220, 100),   // percent of the usual size
@@ -113,5 +106,5 @@
     return cc ? base + '-' + cc : base === 'en' ? 'en-GB' : base;
   }
 
-  return { LAYOUTS, THEMES, ARTS, TITLE_FONTS, FONTS, SECONDS, PAPERS, SETS, EXTRAS, defaults, normalize, renameMap, orientation, language, realDate };
+  return { MAX_EVENTS, LAYOUTS, THEMES, ARTS, TITLE_FONTS, FONTS, SECONDS, PAPERS, SETS, EXTRAS, defaults, normalize, renameMap, orientation, language, realDate: Own.realDate };
 });

@@ -148,7 +148,8 @@
    * Reads a calendar file. Returns { events, warnings, total }: events are records without id (the app adds one),
    * warnings are { uid, title, message } for anything that was simplified or left out.
    */
-  function parse(text, { fallbackZone = T.deviceZone() } = {}) {
+  /** rules: true keeps each repeat as written too (rec.rule), for an app that reads more of it than freq and until. */
+  function parse(text, { fallbackZone = T.deviceZone(), rules = false } = {}) {
     const events = [], warnings = [], moved = [];
     let cur = null, total = 0, inAlarm = false, alarmMin = null;
     for (const line of unfold(text)) {
@@ -168,6 +169,7 @@
       const series = events.find((e) => e && e.uid === m.uid && e.freq !== 'none');
       if (series) series.exdates = dayList((series.exdates || []).concat(dayOf(m.rid, series.tz)));
     }
+    if (!rules) for (const e of events) if (e) delete e.rule;
     return { events: events.filter(Boolean), warnings, total };
   }
 
@@ -212,6 +214,7 @@
     if (P.RRULE) {
       const r = rule(P.RRULE.value, rec.tz);
       rec.freq = r.freq;
+      rec.rule = P.RRULE.value;
       if (r.until) rec.until = r.until;
       for (const m of r.warn || []) warn(m);
     }

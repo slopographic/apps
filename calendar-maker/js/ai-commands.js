@@ -39,6 +39,21 @@
     return want;
   }
 
+  /** "2027-07-05 to 2027-07-25 Holiday day off", "2027-01-05 Bins every 2 weeks until 2027-06-30" as an own date, or null. */
+  function dateLine(line) {
+    const m = /^(\d{4}-\d\d-\d\d)(?:\s*(?:to|–|-)\s*(\d{4}-\d\d-\d\d))?\s+(.+)$/i.exec(line);
+    if (!m || !D.realDate(m[1]) || (m[2] && (!D.realDate(m[2]) || m[2] < m[1]))) return null;
+    const e = { date: m[1], end: m[2], text: m[3], yearly: false, color: '' };
+    const ENDS = [[/\s+day off$/i, () => { e.off = true; }], [/\s+until\s+(\d{4}-\d\d-\d\d)$/i, (x) => { e.until = x[1]; }], [/\s+(yearly|monthly|weekly|daily)$/i, (x) => often(x[1][0].toLowerCase(), 1)],
+      [/\s+every\s+(?:(\d+)\s+|(second|other)\s+)?(day|week|month|year)s?$/i, (x) => often(x[3][0].toLowerCase(), x[2] ? 2 : Number(x[1]) || 1)]];
+    const often = (kind, every) => Object.assign(e, kind === 'y' ? { yearly: true } : { repeat: { m: 'month', w: 'week', d: 'day' }[kind] }, { every });
+    for (let again = true; again;) {
+      again = false;
+      for (const [form, set] of ENDS) { const x = form.exec(e.text); if (x) { e.text = e.text.slice(0, x.index); set(x); again = true; } }
+    }
+    return window.CalOwn.event(e);
+  }
+
   const DESIGN = [
     { name: 'year', type: 'integer', min: 1900, max: 2100, description: 'the first year of the calendar' },
     { name: 'layout', type: 'enum', values: D.LAYOUTS, description: 'month (a grid a page), list (a line a day with columns: a family calendar), year (on one page), planner (months in columns), linear (months in rows), week (a page a week), birthday (perpetual, no year)' },
@@ -117,11 +132,11 @@
       return summary();
     }),
     add('add_dates', 'Add birthdays and other dates', [
-      { name: 'dates', type: 'string', required: true, maxLength: 4000, description: 'one per line: YYYY-MM-DD name (add "yearly" at the end for every year), e.g. "2027-03-02 Alva yearly"' }], (a) => {
+      { name: 'dates', type: 'string', required: true, maxLength: 4000, description: 'one per line: YYYY-MM-DD name, with any of these at the end: yearly, monthly, weekly, every N weeks, every N days (shifts), until YYYY-MM-DD, day off (red). Several days: YYYY-MM-DD to YYYY-MM-DD name. E.g. "2017-03-02 Alva yearly", "2027-01-05 Bins every 2 weeks", "2027-07-05 to 2027-07-25 Holiday day off"' }], (a) => {
       const list = String(a.dates).split(/\n|;/).map((line) => line.trim()).filter(Boolean).map((line) => {
-        const m = /^(\d{4}-\d\d-\d\d)\s+(.+?)(\s+yearly)?$/i.exec(line);
-        if (!m || !D.realDate(m[1])) throw new Error(`Not a date line: "${line}" (use YYYY-MM-DD name)`);
-        return { date: m[1], text: m[2], yearly: !!m[3], color: '' };
+        const made = dateLine(line);
+        if (!made) throw new Error(`Not a date line: "${line}" (use YYYY-MM-DD name)`);
+        return made;
       });
       return `Added ${app.dates.add(list)} of ${list.length} dates. ` + summary();
     }),

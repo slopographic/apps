@@ -43,6 +43,8 @@
     const usual = D.defaults(), out = [];
     for (const key of Object.keys(usual)) if (!TYPED.includes(key) && !same(design[key], usual[key])) out.push(key + '=' + write(key, design[key]));
     if (design.columns.length !== usual.columns.length) out.push('cols=' + design.columns.length);
+    // the usual year moves on every August: a link names its year, so that it opens the same calendar later too
+    if (out.length && design.year === usual.year) out.unshift('year=' + design.year);
     return out.length ? '#' + out.join('&') : '';
   }
 

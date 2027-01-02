@@ -52,6 +52,7 @@
     const name = (file.name || '').toLowerCase();
     if (name.endsWith('.json') || file.type === 'application/json') { await app.out.openDesign(file); return true; }
     if (name.endsWith('.ics') || file.type === 'text/calendar') { await app.dates.importIcs(file); return true; }
+    if (/\.(csv|tsv|txt)$/.test(name) || /^text\/(csv|plain|tab-separated-values)/.test(file.type)) return app.dates.importList(file);
     if (!(await app.addPhotos([file]))) throw new Error(t('calendar-maker.done.failed', { why: file.name }));
     if (app.design.photo === 'none') app.set({ photo: 'top' });
     return true;
@@ -94,8 +95,8 @@
     layouts();
     app.panel.build();
 
-    g.SlopIntake.register({ id: 'calendar-maker', limit: 24, driveAccept: ['image/*', 'text/calendar', 'application/json'],
-      accept: { types: ['image/*', 'text/calendar', 'application/json'], exts: ['.ics', '.json', '.heic'], noun: 'calendar-maker.app.noun' },
+    g.SlopIntake.register({ id: 'calendar-maker', limit: 24, driveAccept: ['image/*', 'text/calendar', 'application/json', 'text/csv', 'text/plain'],
+      accept: { types: ['image/*', 'text/calendar', 'application/json', 'text/csv', 'text/plain'], exts: ['.ics', '.json', '.heic', '.csv', '.tsv', '.txt'], noun: 'calendar-maker.app.noun' },
       process: (file) => takeFile(file) });
     g.SlopIntake.dropTarget($('cm-view'), { to: 'calendar-maker' });
 

@@ -40,8 +40,11 @@
           page.text(ctx.rtl ? x + unit * 0.4 : x + cw - unit * 0.4, top + size * 0.8, ctx.number(ctx.weekNumber(k)), { font, size: size * 0.62, fill: colors.muted, align: ctx.rtl ? 'left' : 'right' });
         }
         if (info && info.moon != null) { L.moon(page, ctx, start + dir * (used + size * 0.3), top + rh / 2, size * 0.3, info.moon); used += size * 0.9; }
-        if (info && info.list.length) {
-          page.text(start + dir * used, base, info.list.map((e) => e.text).join(', '), { font, size: size * 0.78, fill: L.color(ctx, info.list[0]), align, max: cw - used - unit });
+        // a trip over several days is a stripe down its days, named where it starts and at the top of a month
+        const runs = info ? info.list.filter((e) => e.run) : [], words = info ? info.list.filter((e) => !e.run || e.run.first === k || d === 1) : [];
+        runs.slice(0, 3).forEach((e, i) => page.rect(ctx.rtl ? x + sw + i * unit * 0.7 : x + cw - sw - (i + 1) * unit * 0.7, top, unit * 0.5, rh, { fill: L.color(ctx, e) }));
+        if (words.length) {
+          page.text(start + dir * used, base, words.map((e) => e.text).join(', '), { font, size: size * 0.78, fill: L.color(ctx, words[0]), align, max: cw - used - unit - Math.min(3, runs.length) * unit * 0.7 });
         }
         page.line(x, top + rh, x + cw, top + rh, { stroke: colors.line, sw });
       }
@@ -66,7 +69,7 @@
       if (ctx.weekend.includes(dow)) page.rect(x, grid.y, cw, grid.h, { fill: colors.tint });
       page.text(x + cw / 2, grid.y - dayH * 0.3, ctx.weekdayName(dow, 'narrow'), { font, size: Math.min(cw * 0.55, dayH * 0.6), bold: true, fill: ctx.redDays.includes(dow) ? colors.off : colors.ink, align: 'center' });
     }
-    const rows = [];
+    const rows = L.listed(ctx, months);
     months.forEach(({ y, m }, r) => {
       const top = grid.y + r * rh, lead = (D.weekday(D.key(y, m, 1)) - ctx.weekStart + 7) % 7;
       page.text(ctx.rtl ? area.x + area.w : area.x, top + rh / 2 + unit, ctx.monthName(y, m, 'short'), { font, size: Math.min(nameW * 0.26, rh * 0.45), bold: true, fill: colors.accent, align: ctx.rtl ? 'right' : 'left', max: nameW });
@@ -77,7 +80,6 @@
         if (info && info.moon != null) L.moon(page, ctx, x + cw / 2, top + rh - size * 0.75, size * 0.34, info.moon);
         const mine = info && info.list.find((e) => e.kind !== 'public');
         if (mine) page.circle(x + cw / 2, top + size * 1.85, size * 0.2, { fill: L.color(ctx, mine) });
-        if (info) for (const mark of info.list) if (mark.kind === 'public' || mark.kind === 'own' || mark.kind === 'faith') rows.push({ k, mark });
       }
     });
     for (let r = 0; r <= months.length; r++) page.line(area.x, grid.y + r * rh, area.x + area.w, grid.y + r * rh, { stroke: colors.line, sw });
@@ -86,7 +88,7 @@
       const perCol = Math.max(1, Math.floor((listH - unit * 2) / lineH));
       rows.slice(0, perCol * cols).forEach((row, i) => {
         const x0 = L.column(ctx, area, Math.floor(i / perCol), cols);
-        page.text(ctx.rtl ? x0 + cwl : x0, grid.y + grid.h + unit * 2 + (i % perCol) * lineH + fs * 0.5, ctx.dayMonth(row.k) + '  ' + row.mark.text,
+        page.text(ctx.rtl ? x0 + cwl : x0, grid.y + grid.h + unit * 2 + (i % perCol) * lineH + fs * 0.5, L.when(ctx, row) + '  ' + row.mark.text,
           { font, size: fs, fill: L.color(ctx, row.mark), align: ctx.rtl ? 'right' : 'left', max: cwl - unit });
       });
     }

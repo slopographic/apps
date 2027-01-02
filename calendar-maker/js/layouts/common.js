@@ -124,6 +124,31 @@
     return a === b ? ctx.number(a) : ctx.number(a) + '–' + ctx.number(b);
   }
 
+  /** The marked days of some months as lines of a list: one line for a trip over several days, one for what comes back
+   *  within weeks (the bins), which would fill it otherwise. all: observances and other days too. -> [{ k, end?, days?, mark }] */
+  function listed(ctx, months, all) {
+    const rows = [], seen = new Map();
+    for (const { y, m } of months) for (let d = 1; d <= D.daysIn(y, m); d++) {
+      const k = D.key(y, m, d), info = ctx.day(k);
+      for (const mark of info ? info.list : []) {
+        if (!all && !['public', 'own', 'faith'].includes(mark.kind)) continue;
+        const id = mark.often ? 'often ' + mark.text : mark.run ? 'run ' + mark.run.id : '', row = id && seen.get(id);
+        if (row) { if (mark.often) row.days.push(k); else row.end = k; continue; }
+        const made = mark.often ? { k, days: [k], mark } : { k, mark };
+        rows.push(made);
+        if (id) seen.set(id, made);
+      }
+    }
+    return rows;
+  }
+  /** "5 Jul – 25 Jul", or a dot for what comes back within weeks: its days carry the same dot. */
+  const when = (ctx, row) => (row.days ? '●' : row.end ? ctx.dayMonth(row.k) + ' – ' + ctx.dayMonth(row.end) : ctx.dayMonth(row.k));
+  /** A colour thinned with the paper's, for the band behind an own date. share: how much of the colour is left. */
+  function pale(ctx, color, share) {
+    const part = (hex, i) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
+    return '#' + [0, 1, 2].map((i) => Math.round(part(color, i) * share + part(ctx.colors.paper, i) * (1 - share)).toString(16).padStart(2, '0')).join('');
+  }
+
   /** phase 0 new (filled), 1 first quarter, 2 full (ring), 3 last quarter. Seen from the northern hemisphere. */
   function moon(page, ctx, x, y, r, phase) {
     const c = ctx.colors.muted;
@@ -169,5 +194,5 @@
     }));
   }
 
-  return { THEMES, context, newPage, title, heading, caps, dress, moon, color, numberColor, isRed, column, mini };
+  return { THEMES, context, newPage, title, heading, caps, dress, moon, color, numberColor, isRed, column, mini, listed, when, pale };
 });

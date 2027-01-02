@@ -18,18 +18,6 @@
     return best;
   }
 
-  /** Public holidays and the person's own dates of the months shown, one row per name and day. */
-  function listed(ctx, months) {
-    const rows = [];
-    for (const { y, m } of months) {
-      for (let d = 1; d <= D.daysIn(y, m); d++) {
-        const k = D.key(y, m, d), info = ctx.day(k);
-        if (info) for (const mark of info.list) if (mark.kind === 'public' || mark.kind === 'own' || mark.kind === 'faith') rows.push({ k, mark });
-      }
-    }
-    return rows;
-  }
-
   function one(ctx, months, index) {
     const { area, unit, colors, font, design } = ctx;
     const page = L.newPage(ctx);
@@ -46,7 +34,7 @@
     }
     const headH = Math.min(box.h * 0.1, unit * 11);
     L.heading(page, ctx, box.x + box.w / 2, box.y + headH * 0.72, L.title(ctx, months), headH * 0.7, { align: 'center', max: box.w });
-    const rows = design.legend && Math.min(ctx.paper.w, ctx.paper.h) >= 140 && ctx.paper.w / ctx.paper.h > 0.45 ? listed(ctx, months) : [];
+    const rows = design.legend && Math.min(ctx.paper.w, ctx.paper.h) >= 140 && ctx.paper.w / ctx.paper.h > 0.45 ? L.listed(ctx, months) : [];
     const size = Math.max(1.5, unit * 1.25), lineH = size * 1.32;
     const listCols = Math.max(1, Math.floor(box.w / 48));
     const legendH = rows.length ? Math.min(box.h * 0.26, Math.ceil(rows.length / listCols) * lineH + unit * 2) : 0;
@@ -63,7 +51,7 @@
       const perCol = Math.max(1, Math.floor((legendH - unit) / lineH)), cw = box.w / listCols;
       rows.slice(0, perCol * listCols).forEach((row, i) => {
         const x0 = L.column(ctx, box, Math.floor(i / perCol), listCols);
-        page.text(ctx.rtl ? x0 + cw : x0, gridY + gridH + unit + (i % perCol) * lineH + size, ctx.dayMonth(row.k) + '  ' + row.mark.text,
+        page.text(ctx.rtl ? x0 + cw : x0, gridY + gridH + unit + (i % perCol) * lineH + size, L.when(ctx, row) + '  ' + row.mark.text,
           { font, size, fill: L.color(ctx, row.mark), align: ctx.rtl ? 'right' : 'left', max: cw - unit });
       });
     }

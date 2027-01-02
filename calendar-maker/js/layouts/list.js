@@ -73,7 +73,10 @@
       }
       columns.forEach((name, i) => {
         const x = colX(i), cw = widths[i], mine = inColumn.get(i);
-        if (mine) page.text(x + cw / 2, top + rh * 0.5 + small * 0.4, mine.map((e) => e.text).join(', '), { font, size: Math.min(rh * 0.5, unit * 2), fill: L.color(ctx, mine[0]), align: 'center', max: cw - unit });
+        // a trip over several days fills its lines, and is named on the first one and after a page turn
+        const trips = mine ? mine.filter((e) => e.run) : [], words = mine ? mine.filter((e) => !e.run || e.run.first === k || d === first) : [];
+        if (trips.length) page.rect(x, top, cw, rh, { fill: L.pale(ctx, L.color(ctx, trips[0]), 0.18) });
+        if (mine) page.text(x + cw / 2, top + rh * 0.5 + small * 0.4, words.map((e) => e.text).join(', '), { font, size: Math.min(rh * 0.5, unit * 2), fill: L.color(ctx, mine[0]), align: 'center', max: cw - unit });
         else if (design.boxes) {
           const side = Math.min(rh * 0.55, cw * 0.4, unit * 2.6);
           page.rect(x + cw / 2 - side / 2, top + rh / 2 - side / 2, side, side, { stroke: colors.muted, sw: sw, r: side * 0.18 });

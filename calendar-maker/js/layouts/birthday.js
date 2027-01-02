@@ -16,7 +16,7 @@
     const out = new Map();
     for (const e of events) {
       const { y, m, d } = D.parts(e.date);
-      if (m !== month) continue;
+      if (m !== month || e.repeat) continue;   // the bins every week are no date of the year
       if (!out.has(d)) out.set(d, []);
       out.get(d).push({ text: e.text, year: y, color: e.color });
     }

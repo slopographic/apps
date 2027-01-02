@@ -26,6 +26,7 @@
     return ref ? { box, photo: { at, ref } } : { box, photo: null, art: at };
   }
 
+  const nameSize = (ctx, w) => Math.max(1.7, Math.min(w / 11, ctx.unit * 2.4));   // the names in the days
   function minis(page, ctx, box, y, m, h, mw, centred) {
     const prev = m === 1 ? { y: y - 1, m: 12 } : { y, m: m - 1 }, next = m === 12 ? { y: y + 1, m: 1 } : { y, m: m + 1 };
     [prev, next].forEach((v, i) => {
@@ -57,7 +58,7 @@
     return h;
   }
 
-  function cell(page, ctx, r, d, show) {
+  function cell(page, ctx, r, d, show, foot) {
     const { colors, font, unit } = ctx;
     const info = ctx.day(d.key), pad = Math.min(r.w, r.h) * 0.06;
     if (!d.in && !ctx.design.adjacent) return;
@@ -73,13 +74,14 @@
       const radius = Math.min(numberSize * 0.24, r.w * 0.05);
       L.moon(page, ctx, ctx.rtl ? r.x + pad + radius : r.x + r.w - pad - radius, r.y + pad + (second ? small * 1.5 : 0) + radius, radius, info.moon);
     }
-    if (!show || !info || !info.list.length) return;
-    const size = Math.max(1.7, Math.min(r.w / 11, unit * 2.4)), lineH = size * 1.14;
-    const room = Math.floor((r.h - numberSize - pad * 2.4) / lineH);
+    const list = show && info ? info.list.filter((e) => !e.run) : [];   // one over several days is a band: drawBands
+    if (!list.length) return;
+    const size = nameSize(ctx, r.w), lineH = size * 1.14;
+    const room = Math.floor((r.h - numberSize - pad * 2.4 - foot) / lineH);
     if (room < 1) return;
     const lines = [];
-    info.list.forEach((mark, i) => {
-      const rest = info.list.length - i - 1;
+    list.forEach((mark, i) => {
+      const rest = list.length - i - 1;
       const free = room - lines.length - Math.min(rest, room - lines.length - 1);
       if (free < 1) return;
       const style = { font, size, bold: mark.kind === 'own' || !!info.off, italic: !!mark.approx };
@@ -91,15 +93,36 @@
     });
   }
 
-  /** The names of the month's days that carry any, for pages whose days are too small to hold them. */
-  function legendRows(ctx, y, m) {
-    const rows = [];
-    for (let d = 1; d <= D.daysIn(y, m); d++) {
-      const info = ctx.day(D.key(y, m, d));
-      if (info) for (const mark of info.list) rows.push({ day: d, mark });
-    }
-    return rows;
+  /** Own dates over several days as bands along the foot of a week's cells: [{ mark, c0, c1, lane }], and the lanes each day needs. */
+  function bands(ctx, week) {
+    const list = [], lanes = week.map(() => 0);
+    week.forEach((d, c) => {
+      const info = d.in ? ctx.day(d.key) : null;
+      for (const mark of info ? info.list : []) {
+        if (!mark.run) continue;
+        const open = list.find((b) => b.mark.run.id === mark.run.id && b.c1 === c - 1);
+        if (open) { open.c1 = c; continue; }
+        let lane = 0;
+        while (list.some((b) => b.lane === lane && b.c1 >= c)) lane++;
+        list.push({ mark, c0: c, c1: c, lane });
+      }
+    });
+    for (const b of list) for (let c = b.c0; c <= b.c1; c++) lanes[c] = Math.max(lanes[c], b.lane + 1);
+    return { list, lanes };
   }
+  function drawBands(page, ctx, grid, top, cw, rh, week, list, h) {
+    for (const b of list) {
+      const y = top + rh - h * (b.lane + 1) * 1.12, color = L.color(ctx, b.mark), a = L.column(ctx, grid, b.c0, 7), z = L.column(ctx, grid, b.c1, 7);
+      const gap = cw * 0.03, starts = b.mark.run.first === week[b.c0].key ? gap : 0, ends = b.mark.run.last === week[b.c1].key ? gap : 0;
+      const x = Math.min(a, z) + (ctx.rtl ? ends : starts), w = Math.abs(z - a) + cw - starts - ends;
+      page.rect(x, y, w, h, { fill: L.pale(ctx, color, 0.2), r: h * 0.22 });
+      page.text(ctx.rtl ? x + w - gap : x + gap, y + h * 0.74, b.mark.text, { font: ctx.font, size: h * 0.74, bold: true, fill: color, align: ctx.rtl ? 'right' : 'left', max: w - gap * 2 });
+    }
+  }
+
+  /** "5", "5–25", or "5, 12, 19, 26" for what comes back every week. */
+  const dayOf = (ctx, k) => ctx.number(D.parts(k).d);
+  const which = (ctx, row) => (row.days ? row.days.map((k) => dayOf(ctx, k)).join(', ') : row.end ? dayOf(ctx, row.k) + '–' + dayOf(ctx, row.end) : dayOf(ctx, row.k));
 
   function legend(page, ctx, box, rows) {
     const { unit, font } = ctx;
@@ -108,7 +131,7 @@
     rows.slice(0, perCol * cols).forEach((row, i) => {
       const c = Math.floor(i / perCol), x0 = L.column(ctx, box, c, cols), w = box.w / cols;
       const x = ctx.rtl ? x0 + w : x0, y = box.y + (i % perCol) * lineH + size;
-      page.text(x, y, ctx.number(row.day) + '  ' + row.mark.text, { font, size, fill: L.color(ctx, row.mark), align: ctx.rtl ? 'right' : 'left', max: w - unit });
+      page.text(x, y, which(ctx, row) + '  ' + row.mark.text, { font, size, fill: L.color(ctx, row.mark), align: ctx.rtl ? 'right' : 'left', max: w - unit });
     });
   }
 
@@ -125,7 +148,7 @@
     const weeks = D.monthGrid(y, m, ctx.weekStart);
     const gridW = box.w - nums;
     const roomy = gridW / 7 >= 17 && (box.h - headH) / weeks.length >= 14;
-    const rows = !roomy && design.legend ? legendRows(ctx, y, m) : [];
+    const rows = !roomy && design.legend ? L.listed(ctx, [{ y, m }], true) : [];
     const notesH = design.notes ? box.h * 0.16 : 0;
     const legendH = rows.length ? Math.min(box.h * 0.24, Math.ceil(rows.length / (box.w > 150 ? 3 : box.w > 80 ? 2 : 1)) * unit * 2.5 + unit) : 0;
     const grid = { x: ctx.rtl ? box.x : box.x + nums, y: box.y + headH + weekdays, w: gridW, h: box.h - headH - weekdays - notesH - legendH };
@@ -148,7 +171,9 @@
     if (design.header !== 'centered') for (let c = 0; c <= 7; c++) page.line(grid.x + c * cw, grid.y, grid.x + c * cw, grid.y + grid.h, { stroke: colors.line, sw });
     weeks.forEach((week, r) => {
       if (nums) page.text(ctx.rtl ? grid.x + grid.w + nums / 2 : box.x + nums / 2, grid.y + r * rh + unit * 2.8, ctx.number(ctx.weekNumber(week[0].key)), { font, size: unit * 1.9, fill: colors.muted, align: 'center' });
-      week.forEach((d, c) => cell(page, ctx, { x: L.column(ctx, grid, c, 7), y: grid.y + r * rh, w: cw, h: rh }, d, roomy));
+      const { list, lanes } = roomy ? bands(ctx, week) : { list: [], lanes: [] }, bandH = Math.min(nameSize(ctx, cw) * 1.4, (rh * 0.55) / Math.max(1, ...lanes) / 1.12);
+      drawBands(page, ctx, grid, grid.y + r * rh, cw, rh, week, list, bandH);
+      week.forEach((d, c) => cell(page, ctx, { x: L.column(ctx, grid, c, 7), y: grid.y + r * rh, w: cw, h: rh }, d, roomy, (lanes[c] || 0) * bandH * 1.12));
     });
     if (rows.length) legend(page, ctx, { x: box.x, y: grid.y + grid.h + unit, w: box.w, h: legendH - unit }, rows);
     if (notesH) {
