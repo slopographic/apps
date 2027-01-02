@@ -49,24 +49,30 @@
     if (centred) {
       const cx = box.x + box.w / 2, room = box.w - (small ? mw * 2 + unit * 6 : 0);
       L.heading(page, ctx, cx, box.y + h * 0.63, ctx.monthName(y, m), big * 1.18, { align: 'center', max: room });
-      L.caps(page, ctx, cx, box.y + h * 0.93, design.title ? design.title + '  ·  ' + ctx.number(y) : ctx.number(y), { size: big * 0.3, track: 0.32, max: room });
-      return h * 1.04;
+      const line = Math.max(h * 0.93, h * 0.67 + big * (1.18 * L.drop(ctx) + 0.21));   // under the loop of a written J or y
+      const own = design.title.toLocaleUpperCase(ctx.lang), year = (own && '  ·  ') + ctx.number(y), st = { font, size: Math.max(big * 0.3, 1.5) };
+      const wide = page.width(own + year, st) + st.size * 0.32 * Array.from(own + year).length;
+      st.size *= Math.max(0.6, Math.min(1, (room * 0.99) / wide));   // smaller, then cut; the year stays
+      L.caps(page, ctx, cx, box.y + line, page.fit(own, st, room - page.width(year, st)) + year, { size: st.size, track: 0.32, max: room });
+      return line + h * 0.11;
     }
     const shy = ctx.corners ? ctx.corners.list : 0, room = box.w - (small ? mw * 2 + unit * 6 : 0) - shy;   // a sprig stands in the upper right corner
     const x = ctx.rtl ? box.x + box.w - shy : box.x, align = ctx.rtl ? 'right' : 'left';
-    if (design.title) page.text(x, box.y + h * 0.26, design.title, { font, size: big * 0.42, fill: colors.muted, align, max: room });
-    L.heading(page, ctx, x, box.y + h * (design.title ? 0.82 : 0.66), ctx.monthName(y, m) + ' ' + ctx.number(y), big, { align, max: room });
-    return h;
+    if (design.title) page.text(x, box.y + h * 0.22, design.title, { font, size: big * 0.42, fill: colors.muted, align, max: room });
+    const base = h * (design.title ? 0.84 : 0.66);
+    L.heading(page, ctx, x, box.y + base, ctx.monthName(y, m) + ' ' + ctx.number(y), big, { align, max: room });
+    return Math.max(h, base + big * L.drop(ctx));
   }
 
   function cell(page, ctx, r, d, show, foot) {
     const { colors, font, unit } = ctx;
     const info = ctx.day(d.key), pad = Math.min(r.w, r.h) * 0.06;
     if (!d.in && !ctx.design.adjacent) return;
-    const numberSize = Math.min(r.h * 0.5, r.w * 0.45, (Math.min(r.h * 0.2 * ctx.text, r.w * 0.22 * ctx.text, unit * 5) * ctx.design.numberSize) / 100);
+    const usual = (Math.min(r.h * 0.2 * ctx.text, r.w * 0.22 * ctx.text, unit * 5) * ctx.design.numberSize) / 100;
+    const numberSize = Math.min(r.h * 0.5, r.w * 0.45, Math.max(L.LEAST, usual));
     const left = ctx.rtl ? r.x + r.w - pad : r.x + pad, right = ctx.rtl ? r.x + pad : r.x + r.w - pad;
     const align = ctx.rtl ? 'right' : 'left', other = ctx.rtl ? 'left' : 'right';
-    if (!d.in) { page.text(left, r.y + pad + numberSize * 0.82, ctx.number(d.d), { font, size: numberSize * 0.75, fill: colors.line, align }); return; }
+    if (!d.in) { page.text(left, r.y + pad + numberSize * 0.82, ctx.number(d.d), { font, size: Math.max(numberSize * 0.75, Math.min(numberSize, 1.5)), fill: colors.faint, align }); return; }
     page.text(left, r.y + pad + numberSize * 0.82, ctx.number(d.d), { font, size: numberSize, bold: L.isRed(ctx, d.key), fill: L.numberColor(ctx, d.key), align });
     const small = Math.max(1.3, Math.min(numberSize * 0.45, unit * 2));
     const second = ctx.env.second ? ctx.env.second(d.key) : '';
@@ -146,9 +152,11 @@
 
     // weekday names: all in full, or all short, never a mix
     const centred = design.header === 'centered';
-    const nameStyle = { font, size: Math.min(unit * (centred ? 1.75 : 2.2), cw * 0.14), bold: true };
-    const widest = (kind) => Math.max(...[0, 1, 2, 3, 4, 5, 6].map((d) => { const n = ctx.weekdayName(d, kind); return page.width(centred ? n.toLocaleUpperCase(ctx.lang) : n, nameStyle) * (centred ? 1.2 : 1); }));
-    const kind = widest('long') <= cw * 0.92 ? 'long' : 'short';
+    const nameStyle = { font, size: Math.max(Math.min(L.LEAST, cw * 0.28), Math.min(unit * (centred ? 1.75 : 2.2), cw * 0.14)), bold: true };
+    const widest = (kind) => Math.max(...[0, 1, 2, 3, 4, 5, 6].map((d) => { const n = ctx.weekdayName(d, kind); return centred ? page.width(n.toLocaleUpperCase(ctx.lang), nameStyle) + nameStyle.size * 0.18 * n.length : page.width(n, nameStyle); }));
+    // in full where they fit, a little smaller if need be; much smaller when asked for in full
+    const fit = (kind) => (cw * 0.92) / widest(kind), kind = fit('long') > (design.dayNames === 'long' ? 0.6 : 0.85) ? 'long' : 'short';
+    nameStyle.size *= Math.min(1, fit(kind));
     for (let c = 0; c < 7; c++) {
       const dow = (ctx.weekStart + c) % 7, x = L.column(ctx, grid, c, 7);
       if (ctx.weekend.includes(dow)) page.rect(x, grid.y, cw, grid.h, { fill: colors.tint });

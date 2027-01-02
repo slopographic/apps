@@ -145,3 +145,87 @@ test('dates as large as they go stay clear of moons, dots, week numbers and the 
   const plan = texts(pages({ layout: 'planner', numberSize: 130, weekNums: 'iso' }, 'de-DE', monday)[0]), name = plan.find((o) => o.s.startsWith('Pfingst')), week = plan.find((o) => o.s === '20' && !o.bold);
   assert.ok(name.x + name.size * 0.5 * name.s.length <= week.x - week.size, 'the name ends before the week number');
 });
+
+test('full day names are printed when asked for, in the long German and Portuguese words too', () => {
+  const heads = (lang, more) => { const [p] = pages({ mini: false, adjacent: false, ...more }, lang); return words(p).join('').toLocaleUpperCase(lang); };
+  for (const header of ['centered', 'classic']) {
+    for (const s of ['MONTAG', 'DONNERSTAG', 'SAMSTAG']) assert.ok(heads('de-DE', { dayNames: 'long', header }).includes(s), s);
+    for (const s of ['SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'SÁBADO']) assert.ok(heads('pt-BR', { dayNames: 'long', header }).includes(s), s);
+  }
+  assert.ok(!heads('pt-BR', { dayNames: 'short' }).includes('FEIRA'));
+  assert.ok(heads('pt-BR', { dayNames: 'long', paper: 'A3' }).includes('QUARTA-FEIRA'));
+});
+
+test('a Greek month is headed by its name, and Icelandic is printed by a browser that does not know it', () => {
+  const greek = pages({ count: 3 }, 'el-GR');
+  assert.deepEqual(greek.map((p) => p.label), ['Ιανουάριος 2027', 'Φεβρουάριος 2027', 'Μάρτιος 2027']);
+  assert.ok(words(pages({ layout: 'year' }, 'el-GR')[0]).includes('Αύγουστος'));
+  // the whole calendar drawn afresh where Intl answers Icelandic in English, as Chromium does
+  const real = Intl.DateTimeFormat, kept = Object.keys(require.cache).filter((f) => f.includes('/calendar-maker/js/layouts/'));
+  const old = kept.map((f) => [f, require.cache[f]]);
+  for (const f of kept) delete require.cache[f];
+  const globals = ['CalLayout', 'CalNames', 'CalMonth', 'CalList', 'CalYear', 'CalPlanner', 'CalWeek', 'CalBirthday', 'CalBuild'].map((g) => [g, globalThis[g]]);
+  for (const [g] of globals) delete globalThis[g];
+  Intl.DateTimeFormat = class extends real { constructor(lang, o) { super(String(lang).startsWith('is') ? 'en-GB' : lang, o); } };
+  try {
+    const Fresh = require('../../calendar-maker/js/layouts/build.js');
+    const draw = (more) => Fresh.pages(design(more), { lang: 'is-IS', days: new Map() }).flatMap(words).join('|');
+    assert.match(draw({ layout: 'list', start: 3, count: 1 }), /Mars 2027.*Mánudagur/);
+    assert.match(draw({ layout: 'week', count: 1 }), /Mánudagur 4\. jan\./);
+    assert.match(draw({ layout: 'linear' }), /M\|Þ\|M\|F\|F\|L\|S/);
+    assert.doesNotMatch(draw({ layout: 'month' }), /March|Monday/i);
+  } finally {
+    Intl.DateTimeFormat = real;
+    for (const f of Object.keys(require.cache).filter((x) => x.includes('/calendar-maker/js/layouts/'))) delete require.cache[f];
+    for (const [f, m] of old) require.cache[f] = m;
+    for (const [g, v] of globals) globalThis[g] = v;
+  }
+});
+
+test('names of uncertain days are in italics in every layout, and only those', () => {
+  const day = (text, approx) => ({ off: true, moon: null, list: [{ text, kind: approx ? 'faith' : 'public', color: '', approx }] });
+  const days = new Map([['2027-01-03', day('Eid', true)], ['2027-01-04', day('Sure', false)], ['2027-01-05', { off: true, moon: null, list: [...day('Both', false).list, ...day('Mawlid', true).list] }]]);
+  for (const layout of ['month', 'list', 'year', 'planner', 'linear', 'week']) for (const paper of layout === 'month' ? ['A4', 'A6', 'card'] : ['A4']) {
+    const all = pages({ layout, paper, count: layout === 'week' ? 1 : 12 }, 'en-GB', days).flatMap(texts), at = (s) => all.filter((o) => new RegExp('(^|\\s)' + s + ',?$').test(o.s));
+    for (const s of ['Eid', 'Mawlid']) assert.ok(at(s).length && at(s).every((o) => o.italic), `${layout} ${paper} ${s}`);
+    for (const s of ['Sure', 'Both']) assert.ok(at(s).length && at(s).every((o) => !o.italic), `${layout} ${paper} ${s}`);
+  }
+});
+
+test('small words and the days of the months beside are dark enough to print in every colour theme', () => {
+  const light = (hex) => { const f = (i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(1) + 0.7152 * f(3) + 0.0722 * f(5); };
+  const contrast = (a, b) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  for (const theme of Design.THEMES) {
+    const [month] = pages({ theme, mini: false, weekNums: 'iso' }), paper = month.page.ops[0].fill, all = texts(month);
+    const beside = all.find((o) => o.s === '28' && !o.bold && o.y < 60), number = all.find((o) => o.s === '53');
+    assert.ok(contrast(beside.fill, paper) >= 2.5, `${theme} ${contrast(beside.fill, paper)}`);
+    assert.ok(contrast(beside.fill, paper) < contrast(all.find((o) => o.s === '5').fill, paper) / 2, theme + ': still recedes');
+    assert.ok(contrast(number.fill, paper) >= 4.5, theme);
+    const week = texts(pages({ theme, layout: 'week', weekNums: 'iso', count: 1 })[0]).find((o) => o.s === '#53');
+    assert.ok(contrast(week.fill, paper) >= 2.5, theme);
+  }
+});
+
+test('the line under a written title is clear of its loops, and a long title never pushes the year out', () => {
+  const deep = { script: 0.38, hand: 0.28 };   // how far J and y reach below the line, measured in the fonts
+  for (const titleFont of ['script', 'hand']) {
+    const week = texts(pages({ layout: 'week', titleFont, count: 1 })[1]), name = week.find((o) => o.s.startsWith('January')), line = week.find((o) => o.s.includes(' – '));
+    assert.ok(line.y - line.size * 0.72 > name.y + name.size * deep[titleFont], 'week ' + titleFont);
+    for (const [paper, orient] of [['A4', 'portrait'], ['A4', 'landscape'], ['A6', 'portrait']]) {
+      const month = texts(pages({ titleFont, paper, orient, title: 'Ö', mini: false })[0]), big = month.find((o) => o.s === 'January'), small = month.find((o) => o.s === 'Ö');
+      assert.ok(small.y - small.size * 0.72 > big.y + big.size * deep[titleFont], `month ${titleFont} ${paper}`);
+      const days = month.find((o) => o.bold && o.y > small.y + 1);
+      assert.ok(days.y - days.size * 0.72 > small.y, 'the weekdays come under it');
+    }
+  }
+  const long = words(pages({ title: 'The Smiths and the Joneses of Little Puddleton on the Marsh and their neighbours', paper: 'A6' })[0]).join('');
+  assert.match(long, /THE ?SMITHS.*·\s*2027/);
+});
+
+test('a paper size of one\'s own keeps the width and height typed, unless it is asked to lie or stand', () => {
+  for (const layout of Design.LAYOUTS) for (const art of ['', 'sea']) for (const [w, h] of [[300, 200], [200, 300], [210, 100], [150, 150]]) {
+    const [p] = pages({ layout, art, paper: 'custom', custom: { w, h }, count: 1 });
+    assert.deepEqual([p.page.w, p.page.h], [w, h], layout);
+  }
+  assert.equal(pages({ paper: 'custom', custom: { w: 200, h: 300 }, orient: 'landscape' })[0].page.w, 300);
+});

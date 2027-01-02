@@ -45,14 +45,14 @@
     const { area, unit, colors, font, design } = ctx, numbered = design.weekNums !== 'off';
     const page = L.newPage(ctx);
     const last = D.add(first, 6), mid = D.add(first, 3), { y, m } = D.parts(mid);
-    const headH = unit * 9;
+    const under = Math.max(7.8, 6.7 + 4.6 * L.drop(ctx)), headH = unit * (under + 1.2);   // the dates stand below the loop of a written J
     const x = ctx.rtl ? area.x + area.w - (ctx.corners ? ctx.corners.list : 0) : area.x, align = ctx.rtl ? 'right' : 'left';
     L.dress(page, ctx, m);
     const name = L.heading(page, ctx, x, area.y + unit * 5, ctx.monthName(y, m) + ' ' + ctx.number(y), unit * 4.6, { align, max: area.w * 0.75 });
-    page.text(x, area.y + unit * 7.8, ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last) + (design.title ? '  ·  ' + design.title : ''), { font, size: unit * 2, fill: colors.muted, align, max: area.w * 0.75 });
+    page.text(x, area.y + unit * under, ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last) + (design.title ? '  ·  ' + design.title : ''), { font, size: unit * 2, fill: colors.muted, align, max: area.w * 0.75 });
     const number = '#' + ctx.number(ctx.weekNumber(first));
     // in the far corner, or beside the month where a sprig stands in that corner
-    const big = { font, size: unit * 5, fill: colors.line, bold: true };
+    const big = { font, size: unit * 5, fill: colors.faint, bold: true };
     if (numbered && ctx.corners) page.text(x + (ctx.rtl ? -1 : 1) * (page.width(name.s, name) + unit * 4), area.y + unit * 5, number, Object.assign(big, { size: unit * 4, align }));
     else if (numbered) page.text(ctx.rtl ? area.x : area.x + area.w, area.y + unit * 6, number, Object.assign(big, { align: ctx.rtl ? 'left' : 'right' }));
     const wide = ctx.paper.w > ctx.paper.h;

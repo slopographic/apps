@@ -62,6 +62,7 @@
       // a long word shrinks before it is cut
       for (const word of mark.text.split(/\s+/)) st.size = Math.min(st.size, L.fitted(page, word, st, max, L.LEAST));
       let lines = page.wrap(mark.text, st, max, free);
+      if (!lines.length) lines = ['…'];
       while (lines[lines.length - 1].endsWith('…') && !mark.text.endsWith('…') && st.size > L.LEAST) { st.size = Math.max(L.LEAST, st.size * 0.94); lines = page.wrap(mark.text, st, max, free); }
       const count = left && i === shown - 1 ? plus(ctx, left) : '';
       const small = Object.assign({}, style, { size: st.size, align: side, fill: ctx.colors.muted }), last = lines.length - 1;

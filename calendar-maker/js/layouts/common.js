@@ -5,6 +5,7 @@
 //   newPage(ctx) -> page          title(ctx, months) -> string       moon(page, ctx, x, y, r, phase)
 //   fitted(page, text, style, max, least) -> the size at which a text fits        LEAST: 5 pt, the smallest that is read
 //   heading(page, ctx, x, y, text, size, style)      the big name, in the title font
+//   drop(ctx) -> how far its letters hang below the line, as a share of size
 //   headline(page, ctx, x, y, months, size, max)     the title and the year of a page of several months, centred on x
 //   caps(page, ctx, x, y, text, style)               small spaced capitals, centred on x
 //   dress(page, ctx, month)                          the artwork in the page's corners, when that is chosen
@@ -18,18 +19,19 @@
   root.CalLayout = api;
 })(typeof window !== 'undefined' ? window : globalThis, function (D, Page, Paper, Design, Art) {
   'use strict';
-  const theme = (paper, ink, muted, line, accent, off, tint, faith, own, extra) => ({ paper, ink, muted, line, accent, off, tint, faith, own, extra });
+  // muted: small words, dark enough to print (4.5:1). faint: what may recede but is still read, the days of the months beside (2.6:1). line: rules only
+  const theme = (paper, ink, muted, line, accent, off, tint, faith, own, extra, faint) => ({ paper, ink, muted, line, accent, off, tint, faith, own, extra, faint });
   const THEMES = {
-    blush: theme('#fffdfc', '#3a2b31', '#a8939a', '#f0dfe2', '#a8455f', '#c0364f', '#fcf0f1', '#7a4fa8', '#2b6a92', '#6b7a55'),
-    sage: theme('#fdfdfa', '#263228', '#8c9a8a', '#dde5d8', '#4f6b52', '#a8503c', '#f1f4ec', '#66548f', '#2c6478', '#6f7040'),
-    lavender: theme('#fdfcff', '#2e2a41', '#938ea8', '#e3def0', '#65539b', '#b03560', '#f3f0fb', '#2f6f8a', '#1f6a5a', '#7d6a3a'),
-    clean: theme('#ffffff', '#17181a', '#8a8f98', '#d5d8de', '#17181a', '#c8102e', '#f4f5f7', '#6d3fbf', '#0b63c5', '#4d6b57'),
-    nordic: theme('#ffffff', '#1d2a36', '#8093a5', '#cfdae4', '#1f5f8b', '#b23a48', '#eef3f7', '#5b4b9a', '#0f7c8c', '#56725f'),
-    warm: theme('#fbf6ee', '#33261c', '#9a8673', '#e3d5c2', '#b4532a', '#b3261e', '#f3eadc', '#7a4a86', '#2f6b73', '#6f7440'),
-    forest: theme('#ffffff', '#16261c', '#7d8f83', '#cddbd1', '#1f6b45', '#b5422b', '#edf4ef', '#60479a', '#20628f', '#77652b'),
-    rose: theme('#fffafb', '#33202a', '#a18592', '#efd9e1', '#b03a67', '#c01f3f', '#fbeef3', '#6f48a8', '#2b6c96', '#6c7350'),
-    night: theme('#15171c', '#e9ebef', '#8b92a0', '#333844', '#8fc1ff', '#ff7b86', '#1e2129', '#c3a6ff', '#7fd4ff', '#a9d29b'),
-    mono: theme('#ffffff', '#000000', '#6f6f6f', '#c4c4c4', '#000000', '#000000', '#efefef', '#333333', '#000000', '#333333'),
+    blush: theme('#fffdfc', '#3a2b31', '#886d76', '#f0dfe2', '#a8455f', '#c0364f', '#fcf0f1', '#7a4fa8', '#2b6a92', '#6b7a55', '#ae9aa1'),
+    sage: theme('#fdfdfa', '#263228', '#697867', '#dde5d8', '#4f6b52', '#a8503c', '#f1f4ec', '#66548f', '#2c6478', '#6f7040', '#96a294'),
+    lavender: theme('#fdfcff', '#2e2a41', '#766f90', '#e3def0', '#65539b', '#b03560', '#f3f0fb', '#2f6f8a', '#1f6a5a', '#7d6a3a', '#a09cb3'),
+    clean: theme('#ffffff', '#17181a', '#70757f', '#d5d8de', '#17181a', '#c8102e', '#f4f5f7', '#6d3fbf', '#0b63c5', '#4d6b57', '#9da1a8'),
+    nordic: theme('#ffffff', '#1d2a36', '#63778b', '#cfdae4', '#1f5f8b', '#b23a48', '#eef3f7', '#5b4b9a', '#0f7c8c', '#56725f', '#92a2b2'),
+    warm: theme('#fbf6ee', '#33261c', '#7f6d5c', '#e3d5c2', '#b4532a', '#b3261e', '#f3eadc', '#7a4a86', '#2f6b73', '#6f7440', '#a99887'),
+    forest: theme('#ffffff', '#16261c', '#68796e', '#cddbd1', '#1f6b45', '#b5422b', '#edf4ef', '#60479a', '#20628f', '#77652b', '#96a49a'),
+    rose: theme('#fffafb', '#33202a', '#8a6a79', '#efd9e1', '#b03a67', '#c01f3f', '#fbeef3', '#6f48a8', '#2b6c96', '#6c7350', '#af97a2'),
+    night: theme('#15171c', '#e9ebef', '#8b92a0', '#333844', '#8fc1ff', '#ff7b86', '#1e2129', '#c3a6ff', '#7fd4ff', '#a9d29b', '#6a7180'),
+    mono: theme('#ffffff', '#000000', '#6f6f6f', '#c4c4c4', '#000000', '#000000', '#efefef', '#333333', '#000000', '#333333', '#a0a0a0'),
   };
   const RTL = /^(ar|he|fa|ur|yi|dv|ps)\b/;
   // How far a page's corner sprigs reach, as shares of its short side: what stays free at both sides, at the foot, and under
@@ -46,6 +48,18 @@
     if (!fmts.has(id)) fmts.set(id, new Intl.DateTimeFormat(lang, Object.assign({ timeZone: 'UTC', calendar: 'gregory' }, opts)));
     return fmts.get(id);
   }
+  // Chromium knows no Icelandic: its months and weekdays would come out in English
+  const ICELANDIC = { month: { long: 'janúar febrúar mars apríl maí júní júlí ágúst september október nóvember desember', short: 'jan. feb. mar. apr. maí jún. júl. ágú. sep. okt. nóv. des.', narrow: 'J F M A M J J Á S O N D' },
+    weekday: { long: 'sunnudagur mánudagur þriðjudagur miðvikudagur fimmtudagur föstudagur laugardagur', short: 'sun. mán. þri. mið. fim. fös. lau.', narrow: 'S M Þ M F F L' } };
+  const icelandic = (lang) => /^is\b/.test(lang);
+  /** A month or weekday as it stands alone. part: 'month' | 'weekday'; form: 'long' | 'short' | 'narrow' */
+  function wordFor(lang, part, form, date) {
+    if (icelandic(lang)) return ICELANDIC[part][form].split(' ')[part === 'month' ? date.getUTCMonth() : date.getUTCDay()];
+    // alone, a Greek month is written as beside a day ("of March"); with its year it is the name itself
+    if (part === 'month' && form === 'long' && /^el\b/.test(lang)) return format(lang, { month: 'long', year: 'numeric' }).formatToParts(date).find((p) => p.type === 'month').value;
+    return format(lang, { [part]: form }).format(date);
+  }
+  const dayMonth = (lang, k) => (icelandic(lang) ? D.parts(k).d + '. ' + wordFor(lang, 'month', 'short', at(k)) : format(lang, { day: 'numeric', month: 'short' }).format(at(k)));
   const at = (k) => new Date(k + 'T12:00:00Z');
   const cap = (s, lang) => (s ? s.charAt(0).toLocaleUpperCase(lang) + s.slice(1) : s);
 
@@ -73,12 +87,12 @@
     /** A month or weekday name, or the person's own word for its full name, cut down where a short one is asked for. */
     function named(date, part, style) {
       if (part === 'weekday' && style !== 'narrow') style = { short: 'short', letter: 'narrow' }[design.dayNames] || style;
-      const word = (form) => own.get(format(lang, { [part]: form }).format(date).toLocaleLowerCase());
+      const word = (form) => own.get(wordFor(lang, part, form, date).toLocaleLowerCase());
       // an own word for the short form ("tors = To") counts where the short one is printed
       const brief = own.size && style === 'short' && word('short');
       if (brief) return brief;
       const mine = own.size && word('long');
-      if (!mine) return cap(format(lang, { [part]: style }).format(date), lang);
+      if (!mine) return cap(wordFor(lang, part, style, date), lang);
       return style === 'long' ? mine : Array.from(mine).slice(0, style === 'narrow' ? 1 : 3).join('');
     }
     return {
@@ -90,7 +104,7 @@
       monthName: (y, m, style = 'long') => named(at(D.key(y, m, 15)), 'month', style),
       weekdayName: (dow, style = 'short') => named(at(D.key(2023, 1, 1 + dow)), 'weekday', style),   // 1 January 2023 was a Sunday
       number: (n) => new Intl.NumberFormat(lang, { useGrouping: false }).format(n),
-      dayMonth: (k) => format(lang, { day: 'numeric', month: 'short' }).format(at(k)),
+      dayMonth: (k) => dayMonth(lang, k),
       // of the week that starts on k, whatever day that is: US weeks go by their middle day, ISO weeks by their Thursday
       weekNumber: (k) => (design.weekNums === 'us' ? D.usWeek(D.add(k, 3)) : D.isoWeek(D.add(k, (4 - D.weekday(k) + 7) % 7)).week),
     };
@@ -114,6 +128,8 @@
     const script = ctx.design.titleFont === 'script' || ctx.design.titleFont === 'hand';
     return Object.assign({ font: ctx.titleFont, size: size * (script ? 1.2 : 1), bold: !ctx.design.titleFont, fill: ctx.colors.accent }, style);
   }
+  /** How far a heading's J or y hangs below its line, as a share of the size asked for: the written fonts loop deep. */
+  const drop = (ctx) => ({ script: 0.46, hand: 0.34 }[ctx.design.titleFont] || 0.23);
   const heading = (page, ctx, x, y, text, size, style) => page.text(x, y, text, titleStyle(ctx, size, style));
   // scripts whose letters may be set apart; joined and combining scripts are left as they are
   const SPACEABLE = /^[\u0020-\u024f\u0370-\u052f\u1e00-\u1fff\u2000-\u206f\u20a0-\u20bf]*$/;
@@ -238,5 +254,5 @@
     }));
   }
 
-  return { THEMES, LEAST, context, newPage, title, fitted, heading, headline, caps, dress, strip, moon, color, numberColor, isRed, column, mini, listed, when, footed, cleared, pale };
+  return { THEMES, LEAST, context, newPage, title, fitted, heading, drop, headline, caps, dress, strip, moon, color, numberColor, isRed, column, mini, listed, when, footed, cleared, pale };
 });

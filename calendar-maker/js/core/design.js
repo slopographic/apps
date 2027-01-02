@@ -96,6 +96,7 @@
 
   function orientation(design) {
     if (design.orient !== 'auto') return design.orient;
+    if (design.paper === 'custom') return design.custom.w > design.custom.h ? 'landscape' : 'portrait';   // as typed
     if (['sq210', 'sq12', 'card', 'bookmark', 'slim', 'family'].includes(design.paper) || design.layout === 'list' || design.layout === 'birthday') return 'portrait';
     if (design.layout === 'planner' && design.perPage && design.perPage <= 3) return 'portrait';
     if (design.layout === 'month') return design.photo === 'left' ? 'landscape' : design.photo === 'top' || design.art ? 'portrait' : 'landscape';
