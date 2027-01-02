@@ -3,10 +3,10 @@
 // hold words). Pure; also module.exports. window.CalMonth:  pages(ctx) -> [{ page, label, month }]
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
-  const api = factory(need('SlopDates', '../../../shared/calendar/grid.js'), need('CalLayout', './common.js'), need('SlopArt', '../../../shared/pagedraw/art/art.js'));
+  const api = factory(need('SlopDates', '../../../shared/calendar/grid.js'), need('CalLayout', './common.js'), need('SlopArt', '../../../shared/pagedraw/art/art.js'), need('CalNames', './names.js'));
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.CalMonth = api;
-})(typeof window !== 'undefined' ? window : globalThis, function (D, L, Art) {
+})(typeof window !== 'undefined' ? window : globalThis, function (D, L, Art, Names) {
   'use strict';
 
   /** Where the picture goes (a photo, or the artwork when there is none for the month) and what is left for the days. */
@@ -75,22 +75,15 @@
       L.moon(page, ctx, ctx.rtl ? r.x + pad + radius : r.x + r.w - pad - radius, r.y + pad + (second ? small * 1.5 : 0) + radius, radius, info.moon);
     }
     const list = show && info ? info.list.filter((e) => !e.run) : [];   // one over several days is a band: drawBands
-    if (!list.length) return;
+    if (!list.length) return 0;
     const size = nameSize(ctx, r.w), lineH = size * 1.14;
     const room = Math.floor((r.h - numberSize - pad * 2.4 - foot) / lineH);
-    if (room < 1) return;
-    const lines = [];
-    list.forEach((mark, i) => {
-      const rest = list.length - i - 1;
-      const free = room - lines.length - Math.min(rest, room - lines.length - 1);
-      if (free < 1) return;
-      const style = { font, size, bold: mark.kind === 'own' || !!info.off, italic: !!mark.approx };
-      for (const text of page.wrap(mark.text, style, r.w - pad * 2, Math.min(free, 3))) lines.push({ text, mark, style });
-    });
     // directly under the number, so a name is never read as belonging to the day below
-    lines.slice(0, room).forEach((line, i) => {
-      page.text(left, r.y + pad + numberSize + pad * 0.6 + size + i * lineH, line.text, Object.assign({ fill: L.color(ctx, line.mark), align }, line.style));
-    });
+    const style = { font, size, bold: !!info.off, own: true };
+    if (room > 0) return Names.block(page, ctx, left, r.y + pad + numberSize + pad * 0.6 + size, list, style, r.w - pad * 2, room, lineH).left;
+    const beside = (ctx.rtl ? -1 : 1) * (page.width(ctx.number(d.d), { font, size: numberSize, bold: true }) + pad);
+    page.text(left + beside, r.y + pad + numberSize * 0.82, '+' + ctx.number(list.length), { font, size: L.LEAST, fill: L.color(ctx, list[0]), align });
+    return list.length;
   }
 
   /** Own dates over several days as bands along the foot of a week's cells: [{ mark, c0, c1, lane }], and the lanes each day needs. */
@@ -124,16 +117,6 @@
   const dayOf = (ctx, k) => ctx.number(D.parts(k).d);
   const which = (ctx, row) => (row.days ? row.days.map((k) => dayOf(ctx, k)).join(', ') : row.end ? dayOf(ctx, row.k) + '–' + dayOf(ctx, row.end) : dayOf(ctx, row.k));
 
-  function legend(page, ctx, box, rows) {
-    const { unit, font } = ctx;
-    const size = Math.max(1.5, unit * 1.9), lineH = size * 1.3, cols = box.w > 150 ? 3 : box.w > 80 ? 2 : 1;
-    const perCol = Math.max(1, Math.floor(box.h / lineH));
-    rows.slice(0, perCol * cols).forEach((row, i) => {
-      const c = Math.floor(i / perCol), x0 = L.column(ctx, box, c, cols), w = box.w / cols;
-      const x = ctx.rtl ? x0 + w : x0, y = box.y + (i % perCol) * lineH + size;
-      page.text(x, y, which(ctx, row) + '  ' + row.mark.text, { font, size, fill: L.color(ctx, row.mark), align: ctx.rtl ? 'right' : 'left', max: w - unit });
-    });
-  }
 
   function one(ctx, { y, m }, index) {
     const { design, colors, font, unit } = ctx;
@@ -150,7 +133,10 @@
     const roomy = gridW / 7 >= 17 && (box.h - headH) / weeks.length >= 14;
     const rows = !roomy && design.legend ? L.listed(ctx, [{ y, m }], true) : [];
     const notesH = design.notes ? box.h * 0.16 : 0;
-    const legendH = rows.length ? Math.min(box.h * 0.24, Math.ceil(rows.length / (box.w > 150 ? 3 : box.w > 80 ? 2 : 1)) * unit * 2.5 + unit) : 0;
+    // the names may take what the days can spare: six weeks of lines just high enough for their numbers
+    const spare = box.h - headH - weekdays - notesH - 6 * Math.max(4, gridW / 7 * 0.55);
+    const legend = Names.plan(page, ctx, rows, box.w, Math.max(box.h * 0.2, Math.min(spare, box.h * 0.45)) - unit, Math.max(L.LEAST, unit * 1.9), which);
+    const legendH = legend ? legend.h + unit : 0;
     const grid = { x: ctx.rtl ? box.x : box.x + nums, y: box.y + headH + weekdays, w: gridW, h: box.h - headH - weekdays - notesH - legendH };
     const cw = grid.w / 7, rh = grid.h / weeks.length, sw = Math.max(0.12, unit * 0.1);
 
@@ -169,18 +155,19 @@
     }
     for (let r = 0; r <= weeks.length; r++) page.line(grid.x, grid.y + r * rh, grid.x + grid.w, grid.y + r * rh, { stroke: colors.line, sw });
     if (design.header !== 'centered') for (let c = 0; c <= 7; c++) page.line(grid.x + c * cw, grid.y, grid.x + c * cw, grid.y + grid.h, { stroke: colors.line, sw });
+    let left = legend ? legend.left : 0;
     weeks.forEach((week, r) => {
       if (nums) page.text(ctx.rtl ? grid.x + grid.w + nums / 2 : box.x + nums / 2, grid.y + r * rh + unit * 2.8, ctx.number(ctx.weekNumber(week[0].key)), { font, size: unit * 1.9, fill: colors.muted, align: 'center' });
       const { list, lanes } = roomy ? bands(ctx, week) : { list: [], lanes: [] }, bandH = Math.min(nameSize(ctx, cw) * 1.4, (rh * 0.55) / Math.max(1, ...lanes) / 1.12);
       drawBands(page, ctx, grid, grid.y + r * rh, cw, rh, week, list, bandH);
-      week.forEach((d, c) => cell(page, ctx, { x: L.column(ctx, grid, c, 7), y: grid.y + r * rh, w: cw, h: rh }, d, roomy, (lanes[c] || 0) * bandH * 1.12));
+      week.forEach((d, c) => { left += cell(page, ctx, { x: L.column(ctx, grid, c, 7), y: grid.y + r * rh, w: cw, h: rh }, d, roomy, (lanes[c] || 0) * bandH * 1.12) || 0; });
     });
-    if (rows.length) legend(page, ctx, { x: box.x, y: grid.y + grid.h + unit, w: box.w, h: legendH - unit }, rows);
+    if (legend) Names.list(page, ctx, legend, box.x, grid.y + grid.h + unit);
     if (notesH) {
       const top = box.y + box.h - notesH, gap = Math.max(5, unit * 3.4);
       for (let ly = top + gap; ly <= box.y + box.h + 0.01; ly += gap) page.line(box.x, ly, box.x + box.w, ly, { stroke: colors.line, sw });
     }
-    return { page, label: ctx.monthName(y, m) + ' ' + ctx.number(y), month: index };
+    return { page, label: ctx.monthName(y, m) + ' ' + ctx.number(y), month: index, left };
   }
 
   const pages = (ctx) => ctx.months.map((v, i) => one(ctx, v, i));

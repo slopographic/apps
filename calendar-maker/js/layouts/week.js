@@ -2,10 +2,10 @@
 // with the month. Pure; also module.exports. window.CalWeek:  pages(ctx) -> [{ page, label }]
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
-  const api = factory(need('SlopDates', '../../../shared/calendar/grid.js'), need('CalLayout', './common.js'), need('SlopArt', '../../../shared/pagedraw/art/art.js'));
+  const api = factory(need('SlopDates', '../../../shared/calendar/grid.js'), need('CalLayout', './common.js'), need('SlopArt', '../../../shared/pagedraw/art/art.js'), need('CalNames', './names.js'));
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.CalWeek = api;
-})(typeof window !== 'undefined' ? window : globalThis, function (D, L, Art) {
+})(typeof window !== 'undefined' ? window : globalThis, function (D, L, Art, Names) {
   'use strict';
 
   /** How every box of the diary is headed: one size, small enough for the longest date, and the short weekday where the long
@@ -34,17 +34,11 @@
     const second = ctx.env.second ? ctx.env.second(k) : '';
     if (second) page.text(right, r.y + headH * 0.7, second, { font, size: look.second, fill: colors.muted, align: other });
     if (info && info.moon != null) L.moon(page, ctx, ctx.rtl ? r.x + pad + unit : r.x + r.w - pad - unit, r.y + headH + unit * 1.6, unit, info.moon);
-    let y = r.y + headH + unit * 2.4;
-    const size = unit * 1.9;
-    for (const mark of info ? info.list : []) {
-      for (const line of page.wrap(mark.text, { font, size }, r.w - pad * 2 - unit * 3, 2)) {
-        if (y > r.y + r.h - unit) return;
-        page.text(left, y, line, { font, size, fill: L.color(ctx, mark), italic: !!mark.approx, align });
-        y += size * 1.25;
-      }
-    }
-    const gap = Math.max(6, unit * 3.6);
+    const size = Math.max(L.LEAST, unit * 1.9), lineH = size * 1.25, top = r.y + headH + unit * 2.4;
+    const names = Names.block(page, ctx, left, top, info ? info.list : [], { font, size }, r.w - pad * 2 - (info && info.moon != null ? unit * 3 : 0), Math.floor((r.y + r.h - unit * 0.6 - top) / lineH) + 1, lineH);
+    const gap = Math.max(6, unit * 3.6), y = top + names.lines * lineH;
     for (let ly = Math.max(y + gap * 0.4, r.y + headH + gap); ly < r.y + r.h - unit; ly += gap) page.line(r.x + pad, ly, r.x + r.w - pad, ly, { stroke: colors.line, sw: sw * 0.6, dash: design.theme === 'mono' ? undefined : [0.6, 0.8] });
+    return names.left;
   }
 
   function one(ctx, first, index, weeks) {
@@ -62,14 +56,15 @@
     const cols = wide ? 4 : 2, rows = wide ? 2 : 4, gap = unit * 1.2;
     const gridY = area.y + headH, w = (area.w - gap * (cols - 1)) / cols, h = (area.y + area.h - gridY - gap * (rows - 1)) / rows;
     const look = weeks.look || (weeks.look = headings(ctx, weeks.from, weeks.n, w));
+    let left = 0;
     for (let i = 0; i < 8; i++) {
       const c = wide ? i % cols : Math.floor(i / rows), r = wide ? Math.floor(i / cols) : i % rows;
       const rect = { x: ctx.rtl ? area.x + area.w - (c + 1) * w - c * gap : area.x + c * (w + gap), y: gridY + r * (h + gap), w, h };
-      if (i < 7) box(page, ctx, rect, D.add(first, i), look);
+      if (i < 7) left += box(page, ctx, rect, D.add(first, i), look);
       else if (design.art && design.artPlace === 'banner') Art.draw(page, design.art, rect, { month: m, seed: design.year + design.seed * 101 + index });
       else L.mini(page, ctx, { x: rect.x + rect.w * 0.08, y: rect.y + rect.h * 0.04, w: rect.w * 0.84, h: Math.min(rect.h * 0.92, rect.w * 0.95) }, y, m);
     }
-    return { page, label: numbered ? number + ' · ' + ctx.dayMonth(first) : ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last), month: index };
+    return { page, label: numbered ? number + ' · ' + ctx.dayMonth(first) : ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last), month: index, left };
   }
 
   /** Every week that has a day of the months asked for. */
