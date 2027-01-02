@@ -39,6 +39,21 @@
     const fit = Math.min(1, (h * 0.99) / ink / (small + under));
     return { small: small * fit, under: under * fit, number: Math.min(h * 0.95, dateW * 0.4, Math.min(h * 0.72 * text, dateW * 0.2, unit * 4.6) * dates) };
   }
+  /** The sizes, and whether weekdays are written in full, for every line of the calendar: worked out once, from all its
+   *  days, so that no block, page or month differs from another. */
+  function look(ctx, page, h, dateW) {
+    const id = h.toFixed(2) + ' ' + dateW.toFixed(2), { design, unit, font } = ctx;
+    if (ctx.lines && ctx.lines.id === id) return ctx.lines;
+    const size = lineSizes(ctx, h, dateW), other = { font, size: Math.max(L.LEAST, size.small * 0.62) };
+    const days = ctx.months.flatMap(({ y, m }) => Array.from({ length: D.daysIn(y, m) }, (_, i) => D.key(y, m, i + 1))), moons = days.some((k) => ctx.day(k) && ctx.day(k).moon != null);
+    const room = (moon) => dateW - size.number * 1.45 - unit * (moon ? 4 : 1.6);   // for the weekday and the names, beside the number
+    // the day in another calendar, mostly a number: the few long ones, where its month begins, shrink on their own line
+    const widths = ctx.env.second ? days.map((k) => page.width(ctx.env.second(k), other)).sort((a, b) => a - b) : [], beside = widths.length ? widths[widths.length >> 1] + unit : 0;
+    const long = Math.max(...[0, 1, 2, 3, 4, 5, 6].map((w) => page.width(ctx.weekdayName(w, 'long'), { font, size: size.small, bold: true })));
+    const fit = (room(moons) - beside) / long, full = (design.dayNames === 'long' || dateW > unit * 26) && fit > 0.8;   // whole words, a little smaller where they must
+    const small = size.small * (full ? Math.min(1, fit * 0.999) : 1);
+    return (ctx.lines = { id, small, under: Math.min(size.under, small), number: size.number, other, room, full });
+  }
   const headRow = (ctx) => (ctx.design.columns.some(Boolean) ? Math.max(4.5, ctx.unit * 3.8) : ctx.design.headRow ? Math.max(4, ctx.unit * 3) : 0);   // no names: no row
 
   /** One block of days: its heading line with the column names, and a line a day. rows: lines to make room for. -> names only counted */
@@ -55,16 +70,9 @@
     const colsX = onRight ? box.x : box.x + dateW, dateX = onRight ? box.x + box.w - dateW : box.x;
     const colX = (i) => colsX + widths.slice(ctx.rtl ? i + 1 : 0, ctx.rtl ? columns.length : i).reduce((a, b) => a + b, 0);
     const start = ctx.rtl ? 'right' : 'left', end = ctx.rtl ? 'left' : 'right', dir = ctx.rtl ? -1 : 1;
-    const size = lineSizes(ctx, rh, dateW), { number } = size, [up, down] = reach(ctx);
+    const { small, under, number, other, room, full } = look(ctx, page, rh, dateW), [up, down] = reach(ctx), second = ctx.env.second || (() => '');
     const bottom = box.y + headH + rh * (last - first + 1);
-    const room = (moon) => dateW - number * 1.45 - unit * (moon ? 4 : 1.6);   // for the weekday and the names, beside the number
-    const days = Array.from({ length: last - first + 1 }, (_, i) => D.key(y, m, first + i)), other = { font, size: Math.max(L.LEAST, size.small * 0.62) };
-    const second = ctx.env.second || (() => ''), moons = days.some((k) => ctx.day(k) && ctx.day(k).moon != null);
-    const beside = Math.max(...days.map((k) => page.width(second(k), other)));   // the day in another calendar, at the end of the date column
-    const wide = (form) => Math.max(...[0, 1, 2, 3, 4, 5, 6].map((w) => page.width(ctx.weekdayName(w, form), { font, size: size.small, bold: true })));
-    const fit = (room(moons) - (beside ? beside + unit : 0)) / wide('long'), full = (design.dayNames === 'long' || dateW > unit * 26) && fit > 0.8;   // whole words, a little smaller where they must
-    const small = size.small * (full ? Math.min(1, fit * 0.999) : 1), under = Math.min(size.under, small);
-    other.size *= Math.min(1, Math.max(0.1, room(moons) - unit - (wide(full ? 'long' : 'short') * small) / size.small) / (beside || 1));
+
 
     if (headH) columns.forEach((name, i) => page.text(colX(i) + widths[i] / 2, box.y + headH * 0.68, name, { font, size: Math.min(headH * 0.56, widths[i] * 0.2), bold: true, fill: colors.accent, align: 'center', max: widths[i] * 0.94 }));
     for (let d = first; d <= last; d++) {
@@ -83,7 +91,8 @@
       if (names.length) left += Names.line(page, ctx, tx, base + small * down + gap + under * up, names, { font, size: under, bold: !!off }, room(moon));
       const edge = (v) => (ctx.rtl ? dateX + v : dateX + dateW - v);
       if (moon) L.moon(page, ctx, edge(unit * 1.6), top + rh / 2, Math.min(rh * 0.2, unit * 0.9), info.moon);
-      if (beside) page.text(edge(unit * (moon ? 3.2 : 0.8)), base, second(k), Object.assign({ fill: colors.muted, align: end }, other));
+      const label = second(k), spare = label ? room(moon) - page.width(day, { font, size: small, bold: !!off }) - unit * 0.3 : 0;
+      if (label) page.text(edge(unit * (moon ? 3.2 : 0.8)), base, label, Object.assign({ fill: colors.muted, align: end }, other, { size: L.fitted(page, label, other, spare) }));
       if (design.weekNums !== 'off' && dow === ctx.weekStart) {
         const size = Math.max(Math.min(L.LEAST, rh * 0.4), small * 0.6), week = ctx.number(ctx.weekNumber(k)), tag = (WEEK[ctx.lang.split('-')[0]] || 'W') + ' ' + week;
         const thin = page.width(tag, { font, size }) > widths[0] - unit * 0.8;   // the number alone
@@ -131,11 +140,11 @@
     const share = ((design.photo === 'top' ? 0.22 : tall ? 0.15 : 0.16) * design.picture * (paper.h < 75 ? 0.5 : 1)) / 100;   // a card has no height to spare
     const at = design.photo === 'top' ? { x: -b, y: -b, w: paper.w + 2 * b, h: paper.h * share + b }
       : { x: -b, y: paper.h * (1 - share), w: paper.w + 2 * b, h: paper.h * share + b };
-    const ref = design.photo !== 'none' && ctx.env.photo ? ctx.env.photo(index, at.w, at.h) : null;
+    const photo = (i) => (design.photo !== 'none' && ctx.env.photo ? ctx.env.photo(i, at.w, at.h) : null), ref = photo(index);
     const drawn = !ref && !!design.art && design.artPlace === 'banner';
-    if (ref || drawn) {
+    if (ref || drawn || ctx.months.some((_, i) => photo(i))) {   // a month without a photo keeps its place free: every month has the same lines
       if (ref) page.image(at.x, at.y, at.w, at.h, ref);
-      else Art.draw(page, design.art, at, { month: m, seed: design.year + design.seed * 101 });
+      else if (drawn) Art.draw(page, design.art, at, { month: m, seed: design.year + design.seed * 101 });
       box = design.photo === 'top' ? { x: area.x, y: paper.h * share + margin * 0.5, w: area.w, h: paper.h * (1 - share) - margin * 1.5 }
         : { x: area.x, y: area.y, w: area.w, h: paper.h * (1 - share) - area.y - margin * 0.4 };
     }

@@ -64,3 +64,21 @@ test('larger text is larger for the date, the weekday and the name, and so is a 
     assert.ok(names[0] < names[1] && names[1] < names[2], `${paper} ${monthPages} names ${names}`);
   }
 });
+
+test('one weekday size and form all year, also beside dates of another calendar of uneven length, moons, and photos for some months only', () => {
+  const second = (k) => (/-0[17]$/.test(k) ? '1 Dhu’l-Hijja' : k.slice(8)), moon = new Map(Array.from({ length: 12 }, (_, i) => ['2027-' + String(i + 1).padStart(2, '0') + '-20', { off: false, moon: 1, list: [] }]));
+  for (const env of [{ second }, { second, days: moon }, { photo: (i) => (i % 3 ? null : { url: 'data:,' }) }]) {
+    for (const more of [{}, { halves: true }, { paper: 'A5', orient: 'landscape' }, { paper: 'card', orient: 'landscape' }, { monthPages: 2 }]) for (const numberSize of [100, 130]) {
+      const pages = list({ ...more, numberSize, art: '', photo: env.photo ? 'top' : 'none' }, env), all = pages.flatMap(texts), days = all.filter((o) => DAY.test(o.s)), id = JSON.stringify([more, numberSize]);
+      assert.equal(days.length, 365);
+      assert.equal(new Set(days.map((o) => o.size)).size, 1, id + ' one size');
+      assert.equal(new Set(days.map((o) => o.s)).size, 7, id + ' one form');
+      if (!env.second) continue;
+      for (const p of pages) for (const o of texts(p).filter((t) => t.s === '1 Dhu’l-Hijja')) {
+        const day = texts(p).find((t) => DAY.test(t.s) && Math.abs(t.y - o.y) < 0.01 && t.x < o.x && o.x - t.x < 60);
+        const wide = (t) => [...t.s].reduce((w, c) => w + (/[ilI.,:;'|! ]/.test(c) ? 0.3 : /[MW@]/.test(c) ? 0.85 : 0.55), 0) * t.size;
+        assert.ok(o.x - wide(o) >= day.x + wide(day) - 0.01, id + ' beside each other');
+      }
+    }
+  }
+});
