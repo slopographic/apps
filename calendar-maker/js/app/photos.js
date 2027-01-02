@@ -6,7 +6,7 @@
   const app = g.CalApp;
   const t = (k, v) => g.SlopI18n.t('calendar-maker.pic.' + k, v);
   const monthName = (m) => new Intl.DateTimeFormat(g.SlopI18n.get(), { month: 'long', timeZone: 'UTC', calendar: 'gregory' }).format(Date.UTC(2023, m - 1, 15));
-  const months = () => g.SlopDates.months(app.design.year, app.design.start, app.design.count);
+  const months = () => g.CalDesign.months(app.design);
   const nameOf = (i) => { const m = months()[i]; return m ? monthName(m.m) : String(i + 1); };
   const again = (what) => g.SlopUndo.toast(what, () => app.undo());
 

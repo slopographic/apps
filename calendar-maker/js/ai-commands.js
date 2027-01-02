@@ -80,6 +80,7 @@
     ['small_months', 'mini', yes], ['neighbouring_days', 'adjacent', yes], ['tick_boxes', 'boxes', Object.assign({ description: 'list layout' }, yes)], ['two_halves', 'halves', Object.assign({ description: 'list layout: the month as two halves side by side' }, yes)],
     ['months_per_page', 'perPage', size(0, 12, 'planner and birthday layouts: 1, 2, 3, 4, 6 or 12; 0 automatic')], ['margin_mm', 'margin', size(0, 40, 'page margin')],
     ['bleed_mm', 'bleed', { type: 'enum', values: ['0', '3', '3.175', '5'], description: 'for a print shop' }, Number], ['crop_marks', 'marks', yes], ['wire_binding', 'binding', yes], ['hanging_hole', 'hole', yes],
+    ['cover_page', 'cover', Object.assign({ description: 'month layout: a first page with the title, the year and a picture' }, yes)], ['without_dates', 'undated', Object.assign({ description: 'week layout: one page without dates, to copy' }, yes)],
     ['own_size_mm', 'custom', { type: 'string', maxLength: 12, description: 'width x height, such as 300x200, with paper "custom" (new_calendar)' }, (v) => { const m = /^(\d+)\s*[x×]\s*(\d+)$/i.exec(v.trim()); if (!m) throw new Error('own_size_mm is width x height, such as 300x200'); return { w: Number(m[1]), h: Number(m[2]) }; }],
   ];
 

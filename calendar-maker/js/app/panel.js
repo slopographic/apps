@@ -44,7 +44,7 @@
     const place = field(t('calendar-maker.art.place'), pick('artPlace', [['banner', t('calendar-maker.art.banner')], ['corners', t('calendar-maker.art.corners')]]));
     bound(() => { const s = g.SlopArt.STYLES.find((x) => x.id === app.design.art); place.hidden = !s || !s.corners; });
     const size = field(t('calendar-maker.art.size'), slider(t('calendar-maker.art.size'), () => app.design.picture, (v) => app.set({ picture: v }), 50, 150));
-    bound(() => { const d = app.design; size.hidden = !['month', 'list', 'year', 'birthday'].includes(d.layout) || (d.photo === 'none' && (!d.art || d.artPlace !== 'banner')); });
+    bound(() => { const d = app.design; size.hidden = d.layout === 'week' || (d.photo === 'none' && (!d.art || d.artPlace !== 'banner')); });
     const dates = field(t('calendar-maker.look.date_size'), slider(t('calendar-maker.look.date_size'), () => app.design.numberSize, (v) => app.set({ numberSize: v }), 60, 220));
     return [app.looks.build(), field(t('calendar-maker.art.label'), art), place, size, dates];
   }
@@ -81,7 +81,7 @@
       check('boxes', t('calendar-maker.list.boxes')), check('headRow', t('calendar-maker.list.head_row')), check('halves', t('calendar-maker.list.halves')), field(t('calendar-maker.list.height'), tall), field(t('calendar-maker.list.sub_size'), slider(t('calendar-maker.list.sub_size'), () => app.design.subSize, (v) => app.set({ subSize: v }), 50, 100)),
       field(t('calendar-maker.list.date_side'), side),
       field(t('calendar-maker.list.date_size'), slider(t('calendar-maker.list.date_size'), () => app.design.dateSize, (v) => app.set({ dateSize: v }), 60, 200)), el('p', { class: 'sf-note' }, t('calendar-maker.list.hint')));
-    const per = (values) => select(values.map((v) => [v, v ? String(v) : t('calendar-maker.list.per_auto')]), () => app.design.perPage, (v) => app.set({ perPage: Number(v) }));
+    const per = (values) => select(values.map((v) => [v, v ? String(v) : t('calendar-maker.list.per_auto')]), () => Math.min(values[values.length - 1], app.design.perPage), (v) => app.set({ perPage: Number(v) }));
     const planner = field(t('calendar-maker.list.per_page'), per([0, 1, 2, 3, 4, 6, 12])), birthday = field(t('calendar-maker.list.per_page'), per([0, 1, 2, 3]));
     bound(() => {
       const layout = app.design.layout;
@@ -102,7 +102,8 @@
   }
 
   function calendar() {
-    const { field, text } = app.fields;
+    const { field, text, check, bound } = app.fields;
+    const only = (key, layout) => { const row = check(key, t('calendar-maker.cal.' + key)); bound(() => { row.hidden = app.design.layout !== layout; }); return row; };
     const weeks = [['auto', t('calendar-maker.cal.week_auto')], ...[1, 2, 3, 4, 5, 6, 0].map((d) => [d, dayName(d)])];
     return [
       field(t('calendar-maker.cal.year'), num('year', 1900, 2100)),
@@ -113,6 +114,7 @@
       field(t('calendar-maker.cal.day_names'), pick('dayNames', ['auto', 'long', 'short', 'letter'].map((v) => [v, t('calendar-maker.cal.day_names_' + v)]))),
       field(t('calendar-maker.cal.week_nums'), pick('weekNums', ['off', 'iso', 'us'].map((v) => [v, t('calendar-maker.cal.week_' + v)]))),
       field(t('calendar-maker.cal.title'), text(() => app.design.title, (v) => app.set({ title: v }), t('calendar-maker.cal.title_hint'))),
+      only('cover', 'month'), only('undated', 'week'),
       more(t('calendar-maker.cal.renames'), renames(), app.fields.el('p', { class: 'sf-note' }, t('calendar-maker.cal.renames_hint'))),
     ];
   }

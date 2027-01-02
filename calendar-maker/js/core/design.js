@@ -3,11 +3,13 @@
 // Pure; also module.exports. window.CalDesign:
 //   LAYOUTS, THEMES_IDS, SECONDS      defaults(today?) -> design      normalize(input, today?) -> design
 //   orientation(design) -> 'portrait' | 'landscape' ('auto' resolved)        language(design, uiLang) -> a BCP 47 tag
+//   months(design) -> [{ y, m }] the months the layout draws
 (function (root, factory) {
-  const api = factory(root.CalOwn || (typeof require === 'function' ? require('./own.js') : null));
+  const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
+  const api = factory(need('CalOwn', './own.js'), need('SlopDates', '../../../shared/calendar/grid.js'));
   if (typeof module === 'object' && module.exports) module.exports = api;
   root.CalDesign = api;
-})(typeof window !== 'undefined' ? window : globalThis, function (Own) {
+})(typeof window !== 'undefined' ? window : globalThis, function (Own, Dates) {
   'use strict';
   const LAYOUTS = ['month', 'list', 'year', 'planner', 'linear', 'week', 'birthday'];
   const THEMES = ['blush', 'clean', 'nordic', 'sage', 'lavender', 'warm', 'forest', 'rose', 'night', 'mono'];
@@ -28,7 +30,7 @@
       observances: false, sets: [], extras: [], second: '', theme: 'blush', font: 'humanist', accent: '', text: 'm', grey: false,
       art: 'flowers', artPlace: 'banner', titleFont: 'script', header: 'centered',
       title: '', mini: true, adjacent: true, notes: false, legend: true, redWeekend: true, redSaturday: false, photo: 'none', events: [],
-      columns: ['', '', '', '', ''], boxes: false, halves: false, perPage: 0, dateSide: 'start', seed: 0, renames: '', dateSize: 100, colSizes: [], picture: 100, numberSize: 100, subSize: 75, monthPages: 1, dayNames: 'auto', headRow: false };
+      columns: ['', '', '', '', ''], boxes: false, halves: false, perPage: 0, dateSide: 'start', seed: 0, renames: '', dateSize: 100, colSizes: [], picture: 100, numberSize: 100, subSize: 75, monthPages: 1, dayNames: 'auto', headRow: false, cover: false, undated: false };
   }
 
   const one = (v, list, d) => (list.includes(v) ? v : d);
@@ -56,7 +58,7 @@
     const layout = one(s.layout, LAYOUTS, d.layout);
     const weekStart = s.weekStart === 'auto' || s.weekStart == null || s.weekStart === '' ? 'auto' : int(s.weekStart, 0, 6, 'auto');
     return {
-      v: 1, layout, year: int(s.year, 1900, 2100, d.year), start: int(s.start, 1, 12, d.start), count: int(s.count, 1, layout === 'week' ? 12 : 24, d.count),
+      v: 1, layout, year: int(s.year, 1900, 2100, d.year), start: int(s.start, 1, 12, d.start), count: int(s.count, 1, 24, d.count),
       paper: one(s.paper, PAPERS, d.paper), orient: one(s.orient, ['auto', 'portrait', 'landscape'], 'auto'),
       custom: { w: int(s.custom && s.custom.w, 30, 2000, 210), h: int(s.custom && s.custom.h, 30, 2000, 297) },
       margin: int(s.margin, 0, 40, d.margin), bleed: one(Number(s.bleed), [0, 3, 3.175, 5], 0), marks: bool(s.marks, false),
@@ -74,6 +76,7 @@
       subSize: int(s.subSize, 50, 100, 75), monthPages: int(s.monthPages, 1, 3, 1),   // list: the name under a weekday; pages a month
       dayNames: one(s.dayNames, ['auto', 'long', 'short', 'letter'], 'auto'),   // weekdays: as they fit, or one form everywhere
       headRow: bool(s.headRow, false),   // list: keep the top row for names even when no column has one
+      cover: bool(s.cover, false), undated: bool(s.undated, false),   // month: a page before the first; week: one page without dates, to copy
       colSizes: (Array.isArray(s.colSizes) ? s.colSizes : []).slice(0, 8).map((v) => int(v, 40, 300, 100)),
       perPage: one(Number(s.perPage), [0, 1, 2, 3, 4, 6, 12], 0),   // 0: what suits the layout
     };
@@ -89,8 +92,12 @@
     return map;
   }
 
+  /** A week to a page is drawn for a year at most; the number asked for is kept for the other layouts. */
+  const months = (design) => Dates.months(design.year, design.start, design.layout === 'week' ? Math.min(12, design.count) : design.count);
+
   function orientation(design) {
     if (design.orient !== 'auto') return design.orient;
+    if (design.paper === 'custom') return design.custom.w > design.custom.h ? 'landscape' : 'portrait';   // as typed
     if (['sq210', 'sq12', 'card', 'bookmark', 'slim', 'family'].includes(design.paper) || design.layout === 'list' || design.layout === 'birthday') return 'portrait';
     if (design.layout === 'planner' && design.perPage && design.perPage <= 3) return 'portrait';
     if (design.layout === 'month') return design.photo === 'left' ? 'landscape' : design.photo === 'top' || design.art ? 'portrait' : 'landscape';
@@ -106,5 +113,5 @@
     return cc ? base + '-' + cc : base === 'en' ? 'en-GB' : base;
   }
 
-  return { MAX_EVENTS, LAYOUTS, THEMES, ARTS, TITLE_FONTS, FONTS, SECONDS, PAPERS, SETS, EXTRAS, defaults, normalize, renameMap, orientation, language, realDate: Own.realDate };
+  return { MAX_EVENTS, LAYOUTS, THEMES, ARTS, TITLE_FONTS, FONTS, SECONDS, PAPERS, SETS, EXTRAS, defaults, normalize, renameMap, months, orientation, language, realDate: Own.realDate };
 });

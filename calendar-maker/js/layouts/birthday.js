@@ -28,7 +28,8 @@
     const mine = entries(design.events, m);
     const headH = Math.max(6, unit * 6), rh = (box.h - headH) / 31, sw = Math.max(0.12, unit * 0.09);
     const start = ctx.rtl ? 'right' : 'left', dir = ctx.rtl ? -1 : 1, x0 = ctx.rtl ? box.x + box.w : box.x;
-    L.heading(page, ctx, x0, box.y + headH * 0.72, ctx.monthName(2024, m), headH * 0.62, { align: start, max: box.w });
+    const shy = ctx.rtl && ctx.corners ? Math.min(box.w * 0.4, ctx.corners.list - ctx.corners.far) : 0;   // off the sprig in the upper right corner
+    L.heading(page, ctx, x0 - shy, box.y + headH * 0.72, ctx.monthName(2024, m), headH * 0.62, { align: start, max: box.w - shy });
     const size = Math.min(rh * 0.95, ((Math.min(rh * 0.6, unit * 2.6, box.w * 0.045)) * design.numberSize) / 100);
     for (let d = 1; d <= LENGTH[m - 1]; d++) {
       const base = box.y + headH + d * rh;
@@ -46,7 +47,8 @@
     const { design, paper, area, unit, margin } = ctx, b = design.bleed;
     const page = L.newPage(ctx);
     L.dress(page, ctx, months[0]);
-    let box = ctx.corners ? { x: area.x, y: area.y, w: area.w, h: area.h - Math.min(paper.w, paper.h) * 0.07 } : area;   // clear of the corner sprig
+    let box = ctx.corners ? { x: area.x, y: area.y, w: area.w, h: area.h - ctx.corners.rows } : area;   // clear of the corner sprig
+    if (ctx.rtl) box = L.cleared(ctx, box);
     const drawn = !!design.art && design.artPlace === 'banner';
     const share = (0.2 * design.picture) / 100;
     const at = { x: -b, y: paper.h * (1 - share), w: paper.w + 2 * b, h: paper.h * share + b };

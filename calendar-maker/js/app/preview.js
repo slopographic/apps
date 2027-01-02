@@ -33,12 +33,14 @@
     overlay(holder, page, index);
   }
 
-  const monthOf = (i) => { const m = g.SlopDates.months(app.design.year, app.design.start, app.design.count)[i]; return new Intl.DateTimeFormat(g.SlopI18n.get(), { month: 'long', timeZone: 'UTC' }).format(Date.UTC(m.y, m.m - 1, 15)); };
+  const monthOf = (i) => { const m = g.CalDesign.months(app.design)[i]; return new Intl.DateTimeFormat(g.SlopI18n.get(), { month: 'long', timeZone: 'UTC' }).format(Date.UTC(m.y, m.m - 1, 15)); };
   function notes() {
     const s = app.status(), out = [];
     if (s.missing.length) out.push(t('calendar-maker.view.no_data', { names: s.missing.map(app.countryName).join(', ') }));
     for (const x of s.outside) out.push(x.years ? t('calendar-maker.view.year_range', { name: app.countryName(x.cc), from: String(x.years[0]), to: String(x.years[1]) }) : t('calendar-maker.view.no_data', { names: app.countryName(x.cc) }));
     if (app.design.sets.includes('islamic')) out.push(t('calendar-maker.view.approx'));
+    const left = pages.reduce((n, p) => n + (p.left || 0), 0);
+    if (left) out.push(t('calendar-maker.view.names_left', { n: left }));
     const small = app.smallPhotos();
     if (small.length) { const s = t('calendar-maker.pic.small', { name: small.map((x) => monthOf(x.index)).join(', ') }); out.push(s[0].toLocaleUpperCase(g.SlopI18n.get()) + s.slice(1)); }
     $('cm-note').textContent = out.join(' ');
