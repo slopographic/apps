@@ -12,13 +12,15 @@
 })(typeof window !== 'undefined' ? window : globalThis, function (D, Design, Own) {
   'use strict';
   const ORDER = { public: 0, own: 1, faith: 2, observance: 3, day: 4, season: 5 };
-  const primary = (tag) => String(tag || '').split(/[-_]/)[0].toLowerCase();
+  /** The language alone: 'sv' of 'sv-SE'. Norwegian is one language here, as bokmål, as nynorsk and as the tables' 'no'. */
+  const primary = (tag) => String(tag || '').split(/[-_]/)[0].toLowerCase().replace(/^(nb|nn)$/, 'no');
 
   function nameOf(item, design, lang, countryLang) {
     const mine = primary(lang);
     if (item.cc) {
       const local = design.names === 'local' || (design.names === 'auto' && primary(countryLang && countryLang[item.cc]) === mine);
-      return local && item.local ? item.local : item.en;
+      if (local && item.local) return item.local;
+      if (design.names === 'english') return item.en;
     }
     return mine === 'sv' && item.sv ? item.sv : item.en;
   }

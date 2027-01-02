@@ -37,7 +37,7 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'calendar-maker.view.zoom_out': 'Smaller',
   'calendar-maker.view.loading': 'Loading the holidays…',
   'calendar-maker.view.no_data': 'No holiday data for: {names}',
-  'calendar-maker.view.year_range': 'Public holidays are known for {from}–{to}; other years show none.',
+  'calendar-maker.view.year_range': '{name}: all holidays are known for {from}–{to} only.',
   'calendar-maker.view.approx': 'Dates in italics depend on a moon sighting and may move by a day.',
   'calendar-maker.sec.style': 'Style',
   'calendar-maker.style.birthflowers': 'Birth flowers',

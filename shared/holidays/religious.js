@@ -3,7 +3,8 @@
 // Buddhist and Sikh dates come from the country tables (vendor/holidays: India and Thailand), which follow the local
 // authorities. Names are English and Swedish. Pure; also module.exports. window.SlopFaiths:
 //   SETS -> [{ id, en, sv, packs? }]      packs: country tables the set needs
-//   items(id, fromKey, toKey, packs) -> [{ date, en, sv, approx }]   packs: { IN: rows, TH: rows } (SlopHolidays.rows)
+//   items(id, fromKey, toKey, packs) -> [{ date, en, sv, approx, table? }]   packs: { IN: rows, TH: rows } (SlopHolidays.rows)
+//       table: the day's name in the country table it came from
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
   const api = factory(need('SlopDates', '../calendar/grid.js'), need('SlopAstro', './astro.js'), need('SlopCalendars', './calendars.js'));
@@ -100,19 +101,19 @@
     return out;
   }
 
-  // names as the country tables write them in English → the name shown
+  // names as the country tables write them in English (India's in Indian English) → the name shown
   const TABLES = {
     hindu: ['IN', [['Makar Sankranti'], ['Basant Panchami / Shri Panchami', 'Vasant Panchami'], ['Maha Shivaratri'], ['Holi'], ['Ram Navami'], ['Rath Yatra'],
       ['Raksha Bandhan'], ['Janmashtami (Vaishnava)', 'Janmashtami'], ['Ganesh Chaturthi / Vinayak Chaturthi', 'Ganesh Chaturthi'], ['Onam'], ['Dussehra'],
-      ['Karaka Chaturthi (Karwa Chouth)', 'Karwa Chauth'], ['Diwali'], ['Govardhan Puja'], ['Bhai Duj']]],
+      ['Karaka Chaturthi (Karwa Chouth)', 'Karwa Chauth'], ['Diwali (Deepavali)', 'Diwali'], ['Govardhan Puja'], ['Bhai Duj']]],
     buddhist: ['TH', [['Makha Bucha', 'Magha Puja'], ['Visakha Bucha', 'Vesak'], ['Asarnha Bucha', 'Asalha Puja'], ['Buddhist Lent Day', 'Vassa begins']]],
-    sikh: ['IN', [["Guru Gobind Singh's Birthday", 'Guru Gobind Singh Jayanti'], ['Vaisakhi'], ["Guru Nanak's Birthday", 'Guru Nanak Jayanti'],
-      ["Guru Tegh Bahadur's Martyrdom Day", 'Martyrdom of Guru Tegh Bahadur']]],
+    sikh: ['IN', [["Guru Gobind Singh's Jayanti", 'Guru Gobind Singh Jayanti'], ['Vaisakhi'], ["Guru Nanak's Birthday", 'Guru Nanak Jayanti'],
+      ["Guru Tegh Bahadur's Shaheedi Diwas", 'Martyrdom of Guru Tegh Bahadur']]],
   };
   function table(id, from, to, packs) {
     const [cc, names] = TABLES[id];
     const want = new Map(names.map(([a, b]) => [a, b || a]));
-    return ((packs && packs[cc]) || []).filter((r) => r.date >= from && r.date <= to && want.has(r.en)).map((r) => row(r.date, want.get(r.en), want.get(r.en), r.est));
+    return ((packs && packs[cc]) || []).filter((r) => r.date >= from && r.date <= to && want.has(r.en)).map((r) => Object.assign(row(r.date, want.get(r.en), want.get(r.en), r.est), { table: r.en }));
   }
 
   function items(id, from, to, packs) {

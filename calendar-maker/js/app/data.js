@@ -1,7 +1,7 @@
 /* Slop Calendar Maker: the design turned into pages. Gathers the days (holidays, faith calendars, moon, own dates; kept
  * until something they depend on changes), cuts the month pictures to the shape a layout asks for, and builds. The same
  * call makes the preview, the PDF, the pictures and the print. Classic script.
- *   CalApp.pages({ dpi }) -> Promise<[{ page, label, month }]>     CalApp.status() -> { missing: [cc], outside: bool }
+ *   CalApp.pages({ dpi }) -> Promise<[{ page, label, month }]>     CalApp.status() -> { missing: [cc], outside: [{ cc, years: [from, to] | null }] }
  *   CalApp.lang() -> the calendar's language                         CalApp.countryName(cc) */
 (function (g) {
   'use strict';
@@ -13,7 +13,7 @@
   };
 
   let kept = null;
-  const state = { missing: [], outside: false };
+  const state = { missing: [], outside: [] };
   app.status = () => Object.assign({}, state);
 
   async function days(design, range, lang) {
@@ -26,7 +26,10 @@
     const items = await H.collect({ from: range.from, to: range.to, countries: design.countries, observances: design.observances,
       sets: design.sets, extras: design.extras, zone });
     state.missing = missing;
-    state.outside = !!(meta && design.countries.length && (design.year < meta.from || design.year + Math.ceil((design.start - 1 + design.count) / 12) - 1 > meta.to));
+const shown = g.SlopDates.months(design.year, design.start, design.count), end = shown[shown.length - 1];
+    const needed = new Set([...design.countries.map((c) => c.cc), ...design.sets.flatMap((id) => (g.SlopFaiths.SETS.find((x) => x.id === id) || {}).packs || [])]);
+    // the tables of some countries end years before the others: the page must say so, not just print none
+    state.outside = meta ? [...needed].filter((cc) => !missing.includes(cc) && !H.covers(cc, g.SlopDates.key(design.year, design.start, 1), g.SlopDates.key(end.y, end.m, g.SlopDates.daysIn(end.y, end.m)))).map((cc) => ({ cc, years: H.years(cc) })) : [];
     const countryLang = Object.fromEntries(design.countries.map((c) => [c.cc, meta && meta.countries[c.cc] ? meta.countries[c.cc].l : '']));
     const built = M.build(items, design, { lang, from: range.from, to: range.to, countryLang });
     if (!missing.length) kept = { signature, days: built, state: Object.assign({}, state) };

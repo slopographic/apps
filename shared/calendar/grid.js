@@ -4,7 +4,8 @@
 //   key(y, m, d)  parts(key)  add(key, days)  diff(a, b)  weekday(key) (0 Sunday … 6 Saturday)  daysIn(y, m)
 //   months(year, startMonth, count) -> [{ y, m }]        isoWeek(key) -> { year, week }     usWeek(key) -> number
 //   monthGrid(y, m, weekStart, rows?) -> weeks of 7 { key, d, in }      weekStartOf(key, weekStart) -> key
-//   weekRules(region) -> { first (0-6), weekend: [0-6, …] }
+//   weekRules(region, lang?) -> { first (0-6), weekend: [0-6, …] }     without a region, the one the language points to
+//   regionOf(lang) -> 'SE' for 'sv', 'FI' for 'sv-FI', '' when it points nowhere
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -65,10 +66,14 @@
   const SATURDAY = 'AF BH DJ DZ EG IQ IR JO KW LY OM QA SD SY'.split(' ');
   const FRI_SAT = 'BH DZ EG IL IQ JO KW LY MV OM QA SA SD SY YE'.split(' ');
   const FRI = ['DJ', 'IR'];
-  function weekRules(region) {
-    const r = String(region || '').toUpperCase();
+  function regionOf(lang) {
+    try { return (lang && new Intl.Locale(lang).maximize().region) || ''; } catch (e) { return ''; }
+  }
+  function weekRules(region, lang) {
+    const r = String(region || regionOf(lang)).toUpperCase();
+    if (!r) return { first: 1, weekend: [6, 0] };   // nobody's in particular: as most countries and ISO 8601 do
     try {
-      const l = new Intl.Locale('und', { region: r || 'US' });
+      const l = new Intl.Locale('und', { region: r });
       const info = typeof l.getWeekInfo === 'function' ? l.getWeekInfo() : l.weekInfo;
       if (info && info.firstDay) return { first: info.firstDay % 7, weekend: info.weekend.map((d) => d % 7) };
     } catch (e) { /* an unknown region: the table below */ }
@@ -77,5 +82,5 @@
     return { first, weekend };
   }
 
-  return { key, parts, add, diff, weekday, daysIn, months, isoWeek, usWeek, weekStartOf, monthGrid, weekRules };
+  return { key, parts, add, diff, weekday, daysIn, months, isoWeek, usWeek, weekStartOf, monthGrid, weekRules, regionOf };
 });

@@ -129,6 +129,13 @@ describe('Editing a calendar', () => {
     expect([app().design.title, app().design.countries[0].cc].join()).toBe('The Smiths,SE');
   }, { timeout: 60000 });
 
+  it('the page says when a country\'s holidays are not known for the year, and for which years they are', async () => {
+    app().set({ layout: 'month', year: 2029, countries: [{ cc: 'LK' }] });
+    await waitFor(() => /Sri Lanka.*2027/.test(q('#cm-note').textContent), { timeout: 20000 });
+    app().set({ year: 2027, countries: [{ cc: 'SE' }] });
+    await waitFor(() => !q('#cm-note').textContent.includes('Sri Lanka'), { timeout: 20000 });
+  }, { timeout: 60000 });
+
   it('the watermark starts empty, never with words of ours', async () => {
     app().set({ title: '' });
     await app().watermarkUI.set(true);

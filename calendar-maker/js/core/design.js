@@ -17,7 +17,7 @@
   const SECONDS = ['', 'hebrew', 'islamic', 'chinese', 'persian', 'indian', 'buddhist', 'japanese'];
   const PAPERS = ['A4', 'A3', 'A2', 'A1', 'A5', 'A6', 'letter', 'legal', 'tabloid', '4x6', '5x7', '8x10', 'sq210', 'sq12', 'slim', 'family', 'card', 'bookmark', 'custom'];
   const SETS = ['christian', 'catholic', 'orthodox', 'jewish', 'islamic', 'hindu', 'buddhist', 'sikh', 'chinese', 'persian'];
-  const EXTRAS = ['family', 'world', 'moon', 'seasons', 'clocks'];
+  const EXTRAS = ['family', 'world', 'flags', 'moon', 'seasons', 'clocks'];
   const MAX_EVENTS = 1000, MAX_COUNTRIES = 8;
 
   function defaults(today) {

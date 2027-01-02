@@ -37,7 +37,7 @@
   function notes() {
     const s = app.status(), out = [];
     if (s.missing.length) out.push(t('calendar-maker.view.no_data', { names: s.missing.map(app.countryName).join(', ') }));
-    if (s.outside && g.holidayIndex) out.push(t('calendar-maker.view.year_range', { from: String(g.holidayIndex.from), to: String(g.holidayIndex.to) }));
+    for (const x of s.outside) out.push(x.years ? t('calendar-maker.view.year_range', { name: app.countryName(x.cc), from: String(x.years[0]), to: String(x.years[1]) }) : t('calendar-maker.view.no_data', { names: app.countryName(x.cc) }));
     if (app.design.sets.includes('islamic')) out.push(t('calendar-maker.view.approx'));
     const small = app.smallPhotos();
     if (small.length) out.push(t('calendar-maker.pic.small', { name: small.map((x) => monthOf(x.index)).join(', ') }));

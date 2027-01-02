@@ -36,7 +36,7 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'calendar-maker.view.zoom_out': 'Mindre',
   'calendar-maker.view.loading': 'Läser in helgdagarna…',
   'calendar-maker.view.no_data': 'Inga helgdagar för: {names}',
-  'calendar-maker.view.year_range': 'Helgdagar finns för {from}–{to}; andra år visas utan.',
+  'calendar-maker.view.year_range': '{name}: alla helgdagar är kända bara för {from}–{to}.',
   'calendar-maker.view.approx': 'Datum i kursiv beror på när nymånen syns och kan flyttas en dag.',
   'calendar-maker.sec.style': 'Stil',
   'calendar-maker.style.birthflowers': 'Månadsblommor',
