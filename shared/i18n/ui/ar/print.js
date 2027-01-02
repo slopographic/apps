@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('ar', {
   'ui.print.copies_n': 'تختار نافذة طباعة المتصفح عدد النسخ: اضبط {n} هناك.',
   'ui.print.copies_one': 'تختار نافذة طباعة المتصفح عدد النسخ.',
   'ui.print.save_hint': 'في نافذة الطباعة، اختر «حفظ كملف PDF» كوجهة.',
+  'ui.print.no_viewer': 'لا يستطيع هذا المتصفح طباعة ملف PDF من هنا. احفظ الملف ثم افتحه واطبعه من هناك.',
+  'ui.print.saved': 'حُفظ باسم {name}. افتح الملف واطبعه من هناك.',
   'ui.print.save_pdf': 'حفظ كملف PDF',
   'ui.print.nothing_page': 'لا يوجد ما يُطبع في هذه الصفحة',
   'ui.print.prepare_failed': 'تعذّر تجهيز الصفحة: {error}',

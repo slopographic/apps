@@ -6,10 +6,11 @@
   const app = g.CalApp, $ = (id) => document.getElementById(id);
   const t = (k, v) => g.SlopI18n.t(k, v);
   const toast = (m) => g.SlopUI.toast(m, 4000);
+  const DESIGNS = '.json,.zip,application/json,application/zip';   // a saved design, with or without its pictures
   let bar = null, timer = 0;
 
   const actions = () => [
-    { id: 'open', label: t('calendar-maker.act.open_design'), icon: 'open', onClick: () => g.SlopIntake.pick({ to: 'calendar-maker', accept: '.json,application/json', multiple: false }) },
+    { id: 'open', label: t('calendar-maker.act.open_design'), icon: 'open', onClick: () => g.SlopIntake.pick({ to: 'calendar-maker', accept: DESIGNS, multiple: false }) },
     { id: 'print', label: t('calendar-maker.act.print'), icon: 'print', onClick: () => app.out.print() },
     { id: 'pdf', label: t('calendar-maker.act.pdf'), icon: 'download', primary: true, onClick: () => app.out.download() },
   ];
@@ -56,7 +57,7 @@
   /** One file from the intake: a picture for the next empty month, dates, or a whole design. */
   async function takeFile(file) {
     const name = (file.name || '').toLowerCase();
-    if (name.endsWith('.json') || file.type === 'application/json') { await app.out.openDesign(file); return true; }
+    if (/\.(json|zip)$/.test(name) || /^application\/(json|zip|x-zip-compressed)$/.test(file.type)) { await app.out.openDesign(file); return true; }
     if (name.endsWith('.ics') || file.type === 'text/calendar') { await app.dates.importIcs(file); return true; }
     if (/\.(csv|tsv|txt)$/.test(name) || /^text\/(csv|plain|tab-separated-values)/.test(file.type)) return app.dates.importList(file);
     if (app.freeMonth() < 0) throw new Error(t('calendar-maker.pic.full'));
@@ -119,8 +120,8 @@
     layouts();
     app.panel.build();
 
-    g.SlopIntake.register({ id: 'calendar-maker', limit: 24, driveAccept: ['image/*', 'text/calendar', 'application/json', 'text/csv', 'text/plain'],
-      accept: { types: ['image/*', 'text/calendar', 'application/json', 'text/csv', 'text/plain'], exts: ['.ics', '.json', '.heic', '.csv', '.tsv', '.txt'], noun: 'calendar-maker.app.noun' },
+    g.SlopIntake.register({ id: 'calendar-maker', limit: 24, driveAccept: ['image/*', 'text/calendar', 'application/json', 'application/zip', 'text/csv', 'text/plain'],
+      accept: { types: ['image/*', 'text/calendar', 'application/json', 'application/zip', 'application/x-zip-compressed', 'text/csv', 'text/plain'], exts: ['.ics', '.json', '.zip', '.heic', '.csv', '.tsv', '.txt'], noun: 'calendar-maker.app.noun' },
       process: (file) => takeFile(file) });
     g.SlopIntake.dropTarget($('cm-view'), { to: 'calendar-maker' });
 
@@ -131,7 +132,7 @@
     });
     g.addEventListener('cm-busy', () => app.panel.footer());
     g.SlopI18n.on(words);
-    if (g.SlopPrint) g.SlopPrint.register('calendar-maker', async () => { const r = await app.out.pdf(); return { title: app.design.title || t('calendar-maker.sec.calendar'), blob: r.blob }; });
+    if (g.SlopPrint) g.SlopPrint.register('calendar-maker', async () => { await app.out.print(); return null; });   // its own dialog, with the paper's size and the first page
     if (app.watermark.on) await app.watermarkUI.load().catch((e) => toast(e.message));
     await app.preview.render();
     if (g.SlopHub) g.SlopHub.register('calendar-maker');

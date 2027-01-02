@@ -76,6 +76,25 @@ describe('Editing a calendar', () => {
     expect(app().design.layout).toBe('list');
   }, { timeout: 90000 });
 
+  it('a saved design brings its pictures back on another visit, and opening it is one step of Undo', async () => {
+    let file = null;
+    const real = W().SlopUI.download;
+    W().SlopUI.download = (b, n) => { file = new (W().File)([b], n, { type: b.type }); };
+    await app().setPhoto(3, await picture(300, 200, '#1188aa'), { at: { x: 0.25, y: 1 } });
+    const count = app().photos.filter(Boolean).length;
+    await app().out.saveDesign();
+    W().SlopUI.download = real;
+    expect(file.name).toMatch(/\.calendar\.zip$/);
+    app().clearPhotos(); app().set({ title: 'Another' });
+    await W().SlopIntake.take([file], { to: 'calendar-maker' });
+    await waitFor(() => app().photos.filter(Boolean).length === count, { timeout: 20000 });
+    expect(app().photos[3].at).toEqual({ x: 0.25, y: 1 });
+    await sleep(100);
+    app().undo();
+    expect([app().design.title, app().photos.filter(Boolean).length].join()).toBe('Another,0');
+    app().redo();
+  }, { timeout: 60000 });
+
   it('a change in one tab shows in the other, which then keeps it', async () => {
     const other = await frame('');
     other.contentWindow.CalApp.dates.add([{ date: '2027-05-01', text: 'From the other tab' }]);
@@ -107,6 +126,7 @@ describe('Editing a calendar', () => {
     const real = W().SlopUI.download;
     W().SlopUI.download = (b, n) => { name = n; };
     W().SlopCmd.get('calendar-maker.save').run();
+    await waitFor(() => name, { timeout: 20000 });   // with pictures it is packed first
     W().SlopUI.download = real;
     expect(name).toMatch(/^the-smiths-/);
     app().set({ countries: [{ cc: 'SE' }] });

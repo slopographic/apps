@@ -17,10 +17,16 @@
     ['#c4c8d4', '#eee6e2', '#f6d7b0', '#a9a7b4', '#858294', '#605e72', '#413f52'], ['#2e3f66', '#8793b8', '#fdf3d0', '#7482a8', '#56648a', '#3b476a', '#232d4a'],
   ];
 
+  function mix(a, b, t) {
+    const v = (h, i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+    return '#' + [0, 1, 2].map((i) => Math.round(v(a, i) * (1 - t) + v(b, i) * t).toString(16).padStart(2, '0')).join('');
+  }
+  /** One colour fading into another in solid bands. Each reaches a little under the next, so that no paper shows between
+   * them; see-through ones would be painted twice there and leave stripes. */
   function sky(page, box, top, low) {
-    const bands = 14;
+    const bands = 32, deep = box.h * 0.66;
     page.rect(box.x, box.y, box.w, box.h, { fill: low });
-    for (let i = 0; i < bands; i++) page.rect(box.x, box.y + (box.h * 0.66 * i) / bands, box.w, (box.h * 0.66) / bands + 0.2, { fill: top, alpha: Math.max(0.02, 1 - (i + 0.5) / bands) });
+    for (let i = 0; i < bands; i++) page.rect(box.x, box.y + (deep * i) / bands, box.w, deep / bands + 0.2, { fill: mix(top, low, (i + 0.5) / bands) });
   }
   function pine(page, x, y, h, fill) {
     page.rect(x - h * 0.03, y - h * 0.16, h * 0.06, h * 0.18, { fill });
@@ -60,10 +66,6 @@
   const SEA = [['#d7e3ef', '#8fb0cc', '#2f5d80'], ['#e6e0ee', '#9aa6cc', '#3d4f86'], ['#e3f0f0', '#8fc3c6', '#1f6f7c'], ['#eaf4f2', '#85cdc8', '#147a80'],
     ['#eef7f3', '#7ed0c0', '#0f7f7a'], ['#fdf3da', '#6fcbd2', '#0b6f9c'], ['#fff0cf', '#55c3d8', '#0a5f9e'], ['#ffe4c2', '#4fb3c9', '#125a8c'],
     ['#f8ead8', '#74b4bd', '#22627c'], ['#f6dcc2', '#8aa5ab', '#2e5566'], ['#e6e2e0', '#93a7b2', '#3a5366'], ['#dbe4ee', '#7e9bbb', '#24476b']];
-  function mix(a, b, t) {
-    const v = (h, i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
-    return '#' + [0, 1, 2].map((i) => Math.round(v(a, i) * (1 - t) + v(b, i) * t).toString(16).padStart(2, '0')).join('');
-  }
   function sea(page, box, o) {
     const rnd = o.rnd, [air, near, deep] = SEA[o.month - 1], side = Math.min(box.w, box.h);
     const horizon = box.y + box.h * 0.46;

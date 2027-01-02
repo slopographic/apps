@@ -6,6 +6,7 @@
  *   set(patch, { undo = true }) -> design      undo() / redo() -> bool      canUndo() / canRedo()      reset()
  *   on(fn(what)) -> off      what: 'design' | 'photos' | 'watermark'          restore() -> Promise
  *   setPhoto(index, blob | null, { at }) -> Promise    addPhotos(blobs) -> Promise<number>    setPhotoAt(index, at)
+ *   together(async fn): its changes are one step of undo
  *   movePhoto(from, to)    setWatermark(patch)    take(kept, photos): another tab's calendar, as one step of undo */
 (function (g) {
   'use strict';
@@ -25,7 +26,10 @@
       if (was.photos.length !== s.photos.length || was.photos.some((p, i) => p !== s.photos[i]) || s.photos.some((p, i) => p !== was.photos[i])) changed('photos');
       if (was.watermark !== s.watermark) { changed('watermark'); if (app.watermarkUI) app.watermarkUI.refresh(); }
     } });
-  const step = (key) => history.push('', key);
+  let group = 0;   // 1: the next step is the one a group of changes makes; 2: it is made
+  const step = (key) => { if (group === 2) return; history.push('', key); if (group) group = 2; };
+  /** Several changes as one step of undo: a whole design opened from a file. */
+  app.together = async (work) => { group = 1; try { return await work(); } finally { group = 0; } };
 
   app.on = (fn) => { listeners.add(fn); return () => listeners.delete(fn); };
   app.onHistory = (fn) => history.on(fn);

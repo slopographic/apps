@@ -16,7 +16,7 @@
     const c = el('canvas', 'cm-wm');
     const w = 900, h = Math.round((w * page.h) / page.w);
     c.width = w; c.height = h;
-    const draw = () => { const x = c.getContext('2d'); x.clearRect(0, 0, w, h); WM.draw(x, w, h, app.watermark.spec, { page: index + 1, pages: pages.length }); };
+    const draw = () => { const x = c.getContext('2d'); x.clearRect(0, 0, w, h); WM.draw(x, w, h, app.watermark.spec, { page: index, pages: pages.length }); };
     WM.ready(app.watermark.spec).then(draw, draw);
     holder.append(c);
   }

@@ -26,7 +26,7 @@
       { id: 'calendar-maker.ics', title: t('calendar-maker.act.ics'), group: file(), keys: [], keywords: ['calendar file', 'export', 'holidays'], when: idle, run: then(() => app.out.ics()) },
       { id: 'calendar-maker.save', title: t('calendar-maker.act.save_design'), group: file(), keys: ['Mod+S'], keywords: ['keep', 'project'], run: then(() => app.out.saveDesign()) },
       { id: 'calendar-maker.open', title: t('calendar-maker.act.open_design'), group: file(), keys: ['Mod+O'], keywords: ['load', 'import'],
-        run: () => g.SlopIntake.pick({ to: 'calendar-maker', accept: '.json,application/json', multiple: false }) },
+        run: () => g.SlopIntake.pick({ to: 'calendar-maker', accept: '.json,.zip,application/json,application/zip', multiple: false }) },
       { id: 'calendar-maker.pictures', title: t('calendar-maker.pic.add'), group: file(), keys: [], keywords: ['photo', 'image'],
         run: () => g.SlopIntake.pick({ to: 'calendar-maker', accept: 'image/*', multiple: true }) },
       { id: 'calendar-maker.date', title: t('calendar-maker.date.add'), group: t('menu.edit'), keys: [], keywords: ['birthday', 'event', 'anniversary'], run: () => app.dates.ask() },

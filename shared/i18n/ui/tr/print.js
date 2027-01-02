@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('tr', {
   'ui.print.copies_n': 'Kopya sayısını tarayıcının yazdırma penceresi seçer: orada {n} yazın.',
   'ui.print.copies_one': 'Kopya sayısını tarayıcının yazdırma penceresi seçer.',
   'ui.print.save_hint': 'Yazdırma penceresinde hedef olarak PDF olarak kaydet’i seçin.',
+  'ui.print.no_viewer': 'Bu tarayıcı buradan PDF yazdıramıyor. Dosyayı kaydedin, açın ve oradan yazdırın.',
+  'ui.print.saved': '{name} olarak kaydedildi. Dosyayı açıp oradan yazdırın.',
   'ui.print.save_pdf': 'PDF olarak kaydet',
   'ui.print.nothing_page': 'Bu sayfada yazdırılacak bir şey yok',
   'ui.print.prepare_failed': 'Sayfa hazırlanamadı: {error}',

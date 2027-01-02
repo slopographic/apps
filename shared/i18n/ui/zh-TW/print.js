@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('zh-TW', {
   'ui.print.copies_n': '份數由瀏覽器的列印對話方塊選擇：請在那裡設為 {n}。',
   'ui.print.copies_one': '份數由瀏覽器的列印對話方塊選擇。',
   'ui.print.save_hint': '在列印對話方塊中，將目的地選為「另存為 PDF」。',
+  'ui.print.no_viewer': '此瀏覽器無法從這裡列印 PDF。請儲存檔案，然後開啟並列印。',
+  'ui.print.saved': '已儲存為 {name}。請開啟檔案並列印。',
   'ui.print.save_pdf': '另存為 PDF',
   'ui.print.nothing_page': '此頁面沒有可列印的內容',
   'ui.print.prepare_failed': '無法準備此頁面：{error}',

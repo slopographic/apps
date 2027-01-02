@@ -25,6 +25,8 @@ window.SlopI18n && window.SlopI18n.add('it', {
   'ui.print.copies_n': 'Le copie le sceglie la finestra di stampa del browser: impostane {n} lì.',
   'ui.print.copies_one': 'Il numero di copie lo sceglie la finestra di stampa del browser.',
   'ui.print.save_hint': 'Nella finestra di stampa, scegli Salva come PDF come destinazione.',
+  'ui.print.no_viewer': 'Questo browser non può stampare un PDF da qui. Salva il file, aprilo e stampalo da lì.',
+  'ui.print.saved': 'Salvato come {name}. Apri il file e stampalo da lì.',
   'ui.print.save_pdf': 'Salva come PDF',
   'ui.print.nothing_page': 'Nulla da stampare in questa pagina',
   'ui.print.prepare_failed': 'Impossibile preparare la pagina: {error}',

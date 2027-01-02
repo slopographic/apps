@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('zh-CN', {
   'ui.print.copies_n': '份数由浏览器的打印对话框决定：请在其中设为 {n}。',
   'ui.print.copies_one': '份数由浏览器的打印对话框决定。',
   'ui.print.save_hint': '在打印对话框中，将目标选择为“另存为 PDF”。',
+  'ui.print.no_viewer': '此浏览器无法从这里打印 PDF。请保存文件，然后打开并打印。',
+  'ui.print.saved': '已保存为 {name}。请打开文件并打印。',
   'ui.print.save_pdf': '另存为 PDF',
   'ui.print.nothing_page': '此页没有可打印的内容',
   'ui.print.prepare_failed': '无法准备页面：{error}',
