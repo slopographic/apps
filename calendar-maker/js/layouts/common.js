@@ -3,7 +3,9 @@
 // window.CalLayout:
 //   THEMES        context(design, env) -> ctx (colours, fonts, names, the printable area, sizes)
 //   newPage(ctx) -> page          title(ctx, months) -> string       moon(page, ctx, x, y, r, phase)
+//   fitted(page, text, style, max, least) -> the size at which a text fits        LEAST: 5 pt, the smallest that is read
 //   heading(page, ctx, x, y, text, size, style)      the big name, in the title font
+//   headline(page, ctx, x, y, months, size, max)     the title and the year of a page of several months, centred on x
 //   caps(page, ctx, x, y, text, style)               small spaced capitals, centred on x
 //   dress(page, ctx, month)                          the artwork in the page's corners, when that is chosen
 //   mini(page, ctx, box, y, m, opts)      color(ctx, mark) -> hex
@@ -30,6 +32,7 @@
   };
   const RTL = /^(ar|he|fa|ur|yi|dv|ps)\b/;
   const TEXT = { s: 0.85, m: 1, l: 1.2 };
+  const LEAST = 1.765;   // 5 pt in millimetres
 
   const fmts = new Map();
   function format(lang, opts) {
@@ -93,11 +96,17 @@
     return page;
   }
 
-  /** The big name of a page. A title font has one weight only; the plain font is set bold. */
-  function heading(page, ctx, x, y, text, size, style) {
-    const script = ctx.design.titleFont === 'script' || ctx.design.titleFont === 'hand';
-    return page.text(x, y, text, Object.assign({ font: ctx.titleFont, size: size * (script ? 1.2 : 1), bold: !ctx.design.titleFont, fill: ctx.colors.accent }, style));
+  /** The size at which a text fits max: the style's own, or smaller, but never under least. */
+  function fitted(page, text, style, max, least = 0) {
+    const w = page.width(text, style);
+    return w > max ? Math.max(Math.min(least, style.size), (style.size * max * 0.999) / w) : style.size;
   }
+  /** The big name of a page. A title font has one weight only; the plain font is set bold. */
+  function titleStyle(ctx, size, style) {
+    const script = ctx.design.titleFont === 'script' || ctx.design.titleFont === 'hand';
+    return Object.assign({ font: ctx.titleFont, size: size * (script ? 1.2 : 1), bold: !ctx.design.titleFont, fill: ctx.colors.accent }, style);
+  }
+  const heading = (page, ctx, x, y, text, size, style) => page.text(x, y, text, titleStyle(ctx, size, style));
   // scripts whose letters may be set apart; joined and combining scripts are left as they are
   const SPACEABLE = /^[\u0020-\u024f\u0370-\u052f\u1e00-\u1fff\u2000-\u206f\u20a0-\u20bf]*$/;
   function caps(page, ctx, x, y, text, style) {
@@ -117,11 +126,17 @@
     if (ctx.corners) Art.draw(page, ctx.design.art, { x: -ctx.design.bleed, y: -ctx.design.bleed, w: ctx.paper.w + 2 * ctx.design.bleed, h: ctx.paper.h + 2 * ctx.design.bleed }, { month, place: 'corners', seed: ctx.design.year + ctx.design.seed * 101 });
   }
 
-  /** "2027", or "2027–2028" for a year that does not start in January. */
-  function title(ctx, months = ctx.months) {
-    if (ctx.design.title) return ctx.design.title;
-    const a = months[0].y, b = months[months.length - 1].y;
-    return a === b ? ctx.number(a) : ctx.number(a) + '–' + ctx.number(b);
+  /** "2027", or "2027–2028" for a year that does not start in January, after the person's own title. */
+  function titled(ctx, months = ctx.months) {
+    const years = [...new Set([months[0].y, months[months.length - 1].y])].map(ctx.number), own = ctx.design.title;
+    return [own, years.every((y) => own.includes(y)) ? '' : (own ? '  ·  ' : '') + years.join('–')];
+  }
+  const title = (ctx, months) => titled(ctx, months).join('');
+  /** A long title is set smaller, and then cut; the year after it never is. */
+  function headline(page, ctx, x, y, months, size, max) {
+    const [own, year] = titled(ctx, months), st = titleStyle(ctx, size, { align: 'center' });
+    st.size = fitted(page, own + year, st, max, st.size * 0.5);
+    return page.text(x, y, (year && own ? page.fit(own, st, max - page.width(year, st)) : own) + year, st);
   }
 
   /** The marked days of some months as lines of a list: one line for a trip over several days, one for what comes back
@@ -194,5 +209,5 @@
     }));
   }
 
-  return { THEMES, context, newPage, title, heading, caps, dress, moon, color, numberColor, isRed, column, mini, listed, when, pale };
+  return { THEMES, LEAST, context, newPage, title, fitted, heading, headline, caps, dress, moon, color, numberColor, isRed, column, mini, listed, when, pale };
 });

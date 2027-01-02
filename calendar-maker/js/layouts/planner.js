@@ -13,7 +13,7 @@
     const { area, unit } = ctx;
     const h = Math.min(area.h * 0.09, unit * 9);
     L.dress(page, ctx, months[0].m);
-    L.heading(page, ctx, area.x + area.w / 2, area.y + h * 0.72, L.title(ctx, months), h * 0.7, { align: 'center', max: area.w });
+    L.headline(page, ctx, area.x + area.w / 2, area.y + h * 0.72, months, h * 0.7, area.w);
     return h;
   }
   const chunks = (list, n) => { const out = []; for (let i = 0; i < list.length; i += n) out.push(list.slice(i, i + n)); return out; };

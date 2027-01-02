@@ -33,7 +33,7 @@
       if (ref || drawn) box = { x: area.x, y: ctx.paper.h * share + ctx.margin * 0.4, w: area.w, h: ctx.paper.h * (1 - share) - ctx.margin * 1.4 };
     }
     const headH = Math.min(box.h * 0.1, unit * 11);
-    L.heading(page, ctx, box.x + box.w / 2, box.y + headH * 0.72, L.title(ctx, months), headH * 0.7, { align: 'center', max: box.w });
+    L.headline(page, ctx, box.x + box.w / 2, box.y + headH * 0.72, months, headH * 0.7, box.w);
     const rows = design.legend && Math.min(ctx.paper.w, ctx.paper.h) >= 140 && ctx.paper.w / ctx.paper.h > 0.45 ? L.listed(ctx, months) : [];
     const size = Math.max(1.5, unit * 1.25), lineH = size * 1.32;
     const listCols = Math.max(1, Math.floor(box.w / 48));
