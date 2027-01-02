@@ -4,7 +4,9 @@
 // X-SLOP-KIND keep the colour and kind. STATUS:CANCELLED events are left out. EXDATE (days taken out of a series) is kept
 // as the event's exdates; a RECURRENCE-ID block (one day of a series changed) becomes an event of its own (UID
 // "<uid>#<day>") and that day is taken out of the series, and a cancelled one only takes the day out. Export writes
-// exdates as EXDATE. Import never writes anything: it returns the records and warnings for a preview.
+// exdates as EXDATE, a record's rule (an RRULE as written, in place of freq and until) as it is, and TRANSP:TRANSPARENT
+// for a transparent one (a holiday does not make its day busy). Import never writes anything: it returns the records and
+// warnings for a preview.
 // Exposes window.SlopIcs. Needs tz.js and rrule.js first.
 (function (g) {
   'use strict';
@@ -60,9 +62,10 @@
     L.push(`SUMMARY:${esc(ev.title)}`);
     if (ev.location) L.push(`LOCATION:${esc(ev.location)}`);
     if (ev.notes) L.push(`DESCRIPTION:${esc(ev.notes)}`);
-    if (ev.freq && ev.freq !== 'none') {
-      let r = `RRULE:FREQ=${ev.freq.toUpperCase()}`;
-      if (ev.until) {
+    if (ev.transparent) L.push('TRANSP:TRANSPARENT');
+    if (ev.rule || (ev.freq && ev.freq !== 'none')) {
+      let r = ev.rule ? `RRULE:${ev.rule}` : `RRULE:FREQ=${ev.freq.toUpperCase()}`;
+      if (ev.until && !ev.rule) {
         const d = T.parseDay(ev.until);
         r += `;UNTIL=${ev.allDay ? compact(ev.until) : utcStamp(T.wallToUtc(d.y, d.mo, d.d, 23, 59, ev.tz, 59))}`;
       }
@@ -148,7 +151,8 @@
    * Reads a calendar file. Returns { events, warnings, total }: events are records without id (the app adds one),
    * warnings are { uid, title, message } for anything that was simplified or left out.
    */
-  function parse(text, { fallbackZone = T.deviceZone() } = {}) {
+  /** rules: true keeps each repeat as written too (rec.rule), for an app that reads more of it than freq and until. */
+  function parse(text, { fallbackZone = T.deviceZone(), rules = false } = {}) {
     const events = [], warnings = [], moved = [];
     let cur = null, total = 0, inAlarm = false, alarmMin = null;
     for (const line of unfold(text)) {
@@ -168,6 +172,7 @@
       const series = events.find((e) => e && e.uid === m.uid && e.freq !== 'none');
       if (series) series.exdates = dayList((series.exdates || []).concat(dayOf(m.rid, series.tz)));
     }
+    if (!rules) for (const e of events) if (e) delete e.rule;
     return { events: events.filter(Boolean), warnings, total };
   }
 
@@ -212,6 +217,7 @@
     if (P.RRULE) {
       const r = rule(P.RRULE.value, rec.tz);
       rec.freq = r.freq;
+      rec.rule = P.RRULE.value;
       if (r.until) rec.until = r.until;
       for (const m of r.warn || []) warn(m);
     }

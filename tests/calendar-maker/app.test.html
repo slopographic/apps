@@ -60,7 +60,7 @@ describe('Slop Calendar Maker', () => {
     expect(app().design.countries.map((c) => c.cc + c.region).join()).toBe('SE,USCA');
     app().set({ sets: ['jewish'] });
     await waitFor(() => pageTexts().some((t) => t.startsWith('Purim')), { timeout: 20000 });
-    expect(pageTexts().some((t) => t.startsWith('Cesar Chavez'))).toBe(true);
+    expect(pageTexts().some((t) => t.startsWith('Farmworkers Day'))).toBe(true);
     app().undo();
     expect(app().design.sets.length).toBe(0);
   }, { timeout: 60000 });

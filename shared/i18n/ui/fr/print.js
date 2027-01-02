@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('fr', {
   'ui.print.copies_n': 'La boîte d’impression du navigateur choisit le nombre de copies : réglez {n} là.',
   'ui.print.copies_one': 'La boîte d’impression du navigateur choisit le nombre de copies.',
   'ui.print.save_hint': 'Dans la boîte d’impression, choisissez Enregistrer en PDF comme destination.',
+  'ui.print.no_viewer': 'Ce navigateur ne peut pas imprimer un PDF d’ici. Enregistrez le fichier, ouvrez-le, puis imprimez-le.',
+  'ui.print.saved': 'Enregistré sous {name}. Ouvrez le fichier, puis imprimez-le.',
   'ui.print.save_pdf': 'Enregistrer en PDF',
   'ui.print.nothing_page': 'Rien à imprimer sur cette page',
   'ui.print.prepare_failed': 'La page n’a pas pu être préparée : {error}',

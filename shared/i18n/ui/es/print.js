@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('es', {
   'ui.print.copies_n': 'El diálogo de impresión del navegador elige las copias: pon {n} allí.',
   'ui.print.copies_one': 'El diálogo de impresión del navegador elige el número de copias.',
   'ui.print.save_hint': 'En el diálogo de impresión, elige Guardar como PDF como destino.',
+  'ui.print.no_viewer': 'Este navegador no puede imprimir un PDF desde aquí. Guarda el archivo, ábrelo e imprímelo desde allí.',
+  'ui.print.saved': 'Guardado como {name}. Abre el archivo e imprímelo desde allí.',
   'ui.print.save_pdf': 'Guardar como PDF',
   'ui.print.nothing_page': 'Nada que imprimir en esta página',
   'ui.print.prepare_failed': 'No se pudo preparar la página: {error}',

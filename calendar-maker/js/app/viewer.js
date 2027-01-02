@@ -38,6 +38,7 @@
         { label: t('calendar-maker.view.prev'), act: () => { show(at - 1); return false; } },
         { label: t('calendar-maker.view.next'), act: () => { show(at + 1); return false; } },
       ] : [], onClose: () => { if (view) view.close(); } });
+    try { g.history.pushState(g.history.state, '', g.location.href); } catch (e) { /* blocked */ }   // a step for the phone's Back to take
     show(index);
   }
 

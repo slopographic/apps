@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('de', {
   'ui.print.copies_n': 'Der Druckdialog des Browsers wählt die Kopien: dort {n} einstellen.',
   'ui.print.copies_one': 'Der Druckdialog des Browsers wählt die Anzahl der Kopien.',
   'ui.print.save_hint': 'Im Druckdialog als Ziel „Als PDF speichern“ wählen.',
+  'ui.print.no_viewer': 'Dieser Browser kann von hier aus kein PDF drucken. Speichere die Datei, öffne sie und drucke sie dort.',
+  'ui.print.saved': 'Gespeichert als {name}. Öffne die Datei und drucke sie dort.',
   'ui.print.save_pdf': 'Als PDF speichern',
   'ui.print.nothing_page': 'Auf dieser Seite gibt es nichts zu drucken',
   'ui.print.prepare_failed': 'Die Seite konnte nicht vorbereitet werden: {error}',

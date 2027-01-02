@@ -52,8 +52,10 @@
         <div class="cm-layouts" id="cm-layouts" role="group" aria-label="Layout"></div>
         <div class="cm-zoom">
           <span id="cm-count" aria-live="polite"></span>
-          <button type="button" class="sui-btn" id="cm-zoom-out" aria-label="Smaller">−</button>
-          <button type="button" class="sui-btn" id="cm-zoom-in" aria-label="Larger">+</button>
+          <button type="button" class="sui-btn" id="cm-undo" aria-label="Undo" data-i18n-attr="aria-label:calendar-maker.act.undo" disabled>↶</button>
+          <button type="button" class="sui-btn" id="cm-redo" aria-label="Redo" data-i18n-attr="aria-label:calendar-maker.act.redo" disabled>↷</button>
+          <button type="button" class="sui-btn" id="cm-zoom-out" aria-label="Smaller" data-i18n-attr="aria-label:calendar-maker.view.zoom_out">−</button>
+          <button type="button" class="sui-btn" id="cm-zoom-in" aria-label="Larger" data-i18n-attr="aria-label:calendar-maker.view.zoom_in">+</button>
         </div>
       </div>
       <p class="cm-note" id="cm-note" role="status" aria-live="polite"></p>
@@ -88,6 +90,7 @@
   <script src="../shared/holidays/calendars.js"></script>
   <script src="../shared/holidays/religious.js"></script>
   <script src="../shared/holidays/days.js"></script>
+  <script src="../shared/holidays/customs.js"></script>
   <script src="../shared/holidays/holidays.js"></script>
   <script src="../shared/pagedraw/paper.js"></script>
   <script src="../shared/pagedraw/page.js"></script>
@@ -99,10 +102,12 @@
   <script src="../shared/pagedraw/art/garden.js"></script>
   <script src="../shared/pagedraw/art/scenery.js"></script>
   <script src="../shared/pagedraw/art/art.js"></script>
+  <script src="js/core/own.js"></script>
   <script src="js/core/design.js"></script>
   <script src="js/core/marks.js"></script>
   <script src="js/core/presets.js"></script>
   <script src="js/layouts/common.js"></script>
+  <script src="js/layouts/names.js"></script>
   <script src="js/layouts/month.js"></script>
   <script src="js/layouts/year.js"></script>
   <script src="js/layouts/planner.js"></script>
@@ -110,7 +115,9 @@
   <script src="js/layouts/list.js"></script>
   <script src="js/layouts/birthday.js"></script>
   <script src="js/layouts/build.js"></script>
+  <script src="../shared/ui/undo.js"></script>
   <script src="js/app/state.js"></script>
+  <script src="js/app/keep.js"></script>
   <script src="js/app/data.js"></script>
   <script src="js/app/fields.js"></script>
   <script src="../shared/preview/chrome.js"></script>
@@ -120,10 +127,14 @@
   <script src="js/app/url.js"></script>
   <script src="js/app/looks.js"></script>
   <script src="js/app/countries.js"></script>
+  <script src="js/app/date-dialogs.js"></script>
   <script src="js/app/dates.js"></script>
   <script src="js/app/watermark.js"></script>
   <script src="js/app/export.js"></script>
+  <script src="js/app/export-files.js"></script>
+  <script src="js/app/photos.js"></script>
   <script src="js/app/panel.js"></script>
+  <script src="js/app/share.js"></script>
   <script src="js/app/main.js"></script>
   <script src="../shared/commands/commands.js"></script>
   <script src="js/commands.js"></script>

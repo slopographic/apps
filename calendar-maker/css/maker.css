@@ -23,7 +23,7 @@ body { display: flex; flex-direction: column; background: var(--sl-bg); color: v
 
 /* the settings */
 .cm-panel .sf-set { display: grid; gap: 12px; }
-.cm-panel [hidden] { display: none !important; }
+.cm-panel [hidden], .cm-dlg [hidden] { display: none !important; }
 .cm-wide { width: 100%; }
 .cm-check { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.35; cursor: pointer; min-height: 24px; }
 .cm-check input { margin: 2px 0 0; width: 16px; height: 16px; flex: none; accent-color: var(--sl-accent); }
@@ -61,20 +61,47 @@ body { display: flex; flex-direction: column; background: var(--sl-bg); color: v
 .cm-x { border: 0; background: transparent; color: inherit; font-size: 18px; line-height: 1; min-width: 28px; min-height: 28px; cursor: pointer; border-radius: 6px; }
 .cm-x:hover { background: color-mix(in srgb, var(--sl-text) 12%, transparent); }
 .cm-dates { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; font-size: 13px; }
-.cm-dates li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.cm-dates li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px; align-items: center; }
+.cm-date-edit { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; min-width: 0; min-height: 32px; padding: 4px 6px; border: 0; border-radius: 6px; background: transparent; color: inherit; font: inherit; text-align: start; cursor: pointer; }
+.cm-date-edit:hover { background: color-mix(in srgb, var(--sl-text) 9%, transparent); }
+.cm-date-how { flex-basis: 100%; font-size: 11.5px; opacity: 0.75; }
+.cm-paste { width: 100%; box-sizing: border-box; resize: vertical; font-family: inherit; }
 .cm-date { font-variant-numeric: tabular-nums; opacity: 0.75; }
-.cm-date-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-date-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cm-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
 .cm-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
 .cm-photo { position: relative; margin: 0; aspect-ratio: 4 / 3; border-radius: 6px; overflow: hidden; border: 1px solid var(--sl-border); }
-.cm-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cm-photo figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 4px; font-size: 11px; background: rgb(0 0 0 / 0.55); color: #fff; }
+.cm-photo img, .cm-crop img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cm-photo-open { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.cm-crop { position: relative; width: 100%; overflow: hidden; border-radius: 6px; border: 1px solid var(--sl-border); cursor: grab; touch-action: none; user-select: none; }
+.cm-crop img { pointer-events: none; }
+.cm-photo-name { position: absolute; left: 0; right: 0; bottom: 0; padding: 1px 4px; font-size: 11px; background: rgb(0 0 0 / 0.55); color: #fff; }
 .cm-photo .cm-x { position: absolute; top: 2px; right: 2px; background: rgb(0 0 0 / 0.55); color: #fff; }
-.cm-photo-empty { display: grid; place-items: center; border-style: dashed; font-size: 11px; opacity: 0.65; }
+.cm-photo-empty { display: grid; place-items: center; border-style: dashed; font: inherit; font-size: 11.5px; background: transparent; color: inherit; cursor: pointer; padding: 2px; }
+.cm-photo-empty:hover { background: color-mix(in srgb, var(--sl-text) 9%, transparent); }
 .cm-dlg { width: min(440px, 94vw); }
 .cm-pick { display: grid; gap: 10px; }
 .cm-countries { max-height: min(52vh, 420px); overflow: auto; display: grid; gap: 4px; align-content: start; }
 .cm-form { display: grid; gap: 12px; }
 .cm-group { display: grid; gap: 10px; }
+.cm-regions .sf-note { flex-basis: 100%; margin: 0; }
 .cm-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .cm-cols input { min-width: 0; height: 32px; }
+/* the sections' names, on a phone only: on a wide screen the panel shows enough at once */
+.cm-jump { display: none; }
+@media (max-width: 900px) {
+  .cm-jump { display: block; position: sticky; top: 0; z-index: 2; padding: 8px 0; padding-inline: 16px 96px;   /* clear of the sheet's split and close buttons */
+    background: var(--slop-sheet-bg, var(--sl-surface)); border-bottom: 1px solid var(--sl-border); }
+  .cm-jump-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+  .cm-jump .sui-btn { flex: none; }
+  .cm-panel .sf-sec { scroll-margin-top: 62px; }
+}
+/* a finger needs room: the site's 44 px for what stands alone, a little less for rows in a list */
+@media (pointer: coarse) {
+  .cm-tools .sui-btn, .cm-panel .sui-btn, .cm-panel .sui-input, .cm-dlg .sui-btn, .cm-dlg .sui-input, .cm-viewer .sui-foot .sui-btn, .cm-theme, .cm-color { min-height: 44px; }
+  .cm-check, .cm-more summary, .cm-date-edit { min-height: 40px; align-items: center; }
+  .cm-x { min-width: 40px; min-height: 40px; }
+  .cm-check input { width: 20px; height: 20px; margin: 0; }
+  .cm-range { min-height: 36px; }
+}
+@media (max-width: 640px) { .sui-dlg.cm-viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; border-radius: 0; } }

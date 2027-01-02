@@ -1,10 +1,17 @@
 // Pages (page.js) as a PDF with real text and shapes: the bundled fonts are embedded as subsets, a character a family
 // lacks is set in Arimo or in the Noto font for its script (downloaded once, when the person agrees), right-to-left text
 // runs the right way, and a print shop's bleed and crop marks can be added. Classic script (browser), after fonts.js.
+// Text is pdf-text.js, loaded with the PDF library when the first PDF is made.
 // window.SlopPagePdf:
-//   build(pages, { bleed = 0, marks = false, title, lang, onProgress }) -> Promise<{ bytes, missing }>
+//   prepare(pages, { lang }) -> Promise<boolean>
+//       the language fonts the pages need, asked for once and then used for measuring and on screen too. True when they
+//       change the measure of a text: lay the pages out again before build(). Throws an error with name 'FontsNeeded'
+//       and langs: [words] when the person says no or the download fails (why: what went wrong, when that is known);
+//       then there is no PDF to make
+//   build(pages, { bleed = 0, marks = false, title, lang, onProgress }) -> Promise<{ bytes, missing, sheet }>
 //       lang: the document's language; with its other text it says whether Chinese characters are Japanese, Korean …
-//       missing: characters no font could set (written as "?")
+//       missing: characters no font on this computer can draw       sheet: { w, h } the paper in mm, with bleed and marks
+//   Besides the shapes of page.js, a text or an image may carry turn { deg, x, y } (clockwise about a point) and alpha.
 (function () {
   'use strict';
   if (window.SlopPagePdf) return;
@@ -25,86 +32,11 @@
     }
     return loaded.get(path);
   }
-  // in this order where one needs another: bidi.js takes the script tables as it loads
-  const libs = () => Promise.all([script('PDFLib', '../../vendor/pdf-lib/pdf-lib.min.js'), script('fontkit', '../../vendor/fontkit/fontkit.min.js'),
-    script('SlopPdfRuns', '../fonts/pdf-runs.js'), script('SlopScripts', '../fonts/scripts.js').then(() => script('SlopBidi', '../fonts/bidi.js')).then(() => script('SlopFontJIT', '../fonts/jit.js'))]);
-
-  /** Every face a document needs: parsed once for its glyph set, embedded once. */
-  function faces(doc) {
-    const made = new Map();
-    async function get(key, load) {
-      if (!made.has(key)) {
-        made.set(key, (async () => {
-          // read for its glyphs at once, put into the document only when a run is set in it
-          return (await load()).filter(Boolean).map((data) => {
-            const face = { kit: window.fontkit.create(new Uint8Array(data)), pdf: null };
-            face.embed = async () => face.pdf || (face.pdf = await window.SlopPdfRuns.embed(doc, data));
-            return face;
-          });
-        })().catch(() => []));
-      }
-      return made.get(key);
-    }
-    const family = (id, bold, italic) => get(`${id}|${!!bold}|${!!italic}`, () => window.SlopPageFonts.bytes(id, bold, italic));
-    const noto = (pack, bold) => get(`noto:${pack}|${!!bold}`, async () => [await window.SlopFontJIT.bytes(pack, { bold })]);
-    return { family, noto };
-  }
-
-  const has = (face, cp) => !!face && face.kit.hasGlyphForCodePoint(cp);
-  /** Spaces, digits and punctuation: set in the font of the letters around them. */
-  const neutral = (ch) => /[\s0-9!-/:-@[-`{-~\u00a0-\u00bf\u2000-\u206f]/.test(ch);
-
-  /** Which face sets each character of one text, and the faces by key. */
-  async function choose(op, store, missing) {
-    const own = await store.family(op.font, op.bold, op.italic), sans = await store.family('sans', op.bold, op.italic);
-    const byKey = new Map([...own.map((f, i) => ['own' + i, f]), ['sans', sans[0]]]);
-    const pick = new Map();
-    for (const ch of new Set(op.s)) {
-      const cp = ch.codePointAt(0), mine = own.findIndex((f) => has(f, cp));
-      if (mine >= 0) pick.set(ch, 'own' + mine);
-      else if (has(sans[0], cp)) pick.set(ch, 'sans');
-      else {
-        const pack = window.SlopFontJIT.packFor(cp, store.hint, store.lang);   // judged by the whole document, not one line
-        const [face] = pack ? await store.noto(pack, op.bold) : [];
-        if (has(face, cp)) { pick.set(ch, pack); byKey.set(pack, face); } else { missing.add(ch); pick.set(ch, null); }
-      }
-    }
-    return { pick, byKey };
-  }
-
-  /** A run of a CFF font (the Chinese, Japanese and Korean packs) drawn as its outlines. Their subsets come out broken for
-   * some characters (the font library drops subroutines a glyph needs: 成 vanished from 成人の日), so the shapes are taken
-   * from the whole font instead. Sharp at any size; not selectable as text. */
-  function outline(PL, page, face, text, x, y, size, c) {
-    const run = face.kit.layout(text), k = size / face.kit.unitsPerEm;
-    let pen = x;
-    run.glyphs.forEach((glyph, i) => {
-      const at = run.positions[i], d = glyph.path.scale(1, -1).toSVG();
-      if (d) page.drawSvgPath(d, { x: pen + at.xOffset * k, y: y + at.yOffset * k, scale: k, color: PL.rgb(...c), borderWidth: 0 });
-      pen += at.xAdvance * k;
-    });
-  }
-
-  async function drawText(PL, page, op, place, store, missing) {
-    const { pick, byKey } = await choose(op, store, missing);
-    const text = Array.from(op.s, (ch) => (pick.get(ch) === null ? '?' : ch)).join('');
-    const others = [...byKey].filter(([k, f]) => f && k !== 'sans' && !k.startsWith('own') && [...pick.values()].includes(k)).map(([, f]) => f);
-    // punctuation joins its neighbours' font only when that font has it (the Arabic one has no brackets)
-    const fontOf = (cp) => { const ch = String.fromCodePoint(cp); const k = pick.get(ch) || 'own0'; return neutral(ch) && k === 'own0' && others.every((f) => has(f, cp)) ? null : k; };
-    const runs = window.SlopBidi.segments(text, { fontOf });
-    const size = op.size * PT, c = rgb01(op.fill);
-    const set = runs.map((r) => {
-      const face = byKey.get(r.font || 'own0') || byKey.get('own0') || byKey.get('sans');
-      return { r, face, width: (face.kit.layout(r.text).advanceWidth / face.kit.unitsPerEm) * size };
-    });
-    const total = set.reduce((n, x) => n + x.width, 0);
-    let x = place.x(op.x) - (op.align === 'center' ? total / 2 : op.align === 'right' ? total : 0);
-    for (const { r, face, width } of set) {
-      if (face.kit['CFF '] && !r.rtl) outline(PL, page, face, r.text, x, place.y(op.y), size, c);
-      else window.SlopPdfRuns.drawRun(PL, page, await face.embed(), { text: r.text, x, y: place.y(op.y), size, rtl: r.rtl, shaped: true }, { color: c });
-      x += width;
-    }
-  }
+  // in this order where one needs another: fontkit shapes Hindi, Bengali, Tamil and their like with the regenerator runtime,
+  // and bidi.js takes the script tables as it loads
+  const libs = () => Promise.all([script('PDFLib', '../../vendor/pdf-lib/pdf-lib.min.js'), script('SlopPdfRuns', '../fonts/pdf-runs.js'), script('SlopPagePdfText', 'pdf-text.js'),
+    script('regeneratorRuntime', '../../vendor/regenerator-runtime/runtime.js').then(() => script('fontkit', '../../vendor/fontkit/fontkit.min.js')),
+    script('SlopScripts', '../fonts/scripts.js').then(() => script('SlopBidi', '../fonts/bidi.js')).then(() => script('SlopFontJIT', '../fonts/jit.js'))]);
 
   const rgb01 = (hex) => { const m = /^#([0-9a-f]{6})$/i.exec(hex || ''); const n = m ? parseInt(m[1], 16) : 0x111111; return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255]; };
 
@@ -144,28 +76,33 @@
     }
   }
 
-  /** The characters neither a text's own font nor Arimo has: only for these is a Noto font asked for. */
-  async function uncovered(pages, store) {
-    const rest = new Set();
-    for (const op of pages.flatMap((p) => p.ops.filter((o) => o.t === 'text'))) {
-      const own = await store.family(op.font, op.bold, op.italic), sans = await store.family('sans', op.bold, op.italic);
-      for (const ch of op.s) { const cp = ch.codePointAt(0); if (!own.some((f) => has(f, cp)) && !has(sans[0], cp)) rest.add(ch); }
-    }
-    return [...rest].join('');
+  /** The letters neither their text's own font nor Arimo has, their packs, and whose Chinese characters they are. */
+  async function needs(pages, lang) {
+    await libs();
+    const S = window.SlopScripts, text = await window.SlopPagePdfText.uncovered(pages), han = S.hanFor(text, lang || navigator.language);
+    return { text, han, packs: S.packsFor(text, null, { han }) };
+  }
+  async function fetched({ text, packs }, lang) {
+    if (!packs.length) return false;
+    let why = '', got = false, changed = false;
+    try {
+      got = await window.SlopFontJIT.ready(text, null, { lang });
+      if (got) changed = await window.SlopPageFonts.language(packs);
+    } catch (e) { console.warn(e); got = false; why = /fetch|load|network/i.test(e && e.message) ? e.message : ''; }   // what a person can act on
+    if (got) return changed;
+    throw Object.assign(new Error('A font was not downloaded'), { name: 'FontsNeeded', why, langs: packs.map((id) => window.SlopScripts.PACKS[id].label) });
   }
 
+  const prepare = async (pages, opts = {}) => fetched(await needs(pages, opts.lang), opts.lang);
+
   async function build(pages, opts = {}) {
-    await libs();
+    const need = await needs(pages, opts.lang);
+    await fetched(need, opts.lang);
     const PL = window.PDFLib, bleed = opts.bleed || 0, outer = bleed + (opts.marks ? bleed + MARK : 0);
     const doc = await PL.PDFDocument.create({ updateMetadata: false });
     doc.registerFontkit(window.fontkit);
     if (opts.title) doc.setTitle(opts.title, { showInWindowTitleBar: true });
-    const store = faces(doc), picture = pictures(doc), missing = new Set();
-    // other scripts: ask for their fonts once, for the whole document
-    const rest = await uncovered(pages, store);
-    store.hint = rest;
-    store.lang = opts.lang;
-    if (rest) await window.SlopFontJIT.ready(rest, () => false, { lang: opts.lang }).catch(() => false);
+    const picture = pictures(doc), words = window.SlopPagePdfText.create(PL, doc, need);
     for (let n = 0; n < pages.length; n++) {
       const p = pages[n];
       const W = (p.w + 2 * outer) * PT, H = (p.h + 2 * outer) * PT;
@@ -192,16 +129,18 @@
         else if (op.t === 'path') page.drawSvgPath(op.d, Object.assign({ x: place.x(0), y: place.y(0), scale: PT, borderWidth: op.stroke ? op.sw || 0.2 : 0 }, paint(op)));
         else if (op.t === 'image' && op.ref && op.ref.url) {
           const im = await picture(op);
-          if (im) page.drawImage(im, { x: place.x(op.x), y: place.y(op.y + op.h), width: op.w * PT, height: op.h * PT });
-        } else if (op.t === 'text') await drawText(PL, page, op, place, store, missing);
+          if (im && op.turn) page.pushOperators(PL.pushGraphicsState(), window.SlopPagePdfText.turned(PL, op.turn, place));
+          if (im) page.drawImage(im, { x: place.x(op.x), y: place.y(op.y + op.h), width: op.w * PT, height: op.h * PT, opacity: op.alpha == null ? undefined : op.alpha });
+          if (im && op.turn) page.pushOperators(PL.popGraphicsState());
+        } else if (op.t === 'text') await words.draw(page, op, place);
       }
       page.pushOperators(PL.popGraphicsState());
       if (opts.marks) cropMarks(PL, page, trim, bleed);
       if (opts.onProgress) opts.onProgress((n + 1) / pages.length);
       if (n % 3 === 2) await new Promise((r) => setTimeout(r, 0));
     }
-    return { bytes: await doc.save(), missing: [...missing] };
+    return { bytes: await doc.save(), missing: [...words.missing], sheet: pages.length ? { w: pages[0].w + 2 * outer, h: pages[0].h + 2 * outer } : null };
   }
 
-  window.SlopPagePdf = { build, neutral };
+  window.SlopPagePdf = { prepare, build };
 })();

@@ -66,9 +66,10 @@
       $('#tab-my').click();
       $('#st-my-zone').value = 'Europe/London';
       $('#st-my-zone').dispatchEvent(new Event('input', { bubbles: true }));
-      const li = await until(() => $('#st-my-out li'), 'a window in My time');
+      // on a Saturday or Sunday nobody works, and the list says so in a line of its own
+      const row = await until(() => $('#st-my-out li, #st-my-out .st-note'), 'a window in My time');
       await sleep(700);
-      expect(li.isConnected).toBe(true);
+      expect(row.isConnected).toBe(true);
     });
   });
 

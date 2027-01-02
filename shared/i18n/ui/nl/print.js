@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('nl', {
   'ui.print.copies_n': 'Het afdrukvenster van de browser kiest de exemplaren: stel daar {n} in.',
   'ui.print.copies_one': 'Het afdrukvenster van de browser kiest het aantal exemplaren.',
   'ui.print.save_hint': 'Kies in het afdrukvenster als bestemming Opslaan als pdf.',
+  'ui.print.no_viewer': 'Deze browser kan een pdf niet vanaf hier afdrukken. Sla het bestand op, open het en druk het daar af.',
+  'ui.print.saved': 'Opgeslagen als {name}. Open het bestand en druk het daar af.',
   'ui.print.save_pdf': 'Opslaan als pdf',
   'ui.print.nothing_page': 'Er is niets om af te drukken op deze pagina',
   'ui.print.prepare_failed': 'De pagina kon niet worden voorbereid: {error}',

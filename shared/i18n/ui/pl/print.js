@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('pl', {
   'ui.print.copies_n': 'Okno drukowania przeglądarki wybiera kopie: ustaw tam {n}.',
   'ui.print.copies_one': 'Okno drukowania przeglądarki wybiera liczbę kopii.',
   'ui.print.save_hint': 'W oknie drukowania wybierz jako cel Zapisz jako PDF.',
+  'ui.print.no_viewer': 'Ta przeglądarka nie może wydrukować stąd pliku PDF. Zapisz plik, otwórz go i wydrukuj.',
+  'ui.print.saved': 'Zapisano jako {name}. Otwórz plik i wydrukuj go.',
   'ui.print.save_pdf': 'Zapisz jako PDF',
   'ui.print.nothing_page': 'Nie ma tu nic do wydrukowania na tej stronie',
   'ui.print.prepare_failed': 'Nie udało się przygotować strony: {error}',

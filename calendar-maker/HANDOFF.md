@@ -6,12 +6,14 @@ Out: vector PDF (bleed, crop marks), PNG, print, .ics and a `.calendar.json` des
 
 ## Files
 - `js/core/design.js` (`CalDesign`): every setting, its default and limits. Everything goes through `normalize`.
+- `js/core/own.js` (`CalOwn`): the person's own dates: repeats, several days, a pasted list, an .ics rule. `js/core/ics-events.js` writes them out.
 - `js/core/marks.js` (`CalMarks`): what each day carries, named in the right language. `js/core/presets.js`: the ready looks.
-- `js/layouts/common.js` (themes, header pieces, mini month), `month.js`, `list.js`, `year.js`, `planner.js`, `week.js`,
+- `js/layouts/common.js` (themes, header pieces, mini month), `names.js` (names that shrink, wrap, and are counted when they do not fit), `month.js`, `list.js`, `year.js`, `planner.js`, `week.js`,
   `birthday.js`, `build.js`.
   Pure: a design and its days become pages of shapes in millimetres (`shared/pagedraw`), so Node tests draw them all.
-- `js/app/*.js`: state (undo, autosave in SlopSession, pictures), data (days, picture crops), preview, panel and its parts,
-  export, main. `js/commands.js`, `js/ai-commands.js` (also the WebMCP and MCP bridge tools).
+- `js/app/*.js`: state (the design, pictures and watermark, undo and redo over all three), keep (autosave, and following another tab),
+  photos (a slot a month, which part shows), dates and date-dialogs, share, data (days, picture crops), preview, panel and its parts,
+  export and export-files (.ics, the saved design: .json, or .zip with its pictures), main. `js/commands.js`, `js/ai-commands.js` (also the WebMCP and MCP bridge tools).
 
 ## Shared pieces it added
 - `shared/holidays/`: see its HANDOFF. Data in `vendor/holidays/` (generated, MIT).
@@ -29,7 +31,8 @@ Out: vector PDF (bleed, crop marks), PNG, print, .ics and a `.calendar.json` des
 
 ## Known gaps
 - The app's own words are English and Swedish; other languages read English.
-- Holiday tables cover 2024 to 2040 (a few countries stop at 2035); other years show none and the page says so.
+- Holiday tables cover 2024 to 2040; some countries end earlier (Sri Lanka 2027, India 2035). The page names the country and its years.
+- Carlito in bold italic loses letters in a PDF read back with pdf.js: no layout combines the two.
 - Hebrew, Arabic, CJK and other scripts need their Noto font: the PDF export asks before downloading it once.
 - No name days (namnsdagar): no freely licensed list was found to ship.
 - The week layout gives 52 or 53 pages: every week that has a day of the year.

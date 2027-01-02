@@ -110,7 +110,7 @@ test('the address is readable, carries every setting back, and old links still o
   const d = design({ layout: 'list', lang: 'sv-SE', weekNums: 'iso', countries: [{ cc: 'SE' }, { cc: 'CH', region: 'ZH' }], extras: ['world', 'family'],
     art: '', titleFont: '', accent: '#aa3344', redSaturday: true, colSizes: [200, 100], custom: { w: 300, h: 400 }, paper: 'custom', columns: ['', '', '', ''] });
   const hash = Url.pack(d);
-  assert.match(hash, /^#layout=list&/);
+  assert.match(hash, /(#|&)layout=list&/);
   assert.match(hash, /&countries=SE,CH:ZH&/);
   assert.match(hash, /&art=none&/);
   assert.doesNotMatch(hash, /%22|%7B|[{}"]/);
@@ -127,4 +127,10 @@ test('the list has no top row when no column has a name, unless it is asked for'
   };
   assert.ok(top({}) < top({ headRow: true }), 'the days start higher up without the row');
   assert.ok(top({}) < top({ columns: ['Anna', 'Ben'] }));
+});
+
+test('a link always names its year, the usual one too, since that moves on every August', () => {
+  const usual = Design.defaults();
+  assert.match(Url.pack({ ...usual, layout: 'list' }), new RegExp('^#year=' + usual.year + '&layout=list$'));
+  assert.equal(Url.pack({ ...usual, year: usual.year + 1 }), '#year=' + (usual.year + 1));
 });
