@@ -8,7 +8,8 @@
  *   icon (action) one of the ICONS names below, or none for a label-only button.
  * A host 600 px wide or less collapses the actions into the menu (ResizeObserver). The dirty dot shows unsaved changes.
  * Keyboard: Tab reaches every control. The ⋯ button (Enter, Space or ArrowDown) opens the menu; ArrowUp and ArrowDown
- * move in it, Home and End jump, Escape or Tab closes it, and focus goes back to the ⋯ button.
+ * move in it, Home and End jump, Escape or Tab closes it, and focus goes back to the ⋯ button. The menu hangs from the
+ * button's far edge and is moved sideways where that would take it out of the window (a phone).
  * Colours come only from the --sl-* tokens that shared/theme/theme.js sets on every page. */
 (function (g) {
   'use strict';
@@ -107,11 +108,22 @@
       const any = items.some((i) => !i.separator);
       more.hidden = !any;
       if (!any) closeMenu(false);
+      if (st.open) place();
     }
     const menuButtons = () => [...menuEl.querySelectorAll('.sab-item:not([disabled])')];
+    /** Inside the window: the ⋯ button is not always the last thing in the header. */
+    function place() {
+      menuEl.style.transform = '';
+      const r = menuEl.getBoundingClientRect(), width = document.documentElement.clientWidth, edge = 8;
+      const dx = r.left < edge ? edge - r.left : Math.min(0, Math.max(edge - r.left, width - edge - r.right));
+      if (dx) menuEl.style.transform = `translateX(${Math.round(dx)}px)`;
+    }
+    const resized = () => { if (st.open) place(); };
+    g.addEventListener('resize', resized);
     function openMenu(first) {
       if (!menuButtons().length) return;
       menuEl.hidden = false; st.open = true;
+      place();
       moreBtn.setAttribute('aria-expanded', 'true');
       const list = menuButtons();
       (first === 'last' ? list[list.length - 1] : list[0]).focus();
@@ -163,6 +175,7 @@
       destroy() {
         if (ro) ro.disconnect();
         document.removeEventListener('pointerdown', outside);
+        g.removeEventListener('resize', resized);
         host.replaceChildren();
         host.classList.remove('sab-host');
       },

@@ -1,19 +1,23 @@
 /* SlopPdfRuns: one run of text written into a pdf-lib page as positioned glyphs, for every app that saves text in any writing
  * system (Slop Docs, Slop PDF). pdf-lib's drawText re-shapes the text and drops the shaper's positions (Arabic marks, Indic
  * signs and kerning land in the wrong place); this writes the glyphs where the shaper put them, in Tm/Tj chunks.
- * It also fixes two pdf-lib/fontkit problems for every caller:
+ * It also fixes three pdf-lib/fontkit problems for every caller:
  *   - fontkit 1.1.1 writes a CFF subset (Noto Sans CJK and other OpenType/CFF fonts) whose header offSize is 24, which PDF
  *     readers refuse ("Bad offSize"); embed()/fixCff() set it to 4 (the rest of the subset is sound);
  *   - a glyph with no character of its own (the dots Noto Sans Arabic draws as separate marks) would map to nothing in the
  *     ToUnicode table, and readers show a control code there; it maps to U+034F (combining grapheme joiner: invisible,
  *     ignored by search). A shaped run whose glyphs do not spell it in order also carries its text as ActualText.
+ *   - fontkit stops with an error at a mark its font gives no place for (Malayalam, Telugu and Punjabi words); mend() makes it
+ *     leave that mark where it is, as browsers do.
  * Classic script with no DOM use: window.SlopPdfRuns, and module.exports for Node.
  *   embed(pdfDoc, bytes) → Promise<PDFFont>         a subset font, CFF-fixed (pdfDoc needs registerFontkit first)
- *   fixCff(pdfFont) → pdfFont
- *   glyphs(pdfFont, run) → [{ g, x, y, adv }]       run: { text, x, y, size, rtl, shaped, advance(cp) }
+ *   fixCff(pdfFont) → pdfFont ; mend(fontkitFont) → fontkitFont
+ *   glyphs(pdfFont, run) → [{ g, x, y, adv }]       run: { text, x, y, size, rtl, shaped, mirror, advance(cp) }
  *       shaped: fontkit layout with its positions, in the run's direction (right-to-left comes out in visual order);
  *       else one glyph per character from the cmap (reversed and brackets mirrored when rtl), advanced by advance(cp)
  *       in points (default: the glyph's own width) — for faces measured that way by the app's layout
+ *       mirror: a shaped right-to-left run also turns its brackets, as the browser does (shared/pagedraw; the text read
+ *       out of the file keeps them as written). Not for a font that turns them itself (the rtlm feature)
  *   drawRun(PL, page, pdfFont, run, { color: [r, g, b], opacity, skew, bold }) → number of glyphs drawn
  *   visualChars(text, rtl) → the characters of an unshaped run in drawing order */
 (function (root, factory) {
@@ -24,11 +28,17 @@
   'use strict';
   const CGJ = [0x34f];
   const MIRROR = { '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<', '«': '»', '»': '«', '‹': '›', '›': '‹' };
-  const fontNames = new WeakMap();
+  const fontNames = new WeakMap(), mended = new WeakSet();
 
   function visualChars(text, rtl) {
     const chars = Array.from(String(text || ''));
     return rtl ? chars.reverse().map((c) => MIRROR[c] || c) : chars;
+  }
+
+  /** A shaped run's text as it goes to the shaper: with its brackets turned when the run asks for it. */
+  function shapedText(font, run) {
+    const text = String(run.text);
+    return run.mirror && run.rtl && !(font.availableFeatures || []).includes('rtlm') ? text.replace(/[()[\]{}<>«»‹›]/g, (c) => MIRROR[c]) : text;
   }
 
   function fixCff(pf) {
@@ -55,13 +65,25 @@
     return id.toString(16).padStart(4, '0');
   }
 
+  function mend(font) {
+    const engine = font._layoutEngine && font._layoutEngine.engine, proto = engine && engine.GPOSProcessor && Object.getPrototypeOf(engine.GPOSProcessor);
+    if (!proto || !proto.applyAnchor || mended.has(proto)) return font;
+    const apply = proto.applyAnchor;
+    proto.applyAnchor = function (mark, base, index) { if (mark.markAnchor && base) apply.call(this, mark, base, index); };
+    mended.add(proto);
+    return font;
+  }
+
   function glyphs(pf, run) {
     const font = pf.embedder.font, sc = run.size / font.unitsPerEm, out = [];
     if (run.shaped) {
-      const r = font.layout(String(run.text), undefined, undefined, undefined, run.rtl ? 'rtl' : 'ltr');
+      mend(font);
+      const r = font.layout(shapedText(font, run), undefined, undefined, undefined, run.rtl ? 'rtl' : 'ltr');
+      const order = r.glyphs.map((g, i) => [g, r.positions[i]]);
+      // fontkit turns a right-to-left run round only in a font with layout tables; Arimo and its like here have none
+      if (run.rtl && !font.GSUB && !font.GPOS && !font.morx) order.reverse();
       let pen = 0;
-      r.glyphs.forEach((g, i) => {
-        const p = r.positions[i];
+      order.forEach(([g, p]) => {
         out.push({ g, x: run.x + (pen + p.xOffset) * sc, y: run.y + p.yOffset * sc, adv: g.advanceWidth * sc });
         pen += p.xAdvance;
       });
@@ -110,5 +132,5 @@
     return list.length;
   }
 
-  return { embed, fixCff, glyphs, drawRun, visualChars, fontName, CGJ, MIRROR };
+  return { embed, fixCff, mend, glyphs, drawRun, visualChars, fontName, CGJ, MIRROR };
 });

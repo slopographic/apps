@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('ko', {
   'ui.print.copies_n': '부수는 브라우저의 인쇄 대화 상자에서 선택합니다. 거기서 {n}부로 설정하세요.',
   'ui.print.copies_one': '부수는 브라우저의 인쇄 대화 상자에서 선택합니다.',
   'ui.print.save_hint': '인쇄 대화 상자에서 대상으로 PDF로 저장을 선택하세요.',
+  'ui.print.no_viewer': '이 브라우저에서는 여기서 PDF를 인쇄할 수 없습니다. 파일을 저장한 다음 열어서 인쇄하세요.',
+  'ui.print.saved': '{name}(으)로 저장했습니다. 파일을 열어 인쇄하세요.',
   'ui.print.save_pdf': 'PDF로 저장',
   'ui.print.nothing_page': '이 페이지에는 인쇄할 항목이 없습니다',
   'ui.print.prepare_failed': '페이지를 준비할 수 없습니다: {error}',

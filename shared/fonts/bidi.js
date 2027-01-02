@@ -1,7 +1,7 @@
 /* SlopBidi: lays one line of text out for drawing left to right, when it mixes directions (Arabic or Hebrew with Latin
  * and digits) or fonts. A compact form of the Unicode Bidirectional Algorithm (UAX #9): strong types, European and
- * Arabic digits (W2, W7), neutrals take the direction around them (N1, N2), levels (I1, I2), and runs reversed from the
- * highest level down (L2). Explicit embedding controls (LRE, RLO, isolates) are not read: they are treated as neutrals.
+ * Arabic digits (W2, W7), the sign between two numbers (W4), neutrals take the direction around them (N1, N2), levels
+ * (I1, I2), and runs reversed from the highest level down (L2). Explicit embedding controls (LRE, RLO, isolates) are not read: they are treated as neutrals.
  * Pure, no DOM; needs SlopScripts (scripts.js) for the script of each character. The Node tests load it.
  *   segments(text, { base: 'auto' | 'ltr' | 'rtl', fontOf(cp) -> key or null })
  *     -> [{ text, rtl, level, font }] in visual order, left to right. Each segment's text stays in logical order: a
@@ -29,15 +29,23 @@
     for (const ch of String(text || '')) { const t = typeOf(ch.codePointAt(0)); if (t === 'L') return 'ltr'; if (t === 'R' || t === 'AL') return 'rtl'; }
     return 'ltr';
   }
+  const POINTS = [0x2c, 0x2e, 0x2f, 0x3a, 0xa0], SIGNS = [0x2b, 0x2d];   // , . / : and the space that keeps a number together; + -
   /** Resolved levels for the code points of one line. */
   function levels(cps, baseLevel) {
     const t = cps.map(typeOf);
     let strong = baseLevel ? 'R' : 'L';
-    for (let i = 0; i < t.length; i++) {                     // W2, W3 and W7
+    for (let i = 0; i < t.length; i++) {                     // W2 and W3
       if (t[i] === 'L' || t[i] === 'R' || t[i] === 'AL') strong = t[i];
       if (t[i] === 'EN' && strong === 'AL') t[i] = 'AN';
-      else if (t[i] === 'EN' && strong === 'L') t[i] = 'L';
       if (t[i] === 'AL') t[i] = 'R';
+    }
+    for (let i = 1; i < t.length - 1; i++) {                 // W4: 17:30, 3/4 and 12.5 are one number
+      if (t[i] === 'N' && t[i - 1] === t[i + 1] && ((t[i - 1] === 'EN' && SIGNS.includes(cps[i])) || (/^[EA]N$/.test(t[i - 1]) && POINTS.includes(cps[i])))) t[i] = t[i - 1];
+    }
+    strong = baseLevel ? 'R' : 'L';
+    for (let i = 0; i < t.length; i++) {                     // W7
+      if (t[i] === 'L' || t[i] === 'R') strong = t[i];
+      if (t[i] === 'EN' && strong === 'L') t[i] = 'L';
     }
     const dir = (x) => (x === 'L' ? 'L' : x === 'R' || x === 'EN' || x === 'AN' ? 'R' : null);
     const sos = baseLevel ? 'R' : 'L';

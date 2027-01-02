@@ -82,12 +82,6 @@
       expect(dlg().querySelector('.sp-help').classList.contains('sp-err')).toBe(true);
       await closeAll();
     });
-    it('shows a PDF blob in the viewer and disables the page-setup fields', async () => {
-      P.open({ title: 'Doc', blob: new Blob(['%PDF-1.4'], { type: 'application/pdf' }) });
-      expect(field('Paper').disabled).toBe(true);
-      expect(preview().getAttribute('src')).toMatch(/^blob:/);
-      await closeAll();
-    });
   });
 
   describe('fromElement()', () => {

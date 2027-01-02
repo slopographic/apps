@@ -22,8 +22,8 @@
 .sab-ic { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .sab-more { position: relative; flex: none; }
 .sab-more-btn { padding: 6px 10px; }
-.sab-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; display: grid; gap: 2px; min-width: 220px; padding: 6px; border: 1px solid var(--sl-border); border-radius: 10px; background: var(--sl-surface); color: var(--sl-text); box-shadow: 0 12px 30px rgba(0, 0, 0, .22); }
-.sab-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 6px; background: none; color: var(--sl-text); font: 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: left; cursor: pointer; }
+.sab-menu { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 60; display: grid; gap: 2px; min-width: 220px; max-width: calc(100vw - 16px); padding: 6px; border: 1px solid var(--sl-border); border-radius: 10px; background: var(--sl-surface); color: var(--sl-text); box-shadow: 0 12px 30px rgba(0, 0, 0, .22); }
+.sab-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 6px 10px; border: 0; border-radius: 6px; background: none; color: var(--sl-text); font: 14px/1.2 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: start; cursor: pointer; }
 .sab-item:hover:not([disabled]) { background: color-mix(in srgb, var(--sl-accent) 14%, transparent); }
 .sab-item:focus-visible { background: color-mix(in srgb, var(--sl-accent) 14%, transparent); outline-offset: -2px; }
 .sab-item[disabled] { opacity: .45; cursor: default; }

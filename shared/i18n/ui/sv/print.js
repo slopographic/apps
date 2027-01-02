@@ -24,6 +24,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'ui.print.copies_n': 'Webbläsarens utskriftsdialog väljer antal kopior: ange {n} där.',
   'ui.print.copies_one': 'Webbläsarens utskriftsdialog väljer antalet kopior.',
   'ui.print.save_hint': 'Välj Spara som PDF som mål i utskriftsdialogen.',
+  'ui.print.no_viewer': 'Den här webbläsaren kan inte skriva ut en PDF härifrån. Spara filen, öppna den och skriv ut därifrån.',
+  'ui.print.saved': 'Sparad som {name}. Öppna filen och skriv ut därifrån.',
   'ui.print.save_pdf': 'Spara som PDF',
   'ui.print.nothing_page': 'Inget att skriva ut på den här sidan',
   'ui.print.prepare_failed': 'Det gick inte att förbereda sidan: {error}',
