@@ -95,6 +95,8 @@ window.SlopI18n && window.SlopI18n.add('sv', {
   'calendar-maker.cal.week_us': 'USA',
   'calendar-maker.cal.title': 'Rubrik',
   'calendar-maker.cal.title_hint': 'Familjens eller företagets namn',
+  'calendar-maker.cal.cover': 'Försättsblad med rubrik och bild',
+  'calendar-maker.cal.undated': 'Utan datum: en sida att kopiera',
   'calendar-maker.cal.renames': 'Egna namn',
   'calendar-maker.cal.renames_hint': 'Ett per rad: namnet som det skrivs ut, =, ditt eget. Månader, veckodagar och helgdagar.',
   'calendar-maker.cal.renames_example': 'januari = Snömånaden',

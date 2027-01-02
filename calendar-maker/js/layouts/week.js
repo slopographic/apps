@@ -14,24 +14,25 @@
     const page = L.newPage(ctx), { unit, font, design } = ctx;
     const st = { font, bold: true, size: Math.min(unit * 4, (unit * 2.5 * design.numberSize) / 100) }, small = { font, size: unit * 1.7 };
     const days = Array.from({ length: weeks * 7 }, (_, i) => D.add(first, i)), widest = (list, style) => list.reduce((m, s) => Math.max(m, page.width(s, style)), 0);
-    const beside = ctx.env.second ? widest(days.map(ctx.env.second), small) : 0, second = Math.min(1, (w * 0.3) / (beside || 1));
+    const beside = ctx.env.second && !design.undated ? widest(days.map(ctx.env.second), small) : 0, second = Math.min(1, (w * 0.3) / (beside || 1));
     const room = w - unit * 2.4 - (beside ? beside * second + unit : 0);
     const need = (form) => room / widest(days.map((k) => dated(ctx, k, form)), st);
     const form = need('long') < 0.75 ? 'short' : 'long';
     return { form, size: st.size * Math.min(1, need(form) * 0.999), second: small.size * second * 0.999 };
   }
-  const dated = (ctx, k, form) => ctx.weekdayName(D.weekday(k), form) + ' ' + ctx.dayMonth(k);
+  const dated = (ctx, k, form) => ctx.weekdayName(D.weekday(k), form) + (ctx.design.undated ? '' : ' ' + ctx.dayMonth(k));
 
   function box(page, ctx, r, k, look) {
     const { unit, colors, font, design } = ctx;
-    const info = ctx.day(k), pad = unit * 1.2, sw = Math.max(0.12, unit * 0.09);
+    const undated = design.undated, info = undated ? null : ctx.day(k), pad = unit * 1.2, sw = Math.max(0.12, unit * 0.09);
     const left = ctx.rtl ? r.x + r.w - pad : r.x + pad, right = ctx.rtl ? r.x + pad : r.x + r.w - pad;
     const align = ctx.rtl ? 'right' : 'left', other = ctx.rtl ? 'left' : 'right';
     const headH = unit * 5;
     page.rect(r.x, r.y, r.w, r.h, { stroke: colors.line, sw });
-    if (ctx.weekend.includes(D.weekday(k)) || (info && info.off)) page.rect(r.x, r.y, r.w, headH, { fill: colors.tint });
-    page.text(left, r.y + headH * 0.7, dated(ctx, k, look.form), { font, size: look.size, bold: true, fill: L.numberColor(ctx, k), align });
-    const second = ctx.env.second ? ctx.env.second(k) : '';
+    const dow = k ? D.weekday(k) : -1;   // the eighth box of a page without dates is for notes
+    if (ctx.weekend.includes(dow) || (info && info.off)) page.rect(r.x, r.y, r.w, headH, { fill: colors.tint });
+    if (k) page.text(left, r.y + headH * 0.7, dated(ctx, k, look.form), { font, size: look.size, bold: true, fill: undated ? (ctx.redDays.includes(dow) ? colors.off : colors.ink) : L.numberColor(ctx, k), align });
+    const second = ctx.env.second && !undated ? ctx.env.second(k) : '';
     if (second) page.text(right, r.y + headH * 0.7, second, { font, size: look.second, fill: colors.muted, align: other });
     if (info && info.moon != null) L.moon(page, ctx, ctx.rtl ? r.x + pad + unit : r.x + r.w - pad - unit, r.y + headH + unit * 1.6, unit, info.moon);
     const size = Math.max(L.LEAST, unit * 1.9), lineH = size * 1.25, top = r.y + headH + unit * 2.4;
@@ -42,14 +43,17 @@
   }
 
   function one(ctx, first, index, weeks) {
-    const { area, unit, colors, font, design } = ctx, numbered = design.weekNums !== 'off';
+    const { area, unit, colors, font, design } = ctx, { undated } = design, numbered = design.weekNums !== 'off' && !undated;
     const page = L.newPage(ctx);
-    const last = D.add(first, 6), mid = D.add(first, 3), { y, m } = D.parts(mid);
+    const last = D.add(first, 6), mid = D.add(first, 3), { y } = D.parts(mid), m = undated ? 6 : D.parts(mid).m;   // without dates: the picture of summer
     const under = Math.max(7.8, 6.7 + 4.6 * L.drop(ctx)), headH = unit * (under + 1.2);   // the dates stand below the loop of a written J
     const x = ctx.rtl ? area.x + area.w - (ctx.corners ? ctx.corners.list : 0) : area.x, align = ctx.rtl ? 'right' : 'left';
     L.dress(page, ctx, m);
-    const name = L.heading(page, ctx, x, area.y + unit * 5, ctx.monthName(y, m) + ' ' + ctx.number(y), unit * 4.6, { align, max: area.w * 0.75 });
-    page.text(x, area.y + unit * under, ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last) + (design.title ? '  ·  ' + design.title : ''), { font, size: unit * 2, fill: colors.muted, align, max: area.w * 0.75 });
+    const name = L.heading(page, ctx, x, area.y + unit * 5, undated ? design.title : ctx.monthName(y, m) + ' ' + ctx.number(y), unit * 4.6, { align, max: area.w * 0.75 });
+    if (undated) {   // a line to write the week on, in the far half beside a title
+      const from = (ctx.rtl ? -1 : 1) * area.w * (design.title ? 0.55 : 0), to = (ctx.rtl ? -1 : 1) * area.w * (design.title || !ctx.corners ? 1 : 0.6);
+      if (!(design.title && ctx.corners)) page.line(x + from, area.y + unit * 6, x + to, area.y + unit * 6, { stroke: colors.muted, sw: 0.2 });
+    } else page.text(x, area.y + unit * under, ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last) + (design.title ? '  ·  ' + design.title : ''), { font, size: unit * 2, fill: colors.muted, align, max: area.w * 0.75 });
     const number = '#' + ctx.number(ctx.weekNumber(first));
     // in the far corner, or beside the month where a sprig stands in that corner
     const big = { font, size: unit * 5, fill: colors.faint, bold: true };
@@ -65,17 +69,18 @@
       const rect = { x: ctx.rtl ? area.x + area.w - (c + 1) * w - c * gap : area.x + c * (w + gap), y: gridY + r * (h + gap), w, h };
       if (i < 7) left += box(page, ctx, rect, D.add(first, i), look);
       else if (design.art && design.artPlace === 'banner') Art.draw(page, design.art, rect, { month: m, seed: design.year + design.seed * 101 + index });
+      else if (undated) box(page, ctx, rect, '', look);
       else L.mini(page, ctx, { x: rect.x + rect.w * 0.08, y: rect.y + rect.h * 0.04, w: rect.w * 0.84, h: Math.min(rect.h * 0.92 - (ctx.rtl && ctx.corners ? ctx.corners.rows : 0), rect.w * 0.95) }, y, m);
     }
-    return { page, label: numbered ? number + ' · ' + ctx.dayMonth(first) : ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last), month: index, left };
+    return { page, label: undated ? ctx.weekdayName(D.weekday(first), 'long') + ' – ' + ctx.weekdayName(D.weekday(last), 'long') : numbered ? number + ' · ' + ctx.dayMonth(first) : ctx.dayMonth(first) + ' – ' + ctx.dayMonth(last), month: index, left };
   }
 
-  /** Every week that has a day of the months asked for. */
+  /** Every week that has a day of the months asked for; without dates, one page to copy. */
   function pages(ctx) {
     const a = ctx.months[0], b = ctx.months[ctx.months.length - 1];
     const from = D.weekStartOf(D.key(a.y, a.m, 1), ctx.weekStart), n = Math.floor(D.diff(from, D.key(b.y, b.m, D.daysIn(b.y, b.m))) / 7) + 1;
     const weeks = { from, n };
-    return Array.from({ length: n }, (_, i) => one(ctx, D.add(from, i * 7), i, weeks));
+    return Array.from({ length: ctx.design.undated ? 1 : n }, (_, i) => one(ctx, D.add(from, i * 7), i, weeks));
   }
   return { pages };
 });

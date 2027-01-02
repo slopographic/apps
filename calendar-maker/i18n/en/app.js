@@ -96,6 +96,8 @@ window.SlopI18n && window.SlopI18n.add('en', {
   'calendar-maker.cal.week_us': 'US',
   'calendar-maker.cal.title': 'Title',
   'calendar-maker.cal.title_hint': 'A family or company name',
+  'calendar-maker.cal.cover': 'Cover page with the title and a picture',
+  'calendar-maker.cal.undated': 'Without dates: one page to copy',
   'calendar-maker.cal.renames': 'Your own names',
   'calendar-maker.cal.renames_hint': 'One per line: the name as it is printed, =, your own. Months, weekdays and holidays.',
   'calendar-maker.cal.renames_example': 'January = Snow month',

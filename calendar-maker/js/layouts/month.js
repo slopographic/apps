@@ -1,6 +1,6 @@
 // One month per page: a wall calendar, with a photo or drawn artwork above or beside the grid, week numbers, small months
 // for the ones before and after, room for notes, and the holiday names in the days (or listed below when the days are too small to
-// hold words). Pure; also module.exports. window.CalMonth:  pages(ctx) -> [{ page, label, month }]
+// hold words), and a cover before the first when asked for. Pure; also module.exports. window.CalMonth:  pages(ctx) -> [{ page, label, month }]
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
   const api = factory(need('SlopDates', '../../../shared/calendar/grid.js'), need('CalLayout', './common.js'), need('SlopArt', '../../../shared/pagedraw/art/art.js'), need('CalNames', './names.js'));
@@ -182,6 +182,22 @@
     return { page, label: ctx.monthName(y, m) + ' ' + ctx.number(y), month: index, left };
   }
 
-  const pages = (ctx) => ctx.months.map((v, i) => one(ctx, v, i));
+  /** The cover: the first photo or the artwork over the whole page, and the title and year on a panel in the middle. */
+  function cover(ctx) {
+    const { design, paper, area, colors, font } = ctx, b = design.bleed, page = L.newPage(ctx), m = ctx.months[0].m;
+    const at = { x: -b, y: -b, w: paper.w + 2 * b, h: paper.h + 2 * b }, ref = design.photo !== 'none' && ctx.env.photo ? ctx.env.photo(0, at.w, at.h) : null;
+    L.dress(page, ctx, m);
+    if (ref) page.image(at.x, at.y, at.w, at.h, ref);
+    else if (design.art && design.artPlace === 'banner') Art.draw(page, design.art, at, { month: m === 1 ? 6 : m, seed: design.year + design.seed * 101 });
+    const short = Math.min(paper.w, paper.h), w = Math.min(area.w, short * 0.74), cx = paper.w / 2, cy = paper.h / 2, own = { font, size: short * 0.062, bold: true };
+    const years = L.years(ctx), lines = design.title ? page.wrap(design.title, own, w * 0.86, 3) : [], lineH = own.size * 1.3;
+    const size = Math.min(short * 0.2, (short * 0.2 * w * 0.8) / L.headingWidth(page, ctx, years, short * 0.2)), h = size * 1.5 + lines.length * lineH + (lines.length ? short * 0.05 : 0);
+    if (ref || (design.art && !ctx.corners)) page.rect(cx - w / 2, cy - h / 2, w, h, { fill: colors.paper, alpha: 0.92, r: short * 0.02 });
+    lines.forEach((s, i) => page.text(cx, cy - h / 2 + short * 0.05 + own.size * 0.8 + i * lineH, s, Object.assign({ fill: colors.ink, align: 'center' }, own)));
+    L.heading(page, ctx, cx, cy + h / 2 - size * 0.45, years, size, { align: 'center' });
+    return { page, label: L.title(ctx), month: null, left: 0 };
+  }
+
+  const pages = (ctx) => [...(ctx.design.cover ? [cover(ctx)] : []), ...ctx.months.map((v, i) => one(ctx, v, i))];
   return { pages };
 });

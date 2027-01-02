@@ -229,3 +229,37 @@ test('a paper size of one\'s own keeps the width and height typed, unless it is 
   }
   assert.equal(pages({ paper: 'custom', custom: { w: 200, h: 300 }, orient: 'landscape' })[0].page.w, 300);
 });
+
+test('a cover before the months: the title and the years, over the first photo or the artwork; off unless asked for', () => {
+  assert.equal(pages({}).length, 12);
+  for (const paper of ['A4', 'A6', 'card', 'slim']) for (const orient of ['portrait', 'landscape']) for (const art of ['', 'sea', 'flowers']) {
+    const all = pages({ cover: true, paper, orient, art, title: 'The Smiths and the Joneses of Little Puddleton', start: 7 });
+    assert.equal(all.length, 13);
+    const [front] = all, said = texts(front);
+    assert.match(said.map((o) => o.s).join(' '), /The Smiths.*2027–2028/);
+    assert.ok(said.every((o) => o.y > 0 && o.y < front.page.h && o.size > 1.4 && !o.s.includes('…')), paper);
+    const clip = front.page.ops.find((o) => o.t === 'clip');
+    if (art) assert.deepEqual([clip.w, clip.h], [front.page.w, front.page.h], 'the picture fills the page');
+  }
+  const asked = [], front = pages({ cover: true, photo: 'top', bleed: 3 }, 'en-GB', new Map(), { photo: (i, w, h) => { asked.push([i, w, h]); return { url: 'data:,' + i }; } })[0];
+  assert.equal(front.page.ops.find((o) => o.t === 'image').ref.url, 'data:,0');
+  assert.deepEqual(asked[0], [0, 216, 303], 'into the bleed');
+  assert.equal(pages({ cover: true, layout: 'year' }).length, 1);
+});
+
+test('a week without dates: one page with the seven weekdays and nothing of the year on it', () => {
+  const days = new Map([['2026-12-28', { off: true, moon: 1, list: [{ text: 'Holiday', kind: 'public', color: '' }] }]]);
+  for (const lang of ['en-GB', 'sv-SE', 'ar-EG']) for (const orient of ['portrait', 'landscape']) for (const art of ['', 'sea']) {
+    const all = pages({ layout: 'week', undated: true, weekNums: 'iso', orient, art }, lang, days, { second: () => '12' });
+    assert.equal(all.length, 1);
+    assert.equal(texts(all[0]).length, 7, 'the weekdays only');
+    assert.ok(words(all[0]).every((s) => !/[\d\u0660-\u0669#]/.test(s)));
+  }
+  assert.deepEqual(words(pages({ layout: 'week', undated: true, weekStart: 1, title: 'Our week' })[0]), ['Our week', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']);
+  assert.equal(pages({ layout: 'month', undated: true, count: 1 }).length, 1);
+});
+
+test('a language with no country starts its week as the country it is most used in does', () => {
+  const first = (lang) => { const [p] = pages({ mini: false, header: 'classic', art: '', dayNames: 'long' }, lang); return texts(p).filter((o) => o.bold && o.align === 'center').sort((a, b) => a.x - b.x)[0].s; };
+  assert.deepEqual([first('sv'), first('de'), first('fr'), first('en-US')], ['Måndag', 'Montag', 'Lundi', 'Sunday']);
+});

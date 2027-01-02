@@ -2,7 +2,7 @@
 // the calendar's language, the title, letterspaced small capitals, a mini month and the moon. Pure; also module.exports.
 // window.CalLayout:
 //   THEMES        context(design, env) -> ctx (colours, fonts, names, the printable area, sizes)
-//   newPage(ctx) -> page          title(ctx, months) -> string       moon(page, ctx, x, y, r, phase)
+//   newPage(ctx) -> page          title(ctx, months), years(ctx, months) -> string       headingWidth(page, ctx, text, size)      moon(page, ctx, x, y, r, phase)
 //   fitted(page, text, style, max, least) -> the size at which a text fits        LEAST: 5 pt, the smallest that is read
 //   heading(page, ctx, x, y, text, size, style)      the big name, in the title font
 //   drop(ctx) -> how far its letters hang below the line, as a share of size
@@ -60,6 +60,8 @@
     return format(lang, { [part]: form }).format(date);
   }
   const dayMonth = (lang, k) => (icelandic(lang) ? D.parts(k).d + '. ' + wordFor(lang, 'month', 'short', at(k)) : format(lang, { day: 'numeric', month: 'short' }).format(at(k)));
+  /** The country a language without one is most used in: the week of plain Swedish starts on a Monday. */
+  const likely = (lang) => { try { return new Intl.Locale(lang).maximize().region || ''; } catch (e) { return ''; } };
   const at = (k) => new Date(k + 'T12:00:00Z');
   const cap = (s, lang) => (s ? s.charAt(0).toLocaleUpperCase(lang) + s.slice(1) : s);
 
@@ -71,7 +73,7 @@
     const lang = env.lang || 'en';
     const colors = Object.assign({}, THEMES[design.theme] || THEMES.clean);
     if (design.accent) colors.accent = design.accent;
-    const region = (design.countries[0] && design.countries[0].cc) || (lang.match(/-([A-Z]{2})\b/) || [])[1] || '';
+    const region = (design.countries[0] && design.countries[0].cc) || (lang.match(/-([A-Z]{2})\b/) || [])[1] || likely(lang);
     const rules = D.weekRules(region);
     const weekStart = design.weekStart === 'auto' ? rules.first : design.weekStart;
     const short = Math.min(paper.w, paper.h);
@@ -156,6 +158,8 @@
     return [own, years.every((y) => own.includes(y)) ? '' : (own ? '  ·  ' : '') + years.join('–')];
   }
   const title = (ctx, months) => titled(ctx, months).join('');
+  const years = (ctx, months = ctx.months) => [...new Set([months[0].y, months[months.length - 1].y])].map(ctx.number).join('–');
+  const headingWidth = (page, ctx, text, size) => page.width(text, titleStyle(ctx, size));
   /** A long title is set smaller, and then cut; the year after it never is. */
   function headline(page, ctx, x, y, months, size, width) {
     const max = ctx.corners ? Math.min(width, ctx.paper.w - Math.min(ctx.paper.w, ctx.paper.h) * 0.4) : width;   // between the sprigs
@@ -254,5 +258,5 @@
     }));
   }
 
-  return { THEMES, LEAST, context, newPage, title, fitted, heading, drop, headline, caps, dress, strip, moon, color, numberColor, isRed, column, mini, listed, when, footed, cleared, pale };
+  return { THEMES, LEAST, context, newPage, title, years, headingWidth, fitted, heading, drop, headline, caps, dress, strip, moon, color, numberColor, isRed, column, mini, listed, when, footed, cleared, pale };
 });
