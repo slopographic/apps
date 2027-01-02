@@ -1,7 +1,7 @@
 // Days that are not public holidays but that people put on a wall calendar: Mother's and Father's Day (the date differs by
 // country), well-known international days and the days the clocks change. Pure; also module.exports. window.SlopDays:
 //   family(region, fromKey, toKey) -> [{ date, en, sv }]        world(fromKey, toKey) -> [{ date, en, sv }]
-//   clocks(region, fromKey, toKey) -> [{ date, en, sv }]        from the time zone data Intl carries; [] without summer time
+//   clocks(cc, fromKey, toKey, region?) -> [{ date, en, sv }]   from the time zone data Intl carries; [] without summer time
 (function (root, factory) {
   const need = (global, file) => root[global] || (typeof require === 'function' ? require(file) : null);
   const api = factory(need('SlopDates', '../calendar/grid.js'), need('SlopAstro', './astro.js'));
@@ -55,9 +55,21 @@
     ['Europe/London', 'GB IE PT IM JE GG'], ['Europe/Helsinki', 'BG CY EE FI GR LT LV RO UA'], ['America/New_York', 'US'], ['America/Toronto', 'CA'], ['Australia/Sydney', 'AU'],
     ['Pacific/Auckland', 'NZ'], ['America/Santiago', 'CL'], ['Asia/Jerusalem', 'IL'], ['Africa/Cairo', 'EG'], ['Asia/Beirut', 'LB'], ['Europe/Chisinau', 'MD'],
     ['America/Havana', 'CU'], ['America/Nuuk', 'GL'], ['Atlantic/Bermuda', 'BM'], ['America/Nassau', 'BS']]) for (const cc of list.split(' ')) ZONES[cc] = zone;
-  function clocks(region, from, to) {
-    const zone = ZONES[region];
-    if (!zone) return [];
+  // Parts of those countries that leave their clocks alone. Saint-Pierre-et-Miquelon goes with North America.
+  const SAME_ALL_YEAR = new Set(['AU-QLD AU-Brisbane AU-WA AU-NT', 'US-AZ US-HI US-AS US-GU US-MP US-PR US-VI US-UM', 'CA-SK CA-YT', 'CL-MA CL-AI',
+    'FR-971 FR-972 FR-973 FR-974 FR-976 FR-BL FR-MF FR-NC FR-PF FR-TF FR-WF'].join(' ').split(' '));
+  ZONES['FR-PM'] = 'America/Miquelon';
+  // What changed lately, which a browser's own time zone data may not know yet: no clock changes after the first date (and
+  // before the second). Western Canada keeps the summer time of 2026, and Cuba too, until the autumn of 2027 (the time zone
+  // database's releases 2026b to 2026f).
+  const STILL = { 'CA-BC': ['2026-03-08'], 'CA-AB': ['2026-03-08'], 'CA-MB': ['2026-03-08'], 'CA-NT': ['2026-03-08'], CU: ['2026-03-08', '2027-11-07'] };
+  function clocks(cc, from, to, region) {
+    const place = region ? cc + '-' + region : cc, zone = ZONES[place] || ZONES[cc];
+    if (!zone || SAME_ALL_YEAR.has(place)) return [];
+    const [last, again] = STILL[place] || ['9999-12-31'];
+    return changes(zone, from, to).filter((r) => r.date <= last || (again && r.date >= again));
+  }
+  function changes(zone, from, to) {
     const f = new Intl.DateTimeFormat('en-US', { timeZone: zone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
     const offset = (date) => {
       const at = Date.parse(date + 'T12:00:00Z'), p = {};
