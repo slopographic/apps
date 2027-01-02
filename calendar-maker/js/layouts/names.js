@@ -22,7 +22,8 @@
   const more = (ctx, n) => (MORE[ctx.lang] || MORE[ctx.lang.split('-')[0]] || '+ #').replace('#', ctx.number(n));
   const plus = (ctx, n) => '+' + ctx.number(n);
   const sum = (list) => list.reduce((a, b) => a + b, 0);
-  const look = (ctx, style, mark) => Object.assign({}, style, { fill: L.color(ctx, mark), italic: !!mark.approx, bold: !!style.bold || (!!style.own && mark.kind === 'own') });
+  // never bold and italic at once: the usual font (Carlito) loses letters in that face in the PDF
+  const look = (ctx, style, mark) => Object.assign({}, style, { fill: L.color(ctx, mark), italic: !!mark.approx, bold: !mark.approx && (!!style.bold || (!!style.own && mark.kind === 'own')) });
 
   function line(page, ctx, x, y, marks, style, max, align) {
     const wide = marks.map((m) => page.width(m.text, look(ctx, style, m))), sep = page.width(', ', style), gap = style.size * 0.35, n = marks.length;

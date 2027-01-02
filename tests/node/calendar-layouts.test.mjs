@@ -190,6 +190,7 @@ test('names of uncertain days are in italics in every layout, and only those', (
     const all = pages({ layout, paper, count: layout === 'week' ? 1 : 12 }, 'en-GB', days).flatMap(texts), at = (s) => all.filter((o) => new RegExp('(^|\\s)' + s + ',?$').test(o.s));
     for (const s of ['Eid', 'Mawlid']) assert.ok(at(s).length && at(s).every((o) => o.italic), `${layout} ${paper} ${s}`);
     for (const s of ['Sure', 'Both']) assert.ok(at(s).length && at(s).every((o) => !o.italic), `${layout} ${paper} ${s}`);
+    assert.ok(all.every((o) => !(o.bold && o.italic)), 'a face whose letters go missing in the PDF');
   }
 });
 
