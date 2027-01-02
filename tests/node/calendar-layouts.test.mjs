@@ -147,7 +147,8 @@ test('dates as large as they go stay clear of moons, dots, week numbers and the 
 });
 
 test('full day names are printed when asked for, in the long German and Portuguese words too', () => {
-  const heads = (lang, more) => { const [p] = pages({ mini: false, adjacent: false, ...more }, lang); return words(p).join('').toLocaleUpperCase(lang); };
+  const measure = (text, o) => Array.from(text).length * o.size * 0.68;   // capitals as wide as the real fonts set them
+  const heads = (lang, more) => { const [p] = pages({ mini: false, adjacent: false, ...more }, lang, new Map(), { measure }); return words(p).join('').toLocaleUpperCase(lang); };
   for (const header of ['centered', 'classic']) {
     for (const s of ['MONTAG', 'DONNERSTAG', 'SAMSTAG']) assert.ok(heads('de-DE', { dayNames: 'long', header }).includes(s), s);
     for (const s of ['SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'SÁBADO']) assert.ok(heads('pt-BR', { dayNames: 'long', header }).includes(s), s);
