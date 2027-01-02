@@ -165,8 +165,10 @@ describe('Editing a calendar', () => {
     await open('', { width: 390 });
     button('Settings').click();
     const row = await waitFor(() => q('.cm-jump'));
-    expect(W().getComputedStyle(row).display).toBe('flex');
-    [...row.children].find((b) => b.textContent === 'Pictures').click();
+    expect(W().getComputedStyle(row).display).toBe('block');
+    const close = q('.ssh-x').getBoundingClientRect(), names = q('.cm-jump-row').getBoundingClientRect();
+    expect(names.right).toBeLessThanOrEqual(close.left);   // never under the sheet's own buttons
+    [...q('.cm-jump-row').children].find((b) => b.textContent === 'Pictures').click();
     await waitFor(() => { const r = q('.cm-photos').getBoundingClientRect(); return r.top > 0 && r.top < 800; }, { timeout: 10000 });
   }, { timeout: 60000 });
 });

@@ -90,7 +90,9 @@ body { display: flex; flex-direction: column; background: var(--sl-bg); color: v
 /* the sections' names, on a phone only: on a wide screen the panel shows enough at once */
 .cm-jump { display: none; }
 @media (max-width: 900px) {
-  .cm-jump { display: flex; gap: 6px; position: sticky; top: 0; z-index: 2; padding: 8px 56px 8px 16px; overflow-x: auto; scrollbar-width: none; background: var(--slop-sheet-bg, var(--sl-surface)); border-bottom: 1px solid var(--sl-border); }
+  .cm-jump { display: block; position: sticky; top: 0; z-index: 2; padding: 8px 0; padding-inline: 16px 96px;   /* clear of the sheet's split and close buttons */
+    background: var(--slop-sheet-bg, var(--sl-surface)); border-bottom: 1px solid var(--sl-border); }
+  .cm-jump-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
   .cm-jump .sui-btn { flex: none; }
   .cm-panel .sf-sec { scroll-margin-top: 62px; }
 }

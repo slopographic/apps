@@ -170,10 +170,10 @@
   function jump(host) {
     const { el, bound } = app.fields;
     const sections = [...host.querySelectorAll('.sf-sec')].filter((s) => s.querySelector('.sf-h'));
-    const row = el('nav', { class: 'cm-jump', 'aria-label': t('calendar-maker.app.settings') }, sections.map((s) => el('button', { type: 'button', class: 'sui-btn',
+    const row = el('div', { class: 'cm-jump-row' }, sections.map((s) => el('button', { type: 'button', class: 'sui-btn',
       onclick: () => s.scrollIntoView({ block: 'start', behavior: g.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }, s.querySelector('.sf-h').textContent)));
     bound(() => sections.forEach((s, i) => { row.children[i].hidden = s.hidden; }));
-    return row;
+    return el('nav', { class: 'cm-jump', 'aria-label': t('calendar-maker.app.settings') }, row);
   }
 
   function footer() {

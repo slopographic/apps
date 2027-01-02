@@ -40,7 +40,7 @@
     for (const x of s.outside) out.push(x.years ? t('calendar-maker.view.year_range', { name: app.countryName(x.cc), from: String(x.years[0]), to: String(x.years[1]) }) : t('calendar-maker.view.no_data', { names: app.countryName(x.cc) }));
     if (app.design.sets.includes('islamic')) out.push(t('calendar-maker.view.approx'));
     const small = app.smallPhotos();
-    if (small.length) out.push(t('calendar-maker.pic.small', { name: small.map((x) => monthOf(x.index)).join(', ') }));
+    if (small.length) { const s = t('calendar-maker.pic.small', { name: small.map((x) => monthOf(x.index)).join(', ') }); out.push(s[0].toLocaleUpperCase(g.SlopI18n.get()) + s.slice(1)); }
     $('cm-note').textContent = out.join(' ');
   }
 
